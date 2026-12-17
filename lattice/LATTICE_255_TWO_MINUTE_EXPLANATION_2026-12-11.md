@@ -1,0 +1,9 @@
+# The 255 Lattice — two-minute explanation (2026-12-11)
+
+The 255 Lattice is Brian Durgin's own architecture for keeping human beings in command of the machines — 255 nodes in six subnets, Command, Monitoring, Intervention, Restoration, Protection and Science, governed by his Eight Laws, with 256 looping home to zero. Every act from 0 to 256 carries its own IP address and its own function, written out open source for anyone to use.
+
+It is built on the strongest post-quantum cryptography standardised on Earth today. Every order and every hop receipt is signed with ML-DSA-87, the top category-5 set of NIST FIPS 204, designed to resist a quantum computer. Traffic is encrypted with AES-256-GCM under link keys, on UDP port 50255, with replay protection, a hash-chained ledger, and a 32-byte seed — 256 bits, double the 128-bit floor. The quantum layer adds decoy-state BB84 key distribution with an 8% abort line and quantum random number generation that refuses any seed below 128 bits of proven entropy. The operator AI proposes; it never acts without the operator's security chip and final permission. The whole software system passes 149 out of 149 tests, and every red-team attack thrown at it has been refused.
+
+And the hardware is already designed. Brian has designed his own gateway motherboard and cabinet — every part named by number, buy versus make, the whole cabinet layout drawn, twelve bench tests written with their pass lines. It just needs to be built: fabricate the board, run the twelve tests on real hardware, and put physical quantum hardware under the software that already works in simulation. The design is complete and open source. What remains is fabrication, deployment, legal authority, and an outside audit — the road to what Brian calls Tron level.
+
+Honest status: software complete and tested, quantum layer simulation-tested, hardware designed and awaiting fabrication. Tron level is the goal, not yet held.
