@@ -1,0 +1,54 @@
+[Unit]
+Description=Plane Omega Prime Node
+Documentation=Plane Omega Prime operator runbook USER_SUPPLY
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=notify
+ExecStart=/opt/plane-omega-prime/bin/plane-omega-prime --config /etc/plane-omega-prime/node.conf --act 1
+User=planeomega
+Group=planeomega
+EnvironmentFile=-/etc/plane-omega-prime/credentials.env
+StateDirectory=plane-omega-prime
+LogsDirectory=plane-omega-prime
+RuntimeDirectory=plane-omega-prime
+UMask=0077
+Restart=on-failure
+RestartSec=5s
+WatchdogSec=30s
+TimeoutStopSec=20s
+KillSignal=SIGTERM
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+ProtectProc=invisible
+ProcSubset=pid
+LockPersonality=true
+MemoryDenyWriteExecute=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+RemoveIPC=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+IPAddressDeny=any
+IPAddressAllow=USER_SUPPLY
+ReadWritePaths=/var/lib/plane-omega-prime /var/log/plane-omega-prime
+LimitNOFILE=4096
+TasksMax=64
+MemoryMax=USER_SUPPLY
+
+[Install]
+WantedBy=multi-user.target

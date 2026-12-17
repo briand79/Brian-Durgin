@@ -1,0 +1,19 @@
+medium = "nvme"
+device = "USER_SUPPLY"
+key_source = "USER_SUPPLY"
+system_read_only = true
+dm_verity = true
+slots = ["A", "B"]
+[luks]
+type = "luks2"
+cipher = "aes-xts-plain64"
+key_bits = 512
+hash = "sha256"
+pbkdf = "argon2id"
+[health]
+temp_warn_c = 70
+temp_crit_c = 80
+wear_warn_percent = 80
+wear_crit_percent = 95
+spare_warn_percent = 25
+spare_crit_percent = 10

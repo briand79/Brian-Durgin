@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>PLANE_OMEGA_ACT</key>
+		<string>1</string>
+		<key>PLANE_OMEGA_CREDENTIAL_SOURCE</key>
+		<string>USER_SUPPLY</string>
+		<key>PLANE_OMEGA_UDP_PORT</key>
+		<string>50255</string>
+	</dict>
+	<key>ExitTimeOut</key>
+	<integer>20</integer>
+	<key>GroupName</key>
+	<string>planeomega</string>
+	<key>HardResourceLimits</key>
+	<dict>
+		<key>NumberOfFiles</key>
+		<integer>8192</integer>
+		<key>NumberOfProcesses</key>
+		<integer>128</integer>
+	</dict>
+	<key>KeepAlive</key>
+	<dict>
+		<key>Crashed</key>
+		<true/>
+		<key>SuccessfulExit</key>
+		<false/>
+	</dict>
+	<key>Label</key>
+	<string>com.planeomegaprime.node</string>
+	<key>ProcessType</key>
+	<string>Background</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/opt/plane-omega-prime/bin/plane-omega-prime</string>
+		<string>--config</string>
+		<string>/Library/Application Support/PlaneOmegaPrime/node.conf</string>
+		<string>--act</string>
+		<string>1</string>
+	</array>
+	<key>RunAtLoad</key>
+	<false/>
+	<key>SoftResourceLimits</key>
+	<dict>
+		<key>NumberOfFiles</key>
+		<integer>4096</integer>
+		<key>NumberOfProcesses</key>
+		<integer>64</integer>
+	</dict>
+	<key>StandardErrorPath</key>
+	<string>/Library/Logs/PlaneOmegaPrime/node.err.log</string>
+	<key>StandardOutPath</key>
+	<string>/Library/Logs/PlaneOmegaPrime/node.out.log</string>
+	<key>ThrottleInterval</key>
+	<integer>10</integer>
+	<key>Umask</key>
+	<integer>63</integer>
+	<key>UserName</key>
+	<string>planeomega</string>
+	<key>WorkingDirectory</key>
+	<string>/Library/Application Support/PlaneOmegaPrime</string>
+</dict>
+</plist>
