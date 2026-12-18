@@ -1,0 +1,181 @@
+{
+  "elapsed_seconds": 6.390475,
+  "fuzz": {
+    "counts": {
+      "acts": 10000,
+      "envelope": 25000,
+      "latch": 10000,
+      "laws": 15000,
+      "ledger": 20000,
+      "q9": 20000,
+      "quorum": 20000
+    },
+    "sections": {
+      "acts": {
+        "accepted": 3198,
+        "cases": 10000,
+        "loopbacks": 424,
+        "rejected": 6378
+      },
+      "envelope": {
+        "cases": 25000,
+        "fault_counts": {
+          "act0": 1290,
+          "act_high": 1293,
+          "effects_auth": 1241,
+          "expired": 1214,
+          "final_denied": 1279,
+          "law0": 1241,
+          "law3": 1292,
+          "quorum": 1179,
+          "replay": 1249,
+          "unsigned": 1222
+        },
+        "fault_rejects": 12500,
+        "valid_accepts": 11271,
+        "valid_loopbacks": 1229
+      },
+      "latch": {
+        "cases": 10000,
+        "held_latched_transitions": 70525,
+        "qualifying_clears": 2108,
+        "transitions": 104376,
+        "trips": 34765
+      },
+      "laws": {
+        "accepted": 1888,
+        "cases": 15000,
+        "denied": 13112,
+        "law3_never_overrides_012_cases": 2171
+      },
+      "ledger": {
+        "accepted": 88337,
+        "cases": 20000,
+        "operations": 130064,
+        "rate_limited_rejected": 507,
+        "rejected": 41727,
+        "replay_rejected": 14847,
+        "unsigned_rejected": 26373
+      },
+      "q9": {
+        "cases": 20000,
+        "guard_rejects": 2000,
+        "valid": 18000
+      },
+      "quorum": {
+        "cases": 20000,
+        "constructed_valid": 5000,
+        "failed": 13802,
+        "passed": 6198
+      }
+    },
+    "seed": 20261218,
+    "total_cases": 120000
+  },
+  "proofs": {
+    "sections": {
+      "acts": {
+        "accepted": 255,
+        "checked": 1119,
+        "invalid_checked": 8,
+        "loopback": 1,
+        "range_checked": 1111,
+        "range_max": 1100,
+        "range_min": -10,
+        "rejected": 855
+      },
+      "envelope": {
+        "accepted": 6,
+        "checked": 1280,
+        "loopbacks": 3,
+        "rejected": 1271
+      },
+      "latch": {
+        "abstract_qualifying_clears": 1,
+        "abstract_transitions": 48,
+        "checked": 8240,
+        "clear_attempts_checked": 8192,
+        "qualifying_clears": 162
+      },
+      "laws": {
+        "accepted": 1,
+        "checked": 1024,
+        "effects_auth_denied": 512,
+        "effects_combinations": 512,
+        "law3_blocks_only_when_sole_violation": 1,
+        "law3_never_overrides_012_cases": 224,
+        "law_order": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          3
+        ]
+      },
+      "ledger": {
+        "accepted_steps": 56252,
+        "checked": 94801,
+        "rate_limit_per_actor_window": 3,
+        "rate_limited_rejected": 588,
+        "rejected_steps": 38521,
+        "replay_rejected": 24394,
+        "sequences_checked": 19608,
+        "steps_checked": 94773,
+        "tamper_cases_checked": 28,
+        "unsigned_rejected": 13539
+      },
+      "q9": {
+        "checked": 25308,
+        "formula": "C9=(2/9)J9-I9",
+        "grid_checked": 8281,
+        "guard_rejections_checked": 22,
+        "linearity_checked": 625,
+        "max_abs_input": 1000000000000,
+        "monotonic_checked": 16380
+      },
+      "quorum": {
+        "blocs": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            3,
+            4,
+            5
+          ],
+          [
+            6,
+            7,
+            8
+          ],
+          [
+            9,
+            10
+          ]
+        ],
+        "checked": 4104,
+        "distribution_by_size": {
+          "7": 135,
+          "8": 27
+        },
+        "failed": 1886,
+        "invalid_checked": 8,
+        "masks_checked": 2048,
+        "min_span": 3,
+        "passed": 162,
+        "per_bloc_cap": 2,
+        "threshold": 7,
+        "votes_equivalence_checked": 2048
+      }
+    },
+    "total_checked": 135876
+  },
+  "simulation_only": true,
+  "status": "pass"
+}
