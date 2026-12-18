@@ -1,0 +1,105 @@
+{
+  "rank": 4,
+  "system": "Plane Omega Prime",
+  "author_design": "Brian Durgin",
+  "tools": {
+    "iverilog": "12.0",
+    "vvp": "12.0",
+    "yosys": "0.33",
+    "sby": "not_installed",
+    "python": "3.12.3"
+  },
+  "quorum": {
+    "vectors_checked": 2048,
+    "passing": 162,
+    "expected_passing": 162,
+    "tamper_vectors_checked": 4096,
+    "failures": 0
+  },
+  "eight_laws": {
+    "law_combinations_checked": 16397,
+    "accepted": 3,
+    "latch_transitions_checked": 17,
+    "latch_authorized_clears": 1,
+    "law_order": [
+      0,
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      3
+    ],
+    "failures": 0
+  },
+  "q9": {
+    "scalar_parity_cases": 8289,
+    "vector_parity_cases": 1305,
+    "parity_cases": 9594,
+    "formula": "C9=(2/9)J9-I9",
+    "rtl_encoding": "c9_x9=2*J9-9*I9 exact integer scaled by 9",
+    "states": [
+      "q0",
+      "q1",
+      "q2",
+      "q3",
+      "q4",
+      "q5",
+      "q6",
+      "q7",
+      "q8"
+    ],
+    "simulation_only": true,
+    "failures": 0
+  },
+  "cdc_reset": {
+    "cases_checked": 30,
+    "failures": 0
+  },
+  "top_integration": {
+    "cases_checked": 6,
+    "failures": 0
+  },
+  "synthesis": {
+    "top": "plane_omega_top",
+    "exit": 0,
+    "cells": 9977,
+    "dlatch_cells_in_final_stat": 0,
+    "no_latch_inferred_lines": 2
+  },
+  "formal": {
+    "engine": "yosys sat -verify -prove-asserts -seq 6 -set-init-zero",
+    "assert_statements": 35,
+    "success_lines": 1,
+    "exit": 0,
+    "bounded_depth_cycles": 6
+  },
+  "clean_code_audit": {
+    "violations": [],
+    "testbench_system_task_exception": "tb files use delay operators, file output and finish-and-return system tasks only for timing, reporting counts and exit status; rtl and formal files contain no dollar signs, comments, or hashes"
+  },
+  "completeness_audit": {
+    "banned_words_checked": [
+      "todo",
+      "placeholder",
+      "stub",
+      "fixme",
+      "notimplemented",
+      "lorem"
+    ],
+    "violations": []
+  },
+  "total_simulation_cases": 32188,
+  "failures": 0,
+  "passed": true,
+  "limits": [
+    "local simulation and bounded formal only",
+    "no fabrication",
+    "no flashing",
+    "no physical chip or quantum hardware",
+    "final_denied initial value relies on FPGA-style initialisation; ASIC power-on state needs a separate always-on latch design",
+    "CDC metastability cannot be proved by RTL simulation; placement and timing constraints are board work not done here"
+  ]
+}

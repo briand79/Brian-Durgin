@@ -1,0 +1,1067 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.33 (git sha1 2584903a060)
+
+
+-- Running command `read_verilog -formal rtl/quorum_anti_capture.v rtl/eight_laws_gate_fixed.v rtl/q9_parity_core.v formal/formal_properties.v; hierarchy -top formal_properties; proc; flatten; opt; sat -verify -prove-asserts -seq 6 -set-init-zero' --
+
+1. Executing Verilog-2005 frontend: rtl/quorum_anti_capture.v
+Parsing formal Verilog input from `rtl/quorum_anti_capture.v' to AST representation.
+Generating RTLIL representation for module `\quorum_anti_capture'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/eight_laws_gate_fixed.v
+Parsing formal Verilog input from `rtl/eight_laws_gate_fixed.v' to AST representation.
+Generating RTLIL representation for module `\eight_laws_gate_fixed'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: rtl/q9_parity_core.v
+Parsing formal Verilog input from `rtl/q9_parity_core.v' to AST representation.
+Generating RTLIL representation for module `\q9_c9_scalar'.
+Generating RTLIL representation for module `\q9_parity_core'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: formal/formal_properties.v
+Parsing formal Verilog input from `formal/formal_properties.v' to AST representation.
+Generating RTLIL representation for module `\formal_properties'.
+Successfully finished Verilog frontend.
+
+5. Executing HIERARCHY pass (managing design hierarchy).
+
+5.1. Analyzing design hierarchy..
+Top module:  \formal_properties
+Used module:     \q9_parity_core
+Used module:     \eight_laws_gate_fixed
+Used module:     \quorum_anti_capture
+
+5.2. Analyzing design hierarchy..
+Top module:  \formal_properties
+Used module:     \q9_parity_core
+Used module:     \eight_laws_gate_fixed
+Used module:     \quorum_anti_capture
+Removing unused module `\q9_c9_scalar'.
+Removed 1 unused modules.
+Module formal_properties directly or indirectly contains formal properties -> setting "keep" attribute.
+
+6. Executing PROC pass (convert processes to netlists).
+
+6.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+6.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$formal/formal_properties.v:66$203 in module formal_properties.
+Marked 14 switch rules as full_case in process $proc$rtl/eight_laws_gate_fixed.v:45$55 in module eight_laws_gate_fixed.
+Marked 2 switch rules as full_case in process $proc$rtl/eight_laws_gate_fixed.v:37$54 in module eight_laws_gate_fixed.
+Removed a total of 0 dead cases.
+
+6.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 1 redundant assignment.
+Promoted 46 assignments to connections.
+
+6.4. Executing PROC_INIT pass (extract init attributes).
+Found init rule in `\formal_properties.$proc$formal/formal_properties.v:0$477'.
+  Set init value: $formal$formal/formal_properties.v:118$202_EN = 1'0
+Found init rule in `\formal_properties.$proc$formal/formal_properties.v:0$475'.
+  Set init value: $formal$formal/formal_properties.v:116$201_EN = 1'0
+Found init rule in `\formal_properties.$proc$formal/formal_properties.v:0$473'.
+  Set init value: $formal$formal/formal_properties.v:113$200_EN = 1'0
+Found init rule in `\formal_properties.$proc$formal/formal_properties.v:0$471'.
+  Set init value: $formal$formal/formal_properties.v:112$199_EN = 1'0
+Found init rule in `\formal_properties.$proc$formal/formal_properties.v:0$469'.
+  Set init value: $formal$formal/formal_properties.v:110$198_EN = 1'0
+Found init rule in `\formal_properties.$proc$formal/formal_properties.v:0$467'.
+  Set init value: $formal$formal/formal_properties.v:109$197_EN = 1'0
+Found init rule in `\formal_properties.$proc$formal/formal_properties.v:0$465'.
+  Set init value: $formal$formal/formal_properties.v:108$196_EN = 1'0
+Found init rule in `\formal_properties.$proc$formal/formal_properties.v:0$463'.
+  Set init value: $formal$formal/formal_properties.v:106$195_EN = 1'0
+Found init rule in `\formal_properties.$proc$formal/formal_properties.v:0$461'.
+  Set init value: $formal$formal/formal_properties.v:104$194_EN = 1'0
+Found init rule in `\formal_properties.$proc$formal/formal_properties.v:0$459'.
+  Set init value: $formal$formal/formal_properties.v:102$193_EN = 1'0
+Found init rule in `\formal_properties.$proc$formal/formal_properties.v:0$457'.
+  Set init value: $formal$formal/formal_properties.v:99$192_EN = 1'0
+Found init rule in `\formal_properties.$proc$formal/formal_properties.v:0$455'.
+  Set init value: $formal$formal/formal_properties.v:98$191_EN = 1'0
+Found init rule in `\formal_properties.$proc$formal/formal_properties.v:0$453'.
+  Set init value: $formal$formal/formal_properties.v:97$190_EN = 1'0
+Found init rule in `\formal_properties.$proc$formal/formal_properties.v:0$451'.
+  Set init value: $formal$formal/formal_properties.v:96$189_EN = 1'0
+Found init rule in `\formal_properties.$proc$formal/formal_properties.v:0$449'.
+  Set init value: $formal$formal/formal_properties.v:93$188_EN = 1'0
+Found init rule in `\formal_properties.$proc$formal/formal_properties.v:0$447'.
+  Set init value: $formal$formal/formal_properties.v:92$187_EN = 1'0
+Found init rule in `\formal_properties.$proc$formal/formal_properties.v:0$445'.
+  Set init value: $formal$formal/formal_properties.v:91$186_EN = 1'0
+Found init rule in `\formal_properties.$proc$formal/formal_properties.v:0$443'.
+  Set init value: $formal$formal/formal_properties.v:90$185_EN = 1'0
+Found init rule in `\formal_properties.$proc$formal/formal_properties.v:0$441'.
+  Set init value: $formal$formal/formal_properties.v:89$184_EN = 1'0
+Found init rule in `\formal_properties.$proc$formal/formal_properties.v:0$439'.
+  Set init value: $formal$formal/formal_properties.v:88$183_EN = 1'0
+Found init rule in `\formal_properties.$proc$formal/formal_properties.v:0$437'.
+  Set init value: $formal$formal/formal_properties.v:87$182_EN = 1'0
+Found init rule in `\formal_properties.$proc$formal/formal_properties.v:0$435'.
+  Set init value: $formal$formal/formal_properties.v:86$181_EN = 1'0
+Found init rule in `\formal_properties.$proc$formal/formal_properties.v:0$433'.
+  Set init value: $formal$formal/formal_properties.v:84$180_EN = 1'0
+Found init rule in `\formal_properties.$proc$formal/formal_properties.v:0$431'.
+  Set init value: $formal$formal/formal_properties.v:82$179_EN = 1'0
+Found init rule in `\formal_properties.$proc$formal/formal_properties.v:0$429'.
+  Set init value: $formal$formal/formal_properties.v:80$178_EN = 1'0
+Found init rule in `\formal_properties.$proc$formal/formal_properties.v:0$427'.
+  Set init value: $formal$formal/formal_properties.v:78$177_EN = 1'0
+Found init rule in `\formal_properties.$proc$formal/formal_properties.v:0$425'.
+  Set init value: $formal$formal/formal_properties.v:75$176_EN = 1'0
+Found init rule in `\formal_properties.$proc$formal/formal_properties.v:0$423'.
+  Set init value: $formal$formal/formal_properties.v:74$175_EN = 1'0
+Found init rule in `\formal_properties.$proc$formal/formal_properties.v:0$421'.
+  Set init value: $formal$formal/formal_properties.v:73$174_EN = 1'0
+Found init rule in `\formal_properties.$proc$formal/formal_properties.v:0$419'.
+  Set init value: $formal$formal/formal_properties.v:72$173_EN = 1'0
+Found init rule in `\formal_properties.$proc$formal/formal_properties.v:0$417'.
+  Set init value: $formal$formal/formal_properties.v:71$172_EN = 1'0
+Found init rule in `\formal_properties.$proc$formal/formal_properties.v:0$415'.
+  Set init value: $formal$formal/formal_properties.v:70$171_EN = 1'0
+Found init rule in `\formal_properties.$proc$formal/formal_properties.v:0$413'.
+  Set init value: $formal$formal/formal_properties.v:69$170_EN = 1'0
+Found init rule in `\formal_properties.$proc$formal/formal_properties.v:0$411'.
+  Set init value: $formal$formal/formal_properties.v:68$169_EN = 1'0
+Found init rule in `\formal_properties.$proc$formal/formal_properties.v:0$409'.
+  Set init value: $formal$formal/formal_properties.v:67$168_EN = 1'0
+Found init rule in `\formal_properties.$proc$formal/formal_properties.v:0$408'.
+  Set init value: \seen_cycle = 1'0
+Found init rule in `\formal_properties.$proc$formal/formal_properties.v:0$407'.
+  Set init value: \prev_trip = 1'0
+Found init rule in `\formal_properties.$proc$formal/formal_properties.v:0$406'.
+  Set init value: \prev_clear_authorized = 1'0
+Found init rule in `\formal_properties.$proc$formal/formal_properties.v:0$405'.
+  Set init value: \prev_final_denied = 1'0
+Found init rule in `\eight_laws_gate_fixed.$proc$rtl/eight_laws_gate_fixed.v:0$76'.
+  Set init value: \final_denied_r = 1'0
+
+6.5. Executing PROC_ARST pass (detect async resets in processes).
+
+6.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~29 debug messages>
+
+6.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\formal_properties.$proc$formal/formal_properties.v:0$477'.
+Creating decoders for process `\formal_properties.$proc$formal/formal_properties.v:0$475'.
+Creating decoders for process `\formal_properties.$proc$formal/formal_properties.v:0$473'.
+Creating decoders for process `\formal_properties.$proc$formal/formal_properties.v:0$471'.
+Creating decoders for process `\formal_properties.$proc$formal/formal_properties.v:0$469'.
+Creating decoders for process `\formal_properties.$proc$formal/formal_properties.v:0$467'.
+Creating decoders for process `\formal_properties.$proc$formal/formal_properties.v:0$465'.
+Creating decoders for process `\formal_properties.$proc$formal/formal_properties.v:0$463'.
+Creating decoders for process `\formal_properties.$proc$formal/formal_properties.v:0$461'.
+Creating decoders for process `\formal_properties.$proc$formal/formal_properties.v:0$459'.
+Creating decoders for process `\formal_properties.$proc$formal/formal_properties.v:0$457'.
+Creating decoders for process `\formal_properties.$proc$formal/formal_properties.v:0$455'.
+Creating decoders for process `\formal_properties.$proc$formal/formal_properties.v:0$453'.
+Creating decoders for process `\formal_properties.$proc$formal/formal_properties.v:0$451'.
+Creating decoders for process `\formal_properties.$proc$formal/formal_properties.v:0$449'.
+Creating decoders for process `\formal_properties.$proc$formal/formal_properties.v:0$447'.
+Creating decoders for process `\formal_properties.$proc$formal/formal_properties.v:0$445'.
+Creating decoders for process `\formal_properties.$proc$formal/formal_properties.v:0$443'.
+Creating decoders for process `\formal_properties.$proc$formal/formal_properties.v:0$441'.
+Creating decoders for process `\formal_properties.$proc$formal/formal_properties.v:0$439'.
+Creating decoders for process `\formal_properties.$proc$formal/formal_properties.v:0$437'.
+Creating decoders for process `\formal_properties.$proc$formal/formal_properties.v:0$435'.
+Creating decoders for process `\formal_properties.$proc$formal/formal_properties.v:0$433'.
+Creating decoders for process `\formal_properties.$proc$formal/formal_properties.v:0$431'.
+Creating decoders for process `\formal_properties.$proc$formal/formal_properties.v:0$429'.
+Creating decoders for process `\formal_properties.$proc$formal/formal_properties.v:0$427'.
+Creating decoders for process `\formal_properties.$proc$formal/formal_properties.v:0$425'.
+Creating decoders for process `\formal_properties.$proc$formal/formal_properties.v:0$423'.
+Creating decoders for process `\formal_properties.$proc$formal/formal_properties.v:0$421'.
+Creating decoders for process `\formal_properties.$proc$formal/formal_properties.v:0$419'.
+Creating decoders for process `\formal_properties.$proc$formal/formal_properties.v:0$417'.
+Creating decoders for process `\formal_properties.$proc$formal/formal_properties.v:0$415'.
+Creating decoders for process `\formal_properties.$proc$formal/formal_properties.v:0$413'.
+Creating decoders for process `\formal_properties.$proc$formal/formal_properties.v:0$411'.
+Creating decoders for process `\formal_properties.$proc$formal/formal_properties.v:0$409'.
+Creating decoders for process `\formal_properties.$proc$formal/formal_properties.v:0$408'.
+Creating decoders for process `\formal_properties.$proc$formal/formal_properties.v:0$407'.
+Creating decoders for process `\formal_properties.$proc$formal/formal_properties.v:0$406'.
+Creating decoders for process `\formal_properties.$proc$formal/formal_properties.v:0$405'.
+Creating decoders for process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+     1/70: $0$formal$formal/formal_properties.v:67$168_EN[0:0]$205
+     2/70: $0$formal$formal/formal_properties.v:67$168_CHECK[0:0]$204
+     3/70: $0$formal$formal/formal_properties.v:68$169_EN[0:0]$207
+     4/70: $0$formal$formal/formal_properties.v:68$169_CHECK[0:0]$206
+     5/70: $0$formal$formal/formal_properties.v:69$170_EN[0:0]$209
+     6/70: $0$formal$formal/formal_properties.v:69$170_CHECK[0:0]$208
+     7/70: $0$formal$formal/formal_properties.v:70$171_EN[0:0]$211
+     8/70: $0$formal$formal/formal_properties.v:70$171_CHECK[0:0]$210
+     9/70: $0$formal$formal/formal_properties.v:71$172_EN[0:0]$213
+    10/70: $0$formal$formal/formal_properties.v:71$172_CHECK[0:0]$212
+    11/70: $0$formal$formal/formal_properties.v:72$173_EN[0:0]$215
+    12/70: $0$formal$formal/formal_properties.v:72$173_CHECK[0:0]$214
+    13/70: $0$formal$formal/formal_properties.v:73$174_EN[0:0]$217
+    14/70: $0$formal$formal/formal_properties.v:73$174_CHECK[0:0]$216
+    15/70: $0$formal$formal/formal_properties.v:74$175_EN[0:0]$219
+    16/70: $0$formal$formal/formal_properties.v:74$175_CHECK[0:0]$218
+    17/70: $0$formal$formal/formal_properties.v:75$176_EN[0:0]$221
+    18/70: $0$formal$formal/formal_properties.v:75$176_CHECK[0:0]$220
+    19/70: $0$formal$formal/formal_properties.v:78$177_EN[0:0]$223
+    20/70: $0$formal$formal/formal_properties.v:78$177_CHECK[0:0]$222
+    21/70: $0$formal$formal/formal_properties.v:80$178_EN[0:0]$225
+    22/70: $0$formal$formal/formal_properties.v:80$178_CHECK[0:0]$224
+    23/70: $0$formal$formal/formal_properties.v:82$179_EN[0:0]$227
+    24/70: $0$formal$formal/formal_properties.v:82$179_CHECK[0:0]$226
+    25/70: $0$formal$formal/formal_properties.v:84$180_EN[0:0]$229
+    26/70: $0$formal$formal/formal_properties.v:84$180_CHECK[0:0]$228
+    27/70: $0$formal$formal/formal_properties.v:86$181_EN[0:0]$231
+    28/70: $0$formal$formal/formal_properties.v:86$181_CHECK[0:0]$230
+    29/70: $0$formal$formal/formal_properties.v:87$182_EN[0:0]$233
+    30/70: $0$formal$formal/formal_properties.v:87$182_CHECK[0:0]$232
+    31/70: $0$formal$formal/formal_properties.v:88$183_EN[0:0]$235
+    32/70: $0$formal$formal/formal_properties.v:88$183_CHECK[0:0]$234
+    33/70: $0$formal$formal/formal_properties.v:89$184_EN[0:0]$237
+    34/70: $0$formal$formal/formal_properties.v:89$184_CHECK[0:0]$236
+    35/70: $0$formal$formal/formal_properties.v:90$185_EN[0:0]$239
+    36/70: $0$formal$formal/formal_properties.v:90$185_CHECK[0:0]$238
+    37/70: $0$formal$formal/formal_properties.v:91$186_EN[0:0]$241
+    38/70: $0$formal$formal/formal_properties.v:91$186_CHECK[0:0]$240
+    39/70: $0$formal$formal/formal_properties.v:92$187_EN[0:0]$243
+    40/70: $0$formal$formal/formal_properties.v:92$187_CHECK[0:0]$242
+    41/70: $0$formal$formal/formal_properties.v:93$188_EN[0:0]$245
+    42/70: $0$formal$formal/formal_properties.v:93$188_CHECK[0:0]$244
+    43/70: $0$formal$formal/formal_properties.v:96$189_EN[0:0]$247
+    44/70: $0$formal$formal/formal_properties.v:96$189_CHECK[0:0]$246
+    45/70: $0$formal$formal/formal_properties.v:97$190_EN[0:0]$249
+    46/70: $0$formal$formal/formal_properties.v:97$190_CHECK[0:0]$248
+    47/70: $0$formal$formal/formal_properties.v:98$191_EN[0:0]$251
+    48/70: $0$formal$formal/formal_properties.v:98$191_CHECK[0:0]$250
+    49/70: $0$formal$formal/formal_properties.v:99$192_EN[0:0]$253
+    50/70: $0$formal$formal/formal_properties.v:99$192_CHECK[0:0]$252
+    51/70: $0$formal$formal/formal_properties.v:102$193_EN[0:0]$255
+    52/70: $0$formal$formal/formal_properties.v:102$193_CHECK[0:0]$254
+    53/70: $0$formal$formal/formal_properties.v:104$194_EN[0:0]$257
+    54/70: $0$formal$formal/formal_properties.v:104$194_CHECK[0:0]$256
+    55/70: $0$formal$formal/formal_properties.v:106$195_EN[0:0]$259
+    56/70: $0$formal$formal/formal_properties.v:106$195_CHECK[0:0]$258
+    57/70: $0$formal$formal/formal_properties.v:108$196_EN[0:0]$261
+    58/70: $0$formal$formal/formal_properties.v:108$196_CHECK[0:0]$260
+    59/70: $0$formal$formal/formal_properties.v:109$197_EN[0:0]$263
+    60/70: $0$formal$formal/formal_properties.v:109$197_CHECK[0:0]$262
+    61/70: $0$formal$formal/formal_properties.v:110$198_EN[0:0]$265
+    62/70: $0$formal$formal/formal_properties.v:110$198_CHECK[0:0]$264
+    63/70: $0$formal$formal/formal_properties.v:112$199_EN[0:0]$267
+    64/70: $0$formal$formal/formal_properties.v:112$199_CHECK[0:0]$266
+    65/70: $0$formal$formal/formal_properties.v:113$200_EN[0:0]$269
+    66/70: $0$formal$formal/formal_properties.v:113$200_CHECK[0:0]$268
+    67/70: $0$formal$formal/formal_properties.v:116$201_EN[0:0]$271
+    68/70: $0$formal$formal/formal_properties.v:116$201_CHECK[0:0]$270
+    69/70: $0$formal$formal/formal_properties.v:118$202_EN[0:0]$273
+    70/70: $0$formal$formal/formal_properties.v:118$202_CHECK[0:0]$272
+Creating decoders for process `\eight_laws_gate_fixed.$proc$rtl/eight_laws_gate_fixed.v:0$76'.
+Creating decoders for process `\eight_laws_gate_fixed.$proc$rtl/eight_laws_gate_fixed.v:45$55'.
+     1/28: $14\deny_reason[3:0]
+     2/28: $14\blocker_law[3:0]
+     3/28: $13\blocker_law[3:0]
+     4/28: $13\deny_reason[3:0]
+     5/28: $12\blocker_law[3:0]
+     6/28: $12\deny_reason[3:0]
+     7/28: $11\blocker_law[3:0]
+     8/28: $11\deny_reason[3:0]
+     9/28: $10\blocker_law[3:0]
+    10/28: $10\deny_reason[3:0]
+    11/28: $9\blocker_law[3:0]
+    12/28: $9\deny_reason[3:0]
+    13/28: $8\blocker_law[3:0]
+    14/28: $8\deny_reason[3:0]
+    15/28: $7\blocker_law[3:0]
+    16/28: $7\deny_reason[3:0]
+    17/28: $6\blocker_law[3:0]
+    18/28: $6\deny_reason[3:0]
+    19/28: $5\blocker_law[3:0]
+    20/28: $5\deny_reason[3:0]
+    21/28: $4\deny_reason[3:0]
+    22/28: $4\blocker_law[3:0]
+    23/28: $3\deny_reason[3:0]
+    24/28: $3\blocker_law[3:0]
+    25/28: $2\deny_reason[3:0]
+    26/28: $2\blocker_law[3:0]
+    27/28: $1\deny_reason[3:0]
+    28/28: $1\blocker_law[3:0]
+Creating decoders for process `\eight_laws_gate_fixed.$proc$rtl/eight_laws_gate_fixed.v:37$54'.
+     1/1: $0\final_denied_r[0:0]
+
+6.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\eight_laws_gate_fixed.\deny_reason' from process `\eight_laws_gate_fixed.$proc$rtl/eight_laws_gate_fixed.v:45$55'.
+No latch inferred for signal `\eight_laws_gate_fixed.\blocker_law' from process `\eight_laws_gate_fixed.$proc$rtl/eight_laws_gate_fixed.v:45$55'.
+
+6.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\formal_properties.\prev_final_denied' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1264' with positive edge clock.
+Creating register for signal `\formal_properties.\prev_clear_authorized' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1265' with positive edge clock.
+Creating register for signal `\formal_properties.\prev_trip' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1266' with positive edge clock.
+Creating register for signal `\formal_properties.\seen_cycle' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1267' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:67$168_CHECK' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1268' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:67$168_EN' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1269' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:68$169_CHECK' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1270' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:68$169_EN' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1271' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:69$170_CHECK' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1272' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:69$170_EN' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1273' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:70$171_CHECK' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1274' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:70$171_EN' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1275' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:71$172_CHECK' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1276' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:71$172_EN' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1277' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:72$173_CHECK' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1278' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:72$173_EN' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1279' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:73$174_CHECK' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1280' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:73$174_EN' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1281' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:74$175_CHECK' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1282' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:74$175_EN' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1283' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:75$176_CHECK' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1284' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:75$176_EN' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1285' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:78$177_CHECK' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1286' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:78$177_EN' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1287' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:80$178_CHECK' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1288' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:80$178_EN' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1289' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:82$179_CHECK' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1290' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:82$179_EN' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1291' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:84$180_CHECK' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1292' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:84$180_EN' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1293' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:86$181_CHECK' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1294' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:86$181_EN' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1295' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:87$182_CHECK' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1296' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:87$182_EN' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1297' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:88$183_CHECK' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1298' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:88$183_EN' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1299' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:89$184_CHECK' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1300' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:89$184_EN' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1301' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:90$185_CHECK' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1302' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:90$185_EN' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1303' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:91$186_CHECK' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1304' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:91$186_EN' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1305' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:92$187_CHECK' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1306' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:92$187_EN' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1307' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:93$188_CHECK' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1308' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:93$188_EN' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1309' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:96$189_CHECK' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1310' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:96$189_EN' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1311' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:97$190_CHECK' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1312' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:97$190_EN' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1313' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:98$191_CHECK' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1314' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:98$191_EN' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1315' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:99$192_CHECK' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1316' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:99$192_EN' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1317' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:102$193_CHECK' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1318' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:102$193_EN' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1319' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:104$194_CHECK' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1320' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:104$194_EN' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1321' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:106$195_CHECK' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1322' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:106$195_EN' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1323' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:108$196_CHECK' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1324' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:108$196_EN' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1325' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:109$197_CHECK' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1326' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:109$197_EN' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1327' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:110$198_CHECK' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1328' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:110$198_EN' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1329' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:112$199_CHECK' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1330' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:112$199_EN' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1331' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:113$200_CHECK' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1332' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:113$200_EN' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1333' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:116$201_CHECK' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1334' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:116$201_EN' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1335' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:118$202_CHECK' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1336' with positive edge clock.
+Creating register for signal `\formal_properties.$formal$formal/formal_properties.v:118$202_EN' using process `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+  created $dff cell `$procdff$1337' with positive edge clock.
+Creating register for signal `\eight_laws_gate_fixed.\final_denied_r' using process `\eight_laws_gate_fixed.$proc$rtl/eight_laws_gate_fixed.v:37$54'.
+  created $dff cell `$procdff$1338' with positive edge clock.
+
+6.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+6.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `formal_properties.$proc$formal/formal_properties.v:0$477'.
+Removing empty process `formal_properties.$proc$formal/formal_properties.v:0$475'.
+Removing empty process `formal_properties.$proc$formal/formal_properties.v:0$473'.
+Removing empty process `formal_properties.$proc$formal/formal_properties.v:0$471'.
+Removing empty process `formal_properties.$proc$formal/formal_properties.v:0$469'.
+Removing empty process `formal_properties.$proc$formal/formal_properties.v:0$467'.
+Removing empty process `formal_properties.$proc$formal/formal_properties.v:0$465'.
+Removing empty process `formal_properties.$proc$formal/formal_properties.v:0$463'.
+Removing empty process `formal_properties.$proc$formal/formal_properties.v:0$461'.
+Removing empty process `formal_properties.$proc$formal/formal_properties.v:0$459'.
+Removing empty process `formal_properties.$proc$formal/formal_properties.v:0$457'.
+Removing empty process `formal_properties.$proc$formal/formal_properties.v:0$455'.
+Removing empty process `formal_properties.$proc$formal/formal_properties.v:0$453'.
+Removing empty process `formal_properties.$proc$formal/formal_properties.v:0$451'.
+Removing empty process `formal_properties.$proc$formal/formal_properties.v:0$449'.
+Removing empty process `formal_properties.$proc$formal/formal_properties.v:0$447'.
+Removing empty process `formal_properties.$proc$formal/formal_properties.v:0$445'.
+Removing empty process `formal_properties.$proc$formal/formal_properties.v:0$443'.
+Removing empty process `formal_properties.$proc$formal/formal_properties.v:0$441'.
+Removing empty process `formal_properties.$proc$formal/formal_properties.v:0$439'.
+Removing empty process `formal_properties.$proc$formal/formal_properties.v:0$437'.
+Removing empty process `formal_properties.$proc$formal/formal_properties.v:0$435'.
+Removing empty process `formal_properties.$proc$formal/formal_properties.v:0$433'.
+Removing empty process `formal_properties.$proc$formal/formal_properties.v:0$431'.
+Removing empty process `formal_properties.$proc$formal/formal_properties.v:0$429'.
+Removing empty process `formal_properties.$proc$formal/formal_properties.v:0$427'.
+Removing empty process `formal_properties.$proc$formal/formal_properties.v:0$425'.
+Removing empty process `formal_properties.$proc$formal/formal_properties.v:0$423'.
+Removing empty process `formal_properties.$proc$formal/formal_properties.v:0$421'.
+Removing empty process `formal_properties.$proc$formal/formal_properties.v:0$419'.
+Removing empty process `formal_properties.$proc$formal/formal_properties.v:0$417'.
+Removing empty process `formal_properties.$proc$formal/formal_properties.v:0$415'.
+Removing empty process `formal_properties.$proc$formal/formal_properties.v:0$413'.
+Removing empty process `formal_properties.$proc$formal/formal_properties.v:0$411'.
+Removing empty process `formal_properties.$proc$formal/formal_properties.v:0$409'.
+Removing empty process `formal_properties.$proc$formal/formal_properties.v:0$408'.
+Removing empty process `formal_properties.$proc$formal/formal_properties.v:0$407'.
+Removing empty process `formal_properties.$proc$formal/formal_properties.v:0$406'.
+Removing empty process `formal_properties.$proc$formal/formal_properties.v:0$405'.
+Found and cleaned up 13 empty switches in `\formal_properties.$proc$formal/formal_properties.v:66$203'.
+Removing empty process `formal_properties.$proc$formal/formal_properties.v:66$203'.
+Removing empty process `eight_laws_gate_fixed.$proc$rtl/eight_laws_gate_fixed.v:0$76'.
+Found and cleaned up 14 empty switches in `\eight_laws_gate_fixed.$proc$rtl/eight_laws_gate_fixed.v:45$55'.
+Removing empty process `eight_laws_gate_fixed.$proc$rtl/eight_laws_gate_fixed.v:45$55'.
+Found and cleaned up 2 empty switches in `\eight_laws_gate_fixed.$proc$rtl/eight_laws_gate_fixed.v:37$54'.
+Removing empty process `eight_laws_gate_fixed.$proc$rtl/eight_laws_gate_fixed.v:37$54'.
+Cleaned up 29 empty switches.
+
+6.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module q9_parity_core.
+<suppressed ~9 debug messages>
+Optimizing module formal_properties.
+<suppressed ~11 debug messages>
+Optimizing module eight_laws_gate_fixed.
+<suppressed ~51 debug messages>
+Optimizing module quorum_anti_capture.
+<suppressed ~5 debug messages>
+
+7. Executing FLATTEN pass (flatten design).
+Deleting now unused module q9_parity_core.
+Deleting now unused module eight_laws_gate_fixed.
+Deleting now unused module quorum_anti_capture.
+<suppressed ~3 debug messages>
+
+8. Executing OPT pass (performing simple optimizations).
+
+8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module formal_properties.
+
+8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\formal_properties'.
+<suppressed ~114 debug messages>
+Removed a total of 38 cells.
+
+8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \formal_properties..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $flatten\u_q9.$ternary$rtl/q9_parity_core.v:60$139.
+    dead port 2/2 on $mux $flatten\u_q9.$ternary$rtl/q9_parity_core.v:60$139.
+    dead port 1/2 on $mux $flatten\u_q9.$ternary$rtl/q9_parity_core.v:61$143.
+    dead port 2/2 on $mux $flatten\u_q9.$ternary$rtl/q9_parity_core.v:61$143.
+    dead port 1/2 on $mux $flatten\u_q9.$ternary$rtl/q9_parity_core.v:65$159.
+    dead port 2/2 on $mux $flatten\u_q9.$ternary$rtl/q9_parity_core.v:65$159.
+    dead port 1/2 on $mux $flatten\u_q9.$ternary$rtl/q9_parity_core.v:62$147.
+    dead port 2/2 on $mux $flatten\u_q9.$ternary$rtl/q9_parity_core.v:62$147.
+    dead port 1/2 on $mux $flatten\u_q9.$ternary$rtl/q9_parity_core.v:66$163.
+    dead port 2/2 on $mux $flatten\u_q9.$ternary$rtl/q9_parity_core.v:66$163.
+    dead port 1/2 on $mux $flatten\u_q9.$ternary$rtl/q9_parity_core.v:64$155.
+    dead port 2/2 on $mux $flatten\u_q9.$ternary$rtl/q9_parity_core.v:64$155.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$633.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$636.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$639.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$642.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$645.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$648.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$651.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$654.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$657.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$660.
+    dead port 2/2 on $mux $flatten\u_gate.$procmux$663.
+    dead port 2/2 on $mux $flatten\u_gate.$procmux$666.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$669.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$674.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$677.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$680.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$683.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$686.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$689.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$692.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$695.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$698.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$701.
+    dead port 2/2 on $mux $flatten\u_gate.$procmux$704.
+    dead port 2/2 on $mux $flatten\u_gate.$procmux$707.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$710.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$716.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$719.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$722.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$725.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$728.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$731.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$734.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$737.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$740.
+    dead port 2/2 on $mux $flatten\u_gate.$procmux$743.
+    dead port 2/2 on $mux $flatten\u_gate.$procmux$746.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$749.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$755.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$758.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$761.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$764.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$767.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$770.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$773.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$776.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$779.
+    dead port 2/2 on $mux $flatten\u_gate.$procmux$782.
+    dead port 2/2 on $mux $flatten\u_gate.$procmux$785.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$788.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$794.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$797.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$800.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$803.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$806.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$809.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$812.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$815.
+    dead port 2/2 on $mux $flatten\u_gate.$procmux$818.
+    dead port 2/2 on $mux $flatten\u_gate.$procmux$821.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$824.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$830.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$833.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$836.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$839.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$842.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$845.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$848.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$851.
+    dead port 2/2 on $mux $flatten\u_gate.$procmux$854.
+    dead port 2/2 on $mux $flatten\u_gate.$procmux$857.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$860.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$866.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$869.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$872.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$875.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$878.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$881.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$884.
+    dead port 2/2 on $mux $flatten\u_gate.$procmux$887.
+    dead port 2/2 on $mux $flatten\u_gate.$procmux$890.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$893.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$899.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$902.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$905.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$908.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$911.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$914.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$917.
+    dead port 2/2 on $mux $flatten\u_gate.$procmux$920.
+    dead port 2/2 on $mux $flatten\u_gate.$procmux$923.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$926.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$932.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$935.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$938.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$941.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$944.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$947.
+    dead port 2/2 on $mux $flatten\u_gate.$procmux$950.
+    dead port 2/2 on $mux $flatten\u_gate.$procmux$953.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$956.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$962.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$965.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$968.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$971.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$974.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$977.
+    dead port 2/2 on $mux $flatten\u_gate.$procmux$980.
+    dead port 2/2 on $mux $flatten\u_gate.$procmux$983.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$986.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$992.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$995.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$998.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$1001.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$1004.
+    dead port 2/2 on $mux $flatten\u_gate.$procmux$1007.
+    dead port 2/2 on $mux $flatten\u_gate.$procmux$1010.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$1013.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$1019.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$1022.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$1025.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$1028.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$1031.
+    dead port 2/2 on $mux $flatten\u_gate.$procmux$1034.
+    dead port 2/2 on $mux $flatten\u_gate.$procmux$1037.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$1040.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$1046.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$1049.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$1052.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$1055.
+    dead port 2/2 on $mux $flatten\u_gate.$procmux$1058.
+    dead port 2/2 on $mux $flatten\u_gate.$procmux$1061.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$1064.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$1070.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$1073.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$1076.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$1079.
+    dead port 2/2 on $mux $flatten\u_gate.$procmux$1082.
+    dead port 2/2 on $mux $flatten\u_gate.$procmux$1085.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$1088.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$1094.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$1097.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$1100.
+    dead port 2/2 on $mux $flatten\u_gate.$procmux$1103.
+    dead port 2/2 on $mux $flatten\u_gate.$procmux$1106.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$1109.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$1115.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$1118.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$1121.
+    dead port 2/2 on $mux $flatten\u_gate.$procmux$1124.
+    dead port 2/2 on $mux $flatten\u_gate.$procmux$1127.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$1130.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$1136.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$1139.
+    dead port 2/2 on $mux $flatten\u_gate.$procmux$1142.
+    dead port 2/2 on $mux $flatten\u_gate.$procmux$1145.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$1148.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$1154.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$1157.
+    dead port 2/2 on $mux $flatten\u_gate.$procmux$1160.
+    dead port 2/2 on $mux $flatten\u_gate.$procmux$1163.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$1166.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$1172.
+    dead port 2/2 on $mux $flatten\u_gate.$procmux$1175.
+    dead port 2/2 on $mux $flatten\u_gate.$procmux$1178.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$1181.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$1187.
+    dead port 2/2 on $mux $flatten\u_gate.$procmux$1190.
+    dead port 2/2 on $mux $flatten\u_gate.$procmux$1193.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$1196.
+    dead port 2/2 on $mux $flatten\u_gate.$procmux$1202.
+    dead port 2/2 on $mux $flatten\u_gate.$procmux$1205.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$1208.
+    dead port 2/2 on $mux $flatten\u_gate.$procmux$1214.
+    dead port 2/2 on $mux $flatten\u_gate.$procmux$1217.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$1220.
+    dead port 2/2 on $mux $flatten\u_gate.$procmux$1226.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$1229.
+    dead port 2/2 on $mux $flatten\u_gate.$procmux$1235.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$1238.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$1244.
+    dead port 1/2 on $mux $flatten\u_gate.$procmux$1250.
+Removed 194 multiplexer ports.
+<suppressed ~77 debug messages>
+
+8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \formal_properties.
+Performed a total of 0 changes.
+
+8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\formal_properties'.
+<suppressed ~126 debug messages>
+Removed a total of 42 cells.
+
+8.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $flatten\u_gate.$procdff$1338 ($dff) from module formal_properties (D = $flatten\u_gate.$procmux$1259_Y, Q = \u_gate.final_denied_r, rval = 1'1).
+Adding EN signal on $auto$ff.cc:266:slice$1339 ($sdff) from module formal_properties (D = 1'0, Q = \u_gate.final_denied_r).
+
+8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \formal_properties..
+Removed 16 unused cells and 758 unused wires.
+<suppressed ~29 debug messages>
+
+8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module formal_properties.
+
+8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \formal_properties..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~55 debug messages>
+
+8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \formal_properties.
+Performed a total of 0 changes.
+
+8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\formal_properties'.
+Removed a total of 0 cells.
+
+8.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \formal_properties..
+
+8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module formal_properties.
+
+8.16. Finished OPT passes. (There is nothing left to do.)
+
+9. Executing SAT pass (solving SAT problems in the circuit).
+
+Setting up time step 1:
+Final constraint equation: { } = { }
+Imported 344 cells to SAT database.
+Import set-constraint from init attribute: $formal$formal/formal_properties.v:102$193_EN = 1'0
+Import set-constraint from init attribute: $formal$formal/formal_properties.v:104$194_EN = 1'0
+Import set-constraint from init attribute: $formal$formal/formal_properties.v:106$195_EN = 1'0
+Import set-constraint from init attribute: $formal$formal/formal_properties.v:110$198_EN = 1'0
+Import set-constraint from init attribute: $formal$formal/formal_properties.v:113$200_EN = 1'0
+Import set-constraint from init attribute: $formal$formal/formal_properties.v:116$201_EN = 1'0
+Import set-constraint from init attribute: $formal$formal/formal_properties.v:118$202_EN = 1'0
+Import set-constraint from init attribute: $formal$formal/formal_properties.v:75$176_EN = 1'0
+Import set-constraint from init attribute: $formal$formal/formal_properties.v:78$177_EN = 1'0
+Import set-constraint from init attribute: $formal$formal/formal_properties.v:80$178_EN = 1'0
+Import set-constraint from init attribute: $formal$formal/formal_properties.v:82$179_EN = 1'0
+Import set-constraint from init attribute: $formal$formal/formal_properties.v:84$180_EN = 1'0
+Import set-constraint from init attribute: $formal$formal/formal_properties.v:93$188_EN = 1'0
+Import set-constraint from init attribute: $formal$formal/formal_properties.v:99$192_EN = 1'0
+Import set-constraint from init attribute: \prev_clear_authorized = 1'0
+Import set-constraint from init attribute: \prev_final_denied = 1'0
+Import set-constraint from init attribute: \prev_trip = 1'0
+Import set-constraint from init attribute: \seen_cycle = 1'0
+Import set-constraint from init attribute: \u_gate.final_denied_r = 1'0
+Final init constraint equation: { $formal$formal/formal_properties.v:118$202_CHECK $formal$formal/formal_properties.v:116$201_CHECK $formal$formal/formal_properties.v:113$200_CHECK $formal$formal/formal_properties.v:112$199_CHECK $formal$formal/formal_properties.v:110$198_CHECK $formal$formal/formal_properties.v:109$197_CHECK $formal$formal/formal_properties.v:108$196_CHECK $formal$formal/formal_properties.v:106$195_CHECK $formal$formal/formal_properties.v:104$194_CHECK $formal$formal/formal_properties.v:102$193_CHECK $formal$formal/formal_properties.v:99$192_CHECK $formal$formal/formal_properties.v:98$191_CHECK $formal$formal/formal_properties.v:97$190_CHECK $formal$formal/formal_properties.v:96$189_CHECK $formal$formal/formal_properties.v:93$188_CHECK $formal$formal/formal_properties.v:92$187_CHECK $formal$formal/formal_properties.v:91$186_CHECK $formal$formal/formal_properties.v:90$185_CHECK $formal$formal/formal_properties.v:89$184_CHECK $formal$formal/formal_properties.v:88$183_CHECK $formal$formal/formal_properties.v:87$182_CHECK $formal$formal/formal_properties.v:86$181_CHECK $formal$formal/formal_properties.v:84$180_CHECK $formal$formal/formal_properties.v:82$179_CHECK $formal$formal/formal_properties.v:80$178_CHECK $formal$formal/formal_properties.v:78$177_CHECK $formal$formal/formal_properties.v:75$176_CHECK $formal$formal/formal_properties.v:74$175_CHECK $formal$formal/formal_properties.v:73$174_CHECK $formal$formal/formal_properties.v:72$173_CHECK $formal$formal/formal_properties.v:71$172_CHECK $formal$formal/formal_properties.v:70$171_CHECK $formal$formal/formal_properties.v:69$170_CHECK $formal$formal/formal_properties.v:68$169_CHECK $formal$formal/formal_properties.v:67$168_CHECK \u_gate.final_denied_r \seen_cycle \prev_trip \prev_final_denied \prev_clear_authorized $formal$formal/formal_properties.v:99$192_EN $formal$formal/formal_properties.v:93$188_EN $formal$formal/formal_properties.v:84$180_EN $formal$formal/formal_properties.v:82$179_EN $formal$formal/formal_properties.v:80$178_EN $formal$formal/formal_properties.v:78$177_EN $formal$formal/formal_properties.v:75$176_EN $formal$formal/formal_properties.v:118$202_EN $formal$formal/formal_properties.v:116$201_EN $formal$formal/formal_properties.v:113$200_EN $formal$formal/formal_properties.v:110$198_EN $formal$formal/formal_properties.v:106$195_EN $formal$formal/formal_properties.v:104$194_EN $formal$formal/formal_properties.v:102$193_EN } = 54'000000000000000000000000000000000000000000000000000000
+Import proof for assert: $formal$formal/formal_properties.v:102$193_CHECK when $formal$formal/formal_properties.v:102$193_EN.
+Import proof for assert: $formal$formal/formal_properties.v:104$194_CHECK when $formal$formal/formal_properties.v:104$194_EN.
+Import proof for assert: $formal$formal/formal_properties.v:106$195_CHECK when $formal$formal/formal_properties.v:106$195_EN.
+Import proof for assert: $formal$formal/formal_properties.v:108$196_CHECK when $formal$formal/formal_properties.v:110$198_EN.
+Import proof for assert: $formal$formal/formal_properties.v:109$197_CHECK when $formal$formal/formal_properties.v:110$198_EN.
+Import proof for assert: $formal$formal/formal_properties.v:110$198_CHECK when $formal$formal/formal_properties.v:110$198_EN.
+Import proof for assert: $formal$formal/formal_properties.v:112$199_CHECK when $formal$formal/formal_properties.v:113$200_EN.
+Import proof for assert: $formal$formal/formal_properties.v:113$200_CHECK when $formal$formal/formal_properties.v:113$200_EN.
+Import proof for assert: $formal$formal/formal_properties.v:116$201_CHECK when $formal$formal/formal_properties.v:116$201_EN.
+Import proof for assert: $formal$formal/formal_properties.v:118$202_CHECK when $formal$formal/formal_properties.v:118$202_EN.
+Import proof for assert: $formal$formal/formal_properties.v:67$168_CHECK when $formal$formal/formal_properties.v:75$176_EN.
+Import proof for assert: $formal$formal/formal_properties.v:68$169_CHECK when $formal$formal/formal_properties.v:75$176_EN.
+Import proof for assert: $formal$formal/formal_properties.v:69$170_CHECK when $formal$formal/formal_properties.v:75$176_EN.
+Import proof for assert: $formal$formal/formal_properties.v:70$171_CHECK when $formal$formal/formal_properties.v:75$176_EN.
+Import proof for assert: $formal$formal/formal_properties.v:71$172_CHECK when $formal$formal/formal_properties.v:75$176_EN.
+Import proof for assert: $formal$formal/formal_properties.v:72$173_CHECK when $formal$formal/formal_properties.v:75$176_EN.
+Import proof for assert: $formal$formal/formal_properties.v:73$174_CHECK when $formal$formal/formal_properties.v:75$176_EN.
+Import proof for assert: $formal$formal/formal_properties.v:74$175_CHECK when $formal$formal/formal_properties.v:75$176_EN.
+Import proof for assert: $formal$formal/formal_properties.v:75$176_CHECK when $formal$formal/formal_properties.v:75$176_EN.
+Import proof for assert: $formal$formal/formal_properties.v:78$177_CHECK when $formal$formal/formal_properties.v:78$177_EN.
+Import proof for assert: $formal$formal/formal_properties.v:80$178_CHECK when $formal$formal/formal_properties.v:80$178_EN.
+Import proof for assert: $formal$formal/formal_properties.v:82$179_CHECK when $formal$formal/formal_properties.v:82$179_EN.
+Import proof for assert: $formal$formal/formal_properties.v:84$180_CHECK when $formal$formal/formal_properties.v:84$180_EN.
+Import proof for assert: $formal$formal/formal_properties.v:86$181_CHECK when $formal$formal/formal_properties.v:93$188_EN.
+Import proof for assert: $formal$formal/formal_properties.v:87$182_CHECK when $formal$formal/formal_properties.v:93$188_EN.
+Import proof for assert: $formal$formal/formal_properties.v:88$183_CHECK when $formal$formal/formal_properties.v:93$188_EN.
+Import proof for assert: $formal$formal/formal_properties.v:89$184_CHECK when $formal$formal/formal_properties.v:93$188_EN.
+Import proof for assert: $formal$formal/formal_properties.v:90$185_CHECK when $formal$formal/formal_properties.v:93$188_EN.
+Import proof for assert: $formal$formal/formal_properties.v:91$186_CHECK when $formal$formal/formal_properties.v:93$188_EN.
+Import proof for assert: $formal$formal/formal_properties.v:92$187_CHECK when $formal$formal/formal_properties.v:93$188_EN.
+Import proof for assert: $formal$formal/formal_properties.v:93$188_CHECK when $formal$formal/formal_properties.v:93$188_EN.
+Import proof for assert: $formal$formal/formal_properties.v:96$189_CHECK when $formal$formal/formal_properties.v:99$192_EN.
+Import proof for assert: $formal$formal/formal_properties.v:97$190_CHECK when $formal$formal/formal_properties.v:99$192_EN.
+Import proof for assert: $formal$formal/formal_properties.v:98$191_CHECK when $formal$formal/formal_properties.v:99$192_EN.
+Import proof for assert: $formal$formal/formal_properties.v:99$192_CHECK when $formal$formal/formal_properties.v:99$192_EN.
+
+Setting up time step 2:
+Final constraint equation: { } = { }
+Imported 344 cells to SAT database.
+Import proof for assert: $formal$formal/formal_properties.v:102$193_CHECK when $formal$formal/formal_properties.v:102$193_EN.
+Import proof for assert: $formal$formal/formal_properties.v:104$194_CHECK when $formal$formal/formal_properties.v:104$194_EN.
+Import proof for assert: $formal$formal/formal_properties.v:106$195_CHECK when $formal$formal/formal_properties.v:106$195_EN.
+Import proof for assert: $formal$formal/formal_properties.v:108$196_CHECK when $formal$formal/formal_properties.v:110$198_EN.
+Import proof for assert: $formal$formal/formal_properties.v:109$197_CHECK when $formal$formal/formal_properties.v:110$198_EN.
+Import proof for assert: $formal$formal/formal_properties.v:110$198_CHECK when $formal$formal/formal_properties.v:110$198_EN.
+Import proof for assert: $formal$formal/formal_properties.v:112$199_CHECK when $formal$formal/formal_properties.v:113$200_EN.
+Import proof for assert: $formal$formal/formal_properties.v:113$200_CHECK when $formal$formal/formal_properties.v:113$200_EN.
+Import proof for assert: $formal$formal/formal_properties.v:116$201_CHECK when $formal$formal/formal_properties.v:116$201_EN.
+Import proof for assert: $formal$formal/formal_properties.v:118$202_CHECK when $formal$formal/formal_properties.v:118$202_EN.
+Import proof for assert: $formal$formal/formal_properties.v:67$168_CHECK when $formal$formal/formal_properties.v:75$176_EN.
+Import proof for assert: $formal$formal/formal_properties.v:68$169_CHECK when $formal$formal/formal_properties.v:75$176_EN.
+Import proof for assert: $formal$formal/formal_properties.v:69$170_CHECK when $formal$formal/formal_properties.v:75$176_EN.
+Import proof for assert: $formal$formal/formal_properties.v:70$171_CHECK when $formal$formal/formal_properties.v:75$176_EN.
+Import proof for assert: $formal$formal/formal_properties.v:71$172_CHECK when $formal$formal/formal_properties.v:75$176_EN.
+Import proof for assert: $formal$formal/formal_properties.v:72$173_CHECK when $formal$formal/formal_properties.v:75$176_EN.
+Import proof for assert: $formal$formal/formal_properties.v:73$174_CHECK when $formal$formal/formal_properties.v:75$176_EN.
+Import proof for assert: $formal$formal/formal_properties.v:74$175_CHECK when $formal$formal/formal_properties.v:75$176_EN.
+Import proof for assert: $formal$formal/formal_properties.v:75$176_CHECK when $formal$formal/formal_properties.v:75$176_EN.
+Import proof for assert: $formal$formal/formal_properties.v:78$177_CHECK when $formal$formal/formal_properties.v:78$177_EN.
+Import proof for assert: $formal$formal/formal_properties.v:80$178_CHECK when $formal$formal/formal_properties.v:80$178_EN.
+Import proof for assert: $formal$formal/formal_properties.v:82$179_CHECK when $formal$formal/formal_properties.v:82$179_EN.
+Import proof for assert: $formal$formal/formal_properties.v:84$180_CHECK when $formal$formal/formal_properties.v:84$180_EN.
+Import proof for assert: $formal$formal/formal_properties.v:86$181_CHECK when $formal$formal/formal_properties.v:93$188_EN.
+Import proof for assert: $formal$formal/formal_properties.v:87$182_CHECK when $formal$formal/formal_properties.v:93$188_EN.
+Import proof for assert: $formal$formal/formal_properties.v:88$183_CHECK when $formal$formal/formal_properties.v:93$188_EN.
+Import proof for assert: $formal$formal/formal_properties.v:89$184_CHECK when $formal$formal/formal_properties.v:93$188_EN.
+Import proof for assert: $formal$formal/formal_properties.v:90$185_CHECK when $formal$formal/formal_properties.v:93$188_EN.
+Import proof for assert: $formal$formal/formal_properties.v:91$186_CHECK when $formal$formal/formal_properties.v:93$188_EN.
+Import proof for assert: $formal$formal/formal_properties.v:92$187_CHECK when $formal$formal/formal_properties.v:93$188_EN.
+Import proof for assert: $formal$formal/formal_properties.v:93$188_CHECK when $formal$formal/formal_properties.v:93$188_EN.
+Import proof for assert: $formal$formal/formal_properties.v:96$189_CHECK when $formal$formal/formal_properties.v:99$192_EN.
+Import proof for assert: $formal$formal/formal_properties.v:97$190_CHECK when $formal$formal/formal_properties.v:99$192_EN.
+Import proof for assert: $formal$formal/formal_properties.v:98$191_CHECK when $formal$formal/formal_properties.v:99$192_EN.
+Import proof for assert: $formal$formal/formal_properties.v:99$192_CHECK when $formal$formal/formal_properties.v:99$192_EN.
+
+Setting up time step 3:
+Final constraint equation: { } = { }
+Imported 344 cells to SAT database.
+Import proof for assert: $formal$formal/formal_properties.v:102$193_CHECK when $formal$formal/formal_properties.v:102$193_EN.
+Import proof for assert: $formal$formal/formal_properties.v:104$194_CHECK when $formal$formal/formal_properties.v:104$194_EN.
+Import proof for assert: $formal$formal/formal_properties.v:106$195_CHECK when $formal$formal/formal_properties.v:106$195_EN.
+Import proof for assert: $formal$formal/formal_properties.v:108$196_CHECK when $formal$formal/formal_properties.v:110$198_EN.
+Import proof for assert: $formal$formal/formal_properties.v:109$197_CHECK when $formal$formal/formal_properties.v:110$198_EN.
+Import proof for assert: $formal$formal/formal_properties.v:110$198_CHECK when $formal$formal/formal_properties.v:110$198_EN.
+Import proof for assert: $formal$formal/formal_properties.v:112$199_CHECK when $formal$formal/formal_properties.v:113$200_EN.
+Import proof for assert: $formal$formal/formal_properties.v:113$200_CHECK when $formal$formal/formal_properties.v:113$200_EN.
+Import proof for assert: $formal$formal/formal_properties.v:116$201_CHECK when $formal$formal/formal_properties.v:116$201_EN.
+Import proof for assert: $formal$formal/formal_properties.v:118$202_CHECK when $formal$formal/formal_properties.v:118$202_EN.
+Import proof for assert: $formal$formal/formal_properties.v:67$168_CHECK when $formal$formal/formal_properties.v:75$176_EN.
+Import proof for assert: $formal$formal/formal_properties.v:68$169_CHECK when $formal$formal/formal_properties.v:75$176_EN.
+Import proof for assert: $formal$formal/formal_properties.v:69$170_CHECK when $formal$formal/formal_properties.v:75$176_EN.
+Import proof for assert: $formal$formal/formal_properties.v:70$171_CHECK when $formal$formal/formal_properties.v:75$176_EN.
+Import proof for assert: $formal$formal/formal_properties.v:71$172_CHECK when $formal$formal/formal_properties.v:75$176_EN.
+Import proof for assert: $formal$formal/formal_properties.v:72$173_CHECK when $formal$formal/formal_properties.v:75$176_EN.
+Import proof for assert: $formal$formal/formal_properties.v:73$174_CHECK when $formal$formal/formal_properties.v:75$176_EN.
+Import proof for assert: $formal$formal/formal_properties.v:74$175_CHECK when $formal$formal/formal_properties.v:75$176_EN.
+Import proof for assert: $formal$formal/formal_properties.v:75$176_CHECK when $formal$formal/formal_properties.v:75$176_EN.
+Import proof for assert: $formal$formal/formal_properties.v:78$177_CHECK when $formal$formal/formal_properties.v:78$177_EN.
+Import proof for assert: $formal$formal/formal_properties.v:80$178_CHECK when $formal$formal/formal_properties.v:80$178_EN.
+Import proof for assert: $formal$formal/formal_properties.v:82$179_CHECK when $formal$formal/formal_properties.v:82$179_EN.
+Import proof for assert: $formal$formal/formal_properties.v:84$180_CHECK when $formal$formal/formal_properties.v:84$180_EN.
+Import proof for assert: $formal$formal/formal_properties.v:86$181_CHECK when $formal$formal/formal_properties.v:93$188_EN.
+Import proof for assert: $formal$formal/formal_properties.v:87$182_CHECK when $formal$formal/formal_properties.v:93$188_EN.
+Import proof for assert: $formal$formal/formal_properties.v:88$183_CHECK when $formal$formal/formal_properties.v:93$188_EN.
+Import proof for assert: $formal$formal/formal_properties.v:89$184_CHECK when $formal$formal/formal_properties.v:93$188_EN.
+Import proof for assert: $formal$formal/formal_properties.v:90$185_CHECK when $formal$formal/formal_properties.v:93$188_EN.
+Import proof for assert: $formal$formal/formal_properties.v:91$186_CHECK when $formal$formal/formal_properties.v:93$188_EN.
+Import proof for assert: $formal$formal/formal_properties.v:92$187_CHECK when $formal$formal/formal_properties.v:93$188_EN.
+Import proof for assert: $formal$formal/formal_properties.v:93$188_CHECK when $formal$formal/formal_properties.v:93$188_EN.
+Import proof for assert: $formal$formal/formal_properties.v:96$189_CHECK when $formal$formal/formal_properties.v:99$192_EN.
+Import proof for assert: $formal$formal/formal_properties.v:97$190_CHECK when $formal$formal/formal_properties.v:99$192_EN.
+Import proof for assert: $formal$formal/formal_properties.v:98$191_CHECK when $formal$formal/formal_properties.v:99$192_EN.
+Import proof for assert: $formal$formal/formal_properties.v:99$192_CHECK when $formal$formal/formal_properties.v:99$192_EN.
+
+Setting up time step 4:
+Final constraint equation: { } = { }
+Imported 344 cells to SAT database.
+Import proof for assert: $formal$formal/formal_properties.v:102$193_CHECK when $formal$formal/formal_properties.v:102$193_EN.
+Import proof for assert: $formal$formal/formal_properties.v:104$194_CHECK when $formal$formal/formal_properties.v:104$194_EN.
+Import proof for assert: $formal$formal/formal_properties.v:106$195_CHECK when $formal$formal/formal_properties.v:106$195_EN.
+Import proof for assert: $formal$formal/formal_properties.v:108$196_CHECK when $formal$formal/formal_properties.v:110$198_EN.
+Import proof for assert: $formal$formal/formal_properties.v:109$197_CHECK when $formal$formal/formal_properties.v:110$198_EN.
+Import proof for assert: $formal$formal/formal_properties.v:110$198_CHECK when $formal$formal/formal_properties.v:110$198_EN.
+Import proof for assert: $formal$formal/formal_properties.v:112$199_CHECK when $formal$formal/formal_properties.v:113$200_EN.
+Import proof for assert: $formal$formal/formal_properties.v:113$200_CHECK when $formal$formal/formal_properties.v:113$200_EN.
+Import proof for assert: $formal$formal/formal_properties.v:116$201_CHECK when $formal$formal/formal_properties.v:116$201_EN.
+Import proof for assert: $formal$formal/formal_properties.v:118$202_CHECK when $formal$formal/formal_properties.v:118$202_EN.
+Import proof for assert: $formal$formal/formal_properties.v:67$168_CHECK when $formal$formal/formal_properties.v:75$176_EN.
+Import proof for assert: $formal$formal/formal_properties.v:68$169_CHECK when $formal$formal/formal_properties.v:75$176_EN.
+Import proof for assert: $formal$formal/formal_properties.v:69$170_CHECK when $formal$formal/formal_properties.v:75$176_EN.
+Import proof for assert: $formal$formal/formal_properties.v:70$171_CHECK when $formal$formal/formal_properties.v:75$176_EN.
+Import proof for assert: $formal$formal/formal_properties.v:71$172_CHECK when $formal$formal/formal_properties.v:75$176_EN.
+Import proof for assert: $formal$formal/formal_properties.v:72$173_CHECK when $formal$formal/formal_properties.v:75$176_EN.
+Import proof for assert: $formal$formal/formal_properties.v:73$174_CHECK when $formal$formal/formal_properties.v:75$176_EN.
+Import proof for assert: $formal$formal/formal_properties.v:74$175_CHECK when $formal$formal/formal_properties.v:75$176_EN.
+Import proof for assert: $formal$formal/formal_properties.v:75$176_CHECK when $formal$formal/formal_properties.v:75$176_EN.
+Import proof for assert: $formal$formal/formal_properties.v:78$177_CHECK when $formal$formal/formal_properties.v:78$177_EN.
+Import proof for assert: $formal$formal/formal_properties.v:80$178_CHECK when $formal$formal/formal_properties.v:80$178_EN.
+Import proof for assert: $formal$formal/formal_properties.v:82$179_CHECK when $formal$formal/formal_properties.v:82$179_EN.
+Import proof for assert: $formal$formal/formal_properties.v:84$180_CHECK when $formal$formal/formal_properties.v:84$180_EN.
+Import proof for assert: $formal$formal/formal_properties.v:86$181_CHECK when $formal$formal/formal_properties.v:93$188_EN.
+Import proof for assert: $formal$formal/formal_properties.v:87$182_CHECK when $formal$formal/formal_properties.v:93$188_EN.
+Import proof for assert: $formal$formal/formal_properties.v:88$183_CHECK when $formal$formal/formal_properties.v:93$188_EN.
+Import proof for assert: $formal$formal/formal_properties.v:89$184_CHECK when $formal$formal/formal_properties.v:93$188_EN.
+Import proof for assert: $formal$formal/formal_properties.v:90$185_CHECK when $formal$formal/formal_properties.v:93$188_EN.
+Import proof for assert: $formal$formal/formal_properties.v:91$186_CHECK when $formal$formal/formal_properties.v:93$188_EN.
+Import proof for assert: $formal$formal/formal_properties.v:92$187_CHECK when $formal$formal/formal_properties.v:93$188_EN.
+Import proof for assert: $formal$formal/formal_properties.v:93$188_CHECK when $formal$formal/formal_properties.v:93$188_EN.
+Import proof for assert: $formal$formal/formal_properties.v:96$189_CHECK when $formal$formal/formal_properties.v:99$192_EN.
+Import proof for assert: $formal$formal/formal_properties.v:97$190_CHECK when $formal$formal/formal_properties.v:99$192_EN.
+Import proof for assert: $formal$formal/formal_properties.v:98$191_CHECK when $formal$formal/formal_properties.v:99$192_EN.
+Import proof for assert: $formal$formal/formal_properties.v:99$192_CHECK when $formal$formal/formal_properties.v:99$192_EN.
+
+Setting up time step 5:
+Final constraint equation: { } = { }
+Imported 344 cells to SAT database.
+Import proof for assert: $formal$formal/formal_properties.v:102$193_CHECK when $formal$formal/formal_properties.v:102$193_EN.
+Import proof for assert: $formal$formal/formal_properties.v:104$194_CHECK when $formal$formal/formal_properties.v:104$194_EN.
+Import proof for assert: $formal$formal/formal_properties.v:106$195_CHECK when $formal$formal/formal_properties.v:106$195_EN.
+Import proof for assert: $formal$formal/formal_properties.v:108$196_CHECK when $formal$formal/formal_properties.v:110$198_EN.
+Import proof for assert: $formal$formal/formal_properties.v:109$197_CHECK when $formal$formal/formal_properties.v:110$198_EN.
+Import proof for assert: $formal$formal/formal_properties.v:110$198_CHECK when $formal$formal/formal_properties.v:110$198_EN.
+Import proof for assert: $formal$formal/formal_properties.v:112$199_CHECK when $formal$formal/formal_properties.v:113$200_EN.
+Import proof for assert: $formal$formal/formal_properties.v:113$200_CHECK when $formal$formal/formal_properties.v:113$200_EN.
+Import proof for assert: $formal$formal/formal_properties.v:116$201_CHECK when $formal$formal/formal_properties.v:116$201_EN.
+Import proof for assert: $formal$formal/formal_properties.v:118$202_CHECK when $formal$formal/formal_properties.v:118$202_EN.
+Import proof for assert: $formal$formal/formal_properties.v:67$168_CHECK when $formal$formal/formal_properties.v:75$176_EN.
+Import proof for assert: $formal$formal/formal_properties.v:68$169_CHECK when $formal$formal/formal_properties.v:75$176_EN.
+Import proof for assert: $formal$formal/formal_properties.v:69$170_CHECK when $formal$formal/formal_properties.v:75$176_EN.
+Import proof for assert: $formal$formal/formal_properties.v:70$171_CHECK when $formal$formal/formal_properties.v:75$176_EN.
+Import proof for assert: $formal$formal/formal_properties.v:71$172_CHECK when $formal$formal/formal_properties.v:75$176_EN.
+Import proof for assert: $formal$formal/formal_properties.v:72$173_CHECK when $formal$formal/formal_properties.v:75$176_EN.
+Import proof for assert: $formal$formal/formal_properties.v:73$174_CHECK when $formal$formal/formal_properties.v:75$176_EN.
+Import proof for assert: $formal$formal/formal_properties.v:74$175_CHECK when $formal$formal/formal_properties.v:75$176_EN.
+Import proof for assert: $formal$formal/formal_properties.v:75$176_CHECK when $formal$formal/formal_properties.v:75$176_EN.
+Import proof for assert: $formal$formal/formal_properties.v:78$177_CHECK when $formal$formal/formal_properties.v:78$177_EN.
+Import proof for assert: $formal$formal/formal_properties.v:80$178_CHECK when $formal$formal/formal_properties.v:80$178_EN.
+Import proof for assert: $formal$formal/formal_properties.v:82$179_CHECK when $formal$formal/formal_properties.v:82$179_EN.
+Import proof for assert: $formal$formal/formal_properties.v:84$180_CHECK when $formal$formal/formal_properties.v:84$180_EN.
+Import proof for assert: $formal$formal/formal_properties.v:86$181_CHECK when $formal$formal/formal_properties.v:93$188_EN.
+Import proof for assert: $formal$formal/formal_properties.v:87$182_CHECK when $formal$formal/formal_properties.v:93$188_EN.
+Import proof for assert: $formal$formal/formal_properties.v:88$183_CHECK when $formal$formal/formal_properties.v:93$188_EN.
+Import proof for assert: $formal$formal/formal_properties.v:89$184_CHECK when $formal$formal/formal_properties.v:93$188_EN.
+Import proof for assert: $formal$formal/formal_properties.v:90$185_CHECK when $formal$formal/formal_properties.v:93$188_EN.
+Import proof for assert: $formal$formal/formal_properties.v:91$186_CHECK when $formal$formal/formal_properties.v:93$188_EN.
+Import proof for assert: $formal$formal/formal_properties.v:92$187_CHECK when $formal$formal/formal_properties.v:93$188_EN.
+Import proof for assert: $formal$formal/formal_properties.v:93$188_CHECK when $formal$formal/formal_properties.v:93$188_EN.
+Import proof for assert: $formal$formal/formal_properties.v:96$189_CHECK when $formal$formal/formal_properties.v:99$192_EN.
+Import proof for assert: $formal$formal/formal_properties.v:97$190_CHECK when $formal$formal/formal_properties.v:99$192_EN.
+Import proof for assert: $formal$formal/formal_properties.v:98$191_CHECK when $formal$formal/formal_properties.v:99$192_EN.
+Import proof for assert: $formal$formal/formal_properties.v:99$192_CHECK when $formal$formal/formal_properties.v:99$192_EN.
+
+Setting up time step 6:
+Final constraint equation: { } = { }
+Imported 344 cells to SAT database.
+Import proof for assert: $formal$formal/formal_properties.v:102$193_CHECK when $formal$formal/formal_properties.v:102$193_EN.
+Import proof for assert: $formal$formal/formal_properties.v:104$194_CHECK when $formal$formal/formal_properties.v:104$194_EN.
+Import proof for assert: $formal$formal/formal_properties.v:106$195_CHECK when $formal$formal/formal_properties.v:106$195_EN.
+Import proof for assert: $formal$formal/formal_properties.v:108$196_CHECK when $formal$formal/formal_properties.v:110$198_EN.
+Import proof for assert: $formal$formal/formal_properties.v:109$197_CHECK when $formal$formal/formal_properties.v:110$198_EN.
+Import proof for assert: $formal$formal/formal_properties.v:110$198_CHECK when $formal$formal/formal_properties.v:110$198_EN.
+Import proof for assert: $formal$formal/formal_properties.v:112$199_CHECK when $formal$formal/formal_properties.v:113$200_EN.
+Import proof for assert: $formal$formal/formal_properties.v:113$200_CHECK when $formal$formal/formal_properties.v:113$200_EN.
+Import proof for assert: $formal$formal/formal_properties.v:116$201_CHECK when $formal$formal/formal_properties.v:116$201_EN.
+Import proof for assert: $formal$formal/formal_properties.v:118$202_CHECK when $formal$formal/formal_properties.v:118$202_EN.
+Import proof for assert: $formal$formal/formal_properties.v:67$168_CHECK when $formal$formal/formal_properties.v:75$176_EN.
+Import proof for assert: $formal$formal/formal_properties.v:68$169_CHECK when $formal$formal/formal_properties.v:75$176_EN.
+Import proof for assert: $formal$formal/formal_properties.v:69$170_CHECK when $formal$formal/formal_properties.v:75$176_EN.
+Import proof for assert: $formal$formal/formal_properties.v:70$171_CHECK when $formal$formal/formal_properties.v:75$176_EN.
+Import proof for assert: $formal$formal/formal_properties.v:71$172_CHECK when $formal$formal/formal_properties.v:75$176_EN.
+Import proof for assert: $formal$formal/formal_properties.v:72$173_CHECK when $formal$formal/formal_properties.v:75$176_EN.
+Import proof for assert: $formal$formal/formal_properties.v:73$174_CHECK when $formal$formal/formal_properties.v:75$176_EN.
+Import proof for assert: $formal$formal/formal_properties.v:74$175_CHECK when $formal$formal/formal_properties.v:75$176_EN.
+Import proof for assert: $formal$formal/formal_properties.v:75$176_CHECK when $formal$formal/formal_properties.v:75$176_EN.
+Import proof for assert: $formal$formal/formal_properties.v:78$177_CHECK when $formal$formal/formal_properties.v:78$177_EN.
+Import proof for assert: $formal$formal/formal_properties.v:80$178_CHECK when $formal$formal/formal_properties.v:80$178_EN.
+Import proof for assert: $formal$formal/formal_properties.v:82$179_CHECK when $formal$formal/formal_properties.v:82$179_EN.
+Import proof for assert: $formal$formal/formal_properties.v:84$180_CHECK when $formal$formal/formal_properties.v:84$180_EN.
+Import proof for assert: $formal$formal/formal_properties.v:86$181_CHECK when $formal$formal/formal_properties.v:93$188_EN.
+Import proof for assert: $formal$formal/formal_properties.v:87$182_CHECK when $formal$formal/formal_properties.v:93$188_EN.
+Import proof for assert: $formal$formal/formal_properties.v:88$183_CHECK when $formal$formal/formal_properties.v:93$188_EN.
+Import proof for assert: $formal$formal/formal_properties.v:89$184_CHECK when $formal$formal/formal_properties.v:93$188_EN.
+Import proof for assert: $formal$formal/formal_properties.v:90$185_CHECK when $formal$formal/formal_properties.v:93$188_EN.
+Import proof for assert: $formal$formal/formal_properties.v:91$186_CHECK when $formal$formal/formal_properties.v:93$188_EN.
+Import proof for assert: $formal$formal/formal_properties.v:92$187_CHECK when $formal$formal/formal_properties.v:93$188_EN.
+Import proof for assert: $formal$formal/formal_properties.v:93$188_CHECK when $formal$formal/formal_properties.v:93$188_EN.
+Import proof for assert: $formal$formal/formal_properties.v:96$189_CHECK when $formal$formal/formal_properties.v:99$192_EN.
+Import proof for assert: $formal$formal/formal_properties.v:97$190_CHECK when $formal$formal/formal_properties.v:99$192_EN.
+Import proof for assert: $formal$formal/formal_properties.v:98$191_CHECK when $formal$formal/formal_properties.v:99$192_EN.
+Import proof for assert: $formal$formal/formal_properties.v:99$192_CHECK when $formal$formal/formal_properties.v:99$192_EN.
+
+Solving problem with 150910 variables and 425719 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+End of script. Logfile hash: 00836f814d, CPU: user 11.26s system 0.40s, MEM: 174.55 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 97% 1x sat (11 sec), 0% 4x opt_expr (0 sec), ...

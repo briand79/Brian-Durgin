@@ -1,0 +1,405 @@
+{
+  "suite": "rank5_stm32",
+  "host_simulated": true,
+  "sanitizers": [
+    "address",
+    "undefined"
+  ],
+  "total": 56,
+  "passed": 56,
+  "failed": 0,
+  "tests": [
+    {
+      "index": 0,
+      "name": "test_sha256_empty",
+      "passed": true,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "index": 1,
+      "name": "test_sha256_abc",
+      "passed": true,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "index": 2,
+      "name": "test_sha256_streaming",
+      "passed": true,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "index": 3,
+      "name": "test_crc32_known",
+      "passed": true,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "index": 4,
+      "name": "test_zeroize_verify",
+      "passed": true,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "index": 5,
+      "name": "test_zeroize_invalid",
+      "passed": true,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "index": 6,
+      "name": "test_watchdog_kick_in_window",
+      "passed": true,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "index": 7,
+      "name": "test_watchdog_early_fault",
+      "passed": true,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "index": 8,
+      "name": "test_watchdog_late_kick_fault",
+      "passed": true,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "index": 9,
+      "name": "test_watchdog_check_timeout",
+      "passed": true,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "index": 10,
+      "name": "test_watchdog_invalid_window",
+      "passed": true,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "index": 11,
+      "name": "test_watchdog_unarmed",
+      "passed": true,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "index": 12,
+      "name": "test_laws_clean",
+      "passed": true,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "index": 13,
+      "name": "test_laws_harm_denied",
+      "passed": true,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "index": 14,
+      "name": "test_laws_unsigned_denied",
+      "passed": true,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "index": 15,
+      "name": "test_laws_unknown_flag",
+      "passed": true,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "index": 16,
+      "name": "test_uart_roundtrip",
+      "passed": true,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "index": 17,
+      "name": "test_uart_overflow",
+      "passed": true,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "index": 18,
+      "name": "test_gpio_set_get",
+      "passed": true,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "index": 19,
+      "name": "test_gpio_invalid_pin",
+      "passed": true,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "index": 20,
+      "name": "test_flash_nor_rules",
+      "passed": true,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "index": 21,
+      "name": "test_flash_write_fault",
+      "passed": true,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "index": 22,
+      "name": "test_flash_bounds",
+      "passed": true,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "index": 23,
+      "name": "test_se050_fingerprint_ok",
+      "passed": true,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "index": 24,
+      "name": "test_se050_wrong_key",
+      "passed": true,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "index": 25,
+      "name": "test_se050_absent",
+      "passed": true,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "index": 26,
+      "name": "test_nitrokey_approvals_count",
+      "passed": true,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "index": 27,
+      "name": "test_nitrokey_duplicate_denied",
+      "passed": true,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "index": 28,
+      "name": "test_nitrokey_absent_and_clear",
+      "passed": true,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "index": 29,
+      "name": "test_storage_put_get",
+      "passed": true,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "index": 30,
+      "name": "test_storage_erase_zeroized",
+      "passed": true,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "index": 31,
+      "name": "test_storage_zeroize_all",
+      "passed": true,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "index": 32,
+      "name": "test_bootloader_select_confirmed",
+      "passed": true,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "index": 33,
+      "name": "test_bootloader_pending_confirm",
+      "passed": true,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "index": 34,
+      "name": "test_bootloader_rollback_boot_count",
+      "passed": true,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "index": 35,
+      "name": "test_bootloader_slot_corruption_fallback",
+      "passed": true,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "index": 36,
+      "name": "test_bootloader_metadata_corruption",
+      "passed": true,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "index": 37,
+      "name": "test_bootloader_no_bootable_slot",
+      "passed": true,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "index": 38,
+      "name": "test_bootloader_anti_rollback_install",
+      "passed": true,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "index": 39,
+      "name": "test_mldsa87_direct_verify",
+      "passed": true,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "index": 40,
+      "name": "test_update_valid_apply",
+      "passed": true,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "index": 41,
+      "name": "test_update_bad_hash",
+      "passed": true,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "index": 42,
+      "name": "test_update_unsigned",
+      "passed": true,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "index": 43,
+      "name": "test_update_tampered_signature",
+      "passed": true,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "index": 44,
+      "name": "test_update_no_public_key_fail_closed",
+      "passed": true,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "index": 45,
+      "name": "test_update_quorum_below_seven",
+      "passed": true,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "index": 46,
+      "name": "test_update_tests_not_passed",
+      "passed": true,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "index": 47,
+      "name": "test_update_anti_rollback_version",
+      "passed": true,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "index": 48,
+      "name": "test_update_apply_before_ready",
+      "passed": true,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "index": 49,
+      "name": "test_update_quorum_from_nitrokey",
+      "passed": true,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "index": 50,
+      "name": "test_main_loop_running_action",
+      "passed": true,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "index": 51,
+      "name": "test_main_loop_law_denied",
+      "passed": true,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "index": 52,
+      "name": "test_main_loop_watchdog_timeout_fault",
+      "passed": true,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "index": 53,
+      "name": "test_main_loop_zeroize_event",
+      "passed": true,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "index": 54,
+      "name": "test_main_loop_invalid_transition",
+      "passed": true,
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "index": 55,
+      "name": "test_main_loop_update_pending_flow",
+      "passed": true,
+      "exit_code": 0,
+      "stderr": ""
+    }
+  ]
+}
