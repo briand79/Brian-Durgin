@@ -19,6 +19,8 @@ def wrap(n):
     return n % 256
 
 def band(act):
+    if not isinstance(act, int) or isinstance(act, bool):
+        raise ValueError("act outside 0..256")
     if 1 <= act <= 15:
         return "Command"
     if 16 <= act <= 95:
@@ -31,7 +33,11 @@ def band(act):
         return "Protection"
     if 246 <= act <= 255:
         return "Science"
-    return "Sol" if act == 0 else "Zero"
+    if act == 0:
+        return "Sol"
+    if act == ZERO:
+        return "Zero"
+    raise ValueError("act outside 0..256")
 
 def subsidy_btc(block_height):
     era = block_height // BTC_HALVING_INTERVAL
@@ -51,7 +57,10 @@ def issued_btc(block_height):
     return min(total, BTC_SUPPLY_CAP)
 
 def i16(q):
-    return 1.0 - math.sqrt(max(0.0, (16.0 * sum(x * x for x in q) - 1.0) / 15.0))
+    values = list(q)
+    if not values or any(not isinstance(x, (int, float)) or isinstance(x, bool) or not math.isfinite(x) for x in values):
+        raise ValueError("finite amplitudes required")
+    return 1.0 - math.sqrt(max(0.0, (16.0 * sum(x * x for x in values) - 1.0) / 15.0))
 
 def q9_score(candidates):
     q = [1.0 / 3.0] * 9
@@ -71,10 +80,14 @@ def eight_laws(order):
     return all(checks), checks
 
 def envelope(act, payload):
+    try:
+        band_name = band(act)
+    except ValueError:
+        band_name = "HOLD"
     body = json.dumps(payload, sort_keys=True).encode()
     return {
         "act": act,
-        "band": band(act),
+        "band": band_name,
         "udp_port": UDP_PORT,
         "signature": "ML-DSA-87 USER_SUPPLY",
         "encryption": "AES-256-GCM",
@@ -106,5 +119,3 @@ def decide(order, quorum_votes):
         "simulation_only": True,
     }
 
-if __name__ == "__main__":
-    print(json.dumps(decide({"act": 255, "signed": True}, 7), indent=2))
