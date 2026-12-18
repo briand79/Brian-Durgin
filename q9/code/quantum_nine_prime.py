@@ -37,8 +37,22 @@ def h9(q):
     mean = sum(q) / STATES
     return [2.0 * mean - x for x in q]
 
-def q9_coupling(psi, rs, r_omega, g_dot_dphi, dt, dphi):
-    return KAPPA9 * psi * math.exp(-rs / r_omega) * g_dot_dphi * OMEGA + GAMMA * math.exp(-dt / TAU) * math.cos(dphi)
+def q9_coupling(psi, rs, r_omega, g_dot_dphi, dt, dphi, tau=TAU):
+    vals = [psi, rs, r_omega, g_dot_dphi, dt, dphi, tau]
+    if any(not isinstance(v, (int, float)) or isinstance(v, bool) or not math.isfinite(v) for v in vals):
+        raise ValueError("finite coupling inputs required")
+    if r_omega <= 0 or tau <= 0 or rs < 0 or dt < 0:
+        raise ValueError("coupling out of range hold")
+    value = KAPPA9 * psi * math.exp(-rs / r_omega) * g_dot_dphi * OMEGA + GAMMA * math.exp(-dt / tau) * math.cos(dphi)
+    if not math.isfinite(value):
+        raise ValueError("coupling non-finite hold")
+    return value
+
+def q9_probability(psi, rs, r_omega, g_dot_dphi, dt, dphi, tau=TAU):
+    value = q9_coupling(psi, rs, r_omega, g_dot_dphi, dt, dphi, tau)
+    if value < 0.0 or value > 1.0:
+        raise ValueError("coupling outside probability range hold")
+    return value
 
 def advisory(q):
     q = normalize(_nine(q))
