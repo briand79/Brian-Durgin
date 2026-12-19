@@ -1,0 +1,115 @@
+{
+  "all_passed": true,
+  "compare_report": {
+    "allow_new_artifacts": false,
+    "allow_removed_artifacts": false,
+    "baseline": "/home/hatch/workspace/your_files/OMEGA_SEQUENCE_2026-12-19/omega_reports/report_baseline.json",
+    "changed_artifacts": [],
+    "errors": [],
+    "exit_code_on_drift": 42,
+    "left_steps": [
+      [
+        "verify_manifest",
+        true
+      ]
+    ],
+    "new_artifacts": [],
+    "passed": true,
+    "removed_artifacts": [],
+    "require_unchanged": true,
+    "right_steps": [
+      [
+        "verify_manifest",
+        true
+      ]
+    ],
+    "unchanged_artifacts": [
+      "ADDENDUM_LOCKED_RULINGS_2026-12-19.md",
+      "check_timing.py",
+      "constraints/ulx3s_v20.lpf",
+      "omega_nftables.nft",
+      "rtl/sol_lattice_255_top.v",
+      "rtl/u9_bridge.v",
+      "tb/tb_u9_bridge.v",
+      "verify_omega_drift.py"
+    ]
+  },
+  "deletions": 0,
+  "flash_attempted": false,
+  "manifest": [
+    {
+      "bytes": 1254,
+      "path": "omega_nftables.nft",
+      "sha256": "b079fa46d036c10dfcb3cd7fddfa5390fd4de4068226ea8b7d274f85f6c3c115"
+    },
+    {
+      "bytes": 1663,
+      "path": "ADDENDUM_LOCKED_RULINGS_2026-12-19.md",
+      "sha256": "15938fcf8f34e3f065fe5e0f9d4c16e5225c41a79efbbe048bbf22290c92c220"
+    },
+    {
+      "bytes": 2570,
+      "path": "verify_omega_drift.py",
+      "sha256": "f85e2fe035c6a8356a1368ed8e30e4a3896ce673cda716b2d4d62642fbb43772"
+    },
+    {
+      "bytes": 562,
+      "path": "check_timing.py",
+      "sha256": "8e711d31652a03633d7e8a6a2a950957aafb1c997871bbde623631d6c6e424e7"
+    },
+    {
+      "bytes": 2163,
+      "path": "rtl/sol_lattice_255_top.v",
+      "sha256": "5194bee5ef3d9b850da011803c15fea2d09cfd5194582b4df1b0cdfe64888901"
+    },
+    {
+      "bytes": 12388,
+      "path": "rtl/u9_bridge.v",
+      "sha256": "98501393b6487ea99309c5e301360c19245af88341aac607c3f4568d3e71c77f"
+    },
+    {
+      "bytes": 9979,
+      "path": "tb/tb_u9_bridge.v",
+      "sha256": "d75ad36874f6a5b499430fd07cea0c541b5383e73de810c17b494ed6ee066961"
+    },
+    {
+      "bytes": 4025,
+      "path": "constraints/ulx3s_v20.lpf",
+      "sha256": "2cd95818750691f5ace92ba13c3901356bcc3b38c8501ffdfc81da0404b0a4e9"
+    }
+  ],
+  "missing_inputs": [],
+  "out_dir": "/home/hatch/workspace/your_files/OMEGA_SEQUENCE_2026-12-19/omega_stage",
+  "pin_holes": [],
+  "record": {
+    "envelope_udp_port": 50255,
+    "ethernet_boundary": "OPTION_A_HOST_ONLY",
+    "flash": "REFUSED_DRY_RUN_ONLY",
+    "fpga_target_mhz": 25,
+    "keys": "USER_SUPPLY",
+    "mb1364_gate": "ACTIVE_BEFORE_QUOTES_AND_FLASH",
+    "mode": "paper_simulation_only",
+    "quorum": "7-of-11",
+    "soc2_compliant": false,
+    "wireguard_port": 51820,
+    "wireguard_record": "10.99.0.0/16",
+    "wireguard_retired": "10.255.0.0/16"
+  },
+  "staged_files": 8,
+  "steps": [
+    {
+      "command": [],
+      "exit_code": 0,
+      "manifest_check": {
+        "checked": 8,
+        "errors": [],
+        "passed": true
+      },
+      "passed": true,
+      "stderr_tail": [],
+      "stdout_tail": [],
+      "step": "verify_manifest"
+    }
+  ],
+  "verify_only": true
+}
