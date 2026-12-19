@@ -1,0 +1,66 @@
+{
+  "units": 9,
+  "states_each": 9,
+  "combinations": 387420489,
+  "coin": "C9 = (2/9)J9 - I9",
+  "entangling_gate": "SUM mod 9, |a,b> -> |a,a+b mod 9>",
+  "error_correction": "3-unit repetition, single shift correction",
+  "readout_assignment_fidelity_model": 0.9673425815154972,
+  "pinout_pins": 64,
+  "power_thermal": [
+    {
+      "stage": "300K",
+      "load_w": 42.0,
+      "capacity_w": 200.0,
+      "margin_fraction": 0.79,
+      "pass": true
+    },
+    {
+      "stage": "4K",
+      "load_uw": 9000.0,
+      "capacity_uw": 1500000.0,
+      "margin_fraction": 0.994,
+      "pass": true
+    },
+    {
+      "stage": "100mK",
+      "load_uw": 6.3,
+      "capacity_uw": 400.0,
+      "margin_fraction": 0.98425,
+      "pass": true
+    },
+    {
+      "stage": "20mK",
+      "load_uw": 1.8,
+      "capacity_uw": 20.0,
+      "margin_fraction": 0.9099999999999999,
+      "pass": true
+    }
+  ],
+  "package": {
+    "die_mm": [
+      12.0,
+      12.0
+    ],
+    "package": "64-pin hermetic QFN-style carrier, paper only",
+    "pins": 64,
+    "bond": "flip-chip bump array plus wirebond ground ring, paper only",
+    "shielding": "magnetic shield plus infrared filter plus eccosorb lining, paper only",
+    "connector": "SMPM RF plus DC filtered feedthrough, paper only",
+    "fabricated": false
+  },
+  "fabrication_steps": 14,
+  "yield_model_fraction": 0.4867522559599717,
+  "acceptance": {
+    "coin_unitarity_error_max": 1e-12,
+    "sum_gate_unitarity_error_max": 1e-12,
+    "readout_assignment_fidelity_min": 0.9,
+    "single_shift_correction": "all 9 states x 3 units x 8 shifts",
+    "thermal_margin_min_fraction": 0.1,
+    "pin_count": 64,
+    "eight_laws": "Law 3 last, quorum 7-of-11 plus test, unsigned/replay/expired hold",
+    "fabrication": "not done",
+    "physical_qudit": "not built, quantum nine level not reached"
+  },
+  "status": "paper/simulation, fabrication next"
+}
