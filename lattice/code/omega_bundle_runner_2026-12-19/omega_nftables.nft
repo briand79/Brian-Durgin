@@ -1,0 +1,36 @@
+table inet omega {
+    set vlan_sources {
+        type ipv4_addr
+        flags interval
+        elements = { 192.168.8.0/24, 192.168.16.0/24, 192.168.96.0/24, 10.168.0.0/24, 10.216.0.0/24, 10.246.0.0/24 }
+    }
+    set wg_sources {
+        type ipv4_addr
+        flags interval
+        elements = { 10.99.0.0/16 }
+    }
+    chain input {
+        type filter hook input priority 0; policy drop;
+        iif "lo" accept
+        ct state established,related accept
+        ct state invalid drop
+        udp dport 51820 accept
+        ip saddr @wg_sources udp dport 50255 accept
+        ip saddr @vlan_sources udp dport 50255 accept
+        ip saddr 10.255.0.0/16 drop
+        limit rate 10/minute log prefix "omega-drop: " drop
+    }
+    chain forward {
+        type filter hook forward priority 0; policy drop;
+        ip saddr @wg_sources ip daddr @vlan_sources udp dport 50255 accept
+        ip saddr @vlan_sources ip daddr @wg_sources udp sport 50255 accept
+    }
+    chain output {
+        type filter hook output priority 0; policy drop;
+        oif "lo" accept
+        ct state established,related accept
+        udp dport 51820 accept
+        ip daddr @wg_sources udp dport 50255 accept
+        ip daddr @vlan_sources udp dport 50255 accept
+    }
+}

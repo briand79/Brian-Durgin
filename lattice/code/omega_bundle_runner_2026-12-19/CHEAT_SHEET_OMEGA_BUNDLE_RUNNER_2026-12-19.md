@@ -1,0 +1,11 @@
+# Omega Bundle Runner Cheat Sheet
+
+Run: `python3 omega_bundle_runner.py --out-dir ./omega_stage` — EXIT 0
+Verify only: `python3 omega_bundle_runner.py --out-dir ./omega_stage --verify-only` — EXIT 0
+`python3 omega_bundle_runner.py --out-dir ./omega_stage --verify-only` — EXIT 0, verify_manifest only
+WireGuard 10.99.0.0/16 record · 10.255 retired · UDP 51820 · envelope UDP 50255
+verify_manifest first, fail-closed, tamper test PASS · Drift PASS · nft structural PASS (nft -c sandbox-blocked, not loaded)
+FPGA dry-run: lint/sim/synth/PnR 25 MHz PASS · fmax 152.39 MHz · violations 0
+Flash REFUSED · MB1364 gate · keys USER_SUPPLY · quorum 7-of-11
+Pin holes M15 H15 K15 L15 F15 P15 J15 G15 N15 — fix before bitstream/flash
+Paper/simulation only · SOC 2 not compliant
