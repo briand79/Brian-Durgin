@@ -1,0 +1,34 @@
+{
+  "simulation_only": true,
+  "deterministic_seed": "benchmark-seed-2026-12-19",
+  "scales": [
+    {
+      "envelopes": 255,
+      "enrol_255_seconds": 0.0187,
+      "submit_seconds": 0.1224,
+      "envelopes_per_second": 2083.5,
+      "ledger_verify_seconds": 0.0034,
+      "ledger_verified": true,
+      "accepted": 255
+    },
+    {
+      "envelopes": 2550,
+      "enrol_255_seconds": 0.0342,
+      "submit_seconds": 1.209,
+      "envelopes_per_second": 2109.2,
+      "ledger_verify_seconds": 0.0745,
+      "ledger_verified": true,
+      "accepted": 2550
+    },
+    {
+      "envelopes": 12750,
+      "enrol_255_seconds": 0.0182,
+      "submit_seconds": 6.6089,
+      "envelopes_per_second": 1929.2,
+      "ledger_verify_seconds": 0.2772,
+      "ledger_verified": true,
+      "accepted": 12750
+    }
+  ],
+  "zero_barrier_100000_ticks_seconds": 0.3906
+}
