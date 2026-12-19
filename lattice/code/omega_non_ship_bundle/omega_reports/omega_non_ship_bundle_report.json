@@ -1,0 +1,970 @@
+{
+  "all_passed": true,
+  "archive": {
+    "bytes": 2263088,
+    "entries": 167,
+    "path": "/home/hatch/workspace/your_files/OMEGA_NON_SHIP_BUNDLE_2026-12-19/omega_reports/omega_non_ship_bundle_2026-12-19.zip",
+    "sha256": "e760537d54e77fe6e9f23969e493365e59a3064185239b5f817db8275d18833b"
+  },
+  "archive_dir": "/home/hatch/workspace/your_files/OMEGA_NON_SHIP_BUNDLE_2026-12-19/omega_reports",
+  "deletions": 0,
+  "excluded": [
+    "DEEP_PAPER_LAYER_2026-12-19/specs/08_EVENT_HORIZON_ENGINE_PAPER_STATUS_SPEC.md",
+    "OMEGA_NEXT_2026-12-19/omega_next_out/addendum_checklist.json",
+    "OMEGA_NEXT_2026-12-19/omega_next_out/fix_dry/omega_fix_report.json",
+    "OMEGA_NEXT_2026-12-19/omega_next_out/omega_next_summary.json",
+    "OMEGA_NEXT_2026-12-19/omega_next_out/omega_quarantine_manifest.json",
+    "OMEGA_NEXT_2026-12-19/omega_next_out_macpath_test/fix_dry/omega_fix_report.json",
+    "OMEGA_NEXT_2026-12-19/omega_next_out_macpath_test/omega_next_summary.json",
+    "OMEGA_NEXT_2026-12-19/omega_next_out_macpath_test/omega_quarantine_manifest.json",
+    "OMEGA_BUNDLE_RUNNER_2026-12-19/omega_stage/build/omega_25mhz.json",
+    "OMEGA_BUNDLE_RUNNER_2026-12-19/omega_stage/build/ulx3s_25mhz_timing_report.json",
+    "OMEGA_BUNDLE_RUNNER_2026-12-19/omega_stage/build/ulx3s_v20_dry_run.lpf",
+    "OMEGA_BUNDLE_RUNNER_2026-12-19/omega_stage/bundle/ADDENDUM_LOCKED_RULINGS_2026-12-19.md",
+    "OMEGA_BUNDLE_RUNNER_2026-12-19/omega_stage/bundle/check_timing.py",
+    "OMEGA_BUNDLE_RUNNER_2026-12-19/omega_stage/bundle/constraints/ulx3s_v20.lpf",
+    "OMEGA_BUNDLE_RUNNER_2026-12-19/omega_stage/bundle/omega_nftables.nft",
+    "OMEGA_BUNDLE_RUNNER_2026-12-19/omega_stage/bundle/rtl/sol_lattice_255_top.v",
+    "OMEGA_BUNDLE_RUNNER_2026-12-19/omega_stage/bundle/rtl/u9_bridge.v",
+    "OMEGA_BUNDLE_RUNNER_2026-12-19/omega_stage/bundle/tb/tb_u9_bridge.v",
+    "OMEGA_BUNDLE_RUNNER_2026-12-19/omega_stage/bundle/verify_omega_drift.py",
+    "OMEGA_BUNDLE_RUNNER_2026-12-19/omega_stage/omega_bundle_summary.json",
+    "OMEGA_BUNDLE_RUNNER_2026-12-19/omega_stage/report.json",
+    "OMEGA_BUNDLE_RUNNER_2026-12-19/omega_stage/report_baseline.json",
+    "OMEGA_BUNDLE_RUNNER_2026-12-19/omega_stage/report_next.json"
+  ],
+  "flash_attempted": false,
+  "manifest": [
+    {
+      "bytes": 1936,
+      "path": "SOL_LATTICE_VLAN_MAPPING_2026-12-19/SOL_LATTICE_VLAN_CHEAT_SHEET_2026-12-19.md",
+      "sha256": "5443829d81a84f1f1e8f9fb3db7281a6fb9fed8d5d25957756b17d01c7558596"
+    },
+    {
+      "bytes": 140654,
+      "path": "SOL_LATTICE_VLAN_MAPPING_2026-12-19/SOL_LATTICE_VLAN_CHEAT_SHEET_2026-12-19.png",
+      "sha256": "6c63079f5877b12959a9fdb30e2768ac387bb90032f80303e638b1b303512403"
+    },
+    {
+      "bytes": 1215,
+      "path": "SOL_LATTICE_VLAN_MAPPING_2026-12-19/linux_vlan_config.sh.txt",
+      "sha256": "5e5582b02c5ff3a10043bf24f91c4c6bcad24e5781802cd788f6b8809bdb15f9"
+    },
+    {
+      "bytes": 209,
+      "path": "SOL_LATTICE_VLAN_MAPPING_2026-12-19/switch_vlan_config.txt",
+      "sha256": "170d3b3f6e1353803c82c8a6958b7cd2c5b6802bdecbd1f0470ce4e220cf4932"
+    },
+    {
+      "bytes": 2522,
+      "path": "SOL_LATTICE_VLAN_MAPPING_2026-12-19/test_vlan_mapping.py",
+      "sha256": "57992cc9381c2596eaad1fff1962eb1e442d532a8191bb796f1a564668686723"
+    },
+    {
+      "bytes": 4258,
+      "path": "SOL_LATTICE_VLAN_MAPPING_2026-12-19/vlan_mapping.py",
+      "sha256": "bbf991fa8d108e9577c27f39819e155e4ad48af83210277cdd20ba6b4d32b8c9"
+    },
+    {
+      "bytes": 1852,
+      "path": "SOL_LATTICE_NETWORKING_COMPLETE_2026-12-19/SOL_LATTICE_NETWORKING_AUDIT_2026-12-19.md",
+      "sha256": "c0d88ed388983dedca14fcbcc5e759d34b9735c201f2224a2e39a4b5768579ff"
+    },
+    {
+      "bytes": 196038,
+      "path": "SOL_LATTICE_NETWORKING_COMPLETE_2026-12-19/SOL_LATTICE_NETWORKING_CHEAT_SHEET_2026-12-19.png",
+      "sha256": "36e1c155bb1bec302992abcfa5882baaa49d3b0396d04af68569cd36671a19df"
+    },
+    {
+      "bytes": 9398,
+      "path": "SOL_LATTICE_NETWORKING_COMPLETE_2026-12-19/networking_complete.py",
+      "sha256": "5163776cb5338092fc68b8d56e93e1137a65b081b4adc1a5309d748e93d67f69"
+    },
+    {
+      "bytes": 9655,
+      "path": "SOL_LATTICE_NETWORKING_COMPLETE_2026-12-19/plan.json",
+      "sha256": "87635b352ed25f5d21ccfeb0564ef79ec435b9f965dc57faf99d9657b2a2645c"
+    },
+    {
+      "bytes": 3081,
+      "path": "SOL_LATTICE_NETWORKING_COMPLETE_2026-12-19/test_networking_complete.py",
+      "sha256": "b49b8dc9a0bb58180496aabd9c59554b0bf0053fa71081270c5fe1c24706073f"
+    },
+    {
+      "bytes": 1307,
+      "path": "SOL_LATTICE_CRYPTO_COMPLETE_2026-12-19/SOL_LATTICE_CRYPTO_AUDIT_2026-12-19.md",
+      "sha256": "c35be15be9a854397b25ec3463aedf1ac39fb1daf9b7b6b5fbcfcda4e4b4f839"
+    },
+    {
+      "bytes": 309,
+      "path": "SOL_LATTICE_CRYPTO_COMPLETE_2026-12-19/SOL_LATTICE_CRYPTO_CHEAT_SHEET_2026-12-19.md",
+      "sha256": "a854999d889833199cf8c2d6b4270ad61b32c8a4faae4728ebe42e421c1083f9"
+    },
+    {
+      "bytes": 82716,
+      "path": "SOL_LATTICE_CRYPTO_COMPLETE_2026-12-19/SOL_LATTICE_CRYPTO_CHEAT_SHEET_2026-12-19.png",
+      "sha256": "fdf6d81345d41f9806a46832b9a9d24e30d08ed622e5d6b47f8ea9c67d37aeeb"
+    },
+    {
+      "bytes": 5534,
+      "path": "SOL_LATTICE_CRYPTO_COMPLETE_2026-12-19/crypto_complete.py",
+      "sha256": "5b2cc6407c83411836dab74de08f69bfff535b38ec9c6fdd86f68373e0564531"
+    },
+    {
+      "bytes": 2628,
+      "path": "SOL_LATTICE_CRYPTO_COMPLETE_2026-12-19/test_crypto_complete.py",
+      "sha256": "6b901aaaab458354c8b61642a549d5afc4c9b60d030a76c08a3f97022587d5af"
+    },
+    {
+      "bytes": 3180,
+      "path": "Q9_NINE_UNITS_2026-12-19/QUANTUM_NINE_NINE_UNITS_2026-12-19.md",
+      "sha256": "4ca07ec889356ae71a2c53bcdbe073c6a047a3578d48f4103f143fcd1d37dcd6"
+    },
+    {
+      "bytes": 168524,
+      "path": "Q9_NINE_UNITS_2026-12-19/QUANTUM_NINE_NINE_UNITS_CHEAT_SHEET_2026-12-19.png",
+      "sha256": "cf240fedd28663f19ff26a6558caa7d5e6b7dd469ecadbfa80b5e236566e99e6"
+    },
+    {
+      "bytes": 3852,
+      "path": "Q9_NINE_UNITS_2026-12-19/quantum_nine_nine_units.py",
+      "sha256": "89e906ab40fcf97e9c035438cdb528757a52c245779d39740ce9f56f5a5b5c6d"
+    },
+    {
+      "bytes": 3868,
+      "path": "Q9_NINE_UNITS_2026-12-19/test_quantum_nine_nine_units.py",
+      "sha256": "94eebe7bf0369f79e80e6fb287cf585ac496cf79e848cad3a0ff3e630ac85721"
+    },
+    {
+      "bytes": 2026,
+      "path": "Q9_CHIP_COMPLETE_2026-12-19/Q9_CHIP_AUDIT_2026-12-19.md",
+      "sha256": "a2d93c7467d9eacbe9f3255fd960e0bf113368de027f927392e9d7a0bf5e8d8b"
+    },
+    {
+      "bytes": 208867,
+      "path": "Q9_CHIP_COMPLETE_2026-12-19/Q9_CHIP_COMPLETE_CHEAT_SHEET_2026-12-19.png",
+      "sha256": "56ec38b40e048a00f5490ae27128fa63fd984712ad4fb2e8f71c13dc0df12a93"
+    },
+    {
+      "bytes": 7852,
+      "path": "Q9_CHIP_COMPLETE_2026-12-19/chip_complete.py",
+      "sha256": "00be2c140324a24f4b56dfbd9bdf797b68d51eeadcbbb58847bc446a574cc317"
+    },
+    {
+      "bytes": 1883,
+      "path": "Q9_CHIP_COMPLETE_2026-12-19/chip_report.json",
+      "sha256": "78d5f24b8149131df2d1c420689543c9286b9ff7826a9d2c99c69ac6040b8cc1"
+    },
+    {
+      "bytes": 1112,
+      "path": "Q9_CHIP_COMPLETE_2026-12-19/pinout.csv",
+      "sha256": "52ab7240777cc0c144bb6d7148d7a60d2fa6fcd1522d58bd9d9bce0e71bed044"
+    },
+    {
+      "bytes": 1720,
+      "path": "Q9_CHIP_COMPLETE_2026-12-19/rtl/q9_control_fsm.v",
+      "sha256": "80c81f986f22e0dac41c6e15fb64db8d2415cd45996ecb10374dbe5be940c90a"
+    },
+    {
+      "bytes": 1945,
+      "path": "Q9_CHIP_COMPLETE_2026-12-19/tb/tb_q9_control_fsm.v",
+      "sha256": "46061defa2278dfdc3e21915675deeceefe299d7fad48755cead5ed1fac8dc1c"
+    },
+    {
+      "bytes": 3544,
+      "path": "Q9_CHIP_COMPLETE_2026-12-19/test_chip_complete.py",
+      "sha256": "9d0830c47ace8a13028dd5e7026c652f811b818f3c36c21f407e4eecaaf05f99"
+    },
+    {
+      "bytes": 4885,
+      "path": "PLANE_BASE_OMEGA_OS_OPS_AUDIT_2026-12-19/PLANE_BASE_OMEGA_OS_OPS_AUDIT_2026-12-19.md",
+      "sha256": "e228ee0e736e717106aa2d5205600c0d997665511c52908261c26b64b9937407"
+    },
+    {
+      "bytes": 687,
+      "path": "PLANE_BASE_OMEGA_OS_OPS_AUDIT_2026-12-19/README.md",
+      "sha256": "300ff75e1a5151a1fc35d005c87f5ca5b7b0c6c7c727a84b7355e66a0940d432"
+    },
+    {
+      "bytes": 2404,
+      "path": "PLANE_BASE_OMEGA_OS_OPS_AUDIT_2026-12-19/cheat-sheets/CHEAT_SHEET_PLANE_BASE_OMEGA_OS_OPS_2026-12-19.md",
+      "sha256": "c77e8ecc01137a3dcf3edaf5f158fd15ad6832db41483b6e87c6c1a4a85bcee2"
+    },
+    {
+      "bytes": 225278,
+      "path": "PLANE_BASE_OMEGA_OS_OPS_AUDIT_2026-12-19/cheat-sheets/CHEAT_SHEET_PLANE_BASE_OMEGA_OS_OPS_2026-12-19.png",
+      "sha256": "67fd42f3a03aeb1316c89670e1ebb0e10e69c25690f459ab96bfceba35707dbd"
+    },
+    {
+      "bytes": 5219,
+      "path": "PLANE_BASE_OMEGA_OS_OPS_AUDIT_2026-12-19/code/laws_galactus.py",
+      "sha256": "cc2c2edac637c5b4710838eda31f3a8a565debd8397779e83a6b1a89b9a45943"
+    },
+    {
+      "bytes": 3560,
+      "path": "PLANE_BASE_OMEGA_OS_OPS_AUDIT_2026-12-19/code/ops.py",
+      "sha256": "337063e0e9299209c97c001d3a8b5869879cac5ff85a80ad2d78394447d35b97"
+    },
+    {
+      "bytes": 3615,
+      "path": "PLANE_BASE_OMEGA_OS_OPS_AUDIT_2026-12-19/code/os_core.py",
+      "sha256": "f81dc4062a7526d170ba7aaab30f569c2686df35f71fdf4fc76934f7d78dfd5b"
+    },
+    {
+      "bytes": 2389,
+      "path": "PLANE_BASE_OMEGA_OS_OPS_AUDIT_2026-12-19/code/power.py",
+      "sha256": "9153de5e82398454c1e2f5cc546bc10fd160a324ce38455a0d8217d21420eac7"
+    },
+    {
+      "bytes": 160,
+      "path": "PLANE_BASE_OMEGA_OS_OPS_AUDIT_2026-12-19/code/run_all.py",
+      "sha256": "cf0696361e3b273a829cbd8e3fb8b285c00828d406d0ad7d80a517ce3cd8cdf8"
+    },
+    {
+      "bytes": 3472,
+      "path": "PLANE_BASE_OMEGA_OS_OPS_AUDIT_2026-12-19/code/storage.py",
+      "sha256": "65edf439935e32e25ecceb26e7c9404ec03ef09a023e5391a6cc52cf40c0f150"
+    },
+    {
+      "bytes": 13350,
+      "path": "PLANE_BASE_OMEGA_OS_OPS_AUDIT_2026-12-19/code/test_plane_base_omega_ops.py",
+      "sha256": "ded505299ee2985859460f7b481f60b55daf2bdd7fc9db5548e5c45f89eb6f48"
+    },
+    {
+      "bytes": 3584,
+      "path": "PLANE_BASE_OMEGA_OS_OPS_AUDIT_2026-12-19/code/updates.py",
+      "sha256": "92f594f91b0cc0fef46cc71dd335eda40468cf0393052411d1dd40aad31391a5"
+    },
+    {
+      "bytes": 215390,
+      "path": "SOC2_SECURITY_OPS_INTEGRATION_2026-12-19/SOC2_SECURITY_OPS_CHEAT_SHEET_2026-12-19.png",
+      "sha256": "7128816aa70aa151d60842655e640ef60f40a8f9bbd26636f48d79e86f866a89"
+    },
+    {
+      "bytes": 5218,
+      "path": "SOC2_SECURITY_OPS_INTEGRATION_2026-12-19/SOC2_SECURITY_OPS_INTEGRATION_AUDIT_2026-12-19.md",
+      "sha256": "b240018627f4bd7db712b7e5a56496050db07abab55ebcd7e3738d6d01d65b19"
+    },
+    {
+      "bytes": 11177,
+      "path": "SOC2_SECURITY_OPS_INTEGRATION_2026-12-19/security_ops_integration.py",
+      "sha256": "adf19b77f8ebaa6c093afc5c96d11f144f0a8aa7c771cb16eda16677111063ea"
+    },
+    {
+      "bytes": 5417,
+      "path": "SOC2_SECURITY_OPS_INTEGRATION_2026-12-19/test_security_ops_integration.py",
+      "sha256": "e29fb89035faa7bc8ae5c4caa20d0d11bf3f015879d499d77dc797747b626d7f"
+    },
+    {
+      "bytes": 7193,
+      "path": "GATEWAY_BOARD_AUDIT_2026-12-19/01_AUDIT_HAVE_VS_MISSING.md",
+      "sha256": "f0864439e780b8ec0fa9247f78c99ff116c46700589e283f95d0f20e1bf95fe2"
+    },
+    {
+      "bytes": 3129,
+      "path": "GATEWAY_BOARD_AUDIT_2026-12-19/02_PINOUT_AND_CONNECTORS.md",
+      "sha256": "3870163cacd572ae8e3388bab69b8553671d882a5666381f51d9cd1cccf75bbc"
+    },
+    {
+      "bytes": 2212,
+      "path": "GATEWAY_BOARD_AUDIT_2026-12-19/04_POWER_THERMAL.md",
+      "sha256": "88c325db4f54ba2ae6b1b253374b0a465495719913bc5a5d7df064727b200b5f"
+    },
+    {
+      "bytes": 1740,
+      "path": "GATEWAY_BOARD_AUDIT_2026-12-19/05_KICAD_PACKAGE.md",
+      "sha256": "ef562b7b63f2366c010c0f91ce71501c23044776d8c1a44cbe5d2c5a48692bc5"
+    },
+    {
+      "bytes": 2467,
+      "path": "GATEWAY_BOARD_AUDIT_2026-12-19/06_FIRMWARE_DRIVERS.md",
+      "sha256": "2ca9a12b6cc2f3b1c3c94422261c36e17b28df662f6205d459c9080107edfa52"
+    },
+    {
+      "bytes": 1518,
+      "path": "GATEWAY_BOARD_AUDIT_2026-12-19/07_WIREGUARD.md",
+      "sha256": "1024228472acd1f984fb146af554201eb7682dc8363f303f290f0fb73c70e1e8"
+    },
+    {
+      "bytes": 1086,
+      "path": "GATEWAY_BOARD_AUDIT_2026-12-19/08_TESTS.md",
+      "sha256": "64c917e88a6474d6270fb22833c222d3b4b81230c0e3a098b9fed4fb3d065ea7"
+    },
+    {
+      "bytes": 1867,
+      "path": "GATEWAY_BOARD_AUDIT_2026-12-19/09_BRINGUP_CHECKLIST.md",
+      "sha256": "d7aa53d107a85bf821c4cb110d2b034beaef912608a72d5cfd73ab81e3f7abad"
+    },
+    {
+      "bytes": 2497,
+      "path": "GATEWAY_BOARD_AUDIT_2026-12-19/BOM.csv",
+      "sha256": "d5aa17bda2b75ffe6b939a0f02b9c8ef80946bbc561631da2b29311575ec5088"
+    },
+    {
+      "bytes": 441,
+      "path": "GATEWAY_BOARD_AUDIT_2026-12-19/CHEAT_SHEET_GATEWAY_BOARD_2026-12-19.md",
+      "sha256": "e775bde0579cbba707b802899aa0079b9f2e80b038f0547fdf9db7e88693f809"
+    },
+    {
+      "bytes": 327128,
+      "path": "GATEWAY_BOARD_AUDIT_2026-12-19/CHEAT_SHEET_GATEWAY_BOARD_2026-12-19.png",
+      "sha256": "f51e9344b8eb4e580d840852b802cd9b2dfac8ec417357691f3c18d4d6c83add"
+    },
+    {
+      "bytes": 4101,
+      "path": "GATEWAY_BOARD_AUDIT_2026-12-19/MANIFEST.json",
+      "sha256": "41cb434c6e775036fea23ff428c42818d66c497027409129fe42423456ea5a1b"
+    },
+    {
+      "bytes": 1545,
+      "path": "GATEWAY_BOARD_AUDIT_2026-12-19/README.md",
+      "sha256": "96498595f1023983589759c888d83b2d070c999b5c4d1e0518d32b61d12b20e5"
+    },
+    {
+      "bytes": 10100,
+      "path": "GATEWAY_BOARD_AUDIT_2026-12-19/firmware/stm32h753/gateway_board.c",
+      "sha256": "eedde33351ebaf286f56857f97c82ea51d6e36ff3c28f9118dd881a83fcad0b7"
+    },
+    {
+      "bytes": 4351,
+      "path": "GATEWAY_BOARD_AUDIT_2026-12-19/firmware/stm32h753/gateway_board.h",
+      "sha256": "a22f57929b5440c8024b0faadaaca7886f48d5f8220f21fb30ee091842529646"
+    },
+    {
+      "bytes": 4188,
+      "path": "GATEWAY_BOARD_AUDIT_2026-12-19/firmware/stm32h753/test_gateway_board.c",
+      "sha256": "0a8a4d68346a17dbebf30e5a1bf855bb9302ca47456cf48f0c2098e30addeee3"
+    },
+    {
+      "bytes": 537,
+      "path": "GATEWAY_BOARD_AUDIT_2026-12-19/kicad/ERC_DRC_STATUS.txt",
+      "sha256": "eb864330c5aca5691bb04c412c4cf12665331cd8772212b71b3c8fdbaacade83"
+    },
+    {
+      "bytes": 10958,
+      "path": "GATEWAY_BOARD_AUDIT_2026-12-19/pinout.csv",
+      "sha256": "56b7116af71950c3368a5a07a1cdc6108d13c84e70b61d2678dbf2b14d1edd8f"
+    },
+    {
+      "bytes": 1509,
+      "path": "GATEWAY_BOARD_AUDIT_2026-12-19/power_thermal.py",
+      "sha256": "8a4db7967acccedb878626e4f05bb7e9ef89ffa7afde26efa525853b4df137a7"
+    },
+    {
+      "bytes": 280,
+      "path": "GATEWAY_BOARD_AUDIT_2026-12-19/run_tests.sh",
+      "sha256": "a4fca3d436253f971b67ab9d1d21ffac8ac19dd7762a2009588a586e85582a94"
+    },
+    {
+      "bytes": 7283,
+      "path": "GATEWAY_BOARD_AUDIT_2026-12-19/tests/test_gateway_board.py",
+      "sha256": "f801d80a49f687d15c7ac89328f37b2856b5026757d42e573a928ad81f898ff5"
+    },
+    {
+      "bytes": 4198,
+      "path": "GATEWAY_BOARD_AUDIT_2026-12-19/wireguard/gateway_wireguard.py",
+      "sha256": "e7099dc1b93e479212e82372335c07f451381fbb4b693691aabfe868000df7a0"
+    },
+    {
+      "bytes": 96638,
+      "path": "GATEWAY_BOARD_FIXES_2026-12-19/CHEAT_SHEET_GATEWAY_BOARD_FIXES_2026-12-19.png",
+      "sha256": "3249158568eeefc169a3e6bbaa2c498a8bc00cdf6b4fe441ff4ede8070809acd"
+    },
+    {
+      "bytes": 2039,
+      "path": "GATEWAY_BOARD_FIXES_2026-12-19/README.md",
+      "sha256": "a5322bc01ff2bb2c1d19d706381be2268ab8821c53d3b33232f533fa0d34a915"
+    },
+    {
+      "bytes": 13909,
+      "path": "GATEWAY_BOARD_FIXES_2026-12-19/board_fixes.py",
+      "sha256": "0abb0d7ef0bdfbb8387fa1e693d48dde5229fd57556f5863305e8c3192b215a5"
+    },
+    {
+      "bytes": 3229,
+      "path": "GATEWAY_BOARD_FIXES_2026-12-19/firmware/board_fixes.c",
+      "sha256": "8c37a9f0ee7b4161dc768c8d600cf62cd509d2c6f4c3a595d1dada80109475a7"
+    },
+    {
+      "bytes": 899,
+      "path": "GATEWAY_BOARD_FIXES_2026-12-19/firmware/board_fixes.h",
+      "sha256": "073bc7bd4ee354d9368bed0cb9394172d66cd0598a34fc40a3f5776435073c17"
+    },
+    {
+      "bytes": 990,
+      "path": "GATEWAY_BOARD_FIXES_2026-12-19/firmware/test_board_fixes.c",
+      "sha256": "35ddc82aa10e190262485ee58b4f3647876debbcf7bb64965d8e07b4ad7a38a4"
+    },
+    {
+      "bytes": 241,
+      "path": "GATEWAY_BOARD_FIXES_2026-12-19/kicad/ERC_DRC_PAPER_CHECK.json",
+      "sha256": "c15768390553e8582bba9ef07aa4b63e900b6bff68ff6c6ecc1ddcec6ffdfb50"
+    },
+    {
+      "bytes": 241,
+      "path": "GATEWAY_BOARD_FIXES_2026-12-19/run_tests.sh",
+      "sha256": "dd37ca0067988bf07c6a41619521935ac124066dae51049b655ebb78ea3ce20b"
+    },
+    {
+      "bytes": 4493,
+      "path": "GATEWAY_BOARD_FIXES_2026-12-19/tests/test_board_fixes.py",
+      "sha256": "0e9297868cc5029d3de9ad21d4b2b0293b628d31b96ea6687c823eeed2a0be84"
+    },
+    {
+      "bytes": 323,
+      "path": "GATEWAY_WIREGUARD_10_99_2026-12-19/CHEAT_SHEET_GATEWAY_WIREGUARD_10_99_2026-12-19.md",
+      "sha256": "8def2f1d1042dfed4332466f6c35cc5119942e214a5b8ebe67446447a5a09f60"
+    },
+    {
+      "bytes": 95574,
+      "path": "GATEWAY_WIREGUARD_10_99_2026-12-19/CHEAT_SHEET_GATEWAY_WIREGUARD_10_99_2026-12-19.png",
+      "sha256": "6e04ba0eacfa86c8135a092356cd93f78fafd5cc3e7e1a7b4048ee84e8169640"
+    },
+    {
+      "bytes": 1619,
+      "path": "GATEWAY_WIREGUARD_10_99_2026-12-19/GATEWAY_WIREGUARD_10_99_REPORT_2026-12-19.md",
+      "sha256": "dd2a5d14afaaecf2ccc12ba12abb5bf437b6a24db6acc55f3d203437f5bcec1a"
+    },
+    {
+      "bytes": 562,
+      "path": "GATEWAY_WIREGUARD_10_99_2026-12-19/check_timing.py",
+      "sha256": "8e711d31652a03633d7e8a6a2a950957aafb1c997871bbde623631d6c6e424e7"
+    },
+    {
+      "bytes": 4025,
+      "path": "GATEWAY_WIREGUARD_10_99_2026-12-19/constraints/ulx3s_v20.lpf",
+      "sha256": "2cd95818750691f5ace92ba13c3901356bcc3b38c8501ffdfc81da0404b0a4e9"
+    },
+    {
+      "bytes": 5396,
+      "path": "GATEWAY_WIREGUARD_10_99_2026-12-19/gateway_wireguard_10_99.py",
+      "sha256": "b1f24df66d1faa26eb9618d8b335acd44321b19997e750386a89d94fde3a7888"
+    },
+    {
+      "bytes": 2163,
+      "path": "GATEWAY_WIREGUARD_10_99_2026-12-19/rtl/sol_lattice_255_top.v",
+      "sha256": "5194bee5ef3d9b850da011803c15fea2d09cfd5194582b4df1b0cdfe64888901"
+    },
+    {
+      "bytes": 12387,
+      "path": "GATEWAY_WIREGUARD_10_99_2026-12-19/rtl/u9_bridge.v",
+      "sha256": "ca1a7a664d83087d319bea8fce3dce994fcf54e1ed8b5e3e7329321d80f2235d"
+    },
+    {
+      "bytes": 4057,
+      "path": "GATEWAY_WIREGUARD_10_99_2026-12-19/sol_hw_trust.c",
+      "sha256": "b5972593589924c848536f2d0d4bb4ed39e62fd5e08c3bbf8bc4b9a373feb768"
+    },
+    {
+      "bytes": 1735,
+      "path": "GATEWAY_WIREGUARD_10_99_2026-12-19/sol_hw_trust.h",
+      "sha256": "ba00b309f490299683c7295b190d8f85fa606197e88a81dc1f838f0cdbe37805"
+    },
+    {
+      "bytes": 9979,
+      "path": "GATEWAY_WIREGUARD_10_99_2026-12-19/tb/tb_u9_bridge.v",
+      "sha256": "d75ad36874f6a5b499430fd07cea0c541b5383e73de810c17b494ed6ee066961"
+    },
+    {
+      "bytes": 1455,
+      "path": "GATEWAY_WIREGUARD_10_99_2026-12-19/test_gateway_wireguard_10_99.py",
+      "sha256": "e7e4600d52f1491dd320e8d6d577e09f6b13ff75ba47e0494ea6197f43cf9a96"
+    },
+    {
+      "bytes": 1164,
+      "path": "GATEWAY_WIREGUARD_10_99_2026-12-19/test_omega_rulings.py",
+      "sha256": "51c0678a492f7e1f83ec8f249ab0dd903649ca9347f30c702b397fa6650c5311"
+    },
+    {
+      "bytes": 2928,
+      "path": "GATEWAY_WIREGUARD_10_99_2026-12-19/test_sol_hw_trust.c",
+      "sha256": "157e90533fad25ca8bbdd2a086e09a69f3adc8b4ee45651221e738b8952ae349"
+    },
+    {
+      "bytes": 2570,
+      "path": "GATEWAY_WIREGUARD_10_99_2026-12-19/verify_omega_drift.py",
+      "sha256": "f85e2fe035c6a8356a1368ed8e30e4a3896ce673cda716b2d4d62642fbb43772"
+    },
+    {
+      "bytes": 98439,
+      "path": "DEEP_PAPER_LAYER_2026-12-19/CHEAT_SHEET_DEEP_PAPER_LAYER_2026-12-19.png",
+      "sha256": "19fdc025ce1143927fe1d57db389e6850c5efacbf80a2cc5454298a257b18b84"
+    },
+    {
+      "bytes": 645,
+      "path": "DEEP_PAPER_LAYER_2026-12-19/README.md",
+      "sha256": "539cf07b409225bcbd6bebb1ec42db8eb3e736503669215b998c27bd8f6c7df2"
+    },
+    {
+      "bytes": 19092,
+      "path": "DEEP_PAPER_LAYER_2026-12-19/assurance/01_THREAT_MODEL.md",
+      "sha256": "0b113f860c7d658ec7db8c3bc46dd0734c1746caeebf11cc19bc76adb66bbafb"
+    },
+    {
+      "bytes": 9610,
+      "path": "DEEP_PAPER_LAYER_2026-12-19/assurance/02_FMEA.md",
+      "sha256": "0fdda9a9dcbec20bddb364079faf1b39fdfe2dca7b1850eb7b324e83a0436826"
+    },
+    {
+      "bytes": 15520,
+      "path": "DEEP_PAPER_LAYER_2026-12-19/assurance/03_TRACEABILITY_MATRIX.md",
+      "sha256": "07d9cd3a091778bb70741f8a45a35f4dabe548c4305ffccfcf916459f8d3dc6f"
+    },
+    {
+      "bytes": 5391,
+      "path": "DEEP_PAPER_LAYER_2026-12-19/assurance/04_RISK_REGISTER.md",
+      "sha256": "ba157398fd8e5c09df8f21c8ac6d25f196f9b70d161cf2c5ae9e910ea811dbe1"
+    },
+    {
+      "bytes": 1240,
+      "path": "DEEP_PAPER_LAYER_2026-12-19/assurance/README.md",
+      "sha256": "04513ee061128626764474977ceabe8071b950bef14ee782c4582f6fbc363fd5"
+    },
+    {
+      "bytes": 11113,
+      "path": "DEEP_PAPER_LAYER_2026-12-19/code/assurance_validator.py",
+      "sha256": "edcb442a30225754af31eceb3fa2990fdaebda8558b15ec0c6773c64bfa450db"
+    },
+    {
+      "bytes": 4338,
+      "path": "DEEP_PAPER_LAYER_2026-12-19/code/test_assurance_validator.py",
+      "sha256": "69d3c617f4b1583606978b37e7da5fe5a2981287404a8d6e85313b80b8849c87"
+    },
+    {
+      "bytes": 9523,
+      "path": "DEEP_PAPER_LAYER_2026-12-19/plans/01_MASTER_TEST_PLAN.md",
+      "sha256": "73213db11d1c96710120e5ee1591a54834ed15cdb37103cd2b0ab5679d222525"
+    },
+    {
+      "bytes": 8112,
+      "path": "DEEP_PAPER_LAYER_2026-12-19/plans/02_HARDWARE_BRINGUP_PLAN.md",
+      "sha256": "146979db33548533e010899c2c3979d4978adc1190d5e1971d3814f12e9fa7ca"
+    },
+    {
+      "bytes": 9125,
+      "path": "DEEP_PAPER_LAYER_2026-12-19/plans/03_OPERATOR_MANUAL_RUNBOOKS.md",
+      "sha256": "66b5c3085a092e7285e876fe43caf22d0ddcd667fb186ddc426edccb61155b60"
+    },
+    {
+      "bytes": 6495,
+      "path": "DEEP_PAPER_LAYER_2026-12-19/plans/04_CONFIGURATION_CHANGE_CONTROL.md",
+      "sha256": "ba23e0368ef4cd2c53cd1bf4309497d25a610e3189ee25eb43812eb3f937fab8"
+    },
+    {
+      "bytes": 5000,
+      "path": "DEEP_PAPER_LAYER_2026-12-19/plans/05_RELEASE_CHECKLIST.md",
+      "sha256": "2847112e92e8b168617144bf134af3664b2e95b341e6a263300be8e095c7f6bd"
+    },
+    {
+      "bytes": 7140,
+      "path": "DEEP_PAPER_LAYER_2026-12-19/specs/00_INDEX_AND_STATUS.md",
+      "sha256": "58ee9738f3405fffaf0adb613cc1ec24d1c73398e158bce3a50a8764c6e2f671"
+    },
+    {
+      "bytes": 7664,
+      "path": "DEEP_PAPER_LAYER_2026-12-19/specs/01_SYSTEM_SPECIFICATION.md",
+      "sha256": "9fa2d65da6a04a85d9f1b74020366fad774ea29931c110215aa967e4bc5e82dc"
+    },
+    {
+      "bytes": 8499,
+      "path": "DEEP_PAPER_LAYER_2026-12-19/specs/02_SOL_LATTICE_NETWORK_SPEC.md",
+      "sha256": "0a2d2bf63c960072b029dc8bef6911ed8e53073a1edf5f91221d60bef5d94187"
+    },
+    {
+      "bytes": 6270,
+      "path": "DEEP_PAPER_LAYER_2026-12-19/specs/03_CRYPTOGRAPHY_SPEC.md",
+      "sha256": "1da8c77a2c566c9b0a84425149d75907570273944bc1e7418bebb27ae4217a9b"
+    },
+    {
+      "bytes": 5482,
+      "path": "DEEP_PAPER_LAYER_2026-12-19/specs/04_QUANTUM_NINE_PRIME_SPEC.md",
+      "sha256": "5c858d1f7c3d04d51e7a6d69c895a4601dc44751e7b57a069a7362f4484feb4e"
+    },
+    {
+      "bytes": 5831,
+      "path": "DEEP_PAPER_LAYER_2026-12-19/specs/05_EIGHT_LAWS_GALACTUS_SPEC.md",
+      "sha256": "fbf2f9ea4f652f133d9fac5bf469bdbce5f97cb9ca8402eb1352416c0eafb89c"
+    },
+    {
+      "bytes": 5074,
+      "path": "DEEP_PAPER_LAYER_2026-12-19/specs/06_PLANE_BASE_OMEGA_OS_SPEC.md",
+      "sha256": "ef6fe95ec5832c5c94f42184c0410e388ad9a14d66c0b68fc0bd05aa497aa738"
+    },
+    {
+      "bytes": 4631,
+      "path": "DEEP_PAPER_LAYER_2026-12-19/specs/07_GATEWAY_BOARD_SPEC.md",
+      "sha256": "6f7f8bc6326c9f82a596fbf974ebc2109492dfe4e0dc3fcee438bb58efebe8ff"
+    },
+    {
+      "bytes": 5301,
+      "path": "DEEP_PAPER_LAYER_2026-12-19/specs/09_ICD_ENVELOPE.md",
+      "sha256": "638b8998f44d87bea15381129fac4fb365500397101df9e2e30e4d2ff0ad8651"
+    },
+    {
+      "bytes": 4057,
+      "path": "DEEP_PAPER_LAYER_2026-12-19/specs/10_ICD_NETWORK_INTERFACES.md",
+      "sha256": "4709529d69e4398d73815d0b7a69a4fb5dfc7dee6240cead4ce01c7f93badb2c"
+    },
+    {
+      "bytes": 3873,
+      "path": "DEEP_PAPER_LAYER_2026-12-19/specs/11_ICD_CHIP_BOARD_INTERFACES.md",
+      "sha256": "7e01f90d4b64c4ea9537a9900eb05194a47dcb55f3c717e73696f17902860fdb"
+    },
+    {
+      "bytes": 4675,
+      "path": "DEEP_PAPER_LAYER_2026-12-19/specs/12_ICD_OS_APIS.md",
+      "sha256": "ce5026b4e906707f44ab3d720c0aac952ecba10a90e957a6de7921e04df08e67"
+    },
+    {
+      "bytes": 10717,
+      "path": "DEEP_PAPER_LAYER_2026-12-19/specs/13_REQUIREMENTS_TRACEABILITY_MATRIX.md",
+      "sha256": "08f86f4645191708aa3d6f226f8f47d420fdb19d21daf607dfdd5bd076137b93"
+    },
+    {
+      "bytes": 573,
+      "path": "OMEGA_HW_CONTRACTS_2026-12-19/CHEAT_SHEET_OMEGA_HW_CONTRACTS_2026-12-19.md",
+      "sha256": "695e971bf985ac4e4e56d8a9f69086fc564b3a5f256d7cad344177cdff7f848f"
+    },
+    {
+      "bytes": 103383,
+      "path": "OMEGA_HW_CONTRACTS_2026-12-19/CHEAT_SHEET_OMEGA_HW_CONTRACTS_2026-12-19.png",
+      "sha256": "e2bcf240442b03b4991d32571b7f417491c2426dd8ec9629b81da0107b1af45c"
+    },
+    {
+      "bytes": 1408,
+      "path": "OMEGA_HW_CONTRACTS_2026-12-19/OMEGA_HW_CONTRACTS_REPORT_2026-12-19.md",
+      "sha256": "9d723aa1e5292ca59bac73d84d419da017b4099d36dfbc54cee0df6706e39198"
+    },
+    {
+      "bytes": 2904,
+      "path": "OMEGA_HW_CONTRACTS_2026-12-19/omega_hw_contracts.c",
+      "sha256": "98614483c399a51d975bc1a61fab9e048e9ff8e8efc21b276bc90b5095978604"
+    },
+    {
+      "bytes": 1531,
+      "path": "OMEGA_HW_CONTRACTS_2026-12-19/omega_hw_contracts.h",
+      "sha256": "35610749fe10e967cb04cc96b2ec7acc0ff440301a906967383d7085003d18da"
+    },
+    {
+      "bytes": 2150,
+      "path": "OMEGA_HW_CONTRACTS_2026-12-19/omega_rulings.py",
+      "sha256": "8a049d2f7ef22f4e605c47bbc6ecb7f063913071762dbf9c1f7a9c0dd012136a"
+    },
+    {
+      "bytes": 1926,
+      "path": "OMEGA_HW_CONTRACTS_2026-12-19/sol_barrier_ledger.c",
+      "sha256": "4ebdd1151fef62d845e11df64d49ef5db0febe8579f1db72529b0c049b9848ce"
+    },
+    {
+      "bytes": 819,
+      "path": "OMEGA_HW_CONTRACTS_2026-12-19/sol_barrier_ledger.h",
+      "sha256": "8317ca3823500ac92ad9afcb61c194059f6dea16722bfd252326f41996a0aae7"
+    },
+    {
+      "bytes": 2864,
+      "path": "OMEGA_HW_CONTRACTS_2026-12-19/test_omega_contracts.c",
+      "sha256": "d6dde1620f50229766e4f8bd9fc2b2157c0a078d82ca02c27eab272245dd8163"
+    },
+    {
+      "bytes": 649,
+      "path": "OMEGA_HW_CONTRACTS_2026-12-19/test_omega_rulings.py",
+      "sha256": "cfc754190e86c9ea2ed70f307eb28514528a00a0312870778d0d2fca661e7c18"
+    },
+    {
+      "bytes": 1807,
+      "path": "OMEGA_HW_CONTRACTS_2026-12-19/test_sol_barrier_ledger.c",
+      "sha256": "6111ee16df6fc269704fc15b864946b313bf6ef85b3c020f679043ac72b13bab"
+    },
+    {
+      "bytes": 892,
+      "path": "OMEGA_HW_CONTRACTS_2026-12-19/verify_omega.sh",
+      "sha256": "eeb94efe486feb9afcaf731872df1de4367eab6cc6d8180c05644344952937c2"
+    },
+    {
+      "bytes": 1136,
+      "path": "OMEGA_HW_CONTRACTS_2026-12-19/verify_omega_drift.py",
+      "sha256": "37b958882fb168d2c18fb5f136019e3ea47273711b08134bb5bf0d7cbf07114c"
+    },
+    {
+      "bytes": 282,
+      "path": "OMEGA_FIX_STACK_2026-12-19/CHEAT_SHEET_OMEGA_FIX_STACK_2026-12-19.md",
+      "sha256": "cb751388eaa9145e3942a826c5dc2a28455b2bd105e94ae28e5c7b6ccfba11ef"
+    },
+    {
+      "bytes": 81884,
+      "path": "OMEGA_FIX_STACK_2026-12-19/CHEAT_SHEET_OMEGA_FIX_STACK_2026-12-19.png",
+      "sha256": "a18a61c0ee38b35138169e2c16fa3191e655369b57e7a0ebacd8e7e61667cbbe"
+    },
+    {
+      "bytes": 1263,
+      "path": "OMEGA_FIX_STACK_2026-12-19/OMEGA_FIX_STACK_REPORT_2026-12-19.md",
+      "sha256": "3bc1a7f8ef4b448b1002cb13085ce9c8cc6db283e29c1e55c2bbbd80b191adfe"
+    },
+    {
+      "bytes": 5800,
+      "path": "OMEGA_FIX_STACK_2026-12-19/fix_omega_stack.py",
+      "sha256": "d68496882005abe5572b7bc40d184297a0a0af5913b402506ed8f5a39b594cb8"
+    },
+    {
+      "bytes": 7193,
+      "path": "OMEGA_FIX_STACK_2026-12-19/omega_fix_applied/backups/GATEWAY_BOARD_AUDIT_2026-12-19/01_AUDIT_HAVE_VS_MISSING.md",
+      "sha256": "f0864439e780b8ec0fa9247f78c99ff116c46700589e283f95d0f20e1bf95fe2"
+    },
+    {
+      "bytes": 1455,
+      "path": "OMEGA_FIX_STACK_2026-12-19/omega_fix_applied/backups/GATEWAY_WIREGUARD_10_99_2026-12-19/test_gateway_wireguard_10_99.py",
+      "sha256": "e7e4600d52f1491dd320e8d6d577e09f6b13ff75ba47e0494ea6197f43cf9a96"
+    },
+    {
+      "bytes": 444,
+      "path": "OMEGA_FIX_STACK_2026-12-19/omega_fix_applied/omega_fix_report.json",
+      "sha256": "07b8ac09ce8f03d1ae28d16394ead63281b995d31be838658592c5cc867f6f20"
+    },
+    {
+      "bytes": 442,
+      "path": "OMEGA_FIX_STACK_2026-12-19/omega_fix_dry/omega_fix_report.json",
+      "sha256": "b8b4d6d93dcd6678b0ae5d63c88255c113d58fb9ac29c23e39314fa01e89482b"
+    },
+    {
+      "bytes": 6072,
+      "path": "OMEGA_FIX_STACK_2026-12-19/omega_quarantine_manager.py",
+      "sha256": "671538789e4e0d8af86352d23d2dbadec8ca724f3dd728a5dc3bd61bf433c319"
+    },
+    {
+      "bytes": 4374,
+      "path": "OMEGA_FIX_STACK_2026-12-19/quarantine_manifest.json",
+      "sha256": "eb6271dd5794855e99e0f2bf8f80a27bea80ba0039df69c58b70135072786c60"
+    },
+    {
+      "bytes": 2636,
+      "path": "OMEGA_FIX_STACK_2026-12-19/test_fix_omega_stack.py",
+      "sha256": "3c219e47614d312f2c3aa7bc981fa85e132765e1353e39cdccf1b795f84c90b7"
+    },
+    {
+      "bytes": 2452,
+      "path": "OMEGA_FIX_STACK_2026-12-19/test_omega_quarantine_manager.py",
+      "sha256": "6a535b27f61cec93f7f5ba6d5347be1bba5f7813a636e6f1dfef09b9ea86a472"
+    },
+    {
+      "bytes": 1663,
+      "path": "OMEGA_NEXT_2026-12-19/ADDENDUM_LOCKED_RULINGS_2026-12-19.md",
+      "sha256": "15938fcf8f34e3f065fe5e0f9d4c16e5225c41a79efbbe048bbf22290c92c220"
+    },
+    {
+      "bytes": 346,
+      "path": "OMEGA_NEXT_2026-12-19/CHEAT_SHEET_OMEGA_NEXT_2026-12-19.md",
+      "sha256": "fa9f991af9400230792b75d36897141baf872a5c668b3b06e491c7db82acd22d"
+    },
+    {
+      "bytes": 74746,
+      "path": "OMEGA_NEXT_2026-12-19/CHEAT_SHEET_OMEGA_NEXT_2026-12-19.png",
+      "sha256": "ababb8be8d550314a08e38590f5caf9fec5cfa332794b407f8e8d3bf6e3dea78"
+    },
+    {
+      "bytes": 1925,
+      "path": "OMEGA_NEXT_2026-12-19/OMEGA_NEXT_REPORT_2026-12-19.md",
+      "sha256": "7a12b9e83c6fd4e65c04b17c09593e7b3d4171c30f9701c6fa188d71e09b7ce5"
+    },
+    {
+      "bytes": 5814,
+      "path": "OMEGA_NEXT_2026-12-19/fix_omega_stack.py",
+      "sha256": "ca73829c098458d782f877408230b06d0447fce19a1abe8ad2deba0ea5ebd309"
+    },
+    {
+      "bytes": 4006,
+      "path": "OMEGA_NEXT_2026-12-19/omega_next.py",
+      "sha256": "25560f3f910858816d05fc74b4974d683617dfe0ff2cec0de4be334405c5eb89"
+    },
+    {
+      "bytes": 1254,
+      "path": "OMEGA_NEXT_2026-12-19/omega_nftables.nft",
+      "sha256": "b079fa46d036c10dfcb3cd7fddfa5390fd4de4068226ea8b7d274f85f6c3c115"
+    },
+    {
+      "bytes": 6072,
+      "path": "OMEGA_NEXT_2026-12-19/omega_quarantine_manager.py",
+      "sha256": "671538789e4e0d8af86352d23d2dbadec8ca724f3dd728a5dc3bd61bf433c319"
+    },
+    {
+      "bytes": 301,
+      "path": "OMEGA_NEXT_2026-12-19/run_check_rulings.sh",
+      "sha256": "4f32b7aa6d367b1b0a6daf4e7ac48806c9556bd646a949296c5ad47871b0e838"
+    },
+    {
+      "bytes": 195,
+      "path": "OMEGA_NEXT_2026-12-19/run_omega_next.sh",
+      "sha256": "59c17d37061bbbd1843a309a49f544410421c67ef2bae40e9ef95551d3cd58e3"
+    },
+    {
+      "bytes": 2108,
+      "path": "OMEGA_NEXT_2026-12-19/verify_addendum_checklist.py",
+      "sha256": "8baf4d8ba03d14106d19cea6313e29ae5dcb4edbe701f9d6220d3e95c73bae78"
+    },
+    {
+      "bytes": 2570,
+      "path": "OMEGA_NEXT_2026-12-19/verify_omega_drift.py",
+      "sha256": "f85e2fe035c6a8356a1368ed8e30e4a3896ce673cda716b2d4d62642fbb43772"
+    },
+    {
+      "bytes": 1663,
+      "path": "OMEGA_BUNDLE_RUNNER_2026-12-19/ADDENDUM_LOCKED_RULINGS_2026-12-19.md",
+      "sha256": "15938fcf8f34e3f065fe5e0f9d4c16e5225c41a79efbbe048bbf22290c92c220"
+    },
+    {
+      "bytes": 1762,
+      "path": "OMEGA_BUNDLE_RUNNER_2026-12-19/CHEAT_SHEET_OMEGA_BUNDLE_RUNNER_2026-12-19.md",
+      "sha256": "fba20e1df984a7d34883b47dc12c6f8a4ae7cd2bfdc7b676f1b80388b86834cb"
+    },
+    {
+      "bytes": 100881,
+      "path": "OMEGA_BUNDLE_RUNNER_2026-12-19/CHEAT_SHEET_OMEGA_BUNDLE_RUNNER_2026-12-19.png",
+      "sha256": "7f4402020df5486a80c97ac69896ae82289b0fefd2c7f4ea2915c0400a49d1cd"
+    },
+    {
+      "bytes": 2905,
+      "path": "OMEGA_BUNDLE_RUNNER_2026-12-19/OMEGA_BUNDLE_RUNNER_REPORT_2026-12-19.md",
+      "sha256": "fb6a45f353bc9699f715d921cd5f6d48cfababb8e21fdb6bc491358ce3889c93"
+    },
+    {
+      "bytes": 562,
+      "path": "OMEGA_BUNDLE_RUNNER_2026-12-19/check_timing.py",
+      "sha256": "8e711d31652a03633d7e8a6a2a950957aafb1c997871bbde623631d6c6e424e7"
+    },
+    {
+      "bytes": 4025,
+      "path": "OMEGA_BUNDLE_RUNNER_2026-12-19/constraints/ulx3s_v20.lpf",
+      "sha256": "2cd95818750691f5ace92ba13c3901356bcc3b38c8501ffdfc81da0404b0a4e9"
+    },
+    {
+      "bytes": 20225,
+      "path": "OMEGA_BUNDLE_RUNNER_2026-12-19/omega_bundle_runner.py",
+      "sha256": "2c14e341193d810030be33d2d717014272a68c0fcba30b2ccb643209c6e682f8"
+    },
+    {
+      "bytes": 1254,
+      "path": "OMEGA_BUNDLE_RUNNER_2026-12-19/omega_nftables.nft",
+      "sha256": "b079fa46d036c10dfcb3cd7fddfa5390fd4de4068226ea8b7d274f85f6c3c115"
+    },
+    {
+      "bytes": 2163,
+      "path": "OMEGA_BUNDLE_RUNNER_2026-12-19/rtl/sol_lattice_255_top.v",
+      "sha256": "5194bee5ef3d9b850da011803c15fea2d09cfd5194582b4df1b0cdfe64888901"
+    },
+    {
+      "bytes": 12388,
+      "path": "OMEGA_BUNDLE_RUNNER_2026-12-19/rtl/u9_bridge.v",
+      "sha256": "98501393b6487ea99309c5e301360c19245af88341aac607c3f4568d3e71c77f"
+    },
+    {
+      "bytes": 9979,
+      "path": "OMEGA_BUNDLE_RUNNER_2026-12-19/tb/tb_u9_bridge.v",
+      "sha256": "d75ad36874f6a5b499430fd07cea0c541b5383e73de810c17b494ed6ee066961"
+    },
+    {
+      "bytes": 14352,
+      "path": "OMEGA_BUNDLE_RUNNER_2026-12-19/test_omega_bundle_runner.py",
+      "sha256": "69b1819757f680218a99b20d4f4266481060182c921c26d4afb5a210f8d1046d"
+    },
+    {
+      "bytes": 2570,
+      "path": "OMEGA_BUNDLE_RUNNER_2026-12-19/verify_omega_drift.py",
+      "sha256": "f85e2fe035c6a8356a1368ed8e30e4a3896ce673cda716b2d4d62642fbb43772"
+    }
+  ],
+  "missing_source_dirs": [],
+  "out_dir": "/home/hatch/workspace/your_files/OMEGA_NON_SHIP_BUNDLE_2026-12-19/omega_stage",
+  "record": {
+    "envelope_udp_port": 50255,
+    "ethernet_boundary": "OPTION_A_HOST_ONLY",
+    "flash": "REFUSED_DRY_RUN_ONLY",
+    "keys": "USER_SUPPLY",
+    "mb1364_gate": "ACTIVE_BEFORE_QUOTES_AND_FLASH",
+    "q9_combinations": 387420489,
+    "q9_states_per_unit": 9,
+    "q9_units": 9,
+    "quorum": "7-of-11",
+    "scope": "non_ship_non_event_horizon",
+    "soc2_compliant": false,
+    "status": "paper_simulation_only",
+    "wireguard_port": 51820,
+    "wireguard_record": "10.99.0.0/16",
+    "wireguard_retired": "10.255.0.0/16"
+  },
+  "source_dirs": [
+    "SOL_LATTICE_VLAN_MAPPING_2026-12-19",
+    "SOL_LATTICE_NETWORKING_COMPLETE_2026-12-19",
+    "SOL_LATTICE_CRYPTO_COMPLETE_2026-12-19",
+    "Q9_NINE_UNITS_2026-12-19",
+    "Q9_CHIP_COMPLETE_2026-12-19",
+    "PLANE_BASE_OMEGA_OS_OPS_AUDIT_2026-12-19",
+    "SOC2_SECURITY_OPS_INTEGRATION_2026-12-19",
+    "GATEWAY_BOARD_AUDIT_2026-12-19",
+    "GATEWAY_BOARD_FIXES_2026-12-19",
+    "GATEWAY_WIREGUARD_10_99_2026-12-19",
+    "DEEP_PAPER_LAYER_2026-12-19",
+    "OMEGA_HW_CONTRACTS_2026-12-19",
+    "OMEGA_FIX_STACK_2026-12-19",
+    "OMEGA_NEXT_2026-12-19",
+    "OMEGA_BUNDLE_RUNNER_2026-12-19"
+  ],
+  "staged_files": 167,
+  "steps": [
+    {
+      "errors": [],
+      "exit_code": 0,
+      "passed": true,
+      "step": "verify_manifest"
+    },
+    {
+      "errors": [],
+      "exit_code": 0,
+      "passed": true,
+      "step": "verify_archive"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "/home/hatch/workspace/your_files/OMEGA_NON_SHIP_BUNDLE_2026-12-19/test_omega_non_ship_bundle.py"
+      ],
+      "exit_code": 0,
+      "passed": true,
+      "stderr_tail": [
+        "...",
+        "----------------------------------------------------------------------",
+        "Ran 3 tests in 0.007s",
+        "",
+        "OK"
+      ],
+      "stdout_tail": [],
+      "step": "test_omega_non_ship_bundle"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "/home/hatch/workspace/your_files/OMEGA_BUNDLE_RUNNER_2026-12-19/test_omega_bundle_runner.py"
+      ],
+      "exit_code": 0,
+      "passed": true,
+      "stderr_tail": [
+        "...............",
+        "----------------------------------------------------------------------",
+        "Ran 15 tests in 1.157s",
+        "",
+        "OK"
+      ],
+      "stdout_tail": [],
+      "step": "test_omega_bundle_runner"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "/home/hatch/workspace/your_files/GATEWAY_WIREGUARD_10_99_2026-12-19/verify_omega_drift.py"
+      ],
+      "exit_code": 0,
+      "passed": true,
+      "stderr_tail": [],
+      "stdout_tail": [],
+      "step": "drift_check"
+    }
+  ]
+}
