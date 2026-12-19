@@ -1,0 +1,375 @@
+{
+  "audit": {
+    "have_before": [
+      "Acts 0-256 bands",
+      "six subnets",
+      "six VLANs 8/16/96/168/216/246",
+      "gateway .254 broadcast .255 reserved",
+      "UDP 50255 signed envelope",
+      "cross-VLAN signed only",
+      "Sol 0 never routable",
+      "Act 256 loopback",
+      "Eight Laws gate",
+      "quorum 7-of-11",
+      "ML-DSA-87 AES-256-GCM envelope",
+      "hash ledger",
+      "WireGuard hub named in board record"
+    ],
+    "added_now": [
+      "routing table longest-prefix, no default route",
+      "DHCP reservations all 255 acts",
+      "DNS A and AAAA all acts plus gateways",
+      "firewall band matrix with quorum on critical bands",
+      "NAT none policy with egress deny",
+      "QoS DSCP and 802.1p per band",
+      "IPv6 ULA fd53:4f4c::/48 per VLAN /64",
+      "WireGuard peer generator keys USER_SUPPLY",
+      "VRRP RSTP LACP 802.1X redundancy",
+      "NTP syslog MTU multicast all-stop services"
+    ],
+    "still_next": [
+      "real nodes hardware",
+      "hardware-born keys USER_SUPPLY",
+      "MAC addresses USER_SUPPLY",
+      "switch and router hardware config applied live",
+      "deployment",
+      "independent audit"
+    ],
+    "status": "paper simulation, no live network changed"
+  },
+  "bands": [
+    {
+      "name": "Command",
+      "lo": 1,
+      "hi": 15,
+      "vlan": 8,
+      "subnet": "192.168.8.0/24",
+      "dscp": 46,
+      "qos": "EF",
+      "priority": 7,
+      "gateway": "192.168.8.254"
+    },
+    {
+      "name": "Monitoring",
+      "lo": 16,
+      "hi": 95,
+      "vlan": 16,
+      "subnet": "192.168.16.0/24",
+      "dscp": 26,
+      "qos": "AF31",
+      "priority": 4,
+      "gateway": "192.168.16.254"
+    },
+    {
+      "name": "Intervention",
+      "lo": 96,
+      "hi": 165,
+      "vlan": 96,
+      "subnet": "192.168.96.0/24",
+      "dscp": 34,
+      "qos": "AF41",
+      "priority": 6,
+      "gateway": "192.168.96.254"
+    },
+    {
+      "name": "Restoration",
+      "lo": 166,
+      "hi": 215,
+      "vlan": 168,
+      "subnet": "10.168.0.0/24",
+      "dscp": 18,
+      "qos": "AF21",
+      "priority": 3,
+      "gateway": "10.168.0.254"
+    },
+    {
+      "name": "Protection",
+      "lo": 216,
+      "hi": 245,
+      "vlan": 216,
+      "subnet": "10.216.0.0/24",
+      "dscp": 38,
+      "qos": "AF43",
+      "priority": 6,
+      "gateway": "10.216.0.254"
+    },
+    {
+      "name": "Science",
+      "lo": 246,
+      "hi": 255,
+      "vlan": 246,
+      "subnet": "10.246.0.0/24",
+      "dscp": 10,
+      "qos": "AF11",
+      "priority": 2,
+      "gateway": "10.246.0.254"
+    }
+  ],
+  "routes": [
+    {
+      "destination": "192.168.8.0/24",
+      "via": "direct",
+      "interface_vlan": 8,
+      "metric": 0,
+      "band": "Command"
+    },
+    {
+      "destination": "fd53:4f4c:0:8::/64",
+      "via": "direct",
+      "interface_vlan": 8,
+      "metric": 0,
+      "band": "Command"
+    },
+    {
+      "destination": "192.168.16.0/24",
+      "via": "direct",
+      "interface_vlan": 16,
+      "metric": 0,
+      "band": "Monitoring"
+    },
+    {
+      "destination": "fd53:4f4c:0:10::/64",
+      "via": "direct",
+      "interface_vlan": 16,
+      "metric": 0,
+      "band": "Monitoring"
+    },
+    {
+      "destination": "192.168.96.0/24",
+      "via": "direct",
+      "interface_vlan": 96,
+      "metric": 0,
+      "band": "Intervention"
+    },
+    {
+      "destination": "fd53:4f4c:0:60::/64",
+      "via": "direct",
+      "interface_vlan": 96,
+      "metric": 0,
+      "band": "Intervention"
+    },
+    {
+      "destination": "10.168.0.0/24",
+      "via": "direct",
+      "interface_vlan": 168,
+      "metric": 0,
+      "band": "Restoration"
+    },
+    {
+      "destination": "fd53:4f4c:0:a8::/64",
+      "via": "direct",
+      "interface_vlan": 168,
+      "metric": 0,
+      "band": "Restoration"
+    },
+    {
+      "destination": "10.216.0.0/24",
+      "via": "direct",
+      "interface_vlan": 216,
+      "metric": 0,
+      "band": "Protection"
+    },
+    {
+      "destination": "fd53:4f4c:0:d8::/64",
+      "via": "direct",
+      "interface_vlan": 216,
+      "metric": 0,
+      "band": "Protection"
+    },
+    {
+      "destination": "10.246.0.0/24",
+      "via": "direct",
+      "interface_vlan": 246,
+      "metric": 0,
+      "band": "Science"
+    },
+    {
+      "destination": "fd53:4f4c:0:f6::/64",
+      "via": "direct",
+      "interface_vlan": 246,
+      "metric": 0,
+      "band": "Science"
+    },
+    {
+      "destination": "0.0.0.0/0",
+      "via": null,
+      "interface_vlan": null,
+      "metric": null,
+      "band": "none",
+      "policy": "no default route, no internet egress by default"
+    },
+    {
+      "destination": "::/0",
+      "via": null,
+      "interface_vlan": null,
+      "metric": null,
+      "band": "none",
+      "policy": "no default route, no internet egress by default"
+    }
+  ],
+  "services": {
+    "dhcp": "reservations only, no dynamic pool, MAC USER_SUPPLY",
+    "dns": {
+      "servers": [
+        "192.168.8.254",
+        "192.168.16.254"
+      ],
+      "zone": "sol.lattice",
+      "records": 516
+    },
+    "ntp": [
+      "192.168.8.254",
+      "10.216.0.254"
+    ],
+    "syslog": [
+      "192.168.16.254",
+      "10.216.0.254"
+    ],
+    "snmp": "disabled, use signed Monitoring envelopes on UDP 50255",
+    "mtu": 1500,
+    "jumbo_frames": "not used, 1500 everywhere",
+    "multicast_all_stop": "239.255.0.255",
+    "all_stop_note": "0xFF signal separate from Act 255",
+    "ipv6": {
+      "prefix": "fd53:4f4c::/48",
+      "type": "ULA private, no global egress",
+      "slaac": "disabled, static act addresses"
+    },
+    "nat": {
+      "nat": "none",
+      "reason": "all lattice addresses private, identity must survive end to end for signed envelope and ledger",
+      "internet_egress": "deny by default",
+      "exception": "explicit quorum plus test change only, logged"
+    }
+  },
+  "redundancy": [
+    {
+      "band": "Command",
+      "vlan": 8,
+      "vrrp_virtual": "192.168.8.254",
+      "gateway_a": "10.255.8.252",
+      "gateway_b": "10.255.8.253",
+      "management_subnet": "10.255.8.0/24",
+      "vrrp_group": 8,
+      "stp": "RSTP, root on gateway A, priority 4096, B 8192",
+      "lacp": "802.3ad dual uplink, fast timers",
+      "port_security": "802.1X enrolled identity, unknown MAC quarantined to no VLAN"
+    },
+    {
+      "band": "Monitoring",
+      "vlan": 16,
+      "vrrp_virtual": "192.168.16.254",
+      "gateway_a": "10.255.16.252",
+      "gateway_b": "10.255.16.253",
+      "management_subnet": "10.255.16.0/24",
+      "vrrp_group": 16,
+      "stp": "RSTP, root on gateway A, priority 4096, B 8192",
+      "lacp": "802.3ad dual uplink, fast timers",
+      "port_security": "802.1X enrolled identity, unknown MAC quarantined to no VLAN"
+    },
+    {
+      "band": "Intervention",
+      "vlan": 96,
+      "vrrp_virtual": "192.168.96.254",
+      "gateway_a": "10.255.96.252",
+      "gateway_b": "10.255.96.253",
+      "management_subnet": "10.255.96.0/24",
+      "vrrp_group": 96,
+      "stp": "RSTP, root on gateway A, priority 4096, B 8192",
+      "lacp": "802.3ad dual uplink, fast timers",
+      "port_security": "802.1X enrolled identity, unknown MAC quarantined to no VLAN"
+    },
+    {
+      "band": "Restoration",
+      "vlan": 168,
+      "vrrp_virtual": "10.168.0.254",
+      "gateway_a": "10.255.168.252",
+      "gateway_b": "10.255.168.253",
+      "management_subnet": "10.255.168.0/24",
+      "vrrp_group": 168,
+      "stp": "RSTP, root on gateway A, priority 4096, B 8192",
+      "lacp": "802.3ad dual uplink, fast timers",
+      "port_security": "802.1X enrolled identity, unknown MAC quarantined to no VLAN"
+    },
+    {
+      "band": "Protection",
+      "vlan": 216,
+      "vrrp_virtual": "10.216.0.254",
+      "gateway_a": "10.255.216.252",
+      "gateway_b": "10.255.216.253",
+      "management_subnet": "10.255.216.0/24",
+      "vrrp_group": 216,
+      "stp": "RSTP, root on gateway A, priority 4096, B 8192",
+      "lacp": "802.3ad dual uplink, fast timers",
+      "port_security": "802.1X enrolled identity, unknown MAC quarantined to no VLAN"
+    },
+    {
+      "band": "Science",
+      "vlan": 246,
+      "vrrp_virtual": "10.246.0.254",
+      "gateway_a": "10.255.246.252",
+      "gateway_b": "10.255.246.253",
+      "management_subnet": "10.255.246.0/24",
+      "vrrp_group": 246,
+      "stp": "RSTP, root on gateway A, priority 4096, B 8192",
+      "lacp": "802.3ad dual uplink, fast timers",
+      "port_security": "802.1X enrolled identity, unknown MAC quarantined to no VLAN"
+    }
+  ],
+  "qos": [
+    {
+      "act": 1,
+      "band": "Command",
+      "dscp": 46,
+      "class": "EF",
+      "pcp_8021p": 7,
+      "rate_limit_mbps": 1000,
+      "queue": "strict priority"
+    },
+    {
+      "act": 16,
+      "band": "Monitoring",
+      "dscp": 26,
+      "class": "AF31",
+      "pcp_8021p": 4,
+      "rate_limit_mbps": 1000,
+      "queue": "weighted fair"
+    },
+    {
+      "act": 96,
+      "band": "Intervention",
+      "dscp": 34,
+      "class": "AF41",
+      "pcp_8021p": 6,
+      "rate_limit_mbps": 1000,
+      "queue": "weighted fair"
+    },
+    {
+      "act": 166,
+      "band": "Restoration",
+      "dscp": 18,
+      "class": "AF21",
+      "pcp_8021p": 3,
+      "rate_limit_mbps": 1000,
+      "queue": "weighted fair"
+    },
+    {
+      "act": 216,
+      "band": "Protection",
+      "dscp": 38,
+      "class": "AF43",
+      "pcp_8021p": 6,
+      "rate_limit_mbps": 1000,
+      "queue": "weighted fair"
+    },
+    {
+      "act": 246,
+      "band": "Science",
+      "dscp": 10,
+      "class": "AF11",
+      "pcp_8021p": 2,
+      "rate_limit_mbps": 100,
+      "queue": "weighted fair"
+    }
+  ]
+}
