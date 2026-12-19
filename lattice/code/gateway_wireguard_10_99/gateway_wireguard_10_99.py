@@ -21,8 +21,8 @@ def lattice_ip(address):
         return "0.0.0.0"
     if address == ZERO_LOOPBACK_ACT:
         return "127.0.0.1"
-    prefix = BAND_SUBNETS[band_of(address)].split("/")[0].rsplit(".", 1)[0]
-    return prefix + "." + str(address)
+    network = ipaddress.ip_network(BAND_SUBNETS[band_of(address)])
+    return str(network.network_address + address)
 def lattice_route(address):
     ip = lattice_ip(address)
     if address in (254, 255):
@@ -31,8 +31,8 @@ def lattice_route(address):
         return ip + "/32"
     return ip + "/24"
 def lattice_gateway(address):
-    prefix = BAND_SUBNETS[band_of(address)].split("/")[0].rsplit(".", 1)[0]
-    return prefix + ".254"
+    network = ipaddress.ip_network(BAND_SUBNETS[band_of(address)])
+    return str(network.network_address + 254)
 def command_anchor():
     return "192.168.8.1"
 def wg_config_for_peer(act, hub_pubkey, hub_endpoint, peer_pubkey, subnet=WG_SUBNET_RECORD, port=WG_LISTEN_PORT):
