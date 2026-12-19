@@ -1,0 +1,26 @@
+ip link add link eth0 name eth0.8 type vlan id 8
+ip addr add 192.168.8.254/24 dev eth0.8
+ip link set eth0.8 up
+ip link add link eth0 name eth0.16 type vlan id 16
+ip addr add 192.168.16.254/24 dev eth0.16
+ip link set eth0.16 up
+ip link add link eth0 name eth0.96 type vlan id 96
+ip addr add 192.168.96.254/24 dev eth0.96
+ip link set eth0.96 up
+ip link add link eth0 name eth0.168 type vlan id 168
+ip addr add 10.168.0.254/24 dev eth0.168
+ip link set eth0.168 up
+ip link add link eth0 name eth0.216 type vlan id 216
+ip addr add 10.216.0.254/24 dev eth0.216
+ip link set eth0.216 up
+ip link add link eth0 name eth0.246 type vlan id 246
+ip addr add 10.246.0.254/24 dev eth0.246
+ip link set eth0.246 up
+iptables -P FORWARD DROP
+iptables -A FORWARD -i eth0.8 -o eth0.8 -p udp --dport 50255 -j ACCEPT
+iptables -A FORWARD -i eth0.16 -o eth0.16 -p udp --dport 50255 -j ACCEPT
+iptables -A FORWARD -i eth0.96 -o eth0.96 -p udp --dport 50255 -j ACCEPT
+iptables -A FORWARD -i eth0.168 -o eth0.168 -p udp --dport 50255 -j ACCEPT
+iptables -A FORWARD -i eth0.216 -o eth0.216 -p udp --dport 50255 -j ACCEPT
+iptables -A FORWARD -i eth0.246 -o eth0.246 -p udp --dport 50255 -j ACCEPT
+iptables -A FORWARD -p udp --dport 50255 -j ACCEPT

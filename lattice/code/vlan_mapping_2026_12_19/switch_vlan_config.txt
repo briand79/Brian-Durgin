@@ -1,0 +1,18 @@
+vlan 8
+ name SOL_COMMAND
+ exit
+vlan 16
+ name SOL_MONITORING
+ exit
+vlan 96
+ name SOL_INTERVENTION
+ exit
+vlan 168
+ name SOL_RESTORATION
+ exit
+vlan 216
+ name SOL_PROTECTION
+ exit
+vlan 246
+ name SOL_SCIENCE
+ exit
