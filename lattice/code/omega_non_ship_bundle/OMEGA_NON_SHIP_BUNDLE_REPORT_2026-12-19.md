@@ -14,3 +14,4 @@ Honest: paper/simulation only, flash refused MB1364 gate, SOC 2 not compliant, p
 
 Makefile: `make check-rulings` EXIT 0 (exact bundle run + 3 tests OK); `make distclean` removes generated omega_stage/omega_reports only, not run on filed outputs.
 Distclean/realclean tested in copy only: distclean removes omega_stage/omega_reports, realclean also __pycache__; filed deliverables preserved.
+Clean-all tested in copy only: removes omega_stage, omega_reports, __pycache__; filed deliverables preserved.
