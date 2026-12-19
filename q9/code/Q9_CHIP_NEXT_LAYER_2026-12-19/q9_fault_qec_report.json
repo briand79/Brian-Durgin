@@ -1,0 +1,225 @@
+{
+  "system": "Quantum Nine Prime nine separate nine-state units",
+  "layer": "fault injection and QEC recovery across nine units",
+  "status": "simulation_and_paper_only_fabrication_next",
+  "coin": "C9=(2/9)J9-I9",
+  "state_count": {
+    "units": 9,
+    "states_per_unit": 9,
+    "dimension": 387420489,
+    "log10_dimension": 8.588182584953923,
+    "matches_closed_form": true
+  },
+  "code": {
+    "codewords": 6561,
+    "minimum_distance": 4,
+    "data_symbols": 4,
+    "check_symbols": 5,
+    "rate": 0.4444444444444444
+  },
+  "single_fault_exhaustive": {
+    "trials": 472392,
+    "corrected": 472392,
+    "rate": 1.0
+  },
+  "double_fault_exhaustive": {
+    "trials": 2304,
+    "detected_uncorrectable": 2304,
+    "miscorrected_to_wrong_codeword": 0,
+    "returned_original": 0,
+    "detected_rate": 1.0
+  },
+  "triple_fault_exhaustive": {
+    "trials": 43008,
+    "detected_uncorrectable": 42720,
+    "silent_wrong": 288,
+    "detected_rate": 0.9933035714285714
+  },
+  "erasure_patterns": {
+    "0": {
+      "patterns": 1,
+      "recovered": 1,
+      "rate": 1.0
+    },
+    "1": {
+      "patterns": 9,
+      "recovered": 9,
+      "rate": 1.0
+    },
+    "2": {
+      "patterns": 36,
+      "recovered": 36,
+      "rate": 1.0
+    },
+    "3": {
+      "patterns": 84,
+      "recovered": 84,
+      "rate": 1.0
+    },
+    "4": {
+      "patterns": 126,
+      "recovered": 117,
+      "rate": 0.9285714285714286
+    },
+    "5": {
+      "patterns": 126,
+      "recovered": 81,
+      "rate": 0.6428571428571429
+    },
+    "6": {
+      "patterns": 84,
+      "recovered": 0,
+      "rate": 0.0
+    },
+    "7": {
+      "patterns": 36,
+      "recovered": 0,
+      "rate": 0.0
+    },
+    "8": {
+      "patterns": 9,
+      "recovered": 0,
+      "rate": 0.0
+    },
+    "9": {
+      "patterns": 1,
+      "recovered": 0,
+      "rate": 0.0
+    }
+  },
+  "stuck_at_exhaustive": {
+    "trials": 531441,
+    "recovered_original": 531441,
+    "detected_uncorrectable": 0
+  },
+  "sum_mod9_entangling": {
+    "unitarity_error": 0.0,
+    "schmidt_rank": 9,
+    "schmidt_coefficients": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+    ],
+    "entanglement_entropy_bits": 3.169925001442312,
+    "max_entropy_bits": 3.169925001442312
+  },
+  "seeded_recovery_sweep": [
+    {
+      "physical_shift_probability_per_unit": 0.001,
+      "trials": 20000,
+      "clean": 19840,
+      "corrected": 159,
+      "detected_uncorrectable": 1,
+      "silent_wrong": 0,
+      "measured_logical_failure_rate": 5e-05,
+      "analytic_upper_bound_two_or_more_faults": 3.5832377496453766e-05
+    },
+    {
+      "physical_shift_probability_per_unit": 0.003,
+      "trials": 20000,
+      "clean": 19470,
+      "corrected": 525,
+      "detected_uncorrectable": 5,
+      "silent_wrong": 0,
+      "measured_logical_failure_rate": 0.00025,
+      "analytic_upper_bound_two_or_more_faults": 0.0003194944958337734
+    },
+    {
+      "physical_shift_probability_per_unit": 0.01,
+      "trials": 20000,
+      "clean": 18240,
+      "corrected": 1673,
+      "detected_uncorrectable": 87,
+      "silent_wrong": 0,
+      "measured_logical_failure_rate": 0.00435,
+      "analytic_upper_bound_two_or_more_faults": 0.003435730017846375
+    },
+    {
+      "physical_shift_probability_per_unit": 0.03,
+      "trials": 20000,
+      "clean": 15272,
+      "corrected": 4196,
+      "detected_uncorrectable": 532,
+      "silent_wrong": 0,
+      "measured_logical_failure_rate": 0.0266,
+      "analytic_upper_bound_two_or_more_faults": 0.028158234297257
+    },
+    {
+      "physical_shift_probability_per_unit": 0.1,
+      "trials": 20000,
+      "clean": 7591,
+      "corrected": 7876,
+      "detected_uncorrectable": 4526,
+      "silent_wrong": 7,
+      "measured_logical_failure_rate": 0.22665,
+      "analytic_upper_bound_two_or_more_faults": 0.22515902199999976
+    },
+    {
+      "physical_shift_probability_per_unit": 0.2,
+      "trials": 20000,
+      "clean": 2631,
+      "corrected": 6192,
+      "detected_uncorrectable": 11144,
+      "silent_wrong": 33,
+      "measured_logical_failure_rate": 0.55885,
+      "analytic_upper_bound_two_or_more_faults": 0.5637923839999998
+    }
+  ],
+  "correlated_bursts": {
+    "one_row": {
+      "trials": 5000,
+      "detected": 5000,
+      "silent_wrong": 0
+    },
+    "one_column": {
+      "trials": 5000,
+      "detected": 5000,
+      "silent_wrong": 0
+    },
+    "diagonal": {
+      "trials": 5000,
+      "detected": 5000,
+      "silent_wrong": 0
+    },
+    "two_rows": {
+      "trials": 5000,
+      "detected": 4961,
+      "silent_wrong": 39
+    }
+  },
+  "scaling": [
+    {
+      "units": 1,
+      "dimension": 9,
+      "complex128_state_vector_bytes": 144
+    },
+    {
+      "units": 2,
+      "dimension": 81,
+      "complex128_state_vector_bytes": 1296
+    },
+    {
+      "units": 3,
+      "dimension": 729,
+      "complex128_state_vector_bytes": 11664
+    },
+    {
+      "units": 6,
+      "dimension": 531441,
+      "complex128_state_vector_bytes": 8503056
+    },
+    {
+      "units": 9,
+      "dimension": 387420489,
+      "complex128_state_vector_bytes": 6198727824
+    }
+  ],
+  "phase_fault_limit": "computational-basis product code corrects shift faults; phase faults are not corrected by this layer and remain an open next layer",
+  "elapsed_seconds": 25.522
+}
