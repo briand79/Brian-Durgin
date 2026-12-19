@@ -58,6 +58,28 @@ def verify_manifest(manifest, staged):
         if sha256_file(target) != item["sha256"]:
             errors.append(item["path"] + ":sha256_mismatch")
     return {"passed": not errors and len(manifest) == len(INPUTS), "checked": len(manifest), "errors": errors}
+def strict_manifest_check(manifest, staged, allow_new_artifacts=False):
+    expected = set(INPUTS)
+    manifest_paths = [item["path"] for item in manifest]
+    actual = set()
+    if staged.is_dir():
+        for path in staged.rglob("*"):
+            if path.is_file():
+                actual.add(str(path.relative_to(staged)))
+    errors = []
+    for path in sorted(expected - actual):
+        errors.append(path + ":missing_file")
+    if not allow_new_artifacts:
+        for path in sorted(actual - expected):
+            errors.append(path + ":extra_file")
+    for path in sorted(expected - set(manifest_paths)):
+        errors.append(path + ":missing_manifest_entry")
+    if not allow_new_artifacts:
+        for path in sorted(set(manifest_paths) - expected):
+            errors.append(path + ":extra_manifest_entry")
+    if len(manifest_paths) != len(set(manifest_paths)):
+        errors.append("manifest:duplicate_entry")
+    return {"passed": not errors, "expected": sorted(expected), "actual": sorted(actual), "errors": errors}
 def nft_structural_check(text):
     checks = {
         "table_inet_omega": "table inet omega" in text,
@@ -79,12 +101,61 @@ def timing_check(report_path, target_mhz):
     minimum = min(values) if values else 0.0
     violations = int(data.get("timing_violations", 0) or 0)
     return {"passed": minimum >= target_mhz and violations == 0, "target_mhz": target_mhz, "min_fmax_mhz": minimum, "violations": violations}
+def write_json_report(args, summary):
+    if not args.json_report:
+        return
+    target = pathlib.Path(args.json_report).expanduser()
+    if not target.is_absolute():
+        target = (pathlib.Path.cwd() / target).resolve()
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+def compare_reports(left, right, allow_new_artifacts=False):
+    errors = []
+    if left.get("all_passed") != right.get("all_passed"):
+        errors.append("all_passed_mismatch")
+    left_steps = [(s.get("step"), s.get("passed")) for s in left.get("steps", [])]
+    right_steps = [(s.get("step"), s.get("passed")) for s in right.get("steps", [])]
+    if left_steps != right_steps:
+        errors.append("steps_mismatch")
+    left_manifest = {i.get("path"): i.get("sha256") for i in left.get("manifest", [])}
+    right_manifest = {i.get("path"): i.get("sha256") for i in right.get("manifest", [])}
+    if allow_new_artifacts:
+        for path, digest in left_manifest.items():
+            if right_manifest.get(path) != digest:
+                errors.append("manifest_sha256_mismatch:" + str(path))
+    elif left_manifest != right_manifest:
+        errors.append("manifest_sha256_mismatch")
+    if left.get("record") != right.get("record"):
+        errors.append("record_mismatch")
+    return {"passed": not errors, "errors": errors, "left_steps": left_steps, "right_steps": right_steps}
+def compare_report_files(left_path, right_path, allow_new_artifacts=False):
+    left = json.loads(pathlib.Path(left_path).read_text(encoding="utf-8"))
+    right = json.loads(pathlib.Path(right_path).read_text(encoding="utf-8"))
+    result = compare_reports(left, right, allow_new_artifacts)
+    result["left"] = str(left_path)
+    result["right"] = str(right_path)
+    sys.stdout.write(json.dumps(result, sort_keys=True) + "\n")
+    return 0 if result["passed"] else 1
 def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("--out-dir", default="./omega_stage")
     parser.add_argument("--verify-only", action="store_true")
+    parser.add_argument("--strict-manifest", action="store_true")
+    parser.add_argument("--json-report", default="")
+    parser.add_argument("--compare-report", nargs=2, metavar=("LEFT", "RIGHT"))
+    parser.add_argument("--allow-new-artifacts", action="store_true")
     parser.add_argument("--root", default=str(pathlib.Path(__file__).resolve().parent))
+    raw = list(sys.argv[1:] if argv is None else argv)
+    if raw and raw[0] == "compare-report":
+        allow_new = "--allow-new-artifacts" in raw
+        paths = [item for item in raw[1:] if item != "--allow-new-artifacts"]
+        if len(paths) != 2:
+            sys.stdout.write(json.dumps({"passed": False, "errors": ["usage: compare-report LEFT RIGHT [--allow-new-artifacts]"]}, sort_keys=True) + "\n")
+            return 2
+        return compare_report_files(paths[0], paths[1], allow_new)
     args = parser.parse_args(argv)
+    if args.compare_report:
+        return compare_report_files(args.compare_report[0], args.compare_report[1], args.allow_new_artifacts)
     root = pathlib.Path(args.root).expanduser().resolve()
     out = pathlib.Path(args.out_dir).expanduser()
     if not out.is_absolute():
@@ -106,16 +177,21 @@ def main(argv=None):
         manifest.append({"path": relative, "bytes": target.stat().st_size, "sha256": sha256_file(target)})
     steps = []
     manifest_check = verify_manifest(manifest, staged)
+    strict_check = strict_manifest_check(manifest, staged, args.allow_new_artifacts) if args.strict_manifest else {"passed": True, "errors": []}
+    if args.strict_manifest and not strict_check["passed"]:
+        manifest_check = {"passed": False, "checked": manifest_check["checked"], "errors": manifest_check["errors"] + strict_check["errors"], "strict": strict_check}
     steps.append({"step": "verify_manifest", "command": [], "exit_code": 0 if manifest_check["passed"] and not missing else 1, "passed": manifest_check["passed"] and not missing, "manifest_check": manifest_check, "stdout_tail": [], "stderr_tail": manifest_check["errors"]})
     if args.verify_only:
         summary = {"record": RECORD, "out_dir": str(out), "staged_files": len(manifest), "missing_inputs": missing, "manifest": manifest, "steps": steps, "all_passed": steps[0]["passed"], "verify_only": True, "flash_attempted": False, "pin_holes": [], "deletions": 0}
         (out / "omega_bundle_summary.json").write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        write_json_report(args, summary)
         (out / "SHA256SUMS").write_text("".join(item["sha256"] + "  bundle/" + item["path"] + "\n" for item in manifest), encoding="utf-8")
         sys.stdout.write(json.dumps({"all_passed": summary["all_passed"], "verify_only": True, "staged_files": len(manifest), "steps": [(s["step"], s["passed"]) for s in steps]}, sort_keys=True) + "\n")
         return 0 if summary["all_passed"] else 1
     if not steps[0]["passed"]:
         summary = {"record": RECORD, "out_dir": str(out), "staged_files": len(manifest), "missing_inputs": missing, "manifest": manifest, "steps": steps, "all_passed": False, "flash_attempted": False, "pin_holes": [], "deletions": 0, "fail_closed": "verify_manifest_failed_before_drift_nft_fpga"}
         (out / "omega_bundle_summary.json").write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        write_json_report(args, summary)
         sys.stdout.write(json.dumps({"all_passed": False, "fail_closed": summary["fail_closed"], "errors": manifest_check["errors"]}, sort_keys=True) + "\n")
         return 1
     gateway = root.parent / "GATEWAY_WIREGUARD_10_99_2026-12-19"
@@ -175,6 +251,7 @@ def main(argv=None):
         "deletions": 0,
     }
     (out / "omega_bundle_summary.json").write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    write_json_report(args, summary)
     (out / "SHA256SUMS").write_text("".join(item["sha256"] + "  bundle/" + item["path"] + "\n" for item in manifest), encoding="utf-8")
     sys.stdout.write(json.dumps({"all_passed": summary["all_passed"], "staged_files": len(manifest), "steps": [(s["step"], s["passed"]) for s in steps], "flash_attempted": False}, sort_keys=True) + "\n")
     return 0 if summary["all_passed"] else 1

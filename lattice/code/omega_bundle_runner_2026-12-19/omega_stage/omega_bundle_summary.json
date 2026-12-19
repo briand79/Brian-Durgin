@@ -193,9 +193,9 @@
         "3.49. Executing JSON backend.",
         "",
         "Warnings: 1 unique messages, 1 total",
-        "End of script. Logfile hash: deaf13ac74, CPU: user 1.28s system 0.06s, MEM: 35.14 MB peak",
+        "End of script. Logfile hash: deaf13ac74, CPU: user 1.32s system 0.07s, MEM: 35.20 MB peak",
         "Yosys 0.33 (git sha1 2584903a060)",
-        "Time spent: 24% 16x read_verilog (0 sec), 19% 1x abc (0 sec), ..."
+        "Time spent: 23% 16x read_verilog (0 sec), 21% 1x abc (0 sec), ..."
       ],
       "step": "fpga_synth_dry_run"
     },

@@ -4,7 +4,7 @@ Brian Durgin design and rulings. Muse wrote code under Brian orders, open source
 
 ## Run
 `python3 omega_bundle_runner.py --out-dir ./omega_stage` — EXIT 0
-`python3 omega_bundle_runner.py --out-dir ./omega_stage --verify-only` — EXIT 0, verify_manifest only, all_passed true, staged 8 files, tests 6/6 PASS.
+`python3 omega_bundle_runner.py --out-dir ./omega_stage --verify-only --strict-manifest --json-report ./omega_stage/report.json` — EXIT 0, verify_manifest only, extra/missing files fail, report.json written, all_passed true, staged 8 files, tests 11/11 PASS.
 
 ## Steps
 - verify_manifest FIRST, fail-closed before drift/nft/FPGA — SHA256+size, tamper test PASS
@@ -18,3 +18,7 @@ Brian Durgin design and rulings. Muse wrote code under Brian orders, open source
 - Lint waivers: UNUSEDPARAM (CLK_HZ) and UNUSEDSIGNAL (shift_reg bit 23) waived in runner flags, named here.
 - Keys USER_SUPPLY, quorum 7-of-11, Option A host-only ethernet, SOC 2 not compliant.
 - Paper/simulation only. Fabrication, hardware-born keys, real nodes, deployment, audit next.
+
+Compare: `python3 omega_bundle_runner.py compare-report ./omega_stage/report.json ./omega_stage/report_baseline.json` — EXIT 0; drift in all_passed/steps/manifest/record fails.
+
+Allow new: `--allow-new-artifacts` — extra files/entries allowed, missing/tamper still fail. Exact verify/compare runs EXIT 0.

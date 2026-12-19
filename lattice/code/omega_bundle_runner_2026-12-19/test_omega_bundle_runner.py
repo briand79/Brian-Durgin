@@ -44,6 +44,69 @@ class OmegaBundleRunnerTests(unittest.TestCase):
             summary = json.loads((pathlib.Path(tmp) / "omega_bundle_summary.json").read_text(encoding="utf-8"))
             self.assertTrue(summary["verify_only"])
             self.assertEqual([s["step"] for s in summary["steps"]], ["verify_manifest"])
+    def test_strict_manifest_extra_missing_fail(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            staged = pathlib.Path(tmp)
+            manifest = []
+            for relative in runner.INPUTS:
+                target = staged / relative
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(b"omega")
+                manifest.append({"path": relative, "bytes": 5, "sha256": runner.sha256_file(target)})
+            self.assertTrue(runner.strict_manifest_check(manifest, staged)["passed"])
+            (staged / "extra.txt").write_bytes(b"x")
+            result = runner.strict_manifest_check(manifest, staged)
+            self.assertFalse(result["passed"])
+            self.assertIn("extra.txt:extra_file", result["errors"])
+            (staged / "extra.txt").unlink()
+            (staged / runner.INPUTS[0]).unlink()
+            result = runner.strict_manifest_check(manifest, staged)
+            self.assertFalse(result["passed"])
+            self.assertIn(runner.INPUTS[0] + ":missing_file", result["errors"])
+    def test_verify_only_strict_cli(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            result = subprocess.run([sys.executable, "omega_bundle_runner.py", "--out-dir", tmp, "--verify-only", "--strict-manifest"], cwd=pathlib.Path(__file__).parent, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+    def test_json_report_cli(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            report = pathlib.Path(tmp) / "report.json"
+            result = subprocess.run([sys.executable, "omega_bundle_runner.py", "--out-dir", tmp, "--verify-only", "--strict-manifest", "--json-report", str(report)], cwd=pathlib.Path(__file__).parent, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            data = json.loads(report.read_text(encoding="utf-8"))
+            self.assertTrue(data["all_passed"])
+            self.assertTrue(data["verify_only"])
+    def test_compare_report_exact_and_drift(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            left = pathlib.Path(tmp) / "left.json"
+            right = pathlib.Path(tmp) / "right.json"
+            data = {"all_passed": True, "record": runner.RECORD, "steps": [{"step": "verify_manifest", "passed": True}], "manifest": [{"path": "a", "sha256": "x"}]}
+            left.write_text(json.dumps(data), encoding="utf-8")
+            right.write_text(json.dumps(data), encoding="utf-8")
+            result = subprocess.run([sys.executable, "omega_bundle_runner.py", "compare-report", str(left), str(right)], cwd=pathlib.Path(__file__).parent, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            data["all_passed"] = False
+            right.write_text(json.dumps(data), encoding="utf-8")
+            result = subprocess.run([sys.executable, "omega_bundle_runner.py", "--compare-report", str(left), str(right)], cwd=pathlib.Path(__file__).parent, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 1)
+            self.assertIn("all_passed_mismatch", result.stdout)
+    def test_allow_new_artifacts(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            staged = pathlib.Path(tmp)
+            manifest = []
+            for relative in runner.INPUTS:
+                target = staged / relative
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(b"omega")
+                manifest.append({"path": relative, "bytes": 5, "sha256": runner.sha256_file(target)})
+            (staged / "new_artifact.txt").write_bytes(b"new")
+            self.assertFalse(runner.strict_manifest_check(manifest, staged)["passed"])
+            self.assertTrue(runner.strict_manifest_check(manifest, staged, True)["passed"])
+            (staged / runner.INPUTS[0]).unlink()
+            self.assertFalse(runner.strict_manifest_check(manifest, staged, True)["passed"])
+            left = {"all_passed": True, "record": runner.RECORD, "steps": [], "manifest": [{"path": "a", "sha256": "x"}]}
+            right = {"all_passed": True, "record": runner.RECORD, "steps": [], "manifest": [{"path": "a", "sha256": "x"}, {"path": "b", "sha256": "y"}]}
+            self.assertFalse(runner.compare_reports(left, right)["passed"])
+            self.assertTrue(runner.compare_reports(left, right, True)["passed"])
     def test_exact_cli_shape(self):
         result = subprocess.run([sys.executable, "omega_bundle_runner.py", "--help"], cwd=pathlib.Path(__file__).parent, capture_output=True, text=True)
         self.assertEqual(result.returncode, 0)
