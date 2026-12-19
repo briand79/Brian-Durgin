@@ -1,0 +1,63 @@
+id,area,check,verdict,value,detail
+A1,consistency,Ledger 34.7+15.467,PASS_PAPER,50.167 GW,16 crystals; per-crystal 15.467/16 = 0.966688 GW (0.967 rounded)
+A2,consistency,20-crystal fallback arithmetic (NOT adopted),PASS_PAPER,54.034 GW,54.033 GW of record (0.001 GW rounding in per-crystal figure); baseline stays 16 until Brian rules
+A3,consistency,Ring mass sum X+Y+Z+brass,PASS_PAPER,3503.8 t,1133.0+967.8+1240.9+162.1; lighter hollow-shell machine of record
+A4,consistency,Gearing 10x10x30 and tooth ratios,PASS_PAPER,3000:1; 840/28=720/24=600/20=30,"1500 RPM motor side -> 0.50 RPM; exact, no rounding"
+A5,consistency,Stale-number trap in older files,HOLD,57.9 GW / 24 crystals still in pre-002 docs,Superseded for 002 by 50.167 GW / 16 crystals (2026-12-16 ruling). Older files are history; any post/sheet must use 002 numbers
+B1,GATE_05,32-bay diagonal margin vs floor,HOLD,1.377 vs 1.39 floor = 0.94% below floor,Gate holds. Needs x1.0094 uplift in margin to reach floor; NO redesign made here
+B2,GATE_05,Earlier brass study vs 002G margin,HOLD,"1.48x (2026-12-17, 0.85 weld knockdown) vs 1.377 (002G)","Implied extra knockdown factor 0.930 in 002G not itemised in the local reconciliation note — inputs (yield, K, uneven factor, weld factor) must be reconciled on paper before any ruling"
+B3,GATE_05,40-bay/20-crystal fallback,PASS_PAPER,"+0.5 t, 54.033 GW (of record)","Fallback only. Adopting it is Brian's ruling, not made here"
+C100,source,Casimir density at 100 nm vs need,OPEN,"-4.334 J/m3, 39.60 orders short","Ideal plates; real gold ~0.44x at 100 nm makes it worse. Balance closed, source open"
+C30,source,Casimir density at 30 nm vs need,OPEN,"-535 J/m3, 37.51 orders short","Ideal plates; real gold ~0.44x at 100 nm makes it worse. Balance closed, source open"
+C10,source,Casimir density at 10 nm vs need,OPEN,"-4.334e+04 J/m3, 35.60 orders short","Ideal plates; real gold ~0.44x at 100 nm makes it worse. Balance closed, source open"
+C4,source,Speed lever (v/c)^2,OPEN,0.01c still 33.51 orders short @30 nm,Casimir 30 nm matches need only near 1.76e-19 c. Slowing down does not close it at any useful speed
+C5,source,Quantum-inequality payback,OPEN,sustained source: none known,Any negative pulse must be repaid by larger positive pulse nearby in time (Ford-Roman). Seven-gate socket stays HOLD_SOURCE_OPEN
+D1,materials,Hoop demand 2.49e39 Pa vs CNT-class 1e11 Pa,OPEN,28.4 orders gap,"EVENT HORIZON composite is a specification, no sample exists. Shell cannot be held by any known material"
+E1.0,core,D-T burn if ledger = fusion power x eta=1.0,MISSING_INPUT,"1.779e+22 rxn/s; T 7.70 kg/day, D 5.14 kg/day",Ledger efficiency (fusion vs electric) is not ruled — parametric only. Tritium must be bred ~1 per reaction (Li blanket) or supplied; no breeding paper on file found
+E0.5,core,D-T burn if ledger = fusion power x eta=0.5,MISSING_INPUT,"3.558e+22 rxn/s; T 15.40 kg/day, D 10.28 kg/day",Ledger efficiency (fusion vs electric) is not ruled — parametric only. Tritium must be bred ~1 per reaction (Li blanket) or supplied; no breeding paper on file found
+E3,core,Neutron / alpha split of D-T power,PASS_PAPER,"neutrons 80.1% = 40.19 GW, alphas 9.98 GW (at eta=1)","Neutron wall loading, shielding and crew dose have no sized paper on file — hole, parametric next"
+E4_R2,core,"Neutron wall loading, spherical wall R=2 m",MISSING_INPUT,799.57 MW/m2,Core radius / first-wall area not in 002 record; ITER-class walls are ~0.5-1 MW/m2 for scale
+E4_R5,core,"Neutron wall loading, spherical wall R=5 m",MISSING_INPUT,127.93 MW/m2,Core radius / first-wall area not in 002 record; ITER-class walls are ~0.5-1 MW/m2 for scale
+E4_R10,core,"Neutron wall loading, spherical wall R=10 m",MISSING_INPUT,31.98 MW/m2,Core radius / first-wall area not in 002 record; ITER-class walls are ~0.5-1 MW/m2 for scale
+F1,core,Beta check B=5T n=1e20 T=10keV,PASS_PAPER,beta 3.22%,"Reproduces 3.22% of record. Lawson tau_E>=3.0 s for THIS core: unproved, no confinement paper"
+F2,core,Stored plasma thermal energy density,MISSING_INPUT,0.48 MJ/m3,Total stored energy needs core volume (missing input); SCRAM dump sizing cannot close without it
+G_0.001_1000,thermal,Radiator area waste 0.1% at 1000 K,MISSING_INPUT,983 m2,"Waste-heat fraction is Brian's ruling / measurement, not on file; area scales linearly with it"
+G_0.001_1200,thermal,Radiator area waste 0.1% at 1200 K,MISSING_INPUT,474 m2,"Waste-heat fraction is Brian's ruling / measurement, not on file; area scales linearly with it"
+G_0.01_1000,thermal,Radiator area waste 1% at 1000 K,MISSING_INPUT,"9,830 m2","Waste-heat fraction is Brian's ruling / measurement, not on file; area scales linearly with it"
+G_0.01_1200,thermal,Radiator area waste 1% at 1200 K,MISSING_INPUT,"4,741 m2","Waste-heat fraction is Brian's ruling / measurement, not on file; area scales linearly with it"
+G_0.05_1000,thermal,Radiator area waste 5% at 1000 K,MISSING_INPUT,"49,151 m2","Waste-heat fraction is Brian's ruling / measurement, not on file; area scales linearly with it"
+G_0.05_1200,thermal,Radiator area waste 5% at 1200 K,MISSING_INPUT,"23,703 m2","Waste-heat fraction is Brian's ruling / measurement, not on file; area scales linearly with it"
+G_0.1_1000,thermal,Radiator area waste 10% at 1000 K,MISSING_INPUT,"98,302 m2","Waste-heat fraction is Brian's ruling / measurement, not on file; area scales linearly with it"
+G_0.1_1200,thermal,Radiator area waste 10% at 1200 K,MISSING_INPUT,"47,407 m2","Waste-heat fraction is Brian's ruling / measurement, not on file; area scales linearly with it"
+G5,thermal,Crystal absorption heat,HOLD,"1 ppm=967 W, 10 ppm=9.67 kW, 0.1%=967 kW per crystal",Absorption ppm is a bench measurement; no crystal exists yet. Melting point alone does not save it
+G6,thermal,Known small heats,PASS_PAPER,bearings ~262 W; copper Joule ~0.90 MW worst paper case,"Both negligible vs 50.167 GW; radiator/waste fraction is the thermal wall, not these"
+H100,casimir,Plate attraction pressure at 100 nm,HOLD,13.0 Pa (0.000 atm) per m2 of plate,Structure must resist this everywhere; snap-in gradient dP/dd=4P/d = 5.201e+08 Pa/m at this gap
+H30,casimir,Plate attraction pressure at 30 nm,HOLD,"1,605.1 Pa (0.016 atm) per m2 of plate",Structure must resist this everywhere; snap-in gradient dP/dd=4P/d = 2.140e+11 Pa/m at this gap
+H_T1go,casimir,Thermal expansion moving a 30 nm gap (gold 1 m),OPEN,delta-T of 0.00214 K moves the gap by its full width,"Gap control / metrology / thermal stability paper is missing — metre-scale structures drift microns per kelvin, gap is 30 nm"
+H_T10go,casimir,Thermal expansion moving a 30 nm gap (gold 10 m),OPEN,delta-T of 0.00021 K moves the gap by its full width,"Gap control / metrology / thermal stability paper is missing — metre-scale structures drift microns per kelvin, gap is 30 nm"
+H_T1co,casimir,Thermal expansion moving a 30 nm gap (copper 1 m),OPEN,delta-T of 0.00176 K moves the gap by its full width,"Gap control / metrology / thermal stability paper is missing — metre-scale structures drift microns per kelvin, gap is 30 nm"
+I0.01,crystals,"Throughput density, facet area 0.01 m2",MISSING_INPUT,9.670e+10 W/m2,Facet area not in 002 record; damage threshold comparison cannot close without it
+I0.1,crystals,"Throughput density, facet area 0.1 m2",MISSING_INPUT,9.670e+09 W/m2,Facet area not in 002 record; damage threshold comparison cannot close without it
+I1.0,crystals,"Throughput density, facet area 1.0 m2",MISSING_INPUT,9.670e+08 W/m2,Facet area not in 002 record; damage threshold comparison cannot close without it
+I10.0,crystals,"Throughput density, facet area 10.0 m2",MISSING_INPUT,9.670e+07 W/m2,Facet area not in 002 record; damage threshold comparison cannot close without it
+J1,dynamics,Gold-ring rotational KE at 0.50 RPM,PASS_PAPER,1.16 MJ,"I_gold 8.446e+08 kg m2 reproduces record 8.446e8; rim speed X 1.12 m/s — spin loads tiny, gravity on ground governs"
+J2,dynamics,"Gyro torque I*omega*Omega (vectors, never scalars)",PASS_PAPER,2.32 MN m,Reproduces 2.32 MN m of record at spin=precession=0.50 RPM
+J3_1,dynamics,"Emergency stop torque, stop in 1 min",PASS_PAPER,737.1 kN m,Paper fault case; brake/drive sizing itself is fabrication-stage
+J3_10,dynamics,"Emergency stop torque, stop in 10 min",PASS_PAPER,73.7 kN m,Paper fault case; brake/drive sizing itself is fabrication-stage
+J3_60,dynamics,"Emergency stop torque, stop in 60 min",PASS_PAPER,12.3 kN m,Paper fault case; brake/drive sizing itself is fabrication-stage
+J4,dynamics,Spin-up time at 1 MW net drive,PASS_PAPER,1.16 s,Rotational energy is small; spin-up is not power-limited on paper
+J5,dynamics,One crystal dead — coverage fault,HOLD,spacing 45->90 deg on that ring; uncovered arc ~42.9 deg at 47.1 deg cone,"No fault-tolerance ruling on file: run degraded, swap, or HOLD? Brian's ruling"
+K10000,electrical,Bus current at 10 kV,MISSING_INPUT,5016.7 kA,"Bus voltage is Brian's ruling, not yet made; 100 kV case = 502 kA of record. Insulation/arc/quench paper missing"
+K100000,electrical,Bus current at 100 kV,MISSING_INPUT,501.7 kA,"Bus voltage is Brian's ruling, not yet made; 100 kV case = 502 kA of record. Insulation/arc/quench paper missing"
+K1000000,electrical,Bus current at 1000 kV,MISSING_INPUT,50.2 kA,"Bus voltage is Brian's ruling, not yet made; 100 kV case = 502 kA of record. Insulation/arc/quench paper missing"
+K_L0.5,electrical,Copper loop inductance (a=0.5 m) / stored energy at 347 kA,MISSING_INPUT,"L=51.8 uH, E=3.12 MJ",Order-of-magnitude only; quench/short-circuit dump paper missing
+K_L1.0,electrical,Copper loop inductance (a=1.0 m) / stored energy at 347 kA,MISSING_INPUT,"L=40.9 uH, E=2.46 MJ",Order-of-magnitude only; quench/short-circuit dump paper missing
+L51.81,coverage,Cone 51.81 deg vs 45 deg spacing,PASS_PAPER,overlap +6.81 deg,Real cone is a bench measurement; simulated PASS only (2026-12-17)
+L47.1,coverage,Cone 47.1 deg vs 45 deg spacing,PASS_PAPER,overlap +2.10 deg,Real cone is a bench measurement; simulated PASS only (2026-12-17)
+L45.0,coverage,Cone 45.0 deg vs 45 deg spacing,HOLD,overlap +0.00 deg,Real cone is a bench measurement; simulated PASS only (2026-12-17)
+L42.39,coverage,Cone 42.39 deg vs 45 deg spacing,HOLD,overlap -2.61 deg,Real cone is a bench measurement; simulated PASS only (2026-12-17)
+M1,fatigue,Ring revolutions / gear cycles,HOLD,"262,800 rev/yr ring; pinion-side ~788M rev/yr","Miner 0.0005 on file for brass; full fatigue spectrum (start/stop, wobble, thermal) paper missing"
+N1,ship,Bubble size vs ship Rev 1,OPEN,ship diagonal 343.1 m vs 46 m bubble carried; volume ratio 415x,"Integration open of record: bubble >=343 m class to enclose ship; steering/aim before formation, zero is Sol"
+O1,control,READY gate truth table (32 cases),PASS_PAPER,READY in 1/32 cases (all-true only),"With source open, READY is unreachable in simulation — HOLD_SOURCE_OPEN fail-closed, as designed. Q9 advisory only"
+O2,control,Sensor-loss / degraded-mode paper,MISSING_INPUT,not on file for engine sensors,Forks are sensors only; what the master computer does on fork/cone/temperature sensor loss needs a paper ruling
+P1,inputs,Paper defaults awaiting Brian / measurement,HOLD,"bus voltage, waste fraction, exhaust speed, bubble size, cone, facet area, core volume/radius, crystal mass, alloy certs","Every MISSING_INPUT above traces to this list. Defaults used in prior studies are reversible, not rulings"

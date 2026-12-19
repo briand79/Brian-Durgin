@@ -1,0 +1,67 @@
+Event Horizon 002G holes audit — verification 2026-12-19
+Paper/simulation only. NO redesign.
+Baseline: 16 crystals, 50.167 GW, GATE_05 HOLD, HOLD_SOURCE_OPEN
+Checks: 62  {'PASS_PAPER': 17, 'HOLD': 11, 'OPEN': 10, 'MISSING_INPUT': 24}
+
+[PASS_PAPER] A1 Ledger 34.7+15.467: 50.167 GW
+[PASS_PAPER] A2 20-crystal fallback arithmetic (NOT adopted): 54.034 GW
+[PASS_PAPER] A3 Ring mass sum X+Y+Z+brass: 3503.8 t
+[PASS_PAPER] A4 Gearing 10x10x30 and tooth ratios: 3000:1; 840/28=720/24=600/20=30
+[HOLD] A5 Stale-number trap in older files: 57.9 GW / 24 crystals still in pre-002 docs
+[HOLD] B1 32-bay diagonal margin vs floor: 1.377 vs 1.39 floor = 0.94% below floor
+[HOLD] B2 Earlier brass study vs 002G margin: 1.48x (2026-12-17, 0.85 weld knockdown) vs 1.377 (002G)
+[PASS_PAPER] B3 40-bay/20-crystal fallback: +0.5 t, 54.033 GW (of record)
+[OPEN] C100 Casimir density at 100 nm vs need: -4.334 J/m3, 39.60 orders short
+[OPEN] C30 Casimir density at 30 nm vs need: -535 J/m3, 37.51 orders short
+[OPEN] C10 Casimir density at 10 nm vs need: -4.334e+04 J/m3, 35.60 orders short
+[OPEN] C4 Speed lever (v/c)^2: 0.01c still 33.51 orders short @30 nm
+[OPEN] C5 Quantum-inequality payback: sustained source: none known
+[OPEN] D1 Hoop demand 2.49e39 Pa vs CNT-class 1e11 Pa: 28.4 orders gap
+[MISSING_INPUT] E1.0 D-T burn if ledger = fusion power x eta=1.0: 1.779e+22 rxn/s; T 7.70 kg/day, D 5.14 kg/day
+[MISSING_INPUT] E0.5 D-T burn if ledger = fusion power x eta=0.5: 3.558e+22 rxn/s; T 15.40 kg/day, D 10.28 kg/day
+[PASS_PAPER] E3 Neutron / alpha split of D-T power: neutrons 80.1% = 40.19 GW, alphas 9.98 GW (at eta=1)
+[MISSING_INPUT] E4_R2 Neutron wall loading, spherical wall R=2 m: 799.57 MW/m2
+[MISSING_INPUT] E4_R5 Neutron wall loading, spherical wall R=5 m: 127.93 MW/m2
+[MISSING_INPUT] E4_R10 Neutron wall loading, spherical wall R=10 m: 31.98 MW/m2
+[PASS_PAPER] F1 Beta check B=5T n=1e20 T=10keV: beta 3.22%
+[MISSING_INPUT] F2 Stored plasma thermal energy density: 0.48 MJ/m3
+[MISSING_INPUT] G_0.001_1000 Radiator area waste 0.1% at 1000 K: 983 m2
+[MISSING_INPUT] G_0.001_1200 Radiator area waste 0.1% at 1200 K: 474 m2
+[MISSING_INPUT] G_0.01_1000 Radiator area waste 1% at 1000 K: 9,830 m2
+[MISSING_INPUT] G_0.01_1200 Radiator area waste 1% at 1200 K: 4,741 m2
+[MISSING_INPUT] G_0.05_1000 Radiator area waste 5% at 1000 K: 49,151 m2
+[MISSING_INPUT] G_0.05_1200 Radiator area waste 5% at 1200 K: 23,703 m2
+[MISSING_INPUT] G_0.1_1000 Radiator area waste 10% at 1000 K: 98,302 m2
+[MISSING_INPUT] G_0.1_1200 Radiator area waste 10% at 1200 K: 47,407 m2
+[HOLD] G5 Crystal absorption heat: 1 ppm=967 W, 10 ppm=9.67 kW, 0.1%=967 kW per crystal
+[PASS_PAPER] G6 Known small heats: bearings ~262 W; copper Joule ~0.90 MW worst paper case
+[HOLD] H100 Plate attraction pressure at 100 nm: 13.0 Pa (0.000 atm) per m2 of plate
+[HOLD] H30 Plate attraction pressure at 30 nm: 1,605.1 Pa (0.016 atm) per m2 of plate
+[OPEN] H_T1go Thermal expansion moving a 30 nm gap (gold 1 m): delta-T of 0.00214 K moves the gap by its full width
+[OPEN] H_T10go Thermal expansion moving a 30 nm gap (gold 10 m): delta-T of 0.00021 K moves the gap by its full width
+[OPEN] H_T1co Thermal expansion moving a 30 nm gap (copper 1 m): delta-T of 0.00176 K moves the gap by its full width
+[MISSING_INPUT] I0.01 Throughput density, facet area 0.01 m2: 9.670e+10 W/m2
+[MISSING_INPUT] I0.1 Throughput density, facet area 0.1 m2: 9.670e+09 W/m2
+[MISSING_INPUT] I1.0 Throughput density, facet area 1.0 m2: 9.670e+08 W/m2
+[MISSING_INPUT] I10.0 Throughput density, facet area 10.0 m2: 9.670e+07 W/m2
+[PASS_PAPER] J1 Gold-ring rotational KE at 0.50 RPM: 1.16 MJ
+[PASS_PAPER] J2 Gyro torque I*omega*Omega (vectors, never scalars): 2.32 MN m
+[PASS_PAPER] J3_1 Emergency stop torque, stop in 1 min: 737.1 kN m
+[PASS_PAPER] J3_10 Emergency stop torque, stop in 10 min: 73.7 kN m
+[PASS_PAPER] J3_60 Emergency stop torque, stop in 60 min: 12.3 kN m
+[PASS_PAPER] J4 Spin-up time at 1 MW net drive: 1.16 s
+[HOLD] J5 One crystal dead — coverage fault: spacing 45->90 deg on that ring; uncovered arc ~42.9 deg at 47.1 deg cone
+[MISSING_INPUT] K10000 Bus current at 10 kV: 5016.7 kA
+[MISSING_INPUT] K100000 Bus current at 100 kV: 501.7 kA
+[MISSING_INPUT] K1000000 Bus current at 1000 kV: 50.2 kA
+[MISSING_INPUT] K_L0.5 Copper loop inductance (a=0.5 m) / stored energy at 347 kA: L=51.8 uH, E=3.12 MJ
+[MISSING_INPUT] K_L1.0 Copper loop inductance (a=1.0 m) / stored energy at 347 kA: L=40.9 uH, E=2.46 MJ
+[PASS_PAPER] L51.81 Cone 51.81 deg vs 45 deg spacing: overlap +6.81 deg
+[PASS_PAPER] L47.1 Cone 47.1 deg vs 45 deg spacing: overlap +2.10 deg
+[HOLD] L45.0 Cone 45.0 deg vs 45 deg spacing: overlap +0.00 deg
+[HOLD] L42.39 Cone 42.39 deg vs 45 deg spacing: overlap -2.61 deg
+[HOLD] M1 Ring revolutions / gear cycles: 262,800 rev/yr ring; pinion-side ~788M rev/yr
+[OPEN] N1 Bubble size vs ship Rev 1: ship diagonal 343.1 m vs 46 m bubble carried; volume ratio 415x
+[PASS_PAPER] O1 READY gate truth table (32 cases): READY in 1/32 cases (all-true only)
+[MISSING_INPUT] O2 Sensor-loss / degraded-mode paper: not on file for engine sensors
+[HOLD] P1 Paper defaults awaiting Brian / measurement: bus voltage, waste fraction, exhaust speed, bubble size, cone, facet area, core volume/radius, crystal mass, alloy certs
