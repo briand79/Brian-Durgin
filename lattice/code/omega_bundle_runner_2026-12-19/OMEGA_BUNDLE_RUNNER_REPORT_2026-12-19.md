@@ -22,3 +22,9 @@ Brian Durgin design and rulings. Muse wrote code under Brian orders, open source
 Compare: `python3 omega_bundle_runner.py compare-report ./omega_stage/report.json ./omega_stage/report_baseline.json` — EXIT 0; drift in all_passed/steps/manifest/record fails.
 
 Allow new: `--allow-new-artifacts` — extra files/entries allowed, missing/tamper still fail. Exact verify/compare runs EXIT 0.
+
+Allow removed: `python3 omega_bundle_runner.py --out-dir ./omega_stage --verify-only --compare-report ./omega_stage/report.json --allow-removed-artifacts --json-report ./omega_stage/report_next.json` — EXIT 0, all_passed true, removed_artifacts [], new_artifacts [], report_next.json written. Baseline manifest entries absent in current are allowed only with `--allow-removed-artifacts`; changed SHA256 still fails, new artifacts still fail unless `--allow-new-artifacts`, tamper still fails. Tests 13/13 PASS.
+
+Require unchanged + allow new: `python3 omega_bundle_runner.py --out-dir ./omega_stage --verify-only --compare-report ./omega_stage/report.json --allow-new-artifacts --require-unchanged --json-report ./omega_stage/report_next.json` — EXIT 0, changed [], unchanged 8. Additions allowed, existing artifact/record change fails with unchanged_violation.
+
+Exit code on drift: `--exit-code-on-drift 42` — clean EXIT 0, drift test EXIT 42. `python3 test_omega_bundle_runner.py` — EXIT 0, 15 tests OK.

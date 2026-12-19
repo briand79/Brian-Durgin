@@ -13,3 +13,8 @@ Paper/simulation only · SOC 2 not compliant
 Compare: `python3 omega_bundle_runner.py compare-report ./omega_stage/report.json ./omega_stage/report_baseline.json` — EXIT 0; drift in all_passed/steps/manifest/record fails.
 
 Allow new: `--allow-new-artifacts` — extra files/entries allowed, missing/tamper still fail. Exact verify/compare runs EXIT 0.
+
+Allow removed: `python3 omega_bundle_runner.py --out-dir ./omega_stage --verify-only --compare-report ./omega_stage/report.json --allow-removed-artifacts --json-report ./omega_stage/report_next.json` — EXIT 0, removed [] · changed/new still fail · tests 13/13 PASS
+
+Require unchanged: `--allow-new-artifacts --require-unchanged` EXIT 0 · changed [] · unchanged 8
+Drift exit: `--exit-code-on-drift 42` clean 0 · drift 42 · `python3 test_omega_bundle_runner.py` EXIT 0, 15 OK

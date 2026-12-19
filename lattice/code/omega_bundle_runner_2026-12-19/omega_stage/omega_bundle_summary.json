@@ -1,5 +1,75 @@
 {
   "all_passed": true,
+  "compare_report": {
+    "allow_new_artifacts": true,
+    "allow_removed_artifacts": false,
+    "baseline": "/home/hatch/workspace/your_files/OMEGA_BUNDLE_RUNNER_2026-12-19/omega_stage/report.json",
+    "changed_artifacts": [],
+    "errors": [],
+    "exit_code_on_drift": 42,
+    "left_steps": [
+      [
+        "verify_manifest",
+        true
+      ],
+      [
+        "drift_check",
+        true
+      ],
+      [
+        "nft_check",
+        true
+      ],
+      [
+        "fpga_lint_dry_run",
+        true
+      ],
+      [
+        "fpga_sim_compile_dry_run",
+        true
+      ],
+      [
+        "fpga_sim_run_dry_run",
+        true
+      ],
+      [
+        "fpga_synth_dry_run",
+        true
+      ],
+      [
+        "fpga_pnr_25mhz_dry_run",
+        true
+      ],
+      [
+        "fpga_timing_25mhz_dry_run",
+        true
+      ],
+      [
+        "flash",
+        true
+      ]
+    ],
+    "new_artifacts": [],
+    "passed": true,
+    "removed_artifacts": [],
+    "require_unchanged": true,
+    "right_steps": [
+      [
+        "verify_manifest",
+        true
+      ]
+    ],
+    "unchanged_artifacts": [
+      "ADDENDUM_LOCKED_RULINGS_2026-12-19.md",
+      "check_timing.py",
+      "constraints/ulx3s_v20.lpf",
+      "omega_nftables.nft",
+      "rtl/sol_lattice_255_top.v",
+      "rtl/u9_bridge.v",
+      "tb/tb_u9_bridge.v",
+      "verify_omega_drift.py"
+    ]
+  },
   "deletions": 0,
   "flash_attempted": false,
   "manifest": [
@@ -45,32 +115,8 @@
     }
   ],
   "missing_inputs": [],
-  "nft_structural": {
-    "checks": {
-      "balanced_braces": true,
-      "default_drop_forward": true,
-      "default_drop_input": true,
-      "default_drop_output": true,
-      "envelope_port_50255": true,
-      "retired_10_255_dropped": true,
-      "table_inet_omega": true,
-      "wireguard_10_99": true,
-      "wireguard_port_51820": true
-    },
-    "passed": true
-  },
   "out_dir": "/home/hatch/workspace/your_files/OMEGA_BUNDLE_RUNNER_2026-12-19/omega_stage",
-  "pin_holes": [
-    "M15",
-    "H15",
-    "K15",
-    "L15",
-    "F15",
-    "P15",
-    "J15",
-    "G15",
-    "N15"
-  ],
+  "pin_holes": [],
   "record": {
     "envelope_udp_port": 50255,
     "ethernet_boundary": "OPTION_A_HOST_ONLY",
@@ -99,178 +145,7 @@
       "stderr_tail": [],
       "stdout_tail": [],
       "step": "verify_manifest"
-    },
-    {
-      "command": [
-        "/usr/bin/python3",
-        "/home/hatch/workspace/your_files/GATEWAY_WIREGUARD_10_99_2026-12-19/verify_omega_drift.py"
-      ],
-      "exit_code": 0,
-      "passed": true,
-      "stderr_tail": [],
-      "stdout_tail": [],
-      "step": "drift_check"
-    },
-    {
-      "command": [
-        "nft",
-        "-c",
-        "-f",
-        "/home/hatch/workspace/your_files/OMEGA_BUNDLE_RUNNER_2026-12-19/omega_stage/bundle/omega_nftables.nft"
-      ],
-      "exit_code": 3,
-      "passed": true,
-      "sandbox_blocked": true,
-      "stderr_tail": [
-        "mnl.c:61: Unable to initialize Netlink socket: Operation not permitted"
-      ],
-      "stdout_tail": [],
-      "step": "nft_check",
-      "structural_passed": true
-    },
-    {
-      "command": [
-        "verilator",
-        "--lint-only",
-        "-Wall",
-        "-Wno-DECLFILENAME",
-        "-Wno-UNUSEDPARAM",
-        "-Wno-UNUSEDSIGNAL",
-        "-I/home/hatch/workspace/your_files/OMEGA_BUNDLE_RUNNER_2026-12-19/omega_stage/bundle/rtl",
-        "/home/hatch/workspace/your_files/OMEGA_BUNDLE_RUNNER_2026-12-19/omega_stage/bundle/rtl/sol_lattice_255_top.v",
-        "/home/hatch/workspace/your_files/OMEGA_BUNDLE_RUNNER_2026-12-19/omega_stage/bundle/rtl/u9_bridge.v"
-      ],
-      "exit_code": 0,
-      "passed": true,
-      "stderr_tail": [],
-      "stdout_tail": [],
-      "step": "fpga_lint_dry_run"
-    },
-    {
-      "command": [
-        "iverilog",
-        "-g2012",
-        "-P",
-        "tb_u9_bridge.dut.CLK_HZ=25000000",
-        "-I/home/hatch/workspace/your_files/OMEGA_BUNDLE_RUNNER_2026-12-19/omega_stage/bundle/rtl",
-        "-o",
-        "/home/hatch/workspace/your_files/OMEGA_BUNDLE_RUNNER_2026-12-19/omega_stage/build/tb_u9_bridge_25mhz.vvp",
-        "/home/hatch/workspace/your_files/OMEGA_BUNDLE_RUNNER_2026-12-19/omega_stage/bundle/rtl/u9_bridge.v",
-        "/home/hatch/workspace/your_files/OMEGA_BUNDLE_RUNNER_2026-12-19/omega_stage/bundle/tb/tb_u9_bridge.v"
-      ],
-      "exit_code": 0,
-      "passed": true,
-      "stderr_tail": [],
-      "stdout_tail": [],
-      "step": "fpga_sim_compile_dry_run"
-    },
-    {
-      "command": [
-        "vvp",
-        "/home/hatch/workspace/your_files/OMEGA_BUNDLE_RUNNER_2026-12-19/omega_stage/build/tb_u9_bridge_25mhz.vvp"
-      ],
-      "exit_code": 0,
-      "passed": true,
-      "stderr_tail": [],
-      "stdout_tail": [
-        "PASS tb_u9_bridge",
-        "/home/hatch/workspace/your_files/OMEGA_BUNDLE_RUNNER_2026-12-19/omega_stage/bundle/tb/tb_u9_bridge.v:328: $finish called at 14460000 (1ps)"
-      ],
-      "step": "fpga_sim_run_dry_run"
-    },
-    {
-      "command": [
-        "yosys",
-        "-p",
-        "read_verilog -I/home/hatch/workspace/your_files/OMEGA_BUNDLE_RUNNER_2026-12-19/omega_stage/bundle/rtl /home/hatch/workspace/your_files/OMEGA_BUNDLE_RUNNER_2026-12-19/omega_stage/bundle/rtl/sol_lattice_255_top.v /home/hatch/workspace/your_files/OMEGA_BUNDLE_RUNNER_2026-12-19/omega_stage/bundle/rtl/u9_bridge.v; synth_ecp5 -top sol_lattice_255_top -json /home/hatch/workspace/your_files/OMEGA_BUNDLE_RUNNER_2026-12-19/omega_stage/build/omega_25mhz.json"
-      ],
-      "exit_code": 0,
-      "passed": true,
-      "stderr_tail": [],
-      "stdout_tail": [
-        "Found and reported 0 problems.",
-        "",
-        "3.49. Executing JSON backend.",
-        "",
-        "Warnings: 1 unique messages, 1 total",
-        "End of script. Logfile hash: deaf13ac74, CPU: user 1.32s system 0.07s, MEM: 35.20 MB peak",
-        "Yosys 0.33 (git sha1 2584903a060)",
-        "Time spent: 23% 16x read_verilog (0 sec), 21% 1x abc (0 sec), ..."
-      ],
-      "step": "fpga_synth_dry_run"
-    },
-    {
-      "command": [
-        "nextpnr-ecp5",
-        "--85k",
-        "--package",
-        "CABGA381",
-        "--speed",
-        "6",
-        "--json",
-        "/home/hatch/workspace/your_files/OMEGA_BUNDLE_RUNNER_2026-12-19/omega_stage/build/omega_25mhz.json",
-        "--lpf",
-        "/home/hatch/workspace/your_files/OMEGA_BUNDLE_RUNNER_2026-12-19/omega_stage/build/ulx3s_v20_dry_run.lpf",
-        "--lpf-allow-unconstrained",
-        "--textcfg",
-        "/home/hatch/workspace/your_files/OMEGA_BUNDLE_RUNNER_2026-12-19/omega_stage/build/omega_25mhz.config",
-        "--report",
-        "/home/hatch/workspace/your_files/OMEGA_BUNDLE_RUNNER_2026-12-19/omega_stage/build/ulx3s_25mhz_timing_report.json",
-        "--freq",
-        "25",
-        "--seed",
-        "1"
-      ],
-      "exit_code": 0,
-      "passed": true,
-      "pin_holes_unconstrained_dry_run_only": [
-        "M15",
-        "H15",
-        "K15",
-        "L15",
-        "F15",
-        "P15",
-        "J15",
-        "G15",
-        "N15"
-      ],
-      "stderr_tail": [
-        "Info: [ 34396,  35296) |**************************+",
-        "Info: [ 35296,  36196) |*******+",
-        "Info: [ 36196,  37096) |********+",
-        "Info: [ 37096,  37996) |********+",
-        "Info: [ 37996,  38896) |********+",
-        "9 warnings, 0 errors",
-        "",
-        "Info: Program finished normally."
-      ],
-      "stdout_tail": [],
-      "step": "fpga_pnr_25mhz_dry_run"
-    },
-    {
-      "command": [],
-      "exit_code": 0,
-      "passed": true,
-      "stderr_tail": [],
-      "stdout_tail": [],
-      "step": "fpga_timing_25mhz_dry_run",
-      "timing": {
-        "min_fmax_mhz": 152.39256286621094,
-        "passed": true,
-        "target_mhz": 25,
-        "violations": 0
-      }
-    },
-    {
-      "command": [],
-      "exit_code": 1,
-      "passed": true,
-      "refused": true,
-      "stderr_tail": [],
-      "stdout_tail": [
-        "REFUSED dry-run only, MB1364 gate, nothing flashed"
-      ],
-      "step": "flash"
     }
-  ]
+  ],
+  "verify_only": true
 }

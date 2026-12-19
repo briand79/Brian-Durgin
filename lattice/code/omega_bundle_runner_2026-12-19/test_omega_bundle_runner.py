@@ -107,9 +107,82 @@ class OmegaBundleRunnerTests(unittest.TestCase):
             right = {"all_passed": True, "record": runner.RECORD, "steps": [], "manifest": [{"path": "a", "sha256": "x"}, {"path": "b", "sha256": "y"}]}
             self.assertFalse(runner.compare_reports(left, right)["passed"])
             self.assertTrue(runner.compare_reports(left, right, True)["passed"])
+    def test_allow_removed_artifacts(self):
+        left = {"all_passed": True, "record": runner.RECORD, "steps": [], "manifest": [{"path": "a", "sha256": "x"}, {"path": "b", "sha256": "y"}]}
+        right = {"all_passed": True, "record": runner.RECORD, "steps": [], "manifest": [{"path": "a", "sha256": "x"}]}
+        self.assertFalse(runner.compare_reports(left, right)["passed"])
+        result = runner.compare_reports(left, right, allow_removed_artifacts=True)
+        self.assertTrue(result["passed"], result)
+        self.assertEqual(result["removed_artifacts"], ["b"])
+        changed = {"all_passed": True, "record": runner.RECORD, "steps": [], "manifest": [{"path": "a", "sha256": "z"}]}
+        self.assertFalse(runner.compare_reports(left, changed, allow_removed_artifacts=True)["passed"])
+        added = {"all_passed": True, "record": runner.RECORD, "steps": [], "manifest": [{"path": "a", "sha256": "x"}, {"path": "c", "sha256": "w"}]}
+        self.assertFalse(runner.compare_reports(left, added, allow_removed_artifacts=True)["passed"])
+        self.assertTrue(runner.compare_reports(left, added, allow_new_artifacts=True, allow_removed_artifacts=True)["passed"])
+        with tempfile.TemporaryDirectory() as tmp:
+            staged = pathlib.Path(tmp)
+            manifest = []
+            for relative in runner.INPUTS:
+                target = staged / relative
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(b"omega")
+                manifest.append({"path": relative, "bytes": 5, "sha256": runner.sha256_file(target)})
+            (staged / runner.INPUTS[0]).unlink()
+            self.assertFalse(runner.strict_manifest_check(manifest, staged)["passed"])
+            self.assertTrue(runner.strict_manifest_check(manifest, staged, allow_removed_artifacts=True)["passed"])
+            self.assertFalse(runner.verify_manifest(manifest, staged)["passed"])
+            self.assertTrue(runner.verify_manifest(manifest, staged, allow_removed_artifacts=True)["passed"])
+    def test_allow_removed_exact_cli_shape(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = pathlib.Path(tmp) / "omega_stage"
+            out.mkdir()
+            baseline = out / "report.json"
+            first = subprocess.run([sys.executable, "omega_bundle_runner.py", "--out-dir", str(out), "--verify-only", "--json-report", str(baseline)], cwd=pathlib.Path(__file__).parent, capture_output=True, text=True)
+            self.assertEqual(first.returncode, 0, first.stdout + first.stderr)
+            data = json.loads(baseline.read_text(encoding="utf-8"))
+            data["manifest"].append({"path": "removed_artifact.txt", "bytes": 1, "sha256": "0" * 64})
+            baseline.write_text(json.dumps(data), encoding="utf-8")
+            denied = subprocess.run([sys.executable, "omega_bundle_runner.py", "--out-dir", str(out), "--verify-only", "--compare-report", str(baseline), "--json-report", str(out / "report_next.json")], cwd=pathlib.Path(__file__).parent, capture_output=True, text=True)
+            self.assertEqual(denied.returncode, 1, denied.stdout + denied.stderr)
+            allowed = subprocess.run([sys.executable, "omega_bundle_runner.py", "--out-dir", str(out), "--verify-only", "--compare-report", str(baseline), "--allow-removed-artifacts", "--json-report", str(out / "report_next.json")], cwd=pathlib.Path(__file__).parent, capture_output=True, text=True)
+            self.assertEqual(allowed.returncode, 0, allowed.stdout + allowed.stderr)
+            nxt = json.loads((out / "report_next.json").read_text(encoding="utf-8"))
+            self.assertTrue(nxt["all_passed"])
+            self.assertEqual(nxt["compare_report"]["removed_artifacts"], ["removed_artifact.txt"])
+    def test_require_unchanged_allow_new(self):
+        left = {"all_passed": True, "record": runner.RECORD, "steps": [], "manifest": [{"path": "a", "sha256": "x"}]}
+        added = {"all_passed": True, "record": runner.RECORD, "steps": [], "manifest": [{"path": "a", "sha256": "x"}, {"path": "b", "sha256": "y"}]}
+        result = runner.compare_reports(left, added, allow_new_artifacts=True, require_unchanged=True)
+        self.assertTrue(result["passed"], result)
+        self.assertEqual(result["unchanged_artifacts"], ["a"])
+        changed = {"all_passed": True, "record": runner.RECORD, "steps": [], "manifest": [{"path": "a", "sha256": "z"}, {"path": "b", "sha256": "y"}]}
+        result = runner.compare_reports(left, changed, allow_new_artifacts=True, require_unchanged=True)
+        self.assertFalse(result["passed"])
+        self.assertIn("unchanged_violation:a", result["errors"])
+    def test_exit_code_on_drift_42(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = pathlib.Path(tmp) / "omega_stage"
+            out.mkdir()
+            baseline = out / "report.json"
+            first = subprocess.run([sys.executable, "omega_bundle_runner.py", "--out-dir", str(out), "--verify-only", "--json-report", str(baseline)], cwd=pathlib.Path(__file__).parent, capture_output=True, text=True)
+            self.assertEqual(first.returncode, 0, first.stdout + first.stderr)
+            ok = subprocess.run([sys.executable, "omega_bundle_runner.py", "--out-dir", str(out), "--verify-only", "--compare-report", str(baseline), "--allow-new-artifacts", "--require-unchanged", "--exit-code-on-drift", "42", "--json-report", str(out / "report_next.json")], cwd=pathlib.Path(__file__).parent, capture_output=True, text=True)
+            self.assertEqual(ok.returncode, 0, ok.stdout + ok.stderr)
+            data = json.loads(baseline.read_text(encoding="utf-8"))
+            data["manifest"][0]["sha256"] = "0" * 64
+            baseline.write_text(json.dumps(data), encoding="utf-8")
+            drift = subprocess.run([sys.executable, "omega_bundle_runner.py", "--out-dir", str(out), "--verify-only", "--compare-report", str(baseline), "--allow-new-artifacts", "--require-unchanged", "--exit-code-on-drift", "42", "--json-report", str(out / "report_next.json")], cwd=pathlib.Path(__file__).parent, capture_output=True, text=True)
+            self.assertEqual(drift.returncode, 42, drift.stdout + drift.stderr)
+            nxt = json.loads((out / "report_next.json").read_text(encoding="utf-8"))
+            self.assertFalse(nxt["all_passed"])
+            self.assertEqual(nxt["compare_report"]["exit_code_on_drift"], 42)
+            self.assertTrue(nxt["compare_report"]["changed_artifacts"])
     def test_exact_cli_shape(self):
         result = subprocess.run([sys.executable, "omega_bundle_runner.py", "--help"], cwd=pathlib.Path(__file__).parent, capture_output=True, text=True)
         self.assertEqual(result.returncode, 0)
         self.assertIn("--out-dir", result.stdout)
+        self.assertIn("--allow-removed-artifacts", result.stdout)
+        self.assertIn("--require-unchanged", result.stdout)
+        self.assertIn("--exit-code-on-drift", result.stdout)
 if __name__ == "__main__":
     unittest.main()
