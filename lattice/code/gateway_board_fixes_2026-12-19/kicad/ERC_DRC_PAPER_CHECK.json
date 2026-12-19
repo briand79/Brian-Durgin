@@ -1,0 +1,11 @@
+{
+  "labels": 77,
+  "pcb_nets": 77,
+  "errors": [],
+  "warnings": [
+    "no symbols: ERC cannot prove pin electrical types",
+    "no footprints: DRC cannot prove pad clearance"
+  ],
+  "erc": "PAPER_CHECK_ONLY",
+  "drc": "PAPER_CHECK_ONLY"
+}
