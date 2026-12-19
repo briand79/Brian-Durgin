@@ -1,0 +1,20 @@
+line,item,part,qty,supply,note_no_prices
+1,FPGA board,Radiona ULX3S LFE5U-85F-6BG381C,1,USER_SUPPLY,"25 MHz timing-closed config; 50 MHz failed, not of record; USB 5V/0.5A fully loaded"
+2,Supervisor board,STMicroelectronics NUCLEO-H753ZI (MB1364),1,USER_SUPPLY,STM32H753ZI; onboard Ethernet PHY + ST-LINK V3E; verify board revision and solder bridges before wiring
+3,Secure element,NXP SE050C2HQ1/Z01SDZ HX2QFN20,1,USER_SUPPLY,Classical hardware-born identity; ML-DSA-87 in software - nothing checked generates ML-DSA-87 on-device
+4,Operator key,Nitrokey 3,1,USER_SUPPLY,Enrolled by Brian only
+5,Anchor / zero-base key,Nitrokey HSM 2,1,USER_SUPPLY,"Enrolled by Brian only; quorum 7-of-11 for critical acts is policy, key count is Brian ruling"
+6,Adapter PCB,Galactus adapter Rev2 routed 150.1x112.1mm 4-layer,1,NOT ORDERED,"Gerbers/BOM/CPL on file 2026-12-15; no schematic, ERC cannot run; U9 sourcing was a blocker at quote"
+7,Bridge FPGA,Lattice LCMXO2-4000HC-4TG144C (U9),1,USER_SUPPLY,Adapter BOM line; stock was 0 at DigiKey 2026-12-14 check - recheck only on Brian order
+8,Level translators,TI SN74LVC8T245PW,7,USER_SUPPLY,Adapter BOM
+9,ESD arrays,TI TPD4E05U06DQAR,16,USER_SUPPLY,Adapter BOM
+10,SDP connectors,Hirose FX8-120P-SV1(91),2,USER_SUPPLY,Adapter BOM J1/J2
+11,Headers/sockets,Samtec TSW-120-07-G-D + Sullins PPPC202LFBN-RC,2+2,USER_SUPPLY,Adapter BOM J4/J5/P1/P2
+12,SE050 breakout or carrier,HX2QFN20 carrier with ENA broken out,1,USER_SUPPLY,ENA must be driven high or SE050 stays in deep power-down and will not answer at 0x48
+13,I2C pull-ups,4.7k 0402,2,USER_SUPPLY,SCL/SDA to 3.3V; recalculate if bus capacitance grows
+14,Decoupling,100nF + 10uF ceramic per rail entry,lot,USER_SUPPLY,"Adapter BOM carries 41x100nF, 8x10uF"
+15,Power supply,"5V USB supply, 2A class, one per board or powered hub",2,USER_SUPPLY,ULX3S max 6V - overvoltage damages it; no 5V to any GPIO
+16,Ethernet,Cat5e+ cable + switch/hub host,1,USER_SUPPLY,WireGuard hub endpoint and admin /32 are USER_SUPPLY
+17,Storage,NVMe or eMMC per 2026-12-15 ruling,1,USER_SUPPLY,Quantum hard drives not adopted
+18,Enclosure + airflow,"Vented case, slots over FPGA/SDRAM",1,USER_SUPPLY,Thermal case in 04_POWER_THERMAL.md; fan conditional
+19,Custom gateway cabinet set,STM32H753ZIT6 + W25Q128JV + MAX31865x4 + LAN8720A + TPS3823 + D06D60x3 + LC1D09BD + SDR-240-24x2 + DRDN20-24,1 set,NOT ORDERED,Separate custom-board design of record GATEWAY_BOARD_PACKAGE.md; not the dev-board set; do not mix BOMs

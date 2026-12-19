@@ -1,0 +1,38 @@
+{
+  "bom_fields": [
+    "line",
+    "item",
+    "part",
+    "qty",
+    "supply",
+    "note_no_prices"
+  ],
+  "bom_lines": 19,
+  "items": [
+    "FPGA board",
+    "Supervisor board",
+    "Secure element",
+    "Operator key",
+    "Anchor / zero-base key",
+    "Adapter PCB",
+    "Bridge FPGA",
+    "Level translators",
+    "ESD arrays",
+    "SDP connectors",
+    "Headers/sockets",
+    "SE050 breakout or carrier",
+    "I2C pull-ups",
+    "Decoupling",
+    "Power supply",
+    "Ethernet",
+    "Storage",
+    "Enclosure + airflow",
+    "Custom gateway cabinet set"
+  ],
+  "keys": "USER_SUPPLY",
+  "mb1364_gate": "ACTIVE_BEFORE_QUOTES",
+  "orders_placed": 0,
+  "outline_sha256": "1203fc17ae032e3a529347204959acaa01ed3b8cfe00f65886d9cbbe5e769916",
+  "pricing_columns": 0,
+  "wireguard": "10.99.0.0/16"
+}
