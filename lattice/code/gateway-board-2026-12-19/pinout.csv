@@ -1,0 +1,85 @@
+board,signal,pin_or_site,header_or_function,direction,voltage,basis,note
+ULX3S LFE5U-85F,tdm_bus[0],H18,GP18,bidir,3.3V LVCMOS33,OF RECORD lpf 2026-12-15,Q9/adapter side tri-states outside adc_valid; ECP5 drives only in dac_valid
+ULX3S LFE5U-85F,tdm_bus[1],G18,GN19,bidir,3.3V LVCMOS33,OF RECORD lpf 2026-12-15,Q9/adapter side tri-states outside adc_valid; ECP5 drives only in dac_valid
+ULX3S LFE5U-85F,tdm_bus[2],F17,GP19,bidir,3.3V LVCMOS33,OF RECORD lpf 2026-12-15,Q9/adapter side tri-states outside adc_valid; ECP5 drives only in dac_valid
+ULX3S LFE5U-85F,tdm_bus[3],D18,GP20,bidir,3.3V LVCMOS33,OF RECORD lpf 2026-12-15,Q9/adapter side tri-states outside adc_valid; ECP5 drives only in dac_valid
+ULX3S LFE5U-85F,tdm_bus[4],E17,GN20,bidir,3.3V LVCMOS33,OF RECORD lpf 2026-12-15,Q9/adapter side tri-states outside adc_valid; ECP5 drives only in dac_valid
+ULX3S LFE5U-85F,tdm_bus[5],C18,GP21,bidir,3.3V LVCMOS33,OF RECORD lpf 2026-12-15,Q9/adapter side tri-states outside adc_valid; ECP5 drives only in dac_valid
+ULX3S LFE5U-85F,tdm_bus[6],D17,GN21,bidir,3.3V LVCMOS33,OF RECORD lpf 2026-12-15,Q9/adapter side tri-states outside adc_valid; ECP5 drives only in dac_valid
+ULX3S LFE5U-85F,tdm_bus[7],B17,GP23,bidir,3.3V LVCMOS33,OF RECORD lpf 2026-12-15,Q9/adapter side tri-states outside adc_valid; ECP5 drives only in dac_valid
+ULX3S LFE5U-85F,tdm_bus[8],C17,GN23,bidir,3.3V LVCMOS33,OF RECORD lpf 2026-12-15,Q9/adapter side tri-states outside adc_valid; ECP5 drives only in dac_valid
+ULX3S LFE5U-85F,tdm_bus[9],C16,GP24,bidir,3.3V LVCMOS33,OF RECORD lpf 2026-12-15,Q9/adapter side tri-states outside adc_valid; ECP5 drives only in dac_valid
+ULX3S LFE5U-85F,tdm_bus[10],D16,GN24,bidir,3.3V LVCMOS33,OF RECORD lpf 2026-12-15,Q9/adapter side tri-states outside adc_valid; ECP5 drives only in dac_valid
+ULX3S LFE5U-85F,tdm_bus[11],D14,GP25,bidir,3.3V LVCMOS33,OF RECORD lpf 2026-12-15,Q9/adapter side tri-states outside adc_valid; ECP5 drives only in dac_valid
+ULX3S LFE5U-85F,tdm_bus[12],E14,GN25,bidir,3.3V LVCMOS33,OF RECORD lpf 2026-12-15,Q9/adapter side tri-states outside adc_valid; ECP5 drives only in dac_valid
+ULX3S LFE5U-85F,tdm_bus[13],B13,GP26,bidir,3.3V LVCMOS33,OF RECORD lpf 2026-12-15,Q9/adapter side tri-states outside adc_valid; ECP5 drives only in dac_valid
+ULX3S LFE5U-85F,tdm_bus[14],C13,GN26,bidir,3.3V LVCMOS33,OF RECORD lpf 2026-12-15,Q9/adapter side tri-states outside adc_valid; ECP5 drives only in dac_valid
+ULX3S LFE5U-85F,tdm_bus[15],D13,GP27,bidir,3.3V LVCMOS33,OF RECORD lpf 2026-12-15,Q9/adapter side tri-states outside adc_valid; ECP5 drives only in dac_valid
+ULX3S LFE5U-85F,tdm_ch[0],B15,GP22,out,3.3V LVCMOS33,OF RECORD lpf 2026-12-15,Q9/adapter side tri-states outside adc_valid; ECP5 drives only in dac_valid
+ULX3S LFE5U-85F,tdm_ch[1],C15,GN22,out,3.3V LVCMOS33,OF RECORD lpf 2026-12-15,Q9/adapter side tri-states outside adc_valid; ECP5 drives only in dac_valid
+ULX3S LFE5U-85F,tdm_ch[2],E13,GN27,out,3.3V LVCMOS33,OF RECORD lpf 2026-12-15,Q9/adapter side tri-states outside adc_valid; ECP5 drives only in dac_valid
+ULX3S LFE5U-85F,tdm_ch[3],A4,GP8,out,3.3V LVCMOS33,OF RECORD lpf 2026-12-15,Q9/adapter side tri-states outside adc_valid; ECP5 drives only in dac_valid
+ULX3S LFE5U-85F,dac_valid,C11,GN0,out,3.3V LVCMOS33,OF RECORD lpf 2026-12-15,Q9/adapter side tri-states outside adc_valid; ECP5 drives only in dac_valid
+ULX3S LFE5U-85F,adc_valid,A11,GN1,in,3.3V LVCMOS33,OF RECORD lpf 2026-12-15,Q9/adapter side tri-states outside adc_valid; ECP5 drives only in dac_valid
+ULX3S LFE5U-85F,tdm_oe,B10,GN2,out,3.3V LVCMOS33,OF RECORD lpf 2026-12-15,Q9/adapter side tri-states outside adc_valid; ECP5 drives only in dac_valid
+ULX3S LFE5U-85F,bus_contention_o,C10,GN3,out,3.3V LVCMOS33,OF RECORD lpf 2026-12-15,Q9/adapter side tri-states outside adc_valid; ECP5 drives only in dac_valid
+ULX3S LFE5U-85F,tok_sclk,B11,GP0,out,3.3V LVCMOS33,OF RECORD lpf 2026-12-15,Q9/adapter side tri-states outside adc_valid; ECP5 drives only in dac_valid
+ULX3S LFE5U-85F,tok_mosi,A10,GP1,out,3.3V LVCMOS33,OF RECORD lpf 2026-12-15,Q9/adapter side tri-states outside adc_valid; ECP5 drives only in dac_valid
+ULX3S LFE5U-85F,tok_miso,A9,GP2,in,3.3V LVCMOS33,OF RECORD lpf 2026-12-15,Q9/adapter side tri-states outside adc_valid; ECP5 drives only in dac_valid
+ULX3S LFE5U-85F,tok_cs_n,B9,GP3,out,3.3V LVCMOS33,OF RECORD lpf 2026-12-15,Q9/adapter side tri-states outside adc_valid; ECP5 drives only in dac_valid
+ULX3S LFE5U-85F,glitch_volt,C8,GP5,in,3.3V LVCMOS33,OF RECORD lpf 2026-12-15,Q9/adapter side tri-states outside adc_valid; ECP5 drives only in dac_valid
+ULX3S LFE5U-85F,glitch_clk,B8,GN5,in,3.3V LVCMOS33,OF RECORD lpf 2026-12-15,Q9/adapter side tri-states outside adc_valid; ECP5 drives only in dac_valid
+ULX3S LFE5U-85F,glitch_temp,A8,GN4,in,3.3V LVCMOS33,OF RECORD lpf 2026-12-15,Q9/adapter side tri-states outside adc_valid; ECP5 drives only in dac_valid
+ULX3S LFE5U-85F,mesh_ok,C6,GP6,in,3.3V LVCMOS33,OF RECORD lpf 2026-12-15,Q9/adapter side tri-states outside adc_valid; ECP5 drives only in dac_valid
+ULX3S LFE5U-85F,pwr_ok,A7,GP4,in,3.3V LVCMOS33,OF RECORD lpf 2026-12-15,Q9/adapter side tri-states outside adc_valid; ECP5 drives only in dac_valid
+ULX3S LFE5U-85F,native_bypass,C7,GN6,in,3.3V LVCMOS33,OF RECORD lpf 2026-12-15,Q9/adapter side tri-states outside adc_valid; ECP5 drives only in dac_valid
+ULX3S LFE5U-85F,trig_strobe,A6,GP7,out,3.3V LVCMOS33,OF RECORD lpf 2026-12-15,Q9/adapter side tri-states outside adc_valid; ECP5 drives only in dac_valid
+ULX3S LFE5U-85F,adc_fault_o,B6,GN7,out,3.3V LVCMOS33,OF RECORD lpf 2026-12-15,Q9/adapter side tri-states outside adc_valid; ECP5 drives only in dac_valid
+ULX3S LFE5U-85F,dac_overrun_o,A5,GN8,out,3.3V LVCMOS33,OF RECORD lpf 2026-12-15,Q9/adapter side tri-states outside adc_valid; ECP5 drives only in dac_valid
+ULX3S LFE5U-85F,alert_irq,H17,GN18,out,3.3V LVCMOS33,OF RECORD lpf 2026-12-15,Q9/adapter side tri-states outside adc_valid; ECP5 drives only in dac_valid
+NUCLEO-H753ZI STM32H753ZI,SE050_SCL,PB8,I2C1_SCL AF4,out_open_drain,3.3V,DESIGN,SE050 pin 10 I2C_SCL; 4.7k pull-up to 3.3V; Arduino A5 route needs SB62 on/SB60 off - verify board rev
+NUCLEO-H753ZI STM32H753ZI,SE050_SDA,PB9,I2C1_SDA AF4,bidir_open_drain,3.3V,DESIGN,SE050 pin 9 I2C_SDA; 4.7k pull-up to 3.3V; Arduino A4 route needs SB55 on/SB53 off - verify board rev
+NUCLEO-H753ZI STM32H753ZI,SE050_ENA,PE3,GPIO out,out,3.3V,DESIGN,SE050 pin 11 ENA; low = deep power-down; pull-down 100k so reset state is off
+NUCLEO-H753ZI STM32H753ZI,ULX3S_LINK_TX,PD8,USART3_TX AF7,out,3.3V,OF RECORD board,"ST-LINK virtual COM on NUCLEO; supervisor log only, never a command path"
+NUCLEO-H753ZI STM32H753ZI,ULX3S_LINK_RX,PD9,USART3_RX AF7,in,3.3V,OF RECORD board,ST-LINK virtual COM on NUCLEO
+NUCLEO-H753ZI STM32H753ZI,TOKEN_SPI_SCK,PB3,SPI3_SCK AF6,out,3.3V,DESIGN,Avoids SPI1 PA7 which is Ethernet RMII_CRS_DV
+NUCLEO-H753ZI STM32H753ZI,TOKEN_SPI_MISO,PB4,SPI3_MISO AF6,in,3.3V,DESIGN,
+NUCLEO-H753ZI STM32H753ZI,TOKEN_SPI_MOSI,PB5,SPI3_MOSI AF7,out,3.3V,DESIGN,PB5 also on two Zio positions - drive one only
+NUCLEO-H753ZI STM32H753ZI,TOKEN_SPI_CS_N,PA4,GPIO out,out,3.3V,DESIGN,Idle high; asserted only inside a token transaction
+NUCLEO-H753ZI STM32H753ZI,ETH_RMII_REF_CLK,PA1,ETH AF11,in,3.3V,OF RECORD board,Onboard PHY; solder bridges default on
+NUCLEO-H753ZI STM32H753ZI,ETH_RMII_MDIO,PA2,ETH AF11,bidir,3.3V,OF RECORD board,
+NUCLEO-H753ZI STM32H753ZI,ETH_RMII_MDC,PC1,ETH AF11,out,3.3V,OF RECORD board,
+NUCLEO-H753ZI STM32H753ZI,ETH_RMII_RXD0,PC4,ETH AF11,in,3.3V,OF RECORD board,
+NUCLEO-H753ZI STM32H753ZI,ETH_RMII_RXD1,PC5,ETH AF11,in,3.3V,OF RECORD board,
+NUCLEO-H753ZI STM32H753ZI,ETH_RMII_TXD0,PG13,ETH AF11,out,3.3V,OF RECORD board,
+NUCLEO-H753ZI STM32H753ZI,ETH_RMII_TXD1,PB13,ETH AF11,out,3.3V,OF RECORD board,JP6; conflicts I2S_A - I2S not used
+NUCLEO-H753ZI STM32H753ZI,ETH_RMII_TX_EN,PG11,ETH AF11,out,3.3V,OF RECORD board,
+NUCLEO-H753ZI STM32H753ZI,ETH_RMII_CRS_DV,PA7,ETH AF11,in,3.3V,OF RECORD board,Conflicts SPI1_MOSI - SPI3 chosen instead
+NUCLEO-H753ZI STM32H753ZI,DRIVE_ENABLE,PE2,GPIO out,out,3.3V,DESIGN,Hardware latch input; pull-down so reset/tamper/watchdog = off; PE2 on two Zio positions - use one
+NUCLEO-H753ZI STM32H753ZI,TAMPER_IN,PE4,GPIO in,in,3.3V,DESIGN,"Case switch to GND, pull-up; asserted = zeroize event"
+NUCLEO-H753ZI STM32H753ZI,ALL_STOP_IN,PE5,GPIO in,in,3.3V,DESIGN,Hardware STOP pair input; asserted opens DRIVE_ENABLE without software
+NUCLEO-H753ZI STM32H753ZI,PWR_OK_IN,PE6,GPIO in,in,3.3V,DESIGN,Supervisor comparator output; PE6 on two Zio positions - use one
+NUCLEO-H753ZI STM32H753ZI,WATCHDOG_KICK,PE1,GPIO out,out,3.3V,DESIGN,External watchdog kick every supervisory tick
+NUCLEO-H753ZI STM32H753ZI,NITROKEY_USB,PA11/PA12,USB OTG FS DM/DP,bidir,"USB 5V VBUS, 3.3V signalling",DESIGN,"Nitrokey operator/anchor only; keys born on Nitrokey, USER_SUPPLY; host stack not yet written - see holes"
+SE050 HX2QFN20,LB,1,,in,1.62-3.6V,DATASHEET Rev 3.8,VSS if unused
+SE050 HX2QFN20,n.c.,2,,nc,1.62-3.6V,DATASHEET Rev 3.8,leave unconnected
+SE050 HX2QFN20,IO1,3,,bidir,1.62-3.6V,DATASHEET Rev 3.8,I2C controller SDA if used; else n.c. recommended
+SE050 HX2QFN20,n.c.,4,,nc,1.62-3.6V,DATASHEET Rev 3.8,
+SE050 HX2QFN20,n.c.,5,,nc,1.62-3.6V,DATASHEET Rev 3.8,
+SE050 HX2QFN20,n.c.,6,,nc,1.62-3.6V,DATASHEET Rev 3.8,
+SE050 HX2QFN20,n.c.,7,,nc,1.62-3.6V,DATASHEET Rev 3.8,
+SE050 HX2QFN20,n.c.,8,,nc,1.62-3.6V,DATASHEET Rev 3.8,
+SE050 HX2QFN20,I2C_SDA,9,,bidir_open_drain,1.62-3.6V,DATASHEET Rev 3.8,target address 0x48
+SE050 HX2QFN20,I2C_SCL,10,,in,1.62-3.6V,DATASHEET Rev 3.8,up to 3.4 MHz HS; design point 400 kHz
+SE050 HX2QFN20,ENA,11,,in,1.62-3.6V,DATASHEET Rev 3.8,low = deep power-down; connect VCC if unused
+SE050 HX2QFN20,VIN,12,,power,1.62-3.6V,DATASHEET Rev 3.8,1.62-3.6 V; design 3.3 V
+SE050 HX2QFN20,CLK,13,,in,1.62-3.6V,DATASHEET Rev 3.8,ISO7816 clock; n.c. recommended if unused
+SE050 HX2QFN20,RST_N,14,,in,1.62-3.6V,DATASHEET Rev 3.8,ISO7816 reset; VCC or VSS if unused
+SE050 HX2QFN20,VOUT,15,,power_out,1.62-3.6V,DATASHEET Rev 3.8,to VCC pin 18 if deep power-down used; else n.c.
+SE050 HX2QFN20,IO2,16,,bidir,1.62-3.6V,DATASHEET Rev 3.8,I2C controller SCL if used
+SE050 HX2QFN20,LA,17,,in,1.62-3.6V,DATASHEET Rev 3.8,VSS if unused
+SE050 HX2QFN20,VCC,18,,power,1.62-3.6V,DATASHEET Rev 3.8,1.62-3.6 V; to VOUT if deep power-down used
+SE050 HX2QFN20,VSS,19,,power,1.62-3.6V,DATASHEET Rev 3.8,ground; centre pad to ground for thermal
+SE050 HX2QFN20,n.c.,20,,nc,1.62-3.6V,DATASHEET Rev 3.8,
+Nitrokey 3 / HSM 2,USB-C/A,USER_SUPPLY,FIDO2/OpenPGP/PIV per Brian enrolment,bidir,USB 5V,OF RECORD A95,Operator/anchor/zero-base keys; enrolled by Brian only; no key material in this package
+WireGuard hub,Ethernet RJ45 on NUCLEO / hub host,USER_SUPPLY endpoint,UDP 51820 hub-spoke,bidir,network,OF RECORD A95,Lattice envelopes stay UDP 50255 inside the tunnel; subnet conflict flagged in audit

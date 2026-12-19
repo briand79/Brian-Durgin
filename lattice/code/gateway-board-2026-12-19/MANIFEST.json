@@ -1,0 +1,139 @@
+{
+ "package": "GATEWAY_BOARD_AUDIT_2026-12-19",
+ "date": "2026-12-19",
+ "author": "Brian Joseph Durgin",
+ "status": "paper/simulation only; nothing ordered, manufactured, flashed or deployed; keys USER_SUPPLY",
+ "tests": "22 python tests PASS; 40 C host checks PASS",
+ "files": [
+  {
+   "path": "01_AUDIT_HAVE_VS_MISSING.md",
+   "bytes": 7239,
+   "sha256": "f6424b4bbc0e0faeca30fd312f34c396bab14e439f282e6d3fefb3f888c712d5"
+  },
+  {
+   "path": "02_PINOUT_AND_CONNECTORS.md",
+   "bytes": 3129,
+   "sha256": "3870163cacd572ae8e3388bab69b8553671d882a5666381f51d9cd1cccf75bbc"
+  },
+  {
+   "path": "04_POWER_THERMAL.md",
+   "bytes": 2212,
+   "sha256": "88c325db4f54ba2ae6b1b253374b0a465495719913bc5a5d7df064727b200b5f"
+  },
+  {
+   "path": "05_KICAD_PACKAGE.md",
+   "bytes": 1740,
+   "sha256": "ef562b7b63f2366c010c0f91ce71501c23044776d8c1a44cbe5d2c5a48692bc5"
+  },
+  {
+   "path": "06_FIRMWARE_DRIVERS.md",
+   "bytes": 2467,
+   "sha256": "2ca9a12b6cc2f3b1c3c94422261c36e17b28df662f6205d459c9080107edfa52"
+  },
+  {
+   "path": "07_WIREGUARD.md",
+   "bytes": 1415,
+   "sha256": "d7b2927b10079a4daa5ff3a9f416f7077ea976a2914ff1088e1d64ea6131e2d8"
+  },
+  {
+   "path": "08_TESTS.md",
+   "bytes": 1086,
+   "sha256": "64c917e88a6474d6270fb22833c222d3b4b81230c0e3a098b9fed4fb3d065ea7"
+  },
+  {
+   "path": "09_BRINGUP_CHECKLIST.md",
+   "bytes": 1868,
+   "sha256": "832b7561dda6c487a8a21124d42c5986754b20105707d3a8fb774ab892705f2f"
+  },
+  {
+   "path": "BOM.csv",
+   "bytes": 2497,
+   "sha256": "d5aa17bda2b75ffe6b939a0f02b9c8ef80946bbc561631da2b29311575ec5088"
+  },
+  {
+   "path": "CHEAT_SHEET_GATEWAY_BOARD_2026-12-19.md",
+   "bytes": 441,
+   "sha256": "e775bde0579cbba707b802899aa0079b9f2e80b038f0547fdf9db7e88693f809"
+  },
+  {
+   "path": "CHEAT_SHEET_GATEWAY_BOARD_2026-12-19.png",
+   "bytes": 327128,
+   "sha256": "f51e9344b8eb4e580d840852b802cd9b2dfac8ec417357691f3c18d4d6c83add"
+  },
+  {
+   "path": "README.md",
+   "bytes": 1545,
+   "sha256": "96498595f1023983589759c888d83b2d070c999b5c4d1e0518d32b61d12b20e5"
+  },
+  {
+   "path": "firmware/stm32h753/gateway_board.c",
+   "bytes": 10100,
+   "sha256": "eedde33351ebaf286f56857f97c82ea51d6e36ff3c28f9118dd881a83fcad0b7"
+  },
+  {
+   "path": "firmware/stm32h753/gateway_board.h",
+   "bytes": 4351,
+   "sha256": "a22f57929b5440c8024b0faadaaca7886f48d5f8220f21fb30ee091842529646"
+  },
+  {
+   "path": "firmware/stm32h753/test_gateway_board.c",
+   "bytes": 4188,
+   "sha256": "0a8a4d68346a17dbebf30e5a1bf855bb9302ca47456cf48f0c2098e30addeee3"
+  },
+  {
+   "path": "kicad/ERC_DRC_STATUS.txt",
+   "bytes": 537,
+   "sha256": "eb864330c5aca5691bb04c412c4cf12665331cd8772212b71b3c8fdbaacade83"
+  },
+  {
+   "path": "kicad/gateway_interconnect.kicad_pcb",
+   "bytes": 4130,
+   "sha256": "2af43678a6455671e00e0662b79071ec68d03a414db4fbd616c14b6ff1bf9a8a"
+  },
+  {
+   "path": "kicad/gateway_interconnect.kicad_sch",
+   "bytes": 11319,
+   "sha256": "92a952417bb7849c6f3b790ad0a9a00e4b23349c38e203973f5f9c7d815b83ef"
+  },
+  {
+   "path": "kicad/gateway_interconnect.net",
+   "bytes": 5655,
+   "sha256": "bb505e9258ef776adf57cb141e705c0ca663831d440ba5f0a92f72fecc72f351"
+  },
+  {
+   "path": "pinout.csv",
+   "bytes": 10958,
+   "sha256": "56b7116af71950c3368a5a07a1cdc6108d13c84e70b61d2678dbf2b14d1edd8f"
+  },
+  {
+   "path": "power_thermal.py",
+   "bytes": 1509,
+   "sha256": "8a4db7967acccedb878626e4f05bb7e9ef89ffa7afde26efa525853b4df137a7"
+  },
+  {
+   "path": "run_tests.sh",
+   "bytes": 280,
+   "sha256": "a4fca3d436253f971b67ab9d1d21ffac8ac19dd7762a2009588a586e85582a94"
+  },
+  {
+   "path": "tests/test_gateway_board.py",
+   "bytes": 7182,
+   "sha256": "efb91559021152914cdb930e75198ddfb8e4d167745328f543122817f86c8aab"
+  },
+  {
+   "path": "wireguard/gateway_wireguard.py",
+   "bytes": 3998,
+   "sha256": "361586b92b6f3387e49f8b8dcae61f6d8f7fc38fe29c39b419c799130a49111d"
+  },
+  {
+   "path": "wireguard/wg-hub.conf.example",
+   "bytes": 245,
+   "sha256": "a9bd5dff9659fa22628ee15b4e0cc47f0b0e1a42d94505281fcd1d751fd4e875"
+  },
+  {
+   "path": "wireguard/wg-peer.conf.example",
+   "bytes": 166,
+   "sha256": "22041ec7ec8231a0ea63edf1c4d7a9bf2ba4bcf71e254071f7fc8fce749168d2"
+  }
+ ]
+}

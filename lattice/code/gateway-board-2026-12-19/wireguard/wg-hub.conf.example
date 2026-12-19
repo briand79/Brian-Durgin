@@ -1,0 +1,14 @@
+[Interface]
+Address = 10.99.0.1/16
+ListenPort = 51820
+PrivateKey = USER_SUPPLY
+
+[Peer]
+PublicKey = USER_SUPPLY
+AllowedIPs = 10.99.1.1/32
+PersistentKeepalive = 25
+
+[Peer]
+PublicKey = USER_SUPPLY
+AllowedIPs = 10.99.1.2/32
+PersistentKeepalive = 25

@@ -1,0 +1,7 @@
+KiCad ERC: NOT RUN. KiCad is not installed in the build environment.
+KiCad DRC: NOT RUN. Same reason.
+Schematic: net labels for every non-NC pinout.csv signal; symbols/footprints are builder completion work.
+PCB: 160x100 mm outline, connector zones, net declarations. No routing, no gerbers.
+Adapter Rev2 (separate board): routed PCB + gerbers on file 2026-12-15, DRC 0 unconnected,
+but NO schematic exists for it, so adapter ERC cannot run until one is drawn.
+Nothing in this folder is fabrication-ready. No ordering, no manufacturing.
