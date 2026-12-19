@@ -13,3 +13,4 @@ Steps PASS: verify_manifest, verify_archive, test_omega_non_ship_bundle (3 tests
 Honest: paper/simulation only, flash refused MB1364 gate, SOC 2 not compliant, pin holes remain from bundle runner. Fabrication, hardware-born keys, real nodes, deployment, audit next. Deletions 0, nothing posted/ordered/flashed.
 
 Makefile: `make check-rulings` EXIT 0 (exact bundle run + 3 tests OK); `make distclean` removes generated omega_stage/omega_reports only, not run on filed outputs.
+Distclean/realclean tested in copy only: distclean removes omega_stage/omega_reports, realclean also __pycache__; filed deliverables preserved.
