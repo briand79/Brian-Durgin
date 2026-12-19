@@ -25,3 +25,5 @@ gateway/overlay, Sol/zero, SE050.
 Authorship: Brian Joseph Durgin. Ethernet boundary OPTION_A_HOST_ONLY.
 ML-DSA-87 FIPS 204. Quorum 7-of-11 Nitrokey. Paper/simulation; fabrication,
 hardware-born keys, real nodes, deployment, audit next.
+
+FNV-1a in envelope/ledger C test is simulation only — not a signature, not a cryptographic hash. Real signing ML-DSA-87 FIPS 204, keys USER_SUPPLY.

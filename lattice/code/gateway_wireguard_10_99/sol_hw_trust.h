@@ -22,3 +22,8 @@ sol_status_t sol_hw_board_gate(const sol_hw_trust_t *trust);
 int sol_hw_direction_interlock_oe(int pwr_ok, int native_bypass, int adc_valid, int dac_valid);
 int sol_wg_subnet_is_record(const char *subnet);
 #endif
+#define SOL_ENVELOPE_PORT 50255
+typedef struct { int src_act; int dst_act; int port; unsigned int sequence; unsigned int fnv_chain; } sol_envelope_sim_t;
+unsigned int sol_fnv1a32_sim(const unsigned char *data, size_t len, unsigned int seed);
+sol_status_t sol_envelope_validate_sim(const sol_envelope_sim_t *envelope);
+sol_status_t sol_ledger_replay_sim(const sol_envelope_sim_t *entries, size_t count, unsigned int expected_head);

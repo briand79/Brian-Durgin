@@ -29,5 +29,40 @@ int main(void) {
     assert(sol_wg_subnet_is_record("10.99.0.0/16") == 1);
     assert(sol_wg_subnet_is_record("10.255.0.0/16") == 0);
     assert(SOL_WG_PORT == 51820);
+    {
+        sol_envelope_sim_t entries[3];
+        unsigned int chain = 2166136261u;
+        int i;
+        for (i = 0; i < 3; i++) {
+            unsigned char bytes[12];
+            entries[i].src_act = 1;
+            entries[i].dst_act = 255;
+            entries[i].port = SOL_ENVELOPE_PORT;
+            entries[i].sequence = (unsigned int)(i + 1);
+            bytes[0] = 1; bytes[1] = 255;
+            bytes[2] = (unsigned char)(SOL_ENVELOPE_PORT >> 8);
+            bytes[3] = (unsigned char)SOL_ENVELOPE_PORT;
+            bytes[4] = 0; bytes[5] = 0; bytes[6] = 0;
+            bytes[7] = (unsigned char)(i + 1);
+            bytes[8] = (unsigned char)(chain >> 24);
+            bytes[9] = (unsigned char)(chain >> 16);
+            bytes[10] = (unsigned char)(chain >> 8);
+            bytes[11] = (unsigned char)chain;
+            chain = sol_fnv1a32_sim(bytes, sizeof(bytes), chain);
+            entries[i].fnv_chain = chain;
+        }
+        assert(sol_ledger_replay_sim(entries, 3, chain) == SOL_OK);
+        assert(sol_ledger_replay_sim(entries, 3, chain ^ 1u) == SOL_ERR);
+        entries[1].sequence = 99;
+        assert(sol_ledger_replay_sim(entries, 3, chain) == SOL_ERR);
+        entries[1].sequence = 2;
+        entries[0].dst_act = 0;
+        assert(sol_envelope_validate_sim(&entries[0]) == SOL_ERR);
+        entries[0].dst_act = 256;
+        assert(sol_envelope_validate_sim(&entries[0]) == SOL_ERR);
+        entries[0].dst_act = 255;
+        entries[0].port = 51820;
+        assert(sol_envelope_validate_sim(&entries[0]) == SOL_ERR);
+    }
     return 0;
 }

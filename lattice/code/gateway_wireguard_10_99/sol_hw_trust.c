@@ -47,3 +47,47 @@ int sol_hw_direction_interlock_oe(int pwr_ok, int native_bypass, int adc_valid, 
 int sol_wg_subnet_is_record(const char *subnet) {
     return subnet && strcmp(subnet, "10.99.0.0/16") == 0;
 }
+unsigned int sol_fnv1a32_sim(const unsigned char *data, size_t len, unsigned int seed) {
+    unsigned int hash = seed ? seed : 2166136261u;
+    size_t i;
+    if (!data) return hash;
+    for (i = 0; i < len; i++) {
+        hash ^= data[i];
+        hash *= 16777619u;
+    }
+    return hash;
+}
+sol_status_t sol_envelope_validate_sim(const sol_envelope_sim_t *envelope) {
+    if (!envelope) return SOL_ERR;
+    if (envelope->src_act == 0 || envelope->dst_act == 0) return SOL_ERR;
+    if (envelope->src_act == 256 || envelope->dst_act == 256) return SOL_ERR;
+    if (envelope->src_act < 1 || envelope->src_act > 255) return SOL_ERR;
+    if (envelope->dst_act < 1 || envelope->dst_act > 255) return SOL_ERR;
+    if (envelope->port != SOL_ENVELOPE_PORT) return SOL_ERR;
+    return SOL_OK;
+}
+sol_status_t sol_ledger_replay_sim(const sol_envelope_sim_t *entries, size_t count, unsigned int expected_head) {
+    unsigned int chain = 2166136261u;
+    size_t i;
+    if (!entries || count == 0) return SOL_ERR;
+    for (i = 0; i < count; i++) {
+        unsigned char bytes[12];
+        if (sol_envelope_validate_sim(&entries[i]) != SOL_OK) return SOL_ERR;
+        if (i > 0 && entries[i].sequence != entries[i - 1].sequence + 1) return SOL_ERR;
+        bytes[0] = (unsigned char)entries[i].src_act;
+        bytes[1] = (unsigned char)entries[i].dst_act;
+        bytes[2] = (unsigned char)(entries[i].port >> 8);
+        bytes[3] = (unsigned char)entries[i].port;
+        bytes[4] = (unsigned char)(entries[i].sequence >> 24);
+        bytes[5] = (unsigned char)(entries[i].sequence >> 16);
+        bytes[6] = (unsigned char)(entries[i].sequence >> 8);
+        bytes[7] = (unsigned char)entries[i].sequence;
+        bytes[8] = (unsigned char)(chain >> 24);
+        bytes[9] = (unsigned char)(chain >> 16);
+        bytes[10] = (unsigned char)(chain >> 8);
+        bytes[11] = (unsigned char)chain;
+        chain = sol_fnv1a32_sim(bytes, sizeof(bytes), chain);
+        if (entries[i].fnv_chain != 0 && entries[i].fnv_chain != chain) return SOL_ERR;
+    }
+    return chain == expected_head ? SOL_OK : SOL_ERR;
+}
