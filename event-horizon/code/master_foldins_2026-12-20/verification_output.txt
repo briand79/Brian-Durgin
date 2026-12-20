@@ -1,0 +1,12 @@
+before_lines 26577
+after_lines 26695
+before_md5 d29a19ff18a016affecbd0d5d9f9be53
+after_md5 5d3954a222e5b4bffffc182068236ed3
+wb001_before 13
+wb001_after 13
+foldin_block 1
+blanket_note 1
+tbr_transport_line 1
+dt_note 1
+facet_note 1
+stale_tbr_phrase 0
