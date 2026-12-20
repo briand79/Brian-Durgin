@@ -1,0 +1,22 @@
+PASS test_attenuation_orders_formula
+PASS test_blanket_credit_not_taken
+PASS test_disc_area
+PASS test_gamma_orders_design_and_low
+PASS test_high_sigma_case
+PASS test_layer2_alone_covers_crew_requirement
+PASS test_layer2_orders_design
+PASS test_layer3_neutron_orders_design
+PASS test_layer_masses
+PASS test_low_sigma_case_still_passes_crew
+PASS test_margins_all_positive
+PASS test_record_requirements_held
+PASS test_required_disc_radius_matches_integration_record
+PASS test_shadow_covers_bridge
+PASS test_shadow_covers_crew_plane
+PASS test_stack_geometry
+PASS test_system_mass_and_beside_total
+PASS test_thickness_for_orders_inverse
+PASS test_thickness_sweep_monotonic
+PASS test_total_orders_design
+PASS test_transmission_consistency
+TOTAL 21 PASS 21 FAIL 0

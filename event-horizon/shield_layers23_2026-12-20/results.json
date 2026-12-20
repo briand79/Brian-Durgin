@@ -1,0 +1,150 @@
+{
+  "record": {
+    "orders_at_100m": 12.89,
+    "orders_at_crew_plane": 13.07,
+    "orders_at_bridge": 12.12,
+    "crew_plane_m": 81.03,
+    "bridge_plane_m": 243.08,
+    "reference_plane_m": 100.0,
+    "ship_mass_t": 151696.0,
+    "disc_radius_m": 15.0,
+    "standoff_m": 20.0,
+    "hull_corner_radius_m": 56.27,
+    "blanket_outer_radius_m": 5.8,
+    "blanket_neutron_removal_fraction": 0.7245,
+    "blanket_credit_taken": false
+  },
+  "layer2_assumptions": {
+    "name": "Borated polyethylene",
+    "role": "Hydrogen-rich moderation and thermal capture",
+    "density_kg_m3": 950.0,
+    "sigma_removal_per_cm_design": 0.12,
+    "sigma_removal_per_cm_low": 0.1,
+    "sigma_removal_per_cm_high": 0.14,
+    "thickness_m": 3.0
+  },
+  "layer3_assumptions": {
+    "name": "Lead",
+    "role": "Dense gamma attenuation",
+    "density_kg_m3": 11340.0,
+    "sigma_removal_per_cm_design": 0.036,
+    "sigma_removal_per_cm_low": 0.025,
+    "sigma_removal_per_cm_high": 0.045,
+    "gamma_mu_over_rho_cm2_g_design": 0.044,
+    "gamma_mu_over_rho_cm2_g_low": 0.04,
+    "gamma_energy_MeV": 2.2,
+    "thickness_m": 0.4
+  },
+  "gamma_target_orders_assumption": 6.0,
+  "structure_fraction_assumption": 0.1,
+  "design_point": {
+    "disc_area_m2": 706.8583470577034,
+    "layer2": {
+      "material": "Borated polyethylene",
+      "thickness_m": 3.0,
+      "volume_m3": 2120.5750411731105,
+      "mass_t": 2014.546289114455,
+      "neutron_orders_design": 15.634601348517064
+    },
+    "layer3": {
+      "material": "Lead",
+      "thickness_m": 0.4,
+      "volume_m3": 282.7433388230814,
+      "mass_t": 3206.309462253743,
+      "neutron_orders_design": 0.6253840539406825,
+      "gamma_orders_design": 8.667822987617859,
+      "gamma_orders_low": 7.879839079652601,
+      "gamma_target_orders_assumption": 6.0
+    },
+    "total_neutron_orders_design": 16.259985402457747,
+    "total_transmission_design": 5.4955934538162057e-17,
+    "requirements_orders": {
+      "crew_plane": 13.07,
+      "reference_100m": 12.89,
+      "bridge": 12.12
+    },
+    "margins_orders": {
+      "crew_plane": 3.189985402457747,
+      "reference_100m": 3.369985402457747,
+      "bridge": 4.139985402457748
+    },
+    "mass_material_t": 5220.855751368198,
+    "structure_allowance_t": 522.0855751368198,
+    "mass_system_t": 5742.941326505018,
+    "ship_record_total_t_UNCHANGED": 151696.0,
+    "beside_total_material_t": 156916.8557513682,
+    "beside_total_system_t": 157438.941326505,
+    "pct_increase_system_if_added": 3.785822517736142
+  },
+  "stack_geometry": {
+    "layer2_start_m_from_core": 20.0,
+    "layer2_end_m_from_core": 23.0,
+    "layer3_start_m_from_core": 23.0,
+    "layer3_end_m_from_core": 23.4,
+    "stack_total_thickness_m": 3.3999999999999986,
+    "clearance_from_blanket_outer_m": 14.2,
+    "distance_from_stack_back_to_crew_plane_m": 57.63
+  },
+  "shadow": {
+    "shadow_radius_at_crew_plane_m": 60.7725,
+    "shadow_radius_at_bridge_m": 182.31,
+    "required_disc_radius_for_crew_plane_m": 13.888683203751699,
+    "hull_corner_radius_m": 56.27
+  },
+  "sigma_cases": {
+    "low": {
+      "layer2_orders": 13.028834457097554,
+      "layer3_orders": 0.43429448190325187,
+      "total_orders": 13.463128939000805,
+      "margin_vs_crew_plane_orders": 0.39312893900080503,
+      "passes_crew_plane": true
+    },
+    "design": {
+      "layer2_orders": 15.634601348517064,
+      "layer3_orders": 0.6253840539406825,
+      "total_orders": 16.259985402457747,
+      "margin_vs_crew_plane_orders": 3.189985402457747,
+      "passes_crew_plane": true
+    },
+    "high": {
+      "layer2_orders": 18.24036823993658,
+      "layer3_orders": 0.7817300674258532,
+      "total_orders": 19.022098307362434,
+      "margin_vs_crew_plane_orders": 5.952098307362434,
+      "passes_crew_plane": true
+    }
+  },
+  "thickness_sweep_layer2": {
+    "2.0": {
+      "layer2_thickness_m": 2.0,
+      "layer2_orders": 10.423067565678043,
+      "total_orders_with_design_layer3": 11.048451619618724,
+      "layer2_mass_t": 1343.0308594096366
+    },
+    "2.5": {
+      "layer2_thickness_m": 2.5,
+      "layer2_orders": 13.028834457097554,
+      "total_orders_with_design_layer3": 13.654218511038238,
+      "layer2_mass_t": 1678.7885742620456
+    },
+    "3.0": {
+      "layer2_thickness_m": 3.0,
+      "layer2_orders": 15.634601348517064,
+      "total_orders_with_design_layer3": 16.259985402457747,
+      "layer2_mass_t": 2014.546289114455
+    },
+    "3.5": {
+      "layer2_thickness_m": 3.5,
+      "layer2_orders": 18.240368239936576,
+      "total_orders_with_design_layer3": 18.865752293877257,
+      "layer2_mass_t": 2350.304003966864
+    }
+  },
+  "blanket_credit": {
+    "blanket_neutron_removal_fraction_from_blanket_study": 0.7245,
+    "credit_taken_in_this_study": false,
+    "design_target_orders_unchanged": 13.07,
+    "note": "Requirements of record are used at full value. Blanket removal is unclaimed margin, not credited attenuation."
+  },
+  "layer2_thickness_needed_for_crew_requirement_alone_m": 2.5078989304526815
+}
