@@ -1,0 +1,48 @@
+mpn,manufacturer,value,footprint,qty_fitted,qty_dnp,ref_des,unit_price_usd_qty1,ext_price_usd_fitted,of_which_optional_taps,lifecycle,digikey_stock_2026-12-14,price_source,vendor_link
+LCMXO2-4000HC-4TG144C,Lattice,MachXO2 bridge,TQFP-144_20x20mm_P0.5mm,1,0,U9,22.72,22.72,0,Active,0,"DigiKey qty-1, read 2026-12-14",https://www.digikey.com/en/products/result?keywords=LCMXO2-4000HC-4TG144C
+SN74LVC8T245PW,Texas Instruments,8-bit dual-supply transceiver,TSSOP-24_4.4x7.8mm_P0.65mm,7,0,U1 U2 U3 U5 U6 U7 U8,2.15,15.05,0,Active,940,"DigiKey qty-1, read 2026-12-14",https://www.digikey.com/en/products/detail/texas-instruments/SN74LVC8T245PW/1592618
+TPD4E05U06DQAR,Texas Instruments,4-ch ESD,USON-10_2.5x1.0mm_P0.5mm,16,0,D1 D2 D3 D4 D5 D6 D7 D8 D9 D10 D11 D12 D13 D14 D15 D16,0.86,13.76,12,Active,"200,962","DigiKey qty-1, read 2026-12-14",https://www.digikey.com/en/products/detail/texas-instruments/TPD4E05U06DQAR/3996774
+FX8-120P-SV1(91),Hirose,SDP 120-pin plug,Hirose_FX8-120P-SV_2x60_P0.6mm,2,0,J1 J2,5.27,10.54,0,Active,870,"DigiKey qty-1, read 2026-12-14",https://www.digikey.com/en/products/result?keywords=FX8-120P-SV1(91)
+TSW-120-07-G-D,Samtec,2x20 header,PinHeader_2x20_P2.54mm_Vertical,2,0,J4 J5,4.18,8.36,2,Active,412,"DigiKey qty-1, read 2026-12-14",https://www.digikey.com/en/products/detail/samtec-inc/TSW-120-07-G-D/1101257
+5000,Keystone,test point,TestPoint_Keystone_5000-5004_Miniature,19,0,TP1 TP2 TP3 TP4 TP5 TP6 TP7 TP8 TP9 TP10 TP11 TP12 TP13 TP14 TP15 TP16 TP17 TP18 TP19,0.27,5.13,0,Active,"819,506","DigiKey qty-1, read 2026-12-14",https://www.digikey.com/en/products/detail/keystone-electronics/5000/255326
+PPPC202LFBN-RC,Sullins,2x20 socket,PinSocket_2x20_P2.54mm_Vertical,2,0,P1 P2,2.22,4.44,0,Active,"2,581","DigiKey qty-1, read 2026-12-14",https://www.digikey.com/en/products/result?keywords=PPPC202LFBN-RC
+GRM155R71C104KA88D,Murata,100nF,C_0402_1005Metric,41,0,C201 C202 C203 C204 C205 C206 C207 C208 C209 C210 C211 C212 C213 C214 C215 C216 C217 C218 C219 C220 C221 C222 C223 C224 C225 C226 C227 C228 C229 C230 C231 C232 C233 C234 C235 C236 C237 C238 C239 C240 C241,0.10,4.10,0,Active,"11,924,112","DigiKey qty-1, read 2026-12-14",https://www.digikey.com/en/products/result?keywords=GRM155R71C104KA88D
+TSW-106-07-G-D,Samtec,2x6 header,PinHeader_2x06_P2.54mm_Vertical,3,0,P3 J6 J9,1.15,3.45,0,Active,"1,118","DigiKey qty-1, read 2026-12-14",https://www.digikey.com/en/products/detail/samtec-inc/TSW-106-07-G-D/30581603
+SN74LVC1G14DBVT,Texas Instruments,Schmitt inverter,SOT-23-5,3,0,U14 U17 U18,0.90,2.70,0,Active,"31,029","DigiKey qty-1, read 2026-12-14",https://www.digikey.com/en/products/detail/texas-instruments/SN74LVC1G14DBVT/1592006
+TPS3702CX33DDCR,Texas Instruments,window supervisor,TSOT-23-6,1,0,U10,2.66,2.66,0,Active,"5,029","DigiKey qty-1, read 2026-12-14",https://www.digikey.com/en/products/result?keywords=TPS3702CX33DDCR
+TS3011IYLT,STMicroelectronics,comparator push-pull,SOT-23-5,1,0,U12,2.60,2.60,0,Active,"8,146","DigiKey qty-1, read 2026-12-14",https://www.digikey.com/en/products/result?keywords=TS3011IYLT
+TPS3808G30DBVR,Texas Instruments,supervisor 2.79 V,SOT-23-6,1,0,U16,1.84,1.84,0,Active,"18,358","DigiKey qty-1, read 2026-12-14",https://www.digikey.com/en/products/detail/texas-instruments/TPS3808G30DBVR/666725
+GRM21BR61E106KA73L,Murata,10uF,C_0805_2012Metric,8,0,C111 C112 C113 C114 C115 C116 C117 C118,0.17,1.36,0,Active,"1,809,673","DigiKey qty-1, read 2026-12-14",https://www.digikey.com/en/products/result?keywords=GRM21BR61E106KA73L
+RC0402FR-0733RL,Yageo,33R,R_0402_1005Metric,13,0,R1 R2 R3 R4 R5 R6 R7 R8 R9 R10 R11 R12 R44,0.10,1.30,0,Active,"1,321,352","DigiKey qty-1, read 2026-12-14",https://www.digikey.com/en/products/detail/yageo/RC0402FR-0733RL/726593
+RC0402FR-0710KL,Yageo,10k,R_0402_1005Metric,12,0,R20 R21 R22 R23 R26 R27 R28 R39 R41 R42 R43 R47,0.10,1.20,0,Active,"12,551,696","DigiKey qty-1, read 2026-12-14",https://www.digikey.com/en/products/result?keywords=RC0402FR-0710KL
+1935161,Phoenix Contact,2-pos terminal 5.0 mm,"TerminalBlock_Phoenix_MKDS-1,5-2_1x02_P5.00mm_Horizontal",2,1,J7 J8 J10,0.53,1.06,0,Active,"50,349","DigiKey qty-1, read 2026-12-14",https://www.digikey.com/en/products/result?keywords=1935161
+61202021621,Wurth Elektronik,2x10 box header,IDC-Header_2x10_P2.54mm_Vertical,1,0,J3,0.90,0.90,0,Active,"6,915","DigiKey qty-1, read 2026-12-14",https://www.digikey.com/en/products/result?keywords=61202021621
+SN74LVC1G17DBVT,Texas Instruments,Schmitt buffer,SOT-23-5,1,0,U15,0.90,0.90,0,Active,"79,049","DigiKey qty-1, read 2026-12-14",https://www.digikey.com/en/products/detail/texas-instruments/SN74LVC1G17DBVT/296-26599-1-ND/2255063
+SN74LV123APWR,Texas Instruments,dual monostable,TSSOP-16_4.4x5mm_P0.65mm,1,0,U11,0.71,0.71,0,ACTIVE (ti.com),not read 2026-12-14,DigiKey qty-1 read 2026-12-13 (rev 1 draft); TI lifecycle ACTIVE 2026-12-14,https://www.ti.com/product/SN74LV123A/part-details/SN74LV123APWR
+TSW-104-07-G-D,Samtec,2x4 header,PinHeader_2x04_P2.54mm_Vertical,1,0,P4,0.66,0.66,0,Active,"2,848","DigiKey qty-1, read 2026-12-14",https://www.digikey.com/en/products/detail/samtec-inc/TSW-104-07-G-D/1101273
+SN74LVC1T45DBVR,Texas Instruments,1-bit dual-supply transceiver,SOT-23-6,1,0,U4,0.62,0.62,0,Active,"43,438","DigiKey qty-1, read 2026-12-14",https://www.digikey.com/en/products/detail/texas-instruments/SN74LVC1T45DBVR/639455
+BAT54-7-F,Diodes Inc,Schottky,SOT-23,3,0,D20 D21 D22,0.19,0.57,0,Active,"28,480","DigiKey qty-1, read 2026-12-14",https://www.digikey.com/en/products/detail/diodes-incorporated/BAT54-7-F/717699
+BLM18PG221SN1D,Murata,220R@100MHz,L_0603_1608Metric,4,0,FB1 FB2 FB3 FB4,0.14,0.56,0,Active,"94,219","DigiKey qty-1, read 2026-12-14",https://www.digikey.com/en/products/result?keywords=BLM18PG221SN1D
+SMAJ5.0A,Littelfuse,TVS 5V,D_SMA,1,0,D30,0.50,0.50,0,Active,"44,623","DigiKey qty-1, read 2026-12-14",https://www.digikey.com/en/products/detail/littelfuse-inc/SMAJ5-0A/762250
+SN74LVC3G14DCUR,Texas Instruments,triple Schmitt inverter,VSSOP-8_2.3x2mm_P0.5mm,1,0,U13,0.46,0.46,0,Active,"52,319","DigiKey qty-1, read 2026-12-14",https://www.digikey.com/en/products/detail/texas-instruments/SN74LVC3G14DCUR/475830
+TSW-102-07-G-S,Samtec,1x2 + shunt,PinHeader_1x02_P2.54mm_Vertical,2,1,JP1 JP2 JP3,0.19,0.38,0,Active,"59,342","DigiKey qty-1, read 2026-12-14",https://www.digikey.com/en/products/detail/samtec-inc/TSW-102-07-G-S/1101325
+CL05A105KA5NQNC,Samsung,1uF,C_0402_1005Metric,2,0,C120 C121,0.19,0.38,0,Active,"1,192,419","DigiKey qty-1, read 2026-12-14",https://www.digikey.com/en/products/result?keywords=CL05A105KA5NQNC
+TLV75525PDBVR,Texas Instruments,2.5 V LDO,SOT-23-5,1,0,U19,0.37,0.37,0,Active,"28,645","DigiKey qty-1, read 2026-12-14",https://www.digikey.com/en/products/result?keywords=TLV75525PDBVR
+0ZCJ0050AF2E,Bel Fuse,PTC 0.5A,Fuse_1206_3216Metric,1,0,F1,0.33,0.33,0,Active,"414,564","DigiKey qty-1, read 2026-12-14",https://www.digikey.com/en/products/result?keywords=0ZCJ0050AF2E
+CL05B102KB5NNNC,Samsung,1nF,C_0402_1005Metric,3,0,C101 C102 C103,0.10,0.30,0,Active,"2,048,093","DigiKey qty-1, read 2026-12-14",https://www.digikey.com/en/products/result?keywords=CL05B102KB5NNNC
+RC0402FR-072K2L,Yageo,2.2k,R_0402_1005Metric,2,0,R24 R25,0.10,0.20,0,Active,"956,236","DigiKey qty-1, read 2026-12-14",https://www.digikey.com/en/products/result?keywords=RC0402FR-072K2L
+RC0402FR-07100KL,Yageo,100k,R_0402_1005Metric,2,0,R40 R45,0.10,0.20,0,Active,"8,867,336","DigiKey qty-1, read 2026-12-14",https://www.digikey.com/en/products/result?keywords=RC0402FR-07100KL
+RC0402JR-070RL,Yageo,0R,R_0402_1005Metric,2,3,R34 R35 R36 R37 R38,0.10,0.20,0,Active,"8,399,542","DigiKey qty-1, read 2026-12-14",https://www.digikey.com/en/products/result?keywords=RC0402JR-070RL
+RC0402FR-1347KL,Yageo,47k,R_0402_1005Metric,1,0,R30,0.11,0.11,0,Active,"107,185","DigiKey qty-1, read 2026-12-14",https://www.digikey.com/en/products/result?keywords=RC0402FR-1347KL
+NTCG103JF103FT1,TDK,10k NTC B3380,R_0402_1005Metric,1,0,RT1,0.11,0.11,0,Active,"267,623","DigiKey qty-1, read 2026-12-14",https://www.digikey.com/en/products/detail/tdk/NTCG103JF103FT1/614628
+RC0402FR-076K8L,Yageo,6.8k,R_0402_1005Metric,1,0,R31,0.10,0.10,0,Active,"302,325","DigiKey qty-1, read 2026-12-14",https://www.digikey.com/en/products/result?keywords=RC0402FR-076K8L
+RC0402FR-071ML,Yageo,1M,R_0402_1005Metric,1,0,R32,0.10,0.10,0,Active,"578,402","DigiKey qty-1, read 2026-12-14",https://www.digikey.com/en/products/result?keywords=RC0402FR-071ML
+RC0402FR-1322KL,Yageo,22k,R_0402_1005Metric,1,0,R33,0.10,0.10,0,Active,"3,422","DigiKey qty-1, read 2026-12-14",https://www.digikey.com/en/products/result?keywords=RC0402FR-1322KL
+RC0402FR-074K7L,Yageo,4.7k,R_0402_1005Metric,1,0,R46,0.10,0.10,0,Active,"10,474,860","DigiKey qty-1, read 2026-12-14",https://www.digikey.com/en/products/result?keywords=RC0402FR-074K7L
+CL05C221JB5NNNC,Samsung,220pF,C_0402_1005Metric,1,0,C104,0.10,0.10,0,Active,"467,320","DigiKey qty-1, read 2026-12-14",https://www.digikey.com/en/products/result?keywords=CL05C221JB5NNNC
+
+"TOTAL fitted parts (components only; excl. PCB, tax, shipping)",,,,170,5,,,111.23
+"of which optional native-tap parts (J4, J5, D5-D16)",,,,,,,,18.68
+DNP parts (not in total),,,,,,,,1.02
+"EVN-side items (not on the adapter, Brian's call): 61301221121 2x6 header for EVN J31 $0.79; 61300821121 2x4 header for EVN J8 $0.67 (DigiKey 2026-12-14). Two F-F 2.54 mm IDC ribbons (12-way, 8-way) and one 20-way ribbon for J3: no part number verified."
+"MANDATORY SETUP: EVAL-AD7606SDZ link LK3 = position A (3.3 V VDRIVE) on both boards. Nothing was ordered, carted or quoted with an account."
