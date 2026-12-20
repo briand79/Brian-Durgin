@@ -1,0 +1,242 @@
+{
+  "bus_dump_curve": [
+    {
+      "energy_mj_high": 311.85931,
+      "energy_mj_low": 246.236405,
+      "t_ms": 0.0
+    },
+    {
+      "energy_mj_high": 262.24755681046923,
+      "energy_mj_low": 197.72033043794139,
+      "t_ms": 1.0
+    },
+    {
+      "energy_mj_high": 220.52822810728435,
+      "energy_mj_low": 158.7634008402971,
+      "t_ms": 2.0
+    },
+    {
+      "energy_mj_high": 131.13614106961637,
+      "energy_mj_low": 82.19541457694861,
+      "t_ms": 5.0
+    },
+    {
+      "energy_mj_high": 55.142453482085656,
+      "energy_mj_low": 27.43739772141515,
+      "t_ms": 10.0
+    },
+    {
+      "energy_mj_high": 23.187278131127595,
+      "energy_mj_low": 9.158793073771298,
+      "t_ms": 15.0
+    },
+    {
+      "energy_mj_high": 9.750198498239413,
+      "energy_mj_low": 3.0572684559909695,
+      "t_ms": 20.0
+    },
+    {
+      "energy_mj_high": 4.099936621170247,
+      "energy_mj_low": 1.0205373499227512,
+      "t_ms": 25.0
+    },
+    {
+      "energy_mj_high": 1.724014162444816,
+      "energy_mj_low": 0.3406624238530492,
+      "t_ms": 30.0
+    },
+    {
+      "energy_mj_high": 0.30483736642356496,
+      "energy_mj_low": 0.03795901102437476,
+      "t_ms": 40.0
+    },
+    {
+      "energy_mj_high": 0.05390084489577336,
+      "energy_mj_low": 0.0042296608520878635,
+      "t_ms": 50.0
+    },
+    {
+      "energy_mj_high": 0.009530659297329618,
+      "energy_mj_low": 0.00047129865718042194,
+      "t_ms": 60.0
+    }
+  ],
+  "bus_ruled_timeline": {
+    "bus_voltage_v": 10000.0,
+    "checks": {
+      "clear_inside_stored_window": true,
+      "containment_within_stored_window_envelope": true,
+      "dump_peak_at_bus_voltage": true,
+      "feed_fraction_below_half": true,
+      "reduction_vs_100ms_high": 15.619958219486316,
+      "reduction_vs_100ms_low": 18.815094710295135
+    },
+    "clear_ms": 1.0,
+    "dump_initial_power_gw": [
+      54.033750000000005,
+      54.03375
+    ],
+    "dump_one_pct_times_ms": [
+      20.986153117466188,
+      26.579039889602658
+    ],
+    "dump_peak_voltage_v": 10000.0,
+    "dump_resistance_mohm": 1.8506951673722443,
+    "dump_tau_ms": [
+      9.114170495292292,
+      11.543130358340852
+    ],
+    "fault_feed_mj_per_ms": 54.03375,
+    "feed_before_clear_mj": 54.03375,
+    "feed_fraction_at_clear": [
+      0.17995045161914278,
+      0.14767634565137694
+    ],
+    "scenario_100ms_total_mj": [
+      5649.611405,
+      5715.23431
+    ],
+    "segment_table": [
+      {
+        "segment_event_mj_high": 365.89306,
+        "segment_event_mj_low": 300.270155,
+        "segments": 1
+      },
+      {
+        "segment_event_mj_high": 209.963405,
+        "segment_event_mj_low": 177.1519525,
+        "segments": 2
+      },
+      {
+        "segment_event_mj_high": 131.9985775,
+        "segment_event_mj_low": 115.59285125,
+        "segments": 4
+      },
+      {
+        "segment_event_mj_high": 93.01616375,
+        "segment_event_mj_low": 84.813300625,
+        "segments": 8
+      },
+      {
+        "segment_event_mj_high": 69.6267155,
+        "segment_event_mj_low": 66.34557025,
+        "segments": 20
+      }
+    ],
+    "stored_mj": [
+      246.236405,
+      311.85931
+    ],
+    "stored_window_edge_total_mj": [
+      492.47281,
+      623.71862
+    ],
+    "total_at_clear_mj": [
+      300.270155,
+      365.89306
+    ],
+    "total_power_gw": 54.03375
+  },
+  "original_precision_mc_for_comparison": {
+    "class": "precision",
+    "corner_p997_mm": 1.4924873417612259,
+    "frac_gap_within_criterion": 1.0,
+    "frac_tilt_within_criterion": 1.0,
+    "gap_max_mm": 1.6174004414722913,
+    "gap_p997_mm": 1.3379496329670753,
+    "gap_p99_mm": 1.2140542766939448,
+    "gap_std_mm": 0.5007842915982104,
+    "gap_worst_case_mm": 1.7,
+    "meets_criterion": true,
+    "n": 200000,
+    "tilt_max_deg": 0.0057227060847610004,
+    "tilt_p997_deg": 0.005426315986133938,
+    "tilt_std_deg": 0.002345953033021482,
+    "tolerances_mm": {
+      "flatness_mm": 0.3,
+      "mount_mm": 0.5,
+      "seat_mm": 0.5,
+      "thermal_mm": 0.4
+    }
+  },
+  "ruled_facet_mc": {
+    "analytic_piston_std_mm": 0.4208127057650866,
+    "analytic_tilt_rms_deg": 0.0019098593171027445,
+    "class": "precision",
+    "corner_p997_mm": 1.3653109085385882,
+    "meets_criterion": true,
+    "mount_layout": "corners + edge midpoints",
+    "mount_residual_max_max_mm": 0.7695148594745796,
+    "mount_residual_max_p997_mm": 0.6496168843368293,
+    "mounts_per_facet": 8,
+    "n": 200000,
+    "piston_max_mm": 1.3988527398856374,
+    "piston_p997_mm": 1.0932323312295031,
+    "piston_std_mm": 0.42000961882694504,
+    "tilt_max_deg": 0.005380285838535792,
+    "tilt_p997_deg": 0.004210974258096603,
+    "tilt_rms_deg": 0.0019132006103461609,
+    "tilt_std_deg": 0.0008489801774117481,
+    "tolerances_mm": {
+      "flatness_mm": 0.3,
+      "mount_mm": 0.5,
+      "seat_mm": 0.5,
+      "thermal_mm": 0.4
+    }
+  },
+  "ruled_mass": {
+    "beside_record_range_t": [
+      3537.1000000000004,
+      3544.3
+    ],
+    "density_kg_m3": 1600.0,
+    "earlier_prose_mount_range_t": [
+      8.0,
+      160.0
+    ],
+    "facet_system_t_all_20_range": [
+      32.8,
+      40.0
+    ],
+    "material": "carbon_composite",
+    "mount_rows": [
+      {
+        "mount_t_all_20": 0.8,
+        "mount_t_per_facet": 0.04,
+        "unit_mass_kg": 5.0
+      },
+      {
+        "mount_t_all_20": 1.6,
+        "mount_t_per_facet": 0.08,
+        "unit_mass_kg": 10.0
+      },
+      {
+        "mount_t_all_20": 4.0,
+        "mount_t_per_facet": 0.2,
+        "unit_mass_kg": 25.0
+      },
+      {
+        "mount_t_all_20": 8.0,
+        "mount_t_per_facet": 0.4,
+        "unit_mass_kg": 50.0
+      }
+    ],
+    "mount_t_all_20_range": [
+      0.8,
+      8.0
+    ],
+    "mounts_fleet_total": 160,
+    "mounts_per_facet": 8,
+    "plate_t_all_20": 32.0,
+    "plate_t_per_facet": 1.6,
+    "prose_range_matches_code": false,
+    "record_mass_t_unchanged": 3504.3,
+    "thickness_m": 0.01
+  },
+  "status": {
+    "gate_05": 1.489,
+    "negative_energy_source": "OPEN (HOLD_SOURCE_OPEN)",
+    "paper_simulation_only": true,
+    "record_mass_t_unchanged": 3504.3
+  }
+}
