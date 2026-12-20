@@ -1,0 +1,39 @@
+test_01_casimir_density_30nm (__main__.TestBaseline.test_01_casimir_density_30nm) ... ok
+test_02_casimir_pressure_30nm (__main__.TestBaseline.test_02_casimir_pressure_30nm) ... ok
+test_03_orders_short (__main__.TestBaseline.test_03_orders_short) ... ok
+test_04_phase1_alignment (__main__.TestBaseline.test_04_phase1_alignment) ... ok
+test_05_honest_gate_status (__main__.TestBaseline.test_05_honest_gate_status) ... ok
+test_27_credit_line (__main__.TestCompliance.test_27_credit_line) ... ok
+test_28_no_old_credit_name (__main__.TestCompliance.test_28_no_old_credit_name) ... ok
+test_29_no_q_nine (__main__.TestCompliance.test_29_no_q_nine) ... ok
+test_30_ring_count_separation (__main__.TestCompliance.test_30_ring_count_separation) ... ok
+test_31_omega_clean_python (__main__.TestCompliance.test_31_omega_clean_python) ... ok
+test_32_two_ring_core (__main__.TestCompliance.test_32_two_ring_core) ... ok
+test_33_phase1_untouched_readable (__main__.TestCompliance.test_33_phase1_untouched_readable) ... ok
+test_21_cte_values (__main__.TestMechanics.test_21_cte_values) ... ok
+test_22_cte_drop_300k_to_4k (__main__.TestMechanics.test_22_cte_drop_300k_to_4k) ... ok
+test_23_drift_and_allowable_dt (__main__.TestMechanics.test_23_drift_and_allowable_dt) ... ok
+test_24_pull_in_stiffness (__main__.TestMechanics.test_24_pull_in_stiffness) ... ok
+test_25_cantilever_limit (__main__.TestMechanics.test_25_cantilever_limit) ... ok
+test_26_heat_load_rollup (__main__.TestMechanics.test_26_heat_load_rollup) ... ok
+test_06_r_from_15db (__main__.TestSqueezing.test_06_r_from_15db) ... ok
+test_07_loss_formula (__main__.TestSqueezing.test_07_loss_formula) ... ok
+test_08_loss_caps (__main__.TestSqueezing.test_08_loss_caps) ... ok
+test_09_finite_15db_with_loss (__main__.TestSqueezing.test_09_finite_15db_with_loss) ... ok
+test_10_optical_density_matches_phase1 (__main__.TestSqueezing.test_10_optical_density_matches_phase1) ... ok
+test_11_microwave_density_matches_phase1 (__main__.TestSqueezing.test_11_microwave_density_matches_phase1) ... ok
+test_12_five_candidates_and_recommendation (__main__.TestSqueezing.test_12_five_candidates_and_recommendation) ... ok
+test_13_thermal_occupancy_microwave (__main__.TestSqueezing.test_13_thermal_occupancy_microwave) ... ok
+test_14_thermal_wavelength (__main__.TestThermal.test_14_thermal_wavelength) ... ok
+test_15_thermal_wavelength_scaling (__main__.TestThermal.test_15_thermal_wavelength_scaling) ... ok
+test_16_quantum_regime_and_small_correction (__main__.TestThermal.test_16_quantum_regime_and_small_correction) ... ok
+test_17_nfrht_enhancement_au (__main__.TestThermal.test_17_nfrht_enhancement_au) ... ok
+test_18_nfrht_sio2_and_far_field_limit (__main__.TestThermal.test_18_nfrht_sio2_and_far_field_limit) ... ok
+test_19_nfrht_decreases_with_temperature (__main__.TestThermal.test_19_nfrht_decreases_with_temperature) ... ok
+test_20_root_branch (__main__.TestThermal.test_20_root_branch) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 0.374s
+
+OK
+Ran 33 tests: 33 PASS, 0 FAIL, 0 ERROR
