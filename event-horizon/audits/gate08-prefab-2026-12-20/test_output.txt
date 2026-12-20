@@ -1,0 +1,42 @@
+test_eight_gates (__main__.TestAudit.test_eight_gates) ... ok
+test_gate05_ruled (__main__.TestAudit.test_gate05_ruled) ... ok
+test_gate07_open (__main__.TestAudit.test_gate07_open) ... ok
+test_gate08_physical_open (__main__.TestAudit.test_gate08_physical_open) ... ok
+test_gates_1_to_6_analytically_closed (__main__.TestAudit.test_gates_1_to_6_analytically_closed) ... ok
+test_manufacturing_closed (__main__.TestAudit.test_manufacturing_closed) ... ok
+test_two_ring_core_only (__main__.TestAudit.test_two_ring_core_only) ... ok
+test_bus_label_and_record_kg_per_m (__main__.TestBomClosure.test_bus_label_and_record_kg_per_m) ... ok
+test_copper_z_record_1240p9 (__main__.TestBomClosure.test_copper_z_record_1240p9) ... ok
+test_crystal_scaling_16 (__main__.TestBomClosure.test_crystal_scaling_16) ... ok
+test_current_conservation_bus (__main__.TestBomClosure.test_current_conservation_bus) ... ok
+test_facet_plate_ruled_mass (__main__.TestBomClosure.test_facet_plate_ruled_mass) ... ok
+test_gold_xy_known_mass (__main__.TestBomClosure.test_gold_xy_known_mass) ... ok
+test_governance_no_procurement (__main__.TestBomClosure.test_governance_no_procurement) ... ok
+test_legacy_double_count_identified (__main__.TestBomClosure.test_legacy_double_count_identified) ... ok
+test_radiator_area (__main__.TestBomClosure.test_radiator_area) ... ok
+test_record_totals_recovered (__main__.TestBomClosure.test_record_totals_recovered) ... ok
+test_rollup_sums (__main__.TestBomClosure.test_rollup_sums) ... ok
+test_six_estimates_present_and_tagged (__main__.TestBomClosure.test_six_estimates_present_and_tagged) ... ok
+test_unknown_mode_rejected (__main__.TestBomClosure.test_unknown_mode_rejected) ... ok
+test_bad_inputs_rejected (__main__.TestElectrical.test_bad_inputs_rejected) ... ok
+test_clearing_sweep_100ms_record (__main__.TestElectrical.test_clearing_sweep_100ms_record) ... ok
+test_currents (__main__.TestElectrical.test_currents) ... ok
+test_dump_tau (__main__.TestElectrical.test_dump_tau) ... ok
+test_ieee1584_not_applied_out_of_range (__main__.TestElectrical.test_ieee1584_not_applied_out_of_range) ... ok
+test_no_physical_test_claimed (__main__.TestElectrical.test_no_physical_test_claimed) ... ok
+test_per_segment_record_model_matches_record (__main__.TestElectrical.test_per_segment_record_model_matches_record) ... ok
+test_ralph_lee_inverse_square (__main__.TestElectrical.test_ralph_lee_inverse_square) ... ok
+test_ralph_lee_power_invariant (__main__.TestElectrical.test_ralph_lee_power_invariant) ... ok
+test_ratios_10kv_vs_100kv (__main__.TestElectrical.test_ratios_10kv_vs_100kv) ... ok
+test_resistance_temperature (__main__.TestElectrical.test_resistance_temperature) ... ok
+test_stored_energy_matches_record (__main__.TestElectrical.test_stored_energy_matches_record) ... ok
+test_whole_bus_fault_energy_matches_record (__main__.TestElectrical.test_whole_bus_fault_energy_matches_record) ... ok
+test_existing_002g_prefab_tests_still_pass (__main__.TestSeparationAndNoRegression.test_existing_002g_prefab_tests_still_pass) ... ok
+test_existing_73_suite_no_regression (__main__.TestSeparationAndNoRegression.test_existing_73_suite_no_regression) ... ok
+test_no_quantum9_content (__main__.TestSeparationAndNoRegression.test_no_quantum9_content) ... ok
+test_originals_unchanged (__main__.TestSeparationAndNoRegression.test_originals_unchanged) ... ok
+
+----------------------------------------------------------------------
+Ran 37 tests in 6.460s
+
+OK
