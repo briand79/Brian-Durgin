@@ -1,0 +1,1159 @@
+{
+  "title": "Event Horizon GATE_08 Pre-Fabrication Engineering & BOM Mass Closure Audit",
+  "date": "2026-12-20",
+  "credit": "Design by Brian Joseph Durgin. Code by Moradib, built with help from @grok.",
+  "bom_mass_closure": {
+    "credit": "Design by Brian Joseph Durgin. Code by Moradib, built with help from @grok.",
+    "status": "paper_only_computed_estimates_no_vendor_certification",
+    "manufacturing_gate": "CLOSED",
+    "ready_to_fabricate": false,
+    "orders_placed": 0,
+    "ruled_20": {
+      "mode": "ruled_20",
+      "crystals": 20,
+      "total_gw": 54.03375,
+      "known_items": [
+        {
+          "id": "RING-XY-COMP",
+          "mass_t": 2100.8,
+          "basis": "gold X 1133.0 + gold Y 967.8 (holes audit 2026-12-19)"
+        },
+        {
+          "id": "SPINE-BRASS-40",
+          "mass_t": 162.6,
+          "basis": "002G BOM"
+        }
+      ],
+      "known_gold_plus_spine_t": 2263.4,
+      "estimates": [
+        {
+          "id": "RING-Z-CU",
+          "tag": "RECORD_DERIVED_FROM_LIGHTER_RULING_2026-12-16",
+          "basis": "Lighter-machine ruling: copper Z on composite former. retained = 2105.8 t x (0.50 + 0.50 x rho_former/8960). Holes audit 2026-12-19: 1133.0 + 967.8 + 1240.9 + 162.1 = 3,503.8 t.",
+          "formula": "m = 2105.8 * (f_cu + (1 - f_cu) * rho_former / rho_cu), f_cu = 0.50",
+          "inputs": {
+            "solid_copper_z_t": 2105.8,
+            "ruling_saving_t": 864.9,
+            "copper_fraction": 0.5,
+            "rho_former_kg_m3": [
+              1400.0,
+              1600.0,
+              1800.0
+            ],
+            "rho_cu_kg_m3": 8960.0,
+            "od_m": 25.0
+          },
+          "low_t": 1217.42,
+          "nominal_t": 1240.92,
+          "high_t": 1264.42,
+          "silver_clad_note": "Silver clad ~50 um over ~pi*25*pi*1.0 m2 adds ~0.13 t, inside the rounding of the record.",
+          "vendor_certified": false
+        },
+        {
+          "id": "CRYSTAL-SI3N4",
+          "tag": "COMPUTED_ESTIMATE_PENDING_VENDOR_QUOTE",
+          "qty": 20,
+          "components_t": {
+            "facet_plates_ruled_carbon_composite_10mm": 32.0,
+            "facet_mounts_8_per_facet_5_27p5_50kg": [
+              0.8,
+              4.4,
+              8.0
+            ],
+            "crystal_seats_perimeter_frame": [
+              12.8,
+              28.8,
+              51.2
+            ],
+            "si3n4_bearing_balls": [
+              0.134,
+              1.614,
+              7.261
+            ],
+            "hardened_track_strips": [
+              1.96,
+              5.017,
+              7.839
+            ]
+          },
+          "geometry": {
+            "facet_side_m": 10.0,
+            "seat_perimeter_m": 40.0,
+            "seat_section_m": [
+              0.1,
+              0.15,
+              0.2
+            ],
+            "ball_counts": [
+              640.0,
+              960.0,
+              1280.0
+            ],
+            "ball_diameter_m": [
+              0.05,
+              0.1,
+              0.15
+            ],
+            "track_strip_total_length_m": 998.65,
+            "track_strip_section_m": [
+              [
+                0.05,
+                0.005
+              ],
+              [
+                0.08,
+                0.008
+              ],
+              [
+                0.1,
+                0.01
+              ]
+            ]
+          },
+          "formula": "plates = n*100*0.010*1600; mounts = 8*n*m_mount; seats = n*4*10*s^2*1600; balls = (n/2)*2 ringsides*2 tracks*4 loc*n_b*4/3*pi*r^3*3210; strips = 4*pi*(42.86+36.61)*w*t*7850",
+          "assumptions": "Facet plate mass and 8 mounts/facet are Brian-ruled (facet+bus rulings 3 and 7). Seat section, ball count/diameter and strip section are engineering assumptions, not record.",
+          "low_t": 47.69,
+          "nominal_t": 71.83,
+          "high_t": 106.3,
+          "vendor_certified": false
+        },
+        {
+          "id": "SWASH-A56",
+          "tag": "COMPUTED_ESTIMATE_PENDING_VENDOR_QUOTE",
+          "components_t": {
+            "swashplate_annular_composite": [
+              68.612,
+              114.354,
+              182.966
+            ],
+            "spherical_centre_pivot_steel_half_filled": [
+              6.936,
+              16.441,
+              32.111
+            ],
+            "actuators_12": [
+              3.0,
+              12.0,
+              36.0
+            ],
+            "wobbler_drive_trains_3000_to_1": [
+              15.0,
+              30.0,
+              60.0
+            ]
+          },
+          "geometry": {
+            "plate_od_m": 20.0,
+            "plate_id_m": 6.0,
+            "plate_area_m2": 285.88,
+            "plate_thickness_m": [
+              0.15,
+              0.25,
+              0.4
+            ],
+            "pivot_od_m": [
+              1.5,
+              2.0,
+              2.5
+            ],
+            "actuator_rating_kn": [
+              500.0,
+              1000.0,
+              2000.0
+            ],
+            "actuator_kg_per_kn": [
+              0.5,
+              1.0,
+              1.5
+            ],
+            "tilt_deg": 15.0
+          },
+          "formula": "plate = pi/4*(OD^2-ID^2)*t*1600; pivot = 0.5*4/3*pi*r^3*7850; actuators = 12*F_kN*kg_per_kN; drives = allowance",
+          "assumptions": "Swashplate dimensions, pivot size, actuator rating and drive mass are NOT in the record; all are stated engineering assumptions sized to a ~3,500 t tilting machine. Vendor design required.",
+          "low_t": 93.55,
+          "nominal_t": 172.79,
+          "high_t": 311.08,
+          "vendor_certified": false
+        },
+        {
+          "id": "BUS-10KV",
+          "legacy_label": "BUS-100KV",
+          "label_note": "Historical BOM label BUS-100KV kept as legacy reference only; Brian ruled the bus at 10 kV on 2026-12-19. All sizing here is at 10 kV.",
+          "tag": "COMPUTED_ESTIMATE_PENDING_VENDOR_QUOTE",
+          "currents_ka": {
+            "i_total_a": 5403.375,
+            "i_per_crystal_a": 96.669,
+            "i_crystals_total_a": 1933.375,
+            "i_copper_z_a": 3470.0
+          },
+          "conductor_area_m2": {
+            "main": 2.7428,
+            "per_crystal_feeder": 0.04907,
+            "copper_z_feed": 1.7614
+          },
+          "conductor_kg_per_m": {
+            "main": 24575.8,
+            "per_crystal_feeder": 439.7,
+            "copper_z_feed": 15782.3
+          },
+          "record_cross_check_main_kg_per_m_at_50p167GW": 22817.1,
+          "record_main_kg_per_m": 22820.0,
+          "components_t": {
+            "copper_conductors_two_pole": [
+              8179.89,
+              11041.05,
+              16763.36
+            ],
+            "xlpe_insulation": [
+              53.98,
+              120.34,
+              284.51
+            ],
+            "segment_switchgear_20": [
+              60.0,
+              120.0,
+              240.0
+            ],
+            "sealed_containment_cells_20": [
+              20.0,
+              40.0,
+              80.0
+            ],
+            "dump_resistor_and_limiters": [
+              5.0,
+              10.0,
+              20.0
+            ]
+          },
+          "geometry": {
+            "main_route_m": [
+              150.0,
+              200.0,
+              300.0
+            ],
+            "feeder_route_m_each": [
+              10.0,
+              15.0,
+              25.0
+            ],
+            "copper_z_feed_route_m": [
+              20.0,
+              30.0,
+              50.0
+            ],
+            "insulation_thickness_m": [
+              0.025,
+              0.04,
+              0.06
+            ],
+            "poles": 2
+          },
+          "formula": "A = I/(J*1e6), J = 1.97 A/mm2 record; m = 2 poles * (L_main*A_main + 20*L_feed*A_feed + L_cz*A_cz) * 8960; insulation annulus pi*((r+t)^2-r^2)",
+          "assumptions": "Route lengths, insulation thickness, switchgear, cell and dump masses are assumptions; current density is the record value.",
+          "low_t": 8318.87,
+          "nominal_t": 11331.39,
+          "high_t": 17387.87,
+          "vendor_certified": false
+        },
+        {
+          "id": "RAD-1200K",
+          "tag": "COMPUTED_ESTIMATE_PENDING_VENDOR_QUOTE",
+          "waste_allowance_gw": 5.403375,
+          "flux_w_m2": 105822.8,
+          "radiating_area_m2_computed": 51060.6,
+          "radiating_area_m2_record": 51060.0,
+          "physical_panel_area_m2": 25530.3,
+          "areal_density_kg_m2_panel": [
+            3.0,
+            6.0,
+            10.0
+          ],
+          "structure_manifold_deploy_fraction": [
+            0.1,
+            0.2,
+            0.3
+          ],
+          "components_t": {
+            "panels_heatpipes_cc": [
+              76.59,
+              153.18,
+              255.3
+            ]
+          },
+          "formula": "A_rad = 0.10*P/(eps*sigma*T^4); A_panel = A_rad/2 (R3 two-face ruling); m = A_panel*rho_A*(1+f_struct)",
+          "assumptions": "Areal density is NOT ruled (waste ruling gives parametric 1-10 kg/m2). Values are carbon-carbon / refractory heat-pipe class assumptions.",
+          "low_t": 84.25,
+          "nominal_t": 183.82,
+          "high_t": 331.89,
+          "vendor_certified": false
+        },
+        {
+          "id": "TF002-SENS",
+          "tag": "COMPUTED_ESTIMATE_PENDING_VENDOR_QUOTE",
+          "role": "SENSORS_ONLY, actuation_permitted=false",
+          "nodes": 212,
+          "redundant_channels": 424,
+          "node_breakdown": {
+            "per_crystal_station": 6,
+            "crystal_stations": 20,
+            "structural_rings_spine_copper_z": 40,
+            "bus_segments": 40,
+            "swash_actuators": 12
+          },
+          "components_t": {
+            "sensor_nodes": [
+              0.212,
+              0.636,
+              1.696
+            ],
+            "harness": [
+              0.212,
+              0.424,
+              0.848
+            ],
+            "redundant_daq_cabinets": [
+              0.5,
+              1.5,
+              4.0
+            ]
+          },
+          "formula": "channels = 2 * (6*n + 40 + 2*20 + 12); m = channels*(m_node + L*0.10 kg/m) + DAQ",
+          "assumptions": "Sensor count, node mass, harness length are assumptions; no sensor suite design is of record.",
+          "low_t": 0.92,
+          "nominal_t": 2.56,
+          "high_t": 6.54,
+          "vendor_certified": false
+        }
+      ],
+      "six_estimates_low_t": 9762.7,
+      "engine_dry_low_t": 12026.1,
+      "six_estimates_nominal_t": 13003.31,
+      "engine_dry_nominal_t": 15266.71,
+      "six_estimates_high_t": 19408.1,
+      "engine_dry_high_t": 21671.5,
+      "record_known_mass_t": 3504.3,
+      "known_plus_copper_z_nominal_t": 3504.32
+    },
+    "baseline_16": {
+      "mode": "baseline_16",
+      "crystals": 16,
+      "total_gw": 50.167,
+      "known_items": [
+        {
+          "id": "RING-XY-COMP",
+          "mass_t": 2100.8,
+          "basis": "gold X 1133.0 + gold Y 967.8 (holes audit 2026-12-19)"
+        },
+        {
+          "id": "SPINE-BRASS-32",
+          "mass_t": 162.1,
+          "basis": "002G BOM"
+        }
+      ],
+      "known_gold_plus_spine_t": 2262.9,
+      "estimates": [
+        {
+          "id": "RING-Z-CU",
+          "tag": "RECORD_DERIVED_FROM_LIGHTER_RULING_2026-12-16",
+          "basis": "Lighter-machine ruling: copper Z on composite former. retained = 2105.8 t x (0.50 + 0.50 x rho_former/8960). Holes audit 2026-12-19: 1133.0 + 967.8 + 1240.9 + 162.1 = 3,503.8 t.",
+          "formula": "m = 2105.8 * (f_cu + (1 - f_cu) * rho_former / rho_cu), f_cu = 0.50",
+          "inputs": {
+            "solid_copper_z_t": 2105.8,
+            "ruling_saving_t": 864.9,
+            "copper_fraction": 0.5,
+            "rho_former_kg_m3": [
+              1400.0,
+              1600.0,
+              1800.0
+            ],
+            "rho_cu_kg_m3": 8960.0,
+            "od_m": 25.0
+          },
+          "low_t": 1217.42,
+          "nominal_t": 1240.92,
+          "high_t": 1264.42,
+          "silver_clad_note": "Silver clad ~50 um over ~pi*25*pi*1.0 m2 adds ~0.13 t, inside the rounding of the record.",
+          "vendor_certified": false
+        },
+        {
+          "id": "CRYSTAL-SI3N4",
+          "tag": "COMPUTED_ESTIMATE_PENDING_VENDOR_QUOTE",
+          "qty": 16,
+          "components_t": {
+            "facet_plates_ruled_carbon_composite_10mm": 25.6,
+            "facet_mounts_8_per_facet_5_27p5_50kg": [
+              0.64,
+              3.52,
+              6.4
+            ],
+            "crystal_seats_perimeter_frame": [
+              10.24,
+              23.04,
+              40.96
+            ],
+            "si3n4_bearing_balls": [
+              0.108,
+              1.291,
+              5.809
+            ],
+            "hardened_track_strips": [
+              1.96,
+              5.017,
+              7.839
+            ]
+          },
+          "geometry": {
+            "facet_side_m": 10.0,
+            "seat_perimeter_m": 40.0,
+            "seat_section_m": [
+              0.1,
+              0.15,
+              0.2
+            ],
+            "ball_counts": [
+              512.0,
+              768.0,
+              1024.0
+            ],
+            "ball_diameter_m": [
+              0.05,
+              0.1,
+              0.15
+            ],
+            "track_strip_total_length_m": 998.65,
+            "track_strip_section_m": [
+              [
+                0.05,
+                0.005
+              ],
+              [
+                0.08,
+                0.008
+              ],
+              [
+                0.1,
+                0.01
+              ]
+            ]
+          },
+          "formula": "plates = n*100*0.010*1600; mounts = 8*n*m_mount; seats = n*4*10*s^2*1600; balls = (n/2)*2 ringsides*2 tracks*4 loc*n_b*4/3*pi*r^3*3210; strips = 4*pi*(42.86+36.61)*w*t*7850",
+          "assumptions": "Facet plate mass and 8 mounts/facet are Brian-ruled (facet+bus rulings 3 and 7). Seat section, ball count/diameter and strip section are engineering assumptions, not record.",
+          "low_t": 38.55,
+          "nominal_t": 58.47,
+          "high_t": 86.61,
+          "vendor_certified": false
+        },
+        {
+          "id": "SWASH-A56",
+          "tag": "COMPUTED_ESTIMATE_PENDING_VENDOR_QUOTE",
+          "components_t": {
+            "swashplate_annular_composite": [
+              68.612,
+              114.354,
+              182.966
+            ],
+            "spherical_centre_pivot_steel_half_filled": [
+              6.936,
+              16.441,
+              32.111
+            ],
+            "actuators_12": [
+              3.0,
+              12.0,
+              36.0
+            ],
+            "wobbler_drive_trains_3000_to_1": [
+              15.0,
+              30.0,
+              60.0
+            ]
+          },
+          "geometry": {
+            "plate_od_m": 20.0,
+            "plate_id_m": 6.0,
+            "plate_area_m2": 285.88,
+            "plate_thickness_m": [
+              0.15,
+              0.25,
+              0.4
+            ],
+            "pivot_od_m": [
+              1.5,
+              2.0,
+              2.5
+            ],
+            "actuator_rating_kn": [
+              500.0,
+              1000.0,
+              2000.0
+            ],
+            "actuator_kg_per_kn": [
+              0.5,
+              1.0,
+              1.5
+            ],
+            "tilt_deg": 15.0
+          },
+          "formula": "plate = pi/4*(OD^2-ID^2)*t*1600; pivot = 0.5*4/3*pi*r^3*7850; actuators = 12*F_kN*kg_per_kN; drives = allowance",
+          "assumptions": "Swashplate dimensions, pivot size, actuator rating and drive mass are NOT in the record; all are stated engineering assumptions sized to a ~3,500 t tilting machine. Vendor design required.",
+          "low_t": 93.55,
+          "nominal_t": 172.79,
+          "high_t": 311.08,
+          "vendor_certified": false
+        },
+        {
+          "id": "BUS-10KV",
+          "legacy_label": "BUS-100KV",
+          "label_note": "Historical BOM label BUS-100KV kept as legacy reference only; Brian ruled the bus at 10 kV on 2026-12-19. All sizing here is at 10 kV.",
+          "tag": "COMPUTED_ESTIMATE_PENDING_VENDOR_QUOTE",
+          "currents_ka": {
+            "i_total_a": 5403.375,
+            "i_per_crystal_a": 96.669,
+            "i_crystals_total_a": 1933.375,
+            "i_copper_z_a": 3470.0
+          },
+          "conductor_area_m2": {
+            "main": 2.7428,
+            "per_crystal_feeder": 0.04907,
+            "copper_z_feed": 1.7614
+          },
+          "conductor_kg_per_m": {
+            "main": 24575.8,
+            "per_crystal_feeder": 439.7,
+            "copper_z_feed": 15782.3
+          },
+          "record_cross_check_main_kg_per_m_at_50p167GW": 22817.1,
+          "record_main_kg_per_m": 22820.0,
+          "components_t": {
+            "copper_conductors_two_pole": [
+              8179.89,
+              11041.05,
+              16763.36
+            ],
+            "xlpe_insulation": [
+              53.98,
+              120.34,
+              284.51
+            ],
+            "segment_switchgear_20": [
+              60.0,
+              120.0,
+              240.0
+            ],
+            "sealed_containment_cells_20": [
+              20.0,
+              40.0,
+              80.0
+            ],
+            "dump_resistor_and_limiters": [
+              5.0,
+              10.0,
+              20.0
+            ]
+          },
+          "geometry": {
+            "main_route_m": [
+              150.0,
+              200.0,
+              300.0
+            ],
+            "feeder_route_m_each": [
+              10.0,
+              15.0,
+              25.0
+            ],
+            "copper_z_feed_route_m": [
+              20.0,
+              30.0,
+              50.0
+            ],
+            "insulation_thickness_m": [
+              0.025,
+              0.04,
+              0.06
+            ],
+            "poles": 2
+          },
+          "formula": "A = I/(J*1e6), J = 1.97 A/mm2 record; m = 2 poles * (L_main*A_main + 20*L_feed*A_feed + L_cz*A_cz) * 8960; insulation annulus pi*((r+t)^2-r^2)",
+          "assumptions": "Route lengths, insulation thickness, switchgear, cell and dump masses are assumptions; current density is the record value.",
+          "low_t": 7723.56,
+          "nominal_t": 10520.5,
+          "high_t": 16143.56,
+          "vendor_certified": false,
+          "note": "scaled from ruled 20-crystal by power ratio 0.92844; segment count held at 20"
+        },
+        {
+          "id": "RAD-1200K",
+          "tag": "COMPUTED_ESTIMATE_PENDING_VENDOR_QUOTE",
+          "waste_allowance_gw": 5.403375,
+          "flux_w_m2": 105822.8,
+          "radiating_area_m2_computed": 51060.6,
+          "radiating_area_m2_record": 51060.0,
+          "physical_panel_area_m2": 25530.3,
+          "areal_density_kg_m2_panel": [
+            3.0,
+            6.0,
+            10.0
+          ],
+          "structure_manifold_deploy_fraction": [
+            0.1,
+            0.2,
+            0.3
+          ],
+          "components_t": {
+            "panels_heatpipes_cc": [
+              76.59,
+              153.18,
+              255.3
+            ]
+          },
+          "formula": "A_rad = 0.10*P/(eps*sigma*T^4); A_panel = A_rad/2 (R3 two-face ruling); m = A_panel*rho_A*(1+f_struct)",
+          "assumptions": "Areal density is NOT ruled (waste ruling gives parametric 1-10 kg/m2). Values are carbon-carbon / refractory heat-pipe class assumptions.",
+          "low_t": 78.22,
+          "nominal_t": 170.67,
+          "high_t": 308.14,
+          "vendor_certified": false,
+          "note": "scaled by power ratio (10%% of 50.167 GW)"
+        },
+        {
+          "id": "TF002-SENS",
+          "tag": "COMPUTED_ESTIMATE_PENDING_VENDOR_QUOTE",
+          "role": "SENSORS_ONLY, actuation_permitted=false",
+          "nodes": 188,
+          "redundant_channels": 376,
+          "node_breakdown": {
+            "per_crystal_station": 6,
+            "crystal_stations": 16,
+            "structural_rings_spine_copper_z": 40,
+            "bus_segments": 40,
+            "swash_actuators": 12
+          },
+          "components_t": {
+            "sensor_nodes": [
+              0.188,
+              0.564,
+              1.504
+            ],
+            "harness": [
+              0.188,
+              0.376,
+              0.752
+            ],
+            "redundant_daq_cabinets": [
+              0.5,
+              1.5,
+              4.0
+            ]
+          },
+          "formula": "channels = 2 * (6*n + 40 + 2*20 + 12); m = channels*(m_node + L*0.10 kg/m) + DAQ",
+          "assumptions": "Sensor count, node mass, harness length are assumptions; no sensor suite design is of record.",
+          "low_t": 0.88,
+          "nominal_t": 2.44,
+          "high_t": 6.26,
+          "vendor_certified": false
+        }
+      ],
+      "six_estimates_low_t": 9152.18,
+      "engine_dry_low_t": 11415.08,
+      "six_estimates_nominal_t": 12165.79,
+      "engine_dry_nominal_t": 14428.69,
+      "six_estimates_high_t": 18120.07,
+      "engine_dry_high_t": 20382.97,
+      "record_known_mass_t": 3503.8,
+      "known_plus_copper_z_nominal_t": 3503.82
+    },
+    "legacy_002g_bom_finding": {
+      "baseline_16_known_mass_t": 3665.9,
+      "fallback_20_known_mass_t": 3666.4,
+      "finding": "002G BOM lists RING-XY-COMP = 3503.8 t, which is the whole lighter ring total (golds 2100.8 + copper Z 1240.9 + brass 162.1), and adds the brass spine again, double counting 162.1 t (162.6 t fallback). Correct known golds+spine = 2262.9 t baseline / 2263.4 t ruled; with copper Z 1240.9 t the record totals 3503.8 / 3504.3 t are recovered."
+    },
+    "excluded_beside_record": [
+      "ship 151,696 t",
+      "ship breeding blanket system 3,208.5 t (ship-side)",
+      "shadow shield layers 2/3 (parametric)",
+      "static cage (not a BOM line)"
+    ]
+  },
+  "electrical_arcflash": {
+    "credit": "Design by Brian Joseph Durgin. Code by Moradib, built with help from @grok.",
+    "status": "analytical_paper_study_no_physical_arc_flash_test",
+    "physical_arc_flash_test": "NOT_RUN_REQUIRES_LAB",
+    "ledger_gw": 54.03375,
+    "ruled_10kv": {
+      "per_segment_n20_record_model": {
+        "bus_kv": 10.0,
+        "segments_in_fault": 20,
+        "feed_model": "full_bus_feed_into_segment_record_model",
+        "bus_current_ka": 5403.375,
+        "faulted_circuit_current_ka": 5403.375,
+        "faulted_circuit_power_gw": 54.03375,
+        "main_conductor_area_m2_at_1p97": 2.7428,
+        "clearing_time_ms": 1.0,
+        "feed_energy_mj": 54.034,
+        "stored_energy_share_mj": [
+          12.314,
+          15.591
+        ],
+        "fault_event_energy_mj": [
+          66.347,
+          69.625
+        ],
+        "whole_bus_stored_energy_mj_computed": [
+          246.272,
+          311.818
+        ],
+        "ralph_lee_open_air_j_cm2_by_distance_mm": {
+          "610": 311.0,
+          "910": 139.8,
+          "1000": 115.7
+        },
+        "spherical_spread_of_event_energy_j_cm2_by_distance_mm": {
+          "610": [
+            1418.9,
+            1489.0
+          ],
+          "910": [
+            637.6,
+            669.1
+          ],
+          "1000": [
+            528.0,
+            554.1
+          ]
+        },
+        "ralph_lee_cal_cm2_at_610mm": 74.3,
+        "ralph_lee_second_degree_burn_distance_m": 4.81,
+        "ieee_1584_applicable": false,
+        "ieee_1584_note": "IEEE 1584 empirical model not applied: faulted-circuit current 5403.4 kA exceeds the 106 kA limit. Ralph Lee theoretical (NFPA 70E Annex D.4.4) used as open-air analytical bound."
+      },
+      "per_segment_n20_isolated_feed": {
+        "bus_kv": 10.0,
+        "segments_in_fault": 20,
+        "feed_model": "segment_own_feed_only",
+        "bus_current_ka": 5403.375,
+        "faulted_circuit_current_ka": 270.169,
+        "faulted_circuit_power_gw": 2.701687,
+        "main_conductor_area_m2_at_1p97": 2.7428,
+        "clearing_time_ms": 1.0,
+        "feed_energy_mj": 2.702,
+        "stored_energy_share_mj": [
+          12.314,
+          15.591
+        ],
+        "fault_event_energy_mj": [
+          15.015,
+          18.293
+        ],
+        "whole_bus_stored_energy_mj_computed": [
+          246.272,
+          311.818
+        ],
+        "ralph_lee_open_air_j_cm2_by_distance_mm": {
+          "610": 15.6,
+          "910": 7.0,
+          "1000": 5.8
+        },
+        "spherical_spread_of_event_energy_j_cm2_by_distance_mm": {
+          "610": [
+            321.1,
+            391.2
+          ],
+          "910": [
+            144.3,
+            175.8
+          ],
+          "1000": [
+            119.5,
+            145.6
+          ]
+        },
+        "ralph_lee_cal_cm2_at_610mm": 3.7,
+        "ralph_lee_second_degree_burn_distance_m": 1.08,
+        "ieee_1584_applicable": false,
+        "ieee_1584_note": "IEEE 1584 empirical model not applied: faulted-circuit current 270.2 kA exceeds the 106 kA limit. Ralph Lee theoretical (NFPA 70E Annex D.4.4) used as open-air analytical bound."
+      },
+      "crystal_feeder_current_ka": 96.669,
+      "copper_z_feed_current_ka": 3470.0,
+      "whole_bus": {
+        "bus_kv": 10.0,
+        "segments_in_fault": 1,
+        "feed_model": "segment_own_feed_only",
+        "bus_current_ka": 5403.375,
+        "faulted_circuit_current_ka": 5403.375,
+        "faulted_circuit_power_gw": 54.03375,
+        "main_conductor_area_m2_at_1p97": 2.7428,
+        "clearing_time_ms": 1.0,
+        "feed_energy_mj": 54.034,
+        "stored_energy_share_mj": [
+          246.272,
+          311.818
+        ],
+        "fault_event_energy_mj": [
+          300.306,
+          365.852
+        ],
+        "whole_bus_stored_energy_mj_computed": [
+          246.272,
+          311.818
+        ],
+        "ralph_lee_open_air_j_cm2_by_distance_mm": {
+          "610": 311.0,
+          "910": 139.8,
+          "1000": 115.7
+        },
+        "spherical_spread_of_event_energy_j_cm2_by_distance_mm": {
+          "610": [
+            6422.4,
+            7824.1
+          ],
+          "910": [
+            2885.8,
+            3515.7
+          ],
+          "1000": [
+            2389.8,
+            2911.4
+          ]
+        },
+        "ralph_lee_cal_cm2_at_610mm": 74.3,
+        "ralph_lee_second_degree_burn_distance_m": 4.81,
+        "ieee_1584_applicable": false,
+        "ieee_1584_note": "IEEE 1584 empirical model not applied: faulted-circuit current 5403.4 kA exceeds the 106 kA limit. Ralph Lee theoretical (NFPA 70E Annex D.4.4) used as open-air analytical bound."
+      },
+      "conductor_losses": {
+        "bus_kv": 10.0,
+        "current_ka": 5403.375,
+        "conductor_area_m2": 2.7428,
+        "by_one_way_route_m": {
+          "100": {
+            "loop_length_m": 200.0,
+            "r_20c_uohm": 1.257,
+            "loss_20c_mw": 36.703,
+            "loss_90c_mw": 46.8,
+            "loss_90c_fraction_of_ledger": 0.00086612
+          },
+          "200": {
+            "loop_length_m": 400.0,
+            "r_20c_uohm": 2.514,
+            "loss_20c_mw": 73.405,
+            "loss_90c_mw": 93.599,
+            "loss_90c_fraction_of_ledger": 0.00173224
+          },
+          "300": {
+            "loop_length_m": 600.0,
+            "r_20c_uohm": 3.771,
+            "loss_20c_mw": 110.108,
+            "loss_90c_mw": 140.399,
+            "loss_90c_fraction_of_ledger": 0.00259836
+          }
+        }
+      }
+    },
+    "legacy_100kv": {
+      "per_segment_n20_record_model": {
+        "bus_kv": 100.0,
+        "segments_in_fault": 20,
+        "feed_model": "full_bus_feed_into_segment_record_model",
+        "bus_current_ka": 540.337,
+        "faulted_circuit_current_ka": 540.337,
+        "faulted_circuit_power_gw": 54.03375,
+        "main_conductor_area_m2_at_1p97": 0.2743,
+        "clearing_time_ms": 1.0,
+        "feed_energy_mj": 54.034,
+        "stored_energy_share_mj": [
+          0.123,
+          0.156
+        ],
+        "fault_event_energy_mj": [
+          54.157,
+          54.19
+        ],
+        "whole_bus_stored_energy_mj_computed": [
+          2.463,
+          3.118
+        ],
+        "ralph_lee_open_air_j_cm2_by_distance_mm": {
+          "610": 311.0,
+          "910": 139.8,
+          "1000": 115.7
+        },
+        "spherical_spread_of_event_energy_j_cm2_by_distance_mm": {
+          "610": [
+            1158.2,
+            1158.9
+          ],
+          "910": [
+            520.4,
+            520.7
+          ],
+          "1000": [
+            431.0,
+            431.2
+          ]
+        },
+        "ralph_lee_cal_cm2_at_610mm": 74.3,
+        "ralph_lee_second_degree_burn_distance_m": 4.81,
+        "ieee_1584_applicable": false,
+        "ieee_1584_note": "IEEE 1584 empirical model not applied: faulted-circuit current 540.3 kA exceeds the 106 kA limit; 100 kV exceeds the 15 kV limit. Ralph Lee theoretical (NFPA 70E Annex D.4.4) used as open-air analytical bound."
+      },
+      "whole_bus": {
+        "bus_kv": 100.0,
+        "segments_in_fault": 1,
+        "feed_model": "segment_own_feed_only",
+        "bus_current_ka": 540.337,
+        "faulted_circuit_current_ka": 540.337,
+        "faulted_circuit_power_gw": 54.03375,
+        "main_conductor_area_m2_at_1p97": 0.2743,
+        "clearing_time_ms": 1.0,
+        "feed_energy_mj": 54.034,
+        "stored_energy_share_mj": [
+          2.463,
+          3.118
+        ],
+        "fault_event_energy_mj": [
+          56.496,
+          57.152
+        ],
+        "whole_bus_stored_energy_mj_computed": [
+          2.463,
+          3.118
+        ],
+        "ralph_lee_open_air_j_cm2_by_distance_mm": {
+          "610": 311.0,
+          "910": 139.8,
+          "1000": 115.7
+        },
+        "spherical_spread_of_event_energy_j_cm2_by_distance_mm": {
+          "610": [
+            1208.2,
+            1222.3
+          ],
+          "910": [
+            542.9,
+            549.2
+          ],
+          "1000": [
+            449.6,
+            454.8
+          ]
+        },
+        "ralph_lee_cal_cm2_at_610mm": 74.3,
+        "ralph_lee_second_degree_burn_distance_m": 4.81,
+        "ieee_1584_applicable": false,
+        "ieee_1584_note": "IEEE 1584 empirical model not applied: faulted-circuit current 540.3 kA exceeds the 106 kA limit; 100 kV exceeds the 15 kV limit. Ralph Lee theoretical (NFPA 70E Annex D.4.4) used as open-air analytical bound."
+      },
+      "conductor_losses": {
+        "bus_kv": 100.0,
+        "current_ka": 540.337,
+        "conductor_area_m2": 0.2743,
+        "by_one_way_route_m": {
+          "100": {
+            "loop_length_m": 200.0,
+            "r_20c_uohm": 12.571,
+            "loss_20c_mw": 3.67,
+            "loss_90c_mw": 4.68,
+            "loss_90c_fraction_of_ledger": 8.661e-05
+          },
+          "200": {
+            "loop_length_m": 400.0,
+            "r_20c_uohm": 25.142,
+            "loss_20c_mw": 7.341,
+            "loss_90c_mw": 9.36,
+            "loss_90c_fraction_of_ledger": 0.00017322
+          },
+          "300": {
+            "loop_length_m": 600.0,
+            "r_20c_uohm": 37.713,
+            "loss_20c_mw": 11.011,
+            "loss_90c_mw": 14.04,
+            "loss_90c_fraction_of_ledger": 0.00025984
+          }
+        }
+      },
+      "note": "Legacy 100 kV shown for comparison only; Brian ruled 10 kV."
+    },
+    "comparison_10kv_vs_100kv": {
+      "current_ratio": 10.0,
+      "conductor_area_ratio_same_J": 10.0,
+      "i2r_ratio_same_length_same_J": 10.0,
+      "stored_energy_note": "Record stored energy 246.24-311.86 MJ is a bus-energy figure; at fixed inductance it scales with I^2 (x100 at 10x current), at fixed stored energy L scales as 1/I^2.",
+      "open_air_incident_energy_ratio_ralph_lee": 1.0,
+      "open_air_note": "Ralph Lee E ~ V*I*t = P*t, so open-air incident energy depends on power and time, not on the voltage split."
+    },
+    "clearing_time_sweep_whole_bus_10kv": [
+      {
+        "clearing_ms": 0.5,
+        "whole_bus_feed_mj": 27.017,
+        "whole_bus_fault_energy_mj": [
+          273.26,
+          338.88
+        ]
+      },
+      {
+        "clearing_ms": 1.0,
+        "whole_bus_feed_mj": 54.034,
+        "whole_bus_fault_energy_mj": [
+          300.27,
+          365.89
+        ]
+      },
+      {
+        "clearing_ms": 5.0,
+        "whole_bus_feed_mj": 270.169,
+        "whole_bus_fault_energy_mj": [
+          516.41,
+          582.03
+        ]
+      },
+      {
+        "clearing_ms": 10.0,
+        "whole_bus_feed_mj": 540.337,
+        "whole_bus_fault_energy_mj": [
+          786.58,
+          852.2
+        ]
+      },
+      {
+        "clearing_ms": 100.0,
+        "whole_bus_feed_mj": 5403.375,
+        "whole_bus_fault_energy_mj": [
+          5649.61,
+          5715.23
+        ]
+      }
+    ],
+    "dump_tau_ms_computed": [
+      9.114,
+      11.54
+    ],
+    "dump_tau_ms_record": [
+      9.11,
+      11.54
+    ],
+    "required_protection_architecture": [
+      "Ruled 10 kV bus, N = 20 sealed segments (one per crystal feed), sealed segmented arc containment venting outward (facet+bus rulings 4 and 6).",
+      "Ruled 1 ms clearing target: needs solid-state / hybrid DC breakers or fast-acting fuses plus pyro-disconnects rated for ~96.7 kA per crystal feeder and ~3,470 kA on the copper Z feed at 10 kV; no catalog device is claimed qualified.",
+      "Ruled resistive dump R = 1.851 mOhm, tau = L/R = 9.11-11.54 ms, peak dump power 54.03 GW.",
+      "Per-segment fault-current limiting (series reactors or solid-state limiters) to keep each segment's prospective fault inside its breaker rating; ratings are vendor items.",
+      "Segment isolation so a fault in one segment cannot draw the stored energy of the other 19 segments.",
+      "Arc behaviour in vacuum/space differs from open-air arcs; arc behaviour in vacuum/space is untested for this bus and needs a physical arc test."
+    ],
+    "record_cross_checks": {
+      "per_segment_fault_event_mj_record": [
+        66.35,
+        69.63
+      ],
+      "whole_bus_fault_energy_1ms_mj_record": [
+        300.27,
+        365.89
+      ],
+      "stored_mj_record": [
+        246.24,
+        311.86
+      ]
+    }
+  },
+  "gate_audit": {
+    "credit": "Design by Brian Joseph Durgin. Code by Moradib, built with help from @grok.",
+    "status": "paper_only_analytical_audit",
+    "ruled_configuration": {
+      "crystals": 20,
+      "bays": 40,
+      "ledger_gw": 54.03375,
+      "fusion_gw": 34.7,
+      "crystal_gw": 19.33375,
+      "bus_kv": 10.0,
+      "waste_allowance_fraction": 0.1,
+      "radiator_radiating_m2": 51060.0,
+      "radiator_panel_m2": 25530.0,
+      "gate05_margin": 1.489,
+      "gate05_floor": 1.39,
+      "containment_segments": 20,
+      "clearing_ms": 1.0,
+      "negative_source": "HOLD_SOURCE_OPEN",
+      "gap_orders_30nm": 37.51
+    },
+    "baseline_history": {
+      "crystals": 16,
+      "bays": 32,
+      "ledger_gw": 50.167,
+      "gate05_margin": 1.377
+    },
+    "two_ring_core_diameters_m": {
+      "gold_x": 42.86,
+      "gold_y": 36.61,
+      "brass_spine": 29.91,
+      "copper_z": 25.0
+    },
+    "gates": [
+      {
+        "id": "GATE_01_LEDGER_RESIDUAL_ZERO",
+        "status": "ANALYTICALLY_CLOSED",
+        "detail": "54.03375 GW = 34.700 fusion + 19.33375 crystals (20), residual 0.0 GW. Path A ship carve-out 5.115 GW closes supply = demand = 54.03375 GW."
+      },
+      {
+        "id": "GATE_02_RADIATOR_SIZING",
+        "status": "ANALYTICALLY_CLOSED",
+        "detail": "Ruled 10% waste-allowance capacity: 51060.6 m2 radiating computed (record 51,060 m2) = 25530.3 m2 two-face physical panel (R3). Historical <10,000 m2 criterion belonged to the 1% case and is superseded by the 10% ruling. Radiator mass, routing and deployment remain estimates."
+      },
+      {
+        "id": "GATE_03_CLEARANCE_FLOOR_040M",
+        "status": "ANALYTICALLY_CLOSED",
+        "detail": "worst gaps (0.499, 1.025, 0.429) m >= 0.40 m"
+      },
+      {
+        "id": "GATE_04_TF002_SENSORS_ONLY",
+        "status": "ANALYTICALLY_CLOSED",
+        "detail": "SENSORS_ONLY, actuation_permitted=false, 440 Hz Q=100; fork EM tuning extension sensors only."
+      },
+      {
+        "id": "GATE_05_STRUT_WELD_KNOCKDOWN",
+        "status": "ANALYTICALLY_CLOSED",
+        "detail": "Ruled 20 crystals / 40 bays, K=1.2, weld 0.85: 1.489x vs 1.39x floor (Brian kept 1.489x, 20:13 CST 2026-12-19). Historical 32-bay baseline 1.377x HOLD superseded by adoption of the 40-bay design. Brass yield 200 MPa is a paper default; alloy certificate still required under GATE_08."
+      },
+      {
+        "id": "GATE_06_BAY_ALIGNMENT",
+        "status": "ANALYTICALLY_CLOSED",
+        "detail": "40 bays / 10 stations per ring = 4.0 bays per station"
+      },
+      {
+        "id": "GATE_07_NEGATIVE_ENERGY_WALL",
+        "status": "OPEN_PHYSICAL_SOURCE_REQUIRED",
+        "detail": "HOLD_SOURCE_OPEN; 37.51 orders short at 30 nm (-535.03 J/m3 vs 1.73e40 J/m3 required). No physical exotic negative-energy source exists or is claimed."
+      },
+      {
+        "id": "GATE_08_PREFAB_ENGINEERING_AND_SIGNOFF",
+        "status": "ANALYTICAL_PORTION_COMPLETE_PHYSICAL_SIGNOFF_OPEN",
+        "detail": "Computed: BOM mass closure with 6 estimates (engine dry 12026.1 / 15266.7 / 21671.5 t low/nom/high), 10 kV bus fault-energy study (per-segment record model [66.347, 69.625] MJ at 1 ms), gate re-evaluation. Still required from real hardware/vendors: full 3D nonlinear FEA mesh sign-off, physical arc-flash lab test, certified vendor mass/material certificates, bench qualification tests, human sign-off."
+      }
+    ],
+    "analytically_closed": [
+      "GATE_01_LEDGER_RESIDUAL_ZERO",
+      "GATE_02_RADIATOR_SIZING",
+      "GATE_03_CLEARANCE_FLOOR_040M",
+      "GATE_04_TF002_SENSORS_ONLY",
+      "GATE_05_STRUT_WELD_KNOCKDOWN",
+      "GATE_06_BAY_ALIGNMENT"
+    ],
+    "open_physical_hardware_or_vendor_required": [
+      "GATE_07_NEGATIVE_ENERGY_WALL",
+      "GATE_08_PREFAB_ENGINEERING_AND_SIGNOFF"
+    ],
+    "manufacturing_gate": "CLOSED",
+    "ready_to_fabricate": false,
+    "vendor_certifications_claimed": 0,
+    "bench_tests_claimed": 0,
+    "gate08_physical_items_open": [
+      "full 3D nonlinear FEA mesh sign-off (hollow shells, brass lattice, copper Z former, swashplate)",
+      "physical arc-flash / fault lab test of the 10 kV segmented bus",
+      "certified vendor mass and material certificates (incl. brass alloy yield)",
+      "bench qualification tests (crystal cone, facet behaviour, sensors)",
+      "human engineering sign-off"
+    ]
+  },
+  "tests": {
+    "gate08_suite": "37/37 PASS",
+    "existing_event_horizon_suite_rerun": "73/73 PASS",
+    "existing_002g_prefab": "3/3 PASS"
+  }
+}
