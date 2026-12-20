@@ -1,0 +1,28 @@
+test_breakeven_tbr (test_dt_fuel_addendum.TestBlanketBalance.test_breakeven_tbr) ... ok
+test_bred_rate (test_dt_fuel_addendum.TestBlanketBalance.test_bred_rate) ... ok
+test_doubling_and_endurance (test_dt_fuel_addendum.TestBlanketBalance.test_doubling_and_endurance) ... ok
+test_net_surplus_design (test_dt_fuel_addendum.TestBlanketBalance.test_net_surplus_design) ... ok
+test_startup_inventory (test_dt_fuel_addendum.TestBlanketBalance.test_startup_inventory) ... ok
+test_buggy_formula_regression (test_dt_fuel_addendum.TestBusCheck.test_buggy_formula_regression) ... ok
+test_bus_currents (test_dt_fuel_addendum.TestBusCheck.test_bus_currents) ... ok
+test_decay_fraction (test_dt_fuel_addendum.TestDecay.test_decay_fraction) ... ok
+test_decay_heat (test_dt_fuel_addendum.TestDecay.test_decay_heat) ... ok
+test_decay_on_startup (test_dt_fuel_addendum.TestDecay.test_decay_on_startup) ... ok
+test_original_headline_reproduced (test_dt_fuel_addendum.TestOriginalPremiseReconciliation.test_original_headline_reproduced) ... ok
+test_scale_factor (test_dt_fuel_addendum.TestOriginalPremiseReconciliation.test_scale_factor) ... ok
+test_burn_rates (test_dt_fuel_addendum.TestRecordBasis.test_burn_rates) ... ok
+test_deuterium_per_year (test_dt_fuel_addendum.TestRecordBasis.test_deuterium_per_year) ... ok
+test_ledger_split (test_dt_fuel_addendum.TestRecordBasis.test_ledger_split) ... ok
+test_power_split (test_dt_fuel_addendum.TestRecordBasis.test_power_split) ... ok
+test_reaction_rate (test_dt_fuel_addendum.TestRecordBasis.test_reaction_rate) ... ok
+test_status_flags (test_dt_fuel_addendum.TestStatus.test_status_flags) ... ok
+test_flux_at_bubble (test_dt_fuel_addendum.TestWallLoading.test_flux_at_bubble) ... ok
+test_radius_for_1_mw (test_dt_fuel_addendum.TestWallLoading.test_radius_for_1_mw) ... ok
+test_wall_loading_matches_flux (test_dt_fuel_addendum.TestWallLoading.test_wall_loading_matches_flux) ... ok
+test_wall_loading_values (test_dt_fuel_addendum.TestWallLoading.test_wall_loading_values) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.001s
+
+OK
+tests run: 22, failures: 0, errors: 0

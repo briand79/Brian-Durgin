@@ -1,0 +1,81 @@
+{
+  "alpha_power_gw": 6.9005681818181825,
+  "blanket_design_case": {
+    "bred_kg_day": 5.678956558855611,
+    "decay_loss_kg_day": 0.07183105365930038,
+    "extraction_loss_kg_day": 0.056789565588556114,
+    "net_kg_day": 0.22548215727713056
+  },
+  "blanket_low_case": {
+    "bred_kg_day": 3.599601156855502,
+    "decay_loss_kg_day": 0.07183105365930038,
+    "extraction_loss_kg_day": 0.035996011568555024,
+    "net_kg_day": -1.8330796907029774
+  },
+  "blanket_unity_case": {
+    "bred_kg_day": 5.324853782330624,
+    "decay_loss_kg_day": 0.07183105365930038,
+    "extraction_loss_kg_day": 0.05324853782330624,
+    "net_kg_day": -0.12507959148260622
+  },
+  "breakeven_tbr": 1.0237270405656667,
+  "bus_core_ka": 3470.0,
+  "bus_kv_ruled": 10.0,
+  "bus_per_crystal_ka": 96.66875,
+  "bus_total_ka": 5403.3,
+  "crystal_gw": 19.33375,
+  "crystals": 20,
+  "decay_fraction_per_year": 0.05470851231559637,
+  "decay_heat_w_per_kg": 325.09366329024397,
+  "doubling_time_years_design": 5.822978016590959,
+  "endurance_years_low_case": 0.7162687206766856,
+  "endurance_years_unity_case": 10.497137297900602,
+  "fusion_gw_record": 34.7,
+  "kg_per_day": {
+    "deuterium": 3.555909226877857,
+    "helium4": 7.0666209612123865,
+    "neutron": 1.780804188154775,
+    "tritium": 5.324853782330624
+  },
+  "kg_per_year_365d": {
+    "deuterium": 1297.906867810418,
+    "helium4": 2579.316650842521,
+    "neutron": 649.9935286764928,
+    "tritium": 1943.5716305506778
+  },
+  "ledger_gw_exact": 54.03375,
+  "ledger_gw_record": 54.033,
+  "manufacturing_closed": true,
+  "neutron_flux_at_23m_per_m2_s": 1.851146870591021e+18,
+  "neutron_power_gw": 27.79943181818182,
+  "original_addendum_premise": {
+    "alpha_power_gw": 10.745198863636363,
+    "deuterium_kg_day": 5.537073292676983,
+    "fusion_gw_assumed": 54.033,
+    "neutron_power_gw": 43.28780113636363,
+    "radius_for_1_mw_per_m2_m": 58.691854317406076,
+    "scale_factor_to_record": 0.6422001369533433,
+    "tritium_kg_day": 8.291579954486185
+  },
+  "radius_for_1_mw_per_m2_m": 47.03412053504218,
+  "reactions_per_second": 1.2305702550215254e+22,
+  "source_open": true,
+  "startup_decay_heat_kw": 155.79686003244967,
+  "startup_decay_kg_per_day": 0.07183105365930038,
+  "startup_inventory_kg": 479.2368404097562,
+  "stored_inventory_kg_after_years": {
+    "0": 479.2368404097562,
+    "1": 453.01850582411157,
+    "10": 273.0283014403069,
+    "5": 361.7253385162493
+  },
+  "tbr_design_estimate": 1.0665,
+  "tbr_low_estimate": 0.676,
+  "tritium_half_life_yr": 12.32,
+  "wall_loading_mw_per_m2": {
+    "10": 22.12208494504876,
+    "2": 553.052123626219,
+    "23": 4.181868609650049,
+    "5": 88.48833978019503
+  }
+}
