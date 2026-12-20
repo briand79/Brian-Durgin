@@ -1,0 +1,5 @@
+read_verilog eight_laws_gate.v galactus255_board.v galactus255_top.v ledger_hash_chain.v qubit_pulse_sequencer.v redteam_monitor.v sha256_core.v sol_lattice_envelope.v sync_fifo.v
+synth_ecp5 -top galactus255_board
+delete t:$scopeinfo
+stat
+write_json galactus255_board.json

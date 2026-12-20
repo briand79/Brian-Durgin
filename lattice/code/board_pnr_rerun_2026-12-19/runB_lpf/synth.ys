@@ -1,0 +1,4 @@
+read_verilog sol_lattice_255_top.v u9_bridge.v
+synth_ecp5 -top sol_lattice_255_top
+stat
+write_json sol_lattice_255_top.json

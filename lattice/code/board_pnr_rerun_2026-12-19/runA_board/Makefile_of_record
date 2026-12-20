@@ -1,0 +1,10 @@
+# A101: ULX3S LFE5U-85F board of record, 50 MHz target (100 MHz not claimed)
+FREQ_MHZ := 50
+RTL := rtl/sha256_core.v rtl/sync_fifo.v rtl/eight_laws_gate.v rtl/redteam_monitor.v rtl/ledger_hash_chain.v rtl/qubit_pulse_sequencer.v rtl/sol_lattice_envelope.v rtl/galactus255_top.v rtl/galactus255_board.v
+TBS := tb_sha256_core tb_eight_laws_gate tb_ledger tb_redteam tb_envelope tb_sequencer tb_top
+sim:
+	@for t in $(TBS); do iverilog -g2005 -s $$t -o /tmp/$$t.vvp $(RTL) tb/tb_all.v && vvp /tmp/$$t.vvp | grep RESULT; done
+synth:
+	yosys -p "read_verilog $(RTL); synth_ecp5 -top galactus255_board; delete t:\$$scopeinfo; stat; write_json galactus255_board.json"
+pnr: synth
+	nextpnr-ecp5 --85k --package CABGA381 --speed 6 --json galactus255_board.json --freq $(FREQ_MHZ) --lpf-allow-unconstrained --textcfg galactus255_board.cfg

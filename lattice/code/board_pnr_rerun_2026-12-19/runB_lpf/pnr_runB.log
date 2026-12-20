@@ -1,0 +1,373 @@
+Info: constraining clock net 'clk_25mhz' to 25.00 MHz
+
+Info: Logic utilisation before packing:
+Info:     Total LUT4s:       182/83640     0%
+Info:         logic LUTs:    130/83640     0%
+Info:         carry LUTs:     52/83640     0%
+Info:           RAM LUTs:      0/10455     0%
+Info:          RAMW LUTs:      0/20910     0%
+
+Info:      Total DFFs:        41/83640     0%
+
+Info: Packing IOs..
+Info: $tdm_bus[15]$iobuf_i: tdm_bus_$_TBUF__Y.Y
+Info: pin 'tdm_bus[15]$tr_io' constrained to Bel 'X80/Y0/PIOA'.
+Info: $tdm_bus[14]$iobuf_i: tdm_bus_$_TBUF__Y_1.Y
+Info: pin 'tdm_bus[14]$tr_io' constrained to Bel 'X78/Y0/PIOB'.
+Info: $tdm_bus[13]$iobuf_i: tdm_bus_$_TBUF__Y_2.Y
+Info: pin 'tdm_bus[13]$tr_io' constrained to Bel 'X78/Y0/PIOA'.
+Info: $tdm_bus[12]$iobuf_i: tdm_bus_$_TBUF__Y_3.Y
+Info: pin 'tdm_bus[12]$tr_io' constrained to Bel 'X85/Y0/PIOB'.
+Info: $tdm_bus[11]$iobuf_i: tdm_bus_$_TBUF__Y_4.Y
+Info: pin 'tdm_bus[11]$tr_io' constrained to Bel 'X85/Y0/PIOA'.
+Info: $tdm_bus[10]$iobuf_i: tdm_bus_$_TBUF__Y_5.Y
+Info: pin 'tdm_bus[10]$tr_io' constrained to Bel 'X112/Y0/PIOB'.
+Info: $tdm_bus[9]$iobuf_i: tdm_bus_$_TBUF__Y_6.Y
+Info: pin 'tdm_bus[9]$tr_io' constrained to Bel 'X112/Y0/PIOA'.
+Info: $tdm_bus[8]$iobuf_i: tdm_bus_$_TBUF__Y_7.Y
+Info: pin 'tdm_bus[8]$tr_io' constrained to Bel 'X114/Y0/PIOB'.
+Info: $tdm_bus[7]$iobuf_i: tdm_bus_$_TBUF__Y_8.Y
+Info: pin 'tdm_bus[7]$tr_io' constrained to Bel 'X114/Y0/PIOA'.
+Info: $tdm_bus[6]$iobuf_i: tdm_bus_$_TBUF__Y_9.Y
+Info: pin 'tdm_bus[6]$tr_io' constrained to Bel 'X126/Y11/PIOB'.
+Info: $tdm_bus[5]$iobuf_i: tdm_bus_$_TBUF__Y_10.Y
+Info: pin 'tdm_bus[5]$tr_io' constrained to Bel 'X126/Y11/PIOA'.
+Info: $tdm_bus[4]$iobuf_i: tdm_bus_$_TBUF__Y_11.Y
+Info: pin 'tdm_bus[4]$tr_io' constrained to Bel 'X126/Y14/PIOB'.
+Info: $tdm_bus[3]$iobuf_i: tdm_bus_$_TBUF__Y_12.Y
+Info: pin 'tdm_bus[3]$tr_io' constrained to Bel 'X126/Y14/PIOA'.
+Info: $tdm_bus[2]$iobuf_i: tdm_bus_$_TBUF__Y_13.Y
+Info: pin 'tdm_bus[2]$tr_io' constrained to Bel 'X126/Y17/PIOA'.
+Info: $tdm_bus[1]$iobuf_i: tdm_bus_$_TBUF__Y_14.Y
+Info: pin 'tdm_bus[1]$tr_io' constrained to Bel 'X126/Y17/PIOB'.
+Info: $tdm_bus[0]$iobuf_i: tdm_bus_$_TBUF__Y_15.Y
+Info: pin 'tdm_bus[0]$tr_io' constrained to Bel 'X126/Y20/PIOA'.
+Info: pin 'trig_strobe$tr_io' constrained to Bel 'X4/Y0/PIOA'.
+Info: pin 'tok_sclk$tr_io' constrained to Bel 'X65/Y0/PIOA'.
+Info: pin 'tok_mosi$tr_io' constrained to Bel 'X63/Y0/PIOA'.
+Info: pin 'tok_miso$tr_io' constrained to Bel 'X60/Y0/PIOA'.
+Info: pin 'tok_cs_n$tr_io' constrained to Bel 'X58/Y0/PIOA'.
+Info: pin 'tdm_oe$tr_io' constrained to Bel 'X60/Y0/PIOB'.
+Info: pin 'tdm_ch[3]$tr_io' constrained to Bel 'X0/Y11/PIOA'.
+Info: pin 'tdm_ch[2]$tr_io' constrained to Bel 'X80/Y0/PIOB'.
+Info: pin 'tdm_ch[1]$tr_io' constrained to Bel 'X105/Y0/PIOB'.
+Info: pin 'tdm_ch[0]$tr_io' constrained to Bel 'X105/Y0/PIOA'.
+Info: pin 'pwr_ok$tr_io' constrained to Bel 'X18/Y0/PIOA'.
+Info: pin 'native_bypass$tr_io' constrained to Bel 'X11/Y0/PIOB'.
+Info: pin 'mesh_ok$tr_io' constrained to Bel 'X11/Y0/PIOA'.
+Info: pin 'glitch_volt$tr_io' constrained to Bel 'X15/Y0/PIOA'.
+Info: pin 'glitch_temp$tr_io' constrained to Bel 'X18/Y0/PIOB'.
+Info: pin 'glitch_clk$tr_io' constrained to Bel 'X15/Y0/PIOB'.
+Info: pin 'dac_valid$tr_io' constrained to Bel 'X65/Y0/PIOB'.
+Info: pin 'dac_overrun_o$tr_io' constrained to Bel 'X0/Y11/PIOB'.
+Info: pin 'clk_25mhz$tr_io' constrained to Bel 'X0/Y47/PIOA'.
+Info: pin 'bus_contention_o$tr_io' constrained to Bel 'X58/Y0/PIOB'.
+Info: pin 'alert_irq$tr_io' constrained to Bel 'X126/Y20/PIOB'.
+Info: pin 'adc_valid$tr_io' constrained to Bel 'X63/Y0/PIOB'.
+Info: pin 'adc_fault_o$tr_io' constrained to Bel 'X4/Y0/PIOB'.
+Info: Packing constants..
+Info: Packing carries...
+Info: Packing LUTs...
+Info: Packing LUT5-7s...
+Info: Packing FFs...
+Info:     28 FFs paired with LUTs.
+Info: Generating derived timing constraints...
+Info: Promoting globals...
+Info:     promoting clock net clk_25mhz$TRELLIS_IO_IN to global network
+Info: Checksum: 0x1ad40805
+
+Info: Annotating ports with timing budgets for target frequency 25.00 MHz
+Info: Checksum: 0x8fe6e28a
+
+Info: Device utilisation:
+Info: 	          TRELLIS_IO:    39/  365    10%
+Info: 	                DCCA:     1/   56     1%
+Info: 	              DP16KD:     0/  208     0%
+Info: 	          MULT18X18D:     0/  156     0%
+Info: 	              ALU54B:     0/   78     0%
+Info: 	             EHXPLLL:     0/    4     0%
+Info: 	             EXTREFB:     0/    2     0%
+Info: 	                DCUA:     0/    2     0%
+Info: 	           PCSCLKDIV:     0/    2     0%
+Info: 	             IOLOGIC:     0/  224     0%
+Info: 	            SIOLOGIC:     0/  141     0%
+Info: 	                 GSR:     0/    1     0%
+Info: 	               JTAGG:     0/    1     0%
+Info: 	                OSCG:     0/    1     0%
+Info: 	               SEDGA:     0/    1     0%
+Info: 	                 DTR:     0/    1     0%
+Info: 	             USRMCLK:     0/    1     0%
+Info: 	             CLKDIVF:     0/    4     0%
+Info: 	           ECLKSYNCB:     0/   10     0%
+Info: 	             DLLDELD:     0/    8     0%
+Info: 	              DDRDLL:     0/    4     0%
+Info: 	             DQSBUFM:     0/   14     0%
+Info: 	     TRELLIS_ECLKBUF:     0/    8     0%
+Info: 	        ECLKBRIDGECS:     0/    2     0%
+Info: 	                DCSC:     0/    2     0%
+Info: 	          TRELLIS_FF:    41/83640     0%
+Info: 	        TRELLIS_COMB:   228/83640     0%
+Info: 	        TRELLIS_RAMW:     0/10455     0%
+
+Info: Placed 39 cells based on constraints.
+Info: Creating initial analytic placement for 125 cells, random placement wirelen = 17559.
+Info:     at initial placer iter 0, wirelen = 724
+Info:     at initial placer iter 1, wirelen = 617
+Info:     at initial placer iter 2, wirelen = 626
+Info:     at initial placer iter 3, wirelen = 618
+Info: Running main analytical placer, max placement attempts per cell = 11935.
+Info:     at iteration #1, type ALL: wirelen solved = 616, spread = 1219, legal = 1281; time = 0.03s
+Info:     at iteration #2, type ALL: wirelen solved = 654, spread = 1066, legal = 1139; time = 0.04s
+Info:     at iteration #3, type ALL: wirelen solved = 685, spread = 997, legal = 1074; time = 0.01s
+Info:     at iteration #4, type ALL: wirelen solved = 676, spread = 993, legal = 1070; time = 0.01s
+Info:     at iteration #5, type ALL: wirelen solved = 688, spread = 1142, legal = 1232; time = 0.01s
+Info:     at iteration #6, type ALL: wirelen solved = 707, spread = 1022, legal = 1105; time = 0.01s
+Info:     at iteration #7, type ALL: wirelen solved = 729, spread = 1020, legal = 1090; time = 0.01s
+Info:     at iteration #8, type ALL: wirelen solved = 725, spread = 1122, legal = 1188; time = 0.05s
+Info:     at iteration #9, type ALL: wirelen solved = 744, spread = 1053, legal = 1120; time = 0.01s
+Info: HeAP Placer Time: 0.31s
+Info:   of which solving equations: 0.11s
+Info:   of which spreading cells: 0.02s
+Info:   of which strict legalisation: 0.03s
+
+Info: Running simulated annealing placer for refinement.
+Info:   at iteration #1: temp = 0.000000, timing cost = 44, wirelen = 1070
+Info:   at iteration #5: temp = 0.000000, timing cost = 30, wirelen = 948
+Info:   at iteration #9: temp = 0.000000, timing cost = 51, wirelen = 940 
+Info: SA placement time 0.16s
+
+Info: Max frequency for clock '$glbnet$clk_25mhz$TRELLIS_IO_IN': 139.22 MHz (PASS at 25.00 MHz)
+
+Info: Max delay <async>                                 -> <async>                                : 22.00 ns
+Info: Max delay <async>                                 -> posedge $glbnet$clk_25mhz$TRELLIS_IO_IN: 11.82 ns
+Info: Max delay posedge $glbnet$clk_25mhz$TRELLIS_IO_IN -> <async>                                : 15.04 ns
+
+Info: Slack histogram:
+Info:  legend: * represents 1 endpoint(s)
+Info:          + represents [1,1) endpoint(s)
+Info: [ 18005,  19067) |***** 
+Info: [ 19067,  20129) |*** 
+Info: [ 20129,  21191) | 
+Info: [ 21191,  22253) |**** 
+Info: [ 22253,  23315) | 
+Info: [ 23315,  24377) | 
+Info: [ 24377,  25439) |*** 
+Info: [ 25439,  26501) |********** 
+Info: [ 26501,  27563) | 
+Info: [ 27563,  28625) |*** 
+Info: [ 28625,  29687) |************************************* 
+Info: [ 29687,  30749) |*************************** 
+Info: [ 30749,  31811) |************************************ 
+Info: [ 31811,  32873) |******* 
+Info: [ 32873,  33935) |************** 
+Info: [ 33935,  34997) |*************************** 
+Info: [ 34997,  36059) |******** 
+Info: [ 36059,  37121) |*************** 
+Info: [ 37121,  38183) |******* 
+Info: [ 38183,  39245) |******* 
+Info: Checksum: 0xc8942ffe
+Info: Routing globals...
+Info:     routing clock net $glbnet$clk_25mhz$TRELLIS_IO_IN using global 0
+
+Info: Routing..
+Info: Setting up routing queue.
+Info: Routing 682 arcs.
+Info:            |   (re-)routed arcs  |   delta    | remaining|       time spent     |
+Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|
+Info:        869 |      172        621 |  172   621 |         0|       0.15       0.15|
+Info: Routing complete.
+Info: Router1 time 0.15s
+Info: Checksum: 0x1d77ff72
+
+Info: Critical path report for clock '$glbnet$clk_25mhz$TRELLIS_IO_IN' (posedge -> posedge):
+Info: curr total
+Info:  0.5  0.5  Source bridge.adc_cnt_TRELLIS_FF_Q_8.Q
+Info:  1.1  1.7    Net bridge.adc_cnt[0] budget 0.000000 ns (53,5) -> (52,4)
+Info:                Sink dac_valid_LUT4_C_A_LUT4_Z_D_CCU2C_COUT_3$CCU2_COMB0.B
+Info:                Defined in:
+Info:                  sol_lattice_255_top.v:42.36-53.6
+Info:                  u9_bridge.v:130.36-130.50
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.4  2.1  Source dac_valid_LUT4_C_A_LUT4_Z_D_CCU2C_COUT_3$CCU2_COMB0.FCO
+Info:  0.0  2.1    Net dac_valid_LUT4_C_A_LUT4_Z_D_CCU2C_COUT_3$CCU2_FCI_INT budget 0.000000 ns (52,4) -> (52,4)
+Info:                Sink dac_valid_LUT4_C_A_LUT4_Z_D_CCU2C_COUT_3$CCU2_COMB1.FCI
+Info:  0.0  2.1  Source dac_valid_LUT4_C_A_LUT4_Z_D_CCU2C_COUT_3$CCU2_COMB1.FCO
+Info:  0.0  2.1    Net dac_valid_LUT4_C_A_LUT4_Z_D[2] budget 0.000000 ns (52,4) -> (52,4)
+Info:                Sink dac_valid_LUT4_C_A_LUT4_Z_D_CCU2C_COUT_2$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  sol_lattice_255_top.v:42.36-53.6
+Info:                  u9_bridge.v:124.25-124.58
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1  2.2  Source dac_valid_LUT4_C_A_LUT4_Z_D_CCU2C_COUT_2$CCU2_COMB0.FCO
+Info:  0.0  2.2    Net dac_valid_LUT4_C_A_LUT4_Z_D_CCU2C_COUT_2$CCU2_FCI_INT budget 0.000000 ns (52,4) -> (52,4)
+Info:                Sink dac_valid_LUT4_C_A_LUT4_Z_D_CCU2C_COUT_2$CCU2_COMB1.FCI
+Info:  0.0  2.2  Source dac_valid_LUT4_C_A_LUT4_Z_D_CCU2C_COUT_2$CCU2_COMB1.FCO
+Info:  0.0  2.2    Net dac_valid_LUT4_C_A_LUT4_Z_D[4] budget 0.000000 ns (52,4) -> (52,4)
+Info:                Sink dac_valid_LUT4_C_A_LUT4_Z_D_CCU2C_COUT_1$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  sol_lattice_255_top.v:42.36-53.6
+Info:                  u9_bridge.v:124.25-124.58
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1  2.2  Source dac_valid_LUT4_C_A_LUT4_Z_D_CCU2C_COUT_1$CCU2_COMB0.FCO
+Info:  0.0  2.2    Net dac_valid_LUT4_C_A_LUT4_Z_D_CCU2C_COUT_1$CCU2_FCI_INT budget 0.000000 ns (52,4) -> (52,4)
+Info:                Sink dac_valid_LUT4_C_A_LUT4_Z_D_CCU2C_COUT_1$CCU2_COMB1.FCI
+Info:  0.0  2.2  Source dac_valid_LUT4_C_A_LUT4_Z_D_CCU2C_COUT_1$CCU2_COMB1.FCO
+Info:  0.0  2.2    Net dac_valid_LUT4_C_A_LUT4_Z_D[6] budget 0.000000 ns (52,4) -> (53,4)
+Info:                Sink dac_valid_LUT4_C_A_LUT4_Z_D_CCU2C_COUT$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  sol_lattice_255_top.v:42.36-53.6
+Info:                  u9_bridge.v:124.25-124.58
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1  2.3  Source dac_valid_LUT4_C_A_LUT4_Z_D_CCU2C_COUT$CCU2_COMB0.FCO
+Info:  0.0  2.3    Net dac_valid_LUT4_C_A_LUT4_Z_D_CCU2C_COUT$CCU2_FCI_INT budget 0.000000 ns (53,4) -> (53,4)
+Info:                Sink dac_valid_LUT4_C_A_LUT4_Z_D_CCU2C_COUT$CCU2_COMB1.FCI
+Info:  0.0  2.3  Source dac_valid_LUT4_C_A_LUT4_Z_D_CCU2C_COUT$CCU2_COMB1.FCO
+Info:  0.0  2.3    Net $nextpnr_CCU2C_9$CIN budget 0.000000 ns (53,4) -> (53,4)
+Info:                Sink $nextpnr_CCU2C_9$CCU2_COMB0.FCI
+Info:  0.4  2.8  Source $nextpnr_CCU2C_9$CCU2_COMB0.F
+Info:  0.2  3.0    Net dac_valid_LUT4_C_A_LUT4_Z_D[8] budget 8.384000 ns (53,4) -> (53,4)
+Info:                Sink dac_valid_LUT4_C_A_LUT4_Z.D
+Info:                Defined in:
+Info:                  sol_lattice_255_top.v:42.36-53.6
+Info:                  u9_bridge.v:124.25-124.58
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.2  3.2  Source dac_valid_LUT4_C_A_LUT4_Z.F
+Info:  0.7  3.9    Net dac_valid_LUT4_C_A[3] budget 8.383000 ns (53,4) -> (51,5)
+Info:                Sink bridge.adc_valid_TRELLIS_FF_Q_CE_LUT4_Z_C_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.C
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2  4.2  Source bridge.adc_valid_TRELLIS_FF_Q_CE_LUT4_Z_C_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.F
+Info:  0.0  4.2    Net bridge.adc_valid_TRELLIS_FF_Q_CE_LUT4_Z_C_L6MUX21_Z_D1_PFUMX_Z_ALUT budget 5.588000 ns (51,5) -> (51,5)
+Info:                Sink bridge.adc_valid_TRELLIS_FF_Q_CE_LUT4_Z_C_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z.F1
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:141.30-141.32
+Info:  0.2  4.3  Source bridge.adc_valid_TRELLIS_FF_Q_CE_LUT4_Z_C_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z.OFX
+Info:  0.0  4.3    Net bridge.adc_valid_TRELLIS_FF_Q_CE_LUT4_Z_C_L6MUX21_Z_D1 budget 0.000000 ns (51,5) -> (51,5)
+Info:                Sink bridge.adc_valid_TRELLIS_FF_Q_CE_LUT4_Z_C_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.FXB
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:141.38-141.40
+Info:  0.2  4.6  Source bridge.adc_valid_TRELLIS_FF_Q_CE_LUT4_Z_C_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:  0.9  5.5    Net bridge.adc_valid_TRELLIS_FF_Q_CE_LUT4_Z_A[2] budget 7.762000 ns (51,5) -> (54,3)
+Info:                Sink bridge.adc_valid_TRELLIS_FF_Q_CE_LUT4_Z.C
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2  5.8  Source bridge.adc_valid_TRELLIS_FF_Q_CE_LUT4_Z.F
+Info:  0.6  6.4    Net bridge.adc_valid_TRELLIS_FF_Q_CE budget 6.209000 ns (54,3) -> (55,3)
+Info:                Sink bridge.adc_valid_TRELLIS_FF_Q.CE
+Info:  0.0  6.4  Setup bridge.adc_valid_TRELLIS_FF_Q.CE
+Info: 2.7 ns logic, 3.7 ns routing
+
+Info: Critical path report for cross-domain path '<async>' -> '<async>':
+Info: curr total
+Info:  0.0  0.0  Source native_bypass$tr_io.O
+Info:  1.6  1.6    Net native_bypass$TRELLIS_IO_IN budget 0.000000 ns (11,0) -> (16,2)
+Info:                Sink native_bypass_LUT4_D.D
+Info:                Defined in:
+Info:                  sol_lattice_255_top.v:19.16-19.29
+Info:  0.2  1.9  Source native_bypass_LUT4_D.F
+Info:  0.0  1.9    Net native_bypass_LUT4_D_Z budget 0.000000 ns (16,2) -> (16,2)
+Info:                Sink native_bypass_LUT4_D_Z_PFUMX_ALUT_BLUT_LUT4_Z.F1
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:141.30-141.32
+Info:  0.2  2.0  Source native_bypass_LUT4_D_Z_PFUMX_ALUT_BLUT_LUT4_Z.OFX
+Info:  0.0  2.0    Net mesh_ok_L6MUX21_SD_D1 budget 0.000000 ns (16,2) -> (16,2)
+Info:                Sink native_bypass_LUT4_D.FXB
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:141.38-141.40
+Info:  0.2  2.3  Source native_bypass_LUT4_D.OFX
+Info:  2.8  5.1    Net dac_valid_LUT4_C_A[2] budget 9.721000 ns (16,2) -> (60,2)
+Info:                Sink bridge.tdm_oe_LUT4_Z.C
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2  5.4  Source bridge.tdm_oe_LUT4_Z.F
+Info:  4.6 10.0    Net tdm_oe$TRELLIS_IO_OUT budget 9.721000 ns (60,2) -> (124,17)
+Info:                Sink tdm_bus[2]$tr_io$invert_T.A
+Info:                Defined in:
+Info:                  sol_lattice_255_top.v:8.17-8.23
+Info:  0.2 10.2  Source tdm_bus[2]$tr_io$invert_T.F
+Info:  0.9 11.1    Net tdm_bus[2]$tr_io$invert_T$conn$Z budget 9.721000 ns (124,17) -> (126,17)
+Info:                Sink tdm_bus[2]$tr_io.T
+Info: 1.1 ns logic, 10.0 ns routing
+
+Info: Critical path report for cross-domain path '<async>' -> 'posedge $glbnet$clk_25mhz$TRELLIS_IO_IN':
+Info: curr total
+Info:  0.0  0.0  Source native_bypass$tr_io.O
+Info:  1.6  1.6    Net native_bypass$TRELLIS_IO_IN budget 0.000000 ns (11,0) -> (16,2)
+Info:                Sink native_bypass_LUT4_D.D
+Info:                Defined in:
+Info:                  sol_lattice_255_top.v:19.16-19.29
+Info:  0.2  1.9  Source native_bypass_LUT4_D.F
+Info:  0.0  1.9    Net native_bypass_LUT4_D_Z budget 0.000000 ns (16,2) -> (16,2)
+Info:                Sink native_bypass_LUT4_D_Z_PFUMX_ALUT_BLUT_LUT4_Z.F1
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:141.30-141.32
+Info:  0.2  2.0  Source native_bypass_LUT4_D_Z_PFUMX_ALUT_BLUT_LUT4_Z.OFX
+Info:  0.0  2.0    Net mesh_ok_L6MUX21_SD_D1 budget 0.000000 ns (16,2) -> (16,2)
+Info:                Sink native_bypass_LUT4_D.FXB
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:141.38-141.40
+Info:  0.2  2.3  Source native_bypass_LUT4_D.OFX
+Info:  3.1  5.4    Net dac_valid_LUT4_C_A[2] budget 10.300000 ns (16,2) -> (52,5)
+Info:                Sink bridge.adc_valid_TRELLIS_FF_Q_CE_LUT4_Z_A_LUT4_Z.D
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2  5.7  Source bridge.adc_valid_TRELLIS_FF_Q_CE_LUT4_Z_A_LUT4_Z.F
+Info:  1.3  7.0    Net bridge.adc_valid_TRELLIS_FF_Q_CE_LUT4_Z_A[3] budget 10.299000 ns (52,5) -> (54,3)
+Info:                Sink bridge.adc_valid_TRELLIS_FF_Q_CE_LUT4_Z.D
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2  7.2  Source bridge.adc_valid_TRELLIS_FF_Q_CE_LUT4_Z.F
+Info:  0.6  7.9    Net bridge.adc_valid_TRELLIS_FF_Q_CE budget 6.209000 ns (54,3) -> (55,3)
+Info:                Sink bridge.adc_valid_TRELLIS_FF_Q.CE
+Info:  0.0  7.9  Setup bridge.adc_valid_TRELLIS_FF_Q.CE
+Info: 1.1 ns logic, 6.8 ns routing
+
+Info: Critical path report for cross-domain path 'posedge $glbnet$clk_25mhz$TRELLIS_IO_IN' -> '<async>':
+Info: curr total
+Info:  0.5  0.5  Source bridge.adc_valid_TRELLIS_FF_Q.Q
+Info:  1.0  1.6    Net adc_valid$TRELLIS_IO_OUT budget 13.001000 ns (55,3) -> (60,2)
+Info:                Sink bridge.tdm_oe_LUT4_Z.D
+Info:                Defined in:
+Info:                  sol_lattice_255_top.v:42.36-53.6
+Info:                  u9_bridge.v:21.24-21.33
+Info:  0.2  1.8  Source bridge.tdm_oe_LUT4_Z.F
+Info:  4.6  6.4    Net tdm_oe$TRELLIS_IO_OUT budget 9.721000 ns (60,2) -> (124,17)
+Info:                Sink tdm_bus[2]$tr_io$invert_T.A
+Info:                Defined in:
+Info:                  sol_lattice_255_top.v:8.17-8.23
+Info:  0.2  6.6  Source tdm_bus[2]$tr_io$invert_T.F
+Info:  0.9  7.6    Net tdm_bus[2]$tr_io$invert_T$conn$Z budget 9.721000 ns (124,17) -> (126,17)
+Info:                Sink tdm_bus[2]$tr_io.T
+Info: 1.0 ns logic, 6.6 ns routing
+
+Info: Max frequency for clock '$glbnet$clk_25mhz$TRELLIS_IO_IN': 156.13 MHz (PASS at 25.00 MHz)
+
+Info: Max delay <async>                                 -> <async>                                : 11.12 ns
+Info: Max delay <async>                                 -> posedge $glbnet$clk_25mhz$TRELLIS_IO_IN: 7.89 ns
+Info: Max delay posedge $glbnet$clk_25mhz$TRELLIS_IO_IN -> <async>                                : 7.55 ns
+
+Info: Slack histogram:
+Info:  legend: * represents 1 endpoint(s)
+Info:          + represents [1,1) endpoint(s)
+Info: [ 28881,  29371) |****** 
+Info: [ 29371,  29861) |** 
+Info: [ 29861,  30351) |** 
+Info: [ 30351,  30841) |** 
+Info: [ 30841,  31331) | 
+Info: [ 31331,  31821) |** 
+Info: [ 31821,  32311) |*** 
+Info: [ 32311,  32801) |******** 
+Info: [ 32801,  33291) |***************** 
+Info: [ 33291,  33781) |********************* 
+Info: [ 33781,  34271) |************************************ 
+Info: [ 34271,  34761) |********************************************* 
+Info: [ 34761,  35251) |*************************** 
+Info: [ 35251,  35741) |*********** 
+Info: [ 35741,  36231) |* 
+Info: [ 36231,  36721) |***** 
+Info: [ 36721,  37211) |********** 
+Info: [ 37211,  37701) |**** 
+Info: [ 37701,  38191) |***** 
+Info: [ 38191,  38681) |****** 
+
+Info: Program finished normally.
