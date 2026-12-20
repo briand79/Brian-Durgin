@@ -1,0 +1,31 @@
+SUPPLY (RECORD)
+total GW 54.03375
+core feed GW 34.7
+crystal feeds GW 19.33375
+per crystal GW 0.9666875
+residual GW -0.0
+waste allowance GW 5.403375
+radiator radiating m2 51060.6
+radiator panel two-face m2 25530.3
+SHIP ALLOCATIONS (PAPER)
+life_support_gw 0.01
+plasma_drive_gw 5.0
+propulsion_adjacent_gw 0.1
+controls_computing_gw 0.005
+ship_total_gw 5.115
+BALANCE
+supply_gw 54.03375
+engine_lines_gw 54.03375
+ship_allocations_gw 5.115
+demand_if_added_gw 59.14875
+oversubscription_gw 5.115
+ship_fraction_of_supply 0.094663
+engine_remainder_if_carveout_gw 48.91875
+thrust unit from ve N/MW 1.4451
+design point eta 1.0 thrust N 7200.0 dv/day 4.101 mdot kg/day 449.5 endurance yr 73.1
+design point eta 0.5 thrust N 3600.0 dv/day 2.05 mdot kg/day 224.7 endurance yr 146.2
+sensitivity GW 1.0 thrust N 1440.0 dv/day 0.82
+sensitivity GW 2.5 thrust N 3600.0 dv/day 2.05
+sensitivity GW 5.0 thrust N 7200.0 dv/day 4.101
+sensitivity GW 10.0 thrust N 14400.0 dv/day 8.202
+ship heat cases {'1.0': 0.115, '0.5': 2.615}

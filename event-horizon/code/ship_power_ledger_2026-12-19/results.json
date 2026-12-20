@@ -1,0 +1,116 @@
+{
+ "supply": {
+  "total_gw": 54.03375,
+  "core_feed_gw": 34.7,
+  "crystal_feeds_gw": 19.33375,
+  "per_crystal_gw": 0.9666874999999999,
+  "residual_gw": -3.552713678800501e-15
+ },
+ "waste_allowance_gw": 5.4033750000000005,
+ "radiator": {
+  "radiating_m2": 51060.59589100642,
+  "panel_two_face_m2": 25530.29794550321
+ },
+ "ship_allocations": {
+  "life_support_gw": 0.01,
+  "plasma_drive_gw": 5.0,
+  "propulsion_adjacent_gw": 0.1,
+  "controls_computing_gw": 0.005,
+  "ship_total_gw": 5.114999999999999
+ },
+ "balance": {
+  "supply_gw": 54.03375,
+  "engine_lines_gw": 54.03375,
+  "ship_allocations_gw": 5.114999999999999,
+  "demand_if_added_gw": 59.14875,
+  "oversubscription_gw": 5.115000000000002,
+  "ship_fraction_of_supply": 0.09466305781109029,
+  "engine_remainder_if_carveout_gw": 48.918749999999996
+ },
+ "thrust_unit_n_per_mw_from_ve": 1.4450867052023122,
+ "thrust_design_point": [
+  {
+   "drive_gw": 5.0,
+   "eta": 1.0,
+   "exhaust_mw": 5000.0,
+   "thrust_n": 7200.0,
+   "accel_mps2": 4.7463347748127836e-05,
+   "dv_per_day_mps": 4.1008332454382455,
+   "mdot_kg_day": 449.4797687861272,
+   "propellant_endurance_days": 26697.53086419753,
+   "propellant_endurance_years": 73.09385589102678
+  },
+  {
+   "drive_gw": 5.0,
+   "eta": 0.5,
+   "exhaust_mw": 2500.0,
+   "thrust_n": 3600.0,
+   "accel_mps2": 2.3731673874063918e-05,
+   "dv_per_day_mps": 2.0504166227191227,
+   "mdot_kg_day": 224.7398843930636,
+   "propellant_endurance_days": 53395.06172839506,
+   "propellant_endurance_years": 146.18771178205355
+  }
+ ],
+ "drive_sensitivity_eta1": [
+  {
+   "drive_gw": 1.0,
+   "eta": 1.0,
+   "exhaust_mw": 1000.0,
+   "thrust_n": 1440.0,
+   "accel_mps2": 9.492669549625566e-06,
+   "dv_per_day_mps": 0.8201666490876489,
+   "mdot_kg_day": 89.89595375722543,
+   "propellant_endurance_days": 133487.65432098767,
+   "propellant_endurance_years": 365.4692794551339
+  },
+  {
+   "drive_gw": 2.5,
+   "eta": 1.0,
+   "exhaust_mw": 2500.0,
+   "thrust_n": 3600.0,
+   "accel_mps2": 2.3731673874063918e-05,
+   "dv_per_day_mps": 2.0504166227191227,
+   "mdot_kg_day": 224.7398843930636,
+   "propellant_endurance_days": 53395.06172839506,
+   "propellant_endurance_years": 146.18771178205355
+  },
+  {
+   "drive_gw": 5.0,
+   "eta": 1.0,
+   "exhaust_mw": 5000.0,
+   "thrust_n": 7200.0,
+   "accel_mps2": 4.7463347748127836e-05,
+   "dv_per_day_mps": 4.1008332454382455,
+   "mdot_kg_day": 449.4797687861272,
+   "propellant_endurance_days": 26697.53086419753,
+   "propellant_endurance_years": 73.09385589102678
+  },
+  {
+   "drive_gw": 10.0,
+   "eta": 1.0,
+   "exhaust_mw": 10000.0,
+   "thrust_n": 14400.0,
+   "accel_mps2": 9.492669549625567e-05,
+   "dv_per_day_mps": 8.201666490876491,
+   "mdot_kg_day": 898.9595375722544,
+   "propellant_endurance_days": 13348.765432098766,
+   "propellant_endurance_years": 36.54692794551339
+  }
+ ],
+ "ship_heat": {
+  "cases_gw": {
+   "1.0": 0.11499999999999932,
+   "0.5": 2.6149999999999993
+  },
+  "allowance_gw": 5.4033750000000005
+ },
+ "bus_fault_crosscheck": {
+  "segments": 20,
+  "segment_event_mj": [
+   66.34557025,
+   69.6267155
+  ],
+  "fault_feed_mj_per_ms": 54.03375
+ }
+}

@@ -1,0 +1,17 @@
+PASS test_allocation_sum
+PASS test_balance_carveout_arithmetic
+PASS test_balance_does_not_close_as_addition
+PASS test_bus_fault_crosscheck_unchanged
+PASS test_life_support_basis
+PASS test_propellant_endurance
+PASS test_propulsion_adjacent_basis
+PASS test_radiator_areas_r3
+PASS test_ship_heat_inside_allowance
+PASS test_supply_split_record
+PASS test_supply_total_record
+PASS test_thrust_design_point_eta1
+PASS test_thrust_design_point_eta_half
+PASS test_thrust_scales_linearly
+PASS test_thrust_unit_consistency
+PASS test_waste_allowance_record
+16 of 16 PASS
