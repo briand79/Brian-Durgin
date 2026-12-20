@@ -1,0 +1,16 @@
+PASS test_atom_density_enrichment_ratio
+PASS test_atom_density_pb
+PASS test_boundary_inner_distance
+PASS test_boundary_outer_distance
+PASS test_effective_is_coverage_times_local
+PASS test_enrichment_ordering
+PASS test_li6_alpha_thermal
+PASS test_neutron_balance_small_run
+PASS test_no_cutoff_loss
+PASS test_pb_n2n_at_source_energy
+PASS test_pb_n2n_below_threshold
+PASS test_random_unit_vectors_norm
+PASS test_reproducibility
+PASS test_shell_volume
+PASS test_tbr_positive_and_multiplying
+TOTAL 15 PASS 15 FAIL 0

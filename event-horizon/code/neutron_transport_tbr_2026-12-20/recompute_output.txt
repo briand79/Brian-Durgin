@@ -1,0 +1,89 @@
+{
+  "method": "analog Monte Carlo, continuous energy, spherical PbLi shell",
+  "geometry": {
+    "r_inner_m": 5.0,
+    "r_outer_m": 5.8,
+    "thickness_m": 0.7999999999999998
+  },
+  "coverage_applied_after_transport": 0.9,
+  "breakeven_TBR": 1.024,
+  "cases": {
+    "0.3": {
+      "enrichment_Li6": 0.3,
+      "n_histories": 20000,
+      "seed": 20261220,
+      "TBR_local": 1.11575,
+      "TBR_local_stat_sigma": 0.005124344818656432,
+      "TBR_effective_coverage_0p90": 1.004175,
+      "TBR_effective_stat_sigma": 0.004611910336790789,
+      "t_from_Li6_per_source": 1.0843,
+      "t_from_Li7_per_source": 0.03145,
+      "pb_n2n_per_source": 0.739,
+      "parasitic_per_source": 0.195,
+      "leak_outer_per_source": 0.4597,
+      "cavity_crossings_per_source": 7.4926,
+      "cutoff_per_source": 0.0,
+      "atom_densities_cm3": {
+        "Pb": 2.7445499612297297e+22,
+        "Li6": 1.5334009410188067e+21,
+        "Li7": 3.5779355290438824e+21
+      }
+    },
+    "0.6": {
+      "enrichment_Li6": 0.6,
+      "n_histories": 20000,
+      "seed": 20262220,
+      "TBR_local": 1.33665,
+      "TBR_local_stat_sigma": 0.004856646808849836,
+      "TBR_effective_coverage_0p90": 1.202985,
+      "TBR_effective_stat_sigma": 0.004370982127964853,
+      "t_from_Li6_per_source": 1.31585,
+      "t_from_Li7_per_source": 0.0208,
+      "pb_n2n_per_source": 0.7413,
+      "parasitic_per_source": 0.1604,
+      "leak_outer_per_source": 0.26505,
+      "cavity_crossings_per_source": 6.0563,
+      "cutoff_per_source": 0.0,
+      "atom_densities_cm3": {
+        "Pb": 2.7445499612297297e+22,
+        "Li6": 3.210356548180939e+21,
+        "Li7": 2.140237698787293e+21
+      }
+    },
+    "0.9": {
+      "enrichment_Li6": 0.9,
+      "n_histories": 20000,
+      "seed": 20263220,
+      "TBR_local": 1.44455,
+      "TBR_local_stat_sigma": 0.004574091274838044,
+      "TBR_effective_coverage_0p90": 1.300095,
+      "TBR_effective_stat_sigma": 0.00411668214735424,
+      "t_from_Li6_per_source": 1.439,
+      "t_from_Li7_per_source": 0.00555,
+      "pb_n2n_per_source": 0.73845,
+      "parasitic_per_source": 0.1396,
+      "leak_outer_per_source": 0.15985,
+      "cavity_crossings_per_source": 5.21865,
+      "cutoff_per_source": 0.0,
+      "atom_densities_cm3": {
+        "Pb": 2.7445499612297297e+22,
+        "Li6": 5.05201584582427e+21,
+        "Li7": 5.613350939804744e+20
+      }
+    }
+  },
+  "systematic_design_point": {
+    "perturbed_low_effective": 1.24272,
+    "perturbed_high_effective": 1.3332600000000001,
+    "systematic_sigma_effective": 0.04527000000000003,
+    "note": "Half spread of the two perturbed runs is used as a one sigma systematic proxy in the report."
+  },
+  "design_point_summary": {
+    "TBR_effective": 1.300095,
+    "stat_sigma": 0.00411668214735424,
+    "systematic_sigma": 0.04527000000000003,
+    "total_sigma": 0.04545679236266399,
+    "clears_breakeven": true,
+    "clears_breakeven_central_only": true
+  }
+}

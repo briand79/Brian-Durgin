@@ -1,0 +1,1 @@
+TBR (transport, 2026-12-20): Monte Carlo neutron transport of the PbLi blanket of record gives TBR_effective = 1.300 ± 0.045 at 90% ⁶Li enrichment (local 1.445, coverage 0.90 applied), clearing breakeven 1.024 and superseding the 2026-12-19 paper estimate of 1.07; enrichment sweep 30% → 1.004, 60% → 1.203, 90% → 1.300.
