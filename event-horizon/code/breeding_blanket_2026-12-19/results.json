@@ -1,0 +1,339 @@
+{
+  "record": {
+    "fusion_GW": 34.7,
+    "neutron_GW_record": 27.799,
+    "T_burn_kg_day_record": 5.325,
+    "D_burn_kg_day_record": 3.556,
+    "ship_mass_t": 151696.0,
+    "bubble_radius_m": 23.0,
+    "attenuation_orders_at_100m": 12.89
+  },
+  "design_assumptions": {
+    "r_inner_m": 5.0,
+    "thickness_m": 0.8,
+    "coverage": 0.9,
+    "pb_mult_extra": 0.3,
+    "enrichment_Li6": 0.9,
+    "f_Li7": 0.08,
+    "p_Li6_capture": 0.85,
+    "extraction_loss_fraction": 0.01,
+    "startup_days_of_burn": 90.0
+  },
+  "burn_check": {
+    "reactions_per_s": 1.2305702550215254e+22,
+    "neutrons_per_s": 1.2305702550215254e+22,
+    "neutron_GW": 27.79943181818182,
+    "D_kg_day": 3.5559092283185647,
+    "T_kg_day": 5.324853776932205,
+    "He4_kg_day": 7.066620963883974
+  },
+  "prior_package_reproduction": {
+    "R5_t0p5": {
+      "r_inner_m": 5.0,
+      "thickness_m": 0.5,
+      "volume_m3": 173.31119472303692,
+      "PbLi_mass_t": 1646.4563498688508,
+      "structure_allowance_t": 246.9684524803276,
+      "blanket_system_mass_t": 1893.4248023491782,
+      "Li_inventory_t": 9.878738099213106,
+      "pct_ship_mass_PbLi": 1.0853656984158124,
+      "pct_ship_mass_system": 1.2481705531781842
+    },
+    "R23_t0p5": {
+      "r_inner_m": 23.0,
+      "thickness_m": 0.5,
+      "volume_m3": 3396.5852573061643,
+      "PbLi_mass_t": 32267.559944408564,
+      "structure_allowance_t": 4840.133991661284,
+      "blanket_system_mass_t": 37107.693936069845,
+      "Li_inventory_t": 193.6053596664514,
+      "pct_ship_mass_PbLi": 21.271200258680892,
+      "pct_ship_mass_system": 24.461880297483024
+    },
+    "R5_t0p2": {
+      "r_inner_m": 5.0,
+      "thickness_m": 0.2,
+      "volume_m3": 65.378637516306,
+      "PbLi_mass_t": 621.097056404907,
+      "structure_allowance_t": 93.16455846073605,
+      "blanket_system_mass_t": 714.261614865643,
+      "Li_inventory_t": 3.726582338429442,
+      "pct_ship_mass_PbLi": 0.4094353551872871,
+      "pct_ship_mass_system": 0.47085065846538005
+    },
+    "R5_t1p0": {
+      "r_inner_m": 5.0,
+      "thickness_m": 1.0,
+      "volume_m3": 381.17990863556156,
+      "PbLi_mass_t": 3621.209132037835,
+      "structure_allowance_t": 543.1813698056752,
+      "blanket_system_mass_t": 4164.39050184351,
+      "Li_inventory_t": 21.72725479222701,
+      "pct_ship_mass_PbLi": 2.38714872642511,
+      "pct_ship_mass_system": 2.745221035388876
+    }
+  },
+  "design_blanket": {
+    "r_inner_m": 5.0,
+    "thickness_m": 0.8,
+    "volume_m3": 293.6844588379834,
+    "PbLi_mass_t": 2790.0023589608422,
+    "structure_allowance_t": 418.5003538441263,
+    "blanket_system_mass_t": 3208.5027128049683,
+    "Li_inventory_t": 16.740014153765053,
+    "pct_ship_mass_PbLi": 1.8392062802979923,
+    "pct_ship_mass_system": 2.115087222342691
+  },
+  "thickness_sweep_R5": {
+    "0.5": {
+      "r_inner_m": 5.0,
+      "thickness_m": 0.5,
+      "volume_m3": 173.31119472303692,
+      "PbLi_mass_t": 1646.4563498688508,
+      "structure_allowance_t": 246.9684524803276,
+      "blanket_system_mass_t": 1893.4248023491782,
+      "Li_inventory_t": 9.878738099213106,
+      "pct_ship_mass_PbLi": 1.0853656984158124,
+      "pct_ship_mass_system": 1.2481705531781842
+    },
+    "0.8": {
+      "r_inner_m": 5.0,
+      "thickness_m": 0.8,
+      "volume_m3": 293.6844588379834,
+      "PbLi_mass_t": 2790.0023589608422,
+      "structure_allowance_t": 418.5003538441263,
+      "blanket_system_mass_t": 3208.5027128049683,
+      "Li_inventory_t": 16.740014153765053,
+      "pct_ship_mass_PbLi": 1.8392062802979923,
+      "pct_ship_mass_system": 2.115087222342691
+    },
+    "1.0": {
+      "r_inner_m": 5.0,
+      "thickness_m": 1.0,
+      "volume_m3": 381.17990863556156,
+      "PbLi_mass_t": 3621.209132037835,
+      "structure_allowance_t": 543.1813698056752,
+      "blanket_system_mass_t": 4164.39050184351,
+      "Li_inventory_t": 21.72725479222701,
+      "pct_ship_mass_PbLi": 2.38714872642511,
+      "pct_ship_mass_system": 2.745221035388876
+    }
+  },
+  "radius_sweep_t0p8": {
+    "3.0": {
+      "r_inner_m": 3.0,
+      "thickness_m": 0.8,
+      "volume_m3": 116.74996058780624,
+      "PbLi_mass_t": 1109.1246255841593,
+      "structure_allowance_t": 166.36869383762388,
+      "blanket_system_mass_t": 1275.493319421783,
+      "Li_inventory_t": 6.654747753504956,
+      "pct_ship_mass_PbLi": 0.7311495527793477,
+      "pct_ship_mass_system": 0.8408219856962497
+    },
+    "5.0": {
+      "r_inner_m": 5.0,
+      "thickness_m": 0.8,
+      "volume_m3": 293.6844588379834,
+      "PbLi_mass_t": 2790.0023589608422,
+      "structure_allowance_t": 418.5003538441263,
+      "blanket_system_mass_t": 3208.5027128049683,
+      "Li_inventory_t": 16.740014153765053,
+      "pct_ship_mass_PbLi": 1.8392062802979923,
+      "pct_ship_mass_system": 2.115087222342691
+    },
+    "10.0": {
+      "r_inner_m": 10.0,
+      "thickness_m": 0.8,
+      "volume_m3": 1087.879081665484,
+      "PbLi_mass_t": 10334.851275822097,
+      "structure_allowance_t": 1550.2276913733144,
+      "blanket_system_mass_t": 11885.07896719541,
+      "Li_inventory_t": 62.009107654932585,
+      "pct_ship_mass_PbLi": 6.812870000410094,
+      "pct_ship_mass_system": 7.834800500471608
+    }
+  },
+  "tbr_cases": {
+    "low": {
+      "TBR_local": 0.845,
+      "TBR_effective": 0.676
+    },
+    "design": {
+      "TBR_local": 1.185,
+      "TBR_effective": 1.0665
+    },
+    "high": {
+      "TBR_local": 1.408,
+      "TBR_effective": 1.3376
+    }
+  },
+  "tbr_by_enrichment": {
+    "0.30": {
+      "TBR_local": 1.0,
+      "TBR_effective": 0.9,
+      "enrichment_Li6": 0.3
+    },
+    "0.60": {
+      "TBR_local": 1.125,
+      "TBR_effective": 1.0125,
+      "enrichment_Li6": 0.6
+    },
+    "0.90": {
+      "TBR_local": 1.185,
+      "TBR_effective": 1.0665,
+      "enrichment_Li6": 0.9
+    }
+  },
+  "tbr_sensitivity": {
+    "coverage_low": 0.9480000000000001,
+    "coverage_high": 1.12575,
+    "pb_mult_extra_low": 0.9517499999999999,
+    "pb_mult_extra_high": 1.143,
+    "f_Li7_low": 1.0305,
+    "f_Li7_high": 1.1025,
+    "p_Li6_capture_low": 0.8909999999999999,
+    "p_Li6_capture_high": 1.1484000000000003
+  },
+  "neutron_budget_design": {
+    "gap_stream_per_source_n": 0.09999999999999998,
+    "entering_blanket_per_source_n": 0.9,
+    "created_by_Pb_n2n_per_source_n": 0.27,
+    "bred_via_Li7_per_source_n": 0.07200000000000001,
+    "bred_via_Li6_per_source_n": 0.9945,
+    "bred_total_per_source_n": 1.0665,
+    "neutrons_consumed_by_Li6_capture": 0.9945,
+    "escape_from_blanket_per_source_n": 0.17550000000000004,
+    "total_escaping_blanket_zone_per_source_n": 0.2755,
+    "balance_in": 1.17,
+    "balance_consumed_plus_escape": 1.1700000000000002,
+    "balance_residual": -2.220446049250313e-16
+  },
+  "shielding_interaction": {
+    "escaping_neutron_fraction_of_source": 0.2755,
+    "orders_reduction_neutron_count_basis": 0.5598783968121961,
+    "orders_required_at_100m_no_blanket_credit": 12.89,
+    "orders_remaining_if_count_credit_taken": 12.330121603187804,
+    "note": "Shield study takes no blanket credit; the 12.89 orders stands as the requirement and blanket attenuation is unclaimed margin."
+  },
+  "startup_inventory": {
+    "days_of_burn_assumed": 90.0,
+    "startup_tritium_kg": 479.23683992389846,
+    "startup_tritium_t": 0.4792368399238985
+  },
+  "breakeven_TBR": 1.0237270405656669,
+  "economics_by_TBR": {
+    "0.9000": {
+      "TBR_effective": 0.9,
+      "bred_kg_day": 4.792368399238985,
+      "burn_kg_day": 5.324853776932205,
+      "extraction_loss_kg_day": 0.047923683992389846,
+      "decay_loss_kg_day_at_startup_inventory": 0.07183105358647694,
+      "net_surplus_kg_day": -0.6522401152720869,
+      "doubling_time_days": null,
+      "doubling_time_years": null,
+      "inventory_endurance_days": 734.7552361510012,
+      "inventory_endurance_years": 2.0130280442493182
+    },
+    "1.0000": {
+      "TBR_effective": 1.0,
+      "bred_kg_day": 5.324853776932205,
+      "burn_kg_day": 5.324853776932205,
+      "extraction_loss_kg_day": 0.05324853776932205,
+      "decay_loss_kg_day_at_startup_inventory": 0.07183105358647694,
+      "net_surplus_kg_day": -0.125079591355799,
+      "doubling_time_days": null,
+      "doubling_time_years": null,
+      "inventory_endurance_days": 3831.455113733707,
+      "inventory_endurance_years": 10.497137297900567
+    },
+    "1.0237": {
+      "TBR_effective": 1.0237270405656669,
+      "bred_kg_day": 5.4511967985037195,
+      "burn_kg_day": 5.324853776932205,
+      "extraction_loss_kg_day": 0.0545119679850372,
+      "decay_loss_kg_day_at_startup_inventory": 0.07183105358647694,
+      "net_surplus_kg_day": 5.273559366969494e-16,
+      "doubling_time_days": 9.087540436646245e+17,
+      "doubling_time_years": 2489737105930478.0
+    },
+    "1.0500": {
+      "TBR_effective": 1.05,
+      "bred_kg_day": 5.591096465778815,
+      "burn_kg_day": 5.324853776932205,
+      "extraction_loss_kg_day": 0.05591096465778815,
+      "decay_loss_kg_day_at_startup_inventory": 0.07183105358647694,
+      "net_surplus_kg_day": 0.13850067060234494,
+      "doubling_time_days": 3460.1770362531697,
+      "doubling_time_years": 9.479937085625123
+    },
+    "1.0665": {
+      "TBR_effective": 1.0665,
+      "bred_kg_day": 5.678956553098197,
+      "burn_kg_day": 5.324853776932205,
+      "extraction_loss_kg_day": 0.05678956553098197,
+      "decay_loss_kg_day_at_startup_inventory": 0.07183105358647694,
+      "net_surplus_kg_day": 0.22548215704853314,
+      "doubling_time_days": 2125.386976055701,
+      "doubling_time_years": 5.8229780165909615
+    },
+    "1.1500": {
+      "TBR_effective": 1.15,
+      "bred_kg_day": 6.123581843472035,
+      "burn_kg_day": 5.324853776932205,
+      "extraction_loss_kg_day": 0.061235818434720354,
+      "decay_loss_kg_day_at_startup_inventory": 0.07183105358647694,
+      "net_surplus_kg_day": 0.6656611945186329,
+      "doubling_time_days": 719.9410809435187,
+      "doubling_time_years": 1.9724413176534759
+    }
+  },
+  "economics_cases": {
+    "low": {
+      "TBR_effective": 0.676,
+      "bred_kg_day": 3.5996011532061707,
+      "burn_kg_day": 5.324853776932205,
+      "extraction_loss_kg_day": 0.03599601153206171,
+      "decay_loss_kg_day_at_startup_inventory": 0.07183105358647694,
+      "net_surplus_kg_day": -1.8330796888445728,
+      "doubling_time_days": null,
+      "doubling_time_years": null,
+      "inventory_endurance_days": 261.43808304699024,
+      "inventory_endurance_years": 0.7162687206766856
+    },
+    "design": {
+      "TBR_effective": 1.0665,
+      "bred_kg_day": 5.678956553098197,
+      "burn_kg_day": 5.324853776932205,
+      "extraction_loss_kg_day": 0.05678956553098197,
+      "decay_loss_kg_day_at_startup_inventory": 0.07183105358647694,
+      "net_surplus_kg_day": 0.22548215704853314,
+      "doubling_time_days": 2125.386976055701,
+      "doubling_time_years": 5.8229780165909615
+    },
+    "high": {
+      "TBR_effective": 1.3376,
+      "bred_kg_day": 7.122524412024517,
+      "burn_kg_day": 5.324853776932205,
+      "extraction_loss_kg_day": 0.07122524412024517,
+      "decay_loss_kg_day_at_startup_inventory": 0.07183105358647694,
+      "net_surplus_kg_day": 1.65461433738559,
+      "doubling_time_days": 289.63658122359027,
+      "doubling_time_years": 0.7935248800646308
+    }
+  },
+  "Li6_endurance_design": {
+    "Li6_inventory_kg": 15066.012738388548,
+    "Li6_consumption_kg_day": 10.561328352639109,
+    "Li6_share_of_breeding": 0.9324894514767933,
+    "endurance_days_upper_bound": 1426.5263076139272,
+    "endurance_years_upper_bound": 3.908291253736787
+  },
+  "ship_mass_beside": {
+    "ship_record_total_t_UNCHANGED": 151696.0,
+    "blanket_system_mass_t": 3208.5027128049683,
+    "beside_total_if_added_t": 154904.50271280497,
+    "pct_increase_if_added": 2.115087222342691
+  },
+  "decay_fraction_per_year": 0.05470851231559637
+}
