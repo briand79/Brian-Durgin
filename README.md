@@ -18,7 +18,7 @@ Each system is split the same way: cheat sheets in `cheat-sheets/`, code in `cod
 - `q9/cheat-sheets/` — Quantum Nine Prime cheat sheets and master formulas.
 - `q9/code/` — Quantum Nine Prime simulation code, tests, and RTL bridge (`rtl/`, `tb/`). Simulation/advisory only, no physical chip yet.
 - `event-horizon/cheat-sheets/` — Event Horizon engine/ship cheat sheets, papers, the complete Event Horizon file, and the 2026-12-19 advanced runover test and fixes report.
-- `event-horizon/code/` — Event Horizon simulation code and tests. `verified-fixes-2026-12-19/` holds the verified `build.py` negative-test fix plus the 18 advanced-runover fixed files, `run_advanced_test.py`, and before/after JSON logs. Paper/simulation only. Quantum Nine stays in `q9/`.
+- `event-horizon/code/` — Event Horizon simulation code and tests. `verified-fixes-2026-12-19/` holds the verified `build.py` negative-test fix plus the 18 advanced-runover fixed files, `run_advanced_test.py`, and before/after JSON logs. `verified-fixes-2026-12-19/q9-cleanup-2026-12-20/` holds the cleaned startup/shutdown files with legacy `q9_*` helpers stripped. Paper/simulation only. Quantum Nine stays in `q9/`.
 - `bitcoin/cheat-sheets/` — Bitcoin project brief.
 - `bitcoin/code/` — Bitcoin lattice / Q9 simulation code and tests. Simulation only, no funds, no Mainnet.
 - `reports/2026-12-19/` — verified 2026-12-19 test and fix reports:
@@ -37,7 +37,9 @@ Each system is split the same way: cheat sheets in `cheat-sheets/`, code in `cod
 - Galactus-255 Adapter Card Rev 2 routed PCB and fab package: `lattice/hardware/galactus-255-adapter-rev2-routed-2026-12-19/`. 4-layer 150×112 mm board, 212/212 nets connected, 0 DRC errors, 0 unconnected items. Gerbers, BOM, CPL, DRC JSON, and top/bottom renders included. Pre-fab bench checks still pending before board ordering.
 - Whole-system overview and 8K narration script: `plane-omega-prime/cheat-sheets/`.
 - Google Drive cleanup log: `reports/2026-12-19/drive-cleanup/`.
-- Event Horizon advanced runover test and fixes: **73/73 PASS**, 0 regressions, 18 fixed files. Report: `event-horizon/cheat-sheets/EVENT_HORIZON_ADVANCED_TEST_AND_FIXES_2026-12-19.md`. Code, runner, and before/after logs: `event-horizon/code/verified-fixes-2026-12-19/`. Event Horizon stays separate from Quantum Nine. Open physical items remain pending: waste-heat 1% vs 10% ruling, GATE_05 strut weld knockdown, GATE_07 negative-energy source, and GATE_08 fabrication sign-off.
+- Event Horizon advanced runover test and fixes: **73/73 PASS**, 0 regressions, 18 fixed files. Report: `event-horizon/cheat-sheets/EVENT_HORIZON_ADVANCED_TEST_AND_FIXES_2026-12-19.md`. Code, runner, and before/after logs: `event-horizon/code/verified-fixes-2026-12-19/`. Event Horizon stays separate from Quantum Nine.
+- Event Horizon Quantum 9 helper cleanup (2026-12-20): legacy `q9_*` helpers stripped from `startup_shutdown_sim.py` / `.c` (0 Q9 references, 39/39 unit tests + 73/73 advanced suite PASS). Package: `event-horizon/code/verified-fixes-2026-12-19/q9-cleanup-2026-12-20/`. Baseline files unchanged.
+- Closed space-facing rulings from Brian's Dec 19 Muse packages: 10% waste-heat radiator capacity (51,060 m² two-sided radiating area), 20 crystals / 40 bays at 54.033 GW, GATE_05 locked at 1.489× (above 1.39× floor). Only GATE_07 (negative-energy source) and GATE_08 (6 TBD BOM masses & fab sign-off) remain open.
 
 Omega-clean code files keep 0 comments, 0 docstrings, and 0 `$` characters.
 

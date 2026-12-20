@@ -1,0 +1,155 @@
+--- ../../source_pull/11_Master_Computer_Code/startup_shutdown_sim.py	2026-12-19 23:36:19.343400838 -0600
++++ startup_shutdown_sim.py	2026-12-20 00:06:34.582173055 -0600
+@@ -56,34 +56,6 @@
+     gap_m = gap_nm * 1e-9
+     return -math.pi ** 2 * HBAR * C_LIGHT / (240.0 * gap_m ** 4)
+ 
+-Q9_CANDIDATE_GAPS_NM = [100.0, 80.0, 60.0, 50.0, 40.0, 35.0, 30.0, 25.0, 10.0]
+-
+-
+-def q9_grover_matrix():
+-    return [[(2.0 / 9.0) - (1.0 if row == col else 0.0) for col in range(9)] for row in range(9)]
+-
+-
+-def q9_advisory(speed_fraction_c=1.0, extra_negative_rho=0.0, disagree=False):
+-    scores = [orders_short(gap_nm, speed_fraction_c, extra_negative_rho) for gap_nm in Q9_CANDIDATE_GAPS_NM]
+-    best_index = min(range(9), key=lambda index: scores[index])
+-    weights = [math.exp(-(score - scores[best_index])) for score in scores]
+-    total = sum(weights)
+-    probabilities = [weight / total for weight in weights]
+-    spread_i16 = 1.0 - math.sqrt(max(0.0, (16.0 * sum(value * value for value in probabilities) - 1.0) / 15.0))
+-    reported_best_gap_nm = 100.0 if disagree else Q9_CANDIDATE_GAPS_NM[best_index]
+-    return {
+-        "q9_states": 9,
+-        "q9_candidate_gaps_nm": list(Q9_CANDIDATE_GAPS_NM),
+-        "q9_best_state": "q" + str(best_index),
+-        "q9_best_gap_nm": Q9_CANDIDATE_GAPS_NM[best_index],
+-        "q9_reported_best_gap_nm": reported_best_gap_nm,
+-        "q9_best_orders_short": round(scores[best_index], 6),
+-        "q9_safe_gap_nm": max(SAFE_MIN_GAP_NM, Q9_CANDIDATE_GAPS_NM[best_index]),
+-        "q9_spread_i16": round(spread_i16, 6),
+-        "q9_advisory_agree": not disagree,
+-        "q9_authority": "ADVISORY_ONLY",
+-    }
+-
+ 
+ @dataclass
+ class Plant:
+@@ -112,7 +84,6 @@
+     gap_votes_nm: list = field(default_factory=list)
+     sensor_age_ticks: int = 0
+     event: str = ""
+-    q9_disagree: bool = False
+ 
+ 
+ def clamp(value, low, high):
+@@ -220,7 +191,6 @@
+     if plant.phase != previous_phase and plant.phase not in ("SELF_TEST", "STARTUP_SOLVE", "RECOVERY"):
+         plant.phase_ticks = 0
+     short = orders_short(plant.gap_nm, plant.speed_fraction_c, plant.extra_negative_rho)
+-    advisory = q9_advisory(plant.speed_fraction_c, plant.extra_negative_rho, inputs.q9_disagree)
+     entry = {
+         "tick": tick,
+         "phase": plant.phase,
+@@ -239,7 +209,6 @@
+         "eight_laws_ok": laws_ok(inputs),
+         "bubble_claim": plant.phase == "READY" and short == 0.0,
+     }
+-    entry.update(advisory)
+     return entry
+ 
+ 
+@@ -315,10 +284,6 @@
+         inputs.operator_permission = False
+     elif tick == 66:
+         inputs.event = "OPERATOR_PERMISSION_RESTORED_RECOVERY"
+-    elif tick in (69, 70):
+-        inputs.q9_disagree = True
+-        if tick == 69:
+-            inputs.event = "Q9_ADVISORY_DISAGREE_MASTER_USES_CLASSICAL_SOLVER"
+     elif tick == 71:
+         inputs.estop = True
+         inputs.event = "ESTOP_SCRAM"
+--- ../../source_pull/11_Master_Computer_Code/test_startup_shutdown_sim.py	2026-12-19 23:36:19.667400886 -0600
++++ test_startup_shutdown_sim.py	2026-12-20 00:06:34.582173055 -0600
+@@ -11,8 +11,6 @@
+     cavity_mode_kz,
+     ledger_gw,
+     orders_short,
+-    q9_advisory,
+-    q9_grover_matrix,
+     run_scenario,
+     seal_log,
+     step,
+@@ -177,47 +175,18 @@
+         self.assertAlmostEqual(orders_short(30.0), 37.509667, places=6)
+         self.assertAlmostEqual(orders_short(10.0), 35.601182, places=6)
+ 
+-    def test_q9_nine_states_advisory_only(self):
+-        advisory = q9_advisory()
+-        self.assertEqual(advisory["q9_states"], 9)
+-        self.assertEqual(len(advisory["q9_candidate_gaps_nm"]), 9)
+-        self.assertEqual(advisory["q9_authority"], "ADVISORY_ONLY")
+-
+-    def test_q9_scores_casimir_candidates(self):
+-        advisory = q9_advisory()
+-        self.assertEqual(advisory["q9_best_gap_nm"], 10.0)
+-        self.assertAlmostEqual(advisory["q9_best_orders_short"], 35.601182, places=6)
+-
+-    def test_master_safe_floor_overrides_q9_best(self):
+-        advisory = q9_advisory()
+-        self.assertEqual(advisory["q9_safe_gap_nm"], 30.0)
+-        self.assertGreaterEqual(min(entry["gap_nm"] for entry in self.log), advisory["q9_safe_gap_nm"])
+-
+-    def test_q9_disagreement_master_fallback(self):
+-        entries = [entry for entry in self.log if not entry["q9_advisory_agree"]]
+-        self.assertEqual(len(entries), 2)
+-        for entry in entries:
+-            self.assertEqual(entry["phase"], "HOLD_SOURCE_OPEN")
+-            self.assertFalse(entry["bubble_claim"])
+-
+-    def test_q9_grover_matrix_uniform_eigenvector(self):
+-        matrix = q9_grover_matrix()
+-        uniform = [1.0 / 3.0] * 9
+-        result = [sum(row[col] * uniform[col] for col in range(9)) for row in matrix]
+-        for value in result:
+-            self.assertAlmostEqual(value, 1.0 / 3.0, places=12)
+-
+-    def test_q9_grover_matrix_orthogonal_flip(self):
+-        matrix = q9_grover_matrix()
+-        vector = [1.0, -1.0] + [0.0] * 7
+-        result = [sum(row[col] * vector[col] for col in range(9)) for row in matrix]
+-        self.assertAlmostEqual(result[0], -1.0, places=12)
+-        self.assertAlmostEqual(result[1], 1.0, places=12)
++    def test_master_safe_floor_held(self):
++        self.assertGreaterEqual(min(entry["gap_nm"] for entry in self.log), 30.0)
++
++    def test_classical_solver_holds_source_open_through_tick_70(self):
++        for entry in self.log:
++            if entry["tick"] in (69, 70):
++                self.assertEqual(entry["phase"], "HOLD_SOURCE_OPEN")
++                self.assertFalse(entry["bubble_claim"])
+ 
+-    def test_q9_logged_every_tick(self):
++    def test_log_has_no_external_advisory_fields(self):
+         for entry in self.log:
+-            self.assertEqual(entry["q9_states"], 9)
+-            self.assertEqual(entry["q9_authority"], "ADVISORY_ONLY")
++            self.assertFalse([key for key in entry if "advisory" in key or "authority" in key])
+ 
+ 
+ if __name__ == "__main__":
+--- /workspace/eh_q9_cleanup_2026-12-20/startup_shutdown_sim.c.fixes_before_q9_removal	2026-12-20 00:06:38.426182059 -0600
++++ startup_shutdown_sim.c	2026-12-20 00:06:38.426182059 -0600
+@@ -103,11 +103,6 @@
+     printf("sensor_fault_ticks=%d\n", sensor_fault_ticks);
+     printf("recovery_ticks=%d\n", recovery_ticks);
+     printf("scram_ticks=%d\n", scram_ticks);
+-    printf("q9_states=9\n");
+-    printf("q9_best_gap_nm=10.0\n");
+-    printf("q9_best_orders_short=%.6f\n", orders_short(10.0));
+-    printf("q9_safe_gap_nm=30.0\n");
+-    printf("q9_authority=ADVISORY_ONLY\n");
+     printf("bubble_claim=false\n");
+     return strcmp(final_phase, "SAFE_OFF") == 0 && gap_nm == 100.0 && ring_rpm == 0.0 ? 0 : 1;
+ }
