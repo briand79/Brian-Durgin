@@ -1,0 +1,41 @@
+/workspace/event_horizon_gate07_2026-12-20/test_eh_gate07.py:151: SyntaxWarning: invalid escape sequence '\s'
+  pat = re.compile("q" + "9|quantum[\s_-]*" + "9", re.IGNORECASE)
+/workspace/event_horizon_gate07_2026-12-20/test_eh_gate07.py:156: SyntaxWarning: invalid escape sequence '\s'
+  pat = re.compile("si" + "x[\s_-]*ring|" + "6[\s_-]*ring", re.IGNORECASE)
+/workspace/event_horizon_gate07_2026-12-20/test_eh_gate07.py:156: SyntaxWarning: invalid escape sequence '\s'
+  pat = re.compile("si" + "x[\s_-]*ring|" + "6[\s_-]*ring", re.IGNORECASE)
+test_baseline_rows_span_100_to_1_nm (__main__.TestBaseline.test_baseline_rows_span_100_to_1_nm) ... ok
+test_casimir_formula_100nm (__main__.TestBaseline.test_casimir_formula_100nm) ... ok
+test_casimir_formula_30nm (__main__.TestBaseline.test_casimir_formula_30nm) ... ok
+test_casimir_inverse_fourth_power (__main__.TestBaseline.test_casimir_inverse_fourth_power) ... ok
+test_gap_needed_for_need (__main__.TestBaseline.test_gap_needed_for_need) ... ok
+test_plasma_model_factor_bounds (__main__.TestBaseline.test_plasma_model_factor_bounds) ... ok
+test_pressure_relation (__main__.TestBaseline.test_pressure_relation) ... ok
+test_results_file_baseline (__main__.TestBaseline.test_results_file_baseline) ... ok
+test_credit_exact (__main__.TestHonestyAndStatus.test_credit_exact) ... ok
+test_decision_matrix_two_paths (__main__.TestHonestyAndStatus.test_decision_matrix_two_paths) ... ok
+test_gate_status_open (__main__.TestHonestyAndStatus.test_gate_status_open) ... ok
+test_lab_plan_three_experiments (__main__.TestHonestyAndStatus.test_lab_plan_three_experiments) ... ok
+test_two_ring_core_values (__main__.TestHonestyAndStatus.test_two_ring_core_values) ... ok
+test_bobrick_martire_paper_scale_check (__main__.TestMetricSide.test_bobrick_martire_paper_scale_check) ... ok
+test_bobrick_martire_zero_exotic (__main__.TestMetricSide.test_bobrick_martire_zero_exotic) ... ok
+test_lentz_contested (__main__.TestMetricSide.test_lentz_contested) ... ok
+test_peak_density_scales_with_sigma_squared (__main__.TestMetricSide.test_peak_density_scales_with_sigma_squared) ... ok
+test_sigma_matches_record_need (__main__.TestMetricSide.test_sigma_matches_record_need) ... ok
+test_speed_to_reach_casimir (__main__.TestMetricSide.test_speed_to_reach_casimir) ... ok
+test_van_den_broeck_rows_present (__main__.TestMetricSide.test_van_den_broeck_rows_present) ... ok
+test_wall_widening_does_not_close_gap (__main__.TestMetricSide.test_wall_widening_does_not_close_gap) ... ok
+test_report_exists_and_honest (__main__.TestPackageSeparation.test_report_exists_and_honest) ... ok
+test_results_deterministic (__main__.TestPackageSeparation.test_results_deterministic) ... ok
+test_zero_excluded_project_references (__main__.TestPackageSeparation.test_zero_excluded_project_references) ... ok
+test_zero_multi_ring_study_references (__main__.TestPackageSeparation.test_zero_multi_ring_study_references) ... ok
+test_best_gap_is_30nm_ideal (__main__.TestSourceSide.test_best_gap_is_30nm_ideal) ... ok
+test_every_source_entry_far_from_need (__main__.TestSourceSide.test_every_source_entry_far_from_need) ... ok
+test_ford_roman_em_twice_scalar (__main__.TestSourceSide.test_ford_roman_em_twice_scalar) ... ok
+test_ford_roman_scalar_bound_scaling (__main__.TestSourceSide.test_ford_roman_scalar_bound_scaling) ... ok
+test_qi_duration_at_need (__main__.TestSourceSide.test_qi_duration_at_need) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 5.318s
+
+OK

@@ -1,0 +1,619 @@
+{
+  "title": "Event Horizon GATE_07 Negative-Energy Wall Engineering & Experimental Research Package",
+  "date": "2026-12-20",
+  "credit": "Design by Brian Joseph Durgin. Code by Moradib, built with help from @grok.",
+  "scope": "Paper/analytical research and lab planning only. No physical exotic source is built or claimed.",
+  "gate": {
+    "id": "GATE_07_NEGATIVE_ENERGY_WALL",
+    "status": "OPEN_PHYSICAL_SOURCE_REQUIRED",
+    "substatus": "HOLD_SOURCE_OPEN",
+    "physical_source_built": false,
+    "gap_closed": false
+  },
+  "two_ring_core": {
+    "gold_x_diameter_m": 42.86,
+    "gold_y_diameter_m": 36.61,
+    "phase_offset_deg": 15.0,
+    "brass_spine_diameter_m": 29.91,
+    "brass_spine_bays": 40,
+    "copper_z_diameter_m": 25.0,
+    "copper_z_cladding": "silver-clad",
+    "crystals": 20,
+    "bays": 40,
+    "ledger_gw": 54.03375,
+    "engine_bubble_m": 46.0,
+    "cone_deg": 57.9
+  },
+  "existing_source_audit": [
+    {
+      "file": "10_Casimir_Negative/verify_002_casimir_squeezed_vacuum.py",
+      "result": "rho(100 nm) = -4.33375 J/m3, 39.6012 orders short",
+      "exit": 0
+    },
+    {
+      "file": "10_Casimir_Negative/verify_002_exotic_term_hunt.py",
+      "result": "18/18 PASS; 37.51 orders at 30 nm; gap needed 1.26e-17 m; QI duration at need 3.83e-26 s",
+      "exit": 0
+    },
+    {
+      "file": "10_Casimir_Negative/verify_002_negative_energy_survey.py",
+      "result": "14/14 PASS; 1 nm ideal 31.6 short; QI 1 fs 41.7 short; QI 1 s 101.7 short",
+      "exit": 0
+    },
+    {
+      "file": "09_Tests_Verification/verify_002_casimir_engine_core_room.py",
+      "result": "12/12 PASS; historical 16-crystal ledger line 34.7+15.467=50.167 GW",
+      "exit": 0
+    },
+    {
+      "file": "09_Tests_Verification/verify_002_casimir_plates_nitrogen.py",
+      "result": "16/16 PASS on a copy (script writes its own result files); shell R=25 m total -0.126 J at 30 nm; pressure 1605 Pa",
+      "exit": 0
+    },
+    {
+      "file": "09_Tests_Verification/verify_002_measured_exotic_source_outside_planet.py",
+      "result": "14/14 PASS; every listed off-planet measured density positive and far below need",
+      "exit": 0
+    },
+    {
+      "file": "09_Tests_Verification/verify_002_vacuum.py",
+      "result": "ALL PASS when run with mpmath (module absent from system python; run via uv --with mpmath)",
+      "exit": 0
+    },
+    {
+      "file": "negzero_search/TESLA_RINGS_NEGATIVE_ENERGY_CHECK.py",
+      "result": "5/5 PASS; uses requirement 1.656e40 so 30 nm shortfall prints 37.49; classical EM densities positive",
+      "exit": 0
+    },
+    {
+      "file": "12_Formulas_Studies/verify_002_smaller_engine_scaling.py",
+      "result": "10/10 PASS; speed match Casimir 1.58e-20 c; wall factor 6.32e19",
+      "exit": 0
+    },
+    {
+      "file": "event_horizon_gate08_2026-12-20/gate08_results_2026-12-20.json",
+      "result": "GATE_07_NEGATIVE_ENERGY_WALL = OPEN_PHYSICAL_SOURCE_REQUIRED; HOLD_SOURCE_OPEN; 37.51 orders short at 30 nm (-535.03 J/m3 vs 1.73e40 J/m3)",
+      "exit": null
+    }
+  ],
+  "baseline": {
+    "formula": "rho_C(a) = -pi^2 hbar c / (720 a^4); pressure P(a) = -pi^2 hbar c / (240 a^4)",
+    "record_need_j_m3": 1.73e+40,
+    "record_need_basis": "rho_gap = 1.73e40 (v/c)^2 - pi^2 hbar c/(720 d^4) - rho_exotic, recorded Event Horizon balance at v = c",
+    "rows": [
+      {
+        "gap_nm": 100.0,
+        "ideal_rho_j_m3": -4.333752574825843,
+        "ideal_pressure_pa": -13.00125772447753,
+        "ideal_energy_per_area_j_m2": -4.3337525748258435e-07,
+        "orders_short_ideal": 39.60118199043554,
+        "plasma_model_factor_au": 0.8201748576557296,
+        "plasma_model_rho_au_j_m3": -3.5544349011729377,
+        "orders_short_plasma_model_au": 39.68727553851594,
+        "regime": "finite_conductivity_correction_required"
+      },
+      {
+        "gap_nm": 50.0,
+        "ideal_rho_j_m3": -69.3400411972135,
+        "ideal_pressure_pa": -208.02012359164047,
+        "ideal_energy_per_area_j_m2": -3.467002059860675e-06,
+        "orders_short_ideal": 38.39706200777962,
+        "plasma_model_factor_au": 0.6951664515523643,
+        "plasma_model_rho_au_j_m3": -48.20287038956166,
+        "orders_short_plasma_model_au": 38.55497320270674,
+        "regime": "finite_conductivity_correction_required"
+      },
+      {
+        "gap_nm": 30.0,
+        "ideal_rho_j_m3": -535.0311820772646,
+        "ideal_pressure_pa": -1605.0935462317937,
+        "ideal_energy_per_area_j_m2": -1.6050935462317936e-05,
+        "orders_short_ideal": 37.50966700931419,
+        "plasma_model_factor_au": 0.5777539309513784,
+        "plasma_model_rho_au_j_m3": -309.1163686267023,
+        "orders_short_plasma_model_au": 37.747924100278254,
+        "regime": "finite_conductivity_correction_required"
+      },
+      {
+        "gap_nm": 20.0,
+        "ideal_rho_j_m3": -2708.5953592661526,
+        "ideal_pressure_pa": -8125.786077798458,
+        "ideal_energy_per_area_j_m2": -5.417190718532305e-05,
+        "orders_short_ideal": 36.80530197309147,
+        "plasma_model_factor_au": 0.47703983367660174,
+        "plasma_model_rho_au_j_m3": -1292.1078796815407,
+        "orders_short_plasma_model_au": 37.12674732817368,
+        "regime": "below_record_30nm_safe_floor_ideal_formula_unreliable"
+      },
+      {
+        "gap_nm": 10.0,
+        "ideal_rho_j_m3": -43337.52574825844,
+        "ideal_pressure_pa": -130012.57724477533,
+        "ideal_energy_per_area_j_m2": -0.0004333752574825844,
+        "orders_short_ideal": 35.60118199043554,
+        "plasma_model_factor_au": 0.31323198349188014,
+        "plasma_model_rho_au_j_m3": -13574.699149757418,
+        "orders_short_plasma_model_au": 36.10531588984383,
+        "regime": "below_record_30nm_safe_floor_ideal_formula_unreliable"
+      },
+      {
+        "gap_nm": 5.0,
+        "ideal_rho_j_m3": -693400.4119721351,
+        "ideal_pressure_pa": -2080201.2359164052,
+        "ideal_energy_per_area_j_m2": -0.0034670020598606753,
+        "orders_short_ideal": 34.39706200777962,
+        "plasma_model_factor_au": 0.18569950368179292,
+        "plasma_model_rho_au_j_m3": -128764.11235597622,
+        "orders_short_plasma_model_au": 35.128251264775145,
+        "regime": "near_atomic_scale_continuum_model_breaks_down"
+      },
+      {
+        "gap_nm": 2.0,
+        "ideal_rho_j_m3": -27085953.592661522,
+        "ideal_pressure_pa": -81257860.77798456,
+        "ideal_energy_per_area_j_m2": -0.05417190718532305,
+        "orders_short_ideal": 32.80530197309147,
+        "plasma_model_factor_au": 0.08359379749627828,
+        "plasma_model_rho_au_j_m3": -2264217.7196185384,
+        "orders_short_plasma_model_au": 33.88312791829685,
+        "regime": "near_atomic_scale_continuum_model_breaks_down"
+      },
+      {
+        "gap_nm": 1.0,
+        "ideal_rho_j_m3": -433375257.48258436,
+        "ideal_pressure_pa": -1300125772.447753,
+        "ideal_energy_per_area_j_m2": -0.4333752574825844,
+        "orders_short_ideal": 31.60118199043554,
+        "plasma_model_factor_au": 0.04362008293808782,
+        "plasma_model_rho_au_j_m3": -18903864.674705494,
+        "orders_short_plasma_model_au": 32.96149550343588,
+        "regime": "near_atomic_scale_continuum_model_breaks_down"
+      }
+    ],
+    "rho_30nm_j_m3": -535.0311820772649,
+    "orders_short_30nm": 37.50966700931419,
+    "rho_100nm_j_m3": -4.333752574825845,
+    "orders_short_100nm": 39.60118199043554,
+    "gap_needed_for_need_m": 1.2580691197297506e-17,
+    "mass_equivalent_need_kg_m3": 1.92488459697276e+23,
+    "au_plasma_wavelength_nm": 137.76022048133365,
+    "ag_plasma_wavelength_nm": 137.76022048133365,
+    "real_gold_record_factor_100nm": 0.44,
+    "real_gold_record_note": "Holes audit 2026-12-19: real gold about 0.44x ideal at 100 nm, which makes the shortfall larger, not smaller.",
+    "floor_note": "Record safe floor 30 nm. Below about the plasma wavelength (~138 nm for Au/Ag) finite conductivity lowers the magnitude; below ~10 nm roughness, patch potentials and nonlocal response dominate; at ~1 nm the gap is a few atomic spacings (Au lattice constant 0.408 nm) and the continuum ideal formula is not physical.",
+    "confirmed_against_gate08": true
+  },
+  "source_side": {
+    "entries": [
+      {
+        "mechanism": "Static Casimir Au/Au ideal, 30 nm (record safe floor)",
+        "magnitude_j_m3": 535.0311820772649,
+        "sign": "negative",
+        "orders_short_of_need": 37.50966700931419,
+        "basis": "ideal conductor formula",
+        "status": "MODEL_IDEAL"
+      },
+      {
+        "mechanism": "Static Casimir Au/Au real gold, 100 nm (record factor 0.44)",
+        "magnitude_j_m3": 1.906851132923372,
+        "sign": "negative",
+        "orders_short_of_need": 39.95772931394935,
+        "basis": "holes audit record factor 0.44 x ideal",
+        "status": "RECORD_ESTIMATE"
+      },
+      {
+        "mechanism": "Static Casimir Au/Au, 30 nm, plasma-model finite conductivity",
+        "magnitude_j_m3": 309.11636862670247,
+        "sign": "negative",
+        "orders_short_of_need": 37.747924100278254,
+        "basis": "illustrative interpolation factor x/(1+x), x = 2 pi a / lambda_p; not a Lifshitz computation",
+        "status": "ILLUSTRATIVE_MODEL"
+      },
+      {
+        "mechanism": "Static Casimir Nb/Nb superconducting, 30 nm, plasma-model",
+        "magnitude_j_m3": 321.455771904868,
+        "sign": "negative",
+        "orders_short_of_need": 37.73092487497893,
+        "basis": "Nb plasma energy ~9.9 eV; superconductivity removes dissipation but not the plasma cutoff",
+        "status": "ILLUSTRATIVE_MODEL"
+      },
+      {
+        "mechanism": "Static Casimir ideal formula extrapolated to 1 nm (not physical)",
+        "magnitude_j_m3": 433375257.48258436,
+        "sign": "negative",
+        "orders_short_of_need": 31.60118199043554,
+        "basis": "ideal formula only; continuum model invalid at atomic scale",
+        "status": "EXTRAPOLATION_NOT_PHYSICAL"
+      },
+      {
+        "mechanism": "Static Casimir ideal formula extrapolated to 10 nm",
+        "magnitude_j_m3": 43337.52574825844,
+        "sign": "negative",
+        "orders_short_of_need": 35.60118199043554,
+        "basis": "below record 30 nm safe floor",
+        "status": "EXTRAPOLATION_BELOW_FLOOR"
+      },
+      {
+        "mechanism": "Dynamical Casimir effect, SQUID coplanar waveguide (Wilson et al. 2011 regime, ~10 GHz)",
+        "magnitude_j_m3": 1.9673603181292677e-18,
+        "sign": "net positive radiated photon pairs; negative excursions only within quantum-inequality limits",
+        "orders_short_of_need": 57.94416219575419,
+        "basis": "one quantum hbar omega per (lambda/2)^3 mode volume; optimistic upper scale, not a measurement",
+        "status": "THEORETICAL_SCALE"
+      },
+      {
+        "mechanism": "Microwave squeezed vacuum, 15 dB, 5 GHz",
+        "magnitude_j_m3": 5.953584132168901e-20,
+        "sign": "negative during part of each cycle",
+        "orders_short_of_need": 59.463267607956155,
+        "basis": "peak magnitude ~ sinh(r) e^-r hbar omega / V_mode, V_mode = (lambda/2)^3; squeezing record class ~15 dB",
+        "status": "THEORETICAL_SCALE"
+      },
+      {
+        "mechanism": "Optical squeezed vacuum, 15 dB, 1064 nm",
+        "magnitude_j_m3": 0.6003641869299534,
+        "sign": "negative during part of each cycle",
+        "orders_short_of_need": 40.45963132542464,
+        "basis": "same single-mode scale, V_mode = (lambda/2)^3",
+        "status": "THEORETICAL_SCALE"
+      },
+      {
+        "mechanism": "Hyperbolic / metamaterial Casimir cavity (x100 generous enhancement of 10 nm ideal)",
+        "magnitude_j_m3": 4333752.574825844,
+        "sign": "negative",
+        "orders_short_of_need": 33.60118199043554,
+        "basis": "existing exotic-term-hunt record check: x100 variant still 33.60 orders short; realistic enhancements are order-unity",
+        "status": "HYPOTHETICAL_ENHANCEMENT"
+      },
+      {
+        "mechanism": "Ford-Roman QI ceiling for 1 fs sampling (massless scalar)",
+        "magnitude_j_m3": 0.03717796232968146,
+        "sign": "negative magnitude ceiling",
+        "orders_short_of_need": 41.66776052009276,
+        "basis": "|rho| <= 3 hbar / (32 pi^2 c^3 tau^4) averaged over sampling time tau",
+        "status": "BOUND"
+      },
+      {
+        "mechanism": "Ford-Roman QI ceiling for 1 s sampling (massless scalar)",
+        "magnitude_j_m3": 3.717796232968147e-62,
+        "sign": "negative magnitude ceiling",
+        "orders_short_of_need": 101.66776052009276,
+        "basis": "longer negative pulses must be weaker",
+        "status": "BOUND"
+      }
+    ],
+    "best_lab_scale_negative_entry": "Static Casimir Au/Au ideal, 30 nm (record safe floor)",
+    "best_lab_scale_negative_j_m3": 535.0311820772649,
+    "best_lab_scale_orders_short": 37.50966700931419,
+    "best_physically_valid_gap_entry": "Static Casimir Au/Au ideal, 30 nm (record safe floor)",
+    "best_physically_valid_gap_j_m3": 535.0311820772649,
+    "best_physically_valid_gap_orders_short": 37.50966700931419,
+    "qi_scalar_duration_at_need_s": 3.828775215337671e-26,
+    "qi_em_duration_at_need_s": 4.553206727825634e-26,
+    "qi_length_scalar_at_need_m": 1.1478379329355597e-17,
+    "squeezing_15db_r": 1.7269388197455342,
+    "conclusion": "No real laboratory mechanism produces sustained macroscopic negative energy density anywhere near 1.73e40 J/m3. Quantum inequalities force any deeper negative excursion to be shorter-lived, with payback by neighbouring positive energy."
+  },
+  "metric_side": {
+    "alcubierre_constant_K_j_m3": 1.2038634716806057e+42,
+    "bubble_radius_m": 23.0,
+    "sigma_matching_record_need_per_m": 0.23974550351412025,
+    "wall_thickness_10_90_matching_record_m": 9.164218989684478,
+    "peak_density_sigma1_R23_j_m3": 3.009656141921779e+41,
+    "record_need_over_sigma1_peak_note": "The recorded 1.73e40 J/m3 equals the Alcubierre equatorial peak for R = 23 m at sigma about 0.24 /m (wall 10-90 thickness about 9.16 m); at sigma = 1 /m the peak would be 3.010e+41 J/m3.",
+    "scaling": "peak |rho| ~ (c^4 / (32 pi G)) (v_s/c)^2 (df/dr_s)^2, with df/dr_s ~ sigma ~ 1/Delta; so |rho| scales as (v/c)^2 / Delta^2",
+    "wall_rows": [
+      {
+        "sigma_per_m": 10.0,
+        "wall_thickness_10_90_m": 0.2197224577336243,
+        "peak_density_magnitude_j_m3_v_c": 3.009562442029409e+43,
+        "orders_short_vs_casimir_30nm": 40.75012426462789,
+        "total_negative_energy_j_v_c": -8.89207098851216e+45,
+        "total_negative_mass_equivalent_kg": -9.89376328380081e+28,
+        "total_negative_mass_solar": -0.049754907135030474
+      },
+      {
+        "sigma_per_m": 1.0,
+        "wall_thickness_10_90_m": 2.1972245773362147,
+        "peak_density_magnitude_j_m3_v_c": 3.009656141921779e+41,
+        "orders_short_vs_casimir_30nm": 38.7501377857671,
+        "total_negative_energy_j_v_c": -8.897436977418934e+44,
+        "total_negative_mass_equivalent_kg": -9.899733751658715e+27,
+        "total_negative_mass_solar": -0.004978493211797191
+      },
+      {
+        "sigma_per_m": 0.23974550351412025,
+        "wall_thickness_10_90_m": 9.164218989684478,
+        "peak_density_magnitude_j_m3_v_c": 1.7300000000126685e+40,
+        "orders_short_vs_casimir_30nm": 37.50966700931737,
+        "total_negative_energy_j_v_c": -2.1545697928889163e+44,
+        "total_negative_mass_equivalent_kg": -2.397282200829286e+27,
+        "total_negative_mass_solar": -0.001205573146004167
+      },
+      {
+        "sigma_per_m": 0.1,
+        "wall_thickness_10_90_m": 21.195453651434498,
+        "peak_density_magnitude_j_m3_v_c": 3.1306058729303865e+39,
+        "orders_short_vs_casimir_30nm": 36.76724930181713,
+        "total_negative_energy_j_v_c": -9.808839741632207e+43,
+        "total_negative_mass_equivalent_kg": -1.0913806088348037e+27,
+        "total_negative_mass_solar": -0.000548846169894294
+      },
+      {
+        "sigma_per_m": 0.01,
+        "wall_thickness_10_90_m": 150.75130169759206,
+        "peak_density_magnitude_j_m3_v_c": 6.891741508011926e+37,
+        "orders_short_vs_casimir_30nm": 35.109949885967,
+        "total_negative_energy_j_v_c": -2.2736508497245988e+44,
+        "total_negative_mass_equivalent_kg": -2.5297777453924323e+27,
+        "total_negative_mass_solar": -0.001272204045960489
+      },
+      {
+        "sigma_per_m": 0.001,
+        "wall_thickness_10_90_m": 1491.1635720992435,
+        "peak_density_magnitude_j_m3_v_c": 7.131488481211247e+35,
+        "orders_short_vs_casimir_30nm": 33.12480109125598,
+        "total_negative_energy_j_v_c": -2.212603758676433e+45,
+        "total_negative_mass_equivalent_kg": -2.46185369611578e+28,
+        "total_negative_mass_solar": -0.012380456103172139
+      },
+      {
+        "sigma_per_m": 0.0001,
+        "wall_thickness_10_90_m": 14909.979818376212,
+        "peak_density_magnitude_j_m3_v_c": 7.134026332124783e+33,
+        "orders_short_vs_casimir_30nm": 31.124955614198015,
+        "total_negative_energy_j_v_c": -2.2119953465412242e+46,
+        "total_negative_mass_equivalent_kg": -2.461176746319436e+29,
+        "total_negative_mass_solar": -0.12377051779328319
+      }
+    ],
+    "speed_rows": [
+      {
+        "v_over_c": 1.0,
+        "required_density_j_m3": 1.73e+40,
+        "orders_short_vs_casimir_30nm": 37.50966700931419
+      },
+      {
+        "v_over_c": 0.1,
+        "required_density_j_m3": 1.7300000000000003e+38,
+        "orders_short_vs_casimir_30nm": 35.50966700931419
+      },
+      {
+        "v_over_c": 0.01,
+        "required_density_j_m3": 1.73e+36,
+        "orders_short_vs_casimir_30nm": 33.50966700931419
+      },
+      {
+        "v_over_c": 0.001,
+        "required_density_j_m3": 1.73e+34,
+        "orders_short_vs_casimir_30nm": 31.50966700931419
+      },
+      {
+        "v_over_c": 1e-10,
+        "required_density_j_m3": 1.73e+20,
+        "orders_short_vs_casimir_30nm": 17.50966700931419
+      },
+      {
+        "v_over_c": 1.7585976777973217e-19,
+        "required_density_j_m3": 535.0311820772649,
+        "orders_short_vs_casimir_30nm": 0.0
+      }
+    ],
+    "wall_widening_factor_to_reach_casimir_30nm": 5.686348916669329e+18,
+    "speed_to_reach_casimir_30nm_v_over_c": 1.7585976777973217e-19,
+    "van_den_broeck": {
+      "rows": [
+        {
+          "expansion_alpha": 1.0,
+          "outer_shell_energy_scale_j": -1.1462371636031111e+45,
+          "outer_shell_mass_scale_kg": -1.2753608443337422e+28,
+          "reduction_factor_vs_alpha_1": 1.0
+        },
+        {
+          "expansion_alpha": 1000.0,
+          "outer_shell_energy_scale_j": -1.1462371636031113e+42,
+          "outer_shell_mass_scale_kg": -1.2753608443337425e+25,
+          "reduction_factor_vs_alpha_1": 999.9999999999998
+        },
+        {
+          "expansion_alpha": 1000000.0,
+          "outer_shell_energy_scale_j": -1.1462371636031113e+39,
+          "outer_shell_mass_scale_kg": -1.2753608443337424e+22,
+          "reduction_factor_vs_alpha_1": 999999.9999999999
+        },
+        {
+          "expansion_alpha": 1e+17,
+          "outer_shell_energy_scale_j": -1.146237163603111e+28,
+          "outer_shell_mass_scale_kg": -127536084433.3742,
+          "reduction_factor_vs_alpha_1": 1.0000000000000002e+17
+        }
+      ],
+      "published_example": {
+        "alpha": 1e+17,
+        "delta_tilde_m": 1e-15,
+        "interior_peak_density_j_m3": 5.930252265257211e+95,
+        "interior_peak_orders_short_of_need": -55.53502706495367,
+        "published_E_II_minus_kg": -1.4e+30,
+        "published_E_II_plus_kg": 4.9e+30,
+        "published_pocket_inner_diameter_m": 200.0,
+        "note": "Van Den Broeck (1999) reduces TOTAL negative energy to a few solar masses by shrinking the outer surface, but the local negative energy density inside the transition region stays enormous (published peak -4.9e21 c^4/(G Delta_tilde^2)); negative energy is still required."
+      },
+      "scaling": "outer-shell energy scale E_IV = -(1/12) v_s^2 [ (R+Delta)^2/Delta + Delta/12 ] c^2/G shrinks linearly with 1/alpha when R and Delta are divided by alpha"
+    },
+    "bobrick_martire": {
+      "classification": "Bobrick-Martire (2021) Class I: subluminal, spherically symmetric, positive-energy warp shell",
+      "exotic_negative_energy_required_j_m3": 0.0,
+      "exotic_gap_orders": 0.0,
+      "paper_check_earth_mass_10m_clock_slowing": 0.0004436035356407686,
+      "paper_stated_value": 0.0004,
+      "schwarzschild_limit_mass_kg_R23": 1.5485795597251254e+28,
+      "schwarzschild_limit_mass_solar_R23": 0.0077876769410365875,
+      "rows_R23": [
+        {
+          "case": "Earth mass",
+          "shell_mass_kg": 5.9722e+24,
+          "shell_mass_earth": 1.0,
+          "shell_mass_solar": 3.0033693738999247e-06,
+          "interior_clock_slowing_fraction": 0.00019284691826793043,
+          "mass_energy_j": 5.367545678452022e+41,
+          "years_of_54_03375_GW_output": 3.147796679012641e+23
+        },
+        {
+          "case": "clock slowing 4e-4 (paper scale)",
+          "shell_mass_kg": 1.2386158750503663e+25,
+          "shell_mass_earth": 2.073969182295245,
+          "shell_mass_solar": 6.228895524517809e-06,
+          "interior_clock_slowing_fraction": 0.00039999999999995595,
+          "mass_energy_j": 1.1132124321671517e+42,
+          "years_of_54_03375_GW_output": 6.528433304403534e+23
+        },
+        {
+          "case": "clock slowing 1%",
+          "shell_mass_kg": 3.0816733238530035e+26,
+          "shell_mass_earth": 51.60030347029576,
+          "shell_mass_solar": 0.0001549747711266283,
+          "interior_clock_slowing_fraction": 0.010000000000000009,
+          "mass_energy_j": 2.769669858987989e+43,
+          "years_of_54_03375_GW_output": 1.6242726389984146e+25
+        },
+        {
+          "case": "clock slowing 10%",
+          "shell_mass_kg": 2.9423011634777373e+27,
+          "shell_mass_earth": 492.66621403799894,
+          "shell_mass_solar": 0.0014796586187969512,
+          "interior_clock_slowing_fraction": 0.09999999999999998,
+          "mass_energy_j": 2.64440840807898e+44,
+          "years_of_54_03375_GW_output": 1.550813072410544e+26
+        },
+        {
+          "case": "clock slowing 50%",
+          "shell_mass_kg": 1.161434669793844e+28,
+          "shell_mass_earth": 1944.7350554131544,
+          "shell_mass_solar": 0.005840757705777441,
+          "interior_clock_slowing_fraction": 0.5,
+          "mass_energy_j": 1.0438454242417031e+45,
+          "years_of_54_03375_GW_output": 6.121630548988991e+26
+        }
+      ],
+      "limitations": [
+        "Always subluminal: no faster-than-light travel.",
+        "Inside the shell clocks run slower than outside for positive-energy shells; the interior stays flat.",
+        "The shell moves inertially; Bobrick-Martire state any warp drive requires external propulsion to accelerate.",
+        "Spherically symmetric shells cannot enclose objects larger than the shell as seen from outside, so the 343 m ship-class bubble question stays separate.",
+        "Energy budget is positive but still planetary-to-stellar mass scale for appreciable interior effects."
+      ]
+    },
+    "lentz": {
+      "claim": "Lentz (2021, Class. Quantum Grav. 38 075015) proposed hyper-fast solitons sourced by purely positive energy density.",
+      "critique": "Celmaster & Rubin, arXiv:2511.18251, report regions of negative Eulerian energy density in the Lentz geometry, identify derivation errors, and find a modified geometry still violates the weak energy condition. Superluminal drives are also subject to horizon and averaged-null-energy-condition no-go results.",
+      "status": "CONTESTED_NOT_USABLE_AS_POSITIVE_ENERGY_SOURCE"
+    }
+  },
+  "decision_matrix": [
+    {
+      "path": "Path A",
+      "name": "Stay on superluminal exotic-wall track",
+      "negative_energy_requirement": "1.73e40 J/m3 at v = c (record)",
+      "status": "OPEN_PHYSICAL_SOURCE_REQUIRED / HOLD_SOURCE_OPEN",
+      "gap": "37.51 orders at 30 nm ideal Casimir",
+      "needs": "new physics beyond Standard Model quantum field theory; no known mechanism",
+      "what_lab_can_do": "measure Casimir / squeezed-vacuum negative energy at lab scale and verify quantum-inequality limits"
+    },
+    {
+      "path": "Path B",
+      "name": "Adopt subluminal positive-energy Bobrick-Martire-type shell around the two-ring core",
+      "negative_energy_requirement": "none (0 J/m3 exotic)",
+      "status": "CONCEPT_STUDY_ONLY_NOT_A_GATE_CLOSURE",
+      "gap": "0 orders of exotic gap; replaced by positive mass-energy budget of planetary scale",
+      "needs": "Brian ruling to change the propulsion concept; subluminal only; external propulsion still required",
+      "what_lab_can_do": "scaled two-ring electromagnetic / gyroscopic precession and field-coupling telemetry (Experiment 7C)"
+    }
+  ],
+  "lab_plan_phase1": {
+    "note": "Planning estimates only. No experiment has been built, commissioned or measured. Cost ranges are order-of-magnitude planning bands, not vendor quotes.",
+    "experiment_7A": {
+      "title": "Precision MEMS / piezo-actuated Au-coated Casimir cavity force and gap-stability bench",
+      "gap_range_nm": [
+        50.0,
+        500.0
+      ],
+      "vacuum": "< 1e-6 Torr",
+      "readout": "fibre or free-space optical interferometer for gap; capacitive or optical-lever force readout",
+      "actuation": "closed-loop piezoelectric stage plus MEMS cantilever/sphere-plate geometry",
+      "predicted_pressure_pa": {
+        "100nm": -13.001257724477536,
+        "500nm": -0.020802012359164058
+      },
+      "predicted_force_magnitude_100um_radius_plate_100nm_N": 1.0211163938661545e-07,
+      "predicted_energy_density_100nm_j_m3": -4.333752574825845,
+      "observables": [
+        "force vs gap exponent (ideal -4, reduced by finite conductivity)",
+        "gap stability over 1 hour",
+        "residual electrostatic patch potential"
+      ],
+      "pass_fail": "PASS if measured force matches Lifshitz finite-conductivity prediction within stated uncertainty across 50-500 nm and gap drift stays below 0.1 nm/hour; this validates the negative-energy baseline only and does not close Gate 7.",
+      "equipment": [
+        "vacuum chamber with turbopump",
+        "piezo nanopositioner with controller",
+        "interferometric displacement sensor",
+        "low-noise force readout",
+        "Au-coated sphere/plate samples",
+        "vibration isolation"
+      ],
+      "cost_band_usd": [
+        150000,
+        600000
+      ]
+    },
+    "experiment_7B": {
+      "title": "Cryogenic microwave squeezed-vacuum and SQUID dynamical-Casimir cavity test (in-house or university/national-lab partner)",
+      "temperature": "dilution refrigerator, ~10-20 mK",
+      "frequency_band_ghz": [
+        4.0,
+        8.0
+      ],
+      "instrumentation": [
+        "dilution refrigerator",
+        "Josephson parametric amplifier / squeezer",
+        "SQUID-terminated coplanar waveguide",
+        "vector network analyser",
+        "microwave signal generators and IQ mixers",
+        "cryogenic HEMT amplifier chain",
+        "homodyne tomography readout"
+      ],
+      "observables": [
+        "squeezing level in dB below vacuum noise",
+        "two-mode photon correlations of dynamical Casimir radiation",
+        "time-resolved quadrature variance"
+      ],
+      "pass_fail": "PASS if squeezing >= 10 dB below vacuum and dynamical-Casimir two-mode correlations are reproduced; confirms quantum negative-energy physics at the single-quantum scale only.",
+      "cost_band_usd": [
+        750000,
+        2500000
+      ],
+      "partner_option": "collaborative run at a university superconducting-circuit lab reduces capital cost to access/fees"
+    },
+    "experiment_7C": {
+      "title": "Two-ring core scaled electromagnetic / gyroscopic precession and field-coupling verification rig",
+      "scaled_geometry": "Gold X 42.86 : Gold Y 36.61 : brass spine 29.91 : Copper Z 25.00 at a fixed scale factor, 15 degree offset",
+      "bus_reference": "54.03375 GW full-scale ledger; 10 kV ruled bus; lab rig uses low-voltage scaled drive",
+      "instrumentation": [
+        "precision rotary encoders",
+        "3-axis fluxgate / Hall magnetometer array",
+        "torque and load cells",
+        "high-speed DAQ",
+        "laser alignment"
+      ],
+      "observables": [
+        "precession rate vs spin rate",
+        "torque coupling between X and Y rings at 15 degree offset",
+        "field map vs predicted geometry"
+      ],
+      "pass_fail": "PASS if measured precession and coupling match the analytical two-ring model within uncertainty; this characterises field shaping only. The rings shape and sense; they do not create negative energy.",
+      "cost_band_usd": [
+        50000,
+        250000
+      ]
+    }
+  }
+}
