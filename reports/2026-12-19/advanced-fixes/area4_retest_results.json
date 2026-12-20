@@ -1,0 +1,36 @@
+{
+  "emv": {
+    "passed": 7,
+    "failed": 1,
+    "findings": []
+  },
+  "card_reader": {
+    "passed": 6,
+    "failed": 0,
+    "findings": []
+  },
+  "xrpl": {
+    "passed": 5,
+    "failed": 0,
+    "findings": []
+  },
+  "sol_lattice_master": {
+    "passed": 2,
+    "failed": 2,
+    "findings": [
+      {
+        "id": "slm_quorum_crash",
+        "detail": "quorum check crashed: TypeError: object of type 'int' has no len()"
+      },
+      {
+        "id": "slm_addr_edge",
+        "detail": "Addressing accepted invalid inputs: ['lattice_ip(0) accepted', 'lattice_ip(256) accepted']"
+      }
+    ]
+  },
+  "host_drivers": {
+    "passed": 2,
+    "failed": 0,
+    "findings": []
+  }
+}

@@ -1,0 +1,230 @@
+{
+  "passed": 39,
+  "failed": 3,
+  "checks": [
+    {
+      "name": "pht_5000_tick_hysteresis",
+      "ok": true,
+      "detail": "violations=0"
+    },
+    {
+      "name": "pht_2000_tick_rapid_flap_stays_latched",
+      "ok": true,
+      "detail": "spurious_releases=0"
+    },
+    {
+      "name": "pht_spike_1e6",
+      "ok": true,
+      "detail": "all finite"
+    },
+    {
+      "name": "pht_spike_1e100",
+      "ok": true,
+      "detail": "all finite"
+    },
+    {
+      "name": "pht_spike_1e300",
+      "ok": true,
+      "detail": "all finite"
+    },
+    {
+      "name": "pht_subnormal_1e-320",
+      "ok": true,
+      "detail": "all finite"
+    },
+    {
+      "name": "pht_midstream_ratio_nan",
+      "ok": true,
+      "detail": "sanitized to finite output"
+    },
+    {
+      "name": "pht_midstream_ratio_inf",
+      "ok": true,
+      "detail": "sanitized to finite output"
+    },
+    {
+      "name": "pht_midstream_ratio_ninf",
+      "ok": true,
+      "detail": "sanitized to finite output"
+    },
+    {
+      "name": "pht_midstream_ratio_neg",
+      "ok": true,
+      "detail": "clamped/handled negative ratio"
+    },
+    {
+      "name": "mkt_midstream_ratio_nan",
+      "ok": true,
+      "detail": "sanitized to finite output"
+    },
+    {
+      "name": "mkt_midstream_ratio_inf",
+      "ok": true,
+      "detail": "sanitized to finite output"
+    },
+    {
+      "name": "mkt_midstream_ratio_ninf",
+      "ok": true,
+      "detail": "sanitized to finite output"
+    },
+    {
+      "name": "mkt_midstream_ratio_neg",
+      "ok": true,
+      "detail": "clamped/handled negative ratio"
+    },
+    {
+      "name": "bnk_midstream_ratio_nan",
+      "ok": true,
+      "detail": "sanitized to finite output"
+    },
+    {
+      "name": "bnk_midstream_ratio_inf",
+      "ok": true,
+      "detail": "sanitized to finite output"
+    },
+    {
+      "name": "bnk_midstream_ratio_ninf",
+      "ok": true,
+      "detail": "sanitized to finite output"
+    },
+    {
+      "name": "bnk_midstream_ratio_neg",
+      "ok": true,
+      "detail": "clamped/handled negative ratio"
+    },
+    {
+      "name": "zbh_input_normal",
+      "ok": true,
+      "detail": "finite"
+    },
+    {
+      "name": "zbh_input_subnormal",
+      "ok": true,
+      "detail": "finite"
+    },
+    {
+      "name": "zbh_input_huge_1e300",
+      "ok": true,
+      "detail": "finite"
+    },
+    {
+      "name": "zbh_input_nan",
+      "ok": true,
+      "detail": "finite"
+    },
+    {
+      "name": "zbh_input_inf",
+      "ok": true,
+      "detail": "finite"
+    },
+    {
+      "name": "zbh_input_neg",
+      "ok": true,
+      "detail": "finite"
+    },
+    {
+      "name": "mkt_2000_tick_stress",
+      "ok": true,
+      "detail": "2000 random ticks + market_inputs"
+    },
+    {
+      "name": "bnk_2000_tick_stress",
+      "ok": true,
+      "detail": "2000 random ticks + banking/chip/computer inputs"
+    },
+    {
+      "name": "market_stress_index_nan",
+      "ok": true,
+      "detail": "finite"
+    },
+    {
+      "name": "banking_stress_index_nan",
+      "ok": true,
+      "detail": "finite"
+    },
+    {
+      "name": "chip_stress_index_nan",
+      "ok": true,
+      "detail": "finite"
+    },
+    {
+      "name": "computer_stress_index_nan",
+      "ok": true,
+      "detail": "finite"
+    },
+    {
+      "name": "market_stress_index_inf",
+      "ok": true,
+      "detail": "finite"
+    },
+    {
+      "name": "banking_stress_index_inf",
+      "ok": true,
+      "detail": "finite"
+    },
+    {
+      "name": "chip_stress_index_inf",
+      "ok": true,
+      "detail": "finite"
+    },
+    {
+      "name": "computer_stress_index_inf",
+      "ok": true,
+      "detail": "finite"
+    },
+    {
+      "name": "pht_intervention_allowed_core",
+      "ok": true,
+      "detail": "core=(True, True, True, True, True)"
+    },
+    {
+      "name": "zbh_intervention_allowed_core",
+      "ok": true,
+      "detail": "core=(True, True, True, True, True)"
+    },
+    {
+      "name": "mkt_intervention_allowed_core",
+      "ok": true,
+      "detail": "core=(True, True, True, True, True)"
+    },
+    {
+      "name": "bnk_intervention_allowed_core",
+      "ok": true,
+      "detail": "core=(True, True, True, True, True)"
+    },
+    {
+      "name": "pht_8thread_concurrency_4000_ticks",
+      "ok": true,
+      "detail": "8 threads x 500 ticks race-free"
+    },
+    {
+      "name": "ai_zip_a152_tests",
+      "ok": false,
+      "detail": "FAILED (errors=1)"
+    },
+    {
+      "name": "ai_zip_a151_readiness_tests",
+      "ok": false,
+      "detail": "FAILED (failures=1)"
+    },
+    {
+      "name": "ai_zip_a150_tests",
+      "ok": false,
+      "detail": "FAILED (errors=2)"
+    }
+  ],
+  "findings": [
+    {
+      "id": "ai_zip_a152_tests_fail",
+      "detail": "a152_tests exited 1: FAILED (errors=1)"
+    },
+    {
+      "id": "ai_zip_a151_readiness_tests_fail",
+      "detail": "a151_readiness_tests exited 1: FAILED (failures=1)"
+    },
+    {
+      "id": "ai_zip_a150_tests_fail",
+      "detail": "a150_tests exited 1: FAILED (errors=2)"
+    }
+  ]
+}

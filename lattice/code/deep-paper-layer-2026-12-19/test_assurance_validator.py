@@ -5,7 +5,7 @@ from pathlib import Path
 
 from assurance_validator import validate
 
-ASSURANCE_DIR = Path(__file__).resolve().parent.parent / "assurance"
+ASSURANCE_DIR = Path(__file__).resolve().parents[2] / "cheat-sheets" / "deep-paper-layer-2026-12-19" / "assurance"
 
 
 def mutated_copy(mutations):

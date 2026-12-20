@@ -234,4 +234,4 @@ def validate(assurance_dir):
 
 
 if __name__ == "__main__":
-    validate(Path(__file__).resolve().parent.parent / "assurance")
+    validate(Path(__file__).resolve().parents[2] / "cheat-sheets" / "deep-paper-layer-2026-12-19" / "assurance")

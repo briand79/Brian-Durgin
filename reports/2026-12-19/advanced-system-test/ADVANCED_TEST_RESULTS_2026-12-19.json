@@ -1,0 +1,967 @@
+{
+  "date": "2026-12-19",
+  "timezone": "America/Chicago (UTC-6)",
+  "excluded": [
+    "Event Horizon engine (build.py and engine files)"
+  ],
+  "area1_2": {
+    "area1_c9_q9": {
+      "passed": 30,
+      "failed": 2,
+      "checks": [
+        {
+          "name": "c9_shape_9x9",
+          "ok": true,
+          "detail": "(9, 9)"
+        },
+        {
+          "name": "c9_unitarity",
+          "ok": true,
+          "detail": "max|C9^T C9 - I| = 3.050e-17"
+        },
+        {
+          "name": "c9_symmetric",
+          "ok": true,
+          "detail": "max|C9^T - C9| = 0.000e+00"
+        },
+        {
+          "name": "c9_eigenvalues",
+          "ok": true,
+          "detail": "max eig err = 3.331e-16"
+        },
+        {
+          "name": "c9_determinant_plus1",
+          "ok": true,
+          "detail": "det = 1.000000000000000"
+        },
+        {
+          "name": "c9_norm_preservation_10k",
+          "ok": true,
+          "detail": "max norm drift over 10,000 steps = 2.220e-16"
+        },
+        {
+          "name": "q9_step_probabilities_sum1",
+          "ok": true,
+          "detail": "sum=1.000000000000000"
+        },
+        {
+          "name": "omega_exact_constants",
+          "ok": true,
+          "detail": "omega_sr=12.566370614359172, psi_0_hz=1000.0, gamma_sync=0.05, tau_sync_s=20.0, ell_0_m=1.0"
+        },
+        {
+          "name": "q9_master_state_nominal_unit_norm",
+          "ok": true,
+          "detail": "norm=1.000000000000000"
+        },
+        {
+          "name": "q9_master_scale_1e-300",
+          "ok": true,
+          "detail": "finite (norm=1.000e+00)"
+        },
+        {
+          "name": "q9_master_scale_subnormal_1e-320",
+          "ok": true,
+          "detail": "finite (norm=1.000e+00)"
+        },
+        {
+          "name": "q9_master_scale_1e100",
+          "ok": true,
+          "detail": "finite (norm=0.000e+00)"
+        },
+        {
+          "name": "q9_master_scale_1e300",
+          "ok": false,
+          "detail": "non-finite elements: [nan, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"
+        },
+        {
+          "name": "q9_master_zero_all_normalize",
+          "ok": true,
+          "detail": "clean ValueError: r_omega_m, psi_0_hz, and tau_sync_s must be positive."
+        },
+        {
+          "name": "q9_master_zero_ell0",
+          "ok": true,
+          "detail": "clean ValueError: ell_0_m must be positive."
+        },
+        {
+          "name": "q9_master_zero_psi0",
+          "ok": true,
+          "detail": "clean ValueError: r_omega_m, psi_0_hz, and tau_sync_s must be positive."
+        },
+        {
+          "name": "q9_master_zero_tau_sync",
+          "ok": true,
+          "detail": "clean ValueError: r_omega_m, psi_0_hz, and tau_sync_s must be positive."
+        },
+        {
+          "name": "q9_master_huge_neg_dt_drift",
+          "ok": false,
+          "detail": "unexpected crash OverflowError: math range error"
+        },
+        {
+          "name": "q9_omega_drift_1e-8_rejected",
+          "ok": true,
+          "detail": "rejected with ValueError"
+        },
+        {
+          "name": "q9_omega_drift_neg_rejected",
+          "ok": true,
+          "detail": "rejected with ValueError"
+        },
+        {
+          "name": "q9_omega_drift_zero_rejected",
+          "ok": true,
+          "detail": "rejected with ValueError"
+        },
+        {
+          "name": "q9_sign_flip_mass_kg",
+          "ok": true,
+          "detail": "rejected negative mass_kg"
+        },
+        {
+          "name": "q9_sign_flip_gamma_sync",
+          "ok": true,
+          "detail": "rejected negative gamma_sync"
+        },
+        {
+          "name": "q9_sign_flip_ell_0_m",
+          "ok": true,
+          "detail": "rejected negative ell_0_m"
+        },
+        {
+          "name": "q9_sign_flip_psi_0_hz",
+          "ok": true,
+          "detail": "rejected negative psi_0_hz"
+        },
+        {
+          "name": "q9_sign_flip_tau_sync_s",
+          "ok": true,
+          "detail": "rejected negative tau_sync_s"
+        },
+        {
+          "name": "rs_1e-300",
+          "ok": true,
+          "detail": "r=0.0"
+        },
+        {
+          "name": "rs_subnormal",
+          "ok": true,
+          "detail": "r=0.0"
+        },
+        {
+          "name": "rs_1e300",
+          "ok": true,
+          "detail": "r=1.485232053823733e+273"
+        },
+        {
+          "name": "rs_1e308",
+          "ok": true,
+          "detail": "r=1.485232053823733e+281"
+        },
+        {
+          "name": "q9_hamiltonian_hermitian",
+          "ok": true,
+          "detail": "max|H - H^dagger| = 0.000e+00"
+        },
+        {
+          "name": "q9_expectation_real",
+          "ok": true,
+          "detail": "<H> = (-0.2767848202168166+0j)"
+        }
+      ],
+      "findings": [
+        {
+          "id": "q9_master_scale_1e300_nonfinite",
+          "detail": "quantum9_master_state(scale_1e300) returned non-finite state: [nan, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"
+        },
+        {
+          "id": "q9_master_huge_neg_dt_drift_crash",
+          "detail": "quantum9_master_state(huge_neg_dt_drift) crashed with OverflowError: math range error"
+        }
+      ]
+    },
+    "area2_omega": {
+      "passed": 7,
+      "failed": 3,
+      "checks": [
+        {
+          "name": "cbase_compile_asan_ubsan_lsan",
+          "ok": true,
+          "detail": "clean compile, 0 warnings"
+        },
+        {
+          "name": "cbase_asan_ubsan_lsan_zero_errors",
+          "ok": false,
+          "detail": "exit=1, stderr_len=0"
+        },
+        {
+          "name": "metric_cbase_q9_5000_max_norm_drift",
+          "ok": true,
+          "detail": "0.000e+00"
+        },
+        {
+          "name": "metric_cbase_q9_involution_max_err",
+          "ok": true,
+          "detail": "9.095e-13"
+        },
+        {
+          "name": "cbase_os_nonce_replay",
+          "ok": false,
+          "detail": "replay of nonce 1 rejected"
+        },
+        {
+          "name": "cbase_os_nonce_257_cap",
+          "ok": false,
+          "detail": "257th nonce hits SOL_ERR_CAPACITY"
+        },
+        {
+          "name": "cbase_harness_summary",
+          "ok": true,
+          "detail": "SUMMARY|pass=35|fail=2|findings=2"
+        },
+        {
+          "name": "orig_test_plane_base_omega.c_asan",
+          "ok": true,
+          "detail": "PASS test_plane_base_omega checks=38"
+        },
+        {
+          "name": "orig_test_sol_runner.c_asan",
+          "ok": true,
+          "detail": "PASS test_sol_runner checks=315"
+        },
+        {
+          "name": "omega_cleanliness_all_13_files",
+          "ok": true,
+          "detail": "13/13 clean"
+        }
+      ],
+      "findings": [
+        {
+          "id": "cbase_calm_ticks_wraparound",
+          "detail": "sol_barrier_tick increments unsigned long calm_ticks without saturation check; wraps from ULONG_MAX to 0."
+        },
+        {
+          "id": "cbase_watchdog_ticks_wraparound",
+          "detail": "sol_firmware_tick increments unsigned long watchdog_ticks without saturation; wraps from ULONG_MAX to 0."
+        }
+      ],
+      "omega_clean_audit": [
+        {
+          "file": "sol_plane_base_omega.c",
+          "comments": 0,
+          "docstrings": 0,
+          "dollars": 0,
+          "clean": true
+        },
+        {
+          "file": "sol_lattice_card_reader_omega.py",
+          "comments": 0,
+          "docstrings": 0,
+          "dollars": 0,
+          "clean": true
+        },
+        {
+          "file": "planetary_hold_timer.py",
+          "comments": 0,
+          "docstrings": 0,
+          "dollars": 0,
+          "clean": true
+        },
+        {
+          "file": "zero_barrier_humans_v3.py",
+          "comments": 0,
+          "docstrings": 0,
+          "dollars": 0,
+          "clean": true
+        },
+        {
+          "file": "markets_sector.py",
+          "comments": 0,
+          "docstrings": 0,
+          "dollars": 0,
+          "clean": true
+        },
+        {
+          "file": "banking_sector.py",
+          "comments": 0,
+          "docstrings": 0,
+          "dollars": 0,
+          "clean": true
+        },
+        {
+          "file": "emv_lattice_sim.py",
+          "comments": 0,
+          "docstrings": 0,
+          "dollars": 0,
+          "clean": true
+        },
+        {
+          "file": "sol_lattice_xrpl_bind.py",
+          "comments": 0,
+          "docstrings": 0,
+          "dollars": 0,
+          "clean": true
+        },
+        {
+          "file": "sol_bottom_layers.c",
+          "comments": 0,
+          "docstrings": 0,
+          "dollars": 0,
+          "clean": true
+        },
+        {
+          "file": "sol_hw_trust.c",
+          "comments": 0,
+          "docstrings": 0,
+          "dollars": 0,
+          "clean": true
+        },
+        {
+          "file": "sol_os_net_zero_barrier.c",
+          "comments": 0,
+          "docstrings": 0,
+          "dollars": 0,
+          "clean": true
+        },
+        {
+          "file": "sol_lattice.h",
+          "comments": 0,
+          "docstrings": 0,
+          "dollars": 0,
+          "clean": true
+        },
+        {
+          "file": "sol_plane_base_omega.h",
+          "comments": 0,
+          "docstrings": 0,
+          "dollars": 0,
+          "clean": true
+        }
+      ]
+    }
+  },
+  "area3": {
+    "passed": 39,
+    "failed": 3,
+    "checks": [
+      {
+        "name": "pht_5000_tick_hysteresis",
+        "ok": true,
+        "detail": "violations=0"
+      },
+      {
+        "name": "pht_2000_tick_rapid_flap_stays_latched",
+        "ok": true,
+        "detail": "spurious_releases=0"
+      },
+      {
+        "name": "pht_spike_1e6",
+        "ok": true,
+        "detail": "all finite"
+      },
+      {
+        "name": "pht_spike_1e100",
+        "ok": true,
+        "detail": "all finite"
+      },
+      {
+        "name": "pht_spike_1e300",
+        "ok": true,
+        "detail": "all finite"
+      },
+      {
+        "name": "pht_subnormal_1e-320",
+        "ok": true,
+        "detail": "all finite"
+      },
+      {
+        "name": "pht_midstream_ratio_nan",
+        "ok": true,
+        "detail": "sanitized to finite output"
+      },
+      {
+        "name": "pht_midstream_ratio_inf",
+        "ok": true,
+        "detail": "sanitized to finite output"
+      },
+      {
+        "name": "pht_midstream_ratio_ninf",
+        "ok": true,
+        "detail": "sanitized to finite output"
+      },
+      {
+        "name": "pht_midstream_ratio_neg",
+        "ok": true,
+        "detail": "clamped/handled negative ratio"
+      },
+      {
+        "name": "mkt_midstream_ratio_nan",
+        "ok": true,
+        "detail": "sanitized to finite output"
+      },
+      {
+        "name": "mkt_midstream_ratio_inf",
+        "ok": true,
+        "detail": "sanitized to finite output"
+      },
+      {
+        "name": "mkt_midstream_ratio_ninf",
+        "ok": true,
+        "detail": "sanitized to finite output"
+      },
+      {
+        "name": "mkt_midstream_ratio_neg",
+        "ok": true,
+        "detail": "clamped/handled negative ratio"
+      },
+      {
+        "name": "bnk_midstream_ratio_nan",
+        "ok": true,
+        "detail": "sanitized to finite output"
+      },
+      {
+        "name": "bnk_midstream_ratio_inf",
+        "ok": true,
+        "detail": "sanitized to finite output"
+      },
+      {
+        "name": "bnk_midstream_ratio_ninf",
+        "ok": true,
+        "detail": "sanitized to finite output"
+      },
+      {
+        "name": "bnk_midstream_ratio_neg",
+        "ok": true,
+        "detail": "clamped/handled negative ratio"
+      },
+      {
+        "name": "zbh_input_normal",
+        "ok": true,
+        "detail": "finite"
+      },
+      {
+        "name": "zbh_input_subnormal",
+        "ok": true,
+        "detail": "finite"
+      },
+      {
+        "name": "zbh_input_huge_1e300",
+        "ok": true,
+        "detail": "finite"
+      },
+      {
+        "name": "zbh_input_nan",
+        "ok": true,
+        "detail": "finite"
+      },
+      {
+        "name": "zbh_input_inf",
+        "ok": true,
+        "detail": "finite"
+      },
+      {
+        "name": "zbh_input_neg",
+        "ok": true,
+        "detail": "finite"
+      },
+      {
+        "name": "mkt_2000_tick_stress",
+        "ok": true,
+        "detail": "2000 random ticks + market_inputs"
+      },
+      {
+        "name": "bnk_2000_tick_stress",
+        "ok": true,
+        "detail": "2000 random ticks + banking/chip/computer inputs"
+      },
+      {
+        "name": "market_stress_index_nan",
+        "ok": true,
+        "detail": "finite"
+      },
+      {
+        "name": "banking_stress_index_nan",
+        "ok": true,
+        "detail": "finite"
+      },
+      {
+        "name": "chip_stress_index_nan",
+        "ok": true,
+        "detail": "finite"
+      },
+      {
+        "name": "computer_stress_index_nan",
+        "ok": true,
+        "detail": "finite"
+      },
+      {
+        "name": "market_stress_index_inf",
+        "ok": true,
+        "detail": "finite"
+      },
+      {
+        "name": "banking_stress_index_inf",
+        "ok": true,
+        "detail": "finite"
+      },
+      {
+        "name": "chip_stress_index_inf",
+        "ok": true,
+        "detail": "finite"
+      },
+      {
+        "name": "computer_stress_index_inf",
+        "ok": true,
+        "detail": "finite"
+      },
+      {
+        "name": "pht_intervention_allowed_core",
+        "ok": true,
+        "detail": "core=(True, True, True, True, True)"
+      },
+      {
+        "name": "zbh_intervention_allowed_core",
+        "ok": true,
+        "detail": "core=(True, True, True, True, True)"
+      },
+      {
+        "name": "mkt_intervention_allowed_core",
+        "ok": true,
+        "detail": "core=(True, True, True, True, True)"
+      },
+      {
+        "name": "bnk_intervention_allowed_core",
+        "ok": true,
+        "detail": "core=(True, True, True, True, True)"
+      },
+      {
+        "name": "pht_8thread_concurrency_4000_ticks",
+        "ok": true,
+        "detail": "8 threads x 500 ticks race-free"
+      },
+      {
+        "name": "ai_zip_a152_tests",
+        "ok": false,
+        "detail": "FAILED (errors=1)"
+      },
+      {
+        "name": "ai_zip_a151_readiness_tests",
+        "ok": false,
+        "detail": "FAILED (failures=1)"
+      },
+      {
+        "name": "ai_zip_a150_tests",
+        "ok": false,
+        "detail": "FAILED (errors=2)"
+      }
+    ],
+    "findings": [
+      {
+        "id": "ai_zip_a152_tests_fail",
+        "detail": "a152_tests exited 1: FAILED (errors=1)"
+      },
+      {
+        "id": "ai_zip_a151_readiness_tests_fail",
+        "detail": "a151_readiness_tests exited 1: FAILED (failures=1)"
+      },
+      {
+        "id": "ai_zip_a150_tests_fail",
+        "detail": "a150_tests exited 1: FAILED (errors=2)"
+      }
+    ]
+  },
+  "area4": {
+    "emv": {
+      "passed": 6,
+      "failed": 2,
+      "findings": [
+        {
+          "id": "emv_gate_atc_over_16bit",
+          "detail": "EMV.gate accepts ATC=65536 (>0xFFFF 16-bit EMV tag 9F36 limit); no 16-bit ceiling enforced"
+        }
+      ]
+    },
+    "card_reader": {
+      "passed": 6,
+      "failed": 0,
+      "findings": []
+    },
+    "xrpl": {
+      "passed": 3,
+      "failed": 2,
+      "findings": [
+        {
+          "id": "xrpl_nan_inf_in_tx",
+          "detail": "tx_signing_hash/canonical accepted NaN/Inf float in Amount field"
+        },
+        {
+          "id": "xrpl_eight_laws_gate_schema_mismatch",
+          "detail": "XRPL.eight_laws_gate() crashes on every call due to cross-module schema mismatch with SOL_LATTICE_MASTER.DeclaredEffects: TypeError: DeclaredEffects.__init__() got an unexpected keyword argument 'harms_plant_life'. Did you mean 'harms_earth_life'?"
+        }
+      ]
+    },
+    "sol_lattice_master": {
+      "passed": 2,
+      "failed": 2,
+      "findings": [
+        {
+          "id": "slm_quorum_crash",
+          "detail": "quorum check crashed: TypeError: object of type 'int' has no len()"
+        },
+        {
+          "id": "slm_addr_edge",
+          "detail": "Addressing accepted invalid inputs: ['lattice_ip(0) accepted', 'lattice_ip(256) accepted', 'band_of(True) accepted', 'lattice_ip(True) accepted', 'lattice_ip(False) accepted', 'band_of(1.5) accepted', 'lattice_ip(1.5) accepted']"
+        }
+      ]
+    },
+    "host_drivers": {
+      "passed": 2,
+      "failed": 0,
+      "findings": []
+    }
+  },
+  "area5": {
+    "stm32_bsp": {
+      "passed": 4,
+      "failed": 0,
+      "findings": [
+        {
+          "id": "bsp_clock_zero_accepted",
+          "detail": "bsp_clock_init accepted all-zero clock tree (returned 2 instead of BSP_ERR_ARG)"
+        },
+        {
+          "id": "bsp_clock_hierarchy_unchecked",
+          "detail": "bsp_clock_init accepted AHB(480MHz) > SYSCLK(100MHz) without returning BSP_ERR_ARG"
+        },
+        {
+          "id": "bsp_i2c_addr7_overflow",
+          "detail": "bsp_i2c_write accepted addr7=0x80 (>0x7F 7-bit limit)"
+        }
+      ],
+      "bsp_standard_summary": "BSP_SUMMARY|passed=18|failed=0|bad_accepts=3",
+      "bsp_clean_omega_summary": "BSP_SUMMARY|passed=18|failed=0|bad_accepts=3"
+    },
+    "galactus_fpga": {
+      "passed": 2,
+      "failed": 0,
+      "findings": [
+        {
+          "id": "fpga_lpf_orphan_ports",
+          "detail": "LPF references ports not in galactus255_board.v: ['adc_bus', 'adc_ch', 'adc_strobe', 'alert_irq', 'all_stop_o', 'clk12', 'dac_bus', 'dac_ch', 'dac_strobe', 'frozen_o', 'glitch_clk', 'glitch_temp', 'glitch_volt', 'led_n', 'mesh_ok', 'rst_n', 'rx_busy', 'rx_data', 'rx_last', 'rx_valid', 'tok_cs_n', 'tok_miso', 'tok_mosi', 'tok_present', 'tok_sclk', 'trig_ch', 'trig_strobe', 'uart_rx', 'uart_tx', 'zeroize_o']"
+        },
+        {
+          "id": "fpga_test_anchor_key_hardcoded",
+          "detail": "rtl/g255_anchor_pk.vh contains a hardcoded TEST KEY (G255_ANCHOR_PK); must be replaced with real Sol 0 trust-anchor HSS public key before deployment."
+        }
+      ],
+      "metrics": {
+        "sim_pass": 336,
+        "sim_fail": 0,
+        "utilization": {
+          "DCCA": {
+            "available": 56,
+            "used": 1
+          },
+          "DP16KD": {
+            "available": 208,
+            "used": 37
+          },
+          "EHXPLLL": {
+            "available": 4,
+            "used": 1
+          },
+          "MULT18X18D": {
+            "available": 156,
+            "used": 2
+          },
+          "TRELLIS_COMB": {
+            "available": 83640,
+            "used": 41013
+          },
+          "TRELLIS_FF": {
+            "available": 83640,
+            "used": 25696
+          },
+          "TRELLIS_IO": {
+            "available": 365,
+            "used": 83
+          },
+          "TRELLIS_RAMW": {
+            "available": 10455,
+            "used": 172
+          }
+        },
+        "fmax": {
+          "$glbnet$clk": {
+            "achieved": 66.80473327636719,
+            "constraint": 48.00076675415039
+          }
+        },
+        "lpf_pin_count": 83,
+        "board_port_groups": 0
+      }
+    },
+    "adapter_pcb_rev2": {
+      "passed": 1,
+      "failed": 1,
+      "findings": [
+        {
+          "id": "pcb_drc_violations",
+          "detail": "drc_final.json reports 0 DRC error(s) ({}), 294 warning(s), and 499 unconnected item(s)."
+        }
+      ],
+      "metrics": {
+        "drc_errors": 0,
+        "drc_warnings": 294,
+        "drc_unconnected_items": 499,
+        "unrouted_summary": {
+          "tracks": 0,
+          "unrouted_net_count": 212,
+          "unrouted_connections_total": 723,
+          "kicad_drc_unconnected_items": 499,
+          "drc_violations": {
+            "silk_edge_clearance": 1,
+            "text_height": 175,
+            "silk_over_copper": 55,
+            "silk_overlap": 63
+          },
+          "per_net": {
+            "+3V3": 104,
+            "GND": 203,
+            "MONO_RC": 2,
+            "+5V_F": 1,
+            "+5V_CARD": 6,
+            "MESH_OK_PRE": 1,
+            "MESH_OK_FPGA": 3,
+            "DIR_ADC": 4,
+            "CARDSEL_N": 1,
+            "PROG_N": 2,
+            "TEMP_FAULT_N": 2,
+            "VTHERM": 4,
+            "TOK_PRESENT": 4,
+            "ADC_DB2_3V3": 3,
+            "ADC_DB3_3V3": 3,
+            "ADC_DB4_3V3": 3,
+            "ADC_DB5_3V3": 3,
+            "CLK_FWD_B": 3,
+            "MESH_SENSE": 3,
+            "VCCIO3": 4,
+            "PWR_OK": 5,
+            "ADC_STROBE_PRE": 1,
+            "ADC_STROBE_FPGA": 2,
+            "VCCA_ADC": 12,
+            "VCCIO0": 10,
+            "X_V": 3,
+            "GLITCH_TEMP_PRE": 1,
+            "X_C": 3,
+            "GLITCH_CLK_PRE": 1,
+            "X_T": 3,
+            "GLITCH_VOLT_PRE": 1,
+            "DAC_SCLK": 1,
+            "DAC_SCLK_X": 2,
+            "JTAG_TCK": 2,
+            "JTAG_TMS": 1,
+            "JTAG_TDI": 1,
+            "JTAG_TDO": 1,
+            "MONO_CX": 1,
+            "INITN": 1,
+            "DAC_BUS8_3V3": 3,
+            "DAC_BUS9_3V3": 3,
+            "DAC_BUS10_3V3": 3,
+            "DAC_BUS11_3V3": 3,
+            "VIO": 3,
+            "3V3_TOK": 2,
+            "VIO_SRC": 1,
+            "TOK_SCLK_FPGA": 1,
+            "TOK_MOSI_FPGA": 1,
+            "GLITCH_VOLT_FPGA": 2,
+            "TOK_MISO_FPGA": 1,
+            "GLITCH_CLK_FPGA": 2,
+            "TOK_CS_N_FPGA": 1,
+            "GLITCH_TEMP_FPGA": 2,
+            "SENSE_FAULT_N": 2,
+            "TRIG_STROBE_FPGA": 1,
+            "TRIG_STROBE_PRE": 1,
+            "ADC_STROBE_3V3": 5,
+            "DAC_CH0_FPGA": 1,
+            "DAC_CH1_FPGA": 1,
+            "DAC_CH2_FPGA": 1,
+            "DAC_CH3_FPGA": 1,
+            "DAC_STROBE_PRE": 1,
+            "TRIG_STROBE_3V3": 4,
+            "DAC_STROBE_3V3": 4,
+            "DAC_CH3_3V3": 3,
+            "DAC_CH2_3V3": 3,
+            "DAC_CH1_3V3": 3,
+            "DAC_CH0_3V3": 3,
+            "OE_N_3V3": 4,
+            "CLK_SENSE": 2,
+            "SDP_D14": 2,
+            "SDP_D13": 2,
+            "SDP_D11": 2,
+            "SDP_D9": 2,
+            "SDP_D7": 2,
+            "SDP_D5": 2,
+            "SDP_D3": 2,
+            "SDP_D1": 2,
+            "SDPA_PAR_RD": 1,
+            "SDPA_PAR_CS": 1,
+            "SDPA_GPIO0": 1,
+            "SDPA_GPIO2": 1,
+            "SDPA_GPIO4": 1,
+            "SDPA_GPIO6": 1,
+            "SDPA_TMR_A": 1,
+            "SDPA_RESET_OUT": 1,
+            "SDPA_TMR_B": 1,
+            "SDPA_GPIO7": 1,
+            "SDPA_GPIO5": 1,
+            "SDPA_GPIO3": 1,
+            "SDPA_GPIO1": 1,
+            "SDPA_PAR_INT": 2,
+            "SDPA_PAR_WR": 1,
+            "SDP_D0": 2,
+            "SDP_D2": 2,
+            "SDP_D4": 2,
+            "SDP_D6": 2,
+            "SDP_D8": 2,
+            "SDP_D10": 2,
+            "SDP_D12": 2,
+            "SDP_D15": 2,
+            "TRIG_CH0_FPGA": 1,
+            "TRIG_CH1_FPGA": 1,
+            "TRIG_CH2_FPGA": 1,
+            "TRIG_CH3_FPGA": 1,
+            "TRIG_CH3_3V3": 3,
+            "TRIG_CH2_3V3": 3,
+            "TRIG_CH1_3V3": 3,
+            "TRIG_CH0_3V3": 3,
+            "+3V3_TAP": 3,
+            "ADC_DB8_2V5": 1,
+            "ADC_DB9_2V5": 1,
+            "ADC_DB10_2V5": 1,
+            "ADC_DB11_2V5": 1,
+            "ADC_DB12_2V5": 1,
+            "ADC_DB13_2V5": 1,
+            "ADC_DB14_2V5": 1,
+            "ADC_DB15_2V5": 1,
+            "ADC_DB15_3V3": 3,
+            "ADC_DB14_3V3": 3,
+            "ADC_DB13_3V3": 3,
+            "ADC_DB12_3V3": 3,
+            "ADC_DB11_3V3": 3,
+            "ADC_DB10_3V3": 3,
+            "ADC_DB9_3V3": 3,
+            "ADC_DB8_3V3": 3,
+            "OE_N_2V5": 3,
+            "TOK_MOSI_X": 2,
+            "ADC_CH0_2V5": 1,
+            "ADC_CH1_2V5": 1,
+            "ADC_CH2_2V5": 1,
+            "ADC_CH3_2V5": 1,
+            "ADC_CH3_3V3": 3,
+            "ADC_CH2_3V3": 3,
+            "ADC_CH1_3V3": 3,
+            "ADC_CH0_3V3": 3,
+            "DAC_BUS8_FPGA": 1,
+            "DAC_BUS9_FPGA": 1,
+            "DAC_BUS10_FPGA": 1,
+            "DAC_BUS11_FPGA": 1,
+            "DAC_BUS12_FPGA": 1,
+            "DAC_BUS13_FPGA": 1,
+            "DAC_BUS14_FPGA": 1,
+            "DAC_BUS15_FPGA": 1,
+            "DAC_BUS15_3V3": 3,
+            "DAC_BUS14_3V3": 3,
+            "DAC_BUS13_3V3": 3,
+            "DAC_BUS12_3V3": 3,
+            "DAC_BUS0_3V3": 3,
+            "DAC_BUS1_3V3": 3,
+            "DAC_BUS2_3V3": 3,
+            "DAC_BUS3_3V3": 3,
+            "EXPCON_2V5": 2,
+            "DAC_SYNC_N": 3,
+            "VREF_T": 2,
+            "DAC_BUS7_3V3": 3,
+            "DAC_BUS6_3V3": 3,
+            "DAC_BUS5_3V3": 3,
+            "DAC_BUS4_3V3": 3,
+            "ADC_DB7_3V3": 3,
+            "ADC_DB6_3V3": 3,
+            "ADC_DB1_3V3": 3,
+            "ADC_DB0_3V3": 3,
+            "DAC_DIN": 2,
+            "DAC_LDAC_N": 2,
+            "DAC_CLR_N": 2,
+            "DAC_RESET_N": 2,
+            "DAC_BUSY": 1,
+            "SDPB_PAR_CS": 1,
+            "SDPB_PAR_RD": 1,
+            "SDPB_GPIO2": 1,
+            "SDPB_GPIO0": 1,
+            "SDPB_TMR_A": 1,
+            "SDPB_GPIO4": 1,
+            "SDPB_GPIO6": 1,
+            "SDPB_RESET_OUT": 1,
+            "SDPB_TMR_B": 1,
+            "SDPB_GPIO7": 1,
+            "SDPB_GPIO5": 1,
+            "SDPB_GPIO3": 1,
+            "SDPB_GPIO1": 1,
+            "SDPB_PAR_INT": 1,
+            "SDPB_PAR_WR": 1,
+            "DONE": 1,
+            "JTAGENB": 1,
+            "CLK_OK": 1,
+            "CLK_OK_G": 1,
+            "TOK_MISO_X": 2,
+            "DACSPI_BUSY": 3,
+            "TOK_SCLK_X": 2,
+            "TOK_CS_N_X": 2,
+            "2V5_LOC": 2,
+            "ADC_DB0_2V5": 1,
+            "ADC_DB1_2V5": 1,
+            "ADC_DB2_2V5": 1,
+            "ADC_DB3_2V5": 1,
+            "ADC_DB4_2V5": 1,
+            "ADC_DB5_2V5": 1,
+            "ADC_DB6_2V5": 1,
+            "ADC_DB7_2V5": 1,
+            "CLK_FWD_A": 1,
+            "5VIN": 1,
+            "EXPCON_3V3": 3,
+            "DAC_BUS0_FPGA": 1,
+            "DAC_BUS1_FPGA": 1,
+            "DAC_BUS2_FPGA": 1,
+            "DAC_BUS3_FPGA": 1,
+            "DAC_BUS4_FPGA": 1,
+            "DAC_BUS5_FPGA": 1,
+            "DAC_BUS6_FPGA": 1,
+            "DAC_BUS7_FPGA": 1,
+            "DAC_STROBE_FPGA": 1
+          },
+          "note": "No copper tracks. GND through-hole pads are joined via the In1.Cu GND zone; SMD GND pads still need vias."
+        },
+        "unconnected_pads_count": 238,
+        "design_check_rows": 56,
+        "design_check_open": 56,
+        "bom_lines": 46,
+        "kicad_pcb_bytes": 1370766,
+        "kicad_footprints": 179,
+        "kicad_segments": 0,
+        "kicad_vias": 0,
+        "kicad_zones": 0
+      }
+    },
+    "missing_tools": [
+      "iverilog",
+      "verilator",
+      "yosys",
+      "nextpnr-ice40",
+      "g++",
+      "clang",
+      "kicad-cli",
+      "pqcrypto/liboqs"
+    ]
+  }
+}

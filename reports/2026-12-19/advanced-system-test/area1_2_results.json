@@ -1,0 +1,328 @@
+{
+  "area1_c9_q9": {
+    "passed": 32,
+    "failed": 0,
+    "checks": [
+      {
+        "name": "c9_shape_9x9",
+        "ok": true,
+        "detail": "(9, 9)"
+      },
+      {
+        "name": "c9_unitarity",
+        "ok": true,
+        "detail": "max|C9^T C9 - I| = 3.050e-17"
+      },
+      {
+        "name": "c9_symmetric",
+        "ok": true,
+        "detail": "max|C9^T - C9| = 0.000e+00"
+      },
+      {
+        "name": "c9_eigenvalues",
+        "ok": true,
+        "detail": "max eig err = 3.331e-16"
+      },
+      {
+        "name": "c9_determinant_plus1",
+        "ok": true,
+        "detail": "det = 1.000000000000000"
+      },
+      {
+        "name": "c9_norm_preservation_10k",
+        "ok": true,
+        "detail": "max norm drift over 10,000 steps = 2.220e-16"
+      },
+      {
+        "name": "q9_step_probabilities_sum1",
+        "ok": true,
+        "detail": "sum=1.000000000000000"
+      },
+      {
+        "name": "omega_exact_constants",
+        "ok": true,
+        "detail": "omega_sr=12.566370614359172, psi_0_hz=1000.0, gamma_sync=0.05, tau_sync_s=20.0, ell_0_m=1.0"
+      },
+      {
+        "name": "q9_master_state_nominal_unit_norm",
+        "ok": true,
+        "detail": "norm=1.000000000000000"
+      },
+      {
+        "name": "q9_master_scale_1e-300",
+        "ok": true,
+        "detail": "finite (norm=1.000e+00)"
+      },
+      {
+        "name": "q9_master_scale_subnormal_1e-320",
+        "ok": true,
+        "detail": "finite (norm=1.000e+00)"
+      },
+      {
+        "name": "q9_master_scale_1e100",
+        "ok": true,
+        "detail": "finite (norm=1.000e+00)"
+      },
+      {
+        "name": "q9_master_scale_1e300",
+        "ok": true,
+        "detail": "clean ValueError: quantum9_master_state overflowed to non-finite value."
+      },
+      {
+        "name": "q9_master_zero_all_normalize",
+        "ok": true,
+        "detail": "clean ValueError: r_omega_m, psi_0_hz, and tau_sync_s must be positive."
+      },
+      {
+        "name": "q9_master_zero_ell0",
+        "ok": true,
+        "detail": "clean ValueError: ell_0_m must be positive."
+      },
+      {
+        "name": "q9_master_zero_psi0",
+        "ok": true,
+        "detail": "clean ValueError: r_omega_m, psi_0_hz, and tau_sync_s must be positive."
+      },
+      {
+        "name": "q9_master_zero_tau_sync",
+        "ok": true,
+        "detail": "clean ValueError: r_omega_m, psi_0_hz, and tau_sync_s must be positive."
+      },
+      {
+        "name": "q9_master_huge_neg_dt_drift",
+        "ok": true,
+        "detail": "clean ValueError: dt_drift_s must be >= 0.0."
+      },
+      {
+        "name": "q9_omega_drift_1e-8_rejected",
+        "ok": true,
+        "detail": "rejected with ValueError"
+      },
+      {
+        "name": "q9_omega_drift_neg_rejected",
+        "ok": true,
+        "detail": "rejected with ValueError"
+      },
+      {
+        "name": "q9_omega_drift_zero_rejected",
+        "ok": true,
+        "detail": "rejected with ValueError"
+      },
+      {
+        "name": "q9_sign_flip_mass_kg",
+        "ok": true,
+        "detail": "rejected negative mass_kg"
+      },
+      {
+        "name": "q9_sign_flip_gamma_sync",
+        "ok": true,
+        "detail": "rejected negative gamma_sync"
+      },
+      {
+        "name": "q9_sign_flip_ell_0_m",
+        "ok": true,
+        "detail": "rejected negative ell_0_m"
+      },
+      {
+        "name": "q9_sign_flip_psi_0_hz",
+        "ok": true,
+        "detail": "rejected negative psi_0_hz"
+      },
+      {
+        "name": "q9_sign_flip_tau_sync_s",
+        "ok": true,
+        "detail": "rejected negative tau_sync_s"
+      },
+      {
+        "name": "rs_1e-300",
+        "ok": true,
+        "detail": "r=0.0"
+      },
+      {
+        "name": "rs_subnormal",
+        "ok": true,
+        "detail": "r=0.0"
+      },
+      {
+        "name": "rs_1e300",
+        "ok": true,
+        "detail": "r=1.485232053823733e+273"
+      },
+      {
+        "name": "rs_1e308",
+        "ok": true,
+        "detail": "r=1.485232053823733e+281"
+      },
+      {
+        "name": "q9_hamiltonian_hermitian",
+        "ok": true,
+        "detail": "max|H - H^dagger| = 0.000e+00"
+      },
+      {
+        "name": "q9_expectation_real",
+        "ok": true,
+        "detail": "<H> = (-0.2767848202168166+0j)"
+      }
+    ],
+    "findings": []
+  },
+  "area2_omega": {
+    "passed": 7,
+    "failed": 3,
+    "checks": [
+      {
+        "name": "cbase_compile_asan_ubsan_lsan",
+        "ok": true,
+        "detail": "clean compile, 0 warnings"
+      },
+      {
+        "name": "cbase_asan_ubsan_lsan_zero_errors",
+        "ok": false,
+        "detail": "exit=1, stderr_len=0"
+      },
+      {
+        "name": "metric_cbase_q9_5000_max_norm_drift",
+        "ok": true,
+        "detail": "0.000e+00"
+      },
+      {
+        "name": "metric_cbase_q9_involution_max_err",
+        "ok": true,
+        "detail": "9.095e-13"
+      },
+      {
+        "name": "cbase_os_nonce_replay",
+        "ok": false,
+        "detail": "replay of nonce 1 rejected"
+      },
+      {
+        "name": "cbase_os_nonce_257_cap",
+        "ok": false,
+        "detail": "257th nonce hits SOL_ERR_CAPACITY"
+      },
+      {
+        "name": "cbase_harness_summary",
+        "ok": true,
+        "detail": "SUMMARY|pass=35|fail=2|findings=2"
+      },
+      {
+        "name": "orig_test_plane_base_omega.c_asan",
+        "ok": true,
+        "detail": "PASS test_plane_base_omega checks=38"
+      },
+      {
+        "name": "orig_test_sol_runner.c_asan",
+        "ok": true,
+        "detail": "PASS test_sol_runner checks=315"
+      },
+      {
+        "name": "omega_cleanliness_all_13_files",
+        "ok": true,
+        "detail": "13/13 clean"
+      }
+    ],
+    "findings": [
+      {
+        "id": "cbase_calm_ticks_wraparound",
+        "detail": "sol_barrier_tick increments unsigned long calm_ticks without saturation check; wraps from ULONG_MAX to 0."
+      },
+      {
+        "id": "cbase_watchdog_ticks_wraparound",
+        "detail": "sol_firmware_tick increments unsigned long watchdog_ticks without saturation; wraps from ULONG_MAX to 0."
+      }
+    ],
+    "omega_clean_audit": [
+      {
+        "file": "sol_plane_base_omega.c",
+        "comments": 0,
+        "docstrings": 0,
+        "dollars": 0,
+        "clean": true
+      },
+      {
+        "file": "sol_lattice_card_reader_omega.py",
+        "comments": 0,
+        "docstrings": 0,
+        "dollars": 0,
+        "clean": true
+      },
+      {
+        "file": "planetary_hold_timer.py",
+        "comments": 0,
+        "docstrings": 0,
+        "dollars": 0,
+        "clean": true
+      },
+      {
+        "file": "zero_barrier_humans_v3.py",
+        "comments": 0,
+        "docstrings": 0,
+        "dollars": 0,
+        "clean": true
+      },
+      {
+        "file": "markets_sector.py",
+        "comments": 0,
+        "docstrings": 0,
+        "dollars": 0,
+        "clean": true
+      },
+      {
+        "file": "banking_sector.py",
+        "comments": 0,
+        "docstrings": 0,
+        "dollars": 0,
+        "clean": true
+      },
+      {
+        "file": "emv_lattice_sim.py",
+        "comments": 0,
+        "docstrings": 0,
+        "dollars": 0,
+        "clean": true
+      },
+      {
+        "file": "sol_lattice_xrpl_bind.py",
+        "comments": 0,
+        "docstrings": 0,
+        "dollars": 0,
+        "clean": true
+      },
+      {
+        "file": "sol_bottom_layers.c",
+        "comments": 0,
+        "docstrings": 0,
+        "dollars": 0,
+        "clean": true
+      },
+      {
+        "file": "sol_hw_trust.c",
+        "comments": 0,
+        "docstrings": 0,
+        "dollars": 0,
+        "clean": true
+      },
+      {
+        "file": "sol_os_net_zero_barrier.c",
+        "comments": 0,
+        "docstrings": 0,
+        "dollars": 0,
+        "clean": true
+      },
+      {
+        "file": "sol_lattice.h",
+        "comments": 0,
+        "docstrings": 0,
+        "dollars": 0,
+        "clean": true
+      },
+      {
+        "file": "sol_plane_base_omega.h",
+        "comments": 0,
+        "docstrings": 0,
+        "dollars": 0,
+        "clean": true
+      }
+    ]
+  }
+}
