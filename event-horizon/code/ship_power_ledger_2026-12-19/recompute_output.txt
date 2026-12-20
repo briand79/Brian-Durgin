@@ -29,3 +29,15 @@ sensitivity GW 2.5 thrust N 3600.0 dv/day 2.05
 sensitivity GW 5.0 thrust N 7200.0 dv/day 4.101
 sensitivity GW 10.0 thrust N 14400.0 dv/day 8.202
 ship heat cases {'1.0': 0.115, '0.5': 2.615}
+CARVE-OUT RULING (BRIAN, 2026-12-19 20:27 CST)
+ruling Path A carve-out (Brian, 2026-12-19 20:27 CST)
+path_b_adopted False
+supply GW 54.03375
+ship carve-out GW 5.115
+engine lines combined GW 48.91875
+demand GW 54.03375
+closure residual GW 0.0
+split type proportional_allocation_choice_not_record
+split core GW 31.41519
+split crystals GW 17.50356
+split per crystal GW 0.8751779

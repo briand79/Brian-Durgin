@@ -1,5 +1,6 @@
 from ship_power_ledger import (
     balance,
+    closed_ledger,
     drive_sensitivity,
     radiator_areas,
     ship_allocations,
@@ -112,6 +113,48 @@ def test_ship_heat_inside_allowance():
         assert h["cases_gw"][str(eta)] < h["allowance_gw"]
     assert close(h["cases_gw"]["0.5"], 2.615, 1e-9)
     assert close(h["cases_gw"]["1.0"], 0.115, 1e-9)
+
+
+def test_carveout_closes_ledger():
+    c = closed_ledger()
+    assert close(c["supply_gw"], 54.03375, 1e-9)
+    assert close(c["ship_carveout_gw"], 5.115, 1e-9)
+    assert close(c["engine_lines_combined_gw"], 48.91875, 1e-9)
+    assert close(c["demand_gw"], c["supply_gw"], 1e-9)
+    assert close(c["closure_residual_gw"], 0.0, 1e-9)
+
+
+def test_carveout_ship_lines_match_allocations():
+    c = closed_ledger()
+    a = ship_allocations()
+    assert close(sum(c["ship_lines_gw"].values()), a["ship_total_gw"], 1e-12)
+    assert close(c["ship_lines_gw"]["plasma_drive_gw"], 5.000, 1e-12)
+
+
+def test_carveout_bus_total_and_path_b():
+    c = closed_ledger()
+    assert close(c["bus_total_gw_unchanged"], 54.03375, 1e-9)
+    assert c["path_b_adopted"] is False
+
+
+def test_carveout_split_is_labelled_allocation_choice():
+    c = closed_ledger()
+    assert c["split_type"] == "proportional_allocation_choice_not_record"
+    sp = c["split_proportional"]
+    assert close(sp["core_feed_gw"] + sp["crystal_feeds_gw"],
+                 c["engine_lines_combined_gw"], 1e-9)
+    s = supply_lines()
+    assert sp["core_feed_gw"] < s["core_feed_gw"]
+    assert sp["crystal_feeds_gw"] < s["crystal_feeds_gw"]
+    ratio = sp["core_feed_gw"] / sp["crystal_feeds_gw"]
+    assert close(ratio, s["core_feed_gw"] / s["crystal_feeds_gw"], 1e-9)
+
+
+def test_carveout_thrust_estimate_stays_estimate():
+    t1 = thrust_estimate(DRIVE_ALLOCATION_GW, 1.00)
+    t05 = thrust_estimate(DRIVE_ALLOCATION_GW, 0.50)
+    assert close(t1["thrust_n"], 7200.0, 1e-6)
+    assert close(t05["thrust_n"], 3600.0, 1e-6)
 
 
 def test_bus_fault_crosscheck_unchanged():

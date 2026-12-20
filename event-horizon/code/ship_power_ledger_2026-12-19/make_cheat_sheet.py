@@ -12,7 +12,7 @@ ax.axis("off")
 
 ax.text(50, 69.8, "EVENT HORIZON — SHIP POWER LEDGER", ha="center",
         va="center", color="white", fontsize=23, fontweight="bold")
-ax.text(50, 66.4, "Built under integration ruling R4 (Brian, 2026-12-19 20:19 CST)  •  Paper only  •  Source OPEN",
+ax.text(50, 66.4, "Ruling R4 build (20:19 CST) + Path A carve-out ruled by Brian 20:27 CST  •  Paper only  •  Source OPEN",
         ha="center", va="center", color="#9fb4c8", fontsize=12.5)
 
 panels = [
@@ -34,15 +34,15 @@ panels = [
       "(2% of drive line)",
       "S4 Controls/computing: 0.005 GW",
       "Ship total: 5.115 GW = 9.47%"]),
-    (2.5, 15.5, 46.0, 22.5, "#ffb347", "BALANCE — DOES NOT CLOSE AS AN ADDITION",
-     ["Supply 54.034 = engine lines 54.034",
-      "Ship added on top: demand 59.149 GW",
-      "Over-subscription: +5.115 GW",
-      "Closes only by Brian's ruling:",
-      "Path A carve-out: engine lines",
-      "fall to 48.919 GW combined",
-      "Path B: separate conversion tap",
-      "(not in the record — GAP)"]),
+    (2.5, 15.5, 46.0, 22.5, "#8dff9a", "BALANCE — CLOSED BY PATH A CARVE-OUT (RULED)",
+     ["Supply = demand = 54.034 GW",
+      "Ship carve-out block: 5.115 GW",
+      "Engine lines: 48.919 GW combined",
+      "Bus total unchanged: 54.034 GW, 10 kV",
+      "Fault record stands (N = 20, 1 ms)",
+      "Path B tap: NOT adopted",
+      "Split across engine lines: not named",
+      "(proportional shown as choice only)"]),
     (51.5, 15.5, 46.0, 22.5, "#ffb347", "THRUST — DERIVED ESTIMATE ONLY",
      ["NOT of record — no rating entered",
       "Exhaust of record: 1.384e6 m/s,",
@@ -68,7 +68,7 @@ for x, y, w, h, edge, title, lines in panels:
 
 ax.text(50, 8.2, "Allocations are paper allowances with stated bases — never record figures.  Fuel ledger separate (DT addendum package).",
         ha="center", va="center", color="#9fb4c8", fontsize=11.5)
-ax.text(50, 5.2, "Tests 16/16 PASS (this package only)  •  Nothing fabricated, ordered, deployed or posted  •  Film held",
+ax.text(50, 5.2, "Tests 21/21 PASS (this package only)  •  Nothing fabricated, ordered, deployed or posted  •  Film held",
         ha="center", va="center", color="#9fb4c8", fontsize=11.5)
 
 fig.savefig("CHEAT_SHEET_SHIP_POWER_LEDGER_2026-12-19.png", facecolor=fig.get_facecolor())

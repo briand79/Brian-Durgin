@@ -19,8 +19,8 @@ measured or record figure. **DERIVED ESTIMATE** = arithmetic from stated
 assumptions — not of record. **GAP** = no figure exists; none invented.
 
 **Companion files:** `ship_power_ledger.py` (every computed number),
-`test_ship_power_ledger.py` + `run_tests.py` (**16/16 PASS**, this package
-only), `recompute.py`, `results.json`, `recompute_output.txt`,
+`test_ship_power_ledger.py` + `run_tests.py` (**21/21 PASS**, this package
+only — 16 original + 5 carve-out closure tests added with the §9 addendum), `recompute.py`, `results.json`, `recompute_output.txt`,
 `test_output.txt`, `MASTER_NOTE.md`, cheat sheet
 `CHEAT_SHEET_SHIP_POWER_LEDGER_2026-12-19.png`.
 
@@ -214,3 +214,58 @@ assumptions — **no thrust rating is of record**. **The ledger does not
 close as an addition (§3)**; closing it needs one more ruling from
 Brian (Path A carve-out or Path B tap). **Negative-energy source:
 OPEN.** Nothing fabricated, ordered, deployed, or posted.
+
+---
+
+## 9. ADDENDUM — Path A carve-out RULED (Brian, 2026-12-19 20:27 CST)
+
+Dated addendum; §§1–8 above stand as originally written and are not
+rewritten. Brian ruled: **"Go ahead and carve out all the ledger taps
+rulings"** — read as: **Path A carve-out adopted, applied across all
+the ledger lines.** Path B (separate conversion tap) is **NOT
+adopted**.
+
+Under the ruling, the 5.115 GW of ship-systems allocations (§2) is
+**carved out of the engine ledger**. The bus total does not change,
+so the bus/fault record built on it stands unchanged.
+
+**Closed ledger (under the ruling):**
+
+| Line | Power | Standing |
+|---|---|---|
+| Supply — 10 kV bus total | **54.03375 GW** | RECORD, unchanged |
+| Ship-systems carve-out block | **5.115 GW** | Paper allocations of §2 (S1 0.010 + S2 5.000 + S3 0.100 + S4 0.005), now carried inside the ledger by Brian's ruling |
+| Engine lines (fusion feed + crystal feeds) | **48.91875 GW combined** | Balance of the ledger under the ruling |
+| **Demand total** | **54.03375 GW** | **Supply = demand; closure residual 0.000 GW — the ledger CLOSES** |
+
+**Split of the carve-out across the engine lines:** the ruling fixes
+the combined engine figure (48.91875 GW) and the bus total. It does
+not name which engine line gives. Shown in code
+(`closed_ledger()`) as a **proportional allocation choice — NOT
+record**: scaling both engine lines by the same factor gives fusion
+feed 31.415 GW and crystal feeds 17.504 GW (0.8751779 GW per crystal).
+Any other split (all from one line, or any other proportion) is
+equally compatible with the ruling and would need Brian to name it;
+no downstream figure (per-crystal power of record, GATE_05 inputs)
+is re-derived by this addendum — the record split stays 34.700 +
+19.33375 GW until Brian rules a split.
+
+**What does not change under the ruling:**
+
+- Bus total **54.03375 GW at 10 kV** (5,403.375 kA) — RECORD unchanged.
+- Bus fault record unchanged: **N = 20 segments, 1 ms clear,
+  per-segment fault event 66.35–69.63 MJ** (§6), because every figure
+  it is built on is a function of the 54.034 GW total.
+- Waste allowance 5.403 GW and radiator areas (§5) unchanged.
+- Thrust stays a **DERIVED ESTIMATE, not of record**: 7,200 N at
+  η = 1.00 and 3,600 N at η = 0.50 on the 5.000 GW drive line (§4).
+  The carve-out puts the drive line inside the closed ledger; it
+  does not turn the estimate into a rating.
+- Ship allocations remain paper allocations with stated bases (§2);
+  the ruling decides *where they sit* in the ledger, not what they
+  measure.
+
+**Status after the addendum:** paper only; allocations labelled;
+the one open balance item of §3 is closed by Brian's ruling.
+**Negative-energy source: OPEN.** Nothing fabricated, ordered,
+deployed, or posted; film held and untouched.

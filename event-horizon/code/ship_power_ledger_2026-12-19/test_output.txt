@@ -2,6 +2,11 @@ PASS test_allocation_sum
 PASS test_balance_carveout_arithmetic
 PASS test_balance_does_not_close_as_addition
 PASS test_bus_fault_crosscheck_unchanged
+PASS test_carveout_bus_total_and_path_b
+PASS test_carveout_closes_ledger
+PASS test_carveout_ship_lines_match_allocations
+PASS test_carveout_split_is_labelled_allocation_choice
+PASS test_carveout_thrust_estimate_stays_estimate
 PASS test_life_support_basis
 PASS test_propellant_endurance
 PASS test_propulsion_adjacent_basis
@@ -14,4 +19,4 @@ PASS test_thrust_design_point_eta_half
 PASS test_thrust_scales_linearly
 PASS test_thrust_unit_consistency
 PASS test_waste_allowance_record
-16 of 16 PASS
+21 of 21 PASS

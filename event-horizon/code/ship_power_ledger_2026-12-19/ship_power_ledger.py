@@ -85,6 +85,40 @@ def balance():
     }
 
 
+CARVEOUT_RULING = "Path A carve-out (Brian, 2026-12-19 20:27 CST)"
+
+
+def closed_ledger():
+    supply = supply_lines()
+    ship = ship_allocations()
+    engine_combined = supply["total_gw"] - ship["ship_total_gw"]
+    engine_record = supply["core_feed_gw"] + supply["crystal_feeds_gw"]
+    core_share = engine_combined * supply["core_feed_gw"] / engine_record
+    crystal_share = engine_combined * supply["crystal_feeds_gw"] / engine_record
+    return {
+        "ruling": CARVEOUT_RULING,
+        "path_b_adopted": False,
+        "supply_gw": supply["total_gw"],
+        "ship_carveout_gw": ship["ship_total_gw"],
+        "ship_lines_gw": {
+            "life_support_gw": ship["life_support_gw"],
+            "plasma_drive_gw": ship["plasma_drive_gw"],
+            "propulsion_adjacent_gw": ship["propulsion_adjacent_gw"],
+            "controls_computing_gw": ship["controls_computing_gw"],
+        },
+        "engine_lines_combined_gw": engine_combined,
+        "demand_gw": engine_combined + ship["ship_total_gw"],
+        "closure_residual_gw": supply["total_gw"] - engine_combined - ship["ship_total_gw"],
+        "bus_total_gw_unchanged": supply["total_gw"],
+        "split_type": "proportional_allocation_choice_not_record",
+        "split_proportional": {
+            "core_feed_gw": core_share,
+            "crystal_feeds_gw": crystal_share,
+            "per_crystal_gw": crystal_share / N_CRYSTALS,
+        },
+    }
+
+
 def thrust_estimate(drive_gw, eta):
     exhaust_mw = drive_gw * 1000.0 * eta
     force_n = THRUST_PER_MW_RECORD * exhaust_mw
@@ -130,6 +164,7 @@ def build_results():
         "radiator": radiator_areas(),
         "ship_allocations": ship_allocations(),
         "balance": balance(),
+        "carveout_ruling": closed_ledger(),
         "thrust_unit_n_per_mw_from_ve": thrust_unit_check(),
         "thrust_design_point": [thrust_estimate(DRIVE_ALLOCATION_GW, e) for e in ETA_CASES],
         "drive_sensitivity_eta1": drive_sensitivity(),

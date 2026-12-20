@@ -24,3 +24,17 @@ allocation, exhaust of record (10 keV protons, 1.384×10⁶ m/s,
 51,061 m² radiating area = 25,530 m² two-face panel area (ruling R3).
 Bus fault record unchanged: N = 20, per-segment event 66.35–69.63 MJ.
 Fuel ledger separate (DT addendum package). Source OPEN.
+
+---
+
+Addendum to this note (2026-12-19 20:27 CST): Brian RULED Path A —
+"Go ahead and carve out all the ledger taps rulings." The 5.115 GW
+ship block is carved out of the engine ledger; engine lines fall to
+48.91875 GW combined; the ledger CLOSES at supply = demand =
+54.03375 GW. Path B is NOT adopted. The split of the carve-out
+across the fusion/crystal lines is not named by the ruling; a
+proportional split (31.415 / 17.504 GW) is shown in the package as
+an allocation choice, NOT record — the record split stays
+34.700 + 19.33375 GW until Brian names a split. Thrust stays a
+derived estimate (7,200 N at η = 1.00, 3,600 N at η = 0.50), not of
+record. Bus/fault record unchanged. Source OPEN.

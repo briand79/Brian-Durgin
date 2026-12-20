@@ -27,6 +27,28 @@
   "ship_fraction_of_supply": 0.09466305781109029,
   "engine_remainder_if_carveout_gw": 48.918749999999996
  },
+ "carveout_ruling": {
+  "ruling": "Path A carve-out (Brian, 2026-12-19 20:27 CST)",
+  "path_b_adopted": false,
+  "supply_gw": 54.03375,
+  "ship_carveout_gw": 5.114999999999999,
+  "ship_lines_gw": {
+   "life_support_gw": 0.01,
+   "plasma_drive_gw": 5.0,
+   "propulsion_adjacent_gw": 0.1,
+   "controls_computing_gw": 0.005
+  },
+  "engine_lines_combined_gw": 48.918749999999996,
+  "demand_gw": 54.03375,
+  "closure_residual_gw": 2.6645352591003757e-15,
+  "bus_total_gw_unchanged": 54.03375,
+  "split_type": "proportional_allocation_choice_not_record",
+  "split_proportional": {
+   "core_feed_gw": 31.415191893955168,
+   "crystal_feeds_gw": 17.50355810604483,
+   "per_crystal_gw": 0.8751779053022416
+  }
+ },
  "thrust_unit_n_per_mw_from_ve": 1.4450867052023122,
  "thrust_design_point": [
   {
