@@ -1,0 +1,18 @@
+LEDGER gap MW: 1.0
+BUS kA: {'total_ka': 5403.375, 'core_ka': 3470.0, 'crystals_ka': 1933.375, 'per_crystal_ka': 96.669, 'per_ring_ka': 966.688, 'sum_check_ka': 5403.375}
+CONE: {'surface_m2': 6647.6101, 'omega_full_sr': 0.7851, 'frac_full': 0.0625, 'patch_full_m2': 415.3345, 'patch_if_half_angle_m2': 1557.5398, 'coverage_pct': 124.9575}
+BUBBLE: {'volume_m3': 50965.0104, 'surface_m2': 6647.6101, 'cross_m2': 1661.9025, 'ship_box_m3': 1871337.195, 'vol_frac_of_box': 0.0272, 'cross_frac_of_frontal': 0.2878, 'd_frac_length': 0.1419, 'd_frac_beam': 0.4868, 'd_frac_height': 0.7529, 'ring_x_radial_margin_m': 1.57, 'ring_y_radial_margin_m': 4.695}
+DIAGONAL m: 343.08
+STATION: {'core_from_bow_m': 243.075, 'core_from_stern_m': 81.025, 'bubble_fwd_extent_from_bow_m': 220.075, 'bubble_aft_extent_from_bow_m': 266.075, 'amidships_from_bow_m': 162.05, 'core_to_amidships_m': 81.025, 'core_to_bow_m': 243.075}
+HULL CORNER RADIUS m: 56.27
+shield at 10.0 m: disc radius to cover amidships crew plane: 6.94 m
+shield at 15.0 m: disc radius to cover amidships crew plane: 10.42 m
+shield at 20.0 m: disc radius to cover amidships crew plane: 13.89 m
+shield at 30.0 m: disc radius to cover amidships crew plane: 20.83 m
+shadow radius, 15 m disc at 20 m, amidships plane: 60.77 m
+shadow radius, 15 m disc at 20 m, bow plane: 182.31 m
+attenuation orders at amidships 81.025 m: 13.07
+attenuation orders at bow 243.075 m: 12.12
+attenuation orders at 100 m: 12.89
+RADIATOR facets: 511
+RADIATOR check: {'flux_w_m2': 117580.88, 'area_m2': 51059.89}
