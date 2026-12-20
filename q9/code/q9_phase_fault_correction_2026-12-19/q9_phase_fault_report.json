@@ -1,0 +1,85 @@
+{
+  "system": "Quantum Nine Prime nine separate nine-state units",
+  "layer": "phase fault correction by Fourier dual decoding",
+  "status": "paper_and_simulation_only_quantum_simulation_only_no_physical_qubit_or_chip_fabrication_next_not_done",
+  "authorship": "designs by Brian Durgin, code written by Muse under his orders",
+  "omega": "exp(2 pi i / 9)",
+  "fourier_shift_mapping": {
+    "exponent_to_fourier_shift": {
+      "1": 1,
+      "2": 2,
+      "3": 3,
+      "4": 4,
+      "5": 5,
+      "6": 6,
+      "7": 7,
+      "8": 8
+    },
+    "max_deviation_from_pure_shift": 6.661980606945928e-16
+  },
+  "computational_invisibility": {
+    "codewords": 6561,
+    "positions": 9,
+    "exponents": 8,
+    "trials": 472392,
+    "probabilities_and_syndrome_unchanged": 472392,
+    "rate": 1.0
+  },
+  "dual_syndrome_table": {
+    "single_phase_faults": 72,
+    "distinct_dual_syndromes": 72,
+    "collisions": 0,
+    "table_entries": 72,
+    "all_distinct": true
+  },
+  "three_unit_state_vector": {
+    "dimension": 729,
+    "logical_values": 9,
+    "positions": 3,
+    "exponents": 8,
+    "trials": 216,
+    "corrected": 216,
+    "clean_trials": 9,
+    "clean_ok": 9,
+    "max_fidelity_error": 1.532107773982716e-14,
+    "rate": 1.0
+  },
+  "sparse_product_code": {
+    "sampled_data_states": 1024,
+    "seed": 20261219,
+    "faults_per_state": 72,
+    "trials": 73728,
+    "corrected": 73728,
+    "failed": 0,
+    "max_unit_fidelity_error": 1.9984014443252818e-15,
+    "rate": 1.0,
+    "sampling_note": "seeded sample of data states, every single phase fault per sampled state"
+  },
+  "double_phase_faults": {
+    "sampled_data_states": 16,
+    "seed": 20261219,
+    "fault_pairs_per_state": 2304,
+    "trials": 36864,
+    "detected_uncorrectable": 36864,
+    "miscorrected_to_wrong_codeword": 0,
+    "returned_original": 0,
+    "undetected_clean": 0,
+    "detected_rate": 1.0
+  },
+  "scaling": {
+    "full_state_dimension": 387420489,
+    "full_state_complex128_bytes": 6198727824,
+    "sparse_product_amplitudes_stored": 81,
+    "three_unit_block_dimension": 729
+  },
+  "limits": [
+    "a phase fault on one computational basis codeword is only a global phase, so it can do no harm there and needs no correction there",
+    "correction is demonstrated on Fourier encoded superposition states, where a phase fault changes relative phases and does real harm",
+    "the nine unit simulation stores product states as nine unit vectors of nine amplitudes, not as a full 9 to the 9 state vector, which is never allocated",
+    "the three unit repetition sub-block is simulated with a full 729 dimensional state vector",
+    "single phase faults are corrected, double phase faults are detected and not corrected at the measured rates, and no claim is made for triple phase faults",
+    "arithmetic is mod 9, a composite ring, and the decoder uses syndrome values directly with no division by 3 or 6",
+    "paper and simulation only, quantum simulation only, no physical qubit, chip, QKD or QRNG is claimed, fabrication is next and not done"
+  ],
+  "elapsed_seconds": 27.729
+}
