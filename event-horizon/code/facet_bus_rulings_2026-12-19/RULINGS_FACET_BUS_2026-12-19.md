@@ -61,7 +61,7 @@ then." Eight mounts per facet, placed at the corners plus the
 edge midpoints, for grading control under the precision class
 (ruling 2) on the flat facet with graded standoffs/adjusters
 (ruling 1). Mount mass is now bounded: 8 mounts per facet × 20
-facets at the parametric 5–50 kg per mount leaves the 8–160 t
+facets at the parametric 5–50 kg per mount leaves the 0.8–8.0 t
 fleet range still open on per-mount mass; the plate mass stands
 ruled at 32 t (ruling 3). Because per-mount mass is not yet
 ruled, no mount mass is added to the 3,504.3 t known record
@@ -109,8 +109,12 @@ next, not done. The 10 kV bus record and the 54.033 GW ledger
 are unchanged by these rulings. Facet plate mass 32 t is now a
 ruled-material computed value (ruling 3); mount count is ruled
 at 8 per facet (ruling 7) but per-mount mass remains parametric
-(8–160 t fleet range still open), so the 3,504.3 t known record
+(0.8–8.0 t fleet range still open), so the 3,504.3 t known record
 total is unchanged.
+CORRECTION (2026-12-19): the mount fleet range in this sheet
+originally read 8–160 t, copied from the facet tolerance report's
+prose; corrected to 0.8–8.0 t per that package's own code table
+(facet_mass.py: 160 mounts × 5–50 kg = 0.8–8.0 t).
 Facet geometry and tolerance behaviour are computed, not
 measured; the real cone and facet behaviour are unmeasured.
 GATE_05 1.489× stands as recorded. Designs and rulings are

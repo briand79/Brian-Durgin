@@ -38,7 +38,7 @@ panels = [
       "Sapphire 10 mm 79.6 t — rejected on mass",
       "Titanium 10 mm 88.6 t — rejected on mass",
       "Mount count ruled 8/facet (ruling 7);",
-      "per-mount mass open, 8–160 t range",
+      "per-mount mass open, 0.8–8.0 t range",
       "3,504.3 t record total unchanged"]),
     (51.5, 12.0, 46.0, 22.5, "#ffb347", "BUS — 10 kV, 54.033 GW ledger (unchanged)",
      ["4. Clearing target: 1 ms  [Brian direct]",
