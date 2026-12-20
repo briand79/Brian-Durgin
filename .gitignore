@@ -1,0 +1,11 @@
+.env
+.env.*
+*.pem
+*.key
+id_rsa
+id_ed25519
+*.p12
+secrets/
+__pycache__/
+*.pyc
+*.pyo

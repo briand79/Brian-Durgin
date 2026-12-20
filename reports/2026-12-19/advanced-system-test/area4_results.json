@@ -1,0 +1,50 @@
+{
+  "emv": {
+    "passed": 6,
+    "failed": 2,
+    "findings": [
+      {
+        "id": "emv_gate_atc_over_16bit",
+        "detail": "EMV.gate accepts ATC=65536 (>0xFFFF 16-bit EMV tag 9F36 limit); no 16-bit ceiling enforced"
+      }
+    ]
+  },
+  "card_reader": {
+    "passed": 6,
+    "failed": 0,
+    "findings": []
+  },
+  "xrpl": {
+    "passed": 3,
+    "failed": 2,
+    "findings": [
+      {
+        "id": "xrpl_nan_inf_in_tx",
+        "detail": "tx_signing_hash/canonical accepted NaN/Inf float in Amount field"
+      },
+      {
+        "id": "xrpl_eight_laws_gate_schema_mismatch",
+        "detail": "XRPL.eight_laws_gate() crashes on every call due to cross-module schema mismatch with SOL_LATTICE_MASTER.DeclaredEffects: TypeError: DeclaredEffects.__init__() got an unexpected keyword argument 'harms_plant_life'. Did you mean 'harms_earth_life'?"
+      }
+    ]
+  },
+  "sol_lattice_master": {
+    "passed": 2,
+    "failed": 2,
+    "findings": [
+      {
+        "id": "slm_quorum_crash",
+        "detail": "quorum check crashed: TypeError: object of type 'int' has no len()"
+      },
+      {
+        "id": "slm_addr_edge",
+        "detail": "Addressing accepted invalid inputs: ['lattice_ip(0) accepted', 'lattice_ip(256) accepted', 'band_of(True) accepted', 'lattice_ip(True) accepted', 'lattice_ip(False) accepted', 'band_of(1.5) accepted', 'lattice_ip(1.5) accepted']"
+      }
+    ]
+  },
+  "host_drivers": {
+    "passed": 2,
+    "failed": 0,
+    "findings": []
+  }
+}

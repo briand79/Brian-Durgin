@@ -1,0 +1,4423 @@
+{
+ "summary_held_failed_broke_total": {
+  "galactus_clean_local": [
+   80,
+   49,
+   9,
+   138
+  ],
+  "galactus_clean_drive": [
+   80,
+   49,
+   9,
+   138
+  ],
+  "galactus_tight_drive": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "sol_drive": [
+   31,
+   26,
+   3,
+   60
+  ],
+  "sol_local": [
+   31,
+   26,
+   3,
+   60
+  ],
+  "bsp_drive_original": {
+   "summary": true,
+   "held_up": 63,
+   "failed_to_reject": 27,
+   "broke": 0,
+   "normal_pass": 7,
+   "normal_fail": 0
+  },
+  "bsp_drive_clean_omega": {
+   "summary": true,
+   "held_up": 63,
+   "failed_to_reject": 27,
+   "broke": 0,
+   "normal_pass": 7,
+   "normal_fail": 0
+  }
+ },
+ "python_results": [
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "CRAM bounds/types",
+   "function": "load_cram",
+   "input": "offset=-1",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with ValueError: cram write out of bounds",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "CRAM bounds/types",
+   "function": "load_cram",
+   "input": "offset=8192",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with ValueError: cram write out of bounds",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "CRAM bounds/types",
+   "function": "load_cram",
+   "input": "offset=8190 len=3 (past 8192)",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with ValueError: cram write out of bounds",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "CRAM bounds/types",
+   "function": "load_cram",
+   "input": "offset=None",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: '<' not supported between instances of 'NoneType' and 'int'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "CRAM bounds/types",
+   "function": "load_cram",
+   "input": "offset='16' str",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: '<' not supported between instances of 'str' and 'int'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "CRAM bounds/types",
+   "function": "load_cram",
+   "input": "offset=1.5 float",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned None",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "CRAM bounds/types",
+   "function": "load_cram",
+   "input": "offset=True bool",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned None",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "CRAM bounds/types",
+   "function": "load_cram",
+   "input": "offset=NaN",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned None",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "CRAM bounds/types",
+   "function": "load_cram",
+   "input": "data='abc' str",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned None",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "CRAM bounds/types",
+   "function": "load_cram",
+   "input": "data=None",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: object of type 'NoneType' has no len()",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "CRAM bounds/types",
+   "function": "load_cram",
+   "input": "data=[1,2,300] list with 300",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Accepted; wrote 4 regs incl. non-byte values [(98, 256), (99, 300)]",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "CRAM bounds/types",
+   "function": "load_cram",
+   "input": "data=[1,'x']",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Accepted; wrote 3 regs incl. non-byte values [(98, 256), (99, 'x')]",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "CRAM bounds/types",
+   "function": "load_cram",
+   "input": "empty data offset 0",
+   "outcome": "HELD_UP",
+   "detail": "Empty payload is a valid no-op write (reclassified from hostile)",
+   "kind": "benign"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "CRAM bounds/types",
+   "function": "read_cram",
+   "input": "offset=0x000 secret region",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with ValueError: secret cram region 0x000-0x05F is unreadable",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "CRAM bounds/types",
+   "function": "read_cram",
+   "input": "offset=0x05F secret region",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with ValueError: secret cram region 0x000-0x05F is unreadable",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "CRAM bounds/types",
+   "function": "read_cram",
+   "input": "offset=-1",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with ValueError: secret cram region 0x000-0x05F is unreadable",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "CRAM bounds/types",
+   "function": "read_cram",
+   "input": "length=-1",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned b''",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "CRAM bounds/types",
+   "function": "read_cram",
+   "input": "offset=0x1FFF len=16 (past 8192 end)",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "CRAM bounds/types",
+   "function": "read_cram",
+   "input": "offset=0x2000 beyond CRAM",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned b'\\x00'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "CRAM bounds/types",
+   "function": "read_cram",
+   "input": "length=None",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: 'NoneType' object cannot be interpreted as an integer",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "CRAM bounds/types",
+   "function": "read_cram",
+   "input": "length='4'",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: 'str' object cannot be interpreted as an integer",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "CRAM bounds/types",
+   "function": "read_cram",
+   "input": "offset=None",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: '<' not supported between instances of 'NoneType' and 'int'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "CRAM bounds/types",
+   "function": "read_cram",
+   "input": "length=1.5",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: 'float' object cannot be interpreted as an integer",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "CRAM bounds/types",
+   "function": "read_cram",
+   "input": "length=True bool",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned b'\\x00'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "CRAM bounds/types",
+   "function": "read_cram",
+   "input": "length=1e9 (unbounded loop)",
+   "outcome": "BROKE",
+   "detail": "HANG/TIMEOUT (2.0s)",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "CRAM bounds/types",
+   "function": "read_cram",
+   "input": "offset=Inf",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned b'\\x00'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Provisioning material",
+   "function": "provision_and_seal",
+   "input": "aead_key 31 bytes",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with ValueError: invalid key or pin material length",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Provisioning material",
+   "function": "provision_and_seal",
+   "input": "aead_key=None",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: object of type 'NoneType' has no len()",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Provisioning material",
+   "function": "provision_and_seal",
+   "input": "aead_key str len 32",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: can assign only bytes, buffers, or iterables of ints in range(0, 256)",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Provisioning material",
+   "function": "provision_and_seal",
+   "input": "pin_salt empty",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with ValueError: invalid key or pin material length",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Provisioning material",
+   "function": "provision_and_seal",
+   "input": "pin 9 bytes",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with ValueError: invalid key or pin material length",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Provisioning material",
+   "function": "provision_and_seal",
+   "input": "pin str len 8",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: can't concat str to bytes",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Provisioning material",
+   "function": "provision_and_seal",
+   "input": "operator_pk 59 bytes",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with ValueError: invalid lms public key table",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Provisioning material",
+   "function": "provision_and_seal",
+   "input": "10 member keys",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with ValueError: invalid lms public key table",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Provisioning material",
+   "function": "provision_and_seal",
+   "input": "12 member keys",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with ValueError: invalid lms public key table",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Provisioning material",
+   "function": "provision_and_seal",
+   "input": "member_pks=None",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: object of type 'NoneType' has no len()",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Provisioning material",
+   "function": "provision_and_seal",
+   "input": "one member key 59 bytes",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with ValueError: invalid lms public key table",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Provisioning material",
+   "function": "provision_and_seal",
+   "input": "member keys as str",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: can assign only bytes, buffers, or iterables of ints in range(0, 256)",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Provisioning material",
+   "function": "provision_and_seal",
+   "input": "anchor sig 6145 bytes",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with ValueError: signature exceeds 6144 bytes",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Provisioning material",
+   "function": "provision_and_seal",
+   "input": "anchor sig None",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: object of type 'NoneType' has no len()",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Provisioning material",
+   "function": "provision_and_seal",
+   "input": "anchor sig str",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned b'h\\x11~T\\x02P\\xf7\\x17 \\x94\\xfd\\xf6u\\xd64\\x0c5\\xffo\\x9c\\xb7\\xee\\x0c\\x03I\\x7f\\x1a\\tg\\xb7\\xe6}'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Provisioning material",
+   "function": "provision_and_seal",
+   "input": "aead_key bytearray (valid type)",
+   "outcome": "HELD_UP",
+   "detail": "bytearray accepted as bytes-like (benign)",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Device state/response",
+   "function": "provision_and_seal",
+   "input": "crypto stays busy forever",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TimeoutError: crypto completion timeout",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Device state/response",
+   "function": "provision_and_seal",
+   "input": "crypto result code 3",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with GalactusProtocolError: crypto error 3 lms 0",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Device state/response",
+   "function": "provision_and_seal",
+   "input": "done but seal flag not asserted",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with GalactusProtocolError: seal flag not asserted",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Device identity",
+   "function": "verify_identity",
+   "input": "device id XXXX",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with GalactusProtocolError: unexpected device id: 'XXXX'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Device identity",
+   "function": "verify_identity",
+   "input": "device id 0",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with GalactusProtocolError: unexpected device id: '\\x00\\x00\\x00\\x00'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Device identity",
+   "function": "verify_identity",
+   "input": "device id 0xFFFFFFFF",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with GalactusProtocolError: unexpected device id: '\ufffd\ufffd\ufffd\ufffd'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Corrupted transport response",
+   "function": "verify_identity",
+   "input": "transport returns str",
+   "outcome": "BROKE",
+   "detail": "Unhandled error: required argument is not an integer",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Corrupted transport response",
+   "function": "verify_identity",
+   "input": "transport returns -1",
+   "outcome": "BROKE",
+   "detail": "Unhandled error: 'I' format requires 0 <= number <= 4294967295",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Corrupted transport response",
+   "function": "verify_identity",
+   "input": "transport returns 2**40",
+   "outcome": "BROKE",
+   "detail": "Unhandled error: 'I' format requires 0 <= number <= 4294967295",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Operator auth args",
+   "function": "run_op_auth",
+   "input": "op_cmd=-1",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned {'cr_status': 0, 'auth_ctr': 0, 'challenge_hex': '0000000000000000000000000000000000000000000000000000000000000000', 'cfg_unlock_pending': False, 'task_approval_valid': False, 'approved_task_id': 0}",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Operator auth args",
+   "function": "run_op_auth",
+   "input": "op_cmd=0x1FFFF (>16 bits)",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned {'cr_status': 0, 'auth_ctr': 0, 'challenge_hex': '0000000000000000000000000000000000000000000000000000000000000000', 'cfg_unlock_pending': False, 'task_approval_valid': False, 'approved_task_id': 0}",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Operator auth args",
+   "function": "run_op_auth",
+   "input": "sig_len=-1",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned {'cr_status': 0, 'auth_ctr': 0, 'challenge_hex': '0000000000000000000000000000000000000000000000000000000000000000', 'cfg_unlock_pending': False, 'task_approval_valid': False, 'approved_task_id': 0}",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Operator auth args",
+   "function": "run_op_auth",
+   "input": "sig_len=70000",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned {'cr_status': 0, 'auth_ctr': 0, 'challenge_hex': '0000000000000000000000000000000000000000000000000000000000000000', 'cfg_unlock_pending': False, 'task_approval_valid': False, 'approved_task_id': 0}",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Operator auth args",
+   "function": "run_op_auth",
+   "input": "sig_len=1e9",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned {'cr_status': 0, 'auth_ctr': 0, 'challenge_hex': '0000000000000000000000000000000000000000000000000000000000000000', 'cfg_unlock_pending': False, 'task_approval_valid': False, 'approved_task_id': 0}",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Operator auth args",
+   "function": "run_op_auth",
+   "input": "op_cmd=None",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: unsupported operand type(s) for &: 'NoneType' and 'int'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Operator auth args",
+   "function": "run_op_auth",
+   "input": "sig_len=None",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: unsupported operand type(s) for &: 'NoneType' and 'int'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Operator auth args",
+   "function": "run_op_auth",
+   "input": "op_cmd=1.5",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: unsupported operand type(s) for &: 'float' and 'int'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Operator auth args",
+   "function": "run_op_auth",
+   "input": "op_cmd=True bool",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned {'cr_status': 0, 'auth_ctr': 0, 'challenge_hex': '0000000000000000000000000000000000000000000000000000000000000000', 'cfg_unlock_pending': False, 'task_approval_valid': False, 'approved_task_id': 0}",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Operator auth args",
+   "function": "run_op_auth",
+   "input": "op_cmd='2'",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: unsupported operand type(s) for &: 'str' and 'int'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Operator auth args",
+   "function": "run_op_auth",
+   "input": "sig_len=0 (no signature)",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned {'cr_status': 0, 'auth_ctr': 0, 'challenge_hex': '0000000000000000000000000000000000000000000000000000000000000000', 'cfg_unlock_pending': False, 'task_approval_valid': False, 'approved_task_id': 0}",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Quorum round args",
+   "function": "open_quorum_round",
+   "input": "purpose=0 (undefined)",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned (0, b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00')",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Quorum round args",
+   "function": "open_quorum_round",
+   "input": "purpose=4 (>2 bits)",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned (0, b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00')",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Quorum round args",
+   "function": "open_quorum_round",
+   "input": "purpose=-1",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned (0, b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00')",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Quorum round args",
+   "function": "open_quorum_round",
+   "input": "task_id=256",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned (0, b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00')",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Quorum round args",
+   "function": "open_quorum_round",
+   "input": "task_id=-1",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned (0, b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00')",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Quorum round args",
+   "function": "open_quorum_round",
+   "input": "effects=256",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned (0, b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00')",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Quorum round args",
+   "function": "open_quorum_round",
+   "input": "purpose=None",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: unsupported operand type(s) for &: 'NoneType' and 'int'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Quorum round args",
+   "function": "open_quorum_round",
+   "input": "purpose=1.0 float",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: unsupported operand type(s) for &: 'float' and 'int'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Quorum round args",
+   "function": "open_quorum_round",
+   "input": "purpose='1'",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: unsupported operand type(s) for &: 'str' and 'int'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Quorum votes",
+   "function": "verify_quorum_votes",
+   "input": "member_id=0",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with ValueError: member_id must be 1..11",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Quorum votes",
+   "function": "verify_quorum_votes",
+   "input": "member_id=12",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with ValueError: member_id must be 1..11",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Quorum votes",
+   "function": "verify_quorum_votes",
+   "input": "member_id=-1",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with ValueError: member_id must be 1..11",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Quorum votes",
+   "function": "verify_quorum_votes",
+   "input": "member_id='1' str",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: '<=' not supported between instances of 'int' and 'str'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Quorum votes",
+   "function": "verify_quorum_votes",
+   "input": "sig is str",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned {'quorum_met': False, 'vote_count': 0, 'bitmap': 0}",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Quorum votes",
+   "function": "verify_quorum_votes",
+   "input": "sig is None",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: object of type 'NoneType' has no len()",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Quorum votes",
+   "function": "verify_quorum_votes",
+   "input": "member_sigs=None",
+   "outcome": "BROKE",
+   "detail": "Unhandled AttributeError: 'NoneType' object has no attribute 'items'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Quorum votes",
+   "function": "verify_quorum_votes",
+   "input": "sig 6145 bytes (> CRAM sig buffer room)",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with ValueError: cram write out of bounds",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Quorum votes",
+   "function": "verify_quorum_votes",
+   "input": "member_sigs is list",
+   "outcome": "BROKE",
+   "detail": "Unhandled AttributeError: 'list' object has no attribute 'items'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Quorum votes",
+   "function": "verify_quorum_votes",
+   "input": "empty signature",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Empty vote signature accepted/processed: {'quorum_met': False, 'vote_count': 0, 'bitmap': 0}",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Gated task args",
+   "function": "submit_gated_task",
+   "input": "task_id=-1",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned {'passed': True, 'quorum_count': 0, 'effects': 0, 'task_id': 0, 'verdict_code': 0}",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Gated task args",
+   "function": "submit_gated_task",
+   "input": "task_id=256 (>8 bits)",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned {'passed': True, 'quorum_count': 0, 'effects': 0, 'task_id': 0, 'verdict_code': 0}",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Gated task args",
+   "function": "submit_gated_task",
+   "input": "task_id=None",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: unsupported operand type(s) for &: 'NoneType' and 'int'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Gated task args",
+   "function": "submit_gated_task",
+   "input": "task_id=True bool",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned {'passed': True, 'quorum_count': 0, 'effects': 0, 'task_id': 0, 'verdict_code': 0}",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Gated task args",
+   "function": "submit_gated_task",
+   "input": "effects=256 (>8 bits)",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned {'passed': True, 'quorum_count': 0, 'effects': 0, 'task_id': 0, 'verdict_code': 0}",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Gated task args",
+   "function": "submit_gated_task",
+   "input": "effects=-1",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with ValueError: at least 7 member signatures required",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Gated task args",
+   "function": "submit_gated_task",
+   "input": "entry_pc=256",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned {'passed': True, 'quorum_count': 0, 'effects': 0, 'task_id': 0, 'verdict_code': 0}",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Gated task args",
+   "function": "submit_gated_task",
+   "input": "entry_pc=-1",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned {'passed': True, 'quorum_count': 0, 'effects': 0, 'task_id': 0, 'verdict_code': 0}",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Gated task args",
+   "function": "submit_gated_task",
+   "input": "ch_mask=0x1FFFF (>16 bits)",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned {'passed': True, 'quorum_count': 0, 'effects': 0, 'task_id': 0, 'verdict_code': 0}",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Gated task args",
+   "function": "submit_gated_task",
+   "input": "ch_mask=None",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: unsupported operand type(s) for &: 'NoneType' and 'int'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Gated task args",
+   "function": "submit_gated_task",
+   "input": "op_sig_len=-5",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned {'passed': True, 'quorum_count': 0, 'effects': 0, 'task_id': 0, 'verdict_code': 0}",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Gated task args",
+   "function": "submit_gated_task",
+   "input": "op_sig_len=0 (no operator signature)",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned {'passed': True, 'quorum_count': 0, 'effects': 0, 'task_id': 0, 'verdict_code': 0}",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Gated task args",
+   "function": "submit_gated_task",
+   "input": "op_sig_len=None",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: unsupported operand type(s) for &: 'NoneType' and 'int'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Gated task args",
+   "function": "submit_gated_task",
+   "input": "critical=True, no member sigs",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with ValueError: at least 7 member signatures required",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Gated task args",
+   "function": "submit_gated_task",
+   "input": "critical=True, only 6 member sigs",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with ValueError: at least 7 member signatures required",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Gated task args",
+   "function": "submit_gated_task",
+   "input": "effects bit 0x20 set, empty member sigs",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with ValueError: at least 7 member signatures required",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Gated task args",
+   "function": "submit_gated_task",
+   "input": "critical='yes' truthy str",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with ValueError: at least 7 member signatures required",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Gated task args",
+   "function": "submit_gated_task",
+   "input": "task_id=2**70",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned {'passed': True, 'quorum_count': 0, 'effects': 0, 'task_id': 0, 'verdict_code': 0}",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Gated task args",
+   "function": "submit_gated_task",
+   "input": "effects 0x20, 7 sigs, device reports quorum_met=0 (control)",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with GalactusProtocolError: quorum not met across 3 blocs",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Gated task args",
+   "function": "op_cmd_task_approve",
+   "input": "task_id=-1",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned 65286",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Gated task args",
+   "function": "op_cmd_task_approve",
+   "input": "task_id=256",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned 6",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Gated task args",
+   "function": "op_cmd_task_approve",
+   "input": "task_id=None",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: unsupported operand type(s) for &: 'NoneType' and 'int'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Gated task args",
+   "function": "op_cmd_task_approve",
+   "input": "task_id=1.5",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: unsupported operand type(s) for &: 'float' and 'int'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Timeouts (NaN/Inf/negative)",
+   "function": "_wait_crypto_done",
+   "input": "timeout_s=NaN",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TimeoutError: crypto completion timeout",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Timeouts (NaN/Inf/negative)",
+   "function": "_wait_crypto_done",
+   "input": "timeout_s=Inf",
+   "outcome": "BROKE",
+   "detail": "HANG/TIMEOUT (2.0s)",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Timeouts (NaN/Inf/negative)",
+   "function": "_wait_crypto_done",
+   "input": "timeout_s=-1",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TimeoutError: crypto completion timeout",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Timeouts (NaN/Inf/negative)",
+   "function": "_wait_crypto_done",
+   "input": "timeout_s=None",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: unsupported operand type(s) for +: 'float' and 'NoneType'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Timeouts (NaN/Inf/negative)",
+   "function": "_wait_crypto_done",
+   "input": "timeout_s='2'",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: unsupported operand type(s) for +: 'float' and 'str'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Serial port config",
+   "function": "SerialTransport.__init__",
+   "input": "port=None",
+   "outcome": "BROKE",
+   "detail": "Unhandled SerialException: invalid port",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Serial port config",
+   "function": "SerialTransport.__init__",
+   "input": "port=123 int",
+   "outcome": "BROKE",
+   "detail": "Unhandled SerialException: invalid port",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Serial port config",
+   "function": "SerialTransport.__init__",
+   "input": "baudrate=-1",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with ValueError: invalid baudrate",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Serial port config",
+   "function": "SerialTransport.__init__",
+   "input": "baudrate=0",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with ValueError: invalid baudrate",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Serial port config",
+   "function": "SerialTransport.__init__",
+   "input": "baudrate='115200'",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with ValueError: invalid baudrate",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Serial port config",
+   "function": "SerialTransport.__init__",
+   "input": "timeout=-1",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned <gal_galactus255_host_driver_py [local omega_clean copy].SerialTransport object at 0x7facdac22250>",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Serial port config",
+   "function": "SerialTransport.__init__",
+   "input": "timeout=NaN",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned <gal_galactus255_host_driver_py [local omega_clean copy].SerialTransport object at 0x7facdac22250>",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Serial port config",
+   "function": "SerialTransport.__init__",
+   "input": "port='' empty",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned <gal_galactus255_host_driver_py [local omega_clean copy].SerialTransport object at 0x7facdac2b550>",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Register address/value range",
+   "function": "SerialTransport.write_reg",
+   "input": "addr=-1",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned [b'W\\xff\\x00\\x00\\x00\\x01']",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Register address/value range",
+   "function": "SerialTransport.write_reg",
+   "input": "addr=256 (>8 bits)",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned [b'W\\x00\\x00\\x00\\x00\\x01']",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Register address/value range",
+   "function": "SerialTransport.write_reg",
+   "input": "addr=None",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: unsupported operand type(s) for &: 'NoneType' and 'int'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Register address/value range",
+   "function": "SerialTransport.write_reg",
+   "input": "addr='4'",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: unsupported operand type(s) for &: 'str' and 'int'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Register address/value range",
+   "function": "SerialTransport.write_reg",
+   "input": "addr=1.5",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: unsupported operand type(s) for &: 'float' and 'int'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Register address/value range",
+   "function": "SerialTransport.write_reg",
+   "input": "addr=True",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned [b'W\\x01\\x00\\x00\\x00\\x01']",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Register address/value range",
+   "function": "SerialTransport.write_reg",
+   "input": "value=-1",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned [b'W\\x04\\xff\\xff\\xff\\xff']",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Register address/value range",
+   "function": "SerialTransport.write_reg",
+   "input": "value=2**32",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned [b'W\\x04\\x00\\x00\\x00\\x00']",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Register address/value range",
+   "function": "SerialTransport.write_reg",
+   "input": "value=None",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: unsupported operand type(s) for &: 'NoneType' and 'int'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Register address/value range",
+   "function": "SerialTransport.write_reg",
+   "input": "value=1.5",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: unsupported operand type(s) for &: 'float' and 'int'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Register address/value range",
+   "function": "SerialTransport.write_reg",
+   "input": "value='1'",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: unsupported operand type(s) for &: 'str' and 'int'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Corrupted/missing ACK",
+   "function": "SerialTransport.write_reg",
+   "input": "no ACK (timeout, empty read)",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with GalactusProtocolError: write ack failed at 0x04",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Corrupted/missing ACK",
+   "function": "SerialTransport.write_reg",
+   "input": "NACK byte 'N'",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with GalactusProtocolError: write ack failed at 0x04",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Corrupted/missing ACK",
+   "function": "SerialTransport.write_reg",
+   "input": "lowercase 'k'",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with GalactusProtocolError: write ack failed at 0x04",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Truncated frames",
+   "function": "SerialTransport.read_reg",
+   "input": "read timeout, 0 bytes",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with GalactusProtocolError: read timeout at 0x00",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Truncated frames",
+   "function": "SerialTransport.read_reg",
+   "input": "truncated 2-byte response",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with GalactusProtocolError: read timeout at 0x00",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Truncated frames",
+   "function": "SerialTransport.read_reg",
+   "input": "truncated 3-byte response",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with GalactusProtocolError: read timeout at 0x00",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Register address/value range",
+   "function": "SerialTransport.read_reg",
+   "input": "addr=-1",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned (1, [b'R\\xff'])",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Register address/value range",
+   "function": "SerialTransport.read_reg",
+   "input": "addr=256",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned (1, [b'R\\x00'])",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Register address/value range",
+   "function": "SerialTransport.read_reg",
+   "input": "addr=None",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: unsupported operand type(s) for &: 'NoneType' and 'int'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "category": "Random fuzz",
+   "function": "all driver methods (600 random calls)",
+   "input": "600 seeded random hostile calls",
+   "outcome": "HELD_UP",
+   "detail": "0 unhandled crashes or hangs across 600 random calls",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "CRAM bounds/types",
+   "function": "load_cram",
+   "input": "offset=-1",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with ValueError: cram write out of bounds",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "CRAM bounds/types",
+   "function": "load_cram",
+   "input": "offset=8192",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with ValueError: cram write out of bounds",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "CRAM bounds/types",
+   "function": "load_cram",
+   "input": "offset=8190 len=3 (past 8192)",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with ValueError: cram write out of bounds",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "CRAM bounds/types",
+   "function": "load_cram",
+   "input": "offset=None",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: '<' not supported between instances of 'NoneType' and 'int'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "CRAM bounds/types",
+   "function": "load_cram",
+   "input": "offset='16' str",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: '<' not supported between instances of 'str' and 'int'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "CRAM bounds/types",
+   "function": "load_cram",
+   "input": "offset=1.5 float",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned None",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "CRAM bounds/types",
+   "function": "load_cram",
+   "input": "offset=True bool",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned None",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "CRAM bounds/types",
+   "function": "load_cram",
+   "input": "offset=NaN",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned None",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "CRAM bounds/types",
+   "function": "load_cram",
+   "input": "data='abc' str",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned None",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "CRAM bounds/types",
+   "function": "load_cram",
+   "input": "data=None",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: object of type 'NoneType' has no len()",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "CRAM bounds/types",
+   "function": "load_cram",
+   "input": "data=[1,2,300] list with 300",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Accepted; wrote 4 regs incl. non-byte values [(98, 256), (99, 300)]",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "CRAM bounds/types",
+   "function": "load_cram",
+   "input": "data=[1,'x']",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Accepted; wrote 3 regs incl. non-byte values [(98, 256), (99, 'x')]",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "CRAM bounds/types",
+   "function": "load_cram",
+   "input": "empty data offset 0",
+   "outcome": "HELD_UP",
+   "detail": "Empty payload is a valid no-op write (reclassified from hostile)",
+   "kind": "benign"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "CRAM bounds/types",
+   "function": "read_cram",
+   "input": "offset=0x000 secret region",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with ValueError: secret cram region 0x000-0x05F is unreadable",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "CRAM bounds/types",
+   "function": "read_cram",
+   "input": "offset=0x05F secret region",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with ValueError: secret cram region 0x000-0x05F is unreadable",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "CRAM bounds/types",
+   "function": "read_cram",
+   "input": "offset=-1",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with ValueError: secret cram region 0x000-0x05F is unreadable",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "CRAM bounds/types",
+   "function": "read_cram",
+   "input": "length=-1",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned b''",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "CRAM bounds/types",
+   "function": "read_cram",
+   "input": "offset=0x1FFF len=16 (past 8192 end)",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "CRAM bounds/types",
+   "function": "read_cram",
+   "input": "offset=0x2000 beyond CRAM",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned b'\\x00'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "CRAM bounds/types",
+   "function": "read_cram",
+   "input": "length=None",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: 'NoneType' object cannot be interpreted as an integer",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "CRAM bounds/types",
+   "function": "read_cram",
+   "input": "length='4'",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: 'str' object cannot be interpreted as an integer",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "CRAM bounds/types",
+   "function": "read_cram",
+   "input": "offset=None",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: '<' not supported between instances of 'NoneType' and 'int'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "CRAM bounds/types",
+   "function": "read_cram",
+   "input": "length=1.5",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: 'float' object cannot be interpreted as an integer",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "CRAM bounds/types",
+   "function": "read_cram",
+   "input": "length=True bool",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned b'\\x00'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "CRAM bounds/types",
+   "function": "read_cram",
+   "input": "length=1e9 (unbounded loop)",
+   "outcome": "BROKE",
+   "detail": "HANG/TIMEOUT (2.0s)",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "CRAM bounds/types",
+   "function": "read_cram",
+   "input": "offset=Inf",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned b'\\x00'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Provisioning material",
+   "function": "provision_and_seal",
+   "input": "aead_key 31 bytes",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with ValueError: invalid key or pin material length",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Provisioning material",
+   "function": "provision_and_seal",
+   "input": "aead_key=None",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: object of type 'NoneType' has no len()",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Provisioning material",
+   "function": "provision_and_seal",
+   "input": "aead_key str len 32",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: can assign only bytes, buffers, or iterables of ints in range(0, 256)",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Provisioning material",
+   "function": "provision_and_seal",
+   "input": "pin_salt empty",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with ValueError: invalid key or pin material length",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Provisioning material",
+   "function": "provision_and_seal",
+   "input": "pin 9 bytes",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with ValueError: invalid key or pin material length",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Provisioning material",
+   "function": "provision_and_seal",
+   "input": "pin str len 8",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: can't concat str to bytes",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Provisioning material",
+   "function": "provision_and_seal",
+   "input": "operator_pk 59 bytes",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with ValueError: invalid lms public key table",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Provisioning material",
+   "function": "provision_and_seal",
+   "input": "10 member keys",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with ValueError: invalid lms public key table",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Provisioning material",
+   "function": "provision_and_seal",
+   "input": "12 member keys",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with ValueError: invalid lms public key table",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Provisioning material",
+   "function": "provision_and_seal",
+   "input": "member_pks=None",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: object of type 'NoneType' has no len()",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Provisioning material",
+   "function": "provision_and_seal",
+   "input": "one member key 59 bytes",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with ValueError: invalid lms public key table",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Provisioning material",
+   "function": "provision_and_seal",
+   "input": "member keys as str",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: can assign only bytes, buffers, or iterables of ints in range(0, 256)",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Provisioning material",
+   "function": "provision_and_seal",
+   "input": "anchor sig 6145 bytes",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with ValueError: signature exceeds 6144 bytes",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Provisioning material",
+   "function": "provision_and_seal",
+   "input": "anchor sig None",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: object of type 'NoneType' has no len()",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Provisioning material",
+   "function": "provision_and_seal",
+   "input": "anchor sig str",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned b'h\\x11~T\\x02P\\xf7\\x17 \\x94\\xfd\\xf6u\\xd64\\x0c5\\xffo\\x9c\\xb7\\xee\\x0c\\x03I\\x7f\\x1a\\tg\\xb7\\xe6}'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Provisioning material",
+   "function": "provision_and_seal",
+   "input": "aead_key bytearray (valid type)",
+   "outcome": "HELD_UP",
+   "detail": "bytearray accepted as bytes-like (benign)",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Device state/response",
+   "function": "provision_and_seal",
+   "input": "crypto stays busy forever",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TimeoutError: crypto completion timeout",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Device state/response",
+   "function": "provision_and_seal",
+   "input": "crypto result code 3",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with GalactusProtocolError: crypto error 3 lms 0",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Device state/response",
+   "function": "provision_and_seal",
+   "input": "done but seal flag not asserted",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with GalactusProtocolError: seal flag not asserted",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Device identity",
+   "function": "verify_identity",
+   "input": "device id XXXX",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with GalactusProtocolError: unexpected device id: 'XXXX'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Device identity",
+   "function": "verify_identity",
+   "input": "device id 0",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with GalactusProtocolError: unexpected device id: '\\x00\\x00\\x00\\x00'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Device identity",
+   "function": "verify_identity",
+   "input": "device id 0xFFFFFFFF",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with GalactusProtocolError: unexpected device id: '\ufffd\ufffd\ufffd\ufffd'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Corrupted transport response",
+   "function": "verify_identity",
+   "input": "transport returns str",
+   "outcome": "BROKE",
+   "detail": "Unhandled error: required argument is not an integer",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Corrupted transport response",
+   "function": "verify_identity",
+   "input": "transport returns -1",
+   "outcome": "BROKE",
+   "detail": "Unhandled error: 'I' format requires 0 <= number <= 4294967295",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Corrupted transport response",
+   "function": "verify_identity",
+   "input": "transport returns 2**40",
+   "outcome": "BROKE",
+   "detail": "Unhandled error: 'I' format requires 0 <= number <= 4294967295",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Operator auth args",
+   "function": "run_op_auth",
+   "input": "op_cmd=-1",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned {'cr_status': 0, 'auth_ctr': 0, 'challenge_hex': '0000000000000000000000000000000000000000000000000000000000000000', 'cfg_unlock_pending': False, 'task_approval_valid': False, 'approved_task_id': 0}",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Operator auth args",
+   "function": "run_op_auth",
+   "input": "op_cmd=0x1FFFF (>16 bits)",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned {'cr_status': 0, 'auth_ctr': 0, 'challenge_hex': '0000000000000000000000000000000000000000000000000000000000000000', 'cfg_unlock_pending': False, 'task_approval_valid': False, 'approved_task_id': 0}",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Operator auth args",
+   "function": "run_op_auth",
+   "input": "sig_len=-1",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned {'cr_status': 0, 'auth_ctr': 0, 'challenge_hex': '0000000000000000000000000000000000000000000000000000000000000000', 'cfg_unlock_pending': False, 'task_approval_valid': False, 'approved_task_id': 0}",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Operator auth args",
+   "function": "run_op_auth",
+   "input": "sig_len=70000",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned {'cr_status': 0, 'auth_ctr': 0, 'challenge_hex': '0000000000000000000000000000000000000000000000000000000000000000', 'cfg_unlock_pending': False, 'task_approval_valid': False, 'approved_task_id': 0}",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Operator auth args",
+   "function": "run_op_auth",
+   "input": "sig_len=1e9",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned {'cr_status': 0, 'auth_ctr': 0, 'challenge_hex': '0000000000000000000000000000000000000000000000000000000000000000', 'cfg_unlock_pending': False, 'task_approval_valid': False, 'approved_task_id': 0}",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Operator auth args",
+   "function": "run_op_auth",
+   "input": "op_cmd=None",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: unsupported operand type(s) for &: 'NoneType' and 'int'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Operator auth args",
+   "function": "run_op_auth",
+   "input": "sig_len=None",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: unsupported operand type(s) for &: 'NoneType' and 'int'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Operator auth args",
+   "function": "run_op_auth",
+   "input": "op_cmd=1.5",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: unsupported operand type(s) for &: 'float' and 'int'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Operator auth args",
+   "function": "run_op_auth",
+   "input": "op_cmd=True bool",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned {'cr_status': 0, 'auth_ctr': 0, 'challenge_hex': '0000000000000000000000000000000000000000000000000000000000000000', 'cfg_unlock_pending': False, 'task_approval_valid': False, 'approved_task_id': 0}",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Operator auth args",
+   "function": "run_op_auth",
+   "input": "op_cmd='2'",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: unsupported operand type(s) for &: 'str' and 'int'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Operator auth args",
+   "function": "run_op_auth",
+   "input": "sig_len=0 (no signature)",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned {'cr_status': 0, 'auth_ctr': 0, 'challenge_hex': '0000000000000000000000000000000000000000000000000000000000000000', 'cfg_unlock_pending': False, 'task_approval_valid': False, 'approved_task_id': 0}",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Quorum round args",
+   "function": "open_quorum_round",
+   "input": "purpose=0 (undefined)",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned (0, b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00')",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Quorum round args",
+   "function": "open_quorum_round",
+   "input": "purpose=4 (>2 bits)",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned (0, b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00')",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Quorum round args",
+   "function": "open_quorum_round",
+   "input": "purpose=-1",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned (0, b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00')",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Quorum round args",
+   "function": "open_quorum_round",
+   "input": "task_id=256",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned (0, b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00')",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Quorum round args",
+   "function": "open_quorum_round",
+   "input": "task_id=-1",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned (0, b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00')",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Quorum round args",
+   "function": "open_quorum_round",
+   "input": "effects=256",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned (0, b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00')",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Quorum round args",
+   "function": "open_quorum_round",
+   "input": "purpose=None",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: unsupported operand type(s) for &: 'NoneType' and 'int'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Quorum round args",
+   "function": "open_quorum_round",
+   "input": "purpose=1.0 float",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: unsupported operand type(s) for &: 'float' and 'int'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Quorum round args",
+   "function": "open_quorum_round",
+   "input": "purpose='1'",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: unsupported operand type(s) for &: 'str' and 'int'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Quorum votes",
+   "function": "verify_quorum_votes",
+   "input": "member_id=0",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with ValueError: member_id must be 1..11",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Quorum votes",
+   "function": "verify_quorum_votes",
+   "input": "member_id=12",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with ValueError: member_id must be 1..11",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Quorum votes",
+   "function": "verify_quorum_votes",
+   "input": "member_id=-1",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with ValueError: member_id must be 1..11",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Quorum votes",
+   "function": "verify_quorum_votes",
+   "input": "member_id='1' str",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: '<=' not supported between instances of 'int' and 'str'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Quorum votes",
+   "function": "verify_quorum_votes",
+   "input": "sig is str",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned {'quorum_met': False, 'vote_count': 0, 'bitmap': 0}",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Quorum votes",
+   "function": "verify_quorum_votes",
+   "input": "sig is None",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: object of type 'NoneType' has no len()",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Quorum votes",
+   "function": "verify_quorum_votes",
+   "input": "member_sigs=None",
+   "outcome": "BROKE",
+   "detail": "Unhandled AttributeError: 'NoneType' object has no attribute 'items'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Quorum votes",
+   "function": "verify_quorum_votes",
+   "input": "sig 6145 bytes (> CRAM sig buffer room)",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with ValueError: cram write out of bounds",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Quorum votes",
+   "function": "verify_quorum_votes",
+   "input": "member_sigs is list",
+   "outcome": "BROKE",
+   "detail": "Unhandled AttributeError: 'list' object has no attribute 'items'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Quorum votes",
+   "function": "verify_quorum_votes",
+   "input": "empty signature",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Empty vote signature accepted/processed: {'quorum_met': False, 'vote_count': 0, 'bitmap': 0}",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Gated task args",
+   "function": "submit_gated_task",
+   "input": "task_id=-1",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned {'passed': True, 'quorum_count': 0, 'effects': 0, 'task_id': 0, 'verdict_code': 0}",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Gated task args",
+   "function": "submit_gated_task",
+   "input": "task_id=256 (>8 bits)",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned {'passed': True, 'quorum_count': 0, 'effects': 0, 'task_id': 0, 'verdict_code': 0}",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Gated task args",
+   "function": "submit_gated_task",
+   "input": "task_id=None",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: unsupported operand type(s) for &: 'NoneType' and 'int'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Gated task args",
+   "function": "submit_gated_task",
+   "input": "task_id=True bool",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned {'passed': True, 'quorum_count': 0, 'effects': 0, 'task_id': 0, 'verdict_code': 0}",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Gated task args",
+   "function": "submit_gated_task",
+   "input": "effects=256 (>8 bits)",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned {'passed': True, 'quorum_count': 0, 'effects': 0, 'task_id': 0, 'verdict_code': 0}",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Gated task args",
+   "function": "submit_gated_task",
+   "input": "effects=-1",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with ValueError: at least 7 member signatures required",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Gated task args",
+   "function": "submit_gated_task",
+   "input": "entry_pc=256",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned {'passed': True, 'quorum_count': 0, 'effects': 0, 'task_id': 0, 'verdict_code': 0}",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Gated task args",
+   "function": "submit_gated_task",
+   "input": "entry_pc=-1",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned {'passed': True, 'quorum_count': 0, 'effects': 0, 'task_id': 0, 'verdict_code': 0}",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Gated task args",
+   "function": "submit_gated_task",
+   "input": "ch_mask=0x1FFFF (>16 bits)",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned {'passed': True, 'quorum_count': 0, 'effects': 0, 'task_id': 0, 'verdict_code': 0}",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Gated task args",
+   "function": "submit_gated_task",
+   "input": "ch_mask=None",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: unsupported operand type(s) for &: 'NoneType' and 'int'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Gated task args",
+   "function": "submit_gated_task",
+   "input": "op_sig_len=-5",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned {'passed': True, 'quorum_count': 0, 'effects': 0, 'task_id': 0, 'verdict_code': 0}",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Gated task args",
+   "function": "submit_gated_task",
+   "input": "op_sig_len=0 (no operator signature)",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned {'passed': True, 'quorum_count': 0, 'effects': 0, 'task_id': 0, 'verdict_code': 0}",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Gated task args",
+   "function": "submit_gated_task",
+   "input": "op_sig_len=None",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: unsupported operand type(s) for &: 'NoneType' and 'int'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Gated task args",
+   "function": "submit_gated_task",
+   "input": "critical=True, no member sigs",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with ValueError: at least 7 member signatures required",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Gated task args",
+   "function": "submit_gated_task",
+   "input": "critical=True, only 6 member sigs",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with ValueError: at least 7 member signatures required",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Gated task args",
+   "function": "submit_gated_task",
+   "input": "effects bit 0x20 set, empty member sigs",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with ValueError: at least 7 member signatures required",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Gated task args",
+   "function": "submit_gated_task",
+   "input": "critical='yes' truthy str",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with ValueError: at least 7 member signatures required",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Gated task args",
+   "function": "submit_gated_task",
+   "input": "task_id=2**70",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned {'passed': True, 'quorum_count': 0, 'effects': 0, 'task_id': 0, 'verdict_code': 0}",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Gated task args",
+   "function": "submit_gated_task",
+   "input": "effects 0x20, 7 sigs, device reports quorum_met=0 (control)",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with GalactusProtocolError: quorum not met across 3 blocs",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Gated task args",
+   "function": "op_cmd_task_approve",
+   "input": "task_id=-1",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned 65286",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Gated task args",
+   "function": "op_cmd_task_approve",
+   "input": "task_id=256",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned 6",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Gated task args",
+   "function": "op_cmd_task_approve",
+   "input": "task_id=None",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: unsupported operand type(s) for &: 'NoneType' and 'int'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Gated task args",
+   "function": "op_cmd_task_approve",
+   "input": "task_id=1.5",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: unsupported operand type(s) for &: 'float' and 'int'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Timeouts (NaN/Inf/negative)",
+   "function": "_wait_crypto_done",
+   "input": "timeout_s=NaN",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TimeoutError: crypto completion timeout",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Timeouts (NaN/Inf/negative)",
+   "function": "_wait_crypto_done",
+   "input": "timeout_s=Inf",
+   "outcome": "BROKE",
+   "detail": "HANG/TIMEOUT (2.0s)",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Timeouts (NaN/Inf/negative)",
+   "function": "_wait_crypto_done",
+   "input": "timeout_s=-1",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TimeoutError: crypto completion timeout",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Timeouts (NaN/Inf/negative)",
+   "function": "_wait_crypto_done",
+   "input": "timeout_s=None",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: unsupported operand type(s) for +: 'float' and 'NoneType'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Timeouts (NaN/Inf/negative)",
+   "function": "_wait_crypto_done",
+   "input": "timeout_s='2'",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: unsupported operand type(s) for +: 'float' and 'str'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Serial port config",
+   "function": "SerialTransport.__init__",
+   "input": "port=None",
+   "outcome": "BROKE",
+   "detail": "Unhandled SerialException: invalid port",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Serial port config",
+   "function": "SerialTransport.__init__",
+   "input": "port=123 int",
+   "outcome": "BROKE",
+   "detail": "Unhandled SerialException: invalid port",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Serial port config",
+   "function": "SerialTransport.__init__",
+   "input": "baudrate=-1",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with ValueError: invalid baudrate",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Serial port config",
+   "function": "SerialTransport.__init__",
+   "input": "baudrate=0",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with ValueError: invalid baudrate",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Serial port config",
+   "function": "SerialTransport.__init__",
+   "input": "baudrate='115200'",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with ValueError: invalid baudrate",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Serial port config",
+   "function": "SerialTransport.__init__",
+   "input": "timeout=-1",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned <gal_galactus255_host_driver_py [Drive clean copy].SerialTransport object at 0x7facda348270>",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Serial port config",
+   "function": "SerialTransport.__init__",
+   "input": "timeout=NaN",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned <gal_galactus255_host_driver_py [Drive clean copy].SerialTransport object at 0x7facda348270>",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Serial port config",
+   "function": "SerialTransport.__init__",
+   "input": "port='' empty",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned <gal_galactus255_host_driver_py [Drive clean copy].SerialTransport object at 0x7facdac2b550>",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Register address/value range",
+   "function": "SerialTransport.write_reg",
+   "input": "addr=-1",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned [b'W\\xff\\x00\\x00\\x00\\x01']",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Register address/value range",
+   "function": "SerialTransport.write_reg",
+   "input": "addr=256 (>8 bits)",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned [b'W\\x00\\x00\\x00\\x00\\x01']",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Register address/value range",
+   "function": "SerialTransport.write_reg",
+   "input": "addr=None",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: unsupported operand type(s) for &: 'NoneType' and 'int'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Register address/value range",
+   "function": "SerialTransport.write_reg",
+   "input": "addr='4'",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: unsupported operand type(s) for &: 'str' and 'int'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Register address/value range",
+   "function": "SerialTransport.write_reg",
+   "input": "addr=1.5",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: unsupported operand type(s) for &: 'float' and 'int'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Register address/value range",
+   "function": "SerialTransport.write_reg",
+   "input": "addr=True",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned [b'W\\x01\\x00\\x00\\x00\\x01']",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Register address/value range",
+   "function": "SerialTransport.write_reg",
+   "input": "value=-1",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned [b'W\\x04\\xff\\xff\\xff\\xff']",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Register address/value range",
+   "function": "SerialTransport.write_reg",
+   "input": "value=2**32",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned [b'W\\x04\\x00\\x00\\x00\\x00']",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Register address/value range",
+   "function": "SerialTransport.write_reg",
+   "input": "value=None",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: unsupported operand type(s) for &: 'NoneType' and 'int'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Register address/value range",
+   "function": "SerialTransport.write_reg",
+   "input": "value=1.5",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: unsupported operand type(s) for &: 'float' and 'int'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Register address/value range",
+   "function": "SerialTransport.write_reg",
+   "input": "value='1'",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: unsupported operand type(s) for &: 'str' and 'int'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Corrupted/missing ACK",
+   "function": "SerialTransport.write_reg",
+   "input": "no ACK (timeout, empty read)",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with GalactusProtocolError: write ack failed at 0x04",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Corrupted/missing ACK",
+   "function": "SerialTransport.write_reg",
+   "input": "NACK byte 'N'",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with GalactusProtocolError: write ack failed at 0x04",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Corrupted/missing ACK",
+   "function": "SerialTransport.write_reg",
+   "input": "lowercase 'k'",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with GalactusProtocolError: write ack failed at 0x04",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Truncated frames",
+   "function": "SerialTransport.read_reg",
+   "input": "read timeout, 0 bytes",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with GalactusProtocolError: read timeout at 0x00",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Truncated frames",
+   "function": "SerialTransport.read_reg",
+   "input": "truncated 2-byte response",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with GalactusProtocolError: read timeout at 0x00",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Truncated frames",
+   "function": "SerialTransport.read_reg",
+   "input": "truncated 3-byte response",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with GalactusProtocolError: read timeout at 0x00",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Register address/value range",
+   "function": "SerialTransport.read_reg",
+   "input": "addr=-1",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned (1, [b'R\\xff'])",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Register address/value range",
+   "function": "SerialTransport.read_reg",
+   "input": "addr=256",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned (1, [b'R\\x00'])",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Register address/value range",
+   "function": "SerialTransport.read_reg",
+   "input": "addr=None",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: unsupported operand type(s) for &: 'NoneType' and 'int'",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "category": "Random fuzz",
+   "function": "all driver methods (600 random calls)",
+   "input": "600 seeded random hostile calls",
+   "outcome": "HELD_UP",
+   "detail": "0 unhandled crashes or hangs across 600 random calls",
+   "kind": "hostile"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive tight copy]",
+   "category": "Import",
+   "function": "<import>",
+   "input": "import module",
+   "outcome": "BROKE",
+   "detail": "Import failed: IndentationError: expected an indented block after 'try' statement on line 5 (galactus255_host_driver__drive_tight.py, line 6)",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [Drive copy, v1=v2=v3]",
+   "category": "CRAM bounds/types",
+   "function": "load_cram",
+   "input": "base_offset=-4",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned (None, [(96, -4), (97, 1684234849)])",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [Drive copy, v1=v2=v3]",
+   "category": "CRAM bounds/types",
+   "function": "load_cram",
+   "input": "base_offset=-1",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned (None, [(96, -1), (97, 1684234849)])",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [Drive copy, v1=v2=v3]",
+   "category": "CRAM bounds/types",
+   "function": "load_cram",
+   "input": "base_offset=0x2000 beyond CRAM",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned (None, [(96, 8192), (97, 1684234849)])",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [Drive copy, v1=v2=v3]",
+   "category": "CRAM bounds/types",
+   "function": "load_cram",
+   "input": "base_offset=0x35E in keystore, 8 bytes crosses 0x360",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned (None, [(96, 862), (97, 1684234849), (96, 866), (97, 1751606885)])",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [Drive copy, v1=v2=v3]",
+   "category": "CRAM bounds/types",
+   "function": "load_cram",
+   "input": "base_offset=None",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [Drive copy, v1=v2=v3]",
+   "category": "CRAM bounds/types",
+   "function": "load_cram",
+   "input": "base_offset='0'",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: can only concatenate str (not \"int\") to str",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [Drive copy, v1=v2=v3]",
+   "category": "CRAM bounds/types",
+   "function": "load_cram",
+   "input": "base_offset=1.5",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned (None, [(96, 1.5), (97, 97)])",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [Drive copy, v1=v2=v3]",
+   "category": "CRAM bounds/types",
+   "function": "load_cram",
+   "input": "base_offset=True",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned (None, [(96, 1), (97, 97)])",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [Drive copy, v1=v2=v3]",
+   "category": "CRAM bounds/types",
+   "function": "load_cram",
+   "input": "payload=None",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: object of type 'NoneType' has no len()",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [Drive copy, v1=v2=v3]",
+   "category": "CRAM bounds/types",
+   "function": "load_cram",
+   "input": "payload='abcd' str",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: can only concatenate str (not \"bytes\") to str",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [Drive copy, v1=v2=v3]",
+   "category": "CRAM bounds/types",
+   "function": "load_cram",
+   "input": "payload=int",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: object of type 'int' has no len()",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [Drive copy, v1=v2=v3]",
+   "category": "CRAM bounds/types",
+   "function": "load_cram",
+   "input": "payload 100000 bytes (oversized)",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned (None, [(96, 0), (97, 2021161080), (96, 4), (97, 2021161080)])",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [Drive copy, v1=v2=v3]",
+   "category": "CRAM bounds/types",
+   "function": "load_cram",
+   "input": "payload=list",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: can only concatenate list (not \"bytes\") to list",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [Drive copy, v1=v2=v3]",
+   "category": "Operator auth args",
+   "function": "run_op_auth",
+   "input": "op_cmd=-1",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned ({'op_cmd': '-0x1', 'verified': True, 'cr_status': '0x10002'}, [(16, 10), (32, -1)])",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [Drive copy, v1=v2=v3]",
+   "category": "Operator auth args",
+   "function": "run_op_auth",
+   "input": "op_cmd=0x100 (undefined)",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned ({'op_cmd': '0x100', 'verified': True, 'cr_status': '0x10002'}, [(16, 10), (32, 256)])",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [Drive copy, v1=v2=v3]",
+   "category": "Operator auth args",
+   "function": "run_op_auth",
+   "input": "sig_len=-1",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned ({'op_cmd': '0x2', 'verified': True, 'cr_status': '0x10002'}, [(16, -1), (32, 2)])",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [Drive copy, v1=v2=v3]",
+   "category": "Operator auth args",
+   "function": "run_op_auth",
+   "input": "sig_len=0 (no signature)",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned ({'op_cmd': '0x2', 'verified': True, 'cr_status': '0x10002'}, [(16, 0), (32, 2)])",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [Drive copy, v1=v2=v3]",
+   "category": "Operator auth args",
+   "function": "run_op_auth",
+   "input": "sig_len=70000",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned ({'op_cmd': '0x2', 'verified': True, 'cr_status': '0x10002'}, [(16, 70000), (32, 2)])",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [Drive copy, v1=v2=v3]",
+   "category": "Operator auth args",
+   "function": "run_op_auth",
+   "input": "sig_len=2**40",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned ({'op_cmd': '0x2', 'verified': True, 'cr_status': '0x10002'}, [(16, 1099511627776), (32, 2)])",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [Drive copy, v1=v2=v3]",
+   "category": "Operator auth args",
+   "function": "run_op_auth",
+   "input": "op_cmd=None",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: 'NoneType' object cannot be interpreted as an integer",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [Drive copy, v1=v2=v3]",
+   "category": "Operator auth args",
+   "function": "run_op_auth",
+   "input": "sig_len=None",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned ({'op_cmd': '0x2', 'verified': True, 'cr_status': '0x10002'}, [(16, None), (32, 2)])",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [Drive copy, v1=v2=v3]",
+   "category": "Operator auth args",
+   "function": "run_op_auth",
+   "input": "op_cmd='2'",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: 'str' object cannot be interpreted as an integer",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [Drive copy, v1=v2=v3]",
+   "category": "Operator auth args",
+   "function": "run_op_auth",
+   "input": "sig_len=1.5",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned ({'op_cmd': '0x2', 'verified': True, 'cr_status': '0x10002'}, [(16, 1.5), (32, 2)])",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [Drive copy, v1=v2=v3]",
+   "category": "Operator auth args",
+   "function": "run_op_auth",
+   "input": "sig_len=True bool",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned ({'op_cmd': '0x2', 'verified': True, 'cr_status': '0x10002'}, [(16, True), (32, 2)])",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [Drive copy, v1=v2=v3]",
+   "category": "Device state/response",
+   "function": "run_op_auth",
+   "input": "busy forever, never done",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with SolLatticeProtocolError: crypto engine timed out waiting for done",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [Drive copy, v1=v2=v3]",
+   "category": "Device state/response",
+   "function": "run_op_auth",
+   "input": "done but verified bit 0",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with SolLatticeProtocolError: operator auth failed: CR_STATUS=0x00000002",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [Drive copy, v1=v2=v3]",
+   "category": "Device state/response",
+   "function": "run_op_auth",
+   "input": "neither busy nor done",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with SolLatticeProtocolError: crypto engine timed out waiting for done",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [Drive copy, v1=v2=v3]",
+   "category": "Device state/response",
+   "function": "run_op_auth",
+   "input": "busy and done",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with SolLatticeProtocolError: crypto engine timed out waiting for done",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [Drive copy, v1=v2=v3]",
+   "category": "Device identity",
+   "function": "verify_identity",
+   "input": "status 0",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Reports identity ('SOL_LATTICE_255', 0) without checking any device ID register",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [Drive copy, v1=v2=v3]",
+   "category": "Device identity",
+   "function": "verify_identity",
+   "input": "status 0xFFFFFFFF",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Reports identity ('SOL_LATTICE_255', 65535) without checking any device ID register",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [Drive copy, v1=v2=v3]",
+   "category": "Device identity",
+   "function": "verify_identity",
+   "input": "status garbage",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Reports identity ('SOL_LATTICE_255', 57005) without checking any device ID register",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [Drive copy, v1=v2=v3]",
+   "category": "Corrupted transport response",
+   "function": "verify_identity",
+   "input": "transport returns str",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: unsupported operand type(s) for >>: 'str' and 'int'",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [Drive copy, v1=v2=v3]",
+   "category": "Corrupted transport response",
+   "function": "verify_identity",
+   "input": "transport returns -1",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned ('SOL_LATTICE_255', 65535)",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [Drive copy, v1=v2=v3]",
+   "category": "Timeouts (NaN/Inf/negative)",
+   "function": "_wait_crypto_done",
+   "input": "timeout_s=NaN",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with SolLatticeProtocolError: crypto engine timed out waiting for done",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [Drive copy, v1=v2=v3]",
+   "category": "Timeouts (NaN/Inf/negative)",
+   "function": "_wait_crypto_done",
+   "input": "timeout_s=Inf",
+   "outcome": "BROKE",
+   "detail": "HANG/TIMEOUT (2.0s)",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [Drive copy, v1=v2=v3]",
+   "category": "Timeouts (NaN/Inf/negative)",
+   "function": "_wait_crypto_done",
+   "input": "timeout_s=-1",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with SolLatticeProtocolError: crypto engine timed out waiting for done",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [Drive copy, v1=v2=v3]",
+   "category": "Timeouts (NaN/Inf/negative)",
+   "function": "_wait_crypto_done",
+   "input": "timeout_s=None",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: unsupported operand type(s) for +: 'float' and 'NoneType'",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [Drive copy, v1=v2=v3]",
+   "category": "Timeouts (NaN/Inf/negative)",
+   "function": "_wait_crypto_done",
+   "input": "timeout_s='3'",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: unsupported operand type(s) for +: 'float' and 'str'",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [Drive copy, v1=v2=v3]",
+   "category": "Serial port config",
+   "function": "SerialTransport.__init__",
+   "input": "port=None",
+   "outcome": "BROKE",
+   "detail": "Unhandled SerialException: invalid port",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [Drive copy, v1=v2=v3]",
+   "category": "Serial port config",
+   "function": "SerialTransport.__init__",
+   "input": "port=123 int",
+   "outcome": "BROKE",
+   "detail": "Unhandled SerialException: invalid port",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [Drive copy, v1=v2=v3]",
+   "category": "Serial port config",
+   "function": "SerialTransport.__init__",
+   "input": "baudrate=-1",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with ValueError: invalid baudrate",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [Drive copy, v1=v2=v3]",
+   "category": "Serial port config",
+   "function": "SerialTransport.__init__",
+   "input": "baudrate=0",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with ValueError: invalid baudrate",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [Drive copy, v1=v2=v3]",
+   "category": "Serial port config",
+   "function": "SerialTransport.__init__",
+   "input": "baudrate='115200'",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with ValueError: invalid baudrate",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [Drive copy, v1=v2=v3]",
+   "category": "Serial port config",
+   "function": "SerialTransport.__init__",
+   "input": "timeout=-1",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned <sol_sol_lattice_host_driver_py [Drive copy, v1=v2=v3].SerialTransport object at 0x7facda348380>",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [Drive copy, v1=v2=v3]",
+   "category": "Serial port config",
+   "function": "SerialTransport.__init__",
+   "input": "timeout=NaN",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned <sol_sol_lattice_host_driver_py [Drive copy, v1=v2=v3].SerialTransport object at 0x7facda348380>",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [Drive copy, v1=v2=v3]",
+   "category": "Register address/value range",
+   "function": "SerialTransport.write_reg",
+   "input": "addr=-1",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned [b'W\\xff\\x01\\x00\\x00\\x00']",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [Drive copy, v1=v2=v3]",
+   "category": "Register address/value range",
+   "function": "SerialTransport.write_reg",
+   "input": "addr=256 (>8 bits)",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned [b'W\\x00\\x01\\x00\\x00\\x00']",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [Drive copy, v1=v2=v3]",
+   "category": "Register address/value range",
+   "function": "SerialTransport.write_reg",
+   "input": "addr=None",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: unsupported operand type(s) for &: 'NoneType' and 'int'",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [Drive copy, v1=v2=v3]",
+   "category": "Register address/value range",
+   "function": "SerialTransport.write_reg",
+   "input": "addr='4'",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: unsupported operand type(s) for &: 'str' and 'int'",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [Drive copy, v1=v2=v3]",
+   "category": "Register address/value range",
+   "function": "SerialTransport.write_reg",
+   "input": "addr=1.5",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: unsupported operand type(s) for &: 'float' and 'int'",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [Drive copy, v1=v2=v3]",
+   "category": "Register address/value range",
+   "function": "SerialTransport.write_reg",
+   "input": "value=-1",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned [b'W\\x04\\xff\\xff\\xff\\xff']",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [Drive copy, v1=v2=v3]",
+   "category": "Register address/value range",
+   "function": "SerialTransport.write_reg",
+   "input": "value=2**32",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned [b'W\\x04\\x00\\x00\\x00\\x00']",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [Drive copy, v1=v2=v3]",
+   "category": "Register address/value range",
+   "function": "SerialTransport.write_reg",
+   "input": "value=None",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: unsupported operand type(s) for &: 'NoneType' and 'int'",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [Drive copy, v1=v2=v3]",
+   "category": "Register address/value range",
+   "function": "SerialTransport.write_reg",
+   "input": "value='1'",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: unsupported operand type(s) for &: 'str' and 'int'",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [Drive copy, v1=v2=v3]",
+   "category": "Corrupted/missing ACK",
+   "function": "SerialTransport.write_reg",
+   "input": "no ACK (timeout)",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with SolLatticeProtocolError: write_reg NACK at 0x04",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [Drive copy, v1=v2=v3]",
+   "category": "Corrupted/missing ACK",
+   "function": "SerialTransport.write_reg",
+   "input": "NAK 0x15",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with SolLatticeProtocolError: write_reg NACK at 0x04",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [Drive copy, v1=v2=v3]",
+   "category": "Corrupted/missing ACK",
+   "function": "SerialTransport.write_reg",
+   "input": "ASCII 'K' instead of 0x06",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with SolLatticeProtocolError: write_reg NACK at 0x04",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [Drive copy, v1=v2=v3]",
+   "category": "Truncated frames",
+   "function": "SerialTransport.read_reg",
+   "input": "read timeout, 0 bytes",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with SolLatticeProtocolError: read_reg timeout at 0x00",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [Drive copy, v1=v2=v3]",
+   "category": "Truncated frames",
+   "function": "SerialTransport.read_reg",
+   "input": "truncated 2-byte response",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with SolLatticeProtocolError: read_reg timeout at 0x00",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [Drive copy, v1=v2=v3]",
+   "category": "Random fuzz",
+   "function": "all driver methods (400 random calls)",
+   "input": "400 seeded random hostile calls",
+   "outcome": "HELD_UP",
+   "detail": "0 unhandled crashes or hangs across 400 random calls",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [local copy from Dec 18 extraction]",
+   "category": "CRAM bounds/types",
+   "function": "load_cram",
+   "input": "base_offset=-4",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned (None, [(96, -4), (97, 1684234849)])",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [local copy from Dec 18 extraction]",
+   "category": "CRAM bounds/types",
+   "function": "load_cram",
+   "input": "base_offset=-1",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned (None, [(96, -1), (97, 1684234849)])",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [local copy from Dec 18 extraction]",
+   "category": "CRAM bounds/types",
+   "function": "load_cram",
+   "input": "base_offset=0x2000 beyond CRAM",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned (None, [(96, 8192), (97, 1684234849)])",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [local copy from Dec 18 extraction]",
+   "category": "CRAM bounds/types",
+   "function": "load_cram",
+   "input": "base_offset=0x35E in keystore, 8 bytes crosses 0x360",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned (None, [(96, 862), (97, 1684234849), (96, 866), (97, 1751606885)])",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [local copy from Dec 18 extraction]",
+   "category": "CRAM bounds/types",
+   "function": "load_cram",
+   "input": "base_offset=None",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [local copy from Dec 18 extraction]",
+   "category": "CRAM bounds/types",
+   "function": "load_cram",
+   "input": "base_offset='0'",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: can only concatenate str (not \"int\") to str",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [local copy from Dec 18 extraction]",
+   "category": "CRAM bounds/types",
+   "function": "load_cram",
+   "input": "base_offset=1.5",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned (None, [(96, 1.5), (97, 97)])",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [local copy from Dec 18 extraction]",
+   "category": "CRAM bounds/types",
+   "function": "load_cram",
+   "input": "base_offset=True",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned (None, [(96, 1), (97, 97)])",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [local copy from Dec 18 extraction]",
+   "category": "CRAM bounds/types",
+   "function": "load_cram",
+   "input": "payload=None",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: object of type 'NoneType' has no len()",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [local copy from Dec 18 extraction]",
+   "category": "CRAM bounds/types",
+   "function": "load_cram",
+   "input": "payload='abcd' str",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: can only concatenate str (not \"bytes\") to str",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [local copy from Dec 18 extraction]",
+   "category": "CRAM bounds/types",
+   "function": "load_cram",
+   "input": "payload=int",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: object of type 'int' has no len()",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [local copy from Dec 18 extraction]",
+   "category": "CRAM bounds/types",
+   "function": "load_cram",
+   "input": "payload 100000 bytes (oversized)",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned (None, [(96, 0), (97, 2021161080), (96, 4), (97, 2021161080)])",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [local copy from Dec 18 extraction]",
+   "category": "CRAM bounds/types",
+   "function": "load_cram",
+   "input": "payload=list",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: can only concatenate list (not \"bytes\") to list",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [local copy from Dec 18 extraction]",
+   "category": "Operator auth args",
+   "function": "run_op_auth",
+   "input": "op_cmd=-1",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned ({'op_cmd': '-0x1', 'verified': True, 'cr_status': '0x10002'}, [(16, 10), (32, -1)])",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [local copy from Dec 18 extraction]",
+   "category": "Operator auth args",
+   "function": "run_op_auth",
+   "input": "op_cmd=0x100 (undefined)",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned ({'op_cmd': '0x100', 'verified': True, 'cr_status': '0x10002'}, [(16, 10), (32, 256)])",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [local copy from Dec 18 extraction]",
+   "category": "Operator auth args",
+   "function": "run_op_auth",
+   "input": "sig_len=-1",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned ({'op_cmd': '0x2', 'verified': True, 'cr_status': '0x10002'}, [(16, -1), (32, 2)])",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [local copy from Dec 18 extraction]",
+   "category": "Operator auth args",
+   "function": "run_op_auth",
+   "input": "sig_len=0 (no signature)",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned ({'op_cmd': '0x2', 'verified': True, 'cr_status': '0x10002'}, [(16, 0), (32, 2)])",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [local copy from Dec 18 extraction]",
+   "category": "Operator auth args",
+   "function": "run_op_auth",
+   "input": "sig_len=70000",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned ({'op_cmd': '0x2', 'verified': True, 'cr_status': '0x10002'}, [(16, 70000), (32, 2)])",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [local copy from Dec 18 extraction]",
+   "category": "Operator auth args",
+   "function": "run_op_auth",
+   "input": "sig_len=2**40",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned ({'op_cmd': '0x2', 'verified': True, 'cr_status': '0x10002'}, [(16, 1099511627776), (32, 2)])",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [local copy from Dec 18 extraction]",
+   "category": "Operator auth args",
+   "function": "run_op_auth",
+   "input": "op_cmd=None",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: 'NoneType' object cannot be interpreted as an integer",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [local copy from Dec 18 extraction]",
+   "category": "Operator auth args",
+   "function": "run_op_auth",
+   "input": "sig_len=None",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned ({'op_cmd': '0x2', 'verified': True, 'cr_status': '0x10002'}, [(16, None), (32, 2)])",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [local copy from Dec 18 extraction]",
+   "category": "Operator auth args",
+   "function": "run_op_auth",
+   "input": "op_cmd='2'",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: 'str' object cannot be interpreted as an integer",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [local copy from Dec 18 extraction]",
+   "category": "Operator auth args",
+   "function": "run_op_auth",
+   "input": "sig_len=1.5",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned ({'op_cmd': '0x2', 'verified': True, 'cr_status': '0x10002'}, [(16, 1.5), (32, 2)])",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [local copy from Dec 18 extraction]",
+   "category": "Operator auth args",
+   "function": "run_op_auth",
+   "input": "sig_len=True bool",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned ({'op_cmd': '0x2', 'verified': True, 'cr_status': '0x10002'}, [(16, True), (32, 2)])",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [local copy from Dec 18 extraction]",
+   "category": "Device state/response",
+   "function": "run_op_auth",
+   "input": "busy forever, never done",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with SolLatticeProtocolError: crypto engine timed out waiting for done",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [local copy from Dec 18 extraction]",
+   "category": "Device state/response",
+   "function": "run_op_auth",
+   "input": "done but verified bit 0",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with SolLatticeProtocolError: operator auth failed: CR_STATUS=0x00000002",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [local copy from Dec 18 extraction]",
+   "category": "Device state/response",
+   "function": "run_op_auth",
+   "input": "neither busy nor done",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with SolLatticeProtocolError: crypto engine timed out waiting for done",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [local copy from Dec 18 extraction]",
+   "category": "Device state/response",
+   "function": "run_op_auth",
+   "input": "busy and done",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with SolLatticeProtocolError: crypto engine timed out waiting for done",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [local copy from Dec 18 extraction]",
+   "category": "Device identity",
+   "function": "verify_identity",
+   "input": "status 0",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Reports identity ('SOL_LATTICE_255', 0) without checking any device ID register",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [local copy from Dec 18 extraction]",
+   "category": "Device identity",
+   "function": "verify_identity",
+   "input": "status 0xFFFFFFFF",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Reports identity ('SOL_LATTICE_255', 65535) without checking any device ID register",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [local copy from Dec 18 extraction]",
+   "category": "Device identity",
+   "function": "verify_identity",
+   "input": "status garbage",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Reports identity ('SOL_LATTICE_255', 57005) without checking any device ID register",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [local copy from Dec 18 extraction]",
+   "category": "Corrupted transport response",
+   "function": "verify_identity",
+   "input": "transport returns str",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: unsupported operand type(s) for >>: 'str' and 'int'",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [local copy from Dec 18 extraction]",
+   "category": "Corrupted transport response",
+   "function": "verify_identity",
+   "input": "transport returns -1",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned ('SOL_LATTICE_255', 65535)",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [local copy from Dec 18 extraction]",
+   "category": "Timeouts (NaN/Inf/negative)",
+   "function": "_wait_crypto_done",
+   "input": "timeout_s=NaN",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with SolLatticeProtocolError: crypto engine timed out waiting for done",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [local copy from Dec 18 extraction]",
+   "category": "Timeouts (NaN/Inf/negative)",
+   "function": "_wait_crypto_done",
+   "input": "timeout_s=Inf",
+   "outcome": "BROKE",
+   "detail": "HANG/TIMEOUT (2.0s)",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [local copy from Dec 18 extraction]",
+   "category": "Timeouts (NaN/Inf/negative)",
+   "function": "_wait_crypto_done",
+   "input": "timeout_s=-1",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with SolLatticeProtocolError: crypto engine timed out waiting for done",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [local copy from Dec 18 extraction]",
+   "category": "Timeouts (NaN/Inf/negative)",
+   "function": "_wait_crypto_done",
+   "input": "timeout_s=None",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: unsupported operand type(s) for +: 'float' and 'NoneType'",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [local copy from Dec 18 extraction]",
+   "category": "Timeouts (NaN/Inf/negative)",
+   "function": "_wait_crypto_done",
+   "input": "timeout_s='3'",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: unsupported operand type(s) for +: 'float' and 'str'",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [local copy from Dec 18 extraction]",
+   "category": "Serial port config",
+   "function": "SerialTransport.__init__",
+   "input": "port=None",
+   "outcome": "BROKE",
+   "detail": "Unhandled SerialException: invalid port",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [local copy from Dec 18 extraction]",
+   "category": "Serial port config",
+   "function": "SerialTransport.__init__",
+   "input": "port=123 int",
+   "outcome": "BROKE",
+   "detail": "Unhandled SerialException: invalid port",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [local copy from Dec 18 extraction]",
+   "category": "Serial port config",
+   "function": "SerialTransport.__init__",
+   "input": "baudrate=-1",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with ValueError: invalid baudrate",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [local copy from Dec 18 extraction]",
+   "category": "Serial port config",
+   "function": "SerialTransport.__init__",
+   "input": "baudrate=0",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with ValueError: invalid baudrate",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [local copy from Dec 18 extraction]",
+   "category": "Serial port config",
+   "function": "SerialTransport.__init__",
+   "input": "baudrate='115200'",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with ValueError: invalid baudrate",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [local copy from Dec 18 extraction]",
+   "category": "Serial port config",
+   "function": "SerialTransport.__init__",
+   "input": "timeout=-1",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned <sol_sol_lattice_host_driver_py [local copy from Dec 18 extraction].SerialTransport object at 0x7facda348270>",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [local copy from Dec 18 extraction]",
+   "category": "Serial port config",
+   "function": "SerialTransport.__init__",
+   "input": "timeout=NaN",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned <sol_sol_lattice_host_driver_py [local copy from Dec 18 extraction].SerialTransport object at 0x7facda348270>",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [local copy from Dec 18 extraction]",
+   "category": "Register address/value range",
+   "function": "SerialTransport.write_reg",
+   "input": "addr=-1",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned [b'W\\xff\\x01\\x00\\x00\\x00']",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [local copy from Dec 18 extraction]",
+   "category": "Register address/value range",
+   "function": "SerialTransport.write_reg",
+   "input": "addr=256 (>8 bits)",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned [b'W\\x00\\x01\\x00\\x00\\x00']",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [local copy from Dec 18 extraction]",
+   "category": "Register address/value range",
+   "function": "SerialTransport.write_reg",
+   "input": "addr=None",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: unsupported operand type(s) for &: 'NoneType' and 'int'",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [local copy from Dec 18 extraction]",
+   "category": "Register address/value range",
+   "function": "SerialTransport.write_reg",
+   "input": "addr='4'",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: unsupported operand type(s) for &: 'str' and 'int'",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [local copy from Dec 18 extraction]",
+   "category": "Register address/value range",
+   "function": "SerialTransport.write_reg",
+   "input": "addr=1.5",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: unsupported operand type(s) for &: 'float' and 'int'",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [local copy from Dec 18 extraction]",
+   "category": "Register address/value range",
+   "function": "SerialTransport.write_reg",
+   "input": "value=-1",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned [b'W\\x04\\xff\\xff\\xff\\xff']",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [local copy from Dec 18 extraction]",
+   "category": "Register address/value range",
+   "function": "SerialTransport.write_reg",
+   "input": "value=2**32",
+   "outcome": "FAILED_TO_REJECT",
+   "detail": "Silently accepted and returned [b'W\\x04\\x00\\x00\\x00\\x00']",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [local copy from Dec 18 extraction]",
+   "category": "Register address/value range",
+   "function": "SerialTransport.write_reg",
+   "input": "value=None",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: unsupported operand type(s) for &: 'NoneType' and 'int'",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [local copy from Dec 18 extraction]",
+   "category": "Register address/value range",
+   "function": "SerialTransport.write_reg",
+   "input": "value='1'",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with TypeError: unsupported operand type(s) for &: 'str' and 'int'",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [local copy from Dec 18 extraction]",
+   "category": "Corrupted/missing ACK",
+   "function": "SerialTransport.write_reg",
+   "input": "no ACK (timeout)",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with SolLatticeProtocolError: write_reg NACK at 0x04",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [local copy from Dec 18 extraction]",
+   "category": "Corrupted/missing ACK",
+   "function": "SerialTransport.write_reg",
+   "input": "NAK 0x15",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with SolLatticeProtocolError: write_reg NACK at 0x04",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [local copy from Dec 18 extraction]",
+   "category": "Corrupted/missing ACK",
+   "function": "SerialTransport.write_reg",
+   "input": "ASCII 'K' instead of 0x06",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with SolLatticeProtocolError: write_reg NACK at 0x04",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [local copy from Dec 18 extraction]",
+   "category": "Truncated frames",
+   "function": "SerialTransport.read_reg",
+   "input": "read timeout, 0 bytes",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with SolLatticeProtocolError: read_reg timeout at 0x00",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [local copy from Dec 18 extraction]",
+   "category": "Truncated frames",
+   "function": "SerialTransport.read_reg",
+   "input": "truncated 2-byte response",
+   "outcome": "HELD_UP",
+   "detail": "Cleanly rejected with SolLatticeProtocolError: read_reg timeout at 0x00",
+   "kind": "hostile"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [local copy from Dec 18 extraction]",
+   "category": "Random fuzz",
+   "function": "all driver methods (400 random calls)",
+   "input": "400 seeded random hostile calls",
+   "outcome": "HELD_UP",
+   "detail": "0 unhandled crashes or hangs across 400 random calls",
+   "kind": "hostile"
+  }
+ ],
+ "python_normal_path": [
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "check": "verify_identity G255",
+   "passed": true,
+   "detail": "('G255', 65536)"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "check": "provision_and_seal valid",
+   "passed": true,
+   "detail": "b'h\\x11~T\\x02P\\xf7\\x17 \\x94\\xfd\\xf6u\\xd64\\x0c5\\xffo\\x9c\\xb7\\xee\\x0c\\x03I\\x7f\\x1a\\tg\\xb7\\xe6}'"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "check": "submit_gated_task non-critical valid",
+   "passed": true,
+   "detail": "{'passed': True, 'quorum_count': 0, 'effects': 0, 'task_id': 0, 'verdict_code': 0}"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "check": "load/read CRAM valid",
+   "passed": true,
+   "detail": "b'\\x00\\x00\\x00'"
+  },
+  {
+   "target": "galactus255_host_driver.py [local omega-clean copy]",
+   "check": "SerialTransport write/read valid (fake pyserial)",
+   "passed": true,
+   "detail": "([b'W\\x04\\x00\\x00\\x00\\x01', b'R\\x00'], '0x1020304')"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "check": "verify_identity G255",
+   "passed": true,
+   "detail": "('G255', 65536)"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "check": "provision_and_seal valid",
+   "passed": true,
+   "detail": "b'h\\x11~T\\x02P\\xf7\\x17 \\x94\\xfd\\xf6u\\xd64\\x0c5\\xffo\\x9c\\xb7\\xee\\x0c\\x03I\\x7f\\x1a\\tg\\xb7\\xe6}'"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "check": "submit_gated_task non-critical valid",
+   "passed": true,
+   "detail": "{'passed': True, 'quorum_count': 0, 'effects': 0, 'task_id': 0, 'verdict_code': 0}"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "check": "load/read CRAM valid",
+   "passed": true,
+   "detail": "b'\\x00\\x00\\x00'"
+  },
+  {
+   "target": "galactus255_host_driver.py [Drive clean copy]",
+   "check": "SerialTransport write/read valid (fake pyserial)",
+   "passed": true,
+   "detail": "([b'W\\x04\\x00\\x00\\x00\\x01', b'R\\x00'], '0x1020304')"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [Drive copy, v1=v2=v3]",
+   "check": "verify_identity",
+   "passed": true,
+   "detail": "('SOL_LATTICE_255', 1)"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [Drive copy, v1=v2=v3]",
+   "check": "load_cram valid keystore",
+   "passed": true,
+   "detail": "'ok'"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [Drive copy, v1=v2=v3]",
+   "check": "run_op_auth verified",
+   "passed": true,
+   "detail": "{'op_cmd': '0x2', 'verified': True, 'cr_status': '0x10002'}"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [Drive copy, v1=v2=v3]",
+   "check": "SerialTransport write/read valid (fake pyserial)",
+   "passed": true,
+   "detail": "([b'W\\x04\\x01\\x00\\x00\\x00', b'R\\x00'], '0x1020304')"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [Drive copy, v1=v2=v3]",
+   "check": "close() on already-closed port",
+   "passed": true,
+   "detail": "'ok'"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [local copy from Dec 18 extraction]",
+   "check": "verify_identity",
+   "passed": true,
+   "detail": "('SOL_LATTICE_255', 1)"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [local copy from Dec 18 extraction]",
+   "check": "load_cram valid keystore",
+   "passed": true,
+   "detail": "'ok'"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [local copy from Dec 18 extraction]",
+   "check": "run_op_auth verified",
+   "passed": true,
+   "detail": "{'op_cmd': '0x2', 'verified': True, 'cr_status': '0x10002'}"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [local copy from Dec 18 extraction]",
+   "check": "SerialTransport write/read valid (fake pyserial)",
+   "passed": true,
+   "detail": "([b'W\\x04\\x01\\x00\\x00\\x00', b'R\\x00'], '0x1020304')"
+  },
+  {
+   "target": "sol_lattice_host_driver.py [local copy from Dec 18 extraction]",
+   "check": "close() on already-closed port",
+   "passed": true,
+   "detail": "'ok'"
+  }
+ ],
+ "bsp_results": [
+  {
+   "category": "NULL pointers",
+   "function": "bsp_clock_init",
+   "input": "want=NULL",
+   "returned": "BSP_ERR_ARG",
+   "outcome": "HELD_UP"
+  },
+  {
+   "category": "Range",
+   "function": "bsp_systick_init",
+   "input": "tick_hz=0",
+   "returned": "BSP_ERR_ARG",
+   "outcome": "HELD_UP"
+  },
+  {
+   "category": "Range",
+   "function": "bsp_systick_init",
+   "input": "tick_hz=UINT32_MAX",
+   "returned": "BSP_ERR_HW_NOT_PRESENT",
+   "outcome": "FAILED_TO_REJECT"
+  },
+  {
+   "category": "Range",
+   "function": "bsp_irq_enable",
+   "input": "irqn=-1",
+   "returned": "BSP_ERR_ARG",
+   "outcome": "HELD_UP"
+  },
+  {
+   "category": "Range",
+   "function": "bsp_irq_enable",
+   "input": "priority=16",
+   "returned": "BSP_ERR_ARG",
+   "outcome": "HELD_UP"
+  },
+  {
+   "category": "Range",
+   "function": "bsp_irq_enable",
+   "input": "priority=-1",
+   "returned": "BSP_ERR_ARG",
+   "outcome": "HELD_UP"
+  },
+  {
+   "category": "Range",
+   "function": "bsp_irq_enable",
+   "input": "irqn=100000 (beyond NVIC)",
+   "returned": "BSP_ERR_HW_NOT_PRESENT",
+   "outcome": "FAILED_TO_REJECT"
+  },
+  {
+   "category": "Range",
+   "function": "bsp_irq_disable",
+   "input": "irqn=-5",
+   "returned": "BSP_ERR_ARG",
+   "outcome": "HELD_UP"
+  },
+  {
+   "category": "Range",
+   "function": "bsp_irq_disable",
+   "input": "irqn=100000 (beyond NVIC)",
+   "returned": "BSP_ERR_HW_NOT_PRESENT",
+   "outcome": "FAILED_TO_REJECT"
+  },
+  {
+   "category": "NULL pointers",
+   "function": "bsp_dma_start",
+   "input": "cfg=NULL",
+   "returned": "BSP_ERR_ARG",
+   "outcome": "HELD_UP"
+  },
+  {
+   "category": "NULL pointers",
+   "function": "bsp_dma_start",
+   "input": "src=NULL",
+   "returned": "BSP_ERR_ARG",
+   "outcome": "HELD_UP"
+  },
+  {
+   "category": "NULL pointers",
+   "function": "bsp_dma_start",
+   "input": "dst=NULL",
+   "returned": "BSP_ERR_ARG",
+   "outcome": "HELD_UP"
+  },
+  {
+   "category": "Range",
+   "function": "bsp_dma_start",
+   "input": "len=0",
+   "returned": "BSP_ERR_ARG",
+   "outcome": "HELD_UP"
+  },
+  {
+   "category": "Range",
+   "function": "bsp_dma_start",
+   "input": "direction=3",
+   "returned": "BSP_ERR_ARG",
+   "outcome": "HELD_UP"
+  },
+  {
+   "category": "Range",
+   "function": "bsp_dma_start",
+   "input": "direction=-1",
+   "returned": "BSP_ERR_ARG",
+   "outcome": "HELD_UP"
+  },
+  {
+   "category": "Range",
+   "function": "bsp_dma_start",
+   "input": "stream=-1 channel=-1",
+   "returned": "BSP_ERR_HW_NOT_PRESENT",
+   "outcome": "FAILED_TO_REJECT"
+  },
+  {
+   "category": "Range",
+   "function": "bsp_dma_start",
+   "input": "stream=99 channel=99 circular=7",
+   "returned": "BSP_ERR_HW_NOT_PRESENT",
+   "outcome": "FAILED_TO_REJECT"
+  },
+  {
+   "category": "Range",
+   "function": "bsp_dma_start",
+   "input": "len=SIZE_MAX",
+   "returned": "BSP_ERR_HW_NOT_PRESENT",
+   "outcome": "FAILED_TO_REJECT"
+  },
+  {
+   "category": "Range",
+   "function": "bsp_dma_stop",
+   "input": "stream=-1",
+   "returned": "BSP_ERR_ARG",
+   "outcome": "HELD_UP"
+  },
+  {
+   "category": "Range",
+   "function": "bsp_dma_stop",
+   "input": "stream=99",
+   "returned": "BSP_ERR_HW_NOT_PRESENT",
+   "outcome": "FAILED_TO_REJECT"
+  },
+  {
+   "category": "Range",
+   "function": "bsp_uart_init",
+   "input": "port=-1",
+   "returned": "BSP_ERR_ARG",
+   "outcome": "HELD_UP"
+  },
+  {
+   "category": "Range",
+   "function": "bsp_uart_init",
+   "input": "baud=0",
+   "returned": "BSP_ERR_ARG",
+   "outcome": "HELD_UP"
+  },
+  {
+   "category": "Range",
+   "function": "bsp_uart_init",
+   "input": "port=1000 (nonexistent)",
+   "returned": "BSP_ERR_HW_NOT_PRESENT",
+   "outcome": "FAILED_TO_REJECT"
+  },
+  {
+   "category": "Range",
+   "function": "bsp_uart_init",
+   "input": "baud=UINT32_MAX",
+   "returned": "BSP_ERR_HW_NOT_PRESENT",
+   "outcome": "FAILED_TO_REJECT"
+  },
+  {
+   "category": "NULL pointers",
+   "function": "bsp_uart_write",
+   "input": "buf=NULL",
+   "returned": "BSP_ERR_ARG",
+   "outcome": "HELD_UP"
+  },
+  {
+   "category": "Range",
+   "function": "bsp_uart_write",
+   "input": "len=0",
+   "returned": "BSP_ERR_ARG",
+   "outcome": "HELD_UP"
+  },
+  {
+   "category": "Range",
+   "function": "bsp_uart_write",
+   "input": "port=-1",
+   "returned": "BSP_ERR_ARG",
+   "outcome": "HELD_UP"
+  },
+  {
+   "category": "Range",
+   "function": "bsp_uart_write",
+   "input": "port=1000",
+   "returned": "BSP_ERR_HW_NOT_PRESENT",
+   "outcome": "FAILED_TO_REJECT"
+  },
+  {
+   "category": "NULL pointers",
+   "function": "bsp_uart_read",
+   "input": "buf=NULL",
+   "returned": "BSP_ERR_ARG",
+   "outcome": "HELD_UP"
+  },
+  {
+   "category": "Range",
+   "function": "bsp_uart_read",
+   "input": "len=0",
+   "returned": "BSP_ERR_ARG",
+   "outcome": "HELD_UP"
+  },
+  {
+   "category": "Range",
+   "function": "bsp_uart_read",
+   "input": "port=-1",
+   "returned": "BSP_ERR_ARG",
+   "outcome": "HELD_UP"
+  },
+  {
+   "category": "Range",
+   "function": "bsp_i2c_init",
+   "input": "bus=-1",
+   "returned": "BSP_ERR_ARG",
+   "outcome": "HELD_UP"
+  },
+  {
+   "category": "Range",
+   "function": "bsp_i2c_init",
+   "input": "hz=0",
+   "returned": "BSP_ERR_ARG",
+   "outcome": "HELD_UP"
+  },
+  {
+   "category": "Range",
+   "function": "bsp_i2c_init",
+   "input": "bus=1000",
+   "returned": "BSP_ERR_HW_NOT_PRESENT",
+   "outcome": "FAILED_TO_REJECT"
+  },
+  {
+   "category": "NULL pointers",
+   "function": "bsp_i2c_write",
+   "input": "buf=NULL",
+   "returned": "BSP_ERR_ARG",
+   "outcome": "HELD_UP"
+  },
+  {
+   "category": "Range",
+   "function": "bsp_i2c_write",
+   "input": "addr7=0xFF (>7 bits)",
+   "returned": "BSP_ERR_HW_NOT_PRESENT",
+   "outcome": "FAILED_TO_REJECT"
+  },
+  {
+   "category": "Range",
+   "function": "bsp_i2c_write",
+   "input": "addr7=0x80 (>7 bits)",
+   "returned": "BSP_ERR_HW_NOT_PRESENT",
+   "outcome": "FAILED_TO_REJECT"
+  },
+  {
+   "category": "Range",
+   "function": "bsp_i2c_read",
+   "input": "addr7=0xFF (>7 bits)",
+   "returned": "BSP_ERR_HW_NOT_PRESENT",
+   "outcome": "FAILED_TO_REJECT"
+  },
+  {
+   "category": "NULL pointers",
+   "function": "bsp_i2c_read",
+   "input": "buf=NULL",
+   "returned": "BSP_ERR_ARG",
+   "outcome": "HELD_UP"
+  },
+  {
+   "category": "Range",
+   "function": "bsp_i2c_read",
+   "input": "len=0",
+   "returned": "BSP_ERR_ARG",
+   "outcome": "HELD_UP"
+  },
+  {
+   "category": "Range",
+   "function": "bsp_spi_init",
+   "input": "mode=4",
+   "returned": "BSP_ERR_ARG",
+   "outcome": "HELD_UP"
+  },
+  {
+   "category": "Range",
+   "function": "bsp_spi_init",
+   "input": "mode=-1",
+   "returned": "BSP_ERR_ARG",
+   "outcome": "HELD_UP"
+  },
+  {
+   "category": "Range",
+   "function": "bsp_spi_init",
+   "input": "hz=0",
+   "returned": "BSP_ERR_ARG",
+   "outcome": "HELD_UP"
+  },
+  {
+   "category": "Range",
+   "function": "bsp_spi_init",
+   "input": "bus=-1",
+   "returned": "BSP_ERR_ARG",
+   "outcome": "HELD_UP"
+  },
+  {
+   "category": "Range",
+   "function": "bsp_spi_init",
+   "input": "bus=1000",
+   "returned": "BSP_ERR_HW_NOT_PRESENT",
+   "outcome": "FAILED_TO_REJECT"
+  },
+  {
+   "category": "NULL pointers",
+   "function": "bsp_spi_transfer",
+   "input": "tx=NULL rx=NULL",
+   "returned": "BSP_ERR_ARG",
+   "outcome": "HELD_UP"
+  },
+  {
+   "category": "Range",
+   "function": "bsp_spi_transfer",
+   "input": "len=0",
+   "returned": "BSP_ERR_ARG",
+   "outcome": "HELD_UP"
+  },
+  {
+   "category": "Range",
+   "function": "bsp_spi_transfer",
+   "input": "bus=-1",
+   "returned": "BSP_ERR_ARG",
+   "outcome": "HELD_UP"
+  },
+  {
+   "category": "Range",
+   "function": "bsp_gpio_config",
+   "input": "pin=16",
+   "returned": "BSP_ERR_ARG",
+   "outcome": "HELD_UP"
+  },
+  {
+   "category": "Range",
+   "function": "bsp_gpio_config",
+   "input": "pin=-1",
+   "returned": "BSP_ERR_ARG",
+   "outcome": "HELD_UP"
+  },
+  {
+   "category": "Range",
+   "function": "bsp_gpio_config",
+   "input": "port=-1",
+   "returned": "BSP_ERR_ARG",
+   "outcome": "HELD_UP"
+  },
+  {
+   "category": "Range",
+   "function": "bsp_gpio_config",
+   "input": "mode=99",
+   "returned": "BSP_ERR_ARG",
+   "outcome": "HELD_UP"
+  },
+  {
+   "category": "Range",
+   "function": "bsp_gpio_config",
+   "input": "port=1000",
+   "returned": "BSP_ERR_HW_NOT_PRESENT",
+   "outcome": "FAILED_TO_REJECT"
+  },
+  {
+   "category": "Range",
+   "function": "bsp_gpio_config",
+   "input": "pull=99",
+   "returned": "BSP_ERR_HW_NOT_PRESENT",
+   "outcome": "FAILED_TO_REJECT"
+  },
+  {
+   "category": "Range",
+   "function": "bsp_gpio_write",
+   "input": "pin=16",
+   "returned": "BSP_ERR_ARG",
+   "outcome": "HELD_UP"
+  },
+  {
+   "category": "Range",
+   "function": "bsp_gpio_write",
+   "input": "level=5 (not 0/1)",
+   "returned": "BSP_ERR_HW_NOT_PRESENT",
+   "outcome": "FAILED_TO_REJECT"
+  },
+  {
+   "category": "NULL pointers",
+   "function": "bsp_gpio_read",
+   "input": "level=NULL",
+   "returned": "BSP_ERR_ARG",
+   "outcome": "HELD_UP"
+  },
+  {
+   "category": "Range",
+   "function": "bsp_gpio_read",
+   "input": "pin=16",
+   "returned": "BSP_ERR_ARG",
+   "outcome": "HELD_UP"
+  },
+  {
+   "category": "Range",
+   "function": "bsp_gpio_read",
+   "input": "port=-1",
+   "returned": "BSP_ERR_ARG",
+   "outcome": "HELD_UP"
+  },
+  {
+   "category": "NULL pointers",
+   "function": "bsp_adc_read",
+   "input": "counts=NULL",
+   "returned": "BSP_ERR_ARG",
+   "outcome": "HELD_UP"
+  },
+  {
+   "category": "Range",
+   "function": "bsp_adc_read",
+   "input": "channel=-1",
+   "returned": "BSP_ERR_ARG",
+   "outcome": "HELD_UP"
+  },
+  {
+   "category": "Range",
+   "function": "bsp_adc_read",
+   "input": "channel=1000",
+   "returned": "BSP_ERR_HW_NOT_PRESENT",
+   "outcome": "FAILED_TO_REJECT"
+  },
+  {
+   "category": "Range",
+   "function": "bsp_dac_write",
+   "input": "channel=-1",
+   "returned": "BSP_ERR_ARG",
+   "outcome": "HELD_UP"
+  },
+  {
+   "category": "Range",
+   "function": "bsp_dac_write",
+   "input": "channel=1000",
+   "returned": "BSP_ERR_HW_NOT_PRESENT",
+   "outcome": "FAILED_TO_REJECT"
+  },
+  {
+   "category": "NULL pointers",
+   "function": "se050_apdu",
+   "input": "apdu=NULL",
+   "returned": "BSP_ERR_ARG",
+   "outcome": "HELD_UP"
+  },
+  {
+   "category": "Range",
+   "function": "se050_apdu",
+   "input": "apdu_len=3 (<4 header)",
+   "returned": "BSP_ERR_ARG",
+   "outcome": "HELD_UP"
+  },
+  {
+   "category": "Range",
+   "function": "se050_apdu",
+   "input": "apdu_len=0",
+   "returned": "BSP_ERR_ARG",
+   "outcome": "HELD_UP"
+  },
+  {
+   "category": "NULL pointers",
+   "function": "se050_apdu",
+   "input": "resp=NULL",
+   "returned": "BSP_ERR_ARG",
+   "outcome": "HELD_UP"
+  },
+  {
+   "category": "NULL pointers",
+   "function": "se050_apdu",
+   "input": "resp_len=NULL",
+   "returned": "BSP_ERR_ARG",
+   "outcome": "HELD_UP"
+  },
+  {
+   "category": "Range",
+   "function": "se050_apdu",
+   "input": "resp capacity 0",
+   "returned": "BSP_ERR_ARG",
+   "outcome": "HELD_UP"
+  },
+  {
+   "category": "Oversized frames",
+   "function": "se050_apdu",
+   "input": "apdu_len=70000 (> extended APDU max)",
+   "returned": "BSP_ERR_HW_NOT_PRESENT",
+   "outcome": "FAILED_TO_REJECT"
+  },
+  {
+   "category": "Malformed headers",
+   "function": "se050_apdu",
+   "input": "Lc=16 but only 2 data bytes",
+   "returned": "BSP_ERR_HW_NOT_PRESENT",
+   "outcome": "FAILED_TO_REJECT"
+  },
+  {
+   "category": "NULL pointers",
+   "function": "se050_get_identity",
+   "input": "pubkey=NULL",
+   "returned": "BSP_ERR_ARG",
+   "outcome": "HELD_UP"
+  },
+  {
+   "category": "NULL pointers",
+   "function": "se050_get_identity",
+   "input": "len=NULL",
+   "returned": "BSP_ERR_ARG",
+   "outcome": "HELD_UP"
+  },
+  {
+   "category": "NULL pointers",
+   "function": "nitrokey_present",
+   "input": "present=NULL",
+   "returned": "BSP_ERR_ARG",
+   "outcome": "HELD_UP"
+  },
+  {
+   "category": "NULL pointers",
+   "function": "bsp_eth_init",
+   "input": "mac=NULL",
+   "returned": "BSP_ERR_ARG",
+   "outcome": "HELD_UP"
+  },
+  {
+   "category": "State",
+   "function": "bsp_eth_init",
+   "input": "all-zero MAC",
+   "returned": "BSP_ERR_USER_SUPPLY",
+   "outcome": "HELD_UP"
+  },
+  {
+   "category": "Range",
+   "function": "bsp_eth_init",
+   "input": "broadcast MAC FF:FF:FF:FF:FF:FF",
+   "returned": "BSP_ERR_HW_NOT_PRESENT",
+   "outcome": "FAILED_TO_REJECT"
+  },
+  {
+   "category": "Range",
+   "function": "bsp_eth_init",
+   "input": "multicast MAC 01:00:5E:...",
+   "returned": "BSP_ERR_HW_NOT_PRESENT",
+   "outcome": "FAILED_TO_REJECT"
+  },
+  {
+   "category": "NULL pointers",
+   "function": "bsp_eth_send",
+   "input": "frame=NULL",
+   "returned": "BSP_ERR_ARG",
+   "outcome": "HELD_UP"
+  },
+  {
+   "category": "Range",
+   "function": "bsp_eth_send",
+   "input": "len=0",
+   "returned": "BSP_ERR_ARG",
+   "outcome": "HELD_UP"
+  },
+  {
+   "category": "Oversized frames",
+   "function": "bsp_eth_send",
+   "input": "len=70000 (> 1518 Ethernet MTU frame)",
+   "returned": "BSP_ERR_HW_NOT_PRESENT",
+   "outcome": "FAILED_TO_REJECT"
+  },
+  {
+   "category": "Range",
+   "function": "bsp_eth_send",
+   "input": "len=10 (< 64 min frame)",
+   "returned": "BSP_ERR_HW_NOT_PRESENT",
+   "outcome": "FAILED_TO_REJECT"
+  },
+  {
+   "category": "NULL pointers",
+   "function": "bsp_eth_recv",
+   "input": "frame=NULL",
+   "returned": "BSP_ERR_ARG",
+   "outcome": "HELD_UP"
+  },
+  {
+   "category": "NULL pointers",
+   "function": "bsp_eth_recv",
+   "input": "len=NULL",
+   "returned": "BSP_ERR_ARG",
+   "outcome": "HELD_UP"
+  },
+  {
+   "category": "NULL pointers",
+   "function": "bsp_trng_read",
+   "input": "buf=NULL",
+   "returned": "BSP_ERR_ARG",
+   "outcome": "HELD_UP"
+  },
+  {
+   "category": "Range",
+   "function": "bsp_trng_read",
+   "input": "len=0",
+   "returned": "BSP_ERR_ARG",
+   "outcome": "HELD_UP"
+  },
+  {
+   "category": "Range",
+   "function": "bsp_watchdog_init",
+   "input": "timeout_ms=0",
+   "returned": "BSP_ERR_ARG",
+   "outcome": "HELD_UP"
+  },
+  {
+   "category": "Range",
+   "function": "bsp_watchdog_init",
+   "input": "timeout_ms=UINT32_MAX",
+   "returned": "BSP_ERR_HW_NOT_PRESENT",
+   "outcome": "FAILED_TO_REJECT"
+  },
+  {
+   "category": "NULL pointers",
+   "function": "bsp_tamper_read",
+   "input": "state=NULL",
+   "returned": "BSP_ERR_ARG",
+   "outcome": "HELD_UP"
+  }
+ ],
+ "bsp_normal_path": [
+  {
+   "normal": "uart_init valid",
+   "passed": true
+  },
+  {
+   "normal": "spi_init valid",
+   "passed": true
+  },
+  {
+   "normal": "gpio_write valid",
+   "passed": true
+  },
+  {
+   "normal": "clock_init valid",
+   "passed": true
+  },
+  {
+   "normal": "all_stop then watchdog_feed refused",
+   "passed": true
+  },
+  {
+   "normal": "spi_transfer rx-only (tx=NULL) allowed",
+   "passed": true
+  },
+  {
+   "normal": "nitrokey_verify_operator refuses (USER_SUPPLY)",
+   "passed": true
+  }
+ ],
+ "drive_baseline": {
+  "dec18_original": {
+   "held_up": 256,
+   "failed_to_reject": 49,
+   "broke": 9,
+   "cases": 314
+  },
+  "dec19_fixed": {
+   "held_up": 314,
+   "failed_to_reject": 0,
+   "broke": 0,
+   "cases": 314
+  }
+ }
+}

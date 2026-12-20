@@ -1,0 +1,22 @@
+PASS  rho 100nm -4.334
+PASS  rho 30nm -535
+PASS  rho 10nm -43338
+PASS  orders 30nm 37.51
+PASS  shell area 7854
+PASS  shell total 30nm -0.126J
+PASS  pressure 30nm 1605Pa
+PASS  tile force 10nm ~1300N
+PASS  1000 layers total x1000
+PASS  avg density diluted by plate
+PASS  N2 gas binder 32.61 orders
+PASS  LN2 binder 29.80 orders
+PASS  ledger 50.167
+PASS  tiles ~785399
+PASS  density unchanged by area
+PASS  need sign exotic
+16/16 PASS
+shell R=25.0 m area=7854.0 m2 tiles=785399
+gap 100 nm rho=-4.33375 J/m3 shell_total=-0.00340372 J orders_short=39.60 P=13.0013 Pa tileF=0.130013 N
+gap 30 nm rho=-535.031 J/m3 shell_total=-0.126064 J orders_short=37.51 P=1605.09 Pa tileF=16.0509 N
+gap 10 nm rho=-43337.5 J/m3 shell_total=-3.40372 J orders_short=35.60 P=130013 Pa tileF=1300.13 N
+gap 1 nm rho=-4.33375e+08 J/m3 shell_total=-3403.72 J orders_short=31.60 P=1.30013e+09 Pa tileF=1.30013e+07 N
