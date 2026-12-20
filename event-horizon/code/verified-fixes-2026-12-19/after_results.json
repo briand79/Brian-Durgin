@@ -1,0 +1,467 @@
+{
+  "target": "/workspace/event_horizon_advanced_test_2026-12-19/fixes",
+  "summary": {
+    "1_Code_Build_Integrity": [
+      19,
+      19
+    ],
+    "2_Physics_Torque_Precession_Math": [
+      14,
+      14
+    ],
+    "3_Numerical_Stability_Boundaries": [
+      29,
+      29
+    ],
+    "4_Hostile_Negative_Fuzz": [
+      6,
+      6
+    ],
+    "5_Cross_File_Consistency": [
+      5,
+      5
+    ]
+  },
+  "total_pass": 73,
+  "total_tests": 73,
+  "results": [
+    {
+      "category": "1_Code_Build_Integrity",
+      "name": "python_syntax_all_43_files",
+      "passed": true,
+      "detail": "43/43 ok"
+    },
+    {
+      "category": "1_Code_Build_Integrity",
+      "name": "c_compile_and_run_master_computer_solver",
+      "passed": true,
+      "detail": "rc=0"
+    },
+    {
+      "category": "1_Code_Build_Integrity",
+      "name": "c_compile_and_run_sensor_actuator_sim",
+      "passed": true,
+      "detail": "rc=0"
+    },
+    {
+      "category": "1_Code_Build_Integrity",
+      "name": "c_compile_and_run_startup_shutdown_sim",
+      "passed": true,
+      "detail": "rc=0"
+    },
+    {
+      "category": "1_Code_Build_Integrity",
+      "name": "run_stdlib_verify_002_16_crystals.py",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "category": "1_Code_Build_Integrity",
+      "name": "run_stdlib_verify_002_min_crystals.py",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "category": "1_Code_Build_Integrity",
+      "name": "run_stdlib_verify_002_vacuum.py",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "category": "1_Code_Build_Integrity",
+      "name": "run_stdlib_verify_002_room_layers.py",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "category": "1_Code_Build_Integrity",
+      "name": "run_portable_verify_002_casimir_plates_nitrogen.py",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "category": "1_Code_Build_Integrity",
+      "name": "run_portable_eh_002g_prefab_gate_audit.py",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "category": "1_Code_Build_Integrity",
+      "name": "run_portable_test_eh_002g_prefab.py",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "category": "1_Code_Build_Integrity",
+      "name": "run_portable_steering_spin.py",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "category": "1_Code_Build_Integrity",
+      "name": "existing_test_test_event_horizon_002_all.py",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "category": "1_Code_Build_Integrity",
+      "name": "existing_test_test_master_computer_solver.py",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "category": "1_Code_Build_Integrity",
+      "name": "existing_test_test_sensor_actuator_sim.py",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "category": "1_Code_Build_Integrity",
+      "name": "existing_test_test_startup_shutdown_sim.py",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "category": "1_Code_Build_Integrity",
+      "name": "existing_test_test_event_horizon_002.py",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "category": "1_Code_Build_Integrity",
+      "name": "existing_test_test_tesla_motor_event_horizon.py",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "category": "1_Code_Build_Integrity",
+      "name": "existing_test_test_wave_master.py",
+      "passed": true,
+      "detail": "PASS"
+    },
+    {
+      "category": "2_Physics_Torque_Precession_Math",
+      "name": "casimir_density_100nm_exact",
+      "passed": true,
+      "detail": "-4.333753"
+    },
+    {
+      "category": "2_Physics_Torque_Precession_Math",
+      "name": "casimir_pressure_3x_density",
+      "passed": true,
+      "detail": "-13.001258"
+    },
+    {
+      "category": "2_Physics_Torque_Precession_Math",
+      "name": "casimir_d4_scaling_law",
+      "passed": true,
+      "detail": "16x at half-gap"
+    },
+    {
+      "category": "2_Physics_Torque_Precession_Math",
+      "name": "gearing_3000_to_1_050rpm",
+      "passed": true,
+      "detail": "rpm=0.5"
+    },
+    {
+      "category": "2_Physics_Torque_Precession_Math",
+      "name": "rim_speed_ring_x",
+      "passed": true,
+      "detail": "v=1.122072 m/s"
+    },
+    {
+      "category": "2_Physics_Torque_Precession_Math",
+      "name": "torque_power_roundtrip",
+      "passed": true,
+      "detail": "tau=19098593.17 N*m"
+    },
+    {
+      "category": "2_Physics_Torque_Precession_Math",
+      "name": "tesla_sync_rpm_roundtrip",
+      "passed": true,
+      "detail": "ns=1500.0"
+    },
+    {
+      "category": "2_Physics_Torque_Precession_Math",
+      "name": "tesla_airgap_power_conservation",
+      "passed": true,
+      "detail": "pm=950.0, pcu=50.0"
+    },
+    {
+      "category": "2_Physics_Torque_Precession_Math",
+      "name": "tesla_rotating_field_1p5",
+      "passed": true,
+      "detail": "3.0 T"
+    },
+    {
+      "category": "2_Physics_Torque_Precession_Math",
+      "name": "ledger_16_crystals_conservation",
+      "passed": true,
+      "detail": "core=50.166667 GW"
+    },
+    {
+      "category": "2_Physics_Torque_Precession_Math",
+      "name": "wave_tortoise_inversion_at_minus_60",
+      "passed": true,
+      "detail": "r*=-60.000457 (expected -60.0)"
+    },
+    {
+      "category": "2_Physics_Torque_Precession_Math",
+      "name": "wave_tortoise_inversion_0_and_60",
+      "passed": true,
+      "detail": "r(0)=2.556929, r(60)=53.503014"
+    },
+    {
+      "category": "2_Physics_Torque_Precession_Math",
+      "name": "wave_barrier_peak_location",
+      "passed": true,
+      "detail": "r0=2.9517, v0=0.2471"
+    },
+    {
+      "category": "2_Physics_Torque_Precession_Math",
+      "name": "brass_strut_32_pass_16_fail",
+      "passed": true,
+      "detail": "32:1.74 16:1.0"
+    },
+    {
+      "category": "3_Numerical_Stability_Boundaries",
+      "name": "eh002_casimir_nan",
+      "passed": true,
+      "detail": "rejected cleanly"
+    },
+    {
+      "category": "3_Numerical_Stability_Boundaries",
+      "name": "eh002_casimir_inf",
+      "passed": true,
+      "detail": "rejected cleanly"
+    },
+    {
+      "category": "3_Numerical_Stability_Boundaries",
+      "name": "eh002_balance_inf",
+      "passed": true,
+      "detail": "rejected cleanly"
+    },
+    {
+      "category": "3_Numerical_Stability_Boundaries",
+      "name": "eh002_rim_speed_nan",
+      "passed": true,
+      "detail": "rejected cleanly"
+    },
+    {
+      "category": "3_Numerical_Stability_Boundaries",
+      "name": "eh002_sound_gap_nan",
+      "passed": true,
+      "detail": "rejected cleanly"
+    },
+    {
+      "category": "3_Numerical_Stability_Boundaries",
+      "name": "eh002_fork_pathway_inf",
+      "passed": true,
+      "detail": "rejected cleanly"
+    },
+    {
+      "category": "3_Numerical_Stability_Boundaries",
+      "name": "eh002_gear_ratio_empty",
+      "passed": true,
+      "detail": "rejected cleanly"
+    },
+    {
+      "category": "3_Numerical_Stability_Boundaries",
+      "name": "eh002_output_rpm_negative",
+      "passed": true,
+      "detail": "rejected cleanly"
+    },
+    {
+      "category": "3_Numerical_Stability_Boundaries",
+      "name": "tesla_sync_rpm_nan",
+      "passed": true,
+      "detail": "rejected cleanly"
+    },
+    {
+      "category": "3_Numerical_Stability_Boundaries",
+      "name": "tesla_slip_nan",
+      "passed": true,
+      "detail": "rejected cleanly"
+    },
+    {
+      "category": "3_Numerical_Stability_Boundaries",
+      "name": "tesla_resonant_underflow_no_crash",
+      "passed": true,
+      "detail": "f=1.591549e+299 Hz"
+    },
+    {
+      "category": "3_Numerical_Stability_Boundaries",
+      "name": "tesla_q_negative_freq",
+      "passed": true,
+      "detail": "rejected cleanly"
+    },
+    {
+      "category": "3_Numerical_Stability_Boundaries",
+      "name": "tesla_airgap_nan",
+      "passed": true,
+      "detail": "rejected cleanly"
+    },
+    {
+      "category": "3_Numerical_Stability_Boundaries",
+      "name": "ehall_casimir_zero",
+      "passed": true,
+      "detail": "rejected cleanly"
+    },
+    {
+      "category": "3_Numerical_Stability_Boundaries",
+      "name": "ehall_casimir_neg",
+      "passed": true,
+      "detail": "rejected cleanly"
+    },
+    {
+      "category": "3_Numerical_Stability_Boundaries",
+      "name": "ehall_casimir_nan",
+      "passed": true,
+      "detail": "rejected cleanly"
+    },
+    {
+      "category": "3_Numerical_Stability_Boundaries",
+      "name": "ehall_tube_wall_exceeds_radius",
+      "passed": true,
+      "detail": "rejected cleanly"
+    },
+    {
+      "category": "3_Numerical_Stability_Boundaries",
+      "name": "ehall_brass_zero_bays",
+      "passed": true,
+      "detail": "rejected cleanly"
+    },
+    {
+      "category": "3_Numerical_Stability_Boundaries",
+      "name": "ehall_bus_negative_gw",
+      "passed": true,
+      "detail": "rejected cleanly"
+    },
+    {
+      "category": "3_Numerical_Stability_Boundaries",
+      "name": "ehall_torque_zero_rpm",
+      "passed": true,
+      "detail": "rejected cleanly"
+    },
+    {
+      "category": "3_Numerical_Stability_Boundaries",
+      "name": "ehall_resonant_neg_L",
+      "passed": true,
+      "detail": "rejected cleanly"
+    },
+    {
+      "category": "3_Numerical_Stability_Boundaries",
+      "name": "wave_run_negative_dx",
+      "passed": true,
+      "detail": "rejected cleanly"
+    },
+    {
+      "category": "3_Numerical_Stability_Boundaries",
+      "name": "wave_run_zero_sigma",
+      "passed": true,
+      "detail": "rejected cleanly"
+    },
+    {
+      "category": "3_Numerical_Stability_Boundaries",
+      "name": "wave_tortoise_nan",
+      "passed": true,
+      "detail": "rejected cleanly"
+    },
+    {
+      "category": "3_Numerical_Stability_Boundaries",
+      "name": "wave_r_from_tortoise_nan",
+      "passed": true,
+      "detail": "rejected cleanly"
+    },
+    {
+      "category": "3_Numerical_Stability_Boundaries",
+      "name": "wave_r_from_tortoise_inf",
+      "passed": true,
+      "detail": "rejected cleanly"
+    },
+    {
+      "category": "3_Numerical_Stability_Boundaries",
+      "name": "wave_qnm_nan",
+      "passed": true,
+      "detail": "rejected cleanly"
+    },
+    {
+      "category": "3_Numerical_Stability_Boundaries",
+      "name": "mcs_casimir_nan",
+      "passed": true,
+      "detail": "rejected cleanly"
+    },
+    {
+      "category": "3_Numerical_Stability_Boundaries",
+      "name": "mcs_rho_need_nan",
+      "passed": true,
+      "detail": "rejected cleanly"
+    },
+    {
+      "category": "4_Hostile_Negative_Fuzz",
+      "name": "eh002_ledger_bool_rejection",
+      "passed": true,
+      "detail": "rejected cleanly"
+    },
+    {
+      "category": "4_Hostile_Negative_Fuzz",
+      "name": "eh002_ledger_float_rejection",
+      "passed": true,
+      "detail": "rejected cleanly"
+    },
+    {
+      "category": "4_Hostile_Negative_Fuzz",
+      "name": "c_mcs_hostile_safety_harness",
+      "passed": true,
+      "detail": "ALL_HOSTILE_C_PASS"
+    },
+    {
+      "category": "4_Hostile_Negative_Fuzz",
+      "name": "c_sensor_actuator_rejects_unknown_arg",
+      "passed": true,
+      "detail": "rc=2 out="
+    },
+    {
+      "category": "4_Hostile_Negative_Fuzz",
+      "name": "cli_ehall_rejects_negative_d_nm",
+      "passed": true,
+      "detail": "rc=2"
+    },
+    {
+      "category": "4_Hostile_Negative_Fuzz",
+      "name": "cli_ehall_rejects_zero_bays",
+      "passed": true,
+      "detail": "rc=2 err=error: positive_bays"
+    },
+    {
+      "category": "5_Cross_File_Consistency",
+      "name": "bom_ring_xy_matches_pair_mass_2100p8t",
+      "passed": true,
+      "detail": "BOM RING-XY-COMP=2100.8 t vs BASELINE ring_mass_pair_t=2100.8 t"
+    },
+    {
+      "category": "5_Cross_File_Consistency",
+      "name": "c_vs_py_ledger_exact_formula_parity",
+      "passed": true,
+      "detail": "py=50.166666667 GW; C uses exact 23.2/24.0: True"
+    },
+    {
+      "category": "5_Cross_File_Consistency",
+      "name": "py_mcs_vs_eh002_ledger_parity",
+      "passed": true,
+      "detail": "mcs=50.166666667 vs eh002=50.166666667"
+    },
+    {
+      "category": "5_Cross_File_Consistency",
+      "name": "ring_diameters_cross_file_match",
+      "passed": true,
+      "detail": "{'copper_z': 25.0, 'brass': 29.91, 'gold_y': 36.61, 'gold_x': 42.86}"
+    },
+    {
+      "category": "5_Cross_File_Consistency",
+      "name": "rpm_and_gearing_cross_file_match",
+      "passed": true,
+      "detail": "rpm=0.5, stages=(10.0, 10.0, 30.0)"
+    }
+  ]
+}

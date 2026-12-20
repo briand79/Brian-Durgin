@@ -16,8 +16,8 @@ Each system is split the same way: cheat sheets in `cheat-sheets/`, code in `cod
 - `lattice/code/` — Sol Lattice Clean Omega code: Python, C, Verilog, shell, tests, and the Sol Lattice master. `verified-fixes-2026-12-19/` holds the verified negative-test and advanced/driver fixes. `deep-paper-layer-2026-12-19/` holds the assurance validator and tests.
 - `q9/cheat-sheets/` — Quantum Nine Prime cheat sheets and master formulas.
 - `q9/code/` — Quantum Nine Prime simulation code, tests, and RTL bridge (`rtl/`, `tb/`). Simulation/advisory only, no physical chip yet.
-- `event-horizon/cheat-sheets/` — Event Horizon engine/ship cheat sheets, papers, and the complete Event Horizon file.
-- `event-horizon/code/` — Event Horizon simulation code and tests. `verified-fixes-2026-12-19/` holds the verified `build.py` negative-test fix. Paper/simulation only.
+- `event-horizon/cheat-sheets/` — Event Horizon engine/ship cheat sheets, papers, the complete Event Horizon file, and the 2026-12-19 advanced runover test and fixes report.
+- `event-horizon/code/` — Event Horizon simulation code and tests. `verified-fixes-2026-12-19/` holds the verified `build.py` negative-test fix plus the 18 advanced-runover fixed files, `run_advanced_test.py`, and before/after JSON logs. Paper/simulation only. Quantum Nine stays in `q9/`.
 - `bitcoin/cheat-sheets/` — Bitcoin project brief.
 - `bitcoin/code/` — Bitcoin lattice / Q9 simulation code and tests. Simulation only, no funds, no Mainnet.
 - `reports/2026-12-19/` — verified 2026-12-19 test and fix reports:
@@ -35,6 +35,7 @@ Each system is split the same way: cheat sheets in `cheat-sheets/`, code in `cod
 - Advanced and driver fixes: Omega-clean copies re-tested to pass. Hardware-only items remain pending: production Sol 0 FPGA anchor key, and Adapter Card Rev 2 PCB copper routing.
 - Whole-system overview and 8K narration script: `plane-omega-prime/cheat-sheets/`.
 - Google Drive cleanup log: `reports/2026-12-19/drive-cleanup/`.
+- Event Horizon advanced runover test and fixes: **73/73 PASS**, 0 regressions, 18 fixed files. Report: `event-horizon/cheat-sheets/EVENT_HORIZON_ADVANCED_TEST_AND_FIXES_2026-12-19.md`. Code, runner, and before/after logs: `event-horizon/code/verified-fixes-2026-12-19/`. Event Horizon stays separate from Quantum Nine. Open physical items remain pending: waste-heat 1% vs 10% ruling, GATE_05 strut weld knockdown, GATE_07 negative-energy source, and GATE_08 fabrication sign-off.
 
 Omega-clean code files keep 0 comments, 0 docstrings, and 0 `$` characters.
 

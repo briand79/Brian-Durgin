@@ -1,0 +1,258 @@
+{
+  "controls": {
+    "thrust_per_MW_10keV_N": 1.4449695439595365,
+    "thrust_per_MW_100eV_N": 14.449695439595367,
+    "best_case_shell_accel_m_s2": 5.577954303304032e-22,
+    "photon_floor_accel_sixring_m_s2": 1.2876432503482234e-25,
+    "le_law_accel_sixring_m_s2": 4.2921441678274114e-26,
+    "gyro_pair_coefficient": 1108000000.0,
+    "wobble_two_ring_deg": 0.102,
+    "hollow_ceiling_RPM": 1.74,
+    "PASS": {
+      "thrust_10keV": true,
+      "best_accel": true,
+      "photon_floor": true,
+      "le_law": true
+    }
+  },
+  "part1_coupling": {
+    "escaping_exhaust_cases": {
+      "57.9 GW @ 100 eV": {
+        "thrust_N": 836637.3659525717,
+        "shell_accel_m_s2": 1.859318101101344e-22,
+        "ship_accel_m_s2": 0.005515223644345083,
+        "time_to_cap_yr": 1.1495968275297299e+21
+      },
+      "57.9 GW @ 10000 eV": {
+        "thrust_N": 83663.73659525716,
+        "shell_accel_m_s2": 1.8593181011013437e-23,
+        "ship_accel_m_s2": 0.0005515223644345082,
+        "time_to_cap_yr": 1.14959682752973e+22
+      },
+      "173.7 GW @ 100 eV": {
+        "thrust_N": 2509912.0978577156,
+        "shell_accel_m_s2": 5.577954303304033e-22,
+        "ship_accel_m_s2": 0.01654567093303525,
+        "time_to_cap_yr": 3.8319894250990993e+20
+      },
+      "173.7 GW @ 10000 eV": {
+        "thrust_N": 250991.2097857715,
+        "shell_accel_m_s2": 5.577954303304031e-23,
+        "ship_accel_m_s2": 0.0016545670933035249,
+        "time_to_cap_yr": 3.8319894250991004e+21
+      }
+    },
+    "absorbed_exhaust_net_bondi_accel_m_s2": 0.0,
+    "radiation": {
+      "perfect_collimation_accel_sixring_m_s2": 1.2876432503482234e-25,
+      "le_dipole_accel_sixring_m_s2": 4.2921441678274114e-26,
+      "le_dipole_accel_core_m_s2": 1.430714722609137e-26
+    },
+    "rotating_axis": {
+      "0.5 RPM": {
+        "Omega_rad_s": 0.05235987755982988,
+        "transverse_oscillation_amplitude_m": 2.03459375632909e-19,
+        "axial_component_accumulates": true,
+        "transverse_net_accumulation": 0.0
+      },
+      "1.0 RPM": {
+        "Omega_rad_s": 0.10471975511965977,
+        "transverse_oscillation_amplitude_m": 5.086484390822725e-20,
+        "axial_component_accumulates": true,
+        "transverse_net_accumulation": 0.0
+      }
+    },
+    "cruise_best_case": {
+      "dv_m_s": 3.3216266731231457e-12,
+      "lateral_offset_m": 0.009890009092641506
+    }
+  },
+  "part2_grid": [
+    {
+      "spin_RPM": 0.25,
+      "precession_RPM": 0.25,
+      "gyro_torque_Nm": 759411.2275282644,
+      "gyro_torque_sixring_Nm": 502730.23262371105,
+      "bearing_station_load_kN": 20.743273081897417,
+      "bearing_static_margin_vs_3150kN": 151.85645908258297,
+      "bearing_L10_rev": 97976849178.32036,
+      "bearing_L10_years_at_precession": 745127.7601210766,
+      "bearing_friction_kW": 0.03229617450140969,
+      "hollow_goldX_margin": 46.402296850840415,
+      "hollow_brass5mm_margin": 41.07696044125239,
+      "wobble_deg": {
+        "two_ring_solid": 0.102,
+        "six_ring": 0.068,
+        "six_ring_counter_spun": 0.034
+      },
+      "gyro_slew_90deg_min": 158.51754047910703
+    },
+    {
+      "spin_RPM": 0.5,
+      "precession_RPM": 0.5,
+      "gyro_torque_Nm": 3037644.9101130576,
+      "gyro_torque_sixring_Nm": 2010920.9304948442,
+      "bearing_station_load_kN": 82.97309232758967,
+      "bearing_static_margin_vs_3150kN": 37.96411477064574,
+      "bearing_L10_rev": 1530888268.4112556,
+      "bearing_L10_years_at_precession": 5821.310625945911,
+      "bearing_friction_kW": 0.2583693960112775,
+      "hollow_goldX_margin": 11.600574212710104,
+      "hollow_brass5mm_margin": 10.269240110313097,
+      "wobble_deg": {
+        "two_ring_solid": 0.102,
+        "six_ring": 0.068,
+        "six_ring_counter_spun": 0.034
+      },
+      "gyro_slew_90deg_min": 39.62938511977676
+    },
+    {
+      "spin_RPM": 0.75,
+      "precession_RPM": 0.75,
+      "gyro_torque_Nm": 6834701.04775438,
+      "gyro_torque_sixring_Nm": 4524572.0936134,
+      "bearing_station_load_kN": 186.68945773707676,
+      "bearing_static_margin_vs_3150kN": 16.872939898064775,
+      "bearing_L10_rev": 134398970.06628305,
+      "bearing_L10_years_at_precession": 340.707709246034,
+      "bearing_friction_kW": 0.8719967115380615,
+      "hollow_goldX_margin": 5.1558107612044894,
+      "hollow_brass5mm_margin": 4.56410671569471,
+      "wobble_deg": {
+        "two_ring_solid": 0.102,
+        "six_ring": 0.068,
+        "six_ring_counter_spun": 0.034
+      },
+      "gyro_slew_90deg_min": 17.61306005323411
+    },
+    {
+      "spin_RPM": 1.0,
+      "precession_RPM": 1.0,
+      "gyro_torque_Nm": 12150579.64045223,
+      "gyro_torque_sixring_Nm": 8043683.721979377,
+      "bearing_station_load_kN": 331.8923693103587,
+      "bearing_static_margin_vs_3150kN": 9.491028692661436,
+      "bearing_L10_rev": 23920129.19392587,
+      "bearing_L10_years_at_precession": 45.47898926520243,
+      "bearing_friction_kW": 2.06695516809022,
+      "hollow_goldX_margin": 2.900143553177526,
+      "hollow_brass5mm_margin": 2.5673100275782743,
+      "wobble_deg": {
+        "two_ring_solid": 0.102,
+        "six_ring": 0.068,
+        "six_ring_counter_spun": 0.034
+      },
+      "gyro_slew_90deg_min": 9.90734627994419
+    },
+    {
+      "spin_RPM": 1.5,
+      "precession_RPM": 1.5,
+      "gyro_torque_Nm": 27338804.19101752,
+      "gyro_torque_sixring_Nm": 18098288.3744536,
+      "bearing_station_load_kN": 746.7578309483071,
+      "bearing_static_margin_vs_3150kN": 4.218234974516194,
+      "bearing_L10_rev": 2099983.9072856726,
+      "bearing_L10_years_at_precession": 2.661778978484641,
+      "bearing_friction_kW": 6.975973692304492,
+      "hollow_goldX_margin": 1.2889526903011224,
+      "hollow_brass5mm_margin": 1.1410266789236776,
+      "wobble_deg": {
+        "two_ring_solid": 0.102,
+        "six_ring": 0.068,
+        "six_ring_counter_spun": 0.034
+      },
+      "gyro_slew_90deg_min": 4.403265013308528
+    },
+    {
+      "spin_RPM": 1.0,
+      "precession_RPM": 0.5,
+      "gyro_torque_Nm": 6075289.820226115,
+      "gyro_torque_sixring_Nm": 4021841.8609896884,
+      "bearing_station_load_kN": 165.94618465517934,
+      "bearing_static_margin_vs_3150kN": 18.98205738532287,
+      "bearing_L10_rev": 191361033.55140695,
+      "bearing_L10_years_at_precession": 727.6638282432389,
+      "bearing_friction_kW": 0.516738792022555,
+      "hollow_goldX_margin": 10.299769581384785,
+      "hollow_brass5mm_margin": 9.236586027213075,
+      "wobble_deg": {
+        "two_ring_solid": 0.102,
+        "six_ring": 0.068,
+        "six_ring_counter_spun": 0.034
+      },
+      "gyro_slew_90deg_min": 19.81469255988838
+    },
+    {
+      "spin_RPM": 2.0,
+      "precession_RPM": 0.5,
+      "gyro_torque_Nm": 12150579.64045223,
+      "gyro_torque_sixring_Nm": 8043683.721979377,
+      "bearing_station_load_kN": 331.8923693103587,
+      "bearing_static_margin_vs_3150kN": 9.491028692661436,
+      "bearing_L10_rev": 23920129.19392587,
+      "bearing_L10_years_at_precession": 90.95797853040486,
+      "bearing_friction_kW": 1.03347758404511,
+      "hollow_goldX_margin": 7.110492450456656,
+      "hollow_brass5mm_margin": 6.587060092603403,
+      "wobble_deg": {
+        "two_ring_solid": 0.102,
+        "six_ring": 0.068,
+        "six_ring_counter_spun": 0.034
+      },
+      "gyro_slew_90deg_min": 9.90734627994419
+    },
+    {
+      "spin_RPM": 0.5,
+      "precession_RPM": 1.0,
+      "gyro_torque_Nm": 6075289.820226115,
+      "gyro_torque_sixring_Nm": 4021841.8609896884,
+      "bearing_station_load_kN": 165.94618465517934,
+      "bearing_static_margin_vs_3150kN": 18.98205738532287,
+      "bearing_L10_rev": 191361033.55140695,
+      "bearing_L10_years_at_precession": 363.83191412161943,
+      "bearing_friction_kW": 1.03347758404511,
+      "hollow_goldX_margin": 2.9946970216908437,
+      "hollow_brass5mm_margin": 2.641129876796255,
+      "wobble_deg": {
+        "two_ring_solid": 0.102,
+        "six_ring": 0.068,
+        "six_ring_counter_spun": 0.034
+      },
+      "gyro_slew_90deg_min": 19.81469255988838
+    }
+  ],
+  "recommendation": {
+    "spin_RPM": 0.5,
+    "precession_RPM": 0.5,
+    "gyro_torque_Nm": 3037644.9101130576,
+    "gyro_torque_sixring_Nm": 2010920.9304948442,
+    "bearing_station_load_kN": 82.97309232758967,
+    "bearing_static_margin_vs_3150kN": 37.96411477064574,
+    "bearing_L10_rev": 1530888268.4112556,
+    "bearing_L10_years_at_precession": 5821.310625945911,
+    "bearing_friction_kW": 0.2583693960112775,
+    "hollow_goldX_margin": 11.600574212710104,
+    "hollow_brass5mm_margin": 10.269240110313097,
+    "wobble_deg": {
+      "two_ring_solid": 0.102,
+      "six_ring": 0.068,
+      "six_ring_counter_spun": 0.034
+    },
+    "gyro_slew_90deg_min": 39.62938511977676,
+    "rate": "0.50 RPM spin = 0.50 RPM precession (PROPOSAL, awaits Brian ruling)"
+  },
+  "source_tags": {
+    "controls": "record values (steering study, master file, A20) reproduced by derived computation",
+    "part1_coupling.escaping_exhaust_cases": "derived from record powers and record thrust law F/P = 2/v",
+    "part1_coupling.absorbed_exhaust_net_bondi_accel": "derived: exact zero by momentum conservation (internal force)",
+    "part1_coupling.radiation": "derived from record powers; Le-law factor 3 is literature (arXiv:2606.22531)",
+    "part1_coupling.rotating_axis": "derived: vector averaging over one precession period; Le Lemma 11 is literature",
+    "part2_grid.gyro_torque_Nm": "derived from record coefficient 1.108e9 x w x Om",
+    "part2_grid.bearing_station_load_kN": "derived: torque / 36.61 m lever, per bearings study method",
+    "part2_grid.bearing_L10": "derived: ISO 281 scaling from record anchor (5.4e7 rev at 253 kN)",
+    "part2_grid.bearing_friction_kW": "derived: scaled from record anchor (1.2 kW at 253 kN, 0.7616 RPM)",
+    "part2_grid.hollow_margins": "equal-rate points: record (A20 table); unequal/0.75 points: derived interaction model ((Om/1.74)^2 + (w/8.30)^2), reproduces record table within ~5%",
+    "part2_grid.wobble_deg": "record: rate-independent at every rate",
+    "part2_grid.gyro_slew_90deg_min": "derived: scaled from steering study (13 min at 9.26e6 N m)"
+  }
+}
