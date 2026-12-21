@@ -7,7 +7,7 @@ This index links to every tracked file in this branch. Each link opens
 the file on GitHub. Regenerate it after adding files with
 `python generate_shareable_file_index.py`.
 
-Files indexed: 1,091.
+Files indexed: 1,092.
 
 ## .github
 
@@ -44,6 +44,7 @@ Files indexed: 1,091.
 - [sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/README.md](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/README.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/requirements.txt](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/requirements.txt)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-download-parts/build_parts.py](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-download-parts/build_parts.py)
+- [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-download-parts/downloads/.gitattributes](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-download-parts/downloads/.gitattributes)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-download-parts/downloads/event-horizon-part-01.zip](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-download-parts/downloads/event-horizon-part-01.zip)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-download-parts/downloads/event-horizon-part-02.zip](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-download-parts/downloads/event-horizon-part-02.zip)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-download-parts/downloads/event-horizon-part-03.zip](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-download-parts/downloads/event-horizon-part-03.zip)

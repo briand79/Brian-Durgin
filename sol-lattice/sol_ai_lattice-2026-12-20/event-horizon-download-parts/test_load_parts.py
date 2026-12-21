@@ -1,3 +1,4 @@
+import os
 import pathlib
 import shutil
 import subprocess
@@ -43,6 +44,29 @@ class LoadPartsTests(unittest.TestCase):
             load_parts.load_parts(self.downloads, script_dir.parent),
             (0, len(files)),
         )
+
+    def test_windows_style_checkout_preserves_checksums(self):
+        script_dir = pathlib.Path(__file__).resolve().parent
+        repo_root = pathlib.Path(
+            subprocess.check_output(
+                ["git", "-C", str(script_dir), "rev-parse", "--show-toplevel"],
+                text=True,
+            ).strip()
+        )
+        downloads_path = self.downloads.relative_to(repo_root).as_posix()
+        tracked = subprocess.check_output(
+            ["git", "-C", str(repo_root), "ls-files", "-z", "--", downloads_path]
+        ).decode("utf-8").split("\0")
+        tracked = [path for path in tracked if path]
+        with tempfile.TemporaryDirectory() as tmp:
+            subprocess.run(
+                ["git", "-C", str(repo_root), "-c", "core.autocrlf=true",
+                 "checkout-index", "--prefix=" + tmp + os.sep, "--"] + tracked,
+                check=True,
+                capture_output=True,
+            )
+            package = pathlib.Path(tmp).joinpath(*downloads_path.split("/"))
+            self.assertTrue(load_parts._read_package(package))
 
     def test_conflict_preflight_does_not_partially_extract(self):
         with tempfile.TemporaryDirectory() as tmp:
