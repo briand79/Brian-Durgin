@@ -29,7 +29,8 @@ gate. It does not control utilities or SCADA and never requests all-stop.
 - Stress enters HOLD; three consecutive calm ticks clear it.
 - Values map to a 3 by 3 Q9 grid with a parity row and column.
 - Records carry SHA-256 seals.
-- The proposal gate requires 7-of-11 quorum and explicit operator approval.
+- The proposal gate requires an IDLE record with no data-quality fault, 7-of-11 quorum,
+  explicit operator approval, and valid operator/signature/replay/expiry checks.
 
 ## Honest limits
 

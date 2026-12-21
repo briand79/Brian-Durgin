@@ -288,9 +288,9 @@ class SolAILattice:
         return seal_record(record)
 
     def proposal_gate(
-        self, record, votes, operator_chip_present=True,
+        self, record, votes, operator_chip_present=False,
         operator_approved=False, law0_harm=False, law1_harm=False,
-        all_stop=False, signature_valid=True, replay=False, expired=False,
+        all_stop=False, signature_valid=False, replay=False, expired=False,
     ):
         if not verify_record(record):
             return "HOLD_TAMPER"
@@ -312,6 +312,10 @@ class SolAILattice:
             return "DENIED_LAW_0"
         if law1_harm:
             return "DENIED_LAW_1"
+        if record.get("state") != "IDLE" or record.get("alert_latch") != 0:
+            return "HOLD_LATTICE_ALERT"
+        if record.get("data_quality_flag") != 0:
+            return "HOLD_DATA_QUALITY"
         if not isinstance(votes, int) or isinstance(votes, bool):
             return "HOLD_QUORUM"
         if votes < QUORUM_REQUIRED or votes > QUORUM_TOTAL:

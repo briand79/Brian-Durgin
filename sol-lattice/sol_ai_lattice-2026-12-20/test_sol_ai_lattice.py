@@ -110,25 +110,61 @@ def main():
     timer.reset()
     held = timer.tick(stressed)
     check(
+        timer.proposal_gate(held, votes=7, operator_approved=True)
+        == "HOLD_LATTICE_ALERT",
+        "latched lattice alert blocks proposal",
+    )
+    timer.reset()
+    ready = timer.tick(clean)
+    check(
         timer.proposal_gate(
-            held, votes=7, operator_chip_present=True,
+            ready, votes=7, operator_chip_present=True,
             operator_approved=True, signature_valid=True,
         ) == "OPERATOR_APPROVED_EXECUTION_PERMITTED",
         "operator approval",
     )
-    check(timer.proposal_gate(held, 6) == "HOLD_QUORUM", "quorum hold")
     check(
-        timer.proposal_gate(held, 7, operator_chip_present=False)
+        timer.proposal_gate(ready, 7, operator_approved=True)
+        == "HOLD_NO_OPERATOR_CHIP",
+        "omitted operator presence fails closed",
+    )
+    check(
+        timer.proposal_gate(
+            ready, 7, operator_chip_present=True, operator_approved=True
+        ) == "HOLD_UNSIGNED",
+        "omitted signature validity fails closed",
+    )
+    check(timer.proposal_gate(ready, 6) == "HOLD_QUORUM", "quorum hold")
+    check(
+        timer.proposal_gate(ready, 7, operator_chip_present=False)
         == "HOLD_NO_OPERATOR_CHIP",
         "chip hold",
     )
-    check(timer.proposal_gate(held, 7, law0_harm=True) == "DENIED_LAW_0", "Law 0 denial")
-    check(timer.proposal_gate(held, 7, law1_harm=True) == "DENIED_LAW_1", "Law 1 denial")
-    check(timer.proposal_gate(held, 7, all_stop=True) == "DENIED_ALL_STOP", "all-stop denial")
-    check(timer.proposal_gate(held, 7, replay=True) == "HOLD_REPLAY", "replay hold")
-    check(timer.proposal_gate(held, 7, expired=True) == "HOLD_EXPIRED", "expired hold")
-    check(timer.proposal_gate(held, 7, signature_valid=False) == "HOLD_UNSIGNED", "unsigned hold")
+    check(timer.proposal_gate(ready, 7, law0_harm=True) == "DENIED_LAW_0", "Law 0 denial")
+    check(timer.proposal_gate(ready, 7, law1_harm=True) == "DENIED_LAW_1", "Law 1 denial")
+    check(timer.proposal_gate(ready, 7, all_stop=True) == "DENIED_ALL_STOP", "all-stop denial")
+    check(
+        timer.proposal_gate(ready, 7, operator_chip_present=True,
+                            signature_valid=True, replay=True) == "HOLD_REPLAY",
+        "replay hold",
+    )
+    check(
+        timer.proposal_gate(ready, 7, operator_chip_present=True,
+                            signature_valid=True, expired=True) == "HOLD_EXPIRED",
+        "expired hold",
+    )
+    check(
+        timer.proposal_gate(ready, 7, operator_chip_present=True,
+                            signature_valid=False) == "HOLD_UNSIGNED",
+        "unsigned hold",
+    )
     check(timer.proposal_gate(altered, 7) == "HOLD_TAMPER", "tamper hold")
+    bad_quality = SolAILattice().tick({"electric": float("nan")})
+    check(
+        timer.proposal_gate(bad_quality, 7, operator_approved=True)
+        == "HOLD_DATA_QUALITY",
+        "bad input quality blocks proposal",
+    )
     for flag in (
         "operator_chip_present",
         "operator_approved",
@@ -140,7 +176,7 @@ def main():
         "expired",
     ):
         check(
-            timer.proposal_gate(held, 7, **{flag: "false"})
+            timer.proposal_gate(ready, 7, **{flag: "false"})
             == "HOLD_INVALID_GATE_INPUT",
             "non-boolean gate flag rejected: " + flag,
         )
