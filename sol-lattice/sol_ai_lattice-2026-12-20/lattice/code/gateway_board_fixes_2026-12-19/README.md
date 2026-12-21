@@ -48,4 +48,5 @@ not run because the installed toolchain lacks `-lasan` and `-lubsan`.
 Boards in hand, wiring, flashing, hardware-born keys, real
 nodes, live Ethernet/WireGuard/USB/SE050 proof, KiCad ERC/DRC
 in KiCad, fabrication, deployment, independent audit.
-Brian ruling still open: WireGuard subnet 10.99 vs 10.255.
+WireGuard subnet of record: 10.99.0.0/16. The retired 10.255.0.0/16
+range is no longer of record.

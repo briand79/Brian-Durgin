@@ -9,17 +9,20 @@ python3 -m unittest -v test_omega_bundle_runner
 python3 omega_bundle_runner.py --out-dir ./omega_stage
 ```
 
-On 2026-12-21, all 15 Python tests passed. The full dry run staged 8 files and
-passed manifest verification, Gateway drift check, nftables validation, RTL
-simulation, Yosys synthesis, nextpnr placement-and-routing and the 25 MHz
-timing gate. The runner also records the required flash refusal; no flash was
-attempted. Its timing parser accepts both nextpnr's `achieved` field and the
-legacy `max_freq` field.
+On 2026-12-21, all 17 Python tests passed. The full dry run staged 8 files and
+passed manifest verification, the Gateway drift check, nftables structural
+validation, Verilator lint, RTL simulation, Yosys synthesis, nextpnr
+placement-and-routing and the 25 MHz timing gate. All 39 I/O assignments passed the pin-map check;
+the routed minimum Fmax was 193.05 MHz with zero timing violations. The
+runner records the required flash refusal; no flash was attempted. Its timing
+parser accepts both nextpnr's `achieved` field and the legacy `max_freq` field.
 
-The dry-run LPF intentionally removes nine known-invalid CABGA381 sites
-(`M15 H15 K15 L15 F15 P15 J15 G15 N15`) and permits those ports to remain
-unconstrained. This validates the staged dry-run flow, not a fully constrained
-physical pinout. The package LPF is not a hardware-ready pin map.
+The nine previously invalid sites are now assigned to the corrected CABGA381
+sites recorded in Flash-Fix: `dac_valid=C11`, `adc_valid=A11`, `tdm_oe=B10`,
+`bus_contention_o=C10`, `pwr_ok=A7`, `native_bypass=C7`, `trig_strobe=A6`,
+`adc_fault_o=B6`, and `dac_overrun_o=A5`. The rest of the Omega pin profile
+remains unchanged. The validator rejects missing, unexpected, duplicate, or
+changed assignments, and PNR runs without `--lpf-allow-unconstrained`.
 
 ## Reports and comparisons
 
@@ -34,8 +37,9 @@ options, tampering, fail-closed manifest checks and timing thresholds.
 ## Limits
 
 - The nftables step is check-only/structural; rules are never loaded.
-- The nine pin holes remain unconstrained in this bundle dry run. Verify the
-  physical board connector map before using any bitstream on hardware.
+- The LPF is complete for the CABGA381 device and passes constrained PNR.
+  Physical board connector wiring is still unverified; do not use a bitstream
+  on hardware until that wiring is checked.
 - The flash operation is refused by design. No board was flashed or physically
   tested.
 - Keys remain USER_SUPPLY; real nodes, deployment, fabrication and independent

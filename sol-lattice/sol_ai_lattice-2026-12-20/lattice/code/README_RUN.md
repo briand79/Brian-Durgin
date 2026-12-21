@@ -39,15 +39,21 @@ in temporary copies; no board was flashed.
 - Gateway WireGuard: verification, simulation, 25 MHz PNR and timing
   passed; minimum reported Fmax was 193.05 MHz with zero timing violations.
 - U9 bridge CDC: base and CDC simulations passed.
-- Omega bundle runner: 15 tests and every dry-run stage passed. Its dry-run
-  deliberately leaves nine known pin holes unconstrained.
-- Flash package: all 7 package tests passed and a local bitstream build
-  succeeded; nothing was flashed.
+- Omega bundle runner: 17 tests and every dry-run stage passed. Its dry-run
+  now validates all 39 pin assignments and passes fully constrained 25 MHz
+  PNR at 193.05 MHz minimum Fmax with zero timing violations. Connector
+  wiring still needs physical verification; no board was flashed.
+- Flash package: pin and safety-gate tests passed. Bitstream-specific checks
+  skipped because this workspace has no generated bitstream; dry-run correctly
+  fails closed rather than touching hardware.
 
 The live Signet smoke test remains unrun: no local Bitcoin Core Signet node,
 wallet name and cookie-file path were configured. No cookie contents were
-requested. ASan/UBSan coverage remains outstanding on a toolchain with those
-runtimes.
+requested. Local Windows ASan/UBSan coverage remains unavailable because the
+installed runtimes are missing. `.github/workflows/lattice-linux.yml` now
+runs the aggregate suite and sanitizer-enabled Rank 5 and gateway-board tests
+on Ubuntu, plus crypto, pin-map, simulation, and constrained-PNR checks; its
+first remote run is pending.
 
 Honest status: simulation/paper only. No hardware flashed, no keys
 (keys USER_SUPPLY, born on Brian's hardware), no deployment, no

@@ -3,9 +3,11 @@ import pathlib
 import shutil
 import subprocess
 import sys
+import tempfile
 import unittest
 ROOT = pathlib.Path(__file__).resolve().parent
 from verify_flash_package import FILES, digest
+from verify_lpf_pins import parse
 
 def run(args, env):
     full = dict(os.environ)
@@ -16,6 +18,17 @@ class FlashFix(unittest.TestCase):
         result = run([sys.executable, "verify_lpf_pins.py", "constraints/ulx3s_v20.lpf"], {})
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("LPF_PINS_PASS", result.stdout)
+    def test_lpf_parser_accepts_aligned_site_columns(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = pathlib.Path(tmp) / "aligned.lpf"
+            path.write_text(
+                'LOCATE COMP "tdm_bus[0]"  SITE "T17";\n'
+                'LOCATE COMP "tdm_bus[1]" SITE "R16";\n',
+                encoding="utf-8",
+            )
+            pins, sites = parse(path)
+        self.assertEqual(pins, {"tdm_bus[0]": "T17", "tdm_bus[1]": "R16"})
+        self.assertEqual(sites, ["T17", "R16"])
     def test_package_hashes(self):
         required = ("build/top.json", "build/top.config",
                     "build/sol_lattice_255_ulx3s_25mhz.bit", "build/pnr.log")
@@ -48,6 +61,10 @@ class FlashFix(unittest.TestCase):
         self.assertIn("Brian order gate", result.stderr)
     def test_flash_dry_run_touches_no_hardware(self):
         result = self.run_flash_script({"MB1364_VERIFIED": "1", "BRIAN_FLASH_ORDER": "1", "FLASH_DRY_RUN": "1"})
+        if not (ROOT / "build/sol_lattice_255_ulx3s_25mhz.bit").is_file():
+            self.assertEqual(result.returncode, 44, result.stdout + result.stderr)
+            self.assertIn("bitstream missing", result.stderr)
+            return
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("no hardware touched", result.stdout)
     def test_bitstream_exists(self):

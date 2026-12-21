@@ -5,7 +5,7 @@ BAD = {"M15", "H15", "K15", "L15", "F15", "P15", "J15", "G15", "N15"}
 EXPECTED = {"dac_valid": "C11", "adc_valid": "A11", "tdm_oe": "B10", "bus_contention_o": "C10", "pwr_ok": "A7", "native_bypass": "C7", "trig_strobe": "A6", "adc_fault_o": "B6", "dac_overrun_o": "A5"}
 def parse(path):
     text = pathlib.Path(path).read_text(encoding="utf-8")
-    pairs = re.findall(r'LOCATE COMP "([^"]+)" SITE "([A-Z]+[0-9]+)";', text)
+    pairs = re.findall(r'LOCATE COMP "([^"]+)"\s+SITE "([A-Z]+[0-9]+)";', text)
     return dict(pairs), [site for _, site in pairs]
 def check(path):
     pins, sites = parse(path)

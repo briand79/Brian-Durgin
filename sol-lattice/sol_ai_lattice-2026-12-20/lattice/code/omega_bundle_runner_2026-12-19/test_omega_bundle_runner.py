@@ -26,6 +26,22 @@ class OmegaBundleRunnerTests(unittest.TestCase):
             self.assertTrue(runner.timing_check(report, 25)["passed"])
             report.write_text(json.dumps({"fmax": {"clk": {"achieved": 20.0}}, "timing_violations": 0}), encoding="utf-8")
             self.assertFalse(runner.timing_check(report, 25)["passed"])
+    def test_complete_verified_pin_map(self):
+        lpf = pathlib.Path(__file__).with_name("constraints") / "ulx3s_v20.lpf"
+        result = runner.lpf_pin_map_check(lpf)
+        self.assertTrue(result["passed"], result)
+        self.assertEqual(result["mapped"], 39)
+    def test_pin_map_rejects_bad_site_and_duplicate_site(self):
+        lpf = pathlib.Path(__file__).with_name("constraints") / "ulx3s_v20.lpf"
+        text = lpf.read_text(encoding="utf-8")
+        text = text.replace('LOCATE COMP "pwr_ok"        SITE "A7";', 'LOCATE COMP "pwr_ok"        SITE "C11";')
+        with tempfile.TemporaryDirectory() as tmp:
+            path = pathlib.Path(tmp) / "bad.lpf"
+            path.write_text(text, encoding="utf-8")
+            result = runner.lpf_pin_map_check(path)
+        self.assertFalse(result["passed"])
+        self.assertIn("duplicate_sites", result["errors"])
+        self.assertIn("pwr_ok_expected_A7", result["errors"])
     def test_verify_manifest_tamper_fail_closed(self):
         with tempfile.TemporaryDirectory() as tmp:
             staged = pathlib.Path(tmp)

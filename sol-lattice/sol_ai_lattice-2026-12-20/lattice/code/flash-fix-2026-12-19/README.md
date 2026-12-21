@@ -12,6 +12,9 @@ historical results in `FLASH_FIX_REPORT_2026-12-19.md`.
   Yosys, nextpnr-ecp5, and ecppack.
 - `make flash-dry-run` exercises the gated dry-run path and is documented to
   touch no hardware.
+- `python3 -m unittest -v test_flash_fix` confirms the dry-run refuses safely
+  when no bitstream has been built. Build artifacts are optional for the pin
+  and gate tests; bitstream-specific checks skip until `make bit` is run.
 
 ## Hardware status
 

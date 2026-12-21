@@ -30,6 +30,69 @@ INPUTS = [
     "tb/tb_u9_bridge.v",
     "constraints/ulx3s_v20.lpf",
 ]
+EXPECTED_LPF_PINS = {
+    "clk_25mhz": "G2",
+    "tdm_bus[0]": "T17",
+    "tdm_bus[1]": "R16",
+    "tdm_bus[2]": "R17",
+    "tdm_bus[3]": "P17",
+    "tdm_bus[4]": "N18",
+    "tdm_bus[5]": "M18",
+    "tdm_bus[6]": "L18",
+    "tdm_bus[7]": "K18",
+    "tdm_bus[8]": "J18",
+    "tdm_bus[9]": "H18",
+    "tdm_bus[10]": "G18",
+    "tdm_bus[11]": "F18",
+    "tdm_bus[12]": "E17",
+    "tdm_bus[13]": "D17",
+    "tdm_bus[14]": "C17",
+    "tdm_bus[15]": "B17",
+    "tdm_ch[0]": "B15",
+    "tdm_ch[1]": "C15",
+    "tdm_ch[2]": "D15",
+    "tdm_ch[3]": "E15",
+    "dac_valid": "C11",
+    "adc_valid": "A11",
+    "tdm_oe": "B10",
+    "bus_contention_o": "C10",
+    "tok_sclk": "B11",
+    "tok_mosi": "A10",
+    "tok_miso": "A9",
+    "tok_cs_n": "B9",
+    "glitch_volt": "C8",
+    "glitch_clk": "B8",
+    "glitch_temp": "A8",
+    "mesh_ok": "C6",
+    "pwr_ok": "A7",
+    "native_bypass": "C7",
+    "trig_strobe": "A6",
+    "adc_fault_o": "B6",
+    "dac_overrun_o": "A5",
+    "alert_irq": "H17",
+}
+
+
+def lpf_pin_map_check(path):
+    text = pathlib.Path(path).read_text(encoding="utf-8")
+    assignments = re.findall(r'LOCATE COMP "([^"]+)"\s+SITE "([A-Z]+[0-9]+)";', text)
+    pins = dict(assignments)
+    sites = [site for _, site in assignments]
+    errors = []
+    if len(assignments) != len(EXPECTED_LPF_PINS):
+        errors.append("locate_count_" + str(len(assignments)))
+    if len(pins) != len(assignments):
+        errors.append("duplicate_ports")
+    if len(set(sites)) != len(sites):
+        errors.append("duplicate_sites")
+    for port, expected_site in EXPECTED_LPF_PINS.items():
+        if pins.get(port) != expected_site:
+            errors.append(port + "_expected_" + expected_site)
+    for port in sorted(set(pins) - set(EXPECTED_LPF_PINS)):
+        errors.append("unexpected_port_" + port)
+    return {"passed": not errors, "mapped": len(pins), "errors": errors}
+
+
 def sha256_file(path):
     digest = hashlib.sha256()
     with path.open("rb") as handle:
@@ -267,6 +330,17 @@ def main(argv=None):
         write_json_report(args, summary)
         sys.stdout.write(json.dumps({"all_passed": False, "fail_closed": summary["fail_closed"], "errors": manifest_check["errors"]}, sort_keys=True) + "\n")
         return 1
+    lpf_path = staged / "constraints" / "ulx3s_v20.lpf"
+    pin_map = lpf_pin_map_check(lpf_path)
+    steps.append({
+        "step": "fpga_pin_map_check",
+        "command": [],
+        "exit_code": 0 if pin_map["passed"] else 1,
+        "passed": pin_map["passed"],
+        "pin_map": pin_map,
+        "stdout_tail": [],
+        "stderr_tail": pin_map["errors"],
+    })
     gateway = next(
         (
             candidate
@@ -307,16 +381,13 @@ def main(argv=None):
     pnr_report = build / "ulx3s_25mhz_timing_report.json"
     if shutil.which("yosys"):
         steps.append(run_step("fpga_synth_dry_run", ["yosys", "-p", "read_verilog -I" + str(staged / "rtl") + " " + " ".join(rtl_files) + "; synth_ecp5 -top sol_lattice_255_top -json " + str(pnr_json)]))
-    pin_holes = ["M15", "H15", "K15", "L15", "F15", "P15", "J15", "G15", "N15"]
-    dry_lpf = build / "ulx3s_v20_dry_run.lpf"
-    lpf_text = (staged / "constraints" / "ulx3s_v20.lpf").read_text(encoding="utf-8")
-    for site in pin_holes:
-        lpf_text = re.sub(r".*SITE \"" + site + r"\".*\n", "", lpf_text)
-    dry_lpf.write_text(lpf_text, encoding="utf-8")
-    if shutil.which("nextpnr-ecp5") and pnr_json.is_file():
-        pnr_step = run_step("fpga_pnr_25mhz_dry_run", ["nextpnr-ecp5", "--85k", "--package", "CABGA381", "--speed", "6", "--json", str(pnr_json), "--lpf", str(dry_lpf), "--lpf-allow-unconstrained", "--textcfg", str(pnr_cfg), "--report", str(pnr_report), "--freq", "25", "--seed", "1"])
-        pnr_step["pin_holes_unconstrained_dry_run_only"] = pin_holes
-        steps.append(pnr_step)
+    if not pin_map["passed"]:
+        pnr_step = {"step": "fpga_pnr_25mhz_dry_run", "command": [], "exit_code": 1, "passed": False, "stdout_tail": [], "stderr_tail": ["pin map validation failed"]}
+    elif shutil.which("nextpnr-ecp5") and pnr_json.is_file():
+        pnr_step = run_step("fpga_pnr_25mhz_dry_run", ["nextpnr-ecp5", "--85k", "--package", "CABGA381", "--speed", "6", "--json", str(pnr_json), "--lpf", str(lpf_path), "--textcfg", str(pnr_cfg), "--report", str(pnr_report), "--freq", "25", "--seed", "1"])
+    else:
+        pnr_step = {"step": "fpga_pnr_25mhz_dry_run", "command": [], "exit_code": 127, "passed": False, "stdout_tail": [], "stderr_tail": ["nextpnr-ecp5 or synthesized netlist missing"]}
+    steps.append(pnr_step)
     timing = timing_check(pnr_report, RECORD["fpga_target_mhz"])
     steps.append({"step": "fpga_timing_25mhz_dry_run", "command": [], "exit_code": 0 if timing["passed"] else 1, "passed": timing["passed"], "timing": timing, "stdout_tail": [], "stderr_tail": []})
     steps.append({"step": "flash", "command": [], "exit_code": 1, "passed": True, "refused": True, "stdout_tail": ["REFUSED dry-run only, MB1364 gate, nothing flashed"], "stderr_tail": []})
@@ -330,7 +401,8 @@ def main(argv=None):
         "steps": steps,
         "all_passed": not missing and all(step["passed"] for step in steps),
         "flash_attempted": False,
-        "pin_holes": pin_holes,
+        "pin_holes": [],
+        "pin_map": pin_map,
         "deletions": 0,
     }
     summary = apply_compare_report(args, summary)
