@@ -12,7 +12,7 @@ Run from this directory:
 
     make test
 
-That compiles with gcc, C11, -Wall -Wextra -Werror, AddressSanitizer, and UndefinedBehaviorSanitizer, then runs every test as its own process through run_tests.py and writes results.json. The test binary itself prints nothing; pass and fail come from exit codes, and results.json carries the per-test record.
+That compiles with gcc, C11, -Wall -Wextra -Werror, AddressSanitizer, and UndefinedBehaviorSanitizer, then runs every test as its own process through run_tests.py and writes results.json. The compiler and sanitizer selection are configurable; for Windows toolchains without sanitizer runtimes, run `make test SANITIZERS=` to run the same functional suite without instrumentation. `results.json` records the sanitizers actually selected.
 
     make clean
 
@@ -36,7 +36,24 @@ Change control follows the standing ruling: no update applies without quorum plu
 
 ## Tests
 
-56 tests, all passing under AddressSanitizer and UndefinedBehaviorSanitizer at last run. Coverage includes known-answer SHA-256 and CRC32 vectors, streaming hash equivalence, zeroize verification, watchdog early, late, timeout, invalid-window, and unarmed cases, Eight Laws denial cases, UART overflow, GPIO direction rules, NOR flash write rules and fault injection, SE050 fingerprint match, mismatch, and absence, Nitrokey approval counting, duplicate denial, absence, and clear, storage overwrite, erase, and zeroize-all, bootloader confirm, pending switch, boot-count rollback, image corruption fallback, metadata corruption, no-bootable-slot, and anti-rollback install refusal, direct ML-DSA-87 verification against a real test vector plus wrong-message rejection, and secure update acceptance with a real ML-DSA-87 signature plus rejection for bad hash, missing signature, tampered signature, missing public key, quorum of 6, tests not passed, rollback version, and apply-before-ready, and main-loop running, law denial, watchdog-timeout fault with secret wipe, zeroize event, invalid transitions, and the full update-pending flow.
+56/56 functional tests passed on 2026-12-21 with `make test SANITIZERS=`.
+The current Windows toolchain lacks the ASan/UBSan runtime libraries, so this
+run was uninstrumented and is not sanitizer coverage. Use the default
+`make test` on a host with those runtimes. Coverage includes known-answer
+SHA-256 and CRC32 vectors, streaming hash equivalence, zeroize verification,
+watchdog early, late, timeout, invalid-window, and unarmed cases, Eight Laws
+denial cases, UART overflow, GPIO direction rules, NOR flash write rules and
+fault injection, SE050 fingerprint match, mismatch, and absence, Nitrokey
+approval counting, duplicate denial, absence, and clear, storage overwrite,
+erase, and zeroize-all, bootloader confirm, pending switch, boot-count
+rollback, image corruption fallback, metadata corruption, no-bootable-slot,
+and anti-rollback install refusal, direct ML-DSA-87 verification against a
+real test vector plus wrong-message rejection, and secure update acceptance
+with a real ML-DSA-87 signature plus rejection for bad hash, missing
+signature, tampered signature, missing public key, quorum of 6, tests not
+passed, rollback version, and apply-before-ready, and main-loop running, law
+denial, watchdog-timeout fault with secret wipe, zeroize event, invalid
+transitions, and the full update-pending flow.
 
 The ML-DSA-87 test vector in tests/mldsa87_test_vector.h is test data only. It is not a production key, and no production key exists in this directory.
 

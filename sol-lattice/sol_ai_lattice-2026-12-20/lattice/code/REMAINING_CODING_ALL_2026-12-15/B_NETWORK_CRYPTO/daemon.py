@@ -217,7 +217,7 @@ def send_udp(frame_bytes, address, timeout=3.0, attempts=8):
                 sock.send(frame_bytes)
                 data, _peer = sock.recvfrom(262144)
                 return data
-        except ConnectionRefusedError as exc:
+        except (ConnectionRefusedError, ConnectionResetError) as exc:
             last_error = exc
             time.sleep(0.05)
     raise last_error

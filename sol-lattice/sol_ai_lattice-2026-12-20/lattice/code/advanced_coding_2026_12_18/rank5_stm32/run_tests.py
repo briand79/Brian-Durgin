@@ -32,6 +32,11 @@ def run_one(index):
 
 def main():
     names = test_names()
+    sanitizers = (
+        [name.strip() for name in sys.argv[1].split(",") if name.strip()]
+        if len(sys.argv) > 1
+        else []
+    )
     count_run = subprocess.run(
         [str(BINARY), "count"],
         cwd=ROOT,
@@ -44,7 +49,7 @@ def main():
         results = {
             "suite": "rank5_stm32",
             "host_simulated": True,
-            "sanitizers": ["address", "undefined"],
+            "sanitizers": sanitizers,
             "total": len(names),
             "passed": 0,
             "failed": len(names),
@@ -72,7 +77,7 @@ def main():
     results = {
         "suite": "rank5_stm32",
         "host_simulated": True,
-        "sanitizers": ["address", "undefined"],
+        "sanitizers": sanitizers,
         "total": len(names),
         "passed": len(names) - failures,
         "failed": failures,

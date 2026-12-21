@@ -214,7 +214,7 @@ module u9_bridge #(
     reg        pend_valid;
     reg [3:0]  pend_ch;
     reg [15:0] pend_data;
-    reg [23:0] shift_reg;
+    reg [22:0] shift_reg;
     reg [4:0]  bit_cnt;
     reg [7:0]  spi_cnt;
 
@@ -226,7 +226,7 @@ module u9_bridge #(
             pend_valid    <= 1'b0;
             pend_ch       <= 4'd0;
             pend_data     <= 16'd0;
-            shift_reg     <= 24'd0;
+            shift_reg     <= 23'd0;
             bit_cnt       <= 5'd0;
             spi_cnt       <= 8'd0;
             dac_sdi       <= 1'b0;
@@ -262,7 +262,7 @@ module u9_bridge #(
                     dac_sync_n <= 1'b1;
                     dac_ldac_n <= 1'b1;
                     if (pend_valid) begin
-                        shift_reg  <= {2'b11, ad5360_addr, pend_data};
+                        shift_reg  <= {1'b1, ad5360_addr, pend_data};
                         dac_sdi    <= 1'b1;
                         dac_sync_n <= 1'b0;
                         dac_sclk   <= 1'b1;
@@ -283,7 +283,7 @@ module u9_bridge #(
                                 dac_sdi    <= 1'b0;
                                 dac_state  <= DAC_SYNC_GAP;
                             end else begin
-                                shift_reg <= {shift_reg[22:0], 1'b0};
+                                shift_reg <= {shift_reg[21:0], 1'b0};
                                 dac_sdi   <= shift_reg[22];
                                 bit_cnt   <= bit_cnt - 5'd1;
                                 dac_sclk  <= 1'b1;

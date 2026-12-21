@@ -267,8 +267,18 @@ def main(argv=None):
         write_json_report(args, summary)
         sys.stdout.write(json.dumps({"all_passed": False, "fail_closed": summary["fail_closed"], "errors": manifest_check["errors"]}, sort_keys=True) + "\n")
         return 1
-    gateway = root.parent / "GATEWAY_WIREGUARD_10_99_2026-12-19"
-    if (gateway / "verify_omega_drift.py").is_file():
+    gateway = next(
+        (
+            candidate
+            for candidate in (
+                root.parent / "GATEWAY_WIREGUARD_10_99_2026-12-19",
+                root.parent / "gateway_wireguard_10_99",
+            )
+            if (candidate / "verify_omega_drift.py").is_file()
+        ),
+        None,
+    )
+    if gateway is not None:
         steps.append(run_step("drift_check", [sys.executable, str(gateway / "verify_omega_drift.py")]))
     else:
         steps.append({"step": "drift_check", "command": [], "exit_code": 1, "passed": False, "stdout_tail": [], "stderr_tail": ["gateway drift script missing"]})

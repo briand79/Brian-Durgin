@@ -22,6 +22,10 @@ class OmegaBundleRunnerTests(unittest.TestCase):
             self.assertTrue(runner.timing_check(report, 25)["passed"])
             report.write_text(json.dumps({"fmax": {"clk": {"max_freq": 20.0}}, "timing_violations": 0}), encoding="utf-8")
             self.assertFalse(runner.timing_check(report, 25)["passed"])
+            report.write_text(json.dumps({"fmax": {"clk": {"achieved": 31.5}}, "timing_violations": 0}), encoding="utf-8")
+            self.assertTrue(runner.timing_check(report, 25)["passed"])
+            report.write_text(json.dumps({"fmax": {"clk": {"achieved": 20.0}}, "timing_violations": 0}), encoding="utf-8")
+            self.assertFalse(runner.timing_check(report, 25)["passed"])
     def test_verify_manifest_tamper_fail_closed(self):
         with tempfile.TemporaryDirectory() as tmp:
             staged = pathlib.Path(tmp)

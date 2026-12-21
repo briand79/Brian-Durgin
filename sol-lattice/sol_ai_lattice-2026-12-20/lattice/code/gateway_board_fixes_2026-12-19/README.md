@@ -33,8 +33,15 @@ flashed, wired, measured or deployed. Keys USER_SUPPLY, hardware-born only.
 
 ## Tests
 
-`./run_tests.sh` — 8 Python tests + C host test
-(-Wall -Wextra -Werror, ASan/UBSan), all pass 2026-12-19.
+On a sanitizer-capable toolchain, `./run_tests.sh` runs 8 Python tests
+and the C host test (-Wall -Wextra -Werror, ASan/UBSan).
+
+On toolchains without sanitizer runtimes, run `SANITIZERS= ./run_tests.sh`
+for the same C checks without ASan/UBSan instrumentation.
+
+Windows/MSYS2 validation on 2026-12-21 passed all 8 Python tests and the C
+host checks with that sanitizer-free fallback. The instrumented C build was
+not run because the installed toolchain lacks `-lasan` and `-lubsan`.
 
 ## Still next, cannot be papered
 

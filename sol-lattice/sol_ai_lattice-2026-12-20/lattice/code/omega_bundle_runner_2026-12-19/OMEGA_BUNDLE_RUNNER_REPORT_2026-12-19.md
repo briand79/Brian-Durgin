@@ -1,30 +1,43 @@
-# Omega Bundle Runner — 2026-12-19
+# Omega Bundle Runner — package dated 2026-12-19; validation updated 2026-12-21
 
-Brian Durgin design and rulings. Muse wrote code under Brian orders, open source under Brian name.
+## Latest validation
 
-## Run
-`python3 omega_bundle_runner.py --out-dir ./omega_stage` — EXIT 0
-`python3 omega_bundle_runner.py --out-dir ./omega_stage --verify-only --strict-manifest --json-report ./omega_stage/report.json` — EXIT 0, verify_manifest only, extra/missing files fail, report.json written, all_passed true, staged 8 files, tests 11/11 PASS.
+Run from this directory:
 
-## Steps
-- verify_manifest FIRST, fail-closed before drift/nft/FPGA — SHA256+size, tamper test PASS
-- drift_check PASS — WireGuard 10.99.0.0/16 record, 10.255 retired
-- nft_check — `nft -c` sandbox-blocked (netlink operation not permitted); structural check PASS 9/9: default drop input/forward/output, 10.99, UDP 51820, envelope UDP 50255, retired 10.255 dropped. Not loaded live.
-- FPGA dry-run only: verilator lint PASS, iverilog/vvp sim PASS, yosys synth PASS, nextpnr-ecp5 25 MHz PnR PASS, timing report min fmax 152.39 MHz, violations 0
-- flash REFUSED — dry-run only, MB1364 gate, nothing flashed
+```sh
+python3 -m unittest -v test_omega_bundle_runner
+python3 omega_bundle_runner.py --out-dir ./omega_stage
+```
 
-## Honest holes
-- LPF pin holes: M15 H15 K15 L15 F15 P15 J15 G15 N15 do not exist on CABGA381. Dry-run PnR left those IO unconstrained; real pinout must be ruled/fixed before any bitstream use or flash.
-- Lint waivers: UNUSEDPARAM (CLK_HZ) and UNUSEDSIGNAL (shift_reg bit 23) waived in runner flags, named here.
-- Keys USER_SUPPLY, quorum 7-of-11, Option A host-only ethernet, SOC 2 not compliant.
-- Paper/simulation only. Fabrication, hardware-born keys, real nodes, deployment, audit next.
+On 2026-12-21, all 15 Python tests passed. The full dry run staged 8 files and
+passed manifest verification, Gateway drift check, nftables validation, RTL
+simulation, Yosys synthesis, nextpnr placement-and-routing and the 25 MHz
+timing gate. The runner also records the required flash refusal; no flash was
+attempted. Its timing parser accepts both nextpnr's `achieved` field and the
+legacy `max_freq` field.
 
-Compare: `python3 omega_bundle_runner.py compare-report ./omega_stage/report.json ./omega_stage/report_baseline.json` — EXIT 0; drift in all_passed/steps/manifest/record fails.
+The dry-run LPF intentionally removes nine known-invalid CABGA381 sites
+(`M15 H15 K15 L15 F15 P15 J15 G15 N15`) and permits those ports to remain
+unconstrained. This validates the staged dry-run flow, not a fully constrained
+physical pinout. The package LPF is not a hardware-ready pin map.
 
-Allow new: `--allow-new-artifacts` — extra files/entries allowed, missing/tamper still fail. Exact verify/compare runs EXIT 0.
+## Reports and comparisons
 
-Allow removed: `python3 omega_bundle_runner.py --out-dir ./omega_stage --verify-only --compare-report ./omega_stage/report.json --allow-removed-artifacts --json-report ./omega_stage/report_next.json` — EXIT 0, all_passed true, removed_artifacts [], new_artifacts [], report_next.json written. Baseline manifest entries absent in current are allowed only with `--allow-removed-artifacts`; changed SHA256 still fails, new artifacts still fail unless `--allow-new-artifacts`, tamper still fails. Tests 13/13 PASS.
+`--verify-only --strict-manifest --json-report <path>` verifies the staged
+manifest without running drift, nftables or FPGA checks. `compare-report`
+compares reports; additions/removals require their corresponding
+`--allow-new-artifacts` or `--allow-removed-artifacts` option. Use
+`--require-unchanged` to reject changes to existing artifacts and
+`--exit-code-on-drift` to select a drift exit code. The unit tests cover these
+options, tampering, fail-closed manifest checks and timing thresholds.
 
-Require unchanged + allow new: `python3 omega_bundle_runner.py --out-dir ./omega_stage --verify-only --compare-report ./omega_stage/report.json --allow-new-artifacts --require-unchanged --json-report ./omega_stage/report_next.json` — EXIT 0, changed [], unchanged 8. Additions allowed, existing artifact/record change fails with unchanged_violation.
+## Limits
 
-Exit code on drift: `--exit-code-on-drift 42` — clean EXIT 0, drift test EXIT 42. `python3 test_omega_bundle_runner.py` — EXIT 0, 15 tests OK.
+- The nftables step is check-only/structural; rules are never loaded.
+- The nine pin holes remain unconstrained in this bundle dry run. Verify the
+  physical board connector map before using any bitstream on hardware.
+- The flash operation is refused by design. No board was flashed or physically
+  tested.
+- Keys remain USER_SUPPLY; real nodes, deployment, fabrication and independent
+  audit remain out of scope. The recorded WireGuard subnet is 10.99.0.0/16;
+  10.255.0.0/16 is retired. The bundle is paper/simulation only.

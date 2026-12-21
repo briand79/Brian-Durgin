@@ -23,6 +23,14 @@ def run(command, log_name):
     return result
 
 
+def tool_version(command):
+    result = subprocess.run([command, "-V"], cwd=ROOT, capture_output=True, text=True, timeout=30)
+    output = (result.stdout + result.stderr).splitlines()
+    if result.returncode != 0 or not output:
+        raise RuntimeError(f"{command} did not report a version")
+    return output[0].strip()
+
+
 def parse_counts(path):
     text = path.read_text(encoding="utf-8").strip()
     counts = {}
@@ -38,7 +46,7 @@ def audit_clean_code():
     for path in files:
         text = path.read_text(encoding="utf-8")
         lowered = text.lower()
-        relative = str(path.relative_to(ROOT))
+        relative = path.relative_to(ROOT).as_posix()
         if path.suffix == ".v" and (chr(47) * 2 in text or chr(47) + chr(42) in text):
             violations.append(relative + ":comment")
         if chr(35) in text and "tb/" not in relative:
@@ -78,12 +86,17 @@ def main():
     synth_command = "read_verilog " + " ".join(RTL) + "; hierarchy -top plane_omega_top; synth -top plane_omega_top; stat"
     synth = run(["yosys", "-p", synth_command], "yosys_synth.log")
     synth_text = (BUILD / "yosys_synth.log").read_text(encoding="utf-8")
-    cell_counts = [int(value) for value in re.findall(r"Number of cells:\s+(\d+)", synth_text)]
-    dlatch_cells = len(re.findall(r"DLATCH", synth_text.split("Number of cells:")[-1]))
+    stat_text = synth_text.rsplit("=== design hierarchy ===", 1)[-1]
+    cell_counts = [int(value) for value in re.findall(r"(?m)^\s*(\d+)\s+cells\s*(?:\r?\n|\Z)", stat_text)]
+    if not cell_counts:
+        cell_counts = [int(value) for value in re.findall(r"Number of cells:\s+(\d+)", synth_text)]
+    dlatch_cells = len(re.findall(r"DLATCH", stat_text, re.IGNORECASE))
     no_latch_lines = synth_text.count("No latch inferred")
     if synth.returncode != 0 or dlatch_cells != 0:
         failures += 1
-    formal_command = "read_verilog -formal rtl/quorum_anti_capture.v rtl/eight_laws_gate_fixed.v rtl/q9_parity_core.v formal/formal_properties.v; hierarchy -top formal_properties; proc; flatten; opt; sat -verify -prove-asserts -seq 6 -set-init-zero"
+    if not cell_counts:
+        failures += 1
+    formal_command = "read_verilog -formal rtl/quorum_anti_capture.v rtl/eight_laws_gate_fixed.v rtl/q9_parity_core.v formal/formal_properties.v; hierarchy -top formal_properties; proc; flatten; opt; async2sync; chformal -lower; opt; sat -verify -prove-asserts -seq 6 -set-init-zero"
     formal = run(["yosys", "-p", formal_command], "yosys_formal.log")
     formal_text = (BUILD / "yosys_formal.log").read_text(encoding="utf-8")
     formal_success = formal_text.count("SAT proof finished - no model found: SUCCESS!")
@@ -103,14 +116,20 @@ def main():
         "rank": 4,
         "system": "Plane Omega Prime",
         "author_design": "Brian Durgin",
-        "tools": {"iverilog": "12.0", "vvp": "12.0", "yosys": "0.33", "sby": "not_installed", "python": sys.version.split()[0]},
+        "tools": {
+            "iverilog": tool_version("iverilog"),
+            "vvp": tool_version("vvp"),
+            "yosys": tool_version("yosys"),
+            "sby": "not_installed",
+            "python": sys.version.split()[0],
+        },
         "quorum": {"vectors_checked": quorum.get("checked", 0), "passing": quorum.get("passing", 0), "expected_passing": 162, "tamper_vectors_checked": quorum.get("tamper_checked", 0), "failures": quorum.get("failures", 0)},
         "eight_laws": {"law_combinations_checked": laws.get("checked", 0), "accepted": laws.get("accepted", 0), "latch_transitions_checked": laws.get("latch_checked", 0), "latch_authorized_clears": laws.get("latch_clears", 0), "law_order": [0, 1, 2, 4, 5, 6, 7, 8, 3], "failures": laws.get("failures", 0)},
         "q9": {"scalar_parity_cases": q9.get("scalar_checked", 0), "vector_parity_cases": q9.get("vector_checked", 0), "parity_cases": q9.get("checked", 0), "formula": "C9=(2/9)J9-I9", "rtl_encoding": "c9_x9=2*J9-9*I9 exact integer scaled by 9", "states": ["q0", "q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8"], "simulation_only": True, "failures": q9.get("failures", 0)},
         "cdc_reset": {"cases_checked": cdc.get("checked", 0), "failures": cdc.get("failures", 0)},
         "top_integration": {"cases_checked": top.get("checked", 0), "failures": top.get("failures", 0)},
         "synthesis": {"top": "plane_omega_top", "exit": synth.returncode, "cells": cell_counts[-1] if cell_counts else 0, "dlatch_cells_in_final_stat": dlatch_cells, "no_latch_inferred_lines": no_latch_lines},
-        "formal": {"engine": "yosys sat -verify -prove-asserts -seq 6 -set-init-zero", "assert_statements": assert_statements, "success_lines": formal_success, "exit": formal.returncode, "bounded_depth_cycles": 6},
+        "formal": {"engine": "yosys async2sync; chformal -lower; sat -verify -prove-asserts -seq 6 -set-init-zero", "assert_statements": assert_statements, "success_lines": formal_success, "exit": formal.returncode, "bounded_depth_cycles": 6},
         "clean_code_audit": {"violations": violations, "testbench_system_task_exception": "tb files use delay operators, file output and finish-and-return system tasks only for timing, reporting counts and exit status; rtl and formal files contain no dollar signs, comments, or hashes"},
         "completeness_audit": {"banned_words_checked": [word.strip() for word in BANNED_WORDS], "violations": violations},
         "total_simulation_cases": total_checked,

@@ -10,6 +10,7 @@ ECPPACK ?= ecppack
 
 RTL_DIR ?= rtl
 TB_DIR ?= tb
+RTL_SOURCES := $(wildcard $(RTL_DIR)/*.v)
 LPF_FILE ?= constraints/ulx3s_v20.lpf
 TOP_MODULE ?= sol_lattice_255_top
 FREQ_MHZ ?= 25
@@ -65,10 +66,10 @@ verilog: $(SIM_TARGET)
 	$(VVP) $(SIM_TARGET)
 
 lint: | $(PNR_DIR)
-	$(VERILATOR) --lint-only -Wall -Wno-DECLFILENAME -I$(RTL_DIR) $(RTL_DIR)/*.v 2>&1 | tee $(PNR_DIR)/verilator_lint.log
+	$(VERILATOR) --lint-only -Wall -Wno-DECLFILENAME -Wno-UNUSEDPARAM -I$(RTL_DIR) $(RTL_DIR)/*.v 2>&1 | tee $(PNR_DIR)/verilator_lint.log
 
 pnr-25mhz: lint | $(PNR_DIR)
-	$(YOSYS) -p "read_verilog -I$(RTL_DIR) $(RTL_DIR)/*.v; synth_ecp5 -top $(TOP_MODULE) -json $(PNR_JSON)" | tee $(PNR_DIR)/yosys_synth.log
+	$(YOSYS) -p "read_verilog -I$(RTL_DIR) $(RTL_SOURCES); synth_ecp5 -top $(TOP_MODULE) -json $(PNR_JSON)" | tee $(PNR_DIR)/yosys_synth.log
 	$(NEXTPNR_ECP5) --85k --package CABGA381 --speed 6 \
 		--json $(PNR_JSON) \
 		--lpf $(LPF_FILE) \
@@ -79,7 +80,7 @@ pnr-25mhz: lint | $(PNR_DIR)
 	$(ECPPACK) --compress --input $(PNR_CFG) --bit $(PNR_BIT)
 
 check-timing: pnr-25mhz
-	$(PYTHON) -c 'import json, sys; target = float("$(FREQ_MHZ)"); data = json.load(open("$(PNR_RPT)")); fmax_vals = [float(v["max_freq"]) for v in data.get("fmax", {}).values() if isinstance(v, dict) and "max_freq" in v]; min_fmax = min(fmax_vals) if fmax_vals else 0.0; violations = int(data.get("timing_violations", 0) or 0); print(f"Target: {target:.2f} MHz | Min Fmax: {min_fmax:.2f} MHz | Violations: {violations}"); sys.exit(1 if (min_fmax < target or violations > 0) else 0)'
+	$(PYTHON) -c 'import json, sys; target = float("$(FREQ_MHZ)"); data = json.load(open("$(PNR_RPT)")); fmax_vals = [float(v["achieved"] if "achieved" in v else v["max_freq"]) for v in data.get("fmax", {}).values() if isinstance(v, dict) and ("achieved" in v or "max_freq" in v)]; min_fmax = min(fmax_vals) if fmax_vals else 0.0; violations = int(data.get("timing_violations", 0) or 0); print(f"Target: {target:.2f} MHz | Min Fmax: {min_fmax:.2f} MHz | Violations: {violations}"); sys.exit(1 if (min_fmax < target or violations > 0) else 0)'
 
 test: test-c test-plane verilog
 

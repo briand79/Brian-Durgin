@@ -69,7 +69,8 @@ run_tb tb_top             rtl/cdc_sync.v rtl/act_band_decode.v \
 
 if command -v yosys >/dev/null 2>&1; then
     echo "== yosys synth check (full top + ULX3S wrapper) =="
-    yosys -q -p "read_verilog rtl/*.v; hierarchy -top sol_lattice_255_ulx3s_top; synth_ecp5 -top sol_lattice_255_ulx3s_top -json build/ulx3s_synth.json" \
+    rtl_sources=$(printf '%s ' rtl/*.v)
+    yosys -q -p "read_verilog $rtl_sources; hierarchy -top sol_lattice_255_ulx3s_top; synth_ecp5 -top sol_lattice_255_ulx3s_top -json build/ulx3s_synth.json" \
         > logs/yosys_synth.log 2>&1 \
         && echo "PASS yosys_synth" || { echo "FAIL yosys_synth"; fail=1; }
 else

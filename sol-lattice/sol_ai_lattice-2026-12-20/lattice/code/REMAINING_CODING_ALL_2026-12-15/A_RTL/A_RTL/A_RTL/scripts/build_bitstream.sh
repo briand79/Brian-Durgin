@@ -21,7 +21,8 @@ if [ "$missing" -ne 0 ]; then
     exit 2
 fi
 
-yosys -p "read_verilog rtl/*.v; synth_ecp5 -top $TOP -json $OUT/$TOP.json" \
+rtl_sources=$(printf '%s ' rtl/*.v)
+yosys -p "read_verilog $rtl_sources; synth_ecp5 -top $TOP -json $OUT/$TOP.json" \
     2>&1 | tee logs/yosys.log
 nextpnr-ecp5 --85k --package CABGA381 --speed 6 \
     --json "$OUT/$TOP.json" --lpf "$LPF" \

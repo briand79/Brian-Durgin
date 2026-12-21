@@ -61,11 +61,22 @@ def _load_libcrypto():
             except OSError:
                 continue
     if os.name == "nt":
-        candidate = os.path.join(sys.base_prefix, "DLLs", "libcrypto-3.dll")
-        try:
-            return ctypes.CDLL(candidate)
-        except OSError:
-            pass
+        dll_names = (
+            "libcrypto-4-x64.dll",
+            "libcrypto-4.dll",
+            "libcrypto-3-x64.dll",
+            "libcrypto-3.dll",
+            "libcrypto.dll",
+        )
+        candidates = [os.path.join(sys.base_prefix, "DLLs", name) for name in dll_names]
+        for directory in os.environ.get("PATH", "").split(os.pathsep):
+            if directory:
+                candidates.extend(os.path.join(directory, name) for name in dll_names)
+        for candidate in candidates:
+            try:
+                return ctypes.CDLL(candidate)
+            except OSError:
+                continue
     for candidate in ("libcrypto.so.3", "libcrypto.so"):
         try:
             return ctypes.CDLL(candidate)
