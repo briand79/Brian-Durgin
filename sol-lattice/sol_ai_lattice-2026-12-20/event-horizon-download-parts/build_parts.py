@@ -236,8 +236,11 @@ def write_package_metadata(output_dir, entries, summaries, max_part_bytes):
     ]
     for summary in summaries:
         readme.append(
-            "| "
+            "| ["
             + summary["name"]
+            + "]("
+            + summary["name"]
+            + ")"
             + " | "
             + str(summary["files"])
             + " | "

@@ -10,3 +10,10 @@ The main Sol AI Lattice repository and subsystem documentation are under
 
 The repository describes paper and simulation work as such; it does not claim
 that hardware has been flashed, fabricated, or deployed.
+
+## Sharing
+
+This repository is public. [`SHAREABLE_FILES.md`](SHAREABLE_FILES.md) links to
+every tracked file on the current branch. The
+[Event Horizon download package](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-download-parts/downloads/README.md)
+provides six verified ZIP bundles and a manifest.
