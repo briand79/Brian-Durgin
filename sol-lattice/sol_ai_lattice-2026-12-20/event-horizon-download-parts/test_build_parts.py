@@ -109,6 +109,31 @@ class DownloadPartsTests(unittest.TestCase):
         for name, digest in checksums.items():
             self.assertEqual(digest, build_parts._sha256(downloads / name))
 
+    def test_csv_archive_uses_exact_git_blob_bytes(self):
+        script_dir = pathlib.Path(__file__).resolve().parent
+        repo_root = pathlib.Path(
+            subprocess.check_output(
+                ["git", "-C", str(script_dir), "rev-parse", "--show-toplevel"],
+                text=True,
+            ).strip()
+        )
+        repo_path = (
+            build_parts.SOURCE_PREFIX
+            / "audits/gate07-phase3-blackness-2026-12-20/gate07_blackness_summary.csv"
+        ).as_posix()
+        index_record = subprocess.check_output(
+            ["git", "-C", str(repo_root), "ls-files", "--stage", "--", repo_path]
+        ).split(b"\0", 1)[0]
+        object_id = index_record.split(b"\t", 1)[0].split()[1]
+        expected = subprocess.check_output(
+            ["git", "-C", str(repo_root), "cat-file", "blob", object_id]
+        )
+        entries = build_parts._tracked_files(repo_root)
+        relative = pathlib.PurePosixPath(repo_path).relative_to(
+            build_parts.SOURCE_PREFIX
+        ).as_posix()
+        self.assertEqual(entries[relative]["data"], expected)
+
 
 if __name__ == "__main__":
     unittest.main()

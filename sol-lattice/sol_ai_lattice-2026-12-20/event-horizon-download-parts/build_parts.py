@@ -153,6 +153,34 @@ def _sha256(path):
     return digest.hexdigest()
 
 
+def _indexed_contents(repo_root, object_ids):
+    if not object_ids:
+        return {}
+    result = subprocess.run(
+        ["git", "-C", str(repo_root), "cat-file", "--batch"],
+        input=b"".join(object_id + b"\n" for object_id in object_ids),
+        check=True,
+        capture_output=True,
+    ).stdout
+    contents = {}
+    offset = 0
+    for expected_oid in object_ids:
+        header_end = result.find(b"\n", offset)
+        if header_end < 0:
+            raise RuntimeError("Git returned a malformed index blob response")
+        returned_oid, object_type, size_text = result[offset:header_end].split()
+        if returned_oid != expected_oid or object_type != b"blob":
+            raise RuntimeError("Git returned an unexpected index blob")
+        size = int(size_text)
+        content_start = header_end + 1
+        content_end = content_start + size
+        if result[content_end:content_end + 1] != b"\n":
+            raise RuntimeError("Git returned a truncated index blob")
+        contents[expected_oid] = result[content_start:content_end]
+        offset = content_end + 1
+    return contents
+
+
 def _normalized_worktree_contents(repo_root, source_paths):
     normalized = {}
     batch_paths = [path for path in source_paths if "\n" not in path and "\r" not in path]
@@ -216,6 +244,25 @@ def _normalized_worktree_contents(repo_root, source_paths):
 
 
 def _tracked_files(repo_root):
+    dirty = subprocess.run(
+        [
+            "git",
+            "-C",
+            str(repo_root),
+            "diff",
+            "--quiet",
+            "--",
+            SOURCE_PREFIX.as_posix(),
+        ],
+        capture_output=True,
+    )
+    if dirty.returncode == 1:
+        raise RuntimeError(
+            "stage tracked Event Horizon changes before rebuilding the download parts"
+        )
+    if dirty.returncode != 0:
+        raise subprocess.CalledProcessError(dirty.returncode, dirty.args, dirty.stderr)
+
     result = subprocess.run(
         [
             "git",
@@ -235,16 +282,28 @@ def _tracked_files(repo_root):
         if not record:
             continue
         metadata, raw_path = record.split(b"\t", 1)
-        mode = int(metadata.split(b" ", 1)[0], 8)
+        mode_text, object_id, stage = metadata.split()
+        if stage != b"0":
+            raise RuntimeError("resolve Event Horizon index conflicts before packaging")
+        mode = int(mode_text, 8)
         repo_path = raw_path.decode("utf-8")
         relative = pathlib.PurePosixPath(repo_path).relative_to(SOURCE_PREFIX).as_posix()
         source = repo_root.joinpath(*repo_path.split("/"))
         if not source.is_file():
             raise FileNotFoundError("tracked Event Horizon file is missing: " + repo_path)
-        tracked[repo_path] = {"relative": relative, "mode": mode}
-    contents = _normalized_worktree_contents(repo_root, list(tracked))
+        tracked[repo_path] = {
+            "relative": relative,
+            "mode": mode,
+            "object_id": object_id,
+        }
+    indexed = _indexed_contents(
+        repo_root, [metadata["object_id"] for metadata in tracked.values()]
+    )
     entries = {
-        metadata["relative"]: {"data": contents[repo_path], "mode": metadata["mode"]}
+        metadata["relative"]: {
+            "data": indexed[metadata["object_id"]],
+            "mode": metadata["mode"],
+        }
         for repo_path, metadata in tracked.items()
     }
     if not entries:
@@ -275,8 +334,9 @@ def write_package_metadata(output_dir, entries, summaries, max_part_bytes):
         "# Event Horizon download parts",
         "",
         "These ZIPs split the Git-tracked Event Horizon files for smaller downloads.",
-        "Git's clean filters make the packaged file content consistent across",
-        "operating systems. The original `event-horizon/` folder is unchanged.",
+        "Packages contain the exact staged Git blob contents, consistent across",
+        "operating systems. Stage source changes before rebuilding. The original",
+        "`event-horizon/` folder is unchanged.",
         "Generated caches and other untracked files are not included.",
         "",
         "Download every part and extract all ZIPs into",

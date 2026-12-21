@@ -238,12 +238,12 @@ def load_parts(downloads_dir, destination):
                 build_parts.SOURCE_PREFIX
                 / pathlib.PurePosixPath(source_path).relative_to(build_parts.ARCHIVE_ROOT)
             ).as_posix()
-            if repo_relative == expected_repo_path:
-                existing_repo_files[repo_relative] = (source_path, entry)
-            elif target.read_bytes() != entry["data"]:
-                raise ValueError("refusing to overwrite different file: " + str(target))
-            else:
+            if target.read_bytes() == entry["data"]:
                 unchanged += 1
+            elif repo_relative == expected_repo_path:
+                existing_repo_files[repo_relative] = (source_path, entry)
+            else:
+                raise ValueError("refusing to overwrite different file: " + str(target))
         else:
             pending.append((target, entry))
 
