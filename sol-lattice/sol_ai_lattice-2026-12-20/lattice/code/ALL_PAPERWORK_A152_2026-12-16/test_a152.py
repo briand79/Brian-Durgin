@@ -64,6 +64,8 @@ class TestA152(unittest.TestCase):
         self.assertEqual(ML_DSA87, {"public_key": 2592, "secret_key": 4896, "signature": 4627, "seed": 32})
 
     def test_parts_audit(self):
+        if not os.path.isfile(PARTS):
+            self.skipTest("A152 parts-list CSV is not staged: " + PARTS)
         self.assertEqual(audit_parts_csv(PARTS), {"lines": 41, "fitted_per_board": 170, "dnp_per_board": 5})
 
     def test_fuzz(self):

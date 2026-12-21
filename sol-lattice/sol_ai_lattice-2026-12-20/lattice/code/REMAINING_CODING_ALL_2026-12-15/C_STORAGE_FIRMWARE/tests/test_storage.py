@@ -1,4 +1,4 @@
-import json, subprocess, sys, tempfile, unittest
+import json, os, shutil, subprocess, sys, tempfile, unittest
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "storage"))
@@ -127,9 +127,13 @@ class Scripts(unittest.TestCase):
     SCRIPTS = ["luks_setup.sh", "readonly_system.sh", "ab_update.sh",
                "backup_restore_drill.sh", "smart_health.sh", "secure_erase_allstop.sh"]
     def run_sh(self, name, *args, medium="nvme"):
-        return subprocess.run(["sh", str(ROOT/"scripts"/name), *args],
+        shell = shutil.which("sh")
+        if shell is None:
+            raise unittest.SkipTest("POSIX sh is required for shell-script tests")
+        env = dict(os.environ, MEDIUM=medium)
+        return subprocess.run([shell, str(ROOT/"scripts"/name), *args],
                               capture_output=True, text=True,
-                              env={"PATH": "/usr/bin:/bin", "MEDIUM": medium})
+                              env=env)
     def test_dry_run_ok_both_media(self):
         for name in self.SCRIPTS:
             for medium in ("nvme", "emmc"):

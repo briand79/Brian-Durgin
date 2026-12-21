@@ -220,6 +220,8 @@ class TestSeparationAndNoRegression(unittest.TestCase):
     def test_existing_002g_prefab_tests_still_pass(self):
         import os
         src = ADV / "fixes" / "05_GATE05_Structure"
+        if not src.is_dir():
+            self.skipTest("external advanced-test source tree is not staged: {}".format(src))
         env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", PYTHONPATH=str(ADV / "source_pull" / "05_GATE05_Structure"))
         p = subprocess.run([sys.executable, "-B", str(src / "test_eh_002g_prefab.py")], cwd=str(src), capture_output=True, text=True, timeout=60, env=env)
         self.assertEqual(p.returncode, 0, p.stderr)

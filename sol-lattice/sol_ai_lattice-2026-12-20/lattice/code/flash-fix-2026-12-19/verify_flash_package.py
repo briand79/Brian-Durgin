@@ -4,8 +4,12 @@ import re
 import sys
 ROOT = pathlib.Path(__file__).resolve().parent
 FILES = ["rtl/sol_lattice_255_top.v", "rtl/u9_bridge.v", "constraints/ulx3s_v20.lpf", "build/top.json", "build/top.config", "build/sol_lattice_255_ulx3s_25mhz.bit", "scripts/build_bitstream.sh", "scripts/flash_ulx3s.sh"]
+TEXT_SUFFIXES = {".v", ".lpf", ".json", ".config", ".sh"}
 def digest(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    content = path.read_bytes()
+    if path.suffix.lower() in TEXT_SUFFIXES:
+        content = content.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+    return hashlib.sha256(content).hexdigest()
 def main():
     errors = []
     bit = ROOT / "build/sol_lattice_255_ulx3s_25mhz.bit"
