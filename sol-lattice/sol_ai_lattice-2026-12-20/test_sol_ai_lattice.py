@@ -102,7 +102,11 @@ def main():
         "non-finite record cannot be sealed",
     )
 
-    for _ in range(3):
+    timer.reset()
+    calm = timer.tick(clean)
+    check(calm["alert_latch"] == 1, "reset cannot release active latch")
+    check(calm["calm_ticks"] == 1, "reset restarts calm-tick count")
+    for _ in range(2):
         calm = timer.tick(clean)
     check(calm["alert_latch"] == 0, "three calm ticks clear latch")
     check(calm["calm_ticks"] == 0, "clear resets calm count")
@@ -115,7 +119,8 @@ def main():
         "latched lattice alert blocks proposal",
     )
     timer.reset()
-    ready = timer.tick(clean)
+    for _ in range(3):
+        ready = timer.tick(clean)
     check(
         timer.proposal_gate(
             ready, votes=7, operator_chip_present=True,

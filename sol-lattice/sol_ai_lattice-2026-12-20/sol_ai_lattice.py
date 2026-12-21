@@ -234,7 +234,6 @@ class SolAILattice:
         self.previous = {name: 1.0 for name in SECTORS}
 
     def reset(self):
-        self.alert_latch = False
         self.calm_ticks = 0
         self.previous = {name: 1.0 for name in SECTORS}
 
