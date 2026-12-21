@@ -11,7 +11,8 @@ gate. It does not control utilities or SCADA and never requests all-stop.
 
 - `sol_ai_lattice.py` and `test_sol_ai_lattice.py`: core advisory model and verification.
 - `lattice/`: Sol Lattice software, papers, boards, and hardware packages.
-- `q9/`: Quantum Nine simulation, chip papers, and RTL.
+- `q9/`: Quantum Nine simulation, chip papers, and RTL. The Prime simulation
+  scales finite amplitudes before normalization to avoid overflow and underflow.
 - `plane-omega-prime/`: whole-system OS and integration material.
 - `sol-lattice/`: A125 hold timer and CDC synchronizer ruling packages.
 - `event-horizon/`: Event Horizon engineering, simulations, and reports.

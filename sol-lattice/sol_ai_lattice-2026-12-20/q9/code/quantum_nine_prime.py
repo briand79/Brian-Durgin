@@ -11,16 +11,29 @@ KAPPA9 = ALPHA9 * (ELL0 / PSI0)
 
 def _finite(q):
     values = list(q)
-    if not values or any(not isinstance(x, (int, float)) or isinstance(x, bool) or not math.isfinite(x) for x in values):
+    if not values:
         raise ValueError("finite amplitudes required")
-    return values
+    result = []
+    for value in values:
+        if not isinstance(value, (int, float)) or isinstance(value, bool):
+            raise ValueError("finite amplitudes required")
+        try:
+            number = float(value)
+        except OverflowError as exc:
+            raise ValueError("finite amplitudes required") from exc
+        if not math.isfinite(number):
+            raise ValueError("finite amplitudes required")
+        result.append(number)
+    return result
 
 def normalize(q):
     q = _finite(q)
-    n = math.sqrt(sum(x * x for x in q))
-    if n == 0:
+    scale = max(abs(x) for x in q)
+    if scale == 0.0:
         raise ValueError("zero state")
-    return [x / n for x in q]
+    scaled = [x / scale for x in q]
+    norm = math.hypot(*scaled)
+    return [x / norm for x in scaled]
 
 def i16(q):
     q = _finite(q)
