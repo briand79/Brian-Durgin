@@ -1,1 +1,0 @@
-checked=16397 accepted=3 latch_checked=17 latch_clears=1 failures=0
