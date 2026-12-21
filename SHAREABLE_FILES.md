@@ -7,7 +7,7 @@ This index links to every tracked file in this branch. Each link opens
 the file on GitHub. Regenerate it after adding files with
 `python generate_shareable_file_index.py`.
 
-Files indexed: 1,094.
+Files indexed: 1,095.
 
 ## .github
 
@@ -342,6 +342,7 @@ Files indexed: 1,094.
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/verified-fixes-2026-12-19/q9-cleanup-2026-12-20/q9_cleanup.diff](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/verified-fixes-2026-12-19/q9-cleanup-2026-12-20/q9_cleanup.diff)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/verified-fixes-2026-12-19/q9-cleanup-2026-12-20/Q9_CLEANUP_RECORD_2026-12-20.md](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/verified-fixes-2026-12-19/q9-cleanup-2026-12-20/Q9_CLEANUP_RECORD_2026-12-20.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/verified-fixes-2026-12-19/run_advanced_test.py](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/verified-fixes-2026-12-19/run_advanced_test.py)
+- [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/verified-fixes-2026-12-19/test_run_advanced_test.py](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/verified-fixes-2026-12-19/test_run_advanced_test.py)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/wb5_high_spin_fix_2026-12-19/make_cheat_sheet.py](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/wb5_high_spin_fix_2026-12-19/make_cheat_sheet.py)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/wb5_high_spin_fix_2026-12-19/test_teukolsky_grav_leaver.py](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/wb5_high_spin_fix_2026-12-19/test_teukolsky_grav_leaver.py)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/wb5_high_spin_fix_2026-12-19/teukolsky_grav_leaver.py](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/wb5_high_spin_fix_2026-12-19/teukolsky_grav_leaver.py)

@@ -62,6 +62,7 @@ jobs:
 
       - name: Run Event Horizon Gate 07 and 08 regressions
         run: |
+          python -m unittest discover -s sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/verified-fixes-2026-12-19 -p test_run_advanced_test.py -v
           python -m pytest -q \
             sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/audits/gate07-research-2026-12-20/test_eh_gate07.py \
             sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/audits/gate07-phase2-thermal-sources-2026-12-20/test_eh_gate07_phase2.py \

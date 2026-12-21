@@ -401,6 +401,15 @@ def main():
     ap.add_argument("--target", default=SRC)
     ap.add_argument("--json-out", default=None)
     args = ap.parse_args()
+    if not os.path.isdir(SRC):
+        ap.error(
+            f"Missing advanced-test source tree: {SRC}. "
+            "Set EVENT_HORIZON_ADVANCED_TEST_ROOT to a directory containing source_pull."
+        )
+    if not os.path.isdir(args.target):
+        ap.error(f"Target directory does not exist: {args.target}")
+    if not glob.glob(os.path.join(SRC, "**", "*.py"), recursive=True):
+        ap.error(f"No Python source files found in advanced-test source tree: {SRC}")
     r = Runner(args.target)
     results = r.run_all()
     by_cat = {}

@@ -43,6 +43,11 @@ Each system is split the same way: cheat sheets in `cheat-sheets/`, code in `cod
 - Event Horizon Quantum 9 helper cleanup (2026-12-20): legacy `q9_*` helpers stripped from `startup_shutdown_sim.py` / `.c` (0 Q9 references, 39/39 unit tests + 73/73 advanced suite PASS). Package: `event-horizon/code/verified-fixes-2026-12-19/q9-cleanup-2026-12-20/`. Baseline files unchanged.
 - Closed space-facing rulings from Brian's Dec 19 Muse packages: 10% waste-heat radiator capacity (51,060 m² two-sided radiating area), 20 crystals / 40 bays at 54.033 GW, GATE_05 locked at 1.489× (above 1.39× floor). Only GATE_07 (negative-energy source) and GATE_08 (6 TBD BOM masses & fab sign-off) remain open.
 
+The Event Horizon advanced-suite results above are historical. The runner needs
+the original external source tree, which is not included here. To run it, set
+`EVENT_HORIZON_ADVANCED_TEST_ROOT` to a directory containing `source_pull/`.
+The runner writes compiled test binaries under that directory's `tests/`.
+
 Omega-clean code files keep 0 comments, 0 docstrings, and 0 `$` characters.
 
 Keys are born only on Brian's hardware and stay `USER_SUPPLY`. No private keys are in this repository.
