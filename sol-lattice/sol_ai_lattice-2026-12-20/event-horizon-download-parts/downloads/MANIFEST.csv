@@ -286,8 +286,8 @@ event-horizon-part-04.zip,code/verified-fixes-2026-12-19/q9-cleanup-2026-12-20/1
 event-horizon-part-04.zip,code/verified-fixes-2026-12-19/q9-cleanup-2026-12-20/Q9_CLEANUP_RECORD_2026-12-20.md,1621,1801041bed3037d7211d195dda6630f33680caf37be670d49be446719b65361e
 event-horizon-part-04.zip,code/verified-fixes-2026-12-19/q9-cleanup-2026-12-20/after_q9_cleanup_results.json,12488,32e59f3bd0c2400d792bb8aa24ba229343dd08310fbf3ec547604de326601d33
 event-horizon-part-04.zip,code/verified-fixes-2026-12-19/q9-cleanup-2026-12-20/q9_cleanup.diff,6655,459acb7d7566616952b7ffb398a07c2f1c3dbe376f43333484f1f554006c2cb7
-event-horizon-part-04.zip,code/verified-fixes-2026-12-19/run_advanced_test.py,24291,462c452cd8a2f8e11a4a36e926e79d2948cc2d91c18702a1493f4f01d068a35c
-event-horizon-part-04.zip,code/verified-fixes-2026-12-19/test_run_advanced_test.py,3444,d3c145bf6d78b659e6313f8d32661fbbbea9c1d54aedcd2ef0572a42ba8a7c94
+event-horizon-part-04.zip,code/verified-fixes-2026-12-19/run_advanced_test.py,24257,3fcbfa3460dd6cc1b960e2daa3a28b4f3f76686136be598bfa34471d05da59d0
+event-horizon-part-04.zip,code/verified-fixes-2026-12-19/test_run_advanced_test.py,4904,822f7ceeeaed62c8dd5537f766315fab622f4a8086ff0cf9bfe2ec5eec1556b8
 event-horizon-part-04.zip,code/wb5_high_spin_fix_2026-12-19/WB5_HIGH_SPIN_FIX_2026-12-19.md,2920,941e80863580ba7668ae6f9774c3cb7563c65d06e74e5177f9060658ff317172
 event-horizon-part-04.zip,code/wb5_high_spin_fix_2026-12-19/make_cheat_sheet.py,1561,6ce4b6aec1cd38df0a2f2356ffdf111cc43ea1daba21df6bbc71f7652b12d4a9
 event-horizon-part-04.zip,code/wb5_high_spin_fix_2026-12-19/test_teukolsky_grav_leaver.py,2003,e57036445847d1fcd9342f5c902ac573e119afdeaeb700d37e3eab5b366ae891

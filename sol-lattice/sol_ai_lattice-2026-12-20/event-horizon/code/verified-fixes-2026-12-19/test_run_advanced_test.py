@@ -5,6 +5,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest import mock
 
@@ -79,6 +80,31 @@ class AdvancedRunnerTests(unittest.TestCase):
                  redirect_stdout(io.StringIO()):
                 run_advanced_test.main()
             run.assert_called_once_with()
+
+    def test_subprocess_python_paths_use_platform_separator(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = str(Path(tmp) / "target")
+            source = str(Path(tmp) / "source")
+            result = SimpleNamespace(returncode=1, stdout="", stderr="failed")
+            with mock.patch.object(run_advanced_test, "ROOT", tmp), \
+                 mock.patch.object(run_advanced_test, "SRC", source), \
+                 mock.patch.object(run_advanced_test.os, "pathsep", ";"), \
+                 mock.patch.object(run_advanced_test.subprocess, "run", return_value=result) as run:
+                run_advanced_test.Runner(target).cat1_code_and_build()
+            paths = [call.kwargs["env"]["PYTHONPATH"].split(";")
+                     for call in run.call_args_list if "env" in call.kwargs]
+            self.assertEqual(len(paths), 10)
+            self.assertEqual(paths[0], [
+                os.path.join(target, "05_GATE05_Structure"),
+                os.path.join(source, "05_GATE05_Structure"),
+                os.path.join(target, "11_Master_Computer_Code"),
+                os.path.join(source, "11_Master_Computer_Code"),
+            ])
+            self.assertEqual(paths[-1], [
+                os.path.join(base, folder)
+                for base in (target, source)
+                for folder in ("11_Master_Computer_Code", "12_Formulas_Studies", "05_GATE05_Structure")
+            ])
 
 
 if __name__ == "__main__":

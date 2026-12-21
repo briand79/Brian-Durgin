@@ -120,7 +120,11 @@ class Runner:
             path = self.resolve(rel)
             cmd = [c.format(p=path) for c in cmd_t]
             env = os.environ.copy()
-            env["PYTHONPATH"] = f"{self.target_dir}/05_GATE05_Structure:{SRC}/05_GATE05_Structure:{self.target_dir}/11_Master_Computer_Code:{SRC}/11_Master_Computer_Code"
+            env["PYTHONPATH"] = os.pathsep.join([
+                os.path.join(base, folder)
+                for folder in ("05_GATE05_Structure", "11_Master_Computer_Code")
+                for base in (self.target_dir, SRC)
+            ])
             r = subprocess.run(cmd, cwd=os.path.dirname(path), env=env, capture_output=True, text=True, timeout=15)
             self.record(cat, f"run_portable_{os.path.basename(rel)}", r.returncode == 0, (r.stderr.strip().splitlines()[-1] if r.stderr.strip() else r.stdout.strip()[:120]) if r.returncode else "PASS")
 
@@ -144,13 +148,10 @@ class Runner:
             "12_Formulas_Studies/test_wave_master.py",
         ]
         env = os.environ.copy()
-        env["PYTHONPATH"] = ":".join([
-            f"{self.target_dir}/11_Master_Computer_Code",
-            f"{self.target_dir}/12_Formulas_Studies",
-            f"{self.target_dir}/05_GATE05_Structure",
-            f"{SRC}/11_Master_Computer_Code",
-            f"{SRC}/12_Formulas_Studies",
-            f"{SRC}/05_GATE05_Structure",
+        env["PYTHONPATH"] = os.pathsep.join([
+            os.path.join(base, folder)
+            for base in (self.target_dir, SRC)
+            for folder in ("11_Master_Computer_Code", "12_Formulas_Studies", "05_GATE05_Structure")
         ])
         for rel in unit_tests:
             path = self.resolve(rel)
