@@ -88,6 +88,35 @@ def _amount_btc(value):
     return format(amount, "f")
 
 
+def _json_dumps(value):
+    if isinstance(value, Decimal):
+        if not value.is_finite():
+            raise ValueError("JSON numbers must be finite")
+        return format(value, "f")
+    if value is None:
+        return "null"
+    if value is True:
+        return "true"
+    if value is False:
+        return "false"
+    if isinstance(value, int):
+        return str(value)
+    if isinstance(value, float):
+        return json.dumps(value, allow_nan=False, separators=(",", ":"))
+    if isinstance(value, str):
+        return json.dumps(value, separators=(",", ":"))
+    if isinstance(value, (list, tuple)):
+        return "[" + ",".join(_json_dumps(item) for item in value) + "]"
+    if isinstance(value, dict):
+        if any(not isinstance(key, str) for key in value):
+            raise TypeError("JSON object keys must be strings")
+        return "{" + ",".join(
+            json.dumps(key) + ":" + _json_dumps(item)
+            for key, item in value.items()
+        ) + "}"
+    raise TypeError("unsupported JSON value: " + type(value).__name__)
+
+
 class BitcoinTransactionManifest:
     """Durable local transaction intent and broadcast-outcome ledger."""
 
@@ -406,14 +435,13 @@ class BitcoinCoreClient:
         if wallet is not None:
             url += f"/wallet/{quote(_wallet_name(wallet), safe='')}"
         request_id = f"sol-ai-{secrets.token_hex(8)}"
-        body = json.dumps(
+        body = _json_dumps(
             {
                 "jsonrpc": "1.0",
                 "id": request_id,
                 "method": method,
                 "params": list(params),
-            },
-            separators=(",", ":"),
+            }
         ).encode("utf-8")
         request = Request(
             url,
@@ -590,7 +618,7 @@ class BitcoinCoreClient:
         try:
             txid = self._wallet_rpc(
                 "sendtoaddress",
-                [address, amount, f"sol-ai-manifest:{manifest_id}"],
+                [address, Decimal(amount), f"sol-ai-manifest:{manifest_id}"],
             )
         except BitcoinCoreRPCError as exc:
             manifest.record_rejection(manifest_id, str(exc))

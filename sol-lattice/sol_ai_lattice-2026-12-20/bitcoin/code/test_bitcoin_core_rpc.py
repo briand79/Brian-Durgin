@@ -36,10 +36,11 @@ class FakeBitcoinCore:
         self.last_send = None
 
     def open(self, request, timeout):
-        body = json.loads(request.data.decode("utf-8"))
+        body = json.loads(request.data.decode("utf-8"), parse_float=Decimal)
         self.calls.append(
             {
                 "body": body,
+                "raw_body": request.data,
                 "url": request.full_url,
                 "authorization": request.get_header("Authorization"),
                 "timeout": timeout,
@@ -193,9 +194,13 @@ class BitcoinCoreClientTests(unittest.TestCase):
             send_call["body"]["params"],
             [
                 "tb1qtestaddress",
-                "0.00000001",
+                Decimal("0.00000001"),
                 "sol-ai-manifest:test-send-1",
             ],
+        )
+        self.assertIn(
+            b'"params":["tb1qtestaddress",0.00000001,"sol-ai-manifest:test-send-1"]',
+            send_call["raw_body"],
         )
         entry = self.manifest.get("test-send-1")
         self.assertEqual(entry.status, "broadcast")
