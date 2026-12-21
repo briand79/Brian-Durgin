@@ -60,6 +60,10 @@ step passed in
 182 passed and 3 skipped. The skips are optional regressions whose external
 advanced-test or baseline-checksum files are not staged in this repository.
 
+The aggregate runner `run_all_tests.sh` verifies suite directories and test
+files before execution, then runs pytest directly. It no longer suppresses
+pytest output or falls back to a direct script when the pytest run fails.
+
 Honest status: simulation/paper only. No hardware flashed, no keys
 (keys USER_SUPPLY, born on Brian's hardware), no deployment, no
 certification. Storage is current-standard NVMe/eMMC, not quantum
