@@ -4,7 +4,7 @@ import sys
 import numpy as np
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(_HERE, "..", "EVENT_HORIZON_KERR_SUPERRADIANCE_TAILS_BUS_2026-12-19"))
+sys.path.insert(0, os.path.join(_HERE, "..", "kerr_superradiance_tails_bus_2026-12-19"))
 
 import bus_fault_dump as bus
 

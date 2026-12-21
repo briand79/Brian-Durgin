@@ -76,7 +76,7 @@ def collect(root, staged):
             target = staged / relative
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(source, target)
-            manifest.append({"path": str(relative), "bytes": target.stat().st_size, "sha256": sha256_file(target)})
+            manifest.append({"path": relative.as_posix(), "bytes": target.stat().st_size, "sha256": sha256_file(target)})
     return manifest, missing, excluded
 def verify_manifest(manifest, staged):
     errors = []

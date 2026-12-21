@@ -1,5 +1,7 @@
 import ctypes
 import ctypes.util
+import os
+import sys
 from dataclasses import dataclass
 
 from sol_core import USER_SUPPLY, LatticeError
@@ -58,6 +60,12 @@ def _load_libcrypto():
                 return ctypes.CDLL(found)
             except OSError:
                 continue
+    if os.name == "nt":
+        candidate = os.path.join(sys.base_prefix, "DLLs", "libcrypto-3.dll")
+        try:
+            return ctypes.CDLL(candidate)
+        except OSError:
+            pass
     for candidate in ("libcrypto.so.3", "libcrypto.so"):
         try:
             return ctypes.CDLL(candidate)

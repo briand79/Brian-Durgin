@@ -1,6 +1,7 @@
 import os
 import pathlib
 import subprocess
+import sys
 import unittest
 ROOT = pathlib.Path(__file__).resolve().parent
 def run(args, env):
@@ -9,11 +10,11 @@ def run(args, env):
     return subprocess.run(args, cwd=ROOT, env=full, capture_output=True, text=True)
 class FlashFix(unittest.TestCase):
     def test_lpf_pins(self):
-        result = run(["python3", "verify_lpf_pins.py", "constraints/ulx3s_v20.lpf"], {})
+        result = run([sys.executable, "verify_lpf_pins.py", "constraints/ulx3s_v20.lpf"], {})
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("LPF_PINS_PASS", result.stdout)
     def test_package_hashes(self):
-        result = run(["python3", "verify_flash_package.py"], {})
+        result = run([sys.executable, "verify_flash_package.py"], {})
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("FLASH_PACKAGE_PASS", result.stdout)
     def test_flash_refused_without_mb1364(self):

@@ -5,7 +5,7 @@ import numpy as np
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(BASE, "..",
-                               "EVENT_HORIZON_EXCITATION_GREYBODY_2026-12-19"))
+                               "excitation_greybody_2026-12-19"))
 import excitation_greybody as eg
 
 KNOWN = {
@@ -109,7 +109,7 @@ def evolve(l=1, kind=None, eps=0.0, dx=0.05, duration=120.0):
     dt = courant * dx
     x = np.arange(-80.0, 160.0 + dx, dx)
     sys.path.insert(0, os.path.join(
-        BASE, "..", "EVENT_HORIZON_KERR_GREYBODY_OVERTONE_FIT_2026-12-19"))
+        BASE, "..", "kerr_greybody_overtone_fit_2026-12-19"))
     import kerr_greybody_overtone as kg
     r = kg.radius_from_tortoise(x, 0.0)
     potential = (1.0 - 2.0 / r) * (l * (l + 1) / r ** 2 + C_SCALAR / r ** 3)

@@ -3,9 +3,16 @@ import sys
 
 import numpy as np
 
+def trapezoid(y, x=None, dx=1.0):
+    integrate = getattr(np, "trapezoid", None)
+    if integrate is None:
+        integrate = np.trapz
+    return integrate(y, x=x, dx=dx)
+
+
 BASE = os.path.dirname(os.path.abspath(__file__))
-for sibling in ("EVENT_HORIZON_KERR_GREYBODY_OVERTONE_FIT_2026-12-19",
-                "EVENT_HORIZON_EXCITATION_GREYBODY_2026-12-19"):
+for sibling in ("kerr_greybody_overtone_fit_2026-12-19",
+                "excitation_greybody_2026-12-19"):
     sys.path.insert(0, os.path.join(BASE, "..", sibling))
 
 import excitation_greybody as eg
@@ -38,7 +45,7 @@ def kerr_mode_power(s, l, a, omegas=OMEGAS):
     arg = (omegas - m * omega_h) / temp
     occupation = np.where(arg > 40.0, 0.0, 1.0 / np.expm1(np.clip(arg, -40.0, 40.0)))
     spectrum = gamma * omegas * occupation / (2.0 * np.pi)
-    power = float(np.trapz(spectrum, omegas))
+    power = float(trapezoid(spectrum, omegas))
     peak = float(omegas[int(np.argmax(np.abs(spectrum)))])
     return {"spin": a, "s": s, "l": l, "power": power, "peak_omega": peak,
             "gamma": gamma, "omega": omegas, "temp": float(temp),
@@ -58,7 +65,7 @@ def schwarzschild_family_power(family, l_min, l_max):
         total_gamma += (2 * l + 1) * gamma
     occupation = 1.0 / np.expm1(8.0 * np.pi * w)
     spectrum = total_gamma * w * occupation / (2.0 * np.pi)
-    return float(np.trapz(spectrum, w)), w, spectrum
+    return float(trapezoid(spectrum, w)), w, spectrum
 
 
 def schwarzschild_totals():

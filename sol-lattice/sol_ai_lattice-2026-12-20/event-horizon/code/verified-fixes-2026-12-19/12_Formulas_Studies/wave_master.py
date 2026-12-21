@@ -1,7 +1,17 @@
 import json
 import math
+import os
 import sys
 from functools import lru_cache
+
+sys.path.insert(
+    0,
+    os.path.join(
+        os.path.dirname(os.path.abspath(__file__)),
+        "..",
+        "11_Master_Computer_Code",
+    ),
+)
 
 from master_computer_solver import Sense, solve
 

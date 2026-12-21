@@ -5,6 +5,13 @@ import math
 import sys
 import numpy as np
 
+def trapezoid(y, x=None, dx=1.0):
+    integrate = getattr(np, "trapezoid", None)
+    if integrate is None:
+        integrate = np.trapz
+    return integrate(y, x=x, dx=dx)
+
+
 D = 9
 UNITS = 9
 
@@ -90,7 +97,7 @@ def gaussian_pulse(samples=64, duration_ns=40.0, sigma_ns=8.0, amplitude=1.0):
     return times, envelope, derivative
 
 def pulse_area(envelope, duration_ns=40.0):
-    return float(np.trapz(envelope, dx=duration_ns / (len(envelope) - 1)))
+    return float(trapezoid(envelope, dx=duration_ns / (len(envelope) - 1)))
 
 def crosstalk_matrix(coupling=0.01):
     matrix = np.eye(UNITS) * (1.0 - coupling)

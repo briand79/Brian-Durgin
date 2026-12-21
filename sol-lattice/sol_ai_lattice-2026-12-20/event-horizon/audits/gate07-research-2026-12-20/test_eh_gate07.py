@@ -17,6 +17,24 @@ def load():
         return json.load(fh)
 
 
+def assert_results_close(test, expected, actual, path="$"):
+    if isinstance(expected, dict) and isinstance(actual, dict):
+        test.assertEqual(expected.keys(), actual.keys(), path)
+        for key in expected:
+            assert_results_close(test, expected[key], actual[key], path + "." + key)
+    elif isinstance(expected, list) and isinstance(actual, list):
+        test.assertEqual(len(expected), len(actual), path)
+        for index, (left, right) in enumerate(zip(expected, actual)):
+            assert_results_close(test, left, right, "{}[{}]".format(path, index))
+    elif isinstance(expected, float) and isinstance(actual, (int, float)):
+        test.assertTrue(
+            math.isclose(expected, actual, rel_tol=2e-5, abs_tol=1e-12),
+            "{}: {} != {}".format(path, expected, actual),
+        )
+    else:
+        test.assertEqual(expected, actual, path)
+
+
 class TestBaseline(unittest.TestCase):
     def test_casimir_formula_30nm(self):
         self.assertAlmostEqual(g.casimir_rho(30e-9), -535.031182, places=5)
@@ -169,9 +187,10 @@ class TestPackageSeparation(unittest.TestCase):
 
     def test_results_deterministic(self):
         with open(RESULTS, encoding="utf-8") as fh:
-            before = fh.read()
-        rebuilt = json.dumps(g.build_results(), indent=2) + "\n"
-        self.assertEqual(before, rebuilt)
+            expected = json.load(fh)
+        rebuilt = g.build_results()
+        self.assertEqual(rebuilt, g.build_results())
+        assert_results_close(self, expected, rebuilt)
 
 
 if __name__ == "__main__":

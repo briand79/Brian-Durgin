@@ -1,5 +1,11 @@
 import numpy as np
 
+def trapezoid(y, x=None, dx=1.0):
+    integrate = getattr(np, "trapezoid", None)
+    if integrate is None:
+        integrate = np.trapz
+    return integrate(y, x=x, dx=dx)
+
 
 def horizons(mass, spin):
     a = spin * mass
@@ -120,7 +126,7 @@ class KerrScalarSolver:
         dpsi_dt = (self.psi - self.psi_prev) / self.dt
         dpsi_dx = np.gradient(self.psi, self.dx)
         density = 0.5 * (np.abs(dpsi_dt) ** 2 + np.abs(dpsi_dx) ** 2 + self.v * np.abs(self.psi) ** 2)
-        return float(np.trapz(density, self.x))
+        return float(trapezoid(density, self.x))
 
 
 def extract_qnm(times, signal, t_min=35.0, t_max=110.0):
@@ -193,4 +199,4 @@ class RespaWaveSolver:
     def energy(self):
         dpsi_dx = np.gradient(self.psi, self.dx)
         density = 0.5 * (self.pi**2 + dpsi_dx**2 + self.v * self.psi**2)
-        return float(np.trapz(density, self.x))
+        return float(trapezoid(density, self.x))

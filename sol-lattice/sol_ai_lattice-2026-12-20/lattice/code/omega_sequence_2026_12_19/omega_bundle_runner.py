@@ -67,7 +67,7 @@ def strict_manifest_check(manifest, staged, allow_new_artifacts=False, allow_rem
     if staged.is_dir():
         for path in staged.rglob("*"):
             if path.is_file():
-                actual.add(str(path.relative_to(staged)))
+                actual.add(path.relative_to(staged).as_posix())
     errors = []
     if not allow_removed_artifacts:
         for path in sorted(expected - actual):

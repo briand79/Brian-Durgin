@@ -1,6 +1,9 @@
 import itertools, math, sys
-sys.path.insert(0, "lattice/code/grok_audit_fixes_2026_12_18")
-sys.path.insert(0, "q9/code")
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / "lattice" / "code" / "grok_audit_fixes_2026_12_18"))
+sys.path.insert(0, str(ROOT / "q9" / "code"))
 from grok_audit_fixes import gate, quorum_ok, LedgerGuard, law1_plant_harm, gyroscope_balance_exact
 from quantum_nine_prime import q9_coupling, q9_probability, h9
 

@@ -2,7 +2,7 @@ import os
 import sys
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(_HERE, "..", "EVENT_HORIZON_FACET_TOLERANCE_2026-12-19"))
+sys.path.insert(0, os.path.join(_HERE, "..", "facet_tolerance_2026-12-19"))
 
 import facet_mass as fm
 

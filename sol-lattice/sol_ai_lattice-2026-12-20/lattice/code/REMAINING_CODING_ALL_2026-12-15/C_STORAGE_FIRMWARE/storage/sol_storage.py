@@ -98,7 +98,7 @@ class SlotManager:
     def _save(self):
         tmp = self.path.with_suffix(".tmp")
         tmp.write_text(json.dumps(asdict(self.state), indent=2, sort_keys=True))
-        with open(tmp, "rb") as f: os.fsync(f.fileno())
+        with open(tmp, "rb+") as f: os.fsync(f.fileno())
         os.replace(tmp, self.path); _fsync_dir(self.dir)
     @property
     def inactive(self): return "B" if self.state.active == "A" else "A"
@@ -138,6 +138,8 @@ class SlotManager:
         self._save(); return self.state.active
 
 def _fsync_dir(d: Path):
+    if os.name == "nt":
+        return
     fd = os.open(d, os.O_RDONLY)
     try: os.fsync(fd)
     finally: os.close(fd)

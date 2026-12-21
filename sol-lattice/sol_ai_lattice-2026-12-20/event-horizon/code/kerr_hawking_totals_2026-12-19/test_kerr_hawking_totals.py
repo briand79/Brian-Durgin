@@ -14,6 +14,12 @@ def test_scalar_zero_spin_matches_regge_wheeler():
         assert err < 2e-3, (l, err)
 
 
+def test_roundoff_does_not_make_zero_transmission_negative():
+    row = kt.scalar_greybody_mode(4, 0, 0.0, kt.OMEGAS)
+    assert float(np.min(row["gamma"])) == 0.0
+    assert np.all(row["gamma"] >= 0.0)
+
+
 def test_scalar_kerr_matches_corrected_anchors():
     row = kt.scalar_greybody_mode(1, 1, 0.9, W)
     anchors = np.array([-3.87490e-5, -2.49573e-4, -1.34412e-3,

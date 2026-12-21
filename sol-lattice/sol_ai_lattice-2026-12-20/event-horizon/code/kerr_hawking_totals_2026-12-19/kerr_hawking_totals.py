@@ -3,10 +3,17 @@ import sys
 
 import numpy as np
 
+def trapezoid(y, x=None, dx=1.0):
+    integrate = getattr(np, "trapezoid", None)
+    if integrate is None:
+        integrate = np.trapz
+    return integrate(y, x=x, dx=dx)
+
+
 BASE = os.path.dirname(os.path.abspath(__file__))
-for sibling in ("EVENT_HORIZON_KERR_GREYBODY_OVERTONE_FIT_2026-12-19",
-                "EVENT_HORIZON_EXCITATION_GREYBODY_2026-12-19",
-                "EVENT_HORIZON_KERR_HAWKING_EM_GRAV_2026-12-19"):
+for sibling in ("kerr_greybody_overtone_fit_2026-12-19",
+                "excitation_greybody_2026-12-19",
+                "kerr_hawking_em_grav_2026-12-19"):
     sys.path.insert(0, os.path.join(BASE, "..", sibling))
 
 import excitation_greybody as eg
@@ -23,6 +30,7 @@ OMEGAS_FINE = np.concatenate([
     np.linspace(0.3125, 0.80, 40),
     np.linspace(0.82, 1.80, 33),
 ])
+GAMMA_ZERO_TOL = 64.0 * np.finfo(float).eps
 FAMILIES = {
     "scalar": (0, 0, 4),
     "em": (-1, 1, 4),
@@ -31,6 +39,11 @@ FAMILIES = {
 SCALAR_RECORD_POWER = 7.4382e-5
 EM_RECORD_POWER = 1.6819e-5
 GRAV_RECORD_POWER = 1.9184e-6
+
+
+def _zero_roundoff_gamma(gamma):
+    gamma = np.asarray(gamma, dtype=float)
+    return np.where(np.abs(gamma) <= GAMMA_ZERO_TOL, 0.0, gamma)
 
 
 def horizon_terms(a):
@@ -101,7 +114,7 @@ def scalar_greybody_mode(l, m, a, omegas, x_start=-60.0, x_out=120.0,
     determinant = d0 * u1 - u0 * d1
     a_in = (r_val * u1 - u0 * r_deriv) / determinant
     a_out = (d0 * r_deriv - r_val * d1) / determinant
-    gamma = 1.0 - np.abs(a_out / a_in) ** 2
+    gamma = _zero_roundoff_gamma(1.0 - np.abs(a_out / a_in) ** 2)
     return {"omega": omegas, "gamma": np.real(gamma),
             "lambda": lams, "k_horizon": k_horizon,
             "spin": a, "s": 0, "l": l, "m": m}
@@ -187,7 +200,7 @@ def teukolsky_greybody_mode_m(s, l, m, a, omegas, **kwargs):
     result["alpha"] = alpha
     result["beta_sq"] = beta_sq
     result["flux_ratio"] = flux_ratio
-    result["gamma"] = flux_ratio / (1.0 + flux_ratio)
+    result["gamma"] = _zero_roundoff_gamma(flux_ratio / (1.0 + flux_ratio))
     result["gamma_reflection"] = (
         1.0 - reflection_factor
         * np.abs(result["z_out"] / result["z_in"]) ** 2)
@@ -218,7 +231,7 @@ def mode_power(s, l, m, a, omegas=OMEGAS):
         1.0 / np.expm1(np.clip(arg, -40.0, 40.0)))
     spectrum = gamma * omegas * occupation / (2.0 * np.pi)
     return {"spin": a, "s": s, "l": l, "m": m,
-            "power": float(np.trapz(spectrum, omegas)),
+            "power": float(trapezoid(spectrum, omegas)),
             "gamma_min": float(np.min(gamma)),
             "gamma_max": float(np.max(gamma))}
 

@@ -24,11 +24,12 @@ def atomic_write_json(path, value):
     if os.path.exists(path):
         os.replace(path, backup)
     os.replace(temporary, path)
-    descriptor = os.open(directory, os.O_RDONLY)
-    try:
-        os.fsync(descriptor)
-    finally:
-        os.close(descriptor)
+    if os.name != "nt":
+        descriptor = os.open(directory, os.O_RDONLY)
+        try:
+            os.fsync(descriptor)
+        finally:
+            os.close(descriptor)
 
 
 def read_json_with_recovery(path, default):

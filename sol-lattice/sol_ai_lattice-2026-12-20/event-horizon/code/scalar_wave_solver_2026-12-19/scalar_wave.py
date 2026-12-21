@@ -1,5 +1,11 @@
 import numpy as np
 
+def trapezoid(y, x=None, dx=1.0):
+    integrate = getattr(np, "trapezoid", None)
+    if integrate is None:
+        integrate = np.trapz
+    return integrate(y, x=x, dx=dx)
+
 
 def tortoise(r, mass):
     return r + 2.0 * mass * np.log(np.abs(r / (2.0 * mass) - 1.0))
@@ -64,7 +70,7 @@ class ScalarWaveSolver:
         dpsi_dt = (self.psi - self.psi_prev) / self.dt
         dpsi_dx = np.gradient(self.psi, self.dx)
         density = 0.5 * (dpsi_dt**2 + dpsi_dx**2 + self.v * self.psi**2)
-        return float(np.trapz(density, self.x))
+        return float(trapezoid(density, self.x))
 
 
 def cfl_limit(dx, courant_max=1.0):

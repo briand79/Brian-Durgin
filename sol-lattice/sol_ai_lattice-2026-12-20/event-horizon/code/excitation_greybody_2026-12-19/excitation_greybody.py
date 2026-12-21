@@ -1,5 +1,12 @@
 import numpy as np
 
+def trapezoid(y, x=None, dx=1.0):
+    integrate = getattr(np, "trapezoid", None)
+    if integrate is None:
+        integrate = np.trapz
+    return integrate(y, x=x, dx=dx)
+
+
 MODES = {
     "scalar_l1": (1, 2.0, 0.2929361333 - 0.0976599889j),
     "scalar_l2": (2, 2.0, 0.4836438722 - 0.0967587760j),
@@ -202,7 +209,7 @@ def hawking_scalar_power():
         np.linspace(0.61, 1.5, 90),
     ])
     spectrum = hawking_scalar_spectrum(w)
-    power = np.trapz(spectrum, w)
+    power = trapezoid(spectrum, w)
     peak = w[int(np.argmax(spectrum))]
     return power, peak
 
