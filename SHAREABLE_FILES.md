@@ -7,7 +7,7 @@ This index links to every tracked file in this branch. Each link opens
 the file on GitHub. Regenerate it after adding files with
 `python generate_shareable_file_index.py`.
 
-Files indexed: 1,283.
+Files indexed: 1,286.
 
 ## .github
 
@@ -59,6 +59,7 @@ Files indexed: 1,283.
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/audits/gate07-phase2-thermal-sources-2026-12-20/eh_gate07_phase2_study.py](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/audits/gate07-phase2-thermal-sources-2026-12-20/eh_gate07_phase2_study.py)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/audits/gate07-phase2-thermal-sources-2026-12-20/EVENT_HORIZON_GATE07_PHASE2_THERMAL_AND_SOURCES_2026-12-20.md](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/audits/gate07-phase2-thermal-sources-2026-12-20/EVENT_HORIZON_GATE07_PHASE2_THERMAL_AND_SOURCES_2026-12-20.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/audits/gate07-phase2-thermal-sources-2026-12-20/gate07_phase2_results_2026-12-20.json](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/audits/gate07-phase2-thermal-sources-2026-12-20/gate07_phase2_results_2026-12-20.json)
+- [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/audits/gate07-phase2-thermal-sources-2026-12-20/lifshitz_casimir.py](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/audits/gate07-phase2-thermal-sources-2026-12-20/lifshitz_casimir.py)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/audits/gate07-phase2-thermal-sources-2026-12-20/SHA256SUMS](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/audits/gate07-phase2-thermal-sources-2026-12-20/SHA256SUMS)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/audits/gate07-phase2-thermal-sources-2026-12-20/test_eh_gate07_phase2.py](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/audits/gate07-phase2-thermal-sources-2026-12-20/test_eh_gate07_phase2.py)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/audits/gate07-phase2-thermal-sources-2026-12-20/test_output.txt](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/audits/gate07-phase2-thermal-sources-2026-12-20/test_output.txt)
@@ -1221,6 +1222,7 @@ Files indexed: 1,283.
 - [sol-lattice/sol_ai_lattice-2026-12-20/lattice/hardware/galactus-255-adapter-rev2-routed-2026-12-19/galactus255_adapter_rev2_top_2026-12-19.png](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/lattice/hardware/galactus-255-adapter-rev2-routed-2026-12-19/galactus255_adapter_rev2_top_2026-12-19.png)
 - [sol-lattice/sol_ai_lattice-2026-12-20/lattice/hardware/galactus-255-adapter-rev2-routed-2026-12-19/galactus255_adapter_rev2_top_copper_2026-12-19.png](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/lattice/hardware/galactus-255-adapter-rev2-routed-2026-12-19/galactus255_adapter_rev2_top_copper_2026-12-19.png)
 - [sol-lattice/sol_ai_lattice-2026-12-20/lattice/hardware/galactus-255-adapter-rev2-routed-2026-12-19/ROUTING_AND_FAB_REPORT_2026-12-19.md](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/lattice/hardware/galactus-255-adapter-rev2-routed-2026-12-19/ROUTING_AND_FAB_REPORT_2026-12-19.md)
+- [sol-lattice/sol_ai_lattice-2026-12-20/MUSE_VIDEO_SCRIPTS_BY_FOLDER.md](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/MUSE_VIDEO_SCRIPTS_BY_FOLDER.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/cheat-sheets/PLANE_OMEGA_PRIME_AI_SYSTEM_PAPER_2026-12-19.md](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/cheat-sheets/PLANE_OMEGA_PRIME_AI_SYSTEM_PAPER_2026-12-19.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/cheat-sheets/PLANE_OMEGA_PRIME_README_2026-12-19.md](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/cheat-sheets/PLANE_OMEGA_PRIME_README_2026-12-19.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/cheat-sheets/WHOLE_SYSTEM_OVERVIEW_AND_COPY_LIST_2026-12-19.md](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/cheat-sheets/WHOLE_SYSTEM_OVERVIEW_AND_COPY_LIST_2026-12-19.md)
@@ -1305,4 +1307,5 @@ Files indexed: 1,283.
 - [sol-lattice/sol_ai_lattice-2026-12-20/sol-lattice/rulings/a149-cdc-synchronizer-ruling-2026-12-20/CDC_SYNCHRONIZER_RULING_OPTIONS_2026-12-20.pdf](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/sol-lattice/rulings/a149-cdc-synchronizer-ruling-2026-12-20/CDC_SYNCHRONIZER_RULING_OPTIONS_2026-12-20.pdf)
 - [sol-lattice/sol_ai_lattice-2026-12-20/sol-lattice/rulings/a149-cdc-synchronizer-ruling-2026-12-20/README.md](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/sol-lattice/rulings/a149-cdc-synchronizer-ruling-2026-12-20/README.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/sol_ai_lattice.py](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/sol_ai_lattice.py)
+- [sol-lattice/sol_ai_lattice-2026-12-20/test_bad_root_paths.py](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/test_bad_root_paths.py)
 - [sol-lattice/sol_ai_lattice-2026-12-20/test_sol_ai_lattice.py](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/test_sol_ai_lattice.py)
