@@ -1,5 +1,6 @@
 import pathlib
 import shutil
+import subprocess
 import tempfile
 import unittest
 
@@ -27,6 +28,21 @@ class LoadPartsTests(unittest.TestCase):
                 load_parts.load_parts(self.downloads, destination),
                 (0, len(files)),
             )
+
+    def test_repository_checkout_is_idempotent(self):
+        script_dir = pathlib.Path(__file__).resolve().parent
+        repo_root = pathlib.Path(
+            subprocess.check_output(
+                ["git", "-C", str(script_dir), "rev-parse", "--show-toplevel"],
+                text=True,
+            ).strip()
+        )
+        files = load_parts._read_package(self.downloads)
+
+        self.assertEqual(
+            load_parts.load_parts(self.downloads, script_dir.parent),
+            (0, len(files)),
+        )
 
     def test_conflict_preflight_does_not_partially_extract(self):
         with tempfile.TemporaryDirectory() as tmp:

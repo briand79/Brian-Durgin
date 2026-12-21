@@ -4,6 +4,7 @@ import hashlib
 import pathlib
 import re
 import stat
+import subprocess
 import zipfile
 
 import build_parts
@@ -194,7 +195,25 @@ def load_parts(downloads_dir, destination):
     if not ancestor.is_dir():
         raise ValueError("destination parent is not a directory: " + str(ancestor))
 
+    try:
+        repo_root = pathlib.Path(
+            subprocess.check_output(
+                [
+                    "git",
+                    "-C",
+                    str(pathlib.Path(__file__).resolve().parent),
+                    "rev-parse",
+                    "--show-toplevel",
+                ],
+                text=True,
+                stderr=subprocess.DEVNULL,
+            ).strip()
+        ).resolve()
+    except (OSError, subprocess.CalledProcessError):
+        repo_root = None
+
     pending = []
+    existing_repo_files = {}
     unchanged = 0
     for source_path, entry in files.items():
         target = destination.joinpath(*source_path.split("/"))
@@ -209,11 +228,36 @@ def load_parts(downloads_dir, destination):
         if target.exists():
             if not target.is_file():
                 raise ValueError("destination is not a regular file: " + str(target))
-            if target.read_bytes() != entry["data"]:
+            repo_relative = None
+            if repo_root is not None:
+                try:
+                    repo_relative = target.resolve().relative_to(repo_root).as_posix()
+                except ValueError:
+                    pass
+            expected_repo_path = (
+                build_parts.SOURCE_PREFIX
+                / pathlib.PurePosixPath(source_path).relative_to(build_parts.ARCHIVE_ROOT)
+            ).as_posix()
+            if repo_relative == expected_repo_path:
+                existing_repo_files[repo_relative] = (source_path, entry)
+            elif target.read_bytes() != entry["data"]:
                 raise ValueError("refusing to overwrite different file: " + str(target))
-            unchanged += 1
+            else:
+                unchanged += 1
         else:
             pending.append((target, entry))
+
+    if existing_repo_files:
+        normalized = build_parts._normalized_worktree_contents(
+            repo_root, list(existing_repo_files)
+        )
+        for repo_path, (source_path, entry) in existing_repo_files.items():
+            if normalized[repo_path] != entry["data"]:
+                raise ValueError(
+                    "refusing to overwrite different file: "
+                    + str(destination.joinpath(*source_path.split("/")))
+                )
+            unchanged += 1
 
     for target, entry in pending:
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -244,7 +288,13 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         written, unchanged = load_parts(args.downloads, args.destination)
-    except (OSError, ValueError, csv.Error, zipfile.BadZipFile) as exc:
+    except (
+        OSError,
+        ValueError,
+        csv.Error,
+        subprocess.CalledProcessError,
+        zipfile.BadZipFile,
+    ) as exc:
         parser.error(str(exc))
     print(
         "Verified package; wrote "

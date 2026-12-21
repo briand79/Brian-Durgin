@@ -153,6 +153,68 @@ def _sha256(path):
     return digest.hexdigest()
 
 
+def _normalized_worktree_contents(repo_root, source_paths):
+    normalized = {}
+    batch_paths = [path for path in source_paths if "\n" not in path and "\r" not in path]
+    unusual_paths = [path for path in source_paths if path not in batch_paths]
+
+    if batch_paths:
+        hashes = subprocess.run(
+            ["git", "-C", str(repo_root), "hash-object", "-w", "--stdin-paths"],
+            input=("\n".join(batch_paths) + "\n").encode("utf-8"),
+            check=True,
+            capture_output=True,
+        ).stdout.splitlines()
+        if len(hashes) != len(batch_paths):
+            raise RuntimeError("Git returned an unexpected number of normalized file hashes")
+
+        result = subprocess.run(
+            ["git", "-C", str(repo_root), "cat-file", "--batch"],
+            input=b"".join(blob + b"\n" for blob in hashes),
+            check=True,
+            capture_output=True,
+        ).stdout
+        offset = 0
+        for source_path, expected_oid in zip(batch_paths, hashes):
+            header_end = result.find(b"\n", offset)
+            if header_end < 0:
+                raise RuntimeError("Git returned a malformed blob response")
+            returned_oid, object_type, size_text = result[offset:header_end].split()
+            if returned_oid != expected_oid or object_type != b"blob":
+                raise RuntimeError("Git returned an unexpected normalized blob")
+            size = int(size_text)
+            content_start = header_end + 1
+            content_end = content_start + size
+            if result[content_end:content_end + 1] != b"\n":
+                raise RuntimeError("Git returned a truncated normalized blob")
+            normalized[source_path] = result[content_start:content_end]
+            offset = content_end + 1
+
+    for source_path in unusual_paths:
+        source = repo_root.joinpath(*source_path.split("/"))
+        blob = subprocess.run(
+            [
+                "git",
+                "-C",
+                str(repo_root),
+                "hash-object",
+                "-w",
+                "--path=" + source_path,
+                "--stdin",
+            ],
+            input=source.read_bytes(),
+            check=True,
+            capture_output=True,
+        ).stdout.strip()
+        normalized[source_path] = subprocess.run(
+            ["git", "-C", str(repo_root), "cat-file", "blob", blob.decode("ascii")],
+            check=True,
+            capture_output=True,
+        ).stdout
+
+    return normalized
+
+
 def _tracked_files(repo_root):
     result = subprocess.run(
         [
@@ -168,7 +230,7 @@ def _tracked_files(repo_root):
         check=True,
         capture_output=True,
     )
-    entries = {}
+    tracked = {}
     for record in result.stdout.split(b"\0"):
         if not record:
             continue
@@ -179,7 +241,12 @@ def _tracked_files(repo_root):
         source = repo_root.joinpath(*repo_path.split("/"))
         if not source.is_file():
             raise FileNotFoundError("tracked Event Horizon file is missing: " + repo_path)
-        entries[relative] = {"data": source.read_bytes(), "mode": mode}
+        tracked[repo_path] = {"relative": relative, "mode": mode}
+    contents = _normalized_worktree_contents(repo_root, list(tracked))
+    entries = {
+        metadata["relative"]: {"data": contents[repo_path], "mode": metadata["mode"]}
+        for repo_path, metadata in tracked.items()
+    }
     if not entries:
         raise RuntimeError("no tracked Event Horizon files found")
     return entries
@@ -208,8 +275,9 @@ def write_package_metadata(output_dir, entries, summaries, max_part_bytes):
         "# Event Horizon download parts",
         "",
         "These ZIPs split the Git-tracked Event Horizon files for smaller downloads.",
-        "The original `event-horizon/` folder is unchanged. Generated caches and",
-        "other untracked files are not included.",
+        "Git's clean filters make the packaged file content consistent across",
+        "operating systems. The original `event-horizon/` folder is unchanged.",
+        "Generated caches and other untracked files are not included.",
         "",
         "Download every part and extract all ZIPs into",
         "`sol-lattice/sol_ai_lattice-2026-12-20/`. Each archive preserves the",
