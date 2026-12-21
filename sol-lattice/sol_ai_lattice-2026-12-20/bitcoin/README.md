@@ -27,6 +27,12 @@ python -m pip install -r requirements.txt
 python -m unittest discover -s code -p "test_*.py" -v
 ```
 
+The default test run uses mocked Bitcoin Core RPC. An optional live Signet smoke
+test checks the chain and obtains a receive address from an existing wallet; it
+does not create a wallet or broadcast a transaction. Opt in by setting
+`SOL_AI_SIGNET_LIVE=1`, `SOL_AI_SIGNET_COOKIE` to the local cookie-file path, and
+`SOL_AI_SIGNET_WALLET` to an existing wallet name before running the suite.
+
 ## Bitcoin Core Signet wallet
 
 Install Bitcoin Core separately and start it on Signet. The default RPC address is
@@ -51,7 +57,7 @@ from decimal import Decimal
 from getpass import getpass
 from pathlib import Path
 
-from bitcoin_core_rpc import BitcoinCoreClient
+from bitcoin_core_rpc import BitcoinCoreClient, BitcoinTransactionManifest
 
 cookie = Path(os.environ["APPDATA"]) / "Bitcoin" / "signet" / ".cookie"
 client = BitcoinCoreClient(cookie)
@@ -64,21 +70,34 @@ print("Signet receive address:", receive_address)
 recipient_address = input("Recipient Signet address: ").strip()
 client.unlock_wallet(getpass("Wallet passphrase: "))
 try:
-    txid = client.send_test_transaction(
-        recipient_address,
-        Decimal("0.00001000"),
-        confirm=True,
-    )
+    with BitcoinTransactionManifest(Path("signet-transactions.sqlite")) as manifest:
+        txid = client.send_test_transaction(
+            recipient_address,
+            Decimal("0.00001000"),
+            manifest=manifest,
+            manifest_id="unique-payment-reference-001",
+            confirm=True,
+        )
 finally:
     client.lock_wallet()
 ```
 
-`send_test_transaction` broadcasts only when called with `confirm=True`; the
-included tests use a mocked RPC node and do not broadcast. `decide` accepts only a
-`VerifiedEnvelope` returned by `open_envelope`. Its 7-of-11 quorum is still a
-supplied vote count, not a set of independently authenticated voter signatures.
+Every send requires an explicit confirmation flag and a stable, caller-generated
+manifest ID. The SQLite manifest is written before the RPC send. Reusing the same
+ID and transaction details returns the saved transaction rather than sending
+again. If the connection fails after the request may have reached Core, the entry
+remains `broadcast_unknown`; it cannot be resent automatically. Find the
+transaction in the wallet history by its `sol-ai-manifest:<id>` comment, then use
+`reconcile_test_transaction` with its transaction ID to record its status. The
+adapter verifies that the wallet transaction comment, recipient, and amount match
+the manifest before reconciling. The manifest contains addresses and amounts, so
+keep its local database access-controlled and backed up appropriately.
+
 The adapter does not implement consensus, run a node, or enable mainnet
-transactions. This is not a deployment-ready wallet or protocol.
+transactions. `decide` accepts only a `VerifiedEnvelope` returned by
+`open_envelope`, and its 7-of-11 quorum is still a supplied vote count, not a set
+of independently authenticated voter signatures. This is not a deployment-ready
+wallet or protocol.
 
 ## Remaining work before deployment
 
@@ -86,7 +105,8 @@ transactions. This is not a deployment-ready wallet or protocol.
   and recovery.
 - Authenticate individual quorum votes rather than accepting a numeric count.
 - Persist replay state across restarts and coordinate it safely across processes.
-- Handle uncertain transaction-broadcast outcomes without risking duplicate sends.
-- Add live-node Signet integration checks after Bitcoin Core is installed and synced.
+- Define operational review and recovery procedures for unresolved transaction
+  manifests.
+- Run the opt-in live Signet smoke test after Bitcoin Core is installed and synced.
 - Obtain an independent cryptographic and protocol security review before any
   operational use.

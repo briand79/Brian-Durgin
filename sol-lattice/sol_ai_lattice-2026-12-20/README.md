@@ -15,7 +15,8 @@ gate. It does not control utilities or SCADA and never requests all-stop.
 - `plane-omega-prime/`: whole-system OS and integration material.
 - `sol-lattice/`: A125 hold timer and CDC synchronizer ruling packages.
 - `event-horizon/`: Event Horizon engineering, simulations, and reports.
-- `bitcoin/`: Bitcoin/Q9 simulation material.
+- `bitcoin/`: cryptographic-envelope prototype and local Bitcoin Core RPC adapter
+  for Signet/Testnet; no node implementation or mainnet transaction support.
 - `reports/`: historical verification and test reports.
 - `REPOSITORY_OVERVIEW.md`: original repository overview.
 - `.gitignore`: a copy of the root Git ignore rules.

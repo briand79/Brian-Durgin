@@ -21,7 +21,10 @@ Each system is split the same way: cheat sheets in `cheat-sheets/`, code in `cod
 - `event-horizon/cheat-sheets/` — Event Horizon engine/ship cheat sheets, papers, the complete Event Horizon file, and the 2026-12-19 advanced runover test and fixes report.
 - `event-horizon/code/` — Event Horizon simulation code and tests. `verified-fixes-2026-12-19/` holds the verified `build.py` negative-test fix plus the 18 advanced-runover fixed files, `run_advanced_test.py`, and before/after JSON logs. `verified-fixes-2026-12-19/q9-cleanup-2026-12-20/` holds the cleaned startup/shutdown files with legacy `q9_*` helpers stripped. Paper/simulation only. Quantum Nine stays in `q9/`.
 - `bitcoin/cheat-sheets/` — Bitcoin project brief.
-- `bitcoin/code/` — Bitcoin lattice / Q9 simulation code and tests. Simulation only, no funds, no Mainnet.
+- `bitcoin/code/` — Bitcoin/Q9 cryptographic-envelope prototype, tests, and a
+  loopback-only Bitcoin Core wallet adapter for Signet/Testnet. The adapter does
+  not implement or install a node; its RPC tests use mocks and no Mainnet sends
+  are supported.
 - `reports/2026-12-19/` — verified 2026-12-19 test and fix reports:
   - `negative-test-fixes/` — failure-to-fix mapping and re-test log (314/314 held up).
   - `driver-hostile-test/` — driver vs Google Drive hostile test report and results.

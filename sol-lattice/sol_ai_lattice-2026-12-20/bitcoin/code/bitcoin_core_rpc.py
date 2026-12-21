@@ -3,6 +3,10 @@ import json
 import math
 import re
 import secrets
+import sqlite3
+import threading
+from dataclasses import dataclass
+from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from urllib.error import HTTPError, URLError
@@ -15,6 +19,7 @@ MAX_RPC_RESPONSE_BYTES = 4 * 1024 * 1024
 ALLOWED_CHAINS = frozenset({"signet", "test", "testnet4"})
 DEFAULT_RPC_PORTS = {"signet": 38332, "test": 18332, "testnet4": 48332}
 WALLET_NAME_RE = re.compile(r"[A-Za-z0-9._-]{1,64}\Z")
+MANIFEST_ID_RE = re.compile(r"[A-Za-z0-9._:-]{1,128}\Z")
 TXID_RE = re.compile(r"[0-9a-fA-F]{64}\Z")
 
 
@@ -31,6 +36,29 @@ class BitcoinCoreRPCError(BitcoinCoreError):
 
 class BitcoinCoreNetworkError(BitcoinCoreError):
     """Raised when the connected node is not on the configured test chain."""
+
+
+class BitcoinTransactionStateError(BitcoinCoreError):
+    """Raised when a transaction manifest cannot safely advance or retry."""
+
+
+class BitcoinTransactionManifestConflict(BitcoinCoreError):
+    """Raised when a manifest ID is reused for different transaction details."""
+
+
+@dataclass(frozen=True)
+class TransactionManifestEntry:
+    manifest_id: str
+    chain: str
+    wallet_name: str
+    address: str
+    amount_btc: str
+    status: str
+    txid: str | None
+    confirmations: int
+    last_error: str | None
+    created_at: str
+    updated_at: str
 
 
 def _wallet_name(value):
@@ -58,6 +86,251 @@ def _amount_btc(value):
     if satoshis != satoshis.to_integral_value():
         raise ValueError("amount cannot have fractions smaller than one satoshi")
     return format(amount, "f")
+
+
+class BitcoinTransactionManifest:
+    """Durable local transaction intent and broadcast-outcome ledger."""
+
+    def __init__(self, database_path):
+        if not isinstance(database_path, (str, Path)):
+            raise TypeError("database_path must be a string or pathlib.Path")
+        self.database_path = str(database_path)
+        self._lock = threading.RLock()
+        self._db = sqlite3.connect(
+            self.database_path,
+            timeout=5,
+            isolation_level=None,
+            check_same_thread=False,
+        )
+        self._db.row_factory = sqlite3.Row
+        self._db.execute("PRAGMA journal_mode=WAL")
+        self._db.execute("PRAGMA synchronous=FULL")
+        self._db.execute(
+            """
+            CREATE TABLE IF NOT EXISTS bitcoin_transaction_manifest (
+                manifest_id TEXT PRIMARY KEY,
+                chain TEXT NOT NULL,
+                wallet_name TEXT NOT NULL,
+                address TEXT NOT NULL,
+                amount_btc TEXT NOT NULL,
+                status TEXT NOT NULL CHECK (
+                    status IN (
+                        'prepared',
+                        'broadcast_unknown',
+                        'broadcast',
+                        'confirmed',
+                        'rejected'
+                    )
+                ),
+                txid TEXT,
+                confirmations INTEGER NOT NULL DEFAULT 0 CHECK (confirmations >= 0),
+                last_error TEXT,
+                created_at TEXT NOT NULL,
+                updated_at TEXT NOT NULL
+            )
+            """
+        )
+
+    @staticmethod
+    def _validate_id(manifest_id):
+        if (
+            not isinstance(manifest_id, str)
+            or MANIFEST_ID_RE.fullmatch(manifest_id) is None
+        ):
+            raise ValueError(
+                "manifest_id must be 1-128 letters, digits, dot, underscore, "
+                "colon, or hyphen"
+            )
+
+    @staticmethod
+    def _entry(row):
+        if row is None:
+            return None
+        return TransactionManifestEntry(**dict(row))
+
+    def _get_locked(self, manifest_id):
+        row = self._db.execute(
+            "SELECT * FROM bitcoin_transaction_manifest WHERE manifest_id = ?",
+            (manifest_id,),
+        ).fetchone()
+        return self._entry(row)
+
+    def get(self, manifest_id):
+        self._validate_id(manifest_id)
+        with self._lock:
+            return self._get_locked(manifest_id)
+
+    def prepare(self, manifest_id, chain, wallet_name, address, amount_btc):
+        self._validate_id(manifest_id)
+        if not isinstance(chain, str) or chain not in ALLOWED_CHAINS:
+            raise ValueError("manifest chain must be Signet, Testnet3, or Testnet4")
+        wallet_name = _wallet_name(wallet_name)
+        if not isinstance(address, str) or not address:
+            raise ValueError("manifest recipient address must be non-empty")
+        amount_btc = _amount_btc(amount_btc)
+        identity = (chain, wallet_name, address, amount_btc)
+        now = datetime.now(timezone.utc).isoformat()
+
+        with self._lock:
+            self._db.execute("BEGIN IMMEDIATE")
+            try:
+                existing = self._get_locked(manifest_id)
+                if existing is not None:
+                    prior = (
+                        existing.chain,
+                        existing.wallet_name,
+                        existing.address,
+                        existing.amount_btc,
+                    )
+                    if prior != identity:
+                        raise BitcoinTransactionManifestConflict(
+                            "manifest ID already belongs to a different transaction"
+                        )
+                    self._db.execute("COMMIT")
+                    return existing
+                self._db.execute(
+                    """
+                    INSERT INTO bitcoin_transaction_manifest (
+                        manifest_id, chain, wallet_name, address, amount_btc,
+                        status, created_at, updated_at
+                    ) VALUES (?, ?, ?, ?, ?, 'prepared', ?, ?)
+                    """,
+                    (manifest_id, *identity, now, now),
+                )
+                entry = self._get_locked(manifest_id)
+                self._db.execute("COMMIT")
+                return entry
+            except Exception:
+                self._db.execute("ROLLBACK")
+                raise
+
+    def begin_broadcast(self, manifest_id):
+        self._validate_id(manifest_id)
+        now = datetime.now(timezone.utc).isoformat()
+        with self._lock:
+            cursor = self._db.execute(
+                """
+                UPDATE bitcoin_transaction_manifest
+                SET status = 'broadcast_unknown', updated_at = ?, last_error = NULL
+                WHERE manifest_id = ? AND status = 'prepared'
+                """,
+                (now, manifest_id),
+            )
+            return cursor.rowcount == 1
+
+    def record_broadcast(self, manifest_id, txid):
+        self._validate_id(manifest_id)
+        if not isinstance(txid, str) or TXID_RE.fullmatch(txid) is None:
+            raise ValueError("transaction ID must be 64 hexadecimal characters")
+        now = datetime.now(timezone.utc).isoformat()
+        with self._lock:
+            self._db.execute("BEGIN IMMEDIATE")
+            try:
+                entry = self._get_locked(manifest_id)
+                if entry is None:
+                    raise BitcoinTransactionStateError("unknown transaction manifest")
+                if entry.status in {"broadcast", "confirmed"} and entry.txid == txid.lower():
+                    self._db.execute("COMMIT")
+                    return entry
+                if entry.status != "broadcast_unknown":
+                    raise BitcoinTransactionStateError(
+                        f"cannot record a broadcast from state {entry.status!r}"
+                    )
+                self._db.execute(
+                    """
+                    UPDATE bitcoin_transaction_manifest
+                    SET status = 'broadcast', txid = ?, confirmations = 0,
+                        last_error = NULL, updated_at = ?
+                    WHERE manifest_id = ?
+                    """,
+                    (txid.lower(), now, manifest_id),
+                )
+                entry = self._get_locked(manifest_id)
+                self._db.execute("COMMIT")
+                return entry
+            except Exception:
+                self._db.execute("ROLLBACK")
+                raise
+
+    def record_rejection(self, manifest_id, error):
+        self._validate_id(manifest_id)
+        if not isinstance(error, str) or not error:
+            raise ValueError("rejection error must be a non-empty string")
+        now = datetime.now(timezone.utc).isoformat()
+        with self._lock:
+            cursor = self._db.execute(
+                """
+                UPDATE bitcoin_transaction_manifest
+                SET status = 'rejected', last_error = ?, updated_at = ?
+                WHERE manifest_id = ? AND status = 'broadcast_unknown'
+                """,
+                (error[:1000], now, manifest_id),
+            )
+            if cursor.rowcount != 1:
+                raise BitcoinTransactionStateError(
+                    "only an unresolved broadcast can be marked rejected"
+                )
+            return self._get_locked(manifest_id)
+
+    def update_confirmations(self, manifest_id, txid, confirmations):
+        self._validate_id(manifest_id)
+        if not isinstance(txid, str) or TXID_RE.fullmatch(txid) is None:
+            raise ValueError("transaction ID must be 64 hexadecimal characters")
+        if (
+            not isinstance(confirmations, int)
+            or isinstance(confirmations, bool)
+            or confirmations < 0
+        ):
+            raise ValueError("confirmations must be a non-negative integer")
+        now = datetime.now(timezone.utc).isoformat()
+        with self._lock:
+            self._db.execute("BEGIN IMMEDIATE")
+            try:
+                entry = self._get_locked(manifest_id)
+                if entry is None or entry.txid != txid.lower():
+                    raise BitcoinTransactionStateError(
+                        "manifest does not contain the supplied transaction ID"
+                    )
+                if entry.status not in {"broadcast", "confirmed"}:
+                    raise BitcoinTransactionStateError(
+                        f"cannot update confirmations from state {entry.status!r}"
+                    )
+                status = "confirmed" if confirmations > 0 else "broadcast"
+                self._db.execute(
+                    """
+                    UPDATE bitcoin_transaction_manifest
+                    SET status = ?, confirmations = ?, updated_at = ?
+                    WHERE manifest_id = ?
+                    """,
+                    (status, confirmations, now, manifest_id),
+                )
+                entry = self._get_locked(manifest_id)
+                self._db.execute("COMMIT")
+                return entry
+            except Exception:
+                self._db.execute("ROLLBACK")
+                raise
+
+    def unresolved(self):
+        with self._lock:
+            rows = self._db.execute(
+                """
+                SELECT * FROM bitcoin_transaction_manifest
+                WHERE status IN ('prepared', 'broadcast_unknown')
+                ORDER BY created_at, manifest_id
+                """
+            ).fetchall()
+            return [self._entry(row) for row in rows]
+
+    def close(self):
+        with self._lock:
+            self._db.close()
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_):
+        self.close()
 
 
 class BitcoinCoreClient:
@@ -266,20 +539,65 @@ class BitcoinCoreClient:
     def lock_wallet(self):
         return self._wallet_rpc("walletlock")
 
-    def send_test_transaction(self, address, amount_btc, *, confirm=False):
+    def send_test_transaction(
+        self,
+        address,
+        amount_btc,
+        *,
+        manifest,
+        manifest_id,
+        confirm=False,
+    ):
         if confirm is not True:
             raise ValueError("pass confirm=True to broadcast a Signet/testnet transaction")
+        if not isinstance(manifest, BitcoinTransactionManifest):
+            raise TypeError("manifest must be a BitcoinTransactionManifest")
+        BitcoinTransactionManifest._validate_id(manifest_id)
+        if self.wallet_name is None:
+            raise BitcoinCoreError("create or load a wallet before sending transactions")
         if not isinstance(address, str) or not address:
             raise ValueError("recipient address must be a non-empty string")
         amount = _amount_btc(amount_btc)
-        self._require_test_chain()
+        chain_info = self._require_test_chain()
         validation = self._rpc("validateaddress", [address])
         if not isinstance(validation, dict) or validation.get("isvalid") is not True:
             raise ValueError("recipient address is not valid for the configured test network")
-        txid = self._wallet_rpc("sendtoaddress", [address, amount])
+        entry = manifest.prepare(
+            manifest_id,
+            chain_info["chain"],
+            self.wallet_name,
+            address,
+            amount,
+        )
+        if entry.status in {"broadcast", "confirmed"}:
+            return entry.txid
+        if entry.status == "broadcast_unknown":
+            raise BitcoinTransactionStateError(
+                "broadcast outcome is unknown; reconcile this manifest before retrying"
+            )
+        if entry.status == "rejected":
+            raise BitcoinTransactionStateError(
+                "this manifest was rejected by Bitcoin Core; create a new manifest "
+                "after reviewing the recorded error"
+            )
+        if not manifest.begin_broadcast(manifest_id):
+            entry = manifest.get(manifest_id)
+            if entry.status in {"broadcast", "confirmed"}:
+                return entry.txid
+            raise BitcoinTransactionStateError(
+                "another caller started this manifest; inspect its current state"
+            )
+        try:
+            txid = self._wallet_rpc(
+                "sendtoaddress",
+                [address, amount, f"sol-ai-manifest:{manifest_id}"],
+            )
+        except BitcoinCoreRPCError as exc:
+            manifest.record_rejection(manifest_id, str(exc))
+            raise
         if not isinstance(txid, str) or TXID_RE.fullmatch(txid) is None:
             raise BitcoinCoreError("sendtoaddress returned an invalid transaction ID")
-        return txid
+        return manifest.record_broadcast(manifest_id, txid).txid
 
     def get_transaction(self, txid):
         if not isinstance(txid, str) or TXID_RE.fullmatch(txid) is None:
@@ -288,3 +606,69 @@ class BitcoinCoreClient:
         if not isinstance(result, dict):
             raise BitcoinCoreError("gettransaction returned an invalid result")
         return result
+
+    def reconcile_test_transaction(self, manifest, manifest_id, txid):
+        if not isinstance(manifest, BitcoinTransactionManifest):
+            raise TypeError("manifest must be a BitcoinTransactionManifest")
+        entry = manifest.get(manifest_id)
+        if entry is None:
+            raise BitcoinTransactionStateError("unknown transaction manifest")
+        if entry.status not in {"broadcast_unknown", "broadcast", "confirmed"}:
+            raise BitcoinTransactionStateError(
+                f"cannot reconcile a manifest in state {entry.status!r}"
+            )
+        if not isinstance(txid, str) or TXID_RE.fullmatch(txid) is None:
+            raise ValueError("transaction ID must be 64 hexadecimal characters")
+        if entry.txid is not None and entry.txid != txid.lower():
+            raise BitcoinTransactionStateError(
+                "supplied transaction ID does not match the manifest"
+            )
+        transaction = self.get_transaction(txid)
+        returned_txid = transaction.get("txid")
+        if not isinstance(returned_txid, str) or returned_txid.lower() != txid.lower():
+            raise BitcoinCoreError("wallet returned a mismatched transaction ID")
+        if transaction.get("comment") != f"sol-ai-manifest:{manifest_id}":
+            raise BitcoinCoreError(
+                "wallet transaction does not carry this manifest's comment"
+            )
+        details = transaction.get("details")
+        if not isinstance(details, list):
+            raise BitcoinCoreError("wallet transaction omitted its output details")
+        matching_amount = Decimal(0)
+        for detail in details:
+            if (
+                not isinstance(detail, dict)
+                or detail.get("category") != "send"
+                or detail.get("address") != entry.address
+            ):
+                continue
+            raw_amount = detail.get("amount")
+            if isinstance(raw_amount, bool):
+                raise BitcoinCoreError("wallet transaction returned an invalid amount")
+            try:
+                amount = Decimal(str(raw_amount))
+            except InvalidOperation as exc:
+                raise BitcoinCoreError(
+                    "wallet transaction returned an invalid amount"
+                ) from exc
+            if not amount.is_finite():
+                raise BitcoinCoreError("wallet transaction returned an invalid amount")
+            matching_amount += amount
+        if matching_amount != -Decimal(entry.amount_btc):
+            raise BitcoinCoreError(
+                "wallet transaction does not match the manifest recipient and amount"
+            )
+        confirmations = transaction.get("confirmations")
+        if (
+            not isinstance(confirmations, int)
+            or isinstance(confirmations, bool)
+            or confirmations < 0
+        ):
+            raise BitcoinCoreError("wallet returned an invalid confirmation count")
+        if entry.status == "broadcast_unknown":
+            entry = manifest.record_broadcast(manifest_id, txid)
+        return manifest.update_confirmations(
+            manifest_id,
+            entry.txid,
+            confirmations,
+        )
