@@ -1,5 +1,6 @@
 import hashlib
 import json
+import math
 from collections.abc import Mapping
 
 OMEGA = 4.0 * 3.141592653589793
@@ -27,13 +28,19 @@ QUORUM_REQUIRED = 7
 QUORUM_TOTAL = 11
 
 
+def _finite_number(value):
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return None
+    try:
+        number = float(value)
+    except (OverflowError, ValueError):
+        return None
+    return number if math.isfinite(number) else None
+
+
 def validate_ratio(value):
-    if isinstance(value, bool):
-        return 1.0, True
-    if not isinstance(value, (int, float)):
-        return 1.0, True
-    number = float(value)
-    if number != number or number in (float("inf"), float("-inf")):
+    number = _finite_number(value)
+    if number is None:
         return 1.0, True
     if number < 0.0 or number > 100000.0:
         return 1.0, True
@@ -56,16 +63,21 @@ def validate_frame(frame):
 
 
 def normalize_weights(weights):
-    if len(weights) != len(SECTORS):
+    try:
+        values = tuple(weights)
+    except TypeError as exc:
+        raise ValueError("weights must cover every sector") from exc
+    if len(values) != len(SECTORS):
         raise ValueError("weights must cover every sector")
-    if any(isinstance(value, bool) or not isinstance(value, (int, float)) for value in weights):
+    numbers = tuple(_finite_number(value) for value in values)
+    if any(value is None for value in numbers):
         raise ValueError("weights must be numeric")
-    if any(float(value) < 0.0 or float(value) > 100000.0 for value in weights):
+    if any(value < 0.0 or value > 100000.0 for value in numbers):
         raise ValueError("weight outside valid range")
-    total = sum(weights)
-    if total <= 0.0:
+    total = sum(numbers)
+    if not math.isfinite(total) or total <= 0.0:
         raise ValueError("weight sum must be positive")
-    return tuple(float(value) / float(total) for value in weights)
+    return tuple(value / total for value in numbers)
 
 
 NORMALIZED_WEIGHTS = normalize_weights(WEIGHTS)
@@ -100,12 +112,13 @@ def lattice_vector(frame):
 
 
 def q9_index(value):
-    number = float(value)
-    if number != number or number in (float("inf"), float("-inf")):
+    number = _finite_number(value)
+    if number is None or number < 0.0:
         return 0
-    if number < 0.0:
+    scaled = number * 2.0
+    if not math.isfinite(scaled):
         return 0
-    return int(round(number * 2.0)) % Q9
+    return int(round(scaled)) % Q9
 
 
 def encode_q9_lattice(sectors):
@@ -140,10 +153,24 @@ def is_q9_codeword(grid):
     return all(value == 0 for value in row_sums) and all(value == 0 for value in column_sums)
 
 
+def _record_bytes(payload):
+    if any(not isinstance(key, str) for key in payload):
+        raise ValueError("record keys must be strings")
+    return json.dumps(
+        payload,
+        sort_keys=True,
+        separators=(",", ":"),
+        ensure_ascii=False,
+        allow_nan=False,
+    ).encode("utf-8")
+
+
 def seal_record(record):
+    if not isinstance(record, Mapping):
+        raise TypeError("record must be a mapping")
     payload = dict(record)
     payload.pop("seal", None)
-    encoded = json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    encoded = _record_bytes(payload)
     sealed = dict(payload)
     sealed["seal"] = hashlib.sha256(encoded).hexdigest()
     return sealed
@@ -152,9 +179,15 @@ def seal_record(record):
 def verify_record(record):
     if not isinstance(record, Mapping) or "seal" not in record:
         return False
-    payload = {key: value for key, value in record.items() if key != "seal"}
-    encoded = json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")
-    return hashlib.sha256(encoded).hexdigest() == record["seal"]
+    try:
+        seal = record["seal"]
+        if not isinstance(seal, str) or len(seal) != 64:
+            return False
+        payload = {key: value for key, value in record.items() if key != "seal"}
+        encoded = _record_bytes(payload)
+    except (TypeError, ValueError, OverflowError, RecursionError):
+        return False
+    return hashlib.sha256(encoded).hexdigest() == seal
 
 
 class SolAILattice:
@@ -167,10 +200,23 @@ class SolAILattice:
         spike_ratio=1.80,
         prior_threshold=0.05,
     ):
-        limits = (trip_limit, reset_limit, required_calm_ticks,
-                  spike_step, spike_ratio, prior_threshold)
-        if any(isinstance(value, bool) or not isinstance(value, (int, float)) for value in limits):
+        float_limits = (
+            trip_limit,
+            reset_limit,
+            spike_step,
+            spike_ratio,
+            prior_threshold,
+        )
+        if any(_finite_number(value) is None for value in float_limits):
             raise ValueError("invalid lattice configuration")
+        if (
+            not isinstance(required_calm_ticks, int)
+            or isinstance(required_calm_ticks, bool)
+        ):
+            raise ValueError("required_calm_ticks must be an integer")
+        trip_limit, reset_limit, spike_step, spike_ratio, prior_threshold = (
+            float(value) for value in float_limits
+        )
         if trip_limit < reset_limit or reset_limit <= 0.0:
             raise ValueError("invalid hysteresis limits")
         if not 2 <= required_calm_ticks <= 100:
@@ -248,6 +294,18 @@ class SolAILattice:
     ):
         if not verify_record(record):
             return "HOLD_TAMPER"
+        gate_flags = (
+            operator_chip_present,
+            operator_approved,
+            law0_harm,
+            law1_harm,
+            all_stop,
+            signature_valid,
+            replay,
+            expired,
+        )
+        if any(not isinstance(value, bool) for value in gate_flags):
+            return "HOLD_INVALID_GATE_INPUT"
         if all_stop:
             return "DENIED_ALL_STOP"
         if law0_harm:

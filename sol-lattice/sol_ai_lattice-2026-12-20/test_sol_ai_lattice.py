@@ -11,7 +11,9 @@ from sol_ai_lattice import (
     is_q9_codeword,
     lattice_vector,
     normalize_weights,
+    q9_index,
     q9_syndrome,
+    seal_record,
     validate_frame,
     validate_ratio,
     verify_record,
@@ -55,7 +57,17 @@ def main():
     check(composite > 1.0, "stress raises composite")
     check("electric_to_water" in deltas, "cascade delta recorded")
 
-    for bad in (None, [], "bad", -1.0, 100001.0, True, float("nan"), float("inf")):
+    for bad in (
+        None,
+        [],
+        "bad",
+        -1.0,
+        100001.0,
+        True,
+        float("nan"),
+        float("inf"),
+        10**1000,
+    ):
         values, fault = validate_frame({"electric": bad})
         check(values["electric"] == 1.0, "bad ratio neutralized")
         check(fault, "bad ratio flagged")
@@ -79,6 +91,16 @@ def main():
     altered = copy.deepcopy(first)
     altered["calm_ticks"] = 99
     check(not verify_record(altered), "altered record rejected")
+    malformed = dict(first, invalid=object())
+    check(not verify_record(malformed), "unserializable record rejected")
+    check(
+        not verify_record({"value": float("nan"), "seal": "0" * 64}),
+        "non-finite record rejected",
+    )
+    expect_error(
+        lambda: seal_record({"value": float("nan")}),
+        "non-finite record cannot be sealed",
+    )
 
     for _ in range(3):
         calm = timer.tick(clean)
@@ -107,14 +129,47 @@ def main():
     check(timer.proposal_gate(held, 7, expired=True) == "HOLD_EXPIRED", "expired hold")
     check(timer.proposal_gate(held, 7, signature_valid=False) == "HOLD_UNSIGNED", "unsigned hold")
     check(timer.proposal_gate(altered, 7) == "HOLD_TAMPER", "tamper hold")
+    for flag in (
+        "operator_chip_present",
+        "operator_approved",
+        "law0_harm",
+        "law1_harm",
+        "all_stop",
+        "signature_valid",
+        "replay",
+        "expired",
+    ):
+        check(
+            timer.proposal_gate(held, 7, **{flag: "false"})
+            == "HOLD_INVALID_GATE_INPUT",
+            "non-boolean gate flag rejected: " + flag,
+        )
 
     bad_ratio, bad_flag = validate_ratio(False)
     check(bad_ratio == 1.0 and bad_flag, "boolean ratio invalid")
     check(normalize_weights((1,) * 15)[0] == 1.0 / 15.0, "weights normalize")
     expect_error(lambda: normalize_weights((1,) * 14), "short weights rejected")
+    for bad_weight in (float("nan"), float("inf"), 10**1000):
+        expect_error(
+            lambda bad_weight=bad_weight: normalize_weights(
+                (1,) * 14 + (bad_weight,)
+            ),
+            "non-finite weight rejected",
+        )
     expect_error(lambda: SolAILattice(trip_limit=1.1, reset_limit=1.2), "bad hysteresis rejected")
     expect_error(lambda: SolAILattice(required_calm_ticks=1), "calm ticks rejected")
+    expect_error(
+        lambda: SolAILattice(required_calm_ticks=2.5),
+        "fractional calm ticks rejected",
+    )
     expect_error(lambda: SolAILattice(spike_ratio=1.0), "spike ratio rejected")
+    for name in ("trip_limit", "reset_limit", "spike_step", "spike_ratio", "prior_threshold"):
+        expect_error(
+            lambda name=name: SolAILattice(**{name: float("nan")}),
+            "non-finite " + name + " rejected",
+        )
+    check(q9_index(float("nan")) == 0, "Q9 index neutralizes NaN")
+    check(q9_index(10**1000) == 0, "Q9 index neutralizes oversized integer")
     expect_error(lambda: encode_q9_lattice([]), "non-mapping lattice rejected")
     expect_error(lambda: encode_q9_lattice({}), "incomplete lattice rejected")
 
