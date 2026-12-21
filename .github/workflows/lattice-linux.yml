@@ -1,0 +1,68 @@
+name: Lattice Linux checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lattice-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Linux build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes build-essential libssl-dev iverilog verilator yosys nextpnr-ecp5
+
+      - name: Install Python test runner
+        run: python -m pip install pytest
+
+      - name: Run aggregate C, Python, and RTL simulations
+        run: bash sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/run_all_tests.sh
+
+      - name: Run Rank 5 with ASan and UBSan
+        run: make -C sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/advanced_coding_2026_12_18/rank5_stm32 clean test
+
+      - name: Run gateway board tests with ASan and UBSan
+        run: bash sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/gateway_board_fixes_2026-12-19/run_tests.sh
+
+      - name: Run C crypto tests
+        run: make -C sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/advanced_coding_2026_12_18/c_crypto clean test
+
+      - name: Run Flash-Fix pin and safety-gate tests
+        working-directory: sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/flash-fix-2026-12-19
+        run: python -m unittest -v test_flash_fix
+
+      - name: Run Omega tests and fully constrained FPGA dry run
+        working-directory: sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/omega_bundle_runner_2026-12-19
+        run: |
+          python -m unittest -v test_omega_bundle_runner
+          python omega_bundle_runner.py --out-dir "$RUNNER_TEMP/omega-bundle"
+
+      - name: Run Event Horizon Gate 07 and 08 regressions
+        run: |
+          python -m pytest -q \
+            sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/audits/gate07-research-2026-12-20/test_eh_gate07.py \
+            sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/audits/gate07-phase2-thermal-sources-2026-12-20/test_eh_gate07_phase2.py \
+            sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/audits/gate07-phase3-blackness-2026-12-20/test_gate07_blackness.py \
+            sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/audits/gate07-phase4-r0-fixes-2026-12-20/test_gate07_r0_fixes.py \
+            sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/audits/gate07-phase5-nbtin-cfrp-2026-12-20/test_gate07_nbtin_cfrp.py \
+            sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/audits/gate08-prefab-2026-12-20/test_eh_gate08.py
+
+      - name: Verify Event Horizon download package matches tracked sources
+        working-directory: sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-download-parts
+        run: python -m unittest -v test_build_parts test_load_parts
+
+      - name: Verify Omega pin assignments
+        run: |
+          python sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/flash-fix-2026-12-19/verify_lpf_pins.py \
+            sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/omega_bundle_runner_2026-12-19/constraints/ulx3s_v20.lpf

@@ -1,46 +1,19 @@
 # Brian-Durgin
 
-Plane Omega Prime (whole system): Sol Lattice / The Plane, Quantum Nine Prime chip, Plane Base Omega OS, Galactus Eight Laws branch. Plus Event Horizon engine/ship and Bitcoin information.
+The main Sol AI Lattice repository and subsystem documentation are under
+[`sol-lattice/sol_ai_lattice-2026-12-20/`](sol-lattice/sol_ai_lattice-2026-12-20/README.md).
 
-Design by Brian Joseph Durgin. Code by Moradib, built with help from @grok.
+- [`bitcoin/`](bitcoin/README.md) contains the research brief and points to the
+  supported Bitcoin code in the Sol AI Lattice subsystem.
+- [`lattice/`](lattice/README.md) contains root-level compatibility test
+  entrypoints for two dated lattice packages.
 
-Honest status: software, formulas, design and simulation are done/tested where stated. Fabrication, hardware-born keys, real nodes, deployment, certification and audit are next, not done. Quantum Nine Prime is simulation-tested only; no physical qubit/chip yet. SOC 2 not compliant, not audited, not certified. Hardware and fab items remain pending.
+The repository describes paper and simulation work as such; it does not claim
+that hardware has been flashed, fabricated, or deployed.
 
-## Directory map
+## Sharing
 
-Each system is split the same way: cheat sheets in `cheat-sheets/`, code in `code/`. Quantum Nine (`q9/`) stays separate from Event Horizon (`event-horizon/`).
-
-- `plane-omega-prime/cheat-sheets/` — Plane Omega Prime papers, the 2026-12-19 whole-system overview, and the 8K video narration script.
-- `plane-omega-prime/code/` — whole-system integration harness and tests. `verified-fixes-2026-12-19/` holds the verified Plane Base Omega C fixes from the negative-test and advanced-fix passes. Baseline files are unchanged.
-- `lattice/cheat-sheets/` — Sol Lattice cheat sheets, plus the 2026-12-19 deep paper layer (specs, plans, assurance).
-- `lattice/code/` — Sol Lattice Clean Omega code: Python, C, Verilog, shell, tests, and the Sol Lattice master. `verified-fixes-2026-12-19/` holds the verified negative-test and advanced/driver fixes. `deep-paper-layer-2026-12-19/` holds the assurance validator and tests.
-- `lattice/hardware/galactus-255-adapter-rev2-routed-2026-12-19/` — Galactus-255 Adapter Card Rev 2 routed PCB and fab package: 4-layer 150×112 mm board, 212/212 nets connected, 0 DRC errors, 0 unconnected items. Gerbers, BOM, CPL, and renders included. Pre-fab bench checks still pending before board ordering.
-- `q9/cheat-sheets/` — Quantum Nine Prime cheat sheets and master formulas.
-- `q9/code/` — Quantum Nine Prime simulation code, tests, and RTL bridge (`rtl/`, `tb/`). Simulation/advisory only, no physical chip yet.
-- `event-horizon/cheat-sheets/` — Event Horizon engine/ship cheat sheets, papers, the complete Event Horizon file, and the 2026-12-19 advanced runover test and fixes report.
-- `event-horizon/code/` — Event Horizon simulation code and tests. `verified-fixes-2026-12-19/` holds the verified `build.py` negative-test fix plus the 18 advanced-runover fixed files, `run_advanced_test.py`, and before/after JSON logs. `verified-fixes-2026-12-19/q9-cleanup-2026-12-20/` holds the cleaned startup/shutdown files with legacy `q9_*` helpers stripped. Paper/simulation only. Quantum Nine stays in `q9/`.
-- `bitcoin/cheat-sheets/` — Bitcoin project brief.
-- `bitcoin/code/` — Bitcoin lattice / Q9 simulation code and tests. Simulation only, no funds, no Mainnet.
-- `reports/2026-12-19/` — verified 2026-12-19 test and fix reports:
-  - `negative-test-fixes/` — failure-to-fix mapping and re-test log (314/314 held up).
-  - `driver-hostile-test/` — driver vs Google Drive hostile test report and results.
-  - `advanced-system-test/` — advanced non-engine system test report and results.
-  - `advanced-fixes/` — Omega-clean advanced-test and driver fix mapping and re-test log.
-  - `drive-cleanup/` — Google Drive cleanup execution log.
-
-## 2026-12-19 verified deliverables
-
-- Negative tests: 314/314 held up after fixes. Verified copies live under `lattice/code/verified-fixes-2026-12-19/negative-test/`, `plane-omega-prime/code/verified-fixes-2026-12-19/negative-test/`, and `event-horizon/code/verified-fixes-2026-12-19/`.
-- Driver hostile test: local driver copies matched Google Drive clean copies; the Drive "Tight" Galactus driver copy does not import.
-- Advanced non-engine system test: five areas covered (Quantum 9, Omega C-Base, Zero Barrier AI, Sol Lattice/chip/drivers, boards/FPGA/PCB). Event Horizon engine was excluded from that advanced run.
-- Advanced and driver fixes: Omega-clean copies re-tested to pass. Hardware-only items remain pending: production Sol 0 FPGA anchor key, and Adapter Card Rev 2 pre-fab bench checks before board ordering.
-- Galactus-255 Adapter Card Rev 2 routed PCB and fab package: `lattice/hardware/galactus-255-adapter-rev2-routed-2026-12-19/`. 4-layer 150×112 mm board, 212/212 nets connected, 0 DRC errors, 0 unconnected items. Gerbers, BOM, CPL, DRC JSON, and top/bottom renders included. Pre-fab bench checks still pending before board ordering.
-- Whole-system overview and 8K narration script: `plane-omega-prime/cheat-sheets/`.
-- Google Drive cleanup log: `reports/2026-12-19/drive-cleanup/`.
-- Event Horizon advanced runover test and fixes: **73/73 PASS**, 0 regressions, 18 fixed files. Report: `event-horizon/cheat-sheets/EVENT_HORIZON_ADVANCED_TEST_AND_FIXES_2026-12-19.md`. Code, runner, and before/after logs: `event-horizon/code/verified-fixes-2026-12-19/`. Event Horizon stays separate from Quantum Nine.
-- Event Horizon Quantum 9 helper cleanup (2026-12-20): legacy `q9_*` helpers stripped from `startup_shutdown_sim.py` / `.c` (0 Q9 references, 39/39 unit tests + 73/73 advanced suite PASS). Package: `event-horizon/code/verified-fixes-2026-12-19/q9-cleanup-2026-12-20/`. Baseline files unchanged.
-- Closed space-facing rulings from Brian's Dec 19 Muse packages: 10% waste-heat radiator capacity (51,060 m² two-sided radiating area), 20 crystals / 40 bays at 54.033 GW, GATE_05 locked at 1.489× (above 1.39× floor). Only GATE_07 (negative-energy source) and GATE_08 (6 TBD BOM masses & fab sign-off) remain open.
-
-Omega-clean code files keep 0 comments, 0 docstrings, and 0 `$` characters.
-
-Keys are born only on Brian's hardware and stay `USER_SUPPLY`. No private keys are in this repository.
+This repository is public. [`SHAREABLE_FILES.md`](SHAREABLE_FILES.md) links to
+every tracked file on the current branch. The
+[Event Horizon download package](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-download-parts/downloads/README.md)
+provides six verified ZIP bundles and a manifest.

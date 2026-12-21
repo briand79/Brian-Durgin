@@ -1,0 +1,139 @@
+import pathlib
+import subprocess
+import tempfile
+import unittest
+import zipfile
+
+import build_parts
+
+
+class DownloadPartsTests(unittest.TestCase):
+    def test_partition_keeps_groups_and_caps_source_bytes(self):
+        sizes = {
+            "audits/gate07/a.md": 4,
+            "audits/gate07/b.md": 4,
+            "code/full_cad/part_a/a.svg": 6,
+            "code/full_cad/part_a/b.svg": 3,
+            "code/physics/result.json": 5,
+        }
+        parts = build_parts.partition_files(sizes, max_part_bytes=10)
+        flattened = [path for part in parts for path in part]
+        self.assertEqual(sorted(flattened), sorted(sizes))
+        self.assertEqual(len(flattened), len(set(flattened)))
+        for part in parts:
+            self.assertLessEqual(sum(sizes[path] for path in part), 10)
+        self.assertTrue(
+            any(
+                set(part) == {"audits/gate07/a.md", "audits/gate07/b.md"}
+                for part in parts
+            )
+        )
+
+    def test_zip_parts_preserve_paths_and_contents(self):
+        file_entries = {
+            "audits/gate07/a.md": {"data": b"alpha", "mode": 0o100644},
+            "code/run_tests.sh": {"data": b"#!/bin/sh\nexit 0\n", "mode": 0o100755},
+            "code/sub/result.json": {"data": b'{"ok":true}\n', "mode": 0o100644},
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            output = pathlib.Path(tmp) / "downloads"
+            summaries = build_parts.create_archives(
+                file_entries, output, max_part_bytes=20
+            )
+            seen = {}
+            for summary in summaries:
+                archive_path = output / summary["name"]
+                with zipfile.ZipFile(archive_path) as archive:
+                    for name in archive.namelist():
+                        self.assertTrue(name.startswith("event-horizon/"))
+                        source_path = name.removeprefix("event-horizon/")
+                        seen[source_path] = archive.read(name)
+            self.assertEqual(
+                seen,
+                {path: entry["data"] for path, entry in file_entries.items()},
+            )
+
+    def test_rejects_a_single_file_over_the_limit(self):
+        with self.assertRaisesRegex(ValueError, "exceeds the part-size limit"):
+            build_parts.partition_files({"one/file.bin": 11}, max_part_bytes=10)
+
+    def test_generated_parts_reconstruct_all_tracked_files(self):
+        script_dir = pathlib.Path(__file__).resolve().parent
+        repo_root = pathlib.Path(
+            subprocess.check_output(
+                ["git", "-C", str(script_dir), "rev-parse", "--show-toplevel"],
+                text=True,
+            ).strip()
+        )
+        entries = build_parts._tracked_files(repo_root)
+        downloads = script_dir / "downloads"
+        build_parts.verify_archives(entries, downloads)
+
+        with (downloads / "MANIFEST.csv").open(
+            "r", encoding="utf-8", newline=""
+        ) as stream:
+            rows = list(build_parts.csv.DictReader(stream))
+        self.assertEqual(len(rows), len(entries))
+        self.assertEqual({row["source_path"] for row in rows}, set(entries))
+        for row in rows:
+            content = entries[row["source_path"]]["data"]
+            self.assertEqual(int(row["bytes"]), len(content))
+            self.assertEqual(
+                row["sha256"],
+                build_parts.hashlib.sha256(content).hexdigest(),
+            )
+            self.assertTrue((downloads / row["part"]).is_file())
+        manifest_by_part = {}
+        for row in rows:
+            manifest_by_part.setdefault(row["part"], set()).add(row["source_path"])
+        for part, source_paths in manifest_by_part.items():
+            with zipfile.ZipFile(downloads / part) as archive:
+                archived_paths = {
+                    pathlib.PurePosixPath(name)
+                    .relative_to(build_parts.ARCHIVE_ROOT)
+                    .as_posix()
+                    for name in archive.namelist()
+                }
+            self.assertEqual(archived_paths, source_paths)
+
+        checksums = {}
+        for line in (downloads / "SHA256SUMS").read_text(
+            encoding="utf-8"
+        ).splitlines():
+            digest, name = line.split("  ", 1)
+            checksums[name] = digest
+        expected_checksums = {
+            path.name for path in downloads.glob("event-horizon-part-*.zip")
+        } | {"MANIFEST.csv", "README.md"}
+        self.assertEqual(set(checksums), expected_checksums)
+        for name, digest in checksums.items():
+            self.assertEqual(digest, build_parts._sha256(downloads / name))
+
+    def test_csv_archive_uses_exact_git_blob_bytes(self):
+        script_dir = pathlib.Path(__file__).resolve().parent
+        repo_root = pathlib.Path(
+            subprocess.check_output(
+                ["git", "-C", str(script_dir), "rev-parse", "--show-toplevel"],
+                text=True,
+            ).strip()
+        )
+        repo_path = (
+            build_parts.SOURCE_PREFIX
+            / "audits/gate07-phase3-blackness-2026-12-20/gate07_blackness_summary.csv"
+        ).as_posix()
+        index_record = subprocess.check_output(
+            ["git", "-C", str(repo_root), "ls-files", "--stage", "--", repo_path]
+        ).split(b"\0", 1)[0]
+        object_id = index_record.split(b"\t", 1)[0].split()[1]
+        expected = subprocess.check_output(
+            ["git", "-C", str(repo_root), "cat-file", "blob", object_id]
+        )
+        entries = build_parts._tracked_files(repo_root)
+        relative = pathlib.PurePosixPath(repo_path).relative_to(
+            build_parts.SOURCE_PREFIX
+        ).as_posix()
+        self.assertEqual(entries[relative]["data"], expected)
+
+
+if __name__ == "__main__":
+    unittest.main()
