@@ -1,0 +1,60 @@
+{
+ "F1_FACET_PLATE_LAMINATE": {
+  "carbon": 1585.3635032519287
+ },
+ "F2_EDGE_SEAL": {
+  "silicone": 12.4895232
+ },
+ "F3_ADJUSTER_EDGE": {
+  "steel": 17.45685597730128,
+  "alu": 8.531565176988003,
+  "standoff_mm": 714.6943663947604
+ },
+ "F3_ADJUSTER_CORNER": {
+  "steel": 23.584512015332546,
+  "alu": 9.596497382371014,
+  "standoff_mm": 1189.174992761491
+ },
+ "F5_FASTENER_STACK_M20": {
+  "steel": 0.298175913365655
+ },
+ "F6_SEAM_CLAMP_BAR": {
+  "alu": 3.3813880105997964,
+  "steel": 0.45421019617165354
+ },
+ "F7_CORNER_SPLICE_PLATE": {
+  "alu": 7.06834960128693,
+  "steel": 2.306490499467064
+ },
+ "PER_FACET_TOTAL_KG": {
+  "carbon": 1585.3635032519287,
+  "silicone": 12.4895232,
+  "steel": 177.0251155377768,
+  "alu": 127.83675272738215,
+  "TOTAL": 1902.7148947170876
+ },
+ "FLEET_X20_KG": {
+  "carbon": 31707.270065038574,
+  "silicone": 249.79046400000001,
+  "steel": 3540.502310755536,
+  "alu": 2556.735054547643,
+  "TOTAL": 38054.297894341755
+ },
+ "ROLLUP": {
+  "plate_fleet_t": 31.707270065038575,
+  "plate_record_t": 32.0,
+  "plate_delta_t": -0.2927299349614252,
+  "mount_unit_edge_kg": 25.988421154289284,
+  "mount_unit_corner_kg": 33.18100939770356,
+  "mount_fleet_t": 4.733554444159427,
+  "mount_fleet_parametric_range_t": [
+   0.8,
+   8.0
+  ],
+  "system_fleet_t": 38.05429789434176,
+  "system_record_range_t": [
+   32.8,
+   40.0
+  ]
+ }
+}

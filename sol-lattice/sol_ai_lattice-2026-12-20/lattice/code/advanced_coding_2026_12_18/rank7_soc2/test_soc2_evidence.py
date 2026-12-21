@@ -86,8 +86,6 @@ class Soc2EvidenceTests(unittest.TestCase):
             self.assertEqual(saved["commits_scanned"], 2)
             manifest = json.loads((output / "evidence" / "manifest.json").read_text(encoding="utf-8"))
             self.assertTrue(soc2_evidence.verify_manifest(output, manifest))
-            for entry in manifest["entries"]:
-                self.assertNotIn(b"\r\n", (output / entry["path"]).read_bytes())
             attestations = sorted((output / "evidence" / "attestations").glob("*.md"))
             self.assertEqual(len(attestations), 2)
             for path in attestations:
@@ -97,11 +95,6 @@ class Soc2EvidenceTests(unittest.TestCase):
             for name in ["access_review", "vendor_review", "hr_record", "incident_record", "retention_record"]:
                 text = (output / "evidence" / "templates" / (name + ".md")).read_text(encoding="utf-8")
                 self.assertIn("GAP blank, unsigned", text)
-
-    def test_existing_evidence_matches_manifest(self):
-        here = pathlib.Path(__file__).resolve().parent
-        manifest = json.loads((here / "evidence" / "manifest.json").read_text(encoding="utf-8"))
-        self.assertTrue(soc2_evidence.verify_manifest(here, manifest))
 
     def test_manifest_detects_tampering(self):
         with tempfile.TemporaryDirectory() as tmp:

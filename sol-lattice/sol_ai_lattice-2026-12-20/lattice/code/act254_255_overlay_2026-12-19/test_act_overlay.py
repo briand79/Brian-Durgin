@@ -11,7 +11,7 @@ def load_networking_complete():
     here = os.path.dirname(os.path.abspath(__file__))
     candidates = (
         os.path.join(here, "..", "networking_complete_2026_12_19", "networking_complete.py"),
-        os.environ.get("SOL_LATTICE_NETWORKING_COMPLETE", ""),
+        os.path.join(os.path.expanduser("~"), "workspace", "Brian-Durgin", "lattice", "code", "networking_complete_2026_12_19", "networking_complete.py"),
     )
     for path in candidates:
         if os.path.exists(path):

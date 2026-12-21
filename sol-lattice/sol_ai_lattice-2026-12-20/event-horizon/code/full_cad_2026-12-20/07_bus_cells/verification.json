@@ -1,0 +1,236 @@
+{
+ "n": 46,
+ "pass": 46,
+ "tests": [
+  {
+   "test": "A01 total current = P/V",
+   "pass": true,
+   "detail": "5403300 A"
+  },
+  {
+   "test": "A02 per-segment current 270.165 kA",
+   "pass": true,
+   "detail": "270165.0 A"
+  },
+  {
+   "test": "A03 dump V = I*R = 10 kV",
+   "pass": true,
+   "detail": "10001.5 V"
+  },
+  {
+   "test": "A04 dump peak power 54.03 GW",
+   "pass": true,
+   "detail": "54.033 GW"
+  },
+  {
+   "test": "A05 tau -> L window 16.86-21.36 uH",
+   "pass": true,
+   "detail": "16.86-21.36 uH"
+  },
+  {
+   "test": "A06 per-segment event reproduces record 66.35-69.63 MJ",
+   "pass": true,
+   "detail": "66.34-69.63 MJ vs record 66.35-69.63"
+  },
+  {
+   "test": "A07 total fault at 1 ms 300.27-365.89 MJ",
+   "pass": true,
+   "detail": "300.27-365.89 MJ"
+  },
+  {
+   "test": "A08 bar area 93,600 mm2",
+   "pass": true,
+   "detail": "93600 mm2"
+  },
+  {
+   "test": "A09 bar J = 2.886 A/mm2 <= 3.0 design",
+   "pass": true,
+   "detail": "2.8864"
+  },
+  {
+   "test": "A10 pair loss per segment 80.5 kW",
+   "pass": true,
+   "detail": "80.5 kW"
+  },
+  {
+   "test": "A11 fleet loss 1.61 MW = 0.00298% of ledger",
+   "pass": true,
+   "detail": "1.61 MW"
+  },
+  {
+   "test": "A12 dump plates 2,844 kg, dT 257 K at max event",
+   "pass": true,
+   "detail": "2844 kg, 257 K"
+  },
+  {
+   "test": "A13 per-bottle share 45.03 kA",
+   "pass": true,
+   "detail": "45027.5 A"
+  },
+  {
+   "test": "G BUS1_SEGMENT_BAR_STACK STEP re-opens, bbox verified",
+   "pass": true,
+   "detail": "[3000.0, 323.2, 439.0] mm, 72 solids"
+  },
+  {
+   "test": "F BUS1_SEGMENT_BAR_STACK STEP+STL exist non-empty",
+   "pass": true,
+   "detail": "1035008 / 931284 B"
+  },
+  {
+   "test": "G BUS2_JOINT_SPLICE_KIT STEP re-opens, bbox verified",
+   "pass": true,
+   "detail": "[1040.0, 284.0, 452.2] mm, 76 solids"
+  },
+  {
+   "test": "F BUS2_JOINT_SPLICE_KIT STEP+STL exist non-empty",
+   "pass": true,
+   "detail": "1097353 / 933684 B"
+  },
+  {
+   "test": "G BUS3_STANDOFF_INSULATOR STEP re-opens, bbox verified",
+   "pass": true,
+   "detail": "[323.2, 360.0, 285.0] mm, 23 solids"
+  },
+  {
+   "test": "F BUS3_STANDOFF_INSULATOR STEP+STL exist non-empty",
+   "pass": true,
+   "detail": "344199 / 4453684 B"
+  },
+  {
+   "test": "G BUS4_TERMINAL_LUG STEP re-opens, bbox verified",
+   "pass": true,
+   "detail": "[560.0, 280.0, 474.2] mm, 42 solids"
+  },
+  {
+   "test": "F BUS4_TERMINAL_LUG STEP+STL exist non-empty",
+   "pass": true,
+   "detail": "595614 / 718884 B"
+  },
+  {
+   "test": "G BUS5_DUMP_RESISTOR STEP re-opens, bbox verified",
+   "pass": true,
+   "detail": "[1550.0, 1700.0, 1280.0] mm, 158 solids"
+  },
+  {
+   "test": "F BUS5_DUMP_RESISTOR STEP+STL exist non-empty",
+   "pass": true,
+   "detail": "2357318 / 3330884 B"
+  },
+  {
+   "test": "G BUS6_CELL_ENCLOSURE STEP re-opens, bbox verified",
+   "pass": true,
+   "detail": "[3728.1, 1420.0, 937.0] mm, 148 solids"
+  },
+  {
+   "test": "F BUS6_CELL_ENCLOSURE STEP+STL exist non-empty",
+   "pass": true,
+   "detail": "2127381 / 5238084 B"
+  },
+  {
+   "test": "G BUS7_BREAKER_INTERFACE STEP re-opens, bbox verified",
+   "pass": true,
+   "detail": "[1680.0, 560.0, 790.0] mm, 49 solids"
+  },
+  {
+   "test": "F BUS7_BREAKER_INTERFACE STEP+STL exist non-empty",
+   "pass": true,
+   "detail": "452908 / 28912684 B"
+  },
+  {
+   "test": "G BUS8_CONTROL_UNIT STEP re-opens, bbox verified",
+   "pass": true,
+   "detail": "[600.0, 227.0, 400.0] mm, 12 solids"
+  },
+  {
+   "test": "F BUS8_CONTROL_UNIT STEP+STL exist non-empty",
+   "pass": true,
+   "detail": "190426 / 56684 B"
+  },
+  {
+   "test": "G ASM_ONE_SEGMENT STEP re-opens, bbox verified",
+   "pass": true,
+   "detail": "[4940.0, 1597.0, 937.0] mm, 977 solids"
+  },
+  {
+   "test": "F ASM_ONE_SEGMENT STEP+STL exist non-empty",
+   "pass": true,
+   "detail": "14611914 / 78288484 B"
+  },
+  {
+   "test": "G ASM_20_SEGMENT_ROLLUP STEP re-opens, bbox verified",
+   "pass": true,
+   "detail": "[95775.0, 1737.0, 1280.0] mm, 3498 solids"
+  },
+  {
+   "test": "F ASM_20_SEGMENT_ROLLUP STEP+STL exist non-empty",
+   "pass": true,
+   "detail": "61243051 / 23000084 B"
+  },
+  {
+   "test": "G BUS1_SEGMENT_BAR_STACK bbox within 60 mm of design",
+   "pass": true,
+   "detail": "[3000.0, 323.2, 439.0]"
+  },
+  {
+   "test": "G BUS3_STANDOFF_INSULATOR bbox within 60 mm of design",
+   "pass": true,
+   "detail": "[323.2, 360.0, 285.0]"
+  },
+  {
+   "test": "G BUS4_TERMINAL_LUG bbox within 60 mm of design",
+   "pass": true,
+   "detail": "[560.0, 280.0, 474.2]"
+  },
+  {
+   "test": "G BUS6_CELL_ENCLOSURE bbox within 60 mm of design",
+   "pass": true,
+   "detail": "[3728.1, 1420.0, 937.0]"
+  },
+  {
+   "test": "G BUS8_CONTROL_UNIT bbox within 60 mm of design",
+   "pass": true,
+   "detail": "[600.0, 227.0, 400.0]"
+  },
+  {
+   "test": "G ASM contains cell (x>=3400) and breaker (x>=4600 overall)",
+   "pass": true,
+   "detail": "[4940.0, 1597.0, 937.0]"
+  },
+  {
+   "test": "G roll-up spans 20 segments (x > 87,000)",
+   "pass": true,
+   "detail": "[95775.0, 1737.0, 1280.0]"
+  },
+  {
+   "test": "G roll-up solids > 1500",
+   "pass": true,
+   "detail": "3498"
+  },
+  {
+   "test": "M fleet total consistent (20x segment + dump)",
+   "pass": true,
+   "detail": "177482.0 kg"
+  },
+  {
+   "test": "F SVG count = 9",
+   "pass": true,
+   "detail": "9"
+  },
+  {
+   "test": "F PDF count = 9",
+   "pass": true,
+   "detail": "9"
+  },
+  {
+   "test": "F DXF count = 9",
+   "pass": true,
+   "detail": "9"
+  },
+  {
+   "test": "F renders count = 10",
+   "pass": true,
+   "detail": "10"
+  }
+ ]
+}

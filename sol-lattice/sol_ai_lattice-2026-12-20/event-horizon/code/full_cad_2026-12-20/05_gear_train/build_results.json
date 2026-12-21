@@ -1,0 +1,447 @@
+{
+ "parts": {
+  "S1_PINION_20T": {
+   "volume_mm3": 1269831.4,
+   "mass_kg": 9.97,
+   "bbox_mm": [
+    219.9,
+    219.9,
+    50.0
+   ],
+   "material": "steel"
+  },
+  "S1_WHEEL_100T": {
+   "volume_mm3": 37404827.6,
+   "mass_kg": 293.63,
+   "bbox_mm": [
+    1020.0,
+    1020.0,
+    75.0
+   ],
+   "material": "steel"
+  },
+  "S2_PINION_20T": {
+   "volume_mm3": 1136859.5,
+   "mass_kg": 8.92,
+   "bbox_mm": [
+    219.9,
+    219.9,
+    60.0
+   ],
+   "material": "steel"
+  },
+  "S2_WHEEL_100T": {
+   "volume_mm3": 43615134.7,
+   "mass_kg": 342.38,
+   "bbox_mm": [
+    1020.0,
+    1020.0,
+    85.1
+   ],
+   "material": "steel"
+  },
+  "S3_PINION_25T": {
+   "volume_mm3": 1114578.2,
+   "mass_kg": 8.75,
+   "bbox_mm": [
+    269.3,
+    269.8,
+    70.1
+   ],
+   "material": "steel"
+  },
+  "S3_WHEEL_100T": {
+   "volume_mm3": 48151893.5,
+   "mass_kg": 377.99,
+   "bbox_mm": [
+    1020.0,
+    1020.0,
+    95.1
+   ],
+   "material": "steel"
+  },
+  "P_X_PINION_FINAL_STAGE_REF": {
+   "volume_mm3": 605261594.6,
+   "mass_kg": 4751.3,
+   "bbox_mm": [
+    1530.1,
+    1530.1,
+    460.1
+   ],
+   "material": "steel"
+  },
+  "P_Y_PINION_FINAL_STAGE_REF": {
+   "volume_mm3": 432863640.1,
+   "mass_kg": 3397.98,
+   "bbox_mm": [
+    1321.6,
+    1321.6,
+    460.1
+   ],
+   "material": "steel"
+  },
+  "P_BRASS_PINION_FINAL_STAGE_REF": {
+   "volume_mm3": 288395975.8,
+   "mass_kg": 2263.91,
+   "bbox_mm": [
+    1096.2,
+    1096.2,
+    460.1
+   ],
+   "material": "steel"
+  },
+  "SHAFT_0_note": {
+   "main_dia": 80.0,
+   "z_range": [
+    -260.0,
+    400.0
+   ]
+  },
+  "SHAFT_0": {
+   "volume_mm3": 3124079.2,
+   "mass_kg": 24.52,
+   "bbox_mm": [
+    104.0,
+    104.0,
+    660.0
+   ],
+   "material": "steel"
+  },
+  "SHAFT_1_note": {
+   "main_dia": 120.0,
+   "z_range": [
+    -140.0,
+    400.0
+   ]
+  },
+  "SHAFT_1": {
+   "volume_mm3": 6000657.0,
+   "mass_kg": 47.11,
+   "bbox_mm": [
+    144.0,
+    144.0,
+    540.0
+   ],
+   "material": "steel"
+  },
+  "SHAFT_2_note": {
+   "main_dia": 200.0,
+   "z_range": [
+    -140.0,
+    400.0
+   ]
+  },
+  "SHAFT_2": {
+   "volume_mm3": 16774537.4,
+   "mass_kg": 131.68,
+   "bbox_mm": [
+    224.1,
+    224.0,
+    540.1
+   ],
+   "material": "steel"
+  },
+  "SHAFT_3_note": {
+   "main_dia": 300.0,
+   "z_range": [
+    -140.0,
+    1780.0
+   ]
+  },
+  "SHAFT_3": {
+   "volume_mm3": 122848104.9,
+   "mass_kg": 964.36,
+   "bbox_mm": [
+    324.1,
+    324.0,
+    1920.1
+   ],
+   "material": "steel"
+  },
+  "BEARING_FOR_SHAFT_D80": {
+   "volume_mm3": 238350.0,
+   "mass_kg": 1.87,
+   "bbox_mm": [
+    140.0,
+    140.0,
+    33.0
+   ],
+   "material": "steel"
+  },
+  "BEARING_FOR_SHAFT_D120": {
+   "volume_mm3": 666091.2,
+   "mass_kg": 5.23,
+   "bbox_mm": [
+    215.1,
+    215.0,
+    40.1
+   ],
+   "material": "steel"
+  },
+  "BEARING_FOR_SHAFT_D200": {
+   "volume_mm3": 2166617.3,
+   "mass_kg": 17.01,
+   "bbox_mm": [
+    340.1,
+    340.0,
+    55.1
+   ],
+   "material": "steel"
+  },
+  "BEARING_FOR_SHAFT_D300": {
+   "volume_mm3": 5143783.2,
+   "mass_kg": 40.38,
+   "bbox_mm": [
+    480.1,
+    480.0,
+    70.2
+   ],
+   "material": "steel"
+  },
+  "HOUSING_CASE_SECTIONED": {
+   "volume_mm3": 191929667.5,
+   "mass_kg": 1381.89,
+   "bbox_mm": [
+    1880.0,
+    1880.0,
+    500.1
+   ],
+   "material": "cast_iron"
+  },
+  "HOUSING_CASE_FULL": {
+   "volume_mm3": 235445522.4,
+   "mass_kg": 1695.21,
+   "bbox_mm": [
+    1880.0,
+    1880.0,
+    500.1
+   ],
+   "material": "cast_iron"
+  },
+  "HOUSING_COVER_SECTIONED": {
+   "volume_mm3": 82804402.5,
+   "mass_kg": 596.19,
+   "bbox_mm": [
+    1880.0,
+    1880.0,
+    62.2
+   ],
+   "material": "cast_iron"
+  },
+  "END_CAP_SHAFT1_FRONT": {
+   "volume_mm3": 1040416.9,
+   "mass_kg": 7.49,
+   "bbox_mm": [
+    285.1,
+    285.0,
+    22.1
+   ],
+   "material": "cast_iron"
+  },
+  "LIP_SEAL_INPUT_D80": {
+   "volume_mm3": 219945.0,
+   "mass_kg": 1.73,
+   "bbox_mm": [
+    140.0,
+    140.0,
+    18.0
+   ],
+   "material": "steel"
+  },
+  "LIP_SEAL_OUTPUT_D300": {
+   "volume_mm3": 2853102.3,
+   "mass_kg": 22.4,
+   "bbox_mm": [
+    480.1,
+    480.0,
+    18.1
+   ],
+   "material": "steel"
+  },
+  "COVER_FASTENER_SET_12xM16": {
+   "volume_mm3": 331220.4,
+   "mass_kg": 2.6,
+   "bbox_mm": [
+    1800.4,
+    1800.4,
+    92.0
+   ],
+   "material": "steel"
+  }
+ },
+ "gears": {
+  "S1_PINION": {
+   "module": 10.0,
+   "teeth": 20,
+   "pitch_d": 200.0,
+   "tip_d": 220.0,
+   "root_d": 175.0,
+   "face": 50.0,
+   "bore": 80.0,
+   "keyway_w": 22.0,
+   "keyway_t2": 9.0,
+   "hub_h": 0
+  },
+  "S1_WHEEL": {
+   "module": 10.0,
+   "teeth": 100,
+   "pitch_d": 1000.0,
+   "tip_d": 1020.0,
+   "root_d": 975.0,
+   "face": 50.0,
+   "bore": 120.0,
+   "keyway_w": 32.0,
+   "keyway_t2": 11.0,
+   "hub_h": 25.0
+  },
+  "S2_PINION": {
+   "module": 10.0,
+   "teeth": 20,
+   "pitch_d": 200.0,
+   "tip_d": 220.0,
+   "root_d": 175.0,
+   "face": 60.0,
+   "bore": 120.0,
+   "keyway_w": 32.0,
+   "keyway_t2": 11.0,
+   "hub_h": 0
+  },
+  "S2_WHEEL": {
+   "module": 10.0,
+   "teeth": 100,
+   "pitch_d": 1000.0,
+   "tip_d": 1020.0,
+   "root_d": 975.0,
+   "face": 60.0,
+   "bore": 200.0,
+   "keyway_w": 50.0,
+   "keyway_t2": 19.0,
+   "hub_h": 25.0
+  },
+  "S3_PINION": {
+   "module": 10.0,
+   "teeth": 25,
+   "pitch_d": 250.0,
+   "tip_d": 270.0,
+   "root_d": 225.0,
+   "face": 70.0,
+   "bore": 200.0,
+   "keyway_w": 50.0,
+   "keyway_t2": 19.0,
+   "hub_h": 0
+  },
+  "S3_WHEEL": {
+   "module": 10.0,
+   "teeth": 100,
+   "pitch_d": 1000.0,
+   "tip_d": 1020.0,
+   "root_d": 975.0,
+   "face": 70.0,
+   "bore": 300.0,
+   "keyway_w": 70.0,
+   "keyway_t2": 18.0,
+   "hub_h": 25.0
+  },
+  "P_X": {
+   "module": 51.02,
+   "teeth": 28,
+   "pitch_d": 1428.5600000000002,
+   "tip_d": 1530.6000000000001,
+   "root_d": 1301.0100000000002,
+   "face": 400.0,
+   "bore": 300.0,
+   "keyway_w": 70.0,
+   "keyway_t2": 18.0,
+   "hub_h": 60.0,
+   "ring_teeth": 840,
+   "ratio": 30.0
+  },
+  "P_Y": {
+   "module": 50.85,
+   "teeth": 24,
+   "pitch_d": 1220.4,
+   "tip_d": 1322.1000000000001,
+   "root_d": 1093.275,
+   "face": 400.0,
+   "bore": 300.0,
+   "keyway_w": 70.0,
+   "keyway_t2": 18.0,
+   "hub_h": 60.0,
+   "ring_teeth": 720,
+   "ratio": 30.0
+  },
+  "P_BRASS": {
+   "module": 49.85,
+   "teeth": 20,
+   "pitch_d": 997.0,
+   "tip_d": 1096.7,
+   "root_d": 872.375,
+   "face": 400.0,
+   "bore": 240.0,
+   "keyway_w": 56.0,
+   "keyway_t2": 15.0,
+   "hub_h": 60.0,
+   "ring_teeth": 600,
+   "ratio": 30.0
+  }
+ },
+ "stages": [
+  {
+   "stage": "A",
+   "pinion_t": 20,
+   "wheel_t": 100,
+   "ratio": 5.0,
+   "module": 10.0,
+   "face": 50.0,
+   "centre_mm": 600.0
+  },
+  {
+   "stage": "B",
+   "pinion_t": 20,
+   "wheel_t": 100,
+   "ratio": 5.0,
+   "module": 10.0,
+   "face": 60.0,
+   "centre_mm": 600.0
+  },
+  {
+   "stage": "C",
+   "pinion_t": 25,
+   "wheel_t": 100,
+   "ratio": 4.0,
+   "module": 10.0,
+   "face": 70.0,
+   "centre_mm": 625.0
+  }
+ ],
+ "bearings": {
+  "80": {
+   "bore": 80.0,
+   "OD": 140.0,
+   "width": 33.0,
+   "balls": 9,
+   "ball_d": 21.6
+  },
+  "120": {
+   "bore": 120.0,
+   "OD": 215.0,
+   "width": 40.0,
+   "balls": 10,
+   "ball_d": 34.2
+  },
+  "200": {
+   "bore": 200.0,
+   "OD": 340.0,
+   "width": 55.0,
+   "balls": 12,
+   "ball_d": 50.4
+  },
+  "300": {
+   "bore": 300.0,
+   "OD": 480.0,
+   "width": 70.0,
+   "balls": 14,
+   "ball_d": 64.8
+  }
+ }
+}

@@ -10,6 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import a125_hold_timer as a
 
 HERE = Path(__file__).resolve().parent
+REFERENCE = Path("/workspace/negative_test_fixes_2026-12-19/fixed_files/planetary_hold_timer.py")
 DOLLAR = chr(36)
 
 
@@ -638,6 +639,27 @@ class Tamper(unittest.TestCase):
         timer = a.A125HoldTimer()
         rec = timer.tick(ratios())
         self.assertEqual(a.seal_record(rec), a.seal_record(dict(rec)))
+
+
+class ReferenceParity(unittest.TestCase):
+    def test_parity_with_recorded_a125_on_clean_inputs(self):
+        if not REFERENCE.exists():
+            self.skipTest("reference not present")
+        import importlib.util
+        import random
+        spec = importlib.util.spec_from_file_location("reference_pht", REFERENCE)
+        ref = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(ref)
+        random.seed(125)
+        for _ in range(1500):
+            frame = {k: round(random.uniform(0.0, 2.5), 3) for k in a.SECTORS}
+            prior = {k: round(random.uniform(0.0, 2.5), 3) for k in a.SECTORS} if random.random() < 0.7 else None
+            latch = random.random() < 0.5
+            count = random.randint(0, 3)
+            x = a.planetary_hold_timer(frame, prior, latch, count)
+            y = ref.planetary_hold_timer(frame, prior, latch, count)
+            for key in y:
+                self.assertEqual(x[key], y[key], key)
 
 
 class OmegaHygiene(unittest.TestCase):

@@ -1,0 +1,53 @@
+EVENT HORIZON COPPER Z RING CAD 2026-12-20 - VERIFICATION 51/51 PASS (this subsystem only)
+
+PASS Z1_CONDUCTOR_SEGMENT STEP exists
+PASS Z1_CONDUCTOR_SEGMENT STL exists
+PASS Z1_CONDUCTOR_SEGMENT STEP re-opens, bbox delta <= 10 mm | delta 5.88 mm
+PASS Z1_CONDUCTOR_SEGMENT volume > 0 and mass > 0 | 4.0952 m3, 16383.01 kg
+PASS Z2_SEGMENT_SPLICE_JOINT STEP exists
+PASS Z2_SEGMENT_SPLICE_JOINT STL exists
+PASS Z2_SEGMENT_SPLICE_JOINT STEP re-opens, bbox delta <= 10 mm | delta 0.0 mm
+PASS Z2_SEGMENT_SPLICE_JOINT volume > 0 and mass > 0 | 0.17104 m3, 1539.31 kg
+PASS Z3_TRACK_STRIP_SEGMENT STEP exists
+PASS Z3_TRACK_STRIP_SEGMENT STL exists
+PASS Z3_TRACK_STRIP_SEGMENT STEP re-opens, bbox delta <= 10 mm | delta 0.85 mm
+PASS Z3_TRACK_STRIP_SEGMENT volume > 0 and mass > 0 | 0.0006 m3, 4.71 kg
+PASS Z4_BEARING_CLIP_BALLS STEP exists
+PASS Z4_BEARING_CLIP_BALLS STL exists
+PASS Z4_BEARING_CLIP_BALLS STEP re-opens, bbox delta <= 10 mm | delta 0.32 mm
+PASS Z4_BEARING_CLIP_BALLS volume > 0 and mass > 0 | 0.00194 m3, 6.81 kg
+PASS Z5_WOBBLER_FLANGE STEP exists
+PASS Z5_WOBBLER_FLANGE STL exists
+PASS Z5_WOBBLER_FLANGE STEP re-opens, bbox delta <= 10 mm | delta 0.34 mm
+PASS Z5_WOBBLER_FLANGE volume > 0 and mass > 0 | 0.10772 m3, 845.62 kg
+PASS Z_SUBASSEMBLY_SEGMENT_STATION STEP exists
+PASS Z_SUBASSEMBLY_SEGMENT_STATION STL exists
+PASS Z_SUBASSEMBLY_SEGMENT_STATION STEP re-opens, bbox delta <= 10 mm | delta 2.94 mm
+PASS Z_SUBASSEMBLY_SEGMENT_STATION volume > 0 and mass > 0 | 4.3765 m3, 18779.46 kg
+PASS centreline radius of record R12500 (Dia 25.00 m)
+PASS ring closure: 24 segments x 15 deg pitch = 360 deg
+PASS segment span + splice gap = pitch | 14.6 + 0.4 = 15.0
+PASS layer stack radial: composite 900 + Cu 300 + Ag 40 = 1240
+PASS silver cladding is a layer, copper remains conductor (A7)
+PASS axial stack: Cu 1120 + 2x Ag caps 40 = 1200 total
+PASS Z1 has 7 solids (3 layers + 2 caps + 2 end plates) | 7
+PASS Z1 STEP axial bbox = 1200 mm | [1335.6, 3313.8, 1200.0]
+PASS Z1 mass split has copper + silver + composite | {'composite': 4494.99, 'copper': 9371.96, 'silver': 2516.06}
+PASS Z2 axial bbox = 1200 (full section) | [1368.0, 520.0, 1200.0]
+PASS Z2 tangent bbox = 520 (outer strap length) | [1368.0, 520.0, 1200.0]
+PASS Z3 strip thickness of record 12 mm (radial bbox 26 incl tabs/sagitta) | [25.8, 599.9, 80.0]
+PASS Z3 arc length 600 (tangent bbox ~601) | [25.8, 599.9, 80.0]
+PASS Z5 flange disc Dia1100 bbox | [1100.0, 1100.0, 227.5]
+PASS envelope radial: R_OUT 13040 <= R13400 | 13040.0
+PASS envelope radial: segment inner R11800 >= R11600
+PASS envelope axial: total 1200 <= 1800 band
+PASS envelope: ball innermost extent R11672 >= R11600 | R11672
+PASS envelope axial: wobbler disc top +775 <= +900 | +775
+PASS track strip fleet count = ceil(circumference at R11788 / 600) | 74066 mm -> 124
+PASS fleet total matches build_results | 431728.8 kg
+PASS drawing DRAWING_Z1_CONDUCTOR_SEGMENT SVG+PDF
+PASS drawing DRAWING_Z2_SEGMENT_SPLICE SVG+PDF
+PASS drawing DRAWING_Z3_Z4_TRACK_BEARING SVG+PDF
+PASS drawing DRAWING_Z5_WOBBLER_FLANGE SVG+PDF
+PASS drawing DRAWING_Z_SUBASSEMBLY SVG+PDF
+PASS renders >= 6 PNG | 6 renders

@@ -107,8 +107,7 @@ def md_table(headers, rows):
 def write_text(path, text):
     path = pathlib.Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w", encoding="utf-8", newline="\n") as handle:
-        handle.write(text.rstrip() + "\n")
+    path.write_text(text.rstrip() + "\n", encoding="utf-8")
     return path
 
 
@@ -551,7 +550,7 @@ def generate(repo, test_root, output):
 def main(argv=None):
     here = pathlib.Path(__file__).resolve().parent
     parser = argparse.ArgumentParser(description="Generate a paper-only SOC 2 evidence pack from git history and test result files.")
-    parser.add_argument("--repo", default=str(pathlib.Path(__file__).resolve().parents[6]))
+    parser.add_argument("--repo", default=str(pathlib.Path.home() / "workspace" / "Brian-Durgin"))
     parser.add_argument("--test-root", default=str(here.parent))
     parser.add_argument("--output", default=str(here))
     args = parser.parse_args(argv)

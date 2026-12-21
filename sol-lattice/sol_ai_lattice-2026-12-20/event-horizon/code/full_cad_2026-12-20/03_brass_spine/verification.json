@@ -1,0 +1,341 @@
+{
+ "passed": 67,
+ "total": 67,
+ "tests": [
+  {
+   "test": "S1_LONGERON_SEGMENT STEP exists non-empty",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "test": "S1_LONGERON_SEGMENT STL exists non-empty",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "test": "S1_LONGERON_SEGMENT STEP re-opens, bbox within 10 mm",
+   "pass": true,
+   "detail": "max delta 0.82 mm"
+  },
+  {
+   "test": "S1_LONGERON_SEGMENT volume > 0",
+   "pass": true,
+   "detail": "0.06119 m3"
+  },
+  {
+   "test": "S2_DIAGONAL STEP exists non-empty",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "test": "S2_DIAGONAL STL exists non-empty",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "test": "S2_DIAGONAL STEP re-opens, bbox within 10 mm",
+   "pass": true,
+   "detail": "max delta 0.94 mm"
+  },
+  {
+   "test": "S2_DIAGONAL volume > 0",
+   "pass": true,
+   "detail": "0.01377 m3"
+  },
+  {
+   "test": "S2B_FACE_STRUT STEP exists non-empty",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "test": "S2B_FACE_STRUT STL exists non-empty",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "test": "S2B_FACE_STRUT STEP re-opens, bbox within 10 mm",
+   "pass": true,
+   "detail": "max delta 1.00 mm"
+  },
+  {
+   "test": "S2B_FACE_STRUT volume > 0",
+   "pass": true,
+   "detail": "0.00191 m3"
+  },
+  {
+   "test": "S3_NODE_HUB STEP exists non-empty",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "test": "S3_NODE_HUB STL exists non-empty",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "test": "S3_NODE_HUB STEP re-opens, bbox within 10 mm",
+   "pass": true,
+   "detail": "max delta 1.50 mm"
+  },
+  {
+   "test": "S3_NODE_HUB volume > 0",
+   "pass": true,
+   "detail": "0.00676 m3"
+  },
+  {
+   "test": "S3B_B1_NODE_GUSSET_REF STEP exists non-empty",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "test": "S3B_B1_NODE_GUSSET_REF STL exists non-empty",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "test": "S3B_B1_NODE_GUSSET_REF STEP re-opens, bbox within 10 mm",
+   "pass": true,
+   "detail": "max delta 0.40 mm"
+  },
+  {
+   "test": "S3B_B1_NODE_GUSSET_REF volume > 0",
+   "pass": true,
+   "detail": "0.00294 m3"
+  },
+  {
+   "test": "S5_LONGERON_SPLICE STEP exists non-empty",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "test": "S5_LONGERON_SPLICE STL exists non-empty",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "test": "S5_LONGERON_SPLICE STEP re-opens, bbox within 10 mm",
+   "pass": true,
+   "detail": "max delta 1.10 mm"
+  },
+  {
+   "test": "S5_LONGERON_SPLICE volume > 0",
+   "pass": true,
+   "detail": "0.02807 m3"
+  },
+  {
+   "test": "S7_POLE_HUB_FITTING STEP exists non-empty",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "test": "S7_POLE_HUB_FITTING STL exists non-empty",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "test": "S7_POLE_HUB_FITTING STEP re-opens, bbox within 10 mm",
+   "pass": true,
+   "detail": "max delta 0.00 mm"
+  },
+  {
+   "test": "S7_POLE_HUB_FITTING volume > 0",
+   "pass": true,
+   "detail": "0.19568 m3"
+  },
+  {
+   "test": "S8_COPPER_INTERFACE STEP exists non-empty",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "test": "S8_COPPER_INTERFACE STL exists non-empty",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "test": "S8_COPPER_INTERFACE STEP re-opens, bbox within 10 mm",
+   "pass": true,
+   "detail": "max delta 0.00 mm"
+  },
+  {
+   "test": "S8_COPPER_INTERFACE volume > 0",
+   "pass": true,
+   "detail": "0.07438 m3"
+  },
+  {
+   "test": "SUBASSY_ONE_BAY STEP exists non-empty",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "test": "SUBASSY_ONE_BAY STL exists non-empty",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "test": "SUBASSY_ONE_BAY STEP re-opens, bbox within 10 mm",
+   "pass": true,
+   "detail": "max delta 0.74 mm"
+  },
+  {
+   "test": "SUBASSY_ONE_BAY volume > 0",
+   "pass": true,
+   "detail": "0.68883 m3"
+  },
+  {
+   "test": "SUBASSY_FULL_SPINE_32_BAYS STEP exists non-empty",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "test": "SUBASSY_FULL_SPINE_32_BAYS STL exists non-empty",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "test": "SUBASSY_FULL_SPINE_32_BAYS STEP re-opens, bbox within 10 mm",
+   "pass": true,
+   "detail": "max delta 0.10 mm"
+  },
+  {
+   "test": "SUBASSY_FULL_SPINE_32_BAYS volume > 0",
+   "pass": true,
+   "detail": "20.78254 m3"
+  },
+  {
+   "test": "SUBASSY_NODE_JOINT STEP exists non-empty",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "test": "SUBASSY_NODE_JOINT STL exists non-empty",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "test": "SUBASSY_NODE_JOINT STEP re-opens, bbox within 10 mm",
+   "pass": true,
+   "detail": "max delta 0.40 mm"
+  },
+  {
+   "test": "SUBASSY_NODE_JOINT volume > 0",
+   "pass": true,
+   "detail": "0.00971 m3"
+  },
+  {
+   "test": "bay pitch = circumference/32 = 2936 record",
+   "pass": true,
+   "detail": "2936.41 mm"
+  },
+  {
+   "test": "nodes = 32 x 8 = 256 of record",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "test": "longeron area = 19730 mm2 of record (within 0.05%)",
+   "pass": true,
+   "detail": "19738 mm2"
+  },
+  {
+   "test": "longeron splice stress 98 MPa of record",
+   "pass": true,
+   "detail": "97.9 MPa"
+  },
+  {
+   "test": "longeron splice margin 1.43x of record",
+   "pass": true,
+   "detail": "1.43x"
+  },
+  {
+   "test": "diagonal weld throat 4798 mm2 of record",
+   "pass": true,
+   "detail": "4798 mm2"
+  },
+  {
+   "test": "diagonal weld stress 101 MPa of record",
+   "pass": true,
+   "detail": "100.7 MPa"
+  },
+  {
+   "test": "diagonal weld margin 1.39x of record",
+   "pass": true,
+   "detail": "1.39x"
+  },
+  {
+   "test": "diagonal tube stress < HAZ allowable",
+   "pass": true,
+   "detail": "111.7 MPa"
+  },
+  {
+   "test": "envelope: octagon + tube radius = 1000 half-thickness of record",
+   "pass": true,
+   "detail": "1000 mm"
+  },
+  {
+   "test": "roll-up total stated vs 162.1 t record",
+   "pass": true,
+   "detail": "total 190.57 t, delta 28.47 t"
+  },
+  {
+   "test": "full spine solid count >= 1000",
+   "pass": true,
+   "detail": "1538 solids"
+  },
+  {
+   "test": "drawing DRAWING_S1_LONGERON SVG+PDF",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "test": "drawing DRAWING_S2_DIAGONAL_STRUT SVG+PDF",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "test": "drawing DRAWING_S3_NODE_JOINT SVG+PDF",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "test": "drawing DRAWING_S5_SPLICE SVG+PDF",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "test": "drawing DRAWING_S6_WELD_DETAILS SVG+PDF",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "test": "drawing DRAWING_S78_END_FITTINGS SVG+PDF",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "test": "drawing DRAWING_GA_FULL_SPINE SVG+PDF",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "test": "drawing DRAWING_ONE_BAY SVG+PDF",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "test": "drawing DRAWING_GA_FULL_SPINE DXF",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "test": "drawing DRAWING_S1_LONGERON DXF",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "test": "renders >= 10 PNG",
+   "pass": true,
+   "detail": "12 renders"
+  }
+ ]
+}

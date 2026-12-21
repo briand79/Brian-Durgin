@@ -16,4 +16,4 @@ that hardware has been flashed, fabricated, or deployed.
 This repository is public. [`SHAREABLE_FILES.md`](SHAREABLE_FILES.md) links to
 every tracked file on the current branch. The
 [Event Horizon download package](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-download-parts/downloads/README.md)
-provides verified ZIP bundles and a manifest.
+provides six verified ZIP bundles and a manifest.

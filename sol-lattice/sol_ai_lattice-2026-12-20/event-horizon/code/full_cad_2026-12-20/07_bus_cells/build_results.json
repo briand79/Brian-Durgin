@@ -1,0 +1,210 @@
+{
+ "parts": [
+  {
+   "name": "BUS1_SEGMENT_BAR_STACK",
+   "n_solids": 72,
+   "bbox_mm": [
+    3000.0,
+    323.2,
+    439.0
+   ],
+   "volume_m3": 0.28786,
+   "mass_kg": 2571.35,
+   "mass_by_material_kg": {
+    "copper": 2515.97,
+    "steel": 55.39
+   },
+   "step_reopen_ok": true,
+   "step_bytes": 1035008,
+   "stl_bytes": 931284,
+   "desc": "Laminated copper bar stack, one polarity, one segment: 6x 260x60 laminae = 93,600 mm2, 3 clamp channels with M16 stacks"
+  },
+  {
+   "name": "BUS2_JOINT_SPLICE_KIT",
+   "n_solids": 76,
+   "bbox_mm": [
+    1040.0,
+    284.0,
+    452.2
+   ],
+   "volume_m3": 0.10822,
+   "mass_kg": 966.13,
+   "mass_by_material_kg": {
+    "copper": 941.07,
+    "steel": 25.05
+   },
+   "step_reopen_ok": true,
+   "step_bytes": 1097353,
+   "stl_bytes": 933684,
+   "desc": "Segment joint: silver-faced contact plates top/bottom, 2 side fishplates, 12x M24 stacks, bar stubs both sides"
+  },
+  {
+   "name": "BUS3_STANDOFF_INSULATOR",
+   "n_solids": 23,
+   "bbox_mm": [
+    323.2,
+    360.0,
+    285.0
+   ],
+   "volume_m3": 0.00634,
+   "mass_kg": 31.01,
+   "mass_by_material_kg": {
+    "epoxy": 7.3,
+    "steel": 23.71
+   },
+   "step_reopen_ok": true,
+   "step_bytes": 344199,
+   "stl_bytes": 4453684,
+   "desc": "Ribbed shed-profile standoff insulator h240 (revolved single profile), steel saddle plate, M20 stud, 4x M16 stacks"
+  },
+  {
+   "name": "BUS4_TERMINAL_LUG",
+   "n_solids": 42,
+   "bbox_mm": [
+    560.0,
+    280.0,
+    474.2
+   ],
+   "volume_m3": 0.00999,
+   "mass_kg": 87.1,
+   "mass_by_material_kg": {
+    "copper": 69.77,
+    "steel": 17.33
+   },
+   "step_reopen_ok": true,
+   "step_bytes": 595614,
+   "stl_bytes": 718884,
+   "desc": "Twin-palm terminal lug clamped over bar end, 2x Dia26 connection holes per palm, 8x M24 clamp stacks"
+  },
+  {
+   "name": "BUS5_DUMP_RESISTOR",
+   "n_solids": 158,
+   "bbox_mm": [
+    1550.0,
+    1700.0,
+    1280.0
+   ],
+   "volume_m3": 0.63738,
+   "mass_kg": 5117.16,
+   "mass_by_material_kg": {
+    "steel": 1100.36,
+    "stainless": 2844.0,
+    "epoxy": 18.4,
+    "copper": 1154.41
+   },
+   "step_reopen_ok": true,
+   "step_bytes": 2357318,
+   "stl_bytes": 3330884,
+   "desc": "Dump resistor R=1.851 mOhm of record: 30 stainless plates, 3 tie rods + epoxy spacers, serpentine straps, 20-tap terminal plates, vented guards"
+  },
+  {
+   "name": "BUS6_CELL_ENCLOSURE",
+   "n_solids": 148,
+   "bbox_mm": [
+    3728.1,
+    1420.0,
+    937.0
+   ],
+   "volume_m3": 0.27366,
+   "mass_kg": 2131.17,
+   "mass_by_material_kg": {
+    "steel": 2124.3,
+    "rubber": 3.08,
+    "stainless": 3.79
+   },
+   "step_reopen_ok": true,
+   "step_bytes": 2127381,
+   "stl_bytes": 5238084,
+   "desc": "Sealed segmented arc cell: floor/walls/lid flange, closed gasket ring, lid with 26x M16 stacks, arc vent duct + flanges + scored rupture disc"
+  },
+  {
+   "name": "BUS7_BREAKER_INTERFACE",
+   "n_solids": 49,
+   "bbox_mm": [
+    1680.0,
+    560.0,
+    790.0
+   ],
+   "volume_m3": 0.15044,
+   "mass_kg": 656.99,
+   "mass_by_material_kg": {
+    "steel": 316.54,
+    "epoxy": 210.3,
+    "copper": 130.15
+   },
+   "step_reopen_ok": true,
+   "step_bytes": 452908,
+   "stl_bytes": 28912684,
+   "desc": "Clear-time interface: 6 parallel vacuum bottles with shed rings, Cu terminals, push rods, common drive shaft, spring housing, 2 main palms"
+  },
+  {
+   "name": "BUS8_CONTROL_UNIT",
+   "n_solids": 12,
+   "bbox_mm": [
+    600.0,
+    227.0,
+    400.0
+   ],
+   "volume_m3": 0.01881,
+   "mass_kg": 60.68,
+   "mass_by_material_kg": {
+    "aluminium": 44.06,
+    "pcb": 1.0,
+    "steel": 15.62
+   },
+   "step_reopen_ok": true,
+   "step_bytes": 190426,
+   "stl_bytes": 56684,
+   "desc": "Control unit - FLAGGED DEFAULT D7-08: enclosure + board outline + connector faces only, stated-default detail"
+  },
+  {
+   "name": "ASM_ONE_SEGMENT",
+   "n_solids": 977,
+   "bbox_mm": [
+    4940.0,
+    1597.0,
+    937.0
+   ],
+   "volume_m3": 1.1152,
+   "mass_kg": 8618.24,
+   "mass_by_material_kg": {
+    "steel": 2987.1,
+    "rubber": 3.08,
+    "stainless": 3.79,
+    "copper": 5310.54,
+    "epoxy": 268.66,
+    "aluminium": 44.06,
+    "pcb": 1.0
+   },
+   "step_reopen_ok": true,
+   "step_bytes": 14611914,
+   "stl_bytes": 78288484,
+   "desc": "One complete bus segment: sealed cell, +/- bar stacks, centre joint, 4 lugs, 8 insulators, breaker interface, control unit"
+  },
+  {
+   "name": "ASM_20_SEGMENT_ROLLUP",
+   "n_solids": 3498,
+   "bbox_mm": [
+    95775.0,
+    1737.0,
+    1280.0
+   ],
+   "volume_m3": 22.49639,
+   "mass_kg": 173988.35,
+   "mass_by_material_kg": {
+    "steel": 57348.84,
+    "rubber": 61.62,
+    "stainless": 2919.74,
+    "copper": 107365.25,
+    "epoxy": 5391.66,
+    "aluminium": 881.28,
+    "pcb": 19.97
+   },
+   "step_reopen_ok": true,
+   "step_bytes": 61243051,
+   "stl_bytes": 23000084,
+   "desc": "20 segment cells in a row at 4600 pitch + fleet dump resistor at the feed end; repeated small fastener stacks omitted (they are in ASM_ONE_SEGMENT)",
+   "stl_note": "decimated instanced visualisation mesh (src/make_rollup_stl.py); STEP authoritative"
+  }
+ ]
+}

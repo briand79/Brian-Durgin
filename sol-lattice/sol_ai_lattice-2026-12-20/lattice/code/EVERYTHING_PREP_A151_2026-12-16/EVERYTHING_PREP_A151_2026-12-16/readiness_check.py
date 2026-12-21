@@ -5,7 +5,7 @@ import pathlib
 ROOT = pathlib.Path(
     os.environ.get(
         "SOL_AI_A151_EVIDENCE_ROOT",
-        str(pathlib.Path(__file__).resolve().parent / "evidence"),
+        str(pathlib.Path.home() / "workspace" / "your_files"),
     )
 )
 EXPECTED = {

@@ -1,7 +1,6 @@
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-import os
 fig, ax = plt.subplots(figsize=(12, 7))
 fig.patch.set_facecolor("#0b1026")
 ax.set_facecolor("#0b1026")
@@ -24,6 +23,4 @@ lines = [
 ]
 ax.text(0.06, 0.78, "\n".join(lines), ha="left", va="top", color="white", fontsize=14, family="monospace", linespacing=1.7)
 plt.tight_layout()
-out_dir = os.environ.get("WB5_CHEAT_SHEET_OUTPUT_DIR", os.path.dirname(os.path.abspath(__file__)))
-os.makedirs(out_dir, exist_ok=True)
-plt.savefig(os.path.join(out_dir, "CHEAT_SHEET_WB5_HIGH_SPIN_FIX_2026-12-19.png"), dpi=200, facecolor=fig.get_facecolor())
+plt.savefig("/home/hatch/workspace/your_files/EVENT_HORIZON_WB5_HIGH_SPIN_FIX_2026-12-19/CHEAT_SHEET_WB5_HIGH_SPIN_FIX_2026-12-19.png", dpi=200, facecolor=fig.get_facecolor())

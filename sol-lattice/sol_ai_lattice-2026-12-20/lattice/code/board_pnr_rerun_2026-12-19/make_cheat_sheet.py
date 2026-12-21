@@ -1,5 +1,4 @@
 from PIL import Image, ImageDraw, ImageFont
-import os
 
 W, H = 1500, 1060
 img = Image.new("RGB", (W, H), (12, 14, 22))
@@ -38,7 +37,5 @@ notes = [
 for i, t in enumerate(notes):
     d.text((60, y + 8 + i * 38), t, font=F(26), fill=(205, 212, 232))
 
-out_dir = os.environ.get("BOARD_PNR_OUTPUT_DIR", os.path.dirname(os.path.abspath(__file__)))
-os.makedirs(out_dir, exist_ok=True)
-img.save(os.path.join(out_dir, "CHEAT_SHEET_BOARD_PNR_RERUN_2026-12-19.png"))
+img.save("/home/hatch/workspace/your_files/BOARD_PNR_RERUN_2026-12-19/CHEAT_SHEET_BOARD_PNR_RERUN_2026-12-19.png")
 print("saved")

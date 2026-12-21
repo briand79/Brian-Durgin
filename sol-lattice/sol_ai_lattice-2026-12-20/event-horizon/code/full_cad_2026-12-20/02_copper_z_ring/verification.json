@@ -1,0 +1,261 @@
+{
+ "passed": 51,
+ "total": 51,
+ "tests": [
+  {
+   "test": "Z1_CONDUCTOR_SEGMENT STEP exists",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "test": "Z1_CONDUCTOR_SEGMENT STL exists",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "test": "Z1_CONDUCTOR_SEGMENT STEP re-opens, bbox delta <= 10 mm",
+   "pass": true,
+   "detail": "delta 5.88 mm"
+  },
+  {
+   "test": "Z1_CONDUCTOR_SEGMENT volume > 0 and mass > 0",
+   "pass": true,
+   "detail": "4.0952 m3, 16383.01 kg"
+  },
+  {
+   "test": "Z2_SEGMENT_SPLICE_JOINT STEP exists",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "test": "Z2_SEGMENT_SPLICE_JOINT STL exists",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "test": "Z2_SEGMENT_SPLICE_JOINT STEP re-opens, bbox delta <= 10 mm",
+   "pass": true,
+   "detail": "delta 0.0 mm"
+  },
+  {
+   "test": "Z2_SEGMENT_SPLICE_JOINT volume > 0 and mass > 0",
+   "pass": true,
+   "detail": "0.17104 m3, 1539.31 kg"
+  },
+  {
+   "test": "Z3_TRACK_STRIP_SEGMENT STEP exists",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "test": "Z3_TRACK_STRIP_SEGMENT STL exists",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "test": "Z3_TRACK_STRIP_SEGMENT STEP re-opens, bbox delta <= 10 mm",
+   "pass": true,
+   "detail": "delta 0.85 mm"
+  },
+  {
+   "test": "Z3_TRACK_STRIP_SEGMENT volume > 0 and mass > 0",
+   "pass": true,
+   "detail": "0.0006 m3, 4.71 kg"
+  },
+  {
+   "test": "Z4_BEARING_CLIP_BALLS STEP exists",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "test": "Z4_BEARING_CLIP_BALLS STL exists",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "test": "Z4_BEARING_CLIP_BALLS STEP re-opens, bbox delta <= 10 mm",
+   "pass": true,
+   "detail": "delta 0.32 mm"
+  },
+  {
+   "test": "Z4_BEARING_CLIP_BALLS volume > 0 and mass > 0",
+   "pass": true,
+   "detail": "0.00194 m3, 6.81 kg"
+  },
+  {
+   "test": "Z5_WOBBLER_FLANGE STEP exists",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "test": "Z5_WOBBLER_FLANGE STL exists",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "test": "Z5_WOBBLER_FLANGE STEP re-opens, bbox delta <= 10 mm",
+   "pass": true,
+   "detail": "delta 0.34 mm"
+  },
+  {
+   "test": "Z5_WOBBLER_FLANGE volume > 0 and mass > 0",
+   "pass": true,
+   "detail": "0.10772 m3, 845.62 kg"
+  },
+  {
+   "test": "Z_SUBASSEMBLY_SEGMENT_STATION STEP exists",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "test": "Z_SUBASSEMBLY_SEGMENT_STATION STL exists",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "test": "Z_SUBASSEMBLY_SEGMENT_STATION STEP re-opens, bbox delta <= 10 mm",
+   "pass": true,
+   "detail": "delta 2.94 mm"
+  },
+  {
+   "test": "Z_SUBASSEMBLY_SEGMENT_STATION volume > 0 and mass > 0",
+   "pass": true,
+   "detail": "4.3765 m3, 18779.46 kg"
+  },
+  {
+   "test": "centreline radius of record R12500 (Dia 25.00 m)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "test": "ring closure: 24 segments x 15 deg pitch = 360 deg",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "test": "segment span + splice gap = pitch",
+   "pass": true,
+   "detail": "14.6 + 0.4 = 15.0"
+  },
+  {
+   "test": "layer stack radial: composite 900 + Cu 300 + Ag 40 = 1240",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "test": "silver cladding is a layer, copper remains conductor (A7)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "test": "axial stack: Cu 1120 + 2x Ag caps 40 = 1200 total",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "test": "Z1 has 7 solids (3 layers + 2 caps + 2 end plates)",
+   "pass": true,
+   "detail": "7"
+  },
+  {
+   "test": "Z1 STEP axial bbox = 1200 mm",
+   "pass": true,
+   "detail": "[1335.6, 3313.8, 1200.0]"
+  },
+  {
+   "test": "Z1 mass split has copper + silver + composite",
+   "pass": true,
+   "detail": "{'composite': 4494.99, 'copper': 9371.96, 'silver': 2516.06}"
+  },
+  {
+   "test": "Z2 axial bbox = 1200 (full section)",
+   "pass": true,
+   "detail": "[1368.0, 520.0, 1200.0]"
+  },
+  {
+   "test": "Z2 tangent bbox = 520 (outer strap length)",
+   "pass": true,
+   "detail": "[1368.0, 520.0, 1200.0]"
+  },
+  {
+   "test": "Z3 strip thickness of record 12 mm (radial bbox 26 incl tabs/sagitta)",
+   "pass": true,
+   "detail": "[25.8, 599.9, 80.0]"
+  },
+  {
+   "test": "Z3 arc length 600 (tangent bbox ~601)",
+   "pass": true,
+   "detail": "[25.8, 599.9, 80.0]"
+  },
+  {
+   "test": "Z5 flange disc Dia1100 bbox",
+   "pass": true,
+   "detail": "[1100.0, 1100.0, 227.5]"
+  },
+  {
+   "test": "envelope radial: R_OUT 13040 <= R13400",
+   "pass": true,
+   "detail": "13040.0"
+  },
+  {
+   "test": "envelope radial: segment inner R11800 >= R11600",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "test": "envelope axial: total 1200 <= 1800 band",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "test": "envelope: ball innermost extent R11672 >= R11600",
+   "pass": true,
+   "detail": "R11672"
+  },
+  {
+   "test": "envelope axial: wobbler disc top +775 <= +900",
+   "pass": true,
+   "detail": "+775"
+  },
+  {
+   "test": "track strip fleet count = ceil(circumference at R11788 / 600)",
+   "pass": true,
+   "detail": "74066 mm -> 124"
+  },
+  {
+   "test": "fleet total matches build_results",
+   "pass": true,
+   "detail": "431728.8 kg"
+  },
+  {
+   "test": "drawing DRAWING_Z1_CONDUCTOR_SEGMENT SVG+PDF",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "test": "drawing DRAWING_Z2_SEGMENT_SPLICE SVG+PDF",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "test": "drawing DRAWING_Z3_Z4_TRACK_BEARING SVG+PDF",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "test": "drawing DRAWING_Z5_WOBBLER_FLANGE SVG+PDF",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "test": "drawing DRAWING_Z_SUBASSEMBLY SVG+PDF",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "test": "renders >= 6 PNG",
+   "pass": true,
+   "detail": "6 renders"
+  }
+ ]
+}

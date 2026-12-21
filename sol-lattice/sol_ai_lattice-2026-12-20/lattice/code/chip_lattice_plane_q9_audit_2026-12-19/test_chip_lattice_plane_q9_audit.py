@@ -1,14 +1,8 @@
-import os
 import pathlib
 import unittest
 
 HERE = pathlib.Path(__file__).resolve().parent
-STAGED_ROOT = pathlib.Path(
-    os.environ.get(
-        "SOL_LATTICE_STAGED_ROOT",
-        str(pathlib.Path(__file__).resolve().parent / "staged-packages"),
-    )
-)
+STAGED_ROOT = pathlib.Path.home() / "workspace" / "your_files"
 PACKAGES = (
     "SOL_LATTICE_VLAN_MAPPING_2026-12-19",
     "SOL_LATTICE_NETWORKING_COMPLETE_2026-12-19",

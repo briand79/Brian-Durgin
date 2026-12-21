@@ -1,7 +1,6 @@
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-import os
 
 fig, ax = plt.subplots(figsize=(13, 8))
 fig.patch.set_facecolor("#0b1026")
@@ -37,8 +36,7 @@ lines = [
 ax.text(0.04, 0.86, "\n".join(lines), ha="left", va="top", color="white",
         fontsize=13.5, family="monospace", linespacing=1.65)
 plt.tight_layout()
-out_dir = os.environ.get("OVERTONES_OUTPUT_DIR", os.path.dirname(os.path.abspath(__file__)))
-os.makedirs(out_dir, exist_ok=True)
-plt.savefig(os.path.join(out_dir, "CHEAT_SHEET_OVERTONES_2026-12-19.png"),
+plt.savefig("/home/hatch/workspace/your_files/EVENT_HORIZON_OVERTONES_2026-12-19/"
+            "CHEAT_SHEET_OVERTONES_2026-12-19.png",
             dpi=200, facecolor=fig.get_facecolor())
 print("saved")

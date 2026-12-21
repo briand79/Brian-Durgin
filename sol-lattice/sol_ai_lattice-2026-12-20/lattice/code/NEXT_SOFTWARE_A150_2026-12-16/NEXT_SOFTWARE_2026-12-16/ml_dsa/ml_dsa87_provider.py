@@ -8,11 +8,9 @@ PUBLIC_KEY_BYTES = 2592
 SECRET_KEY_BYTES = 4896
 SIGNATURE_BYTES = 4627
 SEED_BYTES = 32
-DEFAULT_LIBOQS_PATHS = tuple(
-    path for path in (
-        os.environ.get("LIBOQS_SO"),
-        "liboqs.so",
-    ) if path
+DEFAULT_LIBOQS_PATHS = (
+    os.path.expanduser("~/workspace/tools/_oqs_a140/lib/liboqs.so"),
+    "liboqs.so",
 )
 
 

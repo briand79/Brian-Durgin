@@ -24,20 +24,8 @@ GATE07_STATUS = "OPEN_PHYSICAL_SOURCE_REQUIRED"
 GATE07_SUBSTATUS = "HOLD_SOURCE_OPEN"
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-PHASE3_JSON = os.environ.get(
-    "EVENT_HORIZON_GATE07_PHASE3_JSON",
-    os.path.normpath(os.path.join(
-        BASE_DIR,
-        "../gate07-phase3-blackness-2026-12-20/gate07_blackness_results_2026-12-20.json",
-    )),
-)
-PHASE4_JSON = os.environ.get(
-    "EVENT_HORIZON_GATE07_PHASE4_JSON",
-    os.path.normpath(os.path.join(
-        BASE_DIR,
-        "../gate07-phase4-r0-fixes-2026-12-20/gate07_r0_fixes_results_2026-12-20.json",
-    )),
-)
+PHASE3_JSON = "/workspace/event_horizon_gate07_phase3_2026-12-20/gate07_blackness_results_2026-12-20.json"
+PHASE4_JSON = "/workspace/event_horizon_gate07_phase4_2026-12-20/gate07_r0_fixes_results_2026-12-20.json"
 OUT_JSON = os.path.join(BASE_DIR, "gate07_nbtin_cfrp_results_2026-12-20.json")
 OUT_CSV = os.path.join(BASE_DIR, "gate07_nbtin_cfrp_summary.csv")
 

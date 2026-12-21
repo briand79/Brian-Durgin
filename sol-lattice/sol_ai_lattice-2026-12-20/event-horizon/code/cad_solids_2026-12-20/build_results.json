@@ -1,0 +1,232 @@
+{
+ "parts": [
+  {
+   "name": "B1_NODE_GUSSET_BRACKET",
+   "desc": "Spine node gusset bracket: 400x400x12 plate of record, boss, 4 gusset ribs, 12 mm fillet weld beads, 8x M20 bolt stacks",
+   "material": "brass",
+   "host": "BRASS",
+   "n_solids": 41,
+   "bbox_mm": [
+    400.0,
+    400.0,
+    63.0
+   ],
+   "volume_m3": 0.00294,
+   "mass_kg": 25.01,
+   "step_reopen_ok": true,
+   "step_bytes": 788115,
+   "stl_bytes": 876784
+  },
+  {
+   "name": "B2_TRACK_STRIP_SEGMENT",
+   "desc": "Hardened track strip segment 600 mm arc x 80 wide x 12 thick of record, 3 keying tabs",
+   "material": "hardened_steel",
+   "host": "X",
+   "n_solids": 1,
+   "bbox_mm": [
+    31.1,
+    82.0,
+    809.5
+   ],
+   "volume_m3": 0.0006,
+   "mass_kg": 4.71,
+   "step_reopen_ok": true,
+   "step_bytes": 79914,
+   "stl_bytes": 4084
+  },
+  {
+   "name": "B2A_TRACK_STRIP_CLIP_BALLS",
+   "desc": "Strip edge clip with 2x M12 stacks + 2x Si3N4 bearing balls Dia120 (default) at contact",
+   "material": "steel",
+   "host": "X",
+   "n_solids": 15,
+   "bbox_mm": [
+    136.7,
+    120.2,
+    419.5
+   ],
+   "volume_m3": 0.00193,
+   "mass_kg": 15.14,
+   "step_reopen_ok": true,
+   "step_bytes": 194025,
+   "stl_bytes": 956084
+  },
+  {
+   "name": "B3_HUB_BRACKET",
+   "desc": "Polar hub bracket: Dia900 flange, boss, weld torus, Dia360 H7 bore + keyway, 8x M24 stacks",
+   "material": "steel",
+   "host": "X",
+   "n_solids": 41,
+   "bbox_mm": [
+    900.3,
+    900.0,
+    124.7
+   ],
+   "volume_m3": 0.02846,
+   "mass_kg": 223.38,
+   "step_reopen_ok": true,
+   "step_bytes": 628425,
+   "stl_bytes": 1020484
+  },
+  {
+   "name": "B4_CRYSTAL_MOUNT",
+   "desc": "Crystal through-mount: 700x700 flange, steel bezel + retaining ring, 4x M16 + 8x M12 stacks",
+   "material": "brass",
+   "host": "X",
+   "n_solids": 61,
+   "bbox_mm": [
+    740.0,
+    740.0,
+    97.0
+   ],
+   "volume_m3": 0.01298,
+   "mass_kg": 110.36,
+   "step_reopen_ok": true,
+   "step_bytes": 1008485,
+   "stl_bytes": 1356984
+  },
+  {
+   "name": "C1_SPINE_CABLE_BAY_RUN",
+   "desc": "Spine power cable one bay 2936 mm, Dia64, 2 end connectors, 3 P-clamps",
+   "material": "cable_cu",
+   "host": "BRASS",
+   "n_solids": 28,
+   "bbox_mm": [
+    3376.2,
+    125.5,
+    118.0
+   ],
+   "volume_m3": 0.01451,
+   "mass_kg": 65.27,
+   "step_reopen_ok": true,
+   "step_bytes": 369263,
+   "stl_bytes": 561484
+  },
+  {
+   "name": "C2_CRYSTAL_FEED_CABLE_ARC",
+   "desc": "Gold X crystal feed cable, 36 deg station arc at R20580, Dia40, 2 connectors, 3 P-clamps",
+   "material": "cable_cu",
+   "host": "X",
+   "n_solids": 28,
+   "bbox_mm": [
+    4091.8,
+    78.0,
+    12252.7
+   ],
+   "volume_m3": 0.01791,
+   "mass_kg": 80.59,
+   "step_reopen_ok": false,
+   "step_bytes": 396321,
+   "stl_bytes": 725284
+  },
+  {
+   "name": "C3_PINION_DRIVE_CABLE",
+   "desc": "Pinion drive cable bent run, Dia50, bend R300 x2, 2 connectors, 2 P-clamps",
+   "material": "cable_cu",
+   "host": "BRASS",
+   "n_solids": 27,
+   "bbox_mm": [
+    2105.9,
+    1192.0,
+    2399.0
+   ],
+   "volume_m3": 0.01002,
+   "mass_kg": 45.08,
+   "step_reopen_ok": false,
+   "step_bytes": 313846,
+   "stl_bytes": 9823384
+  },
+  {
+   "name": "P_X_PINION",
+   "desc": "Drive pinion X: 28T involute module 51.02 (record), face 400 (default)",
+   "material": "steel",
+   "host": "X",
+   "n_solids": 3,
+   "bbox_mm": [
+    1530.1,
+    1530.1,
+    460.1
+   ],
+   "volume_m3": 0.60853,
+   "mass_kg": 4776.99,
+   "step_reopen_ok": true,
+   "step_bytes": 2401907,
+   "stl_bytes": 1780484
+  },
+  {
+   "name": "P_Y_PINION",
+   "desc": "Drive pinion Y: 24T involute module 50.85 (record), face 400 (default)",
+   "material": "steel",
+   "host": "Y",
+   "n_solids": 3,
+   "bbox_mm": [
+    1321.6,
+    1321.6,
+    460.1
+   ],
+   "volume_m3": 0.43621,
+   "mass_kg": 3424.24,
+   "step_reopen_ok": true,
+   "step_bytes": 2063354,
+   "stl_bytes": 1763684
+  },
+  {
+   "name": "P_BRASS_PINION",
+   "desc": "Drive pinion BRASS: 20T involute module 49.85 (record), face 400 (default)",
+   "material": "steel",
+   "host": "BRASS",
+   "n_solids": 3,
+   "bbox_mm": [
+    1096.2,
+    1096.2,
+    460.1
+   ],
+   "volume_m3": 0.2913,
+   "mass_kg": 2286.73,
+   "step_reopen_ok": true,
+   "step_bytes": 1725216,
+   "stl_bytes": 1746884
+  }
+ ],
+ "pinion_dims": {
+  "X": {
+   "module": 51.02,
+   "teeth": 28,
+   "pitch_d": 1428.5600000000002,
+   "tip_d": 1530.6000000000001,
+   "root_d": 1301.0100000000002,
+   "face": 400.0,
+   "bore": 300.0,
+   "keyway_w": 70.0,
+   "keyway_t2": 18.0,
+   "setscrew": 24.0,
+   "ring_teeth": 840
+  },
+  "Y": {
+   "module": 50.85,
+   "teeth": 24,
+   "pitch_d": 1220.4,
+   "tip_d": 1322.1000000000001,
+   "root_d": 1093.275,
+   "face": 400.0,
+   "bore": 300.0,
+   "keyway_w": 70.0,
+   "keyway_t2": 18.0,
+   "setscrew": 24.0,
+   "ring_teeth": 720
+  },
+  "BRASS": {
+   "module": 49.85,
+   "teeth": 20,
+   "pitch_d": 997.0,
+   "tip_d": 1096.7,
+   "root_d": 872.375,
+   "face": 400.0,
+   "bore": 240.0,
+   "keyway_w": 56.0,
+   "keyway_t2": 15.0,
+   "setscrew": 20.0,
+   "ring_teeth": 600
+  }
+ }
+}

@@ -21,8 +21,8 @@ def find_parts_csv():
     if override:
         return pathlib.Path(override)
     candidates = (
+        pathlib.Path.home() / "workspace" / "your_files" / "PARTS_LIST_READY_2026-12-16" / "PARTS_LIST_READY_2026-12-16.csv",
         pathlib.Path(__file__).resolve().parent / "PARTS_LIST_READY_2026-12-16.csv",
-        pathlib.Path(__file__).resolve().parent / "staged-packages" / "PARTS_LIST_READY_2026-12-16.csv",
     )
     for candidate in candidates:
         if candidate.is_file():

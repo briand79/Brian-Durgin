@@ -1,0 +1,160 @@
+{
+ "parts": [
+  {
+   "name": "D1_CORE_SHELL",
+   "desc": "Proton core sphere shell: Dia22900 OF RECORD, hollow, wall 250 (DEFAULT), polar bosses + bores Dia360, fuel/exhaust/instrument bosses and through-bores",
+   "material": "steel",
+   "n_solids": 1,
+   "bbox_mm": [
+    23080.2,
+    22929.9,
+    23300.3
+   ],
+   "volume_m3": 403.26795,
+   "mass_kg": 3165653.39,
+   "step_reopen_ok": true,
+   "step_bytes": 285681,
+   "stl_bytes": 1206384
+  },
+  {
+   "name": "D2_FUEL_FEED_PORT",
+   "desc": "Fuel feed flange Dia600 t50, bore Dia300 (DEFAULT), seal groove Dia380/440x8, 12x M20 stacks on PCD500",
+   "material": "steel",
+   "n_solids": 61,
+   "bbox_mm": [
+    600.2,
+    600.0,
+    92.0
+   ],
+   "volume_m3": 0.01085,
+   "mass_kg": 85.14,
+   "step_reopen_ok": true,
+   "step_bytes": 915068,
+   "stl_bytes": 1329684
+  },
+  {
+   "name": "D3_EXHAUST_PORT",
+   "desc": "Exhaust take-off flange Dia900 t60, bore Dia500 (DEFAULT), seal groove Dia580/660x8, 16x M24 stacks on PCD780 - core exhaust to stern proton engines (record flow)",
+   "material": "steel",
+   "n_solids": 81,
+   "bbox_mm": [
+    900.3,
+    900.0,
+    109.2
+   ],
+   "volume_m3": 0.02703,
+   "mass_kg": 212.18,
+   "step_reopen_ok": true,
+   "step_bytes": 1229129,
+   "stl_bytes": 1739284
+  },
+  {
+   "name": "D4_INSTRUMENT_FEEDTHROUGH",
+   "desc": "Instrumentation feedthrough Dia260 t30, bore Dia100, plug disc with 4x Dia20 cable holes, groove Dia140/180x6, 6x M12 stacks PCD210 (x4 on shell)",
+   "material": "steel",
+   "n_solids": 31,
+   "bbox_mm": [
+    260.1,
+    260.0,
+    57.0
+   ],
+   "volume_m3": 0.00149,
+   "mass_kg": 11.72,
+   "step_reopen_ok": true,
+   "step_bytes": 489956,
+   "stl_bytes": 841884
+  },
+  {
+   "name": "D5_HUB_SHAFT",
+   "desc": "Polar hub shaft Dia360 (= B3 bore of record) x 2600, DIN6885 keyway + parallel key 90x45x900, retaining collar Dia520x80 + 2x M20 set screws, hex locknut AF520",
+   "material": "steel",
+   "n_solids": 8,
+   "bbox_mm": [
+    600.4,
+    524.0,
+    2600.2
+   ],
+   "volume_m3": 0.28654,
+   "mass_kg": 2249.3,
+   "step_reopen_ok": true,
+   "step_bytes": 143105,
+   "stl_bytes": 157284
+  },
+  {
+   "name": "D6_PORT_SEAL_RINGS",
+   "desc": "Port face seals as modelled rings: fuel Dia410, exhaust Dia620, instrument Dia160 metal C-seal rings (round-section torus, C-section noted on drawing)",
+   "material": "seal_metal",
+   "n_solids": 3,
+   "bbox_mm": [
+    2750.1,
+    680.0,
+    30.2
+   ],
+   "volume_m3": 0.00284,
+   "mass_kg": 25.3,
+   "step_reopen_ok": true,
+   "step_bytes": 14178,
+   "stl_bytes": 4762884
+  },
+  {
+   "name": "D7_HUB_SEAL_HOUSING",
+   "desc": "Hub seal housing Dia620/372x150, 3 internal grooves, 3 split seal rings Dia356/380x18 modelled as rings, 8x M16 stacks PCD560",
+   "material": "steel",
+   "n_solids": 44,
+   "bbox_mm": [
+    620.2,
+    620.0,
+    184.0
+   ],
+   "volume_m3": 0.02934,
+   "mass_kg": 230.31,
+   "step_reopen_ok": true,
+   "step_bytes": 691611,
+   "stl_bytes": 1155284
+  },
+  {
+   "name": "D8_HUB_TO_SPINE_ADAPTER",
+   "desc": "Hub-to-spine adapter ring Dia1500/880x80, pilot recess Dia904x12 for B3 flange, 8 gusset ribs 240x130 t14, 16x M30 stacks PCD1300",
+   "material": "steel",
+   "n_solids": 89,
+   "bbox_mm": [
+    1500.5,
+    1500.0,
+    241.5
+   ],
+   "volume_m3": 0.09663,
+   "mass_kg": 758.58,
+   "step_reopen_ok": true,
+   "step_bytes": 1346554,
+   "stl_bytes": 1717284
+  },
+  {
+   "name": "D9_HUB_TO_RING_FLANGE",
+   "desc": "Hub-to-ring interface flange Dia1200 t70 + boss Dia700x50, bore Dia360 + keyway 90x21 (matches B3), a12 weld torus at boss foot, 12x M27 stacks PCD1020",
+   "material": "steel",
+   "n_solids": 62,
+   "bbox_mm": [
+    1200.4,
+    1200.0,
+    148.2
+   ],
+   "volume_m3": 0.08834,
+   "mass_kg": 693.44,
+   "step_reopen_ok": true,
+   "step_bytes": 935656,
+   "stl_bytes": 2891684
+  }
+ ],
+ "assembly": {
+  "name": "SUBASSEMBLY_CORE_HUBS",
+  "n_solids": 415,
+  "bbox_mm": [
+   23235.6,
+   22929.9,
+   27200.2
+  ],
+  "step_reopen_ok": true,
+  "step_bytes": 12944575,
+  "stl_bytes": 21525584
+ }
+}
