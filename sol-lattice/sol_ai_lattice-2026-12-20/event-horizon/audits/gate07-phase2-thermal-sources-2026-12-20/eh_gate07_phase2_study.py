@@ -2,6 +2,8 @@ import json
 import math
 import os
 
+import lifshitz_casimir
+
 HBAR = 1.054571817e-34
 H_PLANCK = 6.62607015e-34
 C = 299792458.0
@@ -479,7 +481,7 @@ def thermal_casimir_table():
     return {
         "formula": "lambda_T = hbar c / (k_B T); ideal-metal low-T pressure correction P(T)/P(0) = 1 + (1/3) (2 a k_B T / (hbar c))^4 for a k_B T / (hbar c) << 1",
         "rows": rows,
-        "interpretation": "At 30 nm, a / lambda_T is 0.0039 even at 300 K, so the ideal-metal thermal correction to the Casimir pressure is about 1.3e-9 relative. Cryogenic operation is required for thermal-drift stability of the gap and for microwave squeezed-vacuum noise suppression (thermal photon occupancy), not because thermal photons erase the 30 nm Casimir pressure. Real-metal Drude corrections change the thermal term but remain small at a << lambda_T; the dominant material correction at 30 nm is finite conductivity (Phase 1 plasma-model factor 0.578).",
+        "interpretation": "At 30 nm, a / lambda_T is 0.0039 even at 300 K, so the ideal-metal thermal correction to the Casimir pressure is about 1.3e-9 relative. Cryogenic operation is required for thermal-drift stability of the gap and for microwave squeezed-vacuum noise suppression (thermal photon occupancy), not because thermal photons erase the 30 nm Casimir pressure. Real-metal finite-conductivity corrections are reported separately by the zero-temperature Lifshitz calculation.",
     }
 def gap_drift_budget():
     rows = []
@@ -635,6 +637,8 @@ def main():
         "recommendations": recommendations(cands),
         "near_field_radiative_heat_transfer": nfrht_budget(),
         "thermal_casimir_correction": thermal_casimir_table(),
+        "zero_temperature_lifshitz_casimir": lifshitz_casimir.benchmark_table(),
+        "lifshitz_gap_tolerance_sensitivity": lifshitz_casimir.gap_tolerance_sensitivity(),
         "gap_stability_thermal_expansion": gap_drift_budget(),
         "heat_load_rollup": heat_load_rollup(),
         "pull_in_stiction": pull_in_budget(),

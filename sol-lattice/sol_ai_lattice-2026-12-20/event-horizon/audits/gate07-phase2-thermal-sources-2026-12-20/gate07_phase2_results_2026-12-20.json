@@ -25,7 +25,7 @@
     "cone_deg": 57.9
   },
   "phase1_alignment": {
-    "phase1_file": "/workspace/event_horizon_gate07_2026-12-20/gate07_results_2026-12-20.json",
+    "phase1_file": "C:\\Users\\bjdur\\.copilot\\repos\\copilot-worktrees\\Brian-Durgin\\briand79-stunning-goggles\\sol-lattice\\sol_ai_lattice-2026-12-20\\event-horizon\\audits\\gate07-research-2026-12-20\\gate07_results_2026-12-20.json",
     "rho_30nm_j_m3": -535.0311820772649,
     "orders_short_30nm": 37.50966700931419,
     "pressure_30nm_pa": -1605.0935462317937,
@@ -106,7 +106,7 @@
           "loss_fraction": 0.05,
           "eta": 0.95,
           "v_out": 0.08004163777159962,
-          "observed_db": 10.966840336303862,
+          "observed_db": 10.966840336303864,
           "infinite_squeezing_loss_cap_db": 13.010299956639813,
           "loss_degraded_peak_negative_density_j_m3": 0.5703459775834558,
           "orders_short_of_need": 40.48190772013579
@@ -115,7 +115,7 @@
           "loss_fraction": 0.1,
           "eta": 0.9,
           "v_out": 0.12846049894151537,
-          "observed_db": 8.91230395515705,
+          "observed_db": 8.912303955157052,
           "infinite_squeezing_loss_cap_db": 10.0,
           "loss_degraded_peak_negative_density_j_m3": 0.540327768236958,
           "orders_short_of_need": 40.50538881598531
@@ -123,7 +123,7 @@
       ],
       "thermal_photon_occupancy": {
         "300.0": 2.6571079086815578e-20,
-        "77.0": 5.3884565416703444e-77,
+        "77.0": 5.388456541670344e-77,
         "4.0": 0.0,
         "0.02": 0.0
       }
@@ -266,7 +266,7 @@
           "loss_fraction": 0.5,
           "eta": 0.5,
           "v_out": 0.7505936168136361,
-          "observed_db": 1.2459513322749587,
+          "observed_db": 1.245951332274959,
           "infinite_squeezing_loss_cap_db": 3.010299956639812,
           "loss_degraded_peak_negative_density_j_m3": 0.034333453905978695,
           "orders_short_of_need": 41.70232860797991
@@ -345,7 +345,7 @@
       ],
       "thermal_photon_occupancy": {
         "300.0": 1041.3310361537622,
-        "77.0": 266.9035903884585,
+        "77.0": 266.90359038845855,
         "4.0": 13.397077951302558,
         "0.02": 5.586578303793493e-07
       }
@@ -408,7 +408,7 @@
           "loss_fraction": 0.2,
           "eta": 0.8,
           "v_out": 0.32679145539688903,
-          "observed_db": 4.857293074716135,
+          "observed_db": 4.857293074716134,
           "infinite_squeezing_loss_cap_db": 6.9897000433601875,
           "loss_degraded_peak_negative_density_j_m3": 8.582395671575607e-20,
           "orders_short_of_need": 59.30443757032427
@@ -416,7 +416,7 @@
       ],
       "thermal_photon_occupancy": {
         "300.0": 1041.3310361537622,
-        "77.0": 266.9035903884585,
+        "77.0": 266.90359038845855,
         "4.0": 13.397077951302558,
         "0.02": 5.586578303793493e-07
       }
@@ -438,7 +438,7 @@
       "observed_db_from_15db_generated": 12.925122534112603,
       "observed_db_from_12db_generated": 10.870671767774088,
       "observed_db_from_10db_generated": 9.281179926938744,
-      "observed_db_from_8db_generated": 7.561696951939747,
+      "observed_db_from_8db_generated": 7.561696951939746,
       "observed_db_from_4db_generated": 3.87062549741916
     },
     {
@@ -446,7 +446,7 @@
       "infinite_squeezing_loss_cap_db": 15.228787452803376,
       "observed_db_from_15db_generated": 12.169967049205603,
       "observed_db_from_12db_generated": 10.39991531064694,
-      "observed_db_from_10db_generated": 8.96196279044043,
+      "observed_db_from_10db_generated": 8.961962790440431,
       "observed_db_from_8db_generated": 7.358089580176443,
       "observed_db_from_4db_generated": 3.8073553736981847
     },
@@ -483,7 +483,7 @@
       "observed_db_from_15db_generated": 6.472422369967427,
       "observed_db_from_12db_generated": 6.012328620896609,
       "observed_db_from_10db_generated": 5.5284196865778075,
-      "observed_db_from_8db_generated": 4.857293074716135,
+      "observed_db_from_8db_generated": 4.857293074716134,
       "observed_db_from_4db_generated": 2.8526318656402623
     },
     {
@@ -492,7 +492,7 @@
       "observed_db_from_15db_generated": 4.91960814312801,
       "observed_db_from_12db_generated": 4.632307559576675,
       "observed_db_from_10db_generated": 4.317982759330049,
-      "observed_db_from_8db_generated": 3.8621891652876195,
+      "observed_db_from_8db_generated": 3.86218916528762,
       "observed_db_from_4db_generated": 2.3756526513316896
     },
     {
@@ -502,7 +502,7 @@
       "observed_db_from_12db_generated": 2.7445762006787873,
       "observed_db_from_10db_generated": 2.596373105057561,
       "observed_db_from_8db_generated": 2.3713796152060156,
-      "observed_db_from_4db_generated": 1.5548953255468756
+      "observed_db_from_4db_generated": 1.5548953255468758
     }
   ],
   "recommendations": {
@@ -513,8 +513,8 @@
     "experiment_7B_secondary": "S2 1550 nm fiber-coupled squeezer as compact telecom alternative; S5 JTWPA for broadband microwave checks",
     "experiment_7B_not_primary": "S3 Si3N4 chip: valuable for SWaP demonstrators but 1-4 dB off-chip squeezing gives far lower negative-energy density",
     "experiment_7A_thermal": "Use a silicon or fused-silica gap-setting loop with cryogenic operation (4 K) for drift stability; Zerodur class 0 is acceptable at room temperature for short loops; keep the metrology loop short; closed-loop gap servo with interferometric or capacitive readout",
-    "s1_loss_5pct_observed_db": 10.966840336303862,
-    "s1_loss_10pct_observed_db": 8.91230395515705,
+    "s1_loss_5pct_observed_db": 10.966840336303864,
+    "s1_loss_10pct_observed_db": 8.912303955157052,
     "s1_loss_5pct_density_j_m3": 0.5703459775834558,
     "s1_loss_10pct_density_j_m3": 0.540327768236958
   },
@@ -528,12 +528,12 @@
         "t_cold_k": 299.6998,
         "delta_t_k": 0.6003999999999792,
         "blackbody_stefan_boltzmann_w_m2": 3.676855907017182,
-        "near_field_30nm_w_m2": 440.81800629426004,
-        "far_field_1mm_same_materials_w_m2": 0.026800236570844908,
-        "near_field_over_blackbody": 119.88993244281632,
-        "far_field_over_blackbody": 0.007288900421606777,
-        "near_field_enhancement_over_far_field": 16448.28787719775,
-        "near_field_conductance_w_m2_k": 734.2072056866677
+        "near_field_30nm_w_m2": 440.81800629425817,
+        "far_field_1mm_same_materials_w_m2": 0.02680023657084491,
+        "near_field_over_blackbody": 119.8899324428158,
+        "far_field_over_blackbody": 0.007288900421606778,
+        "near_field_enhancement_over_far_field": 16448.287877197676,
+        "near_field_conductance_w_m2_k": 734.2072056866647
       },
       {
         "material_pair": "SiO2/SiO2",
@@ -543,10 +543,10 @@
         "delta_t_k": 0.6003999999999792,
         "blackbody_stefan_boltzmann_w_m2": 3.676855907017182,
         "near_field_30nm_w_m2": 1133.5315873615257,
-        "far_field_1mm_same_materials_w_m2": 2.589069263880367,
+        "far_field_1mm_same_materials_w_m2": 2.5890692638803685,
         "near_field_over_blackbody": 308.28828108227214,
-        "far_field_over_blackbody": 0.7041530398129546,
-        "near_field_enhancement_over_far_field": 437.8143154280258,
+        "far_field_over_blackbody": 0.704153039812955,
+        "near_field_enhancement_over_far_field": 437.81431542802557,
         "near_field_conductance_w_m2_k": 1887.960671821394
       },
       {
@@ -556,12 +556,12 @@
         "t_cold_k": 299.6998,
         "delta_t_k": 0.6003999999999792,
         "blackbody_stefan_boltzmann_w_m2": 3.676855907017182,
-        "near_field_30nm_w_m2": 1.567088900136608,
-        "far_field_1mm_same_materials_w_m2": 0.05203167062334057,
-        "near_field_over_blackbody": 0.4262035118498553,
-        "far_field_over_blackbody": 0.014151131276055584,
+        "near_field_30nm_w_m2": 1.5670889001366084,
+        "far_field_1mm_same_materials_w_m2": 0.05203167062334058,
+        "near_field_over_blackbody": 0.4262035118498554,
+        "far_field_over_blackbody": 0.014151131276055589,
         "near_field_enhancement_over_far_field": 30.117981632395196,
-        "near_field_conductance_w_m2_k": 2.6100747837053
+        "near_field_conductance_w_m2_k": 2.610074783705301
       },
       {
         "material_pair": "Au/Au",
@@ -570,12 +570,12 @@
         "t_cold_k": 76.9228,
         "delta_t_k": 0.15440000000000964,
         "blackbody_stefan_boltzmann_w_m2": 0.015987907834685542,
-        "near_field_30nm_w_m2": 41.02835586443638,
-        "far_field_1mm_same_materials_w_m2": 0.00010728902514671825,
-        "near_field_over_blackbody": 2566.2116825208323,
-        "far_field_over_blackbody": 0.006710635703938462,
-        "near_field_enhancement_over_far_field": 382409.6249204418,
-        "near_field_conductance_w_m2_k": 265.7276934224988
+        "near_field_30nm_w_m2": 41.0283558644361,
+        "far_field_1mm_same_materials_w_m2": 0.00010728902514671812,
+        "near_field_over_blackbody": 2566.2116825208145,
+        "far_field_over_blackbody": 0.006710635703938453,
+        "near_field_enhancement_over_far_field": 382409.62492043973,
+        "near_field_conductance_w_m2_k": 265.727693422497
       },
       {
         "material_pair": "SiO2/SiO2",
@@ -584,12 +584,12 @@
         "t_cold_k": 76.9228,
         "delta_t_k": 0.15440000000000964,
         "blackbody_stefan_boltzmann_w_m2": 0.015987907834685542,
-        "near_field_30nm_w_m2": 0.1598863628370349,
-        "far_field_1mm_same_materials_w_m2": 0.012060688865792604,
-        "near_field_over_blackbody": 10.000455624979503,
-        "far_field_over_blackbody": 0.7543631718733772,
-        "near_field_enhancement_over_far_field": 13.256818463372861,
-        "near_field_conductance_w_m2_k": 1.0355334380636327
+        "near_field_30nm_w_m2": 0.15988636283703475,
+        "far_field_1mm_same_materials_w_m2": 0.012060688865792575,
+        "near_field_over_blackbody": 10.000455624979494,
+        "far_field_over_blackbody": 0.7543631718733754,
+        "near_field_enhancement_over_far_field": 13.256818463372882,
+        "near_field_conductance_w_m2_k": 1.0355334380636319
       },
       {
         "material_pair": "SiO2/Au",
@@ -598,12 +598,12 @@
         "t_cold_k": 76.9228,
         "delta_t_k": 0.15440000000000964,
         "blackbody_stefan_boltzmann_w_m2": 0.015987907834685542,
-        "near_field_30nm_w_m2": 0.001972955203446701,
-        "far_field_1mm_same_materials_w_m2": 0.00018910507489303084,
-        "near_field_over_blackbody": 0.12340296327993601,
-        "far_field_over_blackbody": 0.011828006318798637,
-        "near_field_enhancement_over_far_field": 10.4331161105154,
-        "near_field_conductance_w_m2_k": 0.012778207276208407
+        "near_field_30nm_w_m2": 0.0019729552034466963,
+        "far_field_1mm_same_materials_w_m2": 0.00018910507489303043,
+        "near_field_over_blackbody": 0.1234029632799357,
+        "far_field_over_blackbody": 0.011828006318798613,
+        "near_field_enhancement_over_far_field": 10.433116110515396,
+        "near_field_conductance_w_m2_k": 0.012778207276208375
       },
       {
         "material_pair": "Au/Au",
@@ -612,12 +612,12 @@
         "t_cold_k": 3.9958,
         "delta_t_k": 0.008399999999999963,
         "blackbody_stefan_boltzmann_w_m2": 1.2193586594031896e-07,
-        "near_field_30nm_w_m2": 0.024827789920914417,
-        "far_field_1mm_same_materials_w_m2": 1.8295775632500738e-10,
-        "near_field_over_blackbody": 203613.51214798674,
-        "far_field_over_blackbody": 0.0015004425065103925,
-        "near_field_enhancement_over_far_field": 135702308.66195235,
-        "near_field_conductance_w_m2_k": 2.9556892762993483
+        "near_field_30nm_w_m2": 0.024827789920914452,
+        "far_field_1mm_same_materials_w_m2": 1.8295775632500542e-10,
+        "near_field_over_blackbody": 203613.51214798703,
+        "far_field_over_blackbody": 0.0015004425065103764,
+        "near_field_enhancement_over_far_field": 135702308.661954,
+        "near_field_conductance_w_m2_k": 2.9556892762993523
       },
       {
         "material_pair": "SiO2/SiO2",
@@ -626,12 +626,12 @@
         "t_cold_k": 3.9958,
         "delta_t_k": 0.008399999999999963,
         "blackbody_stefan_boltzmann_w_m2": 1.2193586594031896e-07,
-        "near_field_30nm_w_m2": 4.695696335535719e-07,
-        "far_field_1mm_same_materials_w_m2": 9.582636735600564e-08,
-        "near_field_over_blackbody": 3.8509558277414535,
-        "far_field_over_blackbody": 0.7858751534426096,
-        "near_field_enhancement_over_far_field": 4.900213234725557,
-        "near_field_conductance_w_m2_k": 5.590114685161595e-05
+        "near_field_30nm_w_m2": 4.695696335535721e-07,
+        "far_field_1mm_same_materials_w_m2": 9.582636735600569e-08,
+        "near_field_over_blackbody": 3.8509558277414553,
+        "far_field_over_blackbody": 0.78587515344261,
+        "near_field_enhancement_over_far_field": 4.900213234725556,
+        "near_field_conductance_w_m2_k": 5.5901146851615977e-05
       },
       {
         "material_pair": "SiO2/Au",
@@ -640,12 +640,12 @@
         "t_cold_k": 3.9958,
         "delta_t_k": 0.008399999999999963,
         "blackbody_stefan_boltzmann_w_m2": 1.2193586594031896e-07,
-        "near_field_30nm_w_m2": 3.852299840751808e-09,
-        "far_field_1mm_same_materials_w_m2": 4.521112612252489e-10,
-        "near_field_over_blackbody": 0.03159283620979328,
-        "far_field_over_blackbody": 0.0037077791488070704,
-        "near_field_enhancement_over_far_field": 8.520689863623042,
-        "near_field_conductance_w_m2_k": 4.586071238990268e-07
+        "near_field_30nm_w_m2": 3.8522998407518056e-09,
+        "far_field_1mm_same_materials_w_m2": 4.52111261225249e-10,
+        "near_field_over_blackbody": 0.03159283620979326,
+        "far_field_over_blackbody": 0.0037077791488070713,
+        "near_field_enhancement_over_far_field": 8.520689863623035,
+        "near_field_conductance_w_m2_k": 4.5860712389902647e-07
       },
       {
         "material_pair": "Au/Au",
@@ -654,12 +654,12 @@
         "t_cold_k": 0.019780000000000002,
         "delta_t_k": 0.00043999999999999595,
         "blackbody_stefan_boltzmann_w_m2": 7.98485323230094e-16,
-        "near_field_30nm_w_m2": 4.7827322316467635e-08,
-        "far_field_1mm_same_materials_w_m2": 1.0092422161100643e-16,
-        "near_field_over_blackbody": 59897559.69839607,
-        "far_field_over_blackbody": 0.12639458569224546,
-        "near_field_enhancement_over_far_field": 473893397.96752775,
-        "near_field_conductance_w_m2_k": 0.00010869845981015471
+        "near_field_30nm_w_m2": 4.782732231646765e-08,
+        "far_field_1mm_same_materials_w_m2": 1.009242216110065e-16,
+        "near_field_over_blackbody": 59897559.69839609,
+        "far_field_over_blackbody": 0.12639458569224557,
+        "near_field_enhancement_over_far_field": 473893397.96752757,
+        "near_field_conductance_w_m2_k": 0.00010869845981015475
       },
       {
         "material_pair": "SiO2/SiO2",
@@ -668,12 +668,12 @@
         "t_cold_k": 0.019780000000000002,
         "delta_t_k": 0.00043999999999999595,
         "blackbody_stefan_boltzmann_w_m2": 7.98485323230094e-16,
-        "near_field_30nm_w_m2": 3.0698742495707117e-15,
+        "near_field_30nm_w_m2": 3.069874249570712e-15,
         "far_field_1mm_same_materials_w_m2": 2.8499596669800645e-15,
-        "near_field_over_blackbody": 3.844622011525799,
+        "near_field_over_blackbody": 3.8446220115257996,
         "far_field_over_blackbody": 3.5692073280084715,
         "near_field_enhancement_over_far_field": 1.0771641034568318,
-        "near_field_conductance_w_m2_k": 6.976986930842591e-12
+        "near_field_conductance_w_m2_k": 6.976986930842592e-12
       },
       {
         "material_pair": "SiO2/Au",
@@ -682,12 +682,12 @@
         "t_cold_k": 0.019780000000000002,
         "delta_t_k": 0.00043999999999999595,
         "blackbody_stefan_boltzmann_w_m2": 7.98485323230094e-16,
-        "near_field_30nm_w_m2": 6.087050579108917e-18,
-        "far_field_1mm_same_materials_w_m2": 1.213670799843347e-18,
-        "near_field_over_blackbody": 0.007623246667183704,
-        "far_field_over_blackbody": 0.0015199663219027156,
-        "near_field_enhancement_over_far_field": 5.015404984526772,
-        "near_field_conductance_w_m2_k": 1.3834205861611302e-14
+        "near_field_30nm_w_m2": 6.087050579108915e-18,
+        "far_field_1mm_same_materials_w_m2": 1.2136707998433462e-18,
+        "near_field_over_blackbody": 0.007623246667183703,
+        "far_field_over_blackbody": 0.0015199663219027148,
+        "near_field_enhancement_over_far_field": 5.015404984526774,
+        "near_field_conductance_w_m2_k": 1.3834205861611298e-14
       }
     ],
     "plate_power_examples_au_au": [
@@ -695,49 +695,49 @@
         "plate_area_um2": 100.0,
         "temperature_k": 300.0,
         "delta_t_k": 0.6003999999999792,
-        "near_field_power_w": 4.408180062942601e-08
+        "near_field_power_w": 4.4081800629425815e-08
       },
       {
         "plate_area_um2": 100.0,
         "temperature_k": 77.0,
         "delta_t_k": 0.15440000000000964,
-        "near_field_power_w": 4.102835586443638e-09
+        "near_field_power_w": 4.10283558644361e-09
       },
       {
         "plate_area_um2": 100.0,
         "temperature_k": 4.0,
         "delta_t_k": 0.008399999999999963,
-        "near_field_power_w": 2.482778992091442e-12
+        "near_field_power_w": 2.482778992091445e-12
       },
       {
         "plate_area_um2": 100.0,
         "temperature_k": 0.02,
         "delta_t_k": 0.00043999999999999595,
-        "near_field_power_w": 4.7827322316467636e-18
+        "near_field_power_w": 4.782732231646765e-18
       },
       {
         "plate_area_um2": 10000.0,
         "temperature_k": 300.0,
         "delta_t_k": 0.6003999999999792,
-        "near_field_power_w": 4.408180062942601e-06
+        "near_field_power_w": 4.408180062942582e-06
       },
       {
         "plate_area_um2": 10000.0,
         "temperature_k": 77.0,
         "delta_t_k": 0.15440000000000964,
-        "near_field_power_w": 4.102835586443638e-07
+        "near_field_power_w": 4.10283558644361e-07
       },
       {
         "plate_area_um2": 10000.0,
         "temperature_k": 4.0,
         "delta_t_k": 0.008399999999999963,
-        "near_field_power_w": 2.482778992091442e-10
+        "near_field_power_w": 2.482778992091445e-10
       },
       {
         "plate_area_um2": 10000.0,
         "temperature_k": 0.02,
         "delta_t_k": 0.00043999999999999595,
-        "near_field_power_w": 4.782732231646763e-16
+        "near_field_power_w": 4.782732231646764e-16
       }
     ]
   },
@@ -759,7 +759,7 @@
         "a_over_lambda_t": 0.0010087844957348687,
         "two_a_over_lambda_t": 0.0020175689914697374,
         "ideal_metal_relative_pressure_thermal_correction": 5.523219757822606e-12,
-        "microwave_6ghz_thermal_photon_occupancy": 266.9035903884585,
+        "microwave_6ghz_thermal_photon_occupancy": 266.90359038845855,
         "regime": "quantum regime a << lambda_T"
       },
       {
@@ -781,7 +781,103 @@
         "regime": "quantum regime a << lambda_T"
       }
     ],
-    "interpretation": "At 30 nm, a / lambda_T is 0.0039 even at 300 K, so the ideal-metal thermal correction to the Casimir pressure is about 1.3e-9 relative. Cryogenic operation is required for thermal-drift stability of the gap and for microwave squeezed-vacuum noise suppression (thermal photon occupancy), not because thermal photons erase the 30 nm Casimir pressure. Real-metal Drude corrections change the thermal term but remain small at a << lambda_T; the dominant material correction at 30 nm is finite conductivity (Phase 1 plasma-model factor 0.578)."
+    "interpretation": "At 30 nm, a / lambda_T is 0.0039 even at 300 K, so the ideal-metal thermal correction to the Casimir pressure is about 1.3e-9 relative. Cryogenic operation is required for thermal-drift stability of the gap and for microwave squeezed-vacuum noise suppression (thermal photon occupancy), not because thermal photons erase the 30 nm Casimir pressure. Real-metal finite-conductivity corrections are reported separately by the zero-temperature Lifshitz calculation."
+  },
+  "zero_temperature_lifshitz_casimir": {
+    "formula": "P = -hbar*c/(32*pi^2*a^4) * integral_0^infinity du*u^3 * integral_0^1 dmu * sum_TE,TM [r_pol(i*xi)^2*exp(-u)/(1-r_pol(i*xi)^2*exp(-u))], u=2*a*sqrt(k_perp^2+xi^2/c^2), mu=xi/(c*sqrt(k_perp^2+xi^2/c^2)).",
+    "optical_model": {
+      "plasma_energy_hbar_omega_p_ev": 9.03,
+      "drude_damping_hbar_gamma_ev_literature_case": 0.0345,
+      "drude_damping_hbar_gamma_ev_phase2_case": 0.053,
+      "citation": "Lambrecht and Reynaud, Eur. Phys. J. D 8, 309-318 (2000), https://doi.org/10.1007/s100530050041"
+    },
+    "numerics": {
+      "quadrature": "Gauss-Legendre in u and mu",
+      "order_per_dimension": 96,
+      "dimensionless_u_cutoff": 50.0,
+      "perfect_conductor_control": "The perfect-reflector case is compared against pi^2*hbar*c/(240*a^4)."
+    },
+    "rows": [
+      {
+        "gap_nm": 30.0,
+        "ideal_pressure_magnitude_pa": 1605.0935462317937,
+        "reduction_factor_cases": {
+          "drude_gamma_34p5_mev": 0.1957745456454947,
+          "drude_gamma_53_mev": 0.19520458010098943,
+          "plasma": 0.19698841206986448
+        },
+        "model_sensitivity_min": 0.19520458010098943,
+        "model_sensitivity_max": 0.19698841206986448,
+        "model_sensitivity_span": 0.0017838319688750492,
+        "uncertainty_note": "Model-sensitivity span across Drude damping values used in the project and the plasma model; not a statistical confidence interval."
+      },
+      {
+        "gap_nm": 100.0,
+        "ideal_pressure_magnitude_pa": 13.00125772447753,
+        "reduction_factor_cases": {
+          "drude_gamma_34p5_mev": 0.4374772036610932,
+          "drude_gamma_53_mev": 0.43501213539885153,
+          "plasma": 0.4432794334728163
+        },
+        "model_sensitivity_min": 0.43501213539885153,
+        "model_sensitivity_max": 0.4432794334728163,
+        "model_sensitivity_span": 0.008267298073964757,
+        "uncertainty_note": "Model-sensitivity span across Drude damping values used in the project and the plasma model; not a statistical confidence interval."
+      },
+      {
+        "gap_nm": 300.0,
+        "ideal_pressure_magnitude_pa": 0.16050935462317933,
+        "reduction_factor_cases": {
+          "drude_gamma_34p5_mev": 0.6986153222903151,
+          "drude_gamma_53_mev": 0.6935027963975956,
+          "plasma": 0.7111492672644579
+        },
+        "model_sensitivity_min": 0.6935027963975956,
+        "model_sensitivity_max": 0.7111492672644579,
+        "model_sensitivity_span": 0.01764647086686233,
+        "uncertainty_note": "Model-sensitivity span across Drude damping values used in the project and the plasma model; not a statistical confidence interval."
+      },
+      {
+        "gap_nm": 500.0,
+        "ideal_pressure_magnitude_pa": 0.02080201235916404,
+        "reduction_factor_cases": {
+          "drude_gamma_34p5_mev": 0.7916580588281372,
+          "drude_gamma_53_mev": 0.7857910507295105,
+          "plasma": 0.8062942107720812
+        },
+        "model_sensitivity_min": 0.7857910507295105,
+        "model_sensitivity_max": 0.8062942107720812,
+        "model_sensitivity_span": 0.02050316004257069,
+        "uncertainty_note": "Model-sensitivity span across Drude damping values used in the project and the plasma model; not a statistical confidence interval."
+      },
+      {
+        "gap_nm": 1000.0,
+        "ideal_pressure_magnitude_pa": 0.0013001257724477525,
+        "reduction_factor_cases": {
+          "drude_gamma_34p5_mev": 0.8782583396404144,
+          "drude_gamma_53_mev": 0.872102859108249,
+          "plasma": 0.8940586176131627
+        },
+        "model_sensitivity_min": 0.872102859108249,
+        "model_sensitivity_max": 0.8940586176131627,
+        "model_sensitivity_span": 0.021955758504913714,
+        "uncertainty_note": "Model-sensitivity span across Drude damping values used in the project and the plasma model; not a statistical confidence interval."
+      }
+    ],
+    "experimental_validation": {
+      "published_measurement": "Decca et al., Phys. Rev. D 75, 077101 (2007), https://doi.org/10.1103/PhysRevD.75.077101",
+      "status": "The paper reports measured pressure between gold-coated plates, but its numerical measurement series is not included in this repository. This solver is checked against the ideal-conductor control and previously recorded project theory factors. The paper is contextual only; no fit or point-by-point experimental validation is claimed."
+    },
+    "limitations": [
+      "Zero temperature and identical, planar, semi-infinite surfaces.",
+      "Local Drude/plasma response only; no tabulated optical spectrum, roughness, patch-potential, or finite-size correction.",
+      "The model-sensitivity span is not a statistical uncertainty interval."
+    ]
+  },
+  "lifshitz_gap_tolerance_sensitivity": {
+    "29.5": 331.8330491087349,
+    "30.0": 314.23645973204526,
+    "30.5": 297.83067183961043
   },
   "gap_stability_thermal_expansion": {
     "formula": "delta_a = alpha(T) L_spacer delta_T; allowable delta_T = 0.5 nm / (|alpha| L_spacer)",
@@ -1454,7 +1550,7 @@
         "max_stable_length_um": 21.078849693124344,
         "max_length_over_thickness": 21.078849693124344,
         "tip_deflection_under_casimir_load_at_limit_nm": 2.812500000000001,
-        "root_bending_stress_at_limit_mpa": 4.279030804824757,
+        "root_bending_stress_at_limit_mpa": 4.279030804824758,
         "stress_within_100mpa_allowable": true
       },
       {

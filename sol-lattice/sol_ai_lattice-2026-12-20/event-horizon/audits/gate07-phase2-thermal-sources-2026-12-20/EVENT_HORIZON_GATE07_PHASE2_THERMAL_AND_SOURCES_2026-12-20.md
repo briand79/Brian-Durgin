@@ -136,7 +136,25 @@ Findings:
 | 4 K | 572.5 µm | 5.24 × 10⁻⁵ | 4.0 × 10⁻¹⁷ | 13.4 |
 | 20 mK | 0.1145 m | 2.62 × 10⁻⁷ | 2.5 × 10⁻²⁶ | 5.6 × 10⁻⁷ |
 
-**30 nm stays deep in the quantum regime even at 300 K (a ≪ λ_T).** Cryogenic operation (4 K / 20 mK) is required for **thermal-drift stability** and **microwave squeezed-vacuum noise suppression**, not because thermal photons erase the 30 nm Casimir pressure. The dominant material correction at 30 nm remains finite conductivity (Phase 1 plasma-model factor 0.578 for Au).
+**30 nm stays deep in the quantum regime even at 300 K (a ≪ λ_T).** Cryogenic operation (4 K / 20 mK) is required for **thermal-drift stability** and **microwave squeezed-vacuum noise suppression**, not because thermal photons erase the 30 nm Casimir pressure. The finite-conductivity pressure correction is quantified separately below. Phase 1's 0.578 screening factor is an illustrative energy-density factor; it is a different observable and must not be directly replaced by the pressure ratios below.
+
+#### 4.2.1 Zero-temperature Lifshitz finite-conductivity correction
+
+A new numerical solver evaluates the zero-temperature Lifshitz pressure for identical, planar, semi-infinite Au half-spaces. It uses local Drude and plasma dielectric responses, Gauss-Legendre quadrature in dimensionless frequency and angle (order 96 per dimension, frequency cutoff 50), and an analytic perfect-reflector control. Reduction factors are the magnitudes relative to the ideal-metal pressure; the listed sensitivity range spans model choices and damping parameters, **not a statistical confidence interval**.
+
+| Gap | Ideal pressure (Pa) | Drude γ = 34.5 meV | Drude γ = 53 meV | Plasma |
+| --- | ---: | ---: | ---: | ---: |
+| 30 nm | 1605.09 | 0.195775 | 0.195205 | 0.196988 |
+| 100 nm | 13.0013 | 0.437477 | 0.435012 | 0.443279 |
+| 300 nm | 0.160509 | 0.698615 | 0.693503 | 0.711149 |
+| 500 nm | 0.0208020 | 0.791658 | 0.785791 | 0.806294 |
+| 1000 nm | 0.00130013 | 0.878258 | 0.872103 | 0.894059 |
+
+At 30 nm the calculated Au/Au pressure magnitude is about 314 Pa, compared with the 1605 Pa ideal-metal baseline. These are pressure ratios for the stated planar optical models; the Phase 1 factor of 0.578 applies to an approximate energy-density estimate and is not directly comparable. No corrected energy density is inferred from this pressure calculation. The results do not change the Phase 1 ideal-Casimir baseline or close the Gate 07 source requirement. The pressure reduction factors agree with previously recorded project theory factors at the tabulated precision. This is a theory-code cross-check, **not** a fit to experimental measurements.
+
+Model references: Lambrecht & Reynaud, *Eur. Phys. J. D* 8, 309–318 (2000), [doi:10.1007/s100530050041](https://doi.org/10.1007/s100530050041); Genet, Lambrecht & Reynaud, *Phys. Rev. A* 62, 012110 (2000), [doi:10.1103/PhysRevA.62.012110](https://doi.org/10.1103/PhysRevA.62.012110). Decca et al., *Phys. Rev. D* 75, 077101 (2007), [doi:10.1103/PhysRevD.75.077101](https://doi.org/10.1103/PhysRevD.75.077101), is a measurement reference, but machine-readable measurement data are not included here; no point-by-point data validation was performed.
+
+Limitations: zero temperature, identical planar half-spaces, local Drude/plasma response, and no tabulated optical spectrum, roughness, patch-potential, or finite-size corrections. The 30 ± 0.5 nm pressure sensitivity is reported by the generated results JSON as a gap-tolerance calculation, not as model uncertainty.
 
 ### 4.3 Gap stability and thermal-expansion drift
 
@@ -261,7 +279,7 @@ Stiction: once contact occurs, Casimir + van der Waals adhesion and capillary fo
 
 ## 6. Verification
 
-- Test suite: 33 unit tests, **33 PASS, 0 FAIL, 0 ERROR** (see test_output.txt).
+- Test suite: 37 unit tests, **37 PASS, 0 FAIL, 0 ERROR** (see test_output.txt).
 - Checks include Phase 1 baseline match, loss-degraded squeezing, loss ceilings, thermal wavelength, NFRHT enhancement, CTE at 300 K vs 4 K, drift tolerance, pull-in stiffness, heat-load rollup, honest HOLD_SOURCE_OPEN, exact Muse credit line, absence of the previous coder name, zero references to other projects or to any other ring count, and Omega-clean Python (0 comments, 0 docstrings, 0 dollar signs).
 
 ## 7. Status Statement
