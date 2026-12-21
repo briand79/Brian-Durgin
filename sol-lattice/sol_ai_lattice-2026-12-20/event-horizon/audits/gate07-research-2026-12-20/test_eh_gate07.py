@@ -166,12 +166,12 @@ class TestPackageSeparation(unittest.TestCase):
         return out
 
     def test_zero_excluded_project_references(self):
-        pat = re.compile("q" + "9|quantum[\s_-]*" + "9", re.IGNORECASE)
+        pat = re.compile("q" + "9|quantum[\\s_-]*" + "9", re.IGNORECASE)
         for name, text in self.package_texts().items():
             self.assertIsNone(pat.search(text), name)
 
     def test_zero_multi_ring_study_references(self):
-        pat = re.compile("si" + "x[\s_-]*ring|" + "6[\s_-]*ring", re.IGNORECASE)
+        pat = re.compile("si" + "x[\\s_-]*ring|" + "6[\\s_-]*ring", re.IGNORECASE)
         for name, text in self.package_texts().items():
             self.assertIsNone(pat.search(text), name)
 
