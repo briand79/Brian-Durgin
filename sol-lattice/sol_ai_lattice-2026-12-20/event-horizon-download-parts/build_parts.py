@@ -216,6 +216,17 @@ def write_package_metadata(output_dir, entries, summaries, max_part_bytes):
         "`event-horizon/...` paths, so the extracted files merge back into the",
         "original directory tree.",
         "",
+        "To verify and extract the package safely, run from the repository root:",
+        "",
+        "```powershell",
+        "python .\\sol-lattice\\sol_ai_lattice-2026-12-20\\event-horizon-download-parts\\load_parts.py",
+        "```",
+        "",
+        "The loader validates checksums and file hashes, rejects unsafe paths,",
+        "and leaves identical existing files unchanged. It refuses to overwrite",
+        "a file with different contents. Use `--destination <folder>` to restore",
+        "into another directory.",
+        "",
         "Each part contains at most "
         + format(max_part_bytes)
         + " bytes of uncompressed source content.",
@@ -250,8 +261,8 @@ def write_package_metadata(output_dir, entries, summaries, max_part_bytes):
             "",
             "Regenerate from the repository root with:",
             "",
-            "```sh",
-            "python sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-download-parts/build_parts.py",
+            "```powershell",
+            "python .\\sol-lattice\\sol_ai_lattice-2026-12-20\\event-horizon-download-parts\\build_parts.py",
             "```",
             "",
         ]

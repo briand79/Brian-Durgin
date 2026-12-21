@@ -9,6 +9,17 @@ Download every part and extract all ZIPs into
 `event-horizon/...` paths, so the extracted files merge back into the
 original directory tree.
 
+To verify and extract the package safely, run from the repository root:
+
+```powershell
+python .\sol-lattice\sol_ai_lattice-2026-12-20\event-horizon-download-parts\load_parts.py
+```
+
+The loader validates checksums and file hashes, rejects unsafe paths,
+and leaves identical existing files unchanged. It refuses to overwrite
+a file with different contents. Use `--destination <folder>` to restore
+into another directory.
+
 Each part contains at most 1048576 bytes of uncompressed source content.
 
 | Archive | Files | Source size | ZIP size | SHA-256 |
@@ -26,6 +37,6 @@ size and SHA-256. `SHA256SUMS` verifies the ZIPs and package metadata.
 
 Regenerate from the repository root with:
 
-```sh
-python sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-download-parts/build_parts.py
+```powershell
+python .\sol-lattice\sol_ai_lattice-2026-12-20\event-horizon-download-parts\build_parts.py
 ```
