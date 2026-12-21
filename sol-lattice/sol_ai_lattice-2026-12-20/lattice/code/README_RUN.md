@@ -52,8 +52,10 @@ wallet name and cookie-file path were configured. No cookie contents were
 requested. Local Windows ASan/UBSan coverage remains unavailable because the
 installed runtimes are missing. `.github/workflows/lattice-linux.yml` now
 runs the aggregate suite and sanitizer-enabled Rank 5 and gateway-board tests
-on Ubuntu, plus crypto, pin-map, simulation, and constrained-PNR checks; its
-first remote run is pending.
+on Ubuntu, plus crypto, pin-map, simulation, constrained-PNR, and Event
+Horizon Gate 07/08 regression checks. The first remote workflow run completed
+successfully on 2026-12-21; this Event Horizon CI addition will be exercised
+by the workflow run triggered by the change.
 
 Honest status: simulation/paper only. No hardware flashed, no keys
 (keys USER_SUPPLY, born on Brian's hardware), no deployment, no

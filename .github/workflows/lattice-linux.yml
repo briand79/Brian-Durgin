@@ -48,6 +48,16 @@ jobs:
           python -m unittest -v test_omega_bundle_runner
           python omega_bundle_runner.py --out-dir "$RUNNER_TEMP/omega-bundle"
 
+      - name: Run Event Horizon Gate 07 and 08 regressions
+        run: |
+          python -m pytest -q \
+            sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/audits/gate07-research-2026-12-20/test_eh_gate07.py \
+            sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/audits/gate07-phase2-thermal-sources-2026-12-20/test_eh_gate07_phase2.py \
+            sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/audits/gate07-phase3-blackness-2026-12-20/test_gate07_blackness.py \
+            sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/audits/gate07-phase4-r0-fixes-2026-12-20/test_gate07_r0_fixes.py \
+            sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/audits/gate07-phase5-nbtin-cfrp-2026-12-20/test_gate07_nbtin_cfrp.py \
+            sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/audits/gate08-prefab-2026-12-20/test_eh_gate08.py
+
       - name: Verify Omega pin assignments
         run: |
           python sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/flash-fix-2026-12-19/verify_lpf_pins.py \
