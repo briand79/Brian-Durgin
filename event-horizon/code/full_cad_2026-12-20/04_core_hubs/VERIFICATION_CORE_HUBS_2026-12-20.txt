@@ -1,0 +1,45 @@
+SUBSYSTEM 4 CORE+HUBS VERIFICATION - 44/44 PASS - THIS SUBSYSTEM ONLY
+PASS  D1_CORE_SHELL STEP re-opens, bbox match  
+PASS  D2_FUEL_FEED_PORT STEP re-opens, bbox match  
+PASS  D3_EXHAUST_PORT STEP re-opens, bbox match  
+PASS  D4_INSTRUMENT_FEEDTHROUGH STEP re-opens, bbox match  
+PASS  D5_HUB_SHAFT STEP re-opens, bbox match  
+PASS  D6_PORT_SEAL_RINGS STEP re-opens, bbox match  
+PASS  D7_HUB_SEAL_HOUSING STEP re-opens, bbox match  
+PASS  D8_HUB_TO_SPINE_ADAPTER STEP re-opens, bbox match  
+PASS  D9_HUB_TO_RING_FLANGE STEP re-opens, bbox match  
+PASS  SUBASSEMBLY STEP re-opens  
+PASS  Shell equatorial bbox X = fuel/exhaust boss faces 11530+11550, Y within boss reach of Dia22900 sphere  [23080.2, 22929.9, 23300.3]
+PASS  Shell polar bbox = 22900 + 2x200 boss protrusion  23300.3
+PASS  Shell volume within 6% of analytic hollow sphere (ports/bosses net)  cad 403.26795 m3 vs analytic 402.9 m3
+PASS  Shaft Dia360 == B3 bore Dia360 (record interface)  
+PASS  D9 bore/keyway match B3 (360 / 90x21)  
+PASS  Fuel flange bore == shell fuel bore  
+PASS  Exhaust flange bore == shell exhaust bore  
+PASS  Seal ring ID 356 < shaft 360 (interference, flagged default)  
+PASS  Seal ring OD 380 seats in housing groove (groove OD 384 > 380 > housing ID 372)  
+PASS  Copper centreline R12500 clears shell R11450  
+PASS  Adapter pilot Dia904 clears B3 flange Dia900  
+PASS  Port seal rings are torus solids (D6 has 3 solids)  
+PASS  Seal housing carries 3 modelled seal rings  n_solids=44
+PASS  Assembly z-span = 2x ring-flange top 13600  [23235.6, 22929.9, 27200.2]
+PASS  Assembly contains both poles (solids >= 400)  415
+PASS  D1_CORE_SHELL STEP+STL present >1kB  
+PASS  D2_FUEL_FEED_PORT STEP+STL present >1kB  
+PASS  D3_EXHAUST_PORT STEP+STL present >1kB  
+PASS  D4_INSTRUMENT_FEEDTHROUGH STEP+STL present >1kB  
+PASS  D5_HUB_SHAFT STEP+STL present >1kB  
+PASS  D6_PORT_SEAL_RINGS STEP+STL present >1kB  
+PASS  D7_HUB_SEAL_HOUSING STEP+STL present >1kB  
+PASS  D8_HUB_TO_SPINE_ADAPTER STEP+STL present >1kB  
+PASS  D9_HUB_TO_RING_FLANGE STEP+STL present >1kB  
+PASS  SUBASSEMBLY_CORE_HUBS STEP+STL present >1kB  
+PASS  REF_B3_HUB_BRACKET STEP+STL present >1kB  
+PASS  DRAWING_D1_CORE_SHELL SVG+PDF present  
+PASS  DRAWING_D2_D3_PORTS SVG+PDF present  
+PASS  DRAWING_D4_INSTRUMENT_FEEDTHROUGH SVG+PDF present  
+PASS  DRAWING_D5_HUB_SHAFT SVG+PDF present  
+PASS  DRAWING_D7_SEALS SVG+PDF present  
+PASS  DRAWING_D8_D9_INTERFACES SVG+PDF present  
+PASS  DRAWING_SUBASSEMBLY_CORE_HUBS SVG+PDF present  
+PASS  DXF present  

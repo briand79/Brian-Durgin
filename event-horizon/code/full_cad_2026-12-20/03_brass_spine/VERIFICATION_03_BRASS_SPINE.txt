@@ -1,0 +1,69 @@
+EVENT HORIZON FULL CAD 2026-12-20 - SUBSYSTEM 03 BRASS SPINE - VERIFICATION 67/67 PASS
+
+PASS S1_LONGERON_SEGMENT STEP exists non-empty
+PASS S1_LONGERON_SEGMENT STL exists non-empty
+PASS S1_LONGERON_SEGMENT STEP re-opens, bbox within 10 mm | max delta 0.82 mm
+PASS S1_LONGERON_SEGMENT volume > 0 | 0.06119 m3
+PASS S2_DIAGONAL STEP exists non-empty
+PASS S2_DIAGONAL STL exists non-empty
+PASS S2_DIAGONAL STEP re-opens, bbox within 10 mm | max delta 0.94 mm
+PASS S2_DIAGONAL volume > 0 | 0.01377 m3
+PASS S2B_FACE_STRUT STEP exists non-empty
+PASS S2B_FACE_STRUT STL exists non-empty
+PASS S2B_FACE_STRUT STEP re-opens, bbox within 10 mm | max delta 1.00 mm
+PASS S2B_FACE_STRUT volume > 0 | 0.00191 m3
+PASS S3_NODE_HUB STEP exists non-empty
+PASS S3_NODE_HUB STL exists non-empty
+PASS S3_NODE_HUB STEP re-opens, bbox within 10 mm | max delta 1.50 mm
+PASS S3_NODE_HUB volume > 0 | 0.00676 m3
+PASS S3B_B1_NODE_GUSSET_REF STEP exists non-empty
+PASS S3B_B1_NODE_GUSSET_REF STL exists non-empty
+PASS S3B_B1_NODE_GUSSET_REF STEP re-opens, bbox within 10 mm | max delta 0.40 mm
+PASS S3B_B1_NODE_GUSSET_REF volume > 0 | 0.00294 m3
+PASS S5_LONGERON_SPLICE STEP exists non-empty
+PASS S5_LONGERON_SPLICE STL exists non-empty
+PASS S5_LONGERON_SPLICE STEP re-opens, bbox within 10 mm | max delta 1.10 mm
+PASS S5_LONGERON_SPLICE volume > 0 | 0.02807 m3
+PASS S7_POLE_HUB_FITTING STEP exists non-empty
+PASS S7_POLE_HUB_FITTING STL exists non-empty
+PASS S7_POLE_HUB_FITTING STEP re-opens, bbox within 10 mm | max delta 0.00 mm
+PASS S7_POLE_HUB_FITTING volume > 0 | 0.19568 m3
+PASS S8_COPPER_INTERFACE STEP exists non-empty
+PASS S8_COPPER_INTERFACE STL exists non-empty
+PASS S8_COPPER_INTERFACE STEP re-opens, bbox within 10 mm | max delta 0.00 mm
+PASS S8_COPPER_INTERFACE volume > 0 | 0.07438 m3
+PASS SUBASSY_ONE_BAY STEP exists non-empty
+PASS SUBASSY_ONE_BAY STL exists non-empty
+PASS SUBASSY_ONE_BAY STEP re-opens, bbox within 10 mm | max delta 0.74 mm
+PASS SUBASSY_ONE_BAY volume > 0 | 0.68883 m3
+PASS SUBASSY_FULL_SPINE_32_BAYS STEP exists non-empty
+PASS SUBASSY_FULL_SPINE_32_BAYS STL exists non-empty
+PASS SUBASSY_FULL_SPINE_32_BAYS STEP re-opens, bbox within 10 mm | max delta 0.10 mm
+PASS SUBASSY_FULL_SPINE_32_BAYS volume > 0 | 20.78254 m3
+PASS SUBASSY_NODE_JOINT STEP exists non-empty
+PASS SUBASSY_NODE_JOINT STL exists non-empty
+PASS SUBASSY_NODE_JOINT STEP re-opens, bbox within 10 mm | max delta 0.40 mm
+PASS SUBASSY_NODE_JOINT volume > 0 | 0.00971 m3
+PASS bay pitch = circumference/32 = 2936 record | 2936.41 mm
+PASS nodes = 32 x 8 = 256 of record
+PASS longeron area = 19730 mm2 of record (within 0.05%) | 19738 mm2
+PASS longeron splice stress 98 MPa of record | 97.9 MPa
+PASS longeron splice margin 1.43x of record | 1.43x
+PASS diagonal weld throat 4798 mm2 of record | 4798 mm2
+PASS diagonal weld stress 101 MPa of record | 100.7 MPa
+PASS diagonal weld margin 1.39x of record | 1.39x
+PASS diagonal tube stress < HAZ allowable | 111.7 MPa
+PASS envelope: octagon + tube radius = 1000 half-thickness of record | 1000 mm
+PASS roll-up total stated vs 162.1 t record | total 190.57 t, delta 28.47 t
+PASS full spine solid count >= 1000 | 1538 solids
+PASS drawing DRAWING_S1_LONGERON SVG+PDF
+PASS drawing DRAWING_S2_DIAGONAL_STRUT SVG+PDF
+PASS drawing DRAWING_S3_NODE_JOINT SVG+PDF
+PASS drawing DRAWING_S5_SPLICE SVG+PDF
+PASS drawing DRAWING_S6_WELD_DETAILS SVG+PDF
+PASS drawing DRAWING_S78_END_FITTINGS SVG+PDF
+PASS drawing DRAWING_GA_FULL_SPINE SVG+PDF
+PASS drawing DRAWING_ONE_BAY SVG+PDF
+PASS drawing DRAWING_GA_FULL_SPINE DXF
+PASS drawing DRAWING_S1_LONGERON DXF
+PASS renders >= 10 PNG | 12 renders

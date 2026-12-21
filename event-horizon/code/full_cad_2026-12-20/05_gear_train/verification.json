@@ -1,0 +1,281 @@
+{
+ "tests": [
+  {
+   "test": "ratio_product_stages_ABC",
+   "pass": true,
+   "detail": "A*B*C = 100.0"
+  },
+  {
+   "test": "ratio_product_total_3000",
+   "pass": true,
+   "detail": "5 x 5 x 4 x 30 = 3000.0"
+  },
+  {
+   "test": "final_ratios_all_30",
+   "pass": true,
+   "detail": "840/28=720/24=600/20=30"
+  },
+  {
+   "test": "rpm_chain",
+   "pass": true,
+   "detail": "[1500.0, 300.0, 60.0, 15.0, 0.5]"
+  },
+  {
+   "test": "output_rpm_record",
+   "pass": true,
+   "detail": "0.5 RPM"
+  },
+  {
+   "test": "centre_distance_stage_A",
+   "pass": true,
+   "detail": "600.0 mm"
+  },
+  {
+   "test": "centre_distance_stage_B",
+   "pass": true,
+   "detail": "600.0 mm"
+  },
+  {
+   "test": "centre_distance_stage_C",
+   "pass": true,
+   "detail": "625.0 mm"
+  },
+  {
+   "test": "pitch_d_S1_PINION",
+   "pass": true,
+   "detail": "200.0"
+  },
+  {
+   "test": "tip_root_S1_PINION",
+   "pass": true,
+   "detail": "tip 220.0 root 175.0"
+  },
+  {
+   "test": "pitch_d_S1_WHEEL",
+   "pass": true,
+   "detail": "1000.0"
+  },
+  {
+   "test": "tip_root_S1_WHEEL",
+   "pass": true,
+   "detail": "tip 1020.0 root 975.0"
+  },
+  {
+   "test": "pitch_d_S2_PINION",
+   "pass": true,
+   "detail": "200.0"
+  },
+  {
+   "test": "tip_root_S2_PINION",
+   "pass": true,
+   "detail": "tip 220.0 root 175.0"
+  },
+  {
+   "test": "pitch_d_S2_WHEEL",
+   "pass": true,
+   "detail": "1000.0"
+  },
+  {
+   "test": "tip_root_S2_WHEEL",
+   "pass": true,
+   "detail": "tip 1020.0 root 975.0"
+  },
+  {
+   "test": "pitch_d_S3_PINION",
+   "pass": true,
+   "detail": "250.0"
+  },
+  {
+   "test": "tip_root_S3_PINION",
+   "pass": true,
+   "detail": "tip 270.0 root 225.0"
+  },
+  {
+   "test": "pitch_d_S3_WHEEL",
+   "pass": true,
+   "detail": "1000.0"
+  },
+  {
+   "test": "tip_root_S3_WHEEL",
+   "pass": true,
+   "detail": "tip 1020.0 root 975.0"
+  },
+  {
+   "test": "pitch_d_P_X",
+   "pass": true,
+   "detail": "1428.5600000000002"
+  },
+  {
+   "test": "tip_root_P_X",
+   "pass": true,
+   "detail": "tip 1530.6000000000001 root 1301.0100000000002"
+  },
+  {
+   "test": "pitch_d_P_Y",
+   "pass": true,
+   "detail": "1220.4"
+  },
+  {
+   "test": "tip_root_P_Y",
+   "pass": true,
+   "detail": "tip 1322.1000000000001 root 1093.275"
+  },
+  {
+   "test": "pitch_d_P_BRASS",
+   "pass": true,
+   "detail": "997.0"
+  },
+  {
+   "test": "tip_root_P_BRASS",
+   "pass": true,
+   "detail": "tip 1096.7 root 872.375"
+  },
+  {
+   "test": "step_reopen_S1_PINION_20T.step",
+   "pass": true,
+   "detail": "[219.9, 219.9, 50.0] vs [219.9, 219.9, 50.0]"
+  },
+  {
+   "test": "step_reopen_S1_WHEEL_100T.step",
+   "pass": true,
+   "detail": "[1020.0, 1020.0, 75.0] vs [1020.0, 1020.0, 75.0]"
+  },
+  {
+   "test": "step_reopen_S2_PINION_20T.step",
+   "pass": true,
+   "detail": "[219.9, 219.9, 60.0] vs [219.9, 219.9, 60.0]"
+  },
+  {
+   "test": "step_reopen_S2_WHEEL_100T.step",
+   "pass": true,
+   "detail": "[1020.0, 1020.0, 85.0] vs [1020.0, 1020.0, 85.1]"
+  },
+  {
+   "test": "step_reopen_S3_PINION_25T.step",
+   "pass": true,
+   "detail": "[269.3, 269.8, 70.0] vs [269.3, 269.8, 70.1]"
+  },
+  {
+   "test": "step_reopen_S3_WHEEL_100T.step",
+   "pass": true,
+   "detail": "[1020.0, 1020.0, 95.0] vs [1020.0, 1020.0, 95.1]"
+  },
+  {
+   "test": "step_reopen_P_X_PINION_FINAL_STAGE_REF.step",
+   "pass": true,
+   "detail": "[1530.1, 1530.1, 460.0] vs [1530.1, 1530.1, 460.1]"
+  },
+  {
+   "test": "step_reopen_P_Y_PINION_FINAL_STAGE_REF.step",
+   "pass": true,
+   "detail": "[1321.6, 1321.6, 460.0] vs [1321.6, 1321.6, 460.1]"
+  },
+  {
+   "test": "step_reopen_P_BRASS_PINION_FINAL_STAGE_REF.step",
+   "pass": true,
+   "detail": "[1096.2, 1096.2, 460.0] vs [1096.2, 1096.2, 460.1]"
+  },
+  {
+   "test": "step_reopen_SHAFT_0.step",
+   "pass": true,
+   "detail": "[104.0, 104.0, 660.0] vs [104.0, 104.0, 660.0]"
+  },
+  {
+   "test": "step_reopen_SHAFT_1.step",
+   "pass": true,
+   "detail": "[144.0, 144.0, 540.0] vs [144.0, 144.0, 540.0]"
+  },
+  {
+   "test": "step_reopen_SHAFT_2.step",
+   "pass": true,
+   "detail": "[224.0, 224.0, 540.0] vs [224.1, 224.0, 540.1]"
+  },
+  {
+   "test": "step_reopen_SHAFT_3.step",
+   "pass": true,
+   "detail": "[324.0, 324.0, 1920.0] vs [324.1, 324.0, 1920.1]"
+  },
+  {
+   "test": "step_reopen_BEARING_FOR_SHAFT_D80.step",
+   "pass": true,
+   "detail": "[140.0, 140.0, 33.0] vs [140.0, 140.0, 33.0]"
+  },
+  {
+   "test": "step_reopen_BEARING_FOR_SHAFT_D120.step",
+   "pass": true,
+   "detail": "[215.0, 215.0, 40.0] vs [215.1, 215.0, 40.1]"
+  },
+  {
+   "test": "step_reopen_BEARING_FOR_SHAFT_D200.step",
+   "pass": true,
+   "detail": "[340.0, 340.0, 55.0] vs [340.1, 340.0, 55.1]"
+  },
+  {
+   "test": "step_reopen_BEARING_FOR_SHAFT_D300.step",
+   "pass": true,
+   "detail": "[480.0, 480.0, 70.0] vs [480.1, 480.0, 70.2]"
+  },
+  {
+   "test": "step_reopen_HOUSING_CASE_SECTIONED.step",
+   "pass": true,
+   "detail": "[1880.0, 1880.0, 500.0] vs [1880.0, 1880.0, 500.1]"
+  },
+  {
+   "test": "step_reopen_HOUSING_CASE_FULL.step",
+   "pass": true,
+   "detail": "[1880.0, 1880.0, 500.0] vs [1880.0, 1880.0, 500.1]"
+  },
+  {
+   "test": "step_reopen_HOUSING_COVER_SECTIONED.step",
+   "pass": true,
+   "detail": "[1880.0, 1880.0, 62.0] vs [1880.0, 1880.0, 62.2]"
+  },
+  {
+   "test": "step_reopen_END_CAP_SHAFT1_FRONT.step",
+   "pass": true,
+   "detail": "[285.0, 285.0, 22.0] vs [285.1, 285.0, 22.1]"
+  },
+  {
+   "test": "step_reopen_LIP_SEAL_INPUT_D80.step",
+   "pass": true,
+   "detail": "[140.0, 140.0, 18.0] vs [140.0, 140.0, 18.0]"
+  },
+  {
+   "test": "step_reopen_LIP_SEAL_OUTPUT_D300.step",
+   "pass": true,
+   "detail": "[480.0, 480.0, 18.0] vs [480.1, 480.0, 18.1]"
+  },
+  {
+   "test": "step_reopen_COVER_FASTENER_SET_12xM16.step",
+   "pass": true,
+   "detail": "[1800.4, 1800.4, 92.0] vs [1800.4, 1800.4, 92.0]"
+  },
+  {
+   "test": "bearing_balls_D80",
+   "pass": true,
+   "detail": "{'bore': 80.0, 'OD': 140.0, 'width': 33.0, 'balls': 9, 'ball_d': 21.6}"
+  },
+  {
+   "test": "bearing_balls_D120",
+   "pass": true,
+   "detail": "{'bore': 120.0, 'OD': 215.0, 'width': 40.0, 'balls': 10, 'ball_d': 34.2}"
+  },
+  {
+   "test": "bearing_balls_D200",
+   "pass": true,
+   "detail": "{'bore': 200.0, 'OD': 340.0, 'width': 55.0, 'balls': 12, 'ball_d': 50.4}"
+  },
+  {
+   "test": "bearing_balls_D300",
+   "pass": true,
+   "detail": "{'bore': 300.0, 'OD': 480.0, 'width': 70.0, 'balls': 14, 'ball_d': 64.8}"
+  },
+  {
+   "test": "step_reopen_SUBASSEMBLY",
+   "pass": true,
+   "detail": "vol 1.946 m3"
+  }
+ ],
+ "passed": 55,
+ "total": 55
+}

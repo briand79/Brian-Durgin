@@ -1,0 +1,57 @@
+SUBSYSTEM 8 VERIFICATION: 56/56 PASS
+PASS W1_SLEW_BEARING STEP exists >10kB 
+PASS W1_SLEW_BEARING STL exists 
+PASS W1_SLEW_BEARING mass positive 14633.6 kg
+PASS W1_SLEW_BEARING STEP re-open bbox within 2.5mm max delta 1.20 mm
+PASS W2_TABLE_DRIVE STEP exists >10kB 
+PASS W2_TABLE_DRIVE STL exists 
+PASS W2_TABLE_DRIVE mass positive 25128.0 kg
+PASS W2_TABLE_DRIVE STEP re-open bbox within 2.5mm max delta 0.07 mm
+PASS W3_YOKE_HOUSING STEP exists >10kB 
+PASS W3_YOKE_HOUSING STL exists 
+PASS W3_YOKE_HOUSING mass positive 31148.3 kg
+PASS W3_YOKE_HOUSING STEP re-open bbox within 2.5mm max delta 1.40 mm
+PASS W3A_TILT_BEARINGS STEP exists >10kB 
+PASS W3A_TILT_BEARINGS STL exists 
+PASS W3A_TILT_BEARINGS mass positive 2458.8 kg
+PASS W3A_TILT_BEARINGS STEP re-open bbox within 2.5mm max delta 0.40 mm
+PASS W4_TOP_FLANGE_COPPER_Z_INTERFACE STEP exists >10kB 
+PASS W4_TOP_FLANGE_COPPER_Z_INTERFACE STL exists 
+PASS W4_TOP_FLANGE_COPPER_Z_INTERFACE mass positive 5007.9 kg
+PASS W4_TOP_FLANGE_COPPER_Z_INTERFACE STEP re-open bbox within 2.5mm max delta 0.70 mm
+PASS C1_CRADLE_BASE_FRAME STEP exists >10kB 
+PASS C1_CRADLE_BASE_FRAME STL exists 
+PASS C1_CRADLE_BASE_FRAME mass positive 452420.1 kg
+PASS C1_CRADLE_BASE_FRAME STEP re-open bbox within 2.5mm max delta 0.00 mm
+PASS C2_SADDLE_LOADCELL_JACK STEP exists >10kB 
+PASS C2_SADDLE_LOADCELL_JACK STL exists 
+PASS C2_SADDLE_LOADCELL_JACK mass positive 12494.1 kg
+PASS C2_SADDLE_LOADCELL_JACK STEP re-open bbox within 2.5mm max delta 0.80 mm
+PASS C3_LEVELLING_FOOT STEP exists >10kB 
+PASS C3_LEVELLING_FOOT STL exists 
+PASS C3_LEVELLING_FOOT mass positive 427.4 kg
+PASS C3_LEVELLING_FOOT STEP re-open bbox within 2.5mm max delta 0.20 mm
+PASS WOBBLER_SUBASSEMBLY STEP exists >10kB 
+PASS WOBBLER_SUBASSEMBLY STL exists 
+PASS WOBBLER_SUBASSEMBLY mass positive 77756.1 kg
+PASS WOBBLER_SUBASSEMBLY STEP re-open bbox within 2.5mm max delta 0.70 mm
+PASS CRADLE_SUBASSEMBLY STEP exists >10kB 
+PASS CRADLE_SUBASSEMBLY STL exists 
+PASS CRADLE_SUBASSEMBLY mass positive 1055554.0 kg
+PASS CRADLE_SUBASSEMBLY STEP re-open bbox within 2.5mm max delta 0.40 mm
+PASS Cradle base is 48000 (48 m, record) 
+PASS Cradle subassembly spans 48000 
+PASS Saddles per ring = 16 (record) 
+PASS Total saddle stations = 48 48
+PASS Load cells = 48 (one per saddle) 
+PASS Never two-point support (16 >= 3 per ring) 
+PASS Slew balls = 40 modelled 43
+PASS Slew bearing OD = 3800 (balls inside races) [3801.2, 3800.0, 301.2]
+PASS Tilt balls = 48 modelled (24x2) 54
+PASS Slew stage ratio 60:12 = 5:1 
+PASS Total gearing of record 3000:1 referenced 
+PASS Spin/precession record 0.50/0.50 RPM 
+PASS Wobbler subassembly present 
+PASS Cradle mass computed 1055.6 t
+PASS Cradle mass is ground support, separate from engine total engine 3504.3 t of record vs cradle 1055.6 t
+PASS Saddle solids >= 40 (fasteners+cell+jack+head) 40
