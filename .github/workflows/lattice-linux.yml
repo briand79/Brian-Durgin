@@ -44,6 +44,9 @@ jobs:
       - name: Run gateway board tests with ASan and UBSan
         run: bash sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/gateway_board_fixes_2026-12-19/run_tests.sh
 
+      - name: Verify gateway manifest checkout bytes
+        run: python -m unittest discover -s sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/gateway-board-2026-12-19 -p test_manifest_checkout.py -v
+
       - name: Run C crypto tests
         run: make -C sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/advanced_coding_2026_12_18/c_crypto clean test
 
