@@ -1,0 +1,22 @@
+# Flash-Fix Package
+
+This dated package contains the corrected LPF, RTL sources, bitstream build
+script, flash gate, package verifiers, tests, checksum manifest, and the
+historical results in `FLASH_FIX_REPORT_2026-12-19.md`.
+
+## Checks and build
+
+- `make verify` checks LPF pins, package hashes, and the test suite. It expects
+  the required FPGA build artifacts to exist.
+- `make bit` rebuilds the bitstream and updates `SHA256SUMS`; it requires
+  Yosys, nextpnr-ecp5, and ecppack.
+- `make flash-dry-run` exercises the gated dry-run path and is documented to
+  touch no hardware.
+
+## Hardware status
+
+The report records that nothing was flashed or deployed. A real flash requires
+both `MB1364_VERIFIED=1` after bench sign-off and `BRIAN_FLASH_ORDER=1` from
+Brian, plus a verified bitstream and `FLASH_DRY_RUN=0`. Do not use the real
+flash path without those approvals. See the report for the full gate sequence
+and test history.

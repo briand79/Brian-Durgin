@@ -1,0 +1,20 @@
+# Chip / SOL Lattice / Plane / Q9 Audit
+
+This folder contains the dated paper-and-simulation audit and a test for its
+key topics and arithmetic:
+
+- `CHIP_LATTICE_PLANE_Q9_AUDIT_2026-12-19.md` is the primary audit, including
+  status, cross-checks, decisions, and remaining work.
+- `test_chip_lattice_plane_q9_audit.py` checks required audit topics and basic
+  arithmetic. It also checks optional staged package files under
+  `~/workspace/your_files`; that check is skipped when the directory is absent.
+
+Run the local checks with:
+
+```sh
+python -m unittest -v test_chip_lattice_plane_q9_audit.py
+```
+
+This is documentation and test coverage only. It does not validate physical
+hardware, authorize flashing, or claim fabrication, deployment, certification,
+or an independent audit. See the audit for detailed limits and open decisions.
