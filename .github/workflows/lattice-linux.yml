@@ -29,7 +29,7 @@ jobs:
       - name: Run Sol AI Lattice advisory checks
         run: python sol-lattice/sol_ai_lattice-2026-12-20/test_sol_ai_lattice.py
 
-      - name: Scan non-CAD Python for stale machine roots
+      - name: Scan executable Python for stale machine roots
         run: python sol-lattice/sol_ai_lattice-2026-12-20/test_bad_root_paths.py
 
       - name: Run Quantum Nine Prime simulation checks
