@@ -1,5 +1,10 @@
 import os, sys, glob
-sys.path.insert(0, "/home/hatch/workspace/your_files/EVENT_HORIZON_CAD_SOLIDS_2026-12-20/src")
+prior_src = os.environ.get(
+    "EVENT_HORIZON_CAD_PRIOR_SRC",
+    os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "prior", "src"),
+)
+if os.path.isdir(prior_src):
+    sys.path.insert(0, prior_src)
 # reuse prior package renderer (numpy-stl painter) verbatim in behaviour
 import importlib.util
 spec = importlib.util.spec_from_file_location("prior_renders", "/tmp/_no_render_exec.py")

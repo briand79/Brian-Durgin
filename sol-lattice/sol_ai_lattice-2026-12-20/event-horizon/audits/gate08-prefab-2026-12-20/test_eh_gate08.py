@@ -12,7 +12,10 @@ import eh_gate08_bom_closure as bom
 import eh_gate08_electrical_arcflash as elec
 import eh_gate08_audit as audit
 
-ADV = Path("/workspace/event_horizon_advanced_test_2026-12-19")
+ADV = Path(os.environ.get(
+    "EVENT_HORIZON_ADVANCED_TEST_ROOT",
+    str(HERE.parent / "event_horizon_advanced_test_2026-12-19"),
+))
 
 
 class TestBomClosure(unittest.TestCase):

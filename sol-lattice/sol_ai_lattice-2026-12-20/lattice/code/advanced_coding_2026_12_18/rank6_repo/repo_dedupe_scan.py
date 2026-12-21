@@ -614,7 +614,7 @@ def self_test():
 def main(argv):
     if "--self-test" in argv:
         return self_test()
-    root = Path.home() / "workspace" / "Brian-Durgin"
+    root = Path(__file__).resolve().parents[6]
     out_dir = Path(__file__).resolve().parent
     index = 0
     while index < len(argv):

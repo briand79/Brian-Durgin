@@ -550,7 +550,7 @@ def generate(repo, test_root, output):
 def main(argv=None):
     here = pathlib.Path(__file__).resolve().parent
     parser = argparse.ArgumentParser(description="Generate a paper-only SOC 2 evidence pack from git history and test result files.")
-    parser.add_argument("--repo", default=str(pathlib.Path.home() / "workspace" / "Brian-Durgin"))
+    parser.add_argument("--repo", default=str(pathlib.Path(__file__).resolve().parents[6]))
     parser.add_argument("--test-root", default=str(here.parent))
     parser.add_argument("--output", default=str(here))
     args = parser.parse_args(argv)

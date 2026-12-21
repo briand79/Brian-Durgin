@@ -1,10 +1,13 @@
 import os, sys, glob
-sys.path.insert(0, os.path.expanduser(
-    "~/workspace/your_files/EVENT_HORIZON_CAD_SOLIDS_2026-12-20/src"))
+prior_src = os.environ.get(
+    "EVENT_HORIZON_CAD_PRIOR_SRC",
+    os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "prior", "src"),
+)
+if os.path.isdir(prior_src):
+    sys.path.insert(0, prior_src)
 import importlib.util
-spec = importlib.util.spec_from_file_location(
-    "prior_renders", os.path.expanduser(
-        "~/workspace/your_files/EVENT_HORIZON_CAD_SOLIDS_2026-12-20/src/renders.py"))
+prior_renders = os.path.join(prior_src, "renders.py")
+spec = importlib.util.spec_from_file_location("prior_renders", prior_renders)
 # prior renders.py renders on import with its own ROOT; instead copy its function:
 import numpy as np, math
 import matplotlib

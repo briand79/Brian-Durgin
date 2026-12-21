@@ -1299,7 +1299,7 @@ class UDPTransport:
         for s in (self.sock,self._tx):
             if s is not None: s.close()
         self.sock=self._tx=None
-CBASE_CORE_DIR="/workspace/cbase_omega_tron"
+CBASE_CORE_DIR=os.environ.get("CBASE_CORE_DIR", os.path.join(os.path.dirname(os.path.abspath(__file__)), "cbase_omega_tron"))
 class CBaseAdapter:
     def __init__(self,plane:Plane,node_address:int):
         self.plane=plane; self.node_address=node_address
@@ -1314,7 +1314,7 @@ class CBaseAdapter:
                 "daemons_built":False,"status":"UNBUILT SKELETON — adapter runs against in-process Plane only",
                 "telemetry_ports":sorted(TELEMETRY_PORTS)}
     def ipc_call(self,port:int,method:str,params:dict|None=None)->dict:
-        raise NotImplementedError("C-Base core daemons (/workspace/cbase_omega_tron) are unbuilt skeletons; "
+        raise NotImplementedError("C-Base core daemons in CBASE_CORE_DIR are unbuilt skeletons; "
                                   "IPC on 991/3000-3002/8000 not available yet")
 def _op(g:Plane,action:str,params:dict|None=None,now:float|None=None)->dict:
     return g.sim_operator.authorize(action,params or {},now)
@@ -2084,7 +2084,7 @@ def blueprint_export()->dict:
      "all_stop":{"signal":ALL_STOP_SIGNAL,"authorisation":"operator token OR signed 7-of-11 quorum (kind all_stop)",
         "effect":"purge every node signer, revoke current epochs, log ALL_STOP; resume needs re-enrollment + quorum + operator"},
      "ports":{"table":port_table(),"telemetry_only":sorted(TELEMETRY_PORTS),"admin":[995],"control":[991,3000,3002,8000],"ui":[999],
-        "lattice_transport":[LATTICE_UDP_PORT],"cbase_core_daemons":"UNBUILT skeletons (/workspace/cbase_omega_tron); adapter talks to in-process Plane only"},
+        "lattice_transport":[LATTICE_UDP_PORT],"cbase_core_daemons":"UNBUILT skeletons in CBASE_CORE_DIR; adapter talks to in-process Plane only"},
      "diagrams":{"files":list(DIAGRAM_FILES),"size":list(DIAGRAM_SIZE)}}
 def print_summary()->None:
     L=lambda s="": print(s)

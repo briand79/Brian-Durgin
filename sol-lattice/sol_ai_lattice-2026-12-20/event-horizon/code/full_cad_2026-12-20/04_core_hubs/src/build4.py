@@ -5,7 +5,10 @@ from params4 import *
 import parts4 as P
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PRIOR = os.path.expanduser("~/workspace/your_files/EVENT_HORIZON_CAD_SOLIDS_2026-12-20")
+PRIOR = os.environ.get(
+    "EVENT_HORIZON_CAD_PRIOR",
+    os.path.join(os.path.dirname(ROOT), "prior"),
+)
 PARTS = []
 
 def reg(name, solids, material, desc):

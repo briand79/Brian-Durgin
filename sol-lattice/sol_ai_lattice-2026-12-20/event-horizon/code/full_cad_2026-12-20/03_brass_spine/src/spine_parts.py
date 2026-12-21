@@ -1,7 +1,11 @@
 import math, sys, os
 import cadquery as cq
-sys.path.insert(0, os.path.expanduser(
-    "~/workspace/your_files/EVENT_HORIZON_CAD_SOLIDS_2026-12-20/src"))
+prior_src = os.environ.get(
+    "EVENT_HORIZON_CAD_PRIOR_SRC",
+    os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "prior", "src"),
+)
+if os.path.isdir(prior_src):
+    sys.path.insert(0, prior_src)
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
 from spine_params import *
 import parts as prior_parts          # bolt_stack / hex_prism of record toolchain
@@ -109,8 +113,11 @@ def s3_node_hub():
     return union_all(solids).val()
 
 def b1_solid():
-    p = os.path.expanduser(
-        "~/workspace/your_files/EVENT_HORIZON_CAD_SOLIDS_2026-12-20/step/B1_NODE_GUSSET_BRACKET.step")
+    prior_step = os.environ.get(
+        "EVENT_HORIZON_CAD_PRIOR_STEP",
+        os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "prior", "step"),
+    )
+    p = os.path.join(prior_step, "B1_NODE_GUSSET_BRACKET.step")
     return cq.importers.importStep(p).val()
 
 # ---------- S5 longeron splice fitting (local: tube axis +Z, joint at z=0) ----------

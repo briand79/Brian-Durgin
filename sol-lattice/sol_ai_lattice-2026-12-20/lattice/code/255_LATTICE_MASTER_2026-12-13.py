@@ -1704,10 +1704,10 @@ class UDPTransport:
             if s is not None: s.close()
         self.sock=self._tx=None
 
-CBASE_CORE_DIR="/workspace/cbase_omega_tron"
+CBASE_CORE_DIR=os.environ.get("CBASE_CORE_DIR", os.path.join(os.path.dirname(os.path.abspath(__file__)), "cbase_omega_tron"))
 class CBaseAdapter:
     """Typed integration boundary between the Grid and C-Base core daemons.
-    STATUS: the C-Base core daemons in /workspace/cbase_omega_tron are still
+    STATUS: the C-Base core daemons in CBASE_CORE_DIR are still
     UNBUILT SKELETONS. This adapter is co-located with a node (node-side
     signing) and talks to the in-process Grid only; daemon IPC is not
     implemented until those binaries exist."""
@@ -1724,7 +1724,7 @@ class CBaseAdapter:
                 "daemons_built":False,"status":"UNBUILT SKELETON — adapter runs against in-process Grid only",
                 "telemetry_ports":sorted(TELEMETRY_PORTS)}
     def ipc_call(self,port:int,method:str,params:dict|None=None)->dict:
-        raise NotImplementedError("C-Base core daemons (/workspace/cbase_omega_tron) are unbuilt skeletons; "
+        raise NotImplementedError("C-Base core daemons in CBASE_CORE_DIR are unbuilt skeletons; "
                                   "IPC on 991/3000-3002/8000 not available yet")
 
 
@@ -2682,7 +2682,7 @@ def blueprint_export()->dict:
      "all_stop":{"broadcast":hex_of(ALL_STOP_BROADCAST),"authorisation":"operator token OR signed 7-of-11 quorum (kind all_stop)",
         "effect":"purge every node signer, revoke current epochs, log ALL_STOP; resume needs re-enrollment + quorum + operator"},
      "ports":{"table":port_table(),"telemetry_only":sorted(TELEMETRY_PORTS),"admin":[995],"control":[991,3000,3002,8000],"ui":[999],
-        "lattice_transport":[LATTICE_UDP_PORT],"cbase_core_daemons":"UNBUILT skeletons (/workspace/cbase_omega_tron); adapter talks to in-process Grid only"},
+        "lattice_transport":[LATTICE_UDP_PORT],"cbase_core_daemons":"UNBUILT skeletons in CBASE_CORE_DIR; adapter talks to in-process Grid only"},
      "diagrams":{"files":list(DIAGRAM_FILES),"size":list(DIAGRAM_SIZE)}}
 
 def print_summary()->None:

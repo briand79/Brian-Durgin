@@ -1,6 +1,7 @@
 import ast
 import io
 import math
+import os
 import sys
 import tokenize
 import unittest
@@ -10,7 +11,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import a125_hold_timer as a
 
 HERE = Path(__file__).resolve().parent
-REFERENCE = Path("/workspace/negative_test_fixes_2026-12-19/fixed_files/planetary_hold_timer.py")
+REFERENCE = Path(os.environ.get(
+    "A125_REFERENCE_PHT",
+    str(HERE.parent.parent / "lattice" / "code" / "verified-fixes-2026-12-19" / "negative-test" / "planetary_hold_timer.py"),
+))
 DOLLAR = chr(36)
 
 

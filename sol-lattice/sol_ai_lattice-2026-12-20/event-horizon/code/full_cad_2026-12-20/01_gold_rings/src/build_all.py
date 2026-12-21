@@ -5,7 +5,7 @@ from params import *
 import parts as P
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PRIOR = "/home/hatch/workspace/your_files/EVENT_HORIZON_CAD_SOLIDS_2026-12-20"
+PRIOR = os.environ.get("EVENT_HORIZON_CAD_PRIOR", os.path.join(os.path.dirname(ROOT), "prior"))
 os.makedirs(os.path.join(ROOT, "step"), exist_ok=True)
 os.makedirs(os.path.join(ROOT, "stl"), exist_ok=True)
 

@@ -39,7 +39,7 @@ import time
 import zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-GRID = os.environ.get("SOL_LATTICE_GRID", "/workspace/the_grid")
+GRID = os.environ.get("SOL_LATTICE_GRID", os.path.join(HERE, "grid"))
 for _p in (HERE, GRID):
     if os.path.isdir(_p) and _p not in sys.path:
         sys.path.insert(0, _p)

@@ -9,7 +9,10 @@ import py_compile
 import subprocess
 import sys
 
-ROOT = "/workspace/event_horizon_advanced_test_2026-12-19"
+ROOT = os.environ.get(
+    "EVENT_HORIZON_ADVANCED_TEST_ROOT",
+    os.path.join(os.path.dirname(os.path.abspath(__file__)), "advanced_test"),
+)
 SRC = os.path.join(ROOT, "source_pull")
 
 
@@ -121,9 +124,12 @@ class Runner:
             r = subprocess.run(cmd, cwd=os.path.dirname(path), env=env, capture_output=True, text=True, timeout=15)
             self.record(cat, f"run_portable_{os.path.basename(rel)}", r.returncode == 0, (r.stderr.strip().splitlines()[-1] if r.stderr.strip() else r.stdout.strip()[:120]) if r.returncode else "PASS")
 
-        # 1e. Run steering_spin.py (local /workspace/negzero_search/steering_spin.py or fixed copy)
+        # 1e. Run steering_spin.py from the configured external root or the fixed copy
         steer_cand = os.path.join(self.target_dir, "local/steering_spin.py")
-        steer_path = steer_cand if os.path.exists(steer_cand) else "/workspace/negzero_search/steering_spin.py"
+        steer_path = steer_cand if os.path.exists(steer_cand) else os.environ.get(
+            "EVENT_HORIZON_STEERING_SPIN",
+            os.path.join(os.path.dirname(os.path.abspath(__file__)), "local", "steering_spin.py"),
+        )
         r = subprocess.run([sys.executable, steer_path], capture_output=True, text=True, timeout=15)
         self.record(cat, "run_portable_steering_spin.py", r.returncode == 0, (r.stderr.strip().splitlines()[-1] if r.stderr.strip() else "") if r.returncode else "PASS")
 

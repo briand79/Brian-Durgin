@@ -1,7 +1,12 @@
-import math, sys
+import math, os, sys
 import cadquery as cq
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
-sys.path.insert(0, "/home/hatch/workspace/your_files/EVENT_HORIZON_CAD_SOLIDS_2026-12-20/src")
+prior_src = os.environ.get(
+    "EVENT_HORIZON_CAD_PRIOR_SRC",
+    os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "prior", "src"),
+)
+if os.path.isdir(prior_src):
+    sys.path.insert(0, prior_src)
 from params_z import *
 from parts import bolt_stack   # reuse: full washer/head/shank/washer/nut stacks
 
