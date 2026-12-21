@@ -1,14 +1,4 @@
 import os, sys, glob
-prior_src = os.environ.get(
-    "EVENT_HORIZON_CAD_PRIOR_SRC",
-    os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "prior", "src"),
-)
-if os.path.isdir(prior_src):
-    sys.path.insert(0, prior_src)
-import importlib.util
-prior_renders = os.path.join(prior_src, "renders.py")
-spec = importlib.util.spec_from_file_location("prior_renders", prior_renders)
-# prior renders.py renders on import with its own ROOT; instead copy its function:
 import numpy as np, math
 import matplotlib
 matplotlib.use("Agg")

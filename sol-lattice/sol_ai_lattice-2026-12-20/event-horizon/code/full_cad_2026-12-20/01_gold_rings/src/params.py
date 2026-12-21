@@ -1,5 +1,5 @@
 import math
-# ---- OF RECORD (master file / engine-ship topic / prior CAD package) ----
+# ---- OF RECORD (master file / engine-ship topic) ----
 RHO = {"gold": 19320.0, "steel": 7850.0, "hardened_steel": 7850.0,
        "si3n4": 3200.0, "brass": 8500.0}
 R_CL = {"X": 21430.0, "Y": 18305.0}   # centreline radii mm: Dia 42.86 m / 36.61 m (record)
@@ -8,9 +8,9 @@ SPIN_RPM = 0.50                       # record
 CRYSTALS_PER_RING = 10                # record 2026-12-19: 20 total, 10/ring, 36 deg spacing
 SEGMENTS_PER_RING = 10                # one segment per crystal bay (follows 36 deg record spacing)
 STRIP_T = 12.0                        # hardened track strip thickness (record)
-STRIP_W = 80.0                        # B2 (prior package)
-BALL_D = 120.0                        # B2A (prior package, default there)
-BORE_MOUNT = 440.0                    # B4 crystal mount bore (prior package)
+STRIP_W = 80.0
+BALL_D = 120.0
+BORE_MOUNT = 440.0
 COVERAGE = {"ship": 1.0000, "bench": 0.9703}  # record
 LEDGER_GW = 54.03375                  # record: 34.7 rings + 19.334 crystals (20 crystals)
 
@@ -31,7 +31,7 @@ D = {
  "ball_pitch": 300.0,      # arc pitch inferred from B2A ball placement (+/-0.25 of 600 segment)
  "ball_embed": 4.0,        # B2A contact embed
  "strip_seat": "bore face of hollow section (see report note vs prior R20430 placement)",
- "tol": "ISO 2768-mK (DEFAULT practice, as prior package)",
+ "tol": "ISO 2768-mK (DEFAULT practice)",
 }
 def seg_angle(): return 360.0 / SEGMENTS_PER_RING
 def bore_face_R(ax): return R_CL[ax] - TUBE_R          # inner bore face radius

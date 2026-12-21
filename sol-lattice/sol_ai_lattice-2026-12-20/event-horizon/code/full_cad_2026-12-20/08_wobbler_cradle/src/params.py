@@ -6,7 +6,7 @@ GOLD_X_R = 21430.0; GOLD_Y_R = 18305.0; BRASS_R = 14955.0; COPPER_R = 12500.0
 SPIN_RPM = 0.50; PRECESSION_RPM = 0.50; GEAR_TOTAL = 3000.0  # 3000:1 of record
 CRADLE_BASE = 48000.0          # 48 m assembly cradle base, of record (task)
 SADDLES_PER_RING = 16          # of record (task); never two-point support
-WELD_FILLET = 12.0             # fillet of record (prior package)
+WELD_FILLET = 12.0
 ENGINE_TOTAL_T = 3504.3        # engine mass of record, 20-crystal (MEMORY 2026-12-19)
 # ---- stated defaults (flagged; Brian can rule) ----
 D = {

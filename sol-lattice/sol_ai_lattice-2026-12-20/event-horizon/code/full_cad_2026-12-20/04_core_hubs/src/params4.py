@@ -11,7 +11,7 @@ LEDGER_GW = "54.03375 GW total = 34.7 fusion + 19.33375 crystals (20-crystal rec
 FUEL = "D 3.556 kg/day, T 5.325 kg/day at 34.7 GW fusion (record); neutron 27.799 GW, alpha 6.901 GW"
 MHD = "B = 5 T, n = 1e20 m-3, T = 10 keV D-T (context numbers of record, not geometry)"
 HUB = {"od": 900.0, "bore": 360.0, "pcd": 720.0, "bolts": 8, "bolt_d": 24.0,
-       "flange_t": 40.0, "boss_d": 520.0, "boss_h": 60.0}   # B3 of record (prior package)
+       "flange_t": 40.0, "boss_d": 520.0, "boss_h": 60.0}
 
 # ---- stated defaults (flagged, Brian can rule) ----
 D = {

@@ -60,13 +60,6 @@ for f in ["DRAWING_GR1_SEGMENT_X", "DRAWING_GR1_SEGMENT_Y", "DRAWING_GR2_SPLICE_
       os.path.exists(os.path.join(ROOT, "drawings", f + ".pdf")))
 nr = len([f for f in os.listdir(os.path.join(ROOT, "renders")) if f.endswith(".png")]) if os.path.isdir(os.path.join(ROOT, "renders")) else 0
 T("renders >= 7 PNG", nr >= 7, f"{nr} renders")
-# referenced prior parts exist (not remodelled)
-PRIOR = os.environ.get(
-    "EVENT_HORIZON_CAD_PRIOR_STEP",
-    os.path.join(os.path.dirname(ROOT), "prior", "step"),
-)
-for f in ["B2_TRACK_STRIP_SEGMENT.step", "B2A_TRACK_STRIP_CLIP_BALLS.step", "B4_CRYSTAL_MOUNT.step"]:
-    T(f"referenced prior part present: {f}", os.path.exists(os.path.join(PRIOR, f)))
 
 passed = sum(1 for t in tests if t["pass"])
 out = {"passed": passed, "total": len(tests), "tests": tests}

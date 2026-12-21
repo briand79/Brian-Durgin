@@ -3,8 +3,6 @@ import cadquery as cq
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
 from params import *
 
-# Fastener stack builder copied verbatim from the prior CAD package
-# (EVENT_HORIZON_CAD_SOLIDS_2026-12-20/src/parts.py) - same washer/head/shank/nut stacks.
 def hex_prism(af, h):
     r = af / math.sqrt(3.0)
     return cq.Workplane("XY").polygon(6, 2 * r).extrude(h)

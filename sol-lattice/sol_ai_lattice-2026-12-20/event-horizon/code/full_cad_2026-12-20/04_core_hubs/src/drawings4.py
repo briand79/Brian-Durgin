@@ -169,9 +169,9 @@ def d8d9():
     s.txt(cx2, cy + 600 * sc2 + 64, "t70 + BOSS Dia700x50 - BORE Dia360 + KEYWAY 90x21 - 12x M27 PCD1020 - WELD a12 TORUS", 13)
     s.save("DRAWING_D8_D9_INTERFACES", GEN + [
         "MATERIAL: STEEL. WELD D9 BOSS FOOT: FILLET a12 (RECORD SIZE) MODELLED AS TORUS BEAD.",
-        "B3 HUB BRACKET (PRIOR PACKAGE) IS REFERENCED, NOT REMODELLED: Dia900 FLANGE, Dia360 H7 BORE + KEYWAY, 8x M24."])
+        "B3 HUB BRACKET: Dia900 FLANGE, Dia360 H7 BORE + KEYWAY, 8x M24."])
 def asm():
-    s = Sheet("SUBASSEMBLY - PROTON CORE + POLAR HUBS", "Both poles fitted - B3 referenced from prior package - ports at equator / lat 45")
+    s = Sheet("SUBASSEMBLY - PROTON CORE + POLAR HUBS", "Both poles fitted - ports at equator / lat 45")
     cx, cy, sc = 430, 450, 0.030
     s.circ(cx, cy, 11450 * sc); s.circ(cx, cy, 11200 * sc, dash="5,4")
     s.rect(cx - 40, cy - 13600 * sc, 80, 27200 * sc)

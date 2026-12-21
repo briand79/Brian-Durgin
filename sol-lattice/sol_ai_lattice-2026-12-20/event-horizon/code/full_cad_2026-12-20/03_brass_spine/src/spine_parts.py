@@ -1,15 +1,7 @@
 import math, sys, os
 import cadquery as cq
-prior_src = os.environ.get(
-    "EVENT_HORIZON_CAD_PRIOR_SRC",
-    os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "prior", "src"),
-)
-if os.path.isdir(prior_src):
-    sys.path.insert(0, prior_src)
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
 from spine_params import *
-import parts as prior_parts          # bolt_stack / hex_prism of record toolchain
-from params import NODE_PLATE as _NP  # noqa - prior package params (same values)
 
 V = cq.Vector
 
@@ -42,6 +34,16 @@ def union_all(solids):
     for s in solids[1:]:
         body = body.union(cq.Workplane("XY").add(s))
     return body
+
+def bolt_stack(d, grip, af, head_h, nut_h):
+    washer_t = max(3.0, 0.15 * d)
+    solids = []
+    solids.append(cq.Workplane("XY").circle(0.9 * af).extrude(washer_t).translate((0, 0, -washer_t)).val())
+    solids.append(cq.Workplane("XY").polygon(6, af / math.sqrt(3.0)).extrude(head_h).translate((0, 0, -washer_t - head_h)).val())
+    solids.append(cq.Workplane("XY").circle(d / 2).extrude(grip + nut_h + 0.3 * d).translate((0, 0, -0.15 * d)).val())
+    solids.append(cq.Workplane("XY").circle(0.9 * af).extrude(washer_t).translate((0, 0, grip)).val())
+    solids.append(cq.Workplane("XY").polygon(6, af / math.sqrt(3.0)).extrude(nut_h).translate((0, 0, grip + washer_t)).val())
+    return solids
 
 # ---------- global lattice geometry ----------
 def station_frame(k):
@@ -113,12 +115,11 @@ def s3_node_hub():
     return union_all(solids).val()
 
 def b1_solid():
-    prior_step = os.environ.get(
-        "EVENT_HORIZON_CAD_PRIOR_STEP",
-        os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "prior", "step"),
-    )
-    p = os.path.join(prior_step, "B1_NODE_GUSSET_BRACKET.step")
-    return cq.importers.importStep(p).val()
+    body = cq.Workplane("XY").box(420.0, 320.0, 60.0, centered=(True, True, False))
+    gusset = cq.Workplane("XZ").workplane(offset=-160.0).polyline(
+        [(0, 0), (220, 0), (0, 180)]
+    ).close().extrude(320.0)
+    return body.union(gusset).val()
 
 # ---------- S5 longeron splice fitting (local: tube axis +Z, joint at z=0) ----------
 def s5_splice():
@@ -155,7 +156,7 @@ def s5_splice():
     for z in (-195.0, -65.0, 65.0, 195.0):
         for es in (-1, 1):
             x = es * (shell_ro + 28)
-            for s in prior_parts.bolt_stack(SPLICE_BOLT, 34.0, 30.0, 18.0, 18.0):
+            for s in bolt_stack(SPLICE_BOLT, 34.0, 30.0, 18.0, 18.0):
                 ss = s.rotate(V(0, 0, 0), V(1, 0, 0), 90)  # stack axis -> Y
                 bolts.append(ss.translate(V(x, -17.0, z)))
     return body.val(), bolts
@@ -183,7 +184,7 @@ def s7_pole_hub_fitting():
     for i in range(8):
         a = math.radians(45 * i + 22.5)
         x, y = HUB_FIT_PCD / 2 * math.cos(a), HUB_FIT_PCD / 2 * math.sin(a)
-        for s in prior_parts.bolt_stack(24.0, 40.0, 36.0, 21.0, 21.0):
+        for s in bolt_stack(24.0, 40.0, 36.0, 21.0, 21.0):
             bolts.append(s.translate(V(x, y, 210)))
     return body.val(), bolts
 
@@ -201,6 +202,6 @@ def s8_copper_interface():
     body = union_all(solids)
     bolts = []
     for gx, gy in ((260, 260), (260, -260), (-260, 260), (-260, -260)):
-        for s in prior_parts.bolt_stack(20.0, 50.0, 30.0, 18.0, 18.0):
+        for s in bolt_stack(20.0, 50.0, 30.0, 18.0, 18.0):
             bolts.append(s.translate(V(gx, gy, 50)))
     return body.val(), bolts

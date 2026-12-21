@@ -5,10 +5,6 @@ from params4 import *
 import parts4 as P
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PRIOR = os.environ.get(
-    "EVENT_HORIZON_CAD_PRIOR",
-    os.path.join(os.path.dirname(ROOT), "prior"),
-)
 PARTS = []
 
 def reg(name, solids, material, desc):
@@ -41,12 +37,6 @@ reg("D8_HUB_TO_SPINE_ADAPTER", b8, "steel",
 reg("D9_HUB_TO_RING_FLANGE", P.d9_ring_interface(), "steel",
     "Hub-to-ring interface flange Dia1200 t70 + boss Dia700x50, bore Dia360 + keyway 90x21 (matches B3), a12 weld torus at boss foot, 12x M27 stacks PCD1020")
 
-# --- B3 reference: copied, NOT remodelled ---
-import shutil
-for ext in ("step", "stl"):
-    shutil.copy(os.path.join(PRIOR, ext, "B3_HUB_BRACKET." + ext),
-                os.path.join(ROOT, ext, "REF_B3_HUB_BRACKET." + ext))
-b3 = cq.importers.importStep(os.path.join(PRIOR, "step", "B3_HUB_BRACKET.step")).val()
 
 results = []
 for p in PARTS:
