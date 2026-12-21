@@ -1,7 +1,13 @@
 import hashlib
+import os
 import pathlib
 
-ROOT = pathlib.Path.home() / "workspace" / "your_files"
+ROOT = pathlib.Path(
+    os.environ.get(
+        "SOL_AI_A151_EVIDENCE_ROOT",
+        str(pathlib.Path.home() / "workspace" / "your_files"),
+    )
+)
 EXPECTED = {
     "REMAINING_CODING_2026-12-15/REMAINING_CODING_ALL_2026-12-15.zip": ("md5", "60343ae49cc3ebff1c6e7bf096a36627"),
     "NEXT_SOFTWARE_2026-12-16/NEXT_SOFTWARE_A150_2026-12-16.zip": ("md5", "cacf3dcf61cdbff2c737a46cc4a26bfa"),

@@ -1,4 +1,6 @@
 import os
+import pathlib
+import tempfile
 import unittest
 
 from a152_sim import (
@@ -14,10 +16,41 @@ from a152_sim import (
     zero_barrier_observe,
 )
 
-PARTS = os.path.expanduser("~/workspace/your_files/PARTS_LIST_READY_2026-12-16/PARTS_LIST_READY_2026-12-16.csv")
+def find_parts_csv():
+    override = os.environ.get("SOL_AI_A152_PARTS_CSV")
+    if override:
+        return pathlib.Path(override)
+    candidates = (
+        pathlib.Path.home() / "workspace" / "your_files" / "PARTS_LIST_READY_2026-12-16" / "PARTS_LIST_READY_2026-12-16.csv",
+        pathlib.Path(__file__).resolve().parent / "PARTS_LIST_READY_2026-12-16.csv",
+    )
+    for candidate in candidates:
+        if candidate.is_file():
+            return candidate
+    return candidates[0]
+
+
+PARTS = find_parts_csv()
 
 
 class TestA152(unittest.TestCase):
+    def test_parts_csv_override_is_supported(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            parts = pathlib.Path(tmp) / "parts.csv"
+            parts.write_text(
+                "Qty_per_board_fitted,Qty_DNP_per_board\n1,2\n",
+                encoding="utf-8",
+            )
+            previous = os.environ.get("SOL_AI_A152_PARTS_CSV")
+            os.environ["SOL_AI_A152_PARTS_CSV"] = str(parts)
+            try:
+                self.assertEqual(find_parts_csv(), parts)
+            finally:
+                if previous is None:
+                    os.environ.pop("SOL_AI_A152_PARTS_CSV", None)
+                else:
+                    os.environ["SOL_AI_A152_PARTS_CSV"] = previous
+
     def test_all_acts_one_band(self):
         seen = [band_for_act(act) for act in range(1, 256)]
         self.assertEqual(len(seen), 255)
@@ -65,7 +98,7 @@ class TestA152(unittest.TestCase):
 
     def test_parts_audit(self):
         if not os.path.isfile(PARTS):
-            self.skipTest("A152 parts-list CSV is not staged: " + PARTS)
+            self.skipTest("A152 parts-list CSV is not staged: " + str(PARTS))
         self.assertEqual(audit_parts_csv(PARTS), {"lines": 41, "fitted_per_board": 170, "dnp_per_board": 5})
 
     def test_fuzz(self):
