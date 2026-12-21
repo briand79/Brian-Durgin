@@ -17,6 +17,8 @@ gate. It does not control utilities or SCADA and never requests all-stop.
 - `event-horizon/`: Event Horizon engineering, simulations, and reports.
 - `bitcoin/`: cryptographic-envelope prototype and local Bitcoin Core RPC adapter
   for Signet/Testnet; no node implementation or mainnet transaction support.
+- `MUSE_VIDEO_SCRIPTS_BY_FOLDER.md`: short, Muse-ready scripts for each top-level
+  project folder, including transparent status clips for currently empty folders.
 - `reports/`: historical verification and test reports.
 - `REPOSITORY_OVERVIEW.md`: original repository overview.
 - `.gitignore`: a copy of the root Git ignore rules.
