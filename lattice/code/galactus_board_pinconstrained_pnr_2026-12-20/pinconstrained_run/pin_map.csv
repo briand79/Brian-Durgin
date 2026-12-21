@@ -1,0 +1,167 @@
+port,site,source
+clk,G2,ulx3s_v20.lpf (Run B, corrected) — site reused
+rst,F19,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_we,B10,ulx3s_v20.lpf (Run B, corrected) — site reused
+bus_addr[0],F20,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_addr[1],P20,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_addr[2],T20,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_addr[3],R20,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_addr[4],T19,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_addr[5],M20,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_addr[6],M19,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_addr[7],L20,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_wdata[0],L19,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_wdata[1],K20,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_wdata[2],K19,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_wdata[3],K18,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_wdata[4],J20,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_wdata[5],J19,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_wdata[6],H20,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_wdata[7],N19,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_wdata[8],G20,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_wdata[9],G19,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_wdata[10],P19,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_wdata[11],N20,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_wdata[12],U19,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_wdata[13],E20,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_wdata[14],J16,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_wdata[15],L18,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_wdata[16],M18,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_wdata[17],N18,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_wdata[18],P18,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_wdata[19],T18,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_wdata[20],T17,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_wdata[21],U20,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_wdata[22],E19,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_wdata[23],D20,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_wdata[24],D19,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_wdata[25],C20,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_wdata[26],E18,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_wdata[27],F18,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_wdata[28],J18,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_wdata[29],J17,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_wdata[30],A16,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_wdata[31],B16,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_rdata[0],A14,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_rdata[1],C14,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_rdata[2],A12,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_rdata[3],A13,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_rdata[4],A17,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_rdata[5],B18,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_rdata[6],A19,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_rdata[7],B20,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_rdata[8],A18,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_rdata[9],B19,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_rdata[10],E12,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_rdata[11],H3,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_rdata[12],E1,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_rdata[13],E2,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_rdata[14],D1,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_rdata[15],D2,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_rdata[16],C1,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_rdata[17],C2,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_rdata[18],B2,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_rdata[19],D6,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_rdata[20],R1,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_rdata[21],T1,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_rdata[22],R18,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_rdata[23],V1,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_rdata[24],U1,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_rdata[25],H16,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_rdata[26],E8,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_rdata[27],D8,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_rdata[28],D7,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_rdata[29],E7,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_rdata[30],P4,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+bus_rdata[31],P3,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+op_chip_present,B9,ulx3s_v20.lpf (Run B, corrected) — site reused
+op_pin_valid,A7,ulx3s_v20.lpf (Run B, corrected) — site reused
+glitch_volt,C8,ulx3s_v20.lpf (Run B, corrected) — site reused
+glitch_clk,B8,ulx3s_v20.lpf (Run B, corrected) — site reused
+glitch_temp,A8,ulx3s_v20.lpf (Run B, corrected) — site reused
+mesh_ok,C6,ulx3s_v20.lpf (Run B, corrected) — site reused
+rx_valid,P1,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+rx_data[0],P2,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+rx_data[1],N2,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+rx_data[2],R2,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+rx_data[3],W2,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+rx_data[4],V2,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+rx_data[5],W1,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+rx_data[6],Y2,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+rx_data[7],H2,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+rx_last,J1,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+ml_dsa_auth_ok,C7,ulx3s_v20.lpf (Run B, corrected) — site reused
+verifier_ok,A10,ulx3s_v20.lpf (Run B, corrected) — site reused
+verifier_effects[0],J3,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+verifier_effects[1],H1,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+verifier_effects[2],K1,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+verifier_effects[3],K2,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+verifier_effects[4],P5,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+verifier_effects[5],N5,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+verifier_effects[6],R17,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+verifier_effects[7],R16,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+verifier_valid,A9,ulx3s_v20.lpf (Run B, corrected) — site reused
+hb_tick,A6,ulx3s_v20.lpf (Run B, corrected) — site reused
+sec_tick,U16,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+dac_bus[0],H18,ulx3s_v20.lpf (Run B, corrected) — site reused
+dac_bus[1],G18,ulx3s_v20.lpf (Run B, corrected) — site reused
+dac_bus[2],F17,ulx3s_v20.lpf (Run B, corrected) — site reused
+dac_bus[3],D18,ulx3s_v20.lpf (Run B, corrected) — site reused
+dac_bus[4],E17,ulx3s_v20.lpf (Run B, corrected) — site reused
+dac_bus[5],C18,ulx3s_v20.lpf (Run B, corrected) — site reused
+dac_bus[6],D17,ulx3s_v20.lpf (Run B, corrected) — site reused
+dac_bus[7],B17,ulx3s_v20.lpf (Run B, corrected) — site reused
+dac_bus[8],C17,ulx3s_v20.lpf (Run B, corrected) — site reused
+dac_bus[9],C16,ulx3s_v20.lpf (Run B, corrected) — site reused
+dac_bus[10],D16,ulx3s_v20.lpf (Run B, corrected) — site reused
+dac_bus[11],D14,ulx3s_v20.lpf (Run B, corrected) — site reused
+dac_bus[12],E14,ulx3s_v20.lpf (Run B, corrected) — site reused
+dac_bus[13],B13,ulx3s_v20.lpf (Run B, corrected) — site reused
+dac_bus[14],C13,ulx3s_v20.lpf (Run B, corrected) — site reused
+dac_bus[15],D13,ulx3s_v20.lpf (Run B, corrected) — site reused
+dac_ch[0],B15,ulx3s_v20.lpf (Run B, corrected) — site reused
+dac_ch[1],C15,ulx3s_v20.lpf (Run B, corrected) — site reused
+dac_ch[2],E13,ulx3s_v20.lpf (Run B, corrected) — site reused
+dac_ch[3],A4,ulx3s_v20.lpf (Run B, corrected) — site reused
+dac_strobe,C11,ulx3s_v20.lpf (Run B, corrected) — site reused
+adc_bus[0],P17,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+adc_bus[1],B3,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+adc_bus[2],C3,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+adc_bus[3],D3,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+adc_bus[4],E4,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+adc_bus[5],C5,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+adc_bus[6],D5,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+adc_bus[7],B5,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+adc_bus[8],A3,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+adc_bus[9],E5,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+adc_bus[10],F5,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+adc_bus[11],F2,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+adc_bus[12],H5,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+adc_bus[13],F1,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+adc_bus[14],K3,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+adc_bus[15],K4,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+adc_ch[0],L2,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+adc_ch[1],N4,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+adc_ch[2],L1,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+adc_ch[3],N3,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+adc_strobe,A11,ulx3s_v20.lpf (Run B, corrected) — site reused
+adc_trig[0],G1,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+adc_trig[1],E16,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+adc_trig[2],F16,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+adc_trig[3],D15,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+adc_trig[4],E15,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+adc_trig[5],B12,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+adc_trig[6],C12,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+adc_trig[7],L4,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+adc_trig[8],M1,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+adc_trig[9],M3,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+adc_trig[10],N1,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+adc_trig[11],L3,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+adc_trig[12],A2,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+adc_trig[13],B1,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+adc_trig[14],C4,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+adc_trig[15],B4,official ULX3S v20 LPF site pool (Radiona emard/ulx3s)
+alert_irq,H17,ulx3s_v20.lpf (Run B, corrected) — site reused
+frozen_o,B6,ulx3s_v20.lpf (Run B, corrected) — site reused
+all_stop_o,A5,ulx3s_v20.lpf (Run B, corrected) — site reused
+zeroize_o,C10,ulx3s_v20.lpf (Run B, corrected) — site reused

@@ -1,0 +1,3 @@
+Warning: net 'clk_25mhz' does not exist in design, ignoring clock constraint
+ERROR: IO 'zeroize_o' is unconstrained in LPF (override this error with --lpf-allow-unconstrained)
+1 warning, 1 error
