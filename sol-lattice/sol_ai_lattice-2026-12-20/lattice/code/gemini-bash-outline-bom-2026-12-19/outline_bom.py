@@ -44,7 +44,7 @@ def build(bom_path, out_dir):
     for row in rows:
         lines.append("- " + row["line"] + " " + row["item"] + ": " + row["part"] + " x" + row["qty"] + " [" + row["supply"] + "]")
     outline_text = "\n".join(lines) + "\n"
-    (out / "OUTLINE.md").write_text(outline_text, encoding="utf-8")
+    (out / "OUTLINE.md").write_bytes(outline_text.encode("utf-8"))
     report = {
         "bom_lines": len(rows),
         "bom_fields": list(fields),
