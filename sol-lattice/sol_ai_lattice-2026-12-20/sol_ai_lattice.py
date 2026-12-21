@@ -1,0 +1,292 @@
+import hashlib
+import json
+from collections.abc import Mapping
+
+OMEGA = 4.0 * 3.141592653589793
+PSI0 = 1000.0
+GAMMA_SYNC = 0.05
+TAU_SYNC = 20.0
+ELL0 = 1.0
+
+SECTORS = (
+    "electric", "water", "sewer", "trash", "gas",
+    "hospitals", "police", "fire", "military", "transport_comms",
+    "housing", "plants", "organics", "rocks", "atmosphere",
+)
+
+WEIGHTS = (
+    0.05, 0.06, 0.05, 0.05, 0.06,
+    0.12, 0.07, 0.08, 0.08, 0.08,
+    0.08, 0.10, 0.07, 0.06, 0.06,
+)
+
+Q9 = 9
+ROWS = 3
+COLS = 3
+QUORUM_REQUIRED = 7
+QUORUM_TOTAL = 11
+
+
+def validate_ratio(value):
+    if isinstance(value, bool):
+        return 1.0, True
+    if not isinstance(value, (int, float)):
+        return 1.0, True
+    number = float(value)
+    if number != number or number in (float("inf"), float("-inf")):
+        return 1.0, True
+    if number < 0.0 or number > 100000.0:
+        return 1.0, True
+    return number, False
+
+
+def validate_frame(frame):
+    if not isinstance(frame, Mapping):
+        return {name: 1.0 for name in SECTORS}, True
+    values = {}
+    bad = False
+    for name in SECTORS:
+        value = frame.get(name, 1.0)
+        clean, fault = validate_ratio(value)
+        values[name] = clean
+        bad = bad or fault
+    if set(frame.keys()) - set(SECTORS):
+        bad = True
+    return values, bad
+
+
+def normalize_weights(weights):
+    if len(weights) != len(SECTORS):
+        raise ValueError("weights must cover every sector")
+    if any(isinstance(value, bool) or not isinstance(value, (int, float)) for value in weights):
+        raise ValueError("weights must be numeric")
+    if any(float(value) < 0.0 or float(value) > 100000.0 for value in weights):
+        raise ValueError("weight outside valid range")
+    total = sum(weights)
+    if total <= 0.0:
+        raise ValueError("weight sum must be positive")
+    return tuple(float(value) / float(total) for value in weights)
+
+
+NORMALIZED_WEIGHTS = normalize_weights(WEIGHTS)
+
+
+def apply_cascades(values):
+    result = dict(values)
+    boosts = (
+        ("electric", "water", 0.04),
+        ("electric", "hospitals", 0.04),
+        ("rocks", "organics", 0.05),
+        ("organics", "plants", 0.05),
+        ("plants", "atmosphere", 0.05),
+        ("gas", "housing", 0.04),
+    )
+    deltas = {}
+    for source, target, boost in boosts:
+        delta = max(0.0, result[source] - 1.0) * boost
+        deltas[source + "_to_" + target] = delta
+        result[target] = max(0.0, result[target] + delta)
+    return result, deltas
+
+
+def lattice_vector(frame):
+    values, data_fault = validate_frame(frame)
+    effective, deltas = apply_cascades(values)
+    composite = sum(
+        effective[name] * NORMALIZED_WEIGHTS[index]
+        for index, name in enumerate(SECTORS)
+    )
+    return effective, deltas, float(composite), float(max(effective.values())), data_fault
+
+
+def q9_index(value):
+    number = float(value)
+    if number != number or number in (float("inf"), float("-inf")):
+        return 0
+    if number < 0.0:
+        return 0
+    return int(round(number * 2.0)) % Q9
+
+
+def encode_q9_lattice(sectors):
+    if not isinstance(sectors, Mapping):
+        raise ValueError("sector lattice must be a mapping")
+    if set(SECTORS[:9]) - set(sectors.keys()):
+        raise ValueError("sector lattice is incomplete")
+    values = [q9_index(sectors[name]) for name in SECTORS[:9]]
+    grid = [values[:3], values[3:6], values[6:9]]
+    for row in range(ROWS):
+        grid[row].append((-sum(grid[row][:COLS])) % Q9)
+    for column in range(COLS + 1):
+        grid[ROWS - 1][column] = (
+            -sum(grid[row][column] for row in range(ROWS - 1))
+        ) % Q9
+    return tuple(tuple(row) for row in grid)
+
+
+def q9_syndrome(grid):
+    if len(grid) != ROWS or any(len(row) != COLS + 1 for row in grid):
+        raise ValueError("invalid 3 by 4 lattice")
+    row_sums = tuple(sum(row) % Q9 for row in grid)
+    column_sums = tuple(
+        sum(grid[row][column] for row in range(ROWS)) % Q9
+        for column in range(COLS + 1)
+    )
+    return row_sums, column_sums
+
+
+def is_q9_codeword(grid):
+    row_sums, column_sums = q9_syndrome(grid)
+    return all(value == 0 for value in row_sums) and all(value == 0 for value in column_sums)
+
+
+def seal_record(record):
+    payload = dict(record)
+    payload.pop("seal", None)
+    encoded = json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    sealed = dict(payload)
+    sealed["seal"] = hashlib.sha256(encoded).hexdigest()
+    return sealed
+
+
+def verify_record(record):
+    if not isinstance(record, Mapping) or "seal" not in record:
+        return False
+    payload = {key: value for key, value in record.items() if key != "seal"}
+    encoded = json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    return hashlib.sha256(encoded).hexdigest() == record["seal"]
+
+
+class SolAILattice:
+    def __init__(
+        self,
+        trip_limit=1.35,
+        reset_limit=1.15,
+        required_calm_ticks=3,
+        spike_step=0.75,
+        spike_ratio=1.80,
+        prior_threshold=0.05,
+    ):
+        limits = (trip_limit, reset_limit, required_calm_ticks,
+                  spike_step, spike_ratio, prior_threshold)
+        if any(isinstance(value, bool) or not isinstance(value, (int, float)) for value in limits):
+            raise ValueError("invalid lattice configuration")
+        if trip_limit < reset_limit or reset_limit <= 0.0:
+            raise ValueError("invalid hysteresis limits")
+        if not 2 <= required_calm_ticks <= 100:
+            raise ValueError("required calm ticks outside valid range")
+        if spike_step <= 0.0 or spike_ratio <= 1.0 or prior_threshold <= 0.0:
+            raise ValueError("invalid spike configuration")
+        self.trip_limit = float(trip_limit)
+        self.reset_limit = float(reset_limit)
+        self.required_calm_ticks = int(required_calm_ticks)
+        self.spike_step = float(spike_step)
+        self.spike_ratio = float(spike_ratio)
+        self.prior_threshold = float(prior_threshold)
+        self.alert_latch = False
+        self.calm_ticks = 0
+        self.previous = {name: 1.0 for name in SECTORS}
+
+    def reset(self):
+        self.alert_latch = False
+        self.calm_ticks = 0
+        self.previous = {name: 1.0 for name in SECTORS}
+
+    def tick(self, frame):
+        effective, deltas, composite, peak, data_fault = lattice_vector(frame)
+        spike = False
+        if not data_fault:
+            for name in SECTORS:
+                prior = self.previous[name]
+                prior, prior_fault = validate_ratio(prior)
+                if prior_fault:
+                    continue
+                current = effective[name]
+                step = current - prior
+                ratio = current / prior if prior > self.prior_threshold else 0.0
+                if step > self.spike_step or (
+                    prior > self.prior_threshold and ratio > self.spike_ratio
+                ):
+                    spike = True
+                    break
+
+        if peak > self.trip_limit or composite > self.trip_limit or spike:
+            self.alert_latch = True
+            self.calm_ticks = 0
+        elif self.alert_latch:
+            calm = peak <= self.reset_limit and composite <= self.reset_limit
+            calm = calm and not spike and not data_fault
+            if calm:
+                self.calm_ticks += 1
+                if self.calm_ticks >= self.required_calm_ticks:
+                    self.alert_latch = False
+                    self.calm_ticks = 0
+            else:
+                self.calm_ticks = 0
+
+        grid = encode_q9_lattice(effective)
+        record = {
+            "state": "HOLD" if self.alert_latch else "IDLE",
+            "alert_latch": int(self.alert_latch),
+            "calm_ticks": self.calm_ticks,
+            "peak": peak,
+            "composite": composite,
+            "spike": int(spike),
+            "data_quality_flag": int(data_fault),
+            "cascades": deltas,
+            "q9_grid": grid,
+            "q9_codeword": int(is_q9_codeword(grid)),
+            "all_stop_request": 0,
+        }
+        self.previous = dict(effective)
+        return seal_record(record)
+
+    def proposal_gate(
+        self, record, votes, operator_chip_present=True,
+        operator_approved=False, law0_harm=False, law1_harm=False,
+        all_stop=False, signature_valid=True, replay=False, expired=False,
+    ):
+        if not verify_record(record):
+            return "HOLD_TAMPER"
+        if all_stop:
+            return "DENIED_ALL_STOP"
+        if law0_harm:
+            return "DENIED_LAW_0"
+        if law1_harm:
+            return "DENIED_LAW_1"
+        if not isinstance(votes, int) or isinstance(votes, bool):
+            return "HOLD_QUORUM"
+        if votes < QUORUM_REQUIRED or votes > QUORUM_TOTAL:
+            return "HOLD_QUORUM"
+        if not operator_chip_present:
+            return "HOLD_NO_OPERATOR_CHIP"
+        if not signature_valid:
+            return "HOLD_UNSIGNED"
+        if replay:
+            return "HOLD_REPLAY"
+        if expired:
+            return "HOLD_EXPIRED"
+        if not operator_approved:
+            return "PROPOSAL_ONLY_AWAITING_OPERATOR"
+        return "OPERATOR_APPROVED_EXECUTION_PERMITTED"
+
+
+def full_report(frame=None):
+    if frame is None:
+        frame = {name: 1.0 for name in SECTORS}
+    lattice = SolAILattice()
+    record = lattice.tick(frame)
+    return {
+        "name": "Sol AI Lattice",
+        "omega": OMEGA,
+        "psi0_hz": PSI0,
+        "gamma_sync": GAMMA_SYNC,
+        "tau_sync_s": TAU_SYNC,
+        "ell0_m": ELL0,
+        "sectors": len(SECTORS),
+        "q9_units": 81,
+        "quorum": "7-of-11",
+        "operator_chip_required": True,
+        "all_stop_request": 0,
+        "record": record,
+    }

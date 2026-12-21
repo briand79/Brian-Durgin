@@ -14,6 +14,7 @@ Each system is split the same way: cheat sheets in `cheat-sheets/`, code in `cod
 - `plane-omega-prime/code/` — whole-system integration harness and tests. `verified-fixes-2026-12-19/` holds the verified Plane Base Omega C fixes from the negative-test and advanced-fix passes. Baseline files are unchanged.
 - `lattice/cheat-sheets/` — Sol Lattice cheat sheets, plus the 2026-12-19 deep paper layer (specs, plans, assurance).
 - `lattice/code/` — Sol Lattice Clean Omega code: Python, C, Verilog, shell, tests, and the Sol Lattice master. `verified-fixes-2026-12-19/` holds the verified negative-test and advanced/driver fixes. `deep-paper-layer-2026-12-19/` holds the assurance validator and tests.
+- `sol-lattice/` — A125 hold-timer and space-facing ruling packages; the active Sol AI Lattice subsystem is this directory.
 - `lattice/hardware/galactus-255-adapter-rev2-routed-2026-12-19/` — Galactus-255 Adapter Card Rev 2 routed PCB and fab package: 4-layer 150×112 mm board, 212/212 nets connected, 0 DRC errors, 0 unconnected items. Gerbers, BOM, CPL, and renders included. Pre-fab bench checks still pending before board ordering.
 - `q9/cheat-sheets/` — Quantum Nine Prime cheat sheets and master formulas.
 - `q9/code/` — Quantum Nine Prime simulation code, tests, and RTL bridge (`rtl/`, `tb/`). Simulation/advisory only, no physical chip yet.

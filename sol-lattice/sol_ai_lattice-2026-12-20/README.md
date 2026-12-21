@@ -1,0 +1,37 @@
+# Sol AI Lattice Subsystem
+
+Design by Brian Joseph Durgin.
+
+This subsystem consolidates the repository's files while preserving the original project
+directories. The core Sol AI lattice is advisory-only: it models 15 planetary sectors, a
+calm-tick hold, a 3 by 3 Q9 parity grid, SHA-256 record seals, and an operator-chip proposal
+gate. It does not control utilities or SCADA and never requests all-stop.
+
+## Subsystem map
+
+- `sol_ai_lattice.py` and `test_sol_ai_lattice.py`: core advisory model and verification.
+- `lattice/`: Sol Lattice software, papers, boards, and hardware packages.
+- `q9/`: Quantum Nine simulation, chip papers, and RTL.
+- `plane-omega-prime/`: whole-system OS and integration material.
+- `sol-lattice/`: A125 hold timer and CDC synchronizer ruling packages.
+- `event-horizon/`: Event Horizon engineering, simulations, and reports.
+- `bitcoin/`: Bitcoin/Q9 simulation material.
+- `reports/`: historical verification and test reports.
+- `REPOSITORY_OVERVIEW.md`: original repository overview.
+- `.gitignore`: a copy of the root Git ignore rules.
+
+## Core behavior
+
+- Bad and out-of-range sector values become neutral 1.0 and set the data-quality flag.
+- Electric stress cascades to water and hospitals; rocks cascade through organics, plants, and
+  atmosphere; gas stress cascades toward housing.
+- Stress enters HOLD; three consecutive calm ticks clear it.
+- Values map to a 3 by 3 Q9 grid with a parity row and column.
+- Records carry SHA-256 seals.
+- The proposal gate requires 7-of-11 quorum and explicit operator approval.
+
+## Honest limits
+
+Paper/simulation only. No real telemetry, physical control, deployed node, or physical Q9 chip.
+The SHA-256 seal detects record alteration but is not a keyed signature. Repository metadata
+(`.git`) and the active root `.gitignore` remain outside this subsystem.
