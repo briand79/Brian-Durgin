@@ -1,9 +1,11 @@
 # Bitcoin/Q9 prototype
 
-This folder contains a research brief and a local simulation prototype. The Python
+This folder contains a research brief and a test-network prototype. The Python
 envelope uses the `cryptography` package for AES-256-GCM encryption and ML-DSA-87
 (FIPS 204) signatures. It authenticates the protocol header as AES-GCM associated
-data and signs the header, nonce, and ciphertext.
+data and signs the header, nonce, and ciphertext. `bitcoin_core_rpc.py` connects
+to an existing Bitcoin Core node over loopback JSON-RPC; it does not implement or
+install Bitcoin consensus software.
 
 Keys are supplied by the caller: encryption takes a 32-byte AES key and a
 `MLDSA87PrivateKey`; decryption takes the same AES key and the trusted sender's
@@ -25,36 +27,58 @@ python -m pip install -r requirements.txt
 python -m unittest discover -s code -p "test_*.py" -v
 ```
 
-Typical local flow:
+## Bitcoin Core Signet wallet
 
-```python
-from cryptography.hazmat.primitives.asymmetric.mldsa import MLDSA87PrivateKey
-from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+Install Bitcoin Core separately and start it on Signet. The default RPC address is
+`http://127.0.0.1:38332`; the client accepts only loopback HTTP and uses Core's
+local `.cookie` authentication. On Windows, the default cookie path is typically
+`%APPDATA%\Bitcoin\signet\.cookie`. The node must have RPC enabled; the default
+Signet configuration uses:
 
-from bitcoin_lattice_q9 import ReplayGuard, decide, envelope, open_envelope
-
-signer = MLDSA87PrivateKey.generate()
-aes_key = AESGCM.generate_key(bit_length=256)
-packet = envelope(
-    255,
-    {"act": 255, "harms_earth": False},
-    encryption_key=aes_key,
-    signing_key=signer,
-)
-verified = open_envelope(
-    packet,
-    encryption_key=aes_key,
-    verification_key=signer.public_key(),
-    replay_guard=ReplayGuard(),
-)
-decision = decide(verified, quorum_votes=7)
+```ini
+server=1
+signet=1
 ```
 
-`decide` accepts only a `VerifiedEnvelope` returned by `open_envelope`. Its
-7-of-11 quorum is still a supplied vote count, not a set of independently
-authenticated voter signatures. The model does not implement Bitcoin
-transactions, a wallet, a node, network transport, consensus, or mainnet funds.
-It is a cryptographic prototype, not a deployment-ready protocol.
+The client checks the active chain before wallet actions and refuses mainnet or
+regtest. Use `expected_chain="test"` for Testnet3 (RPC port 18332) or
+`expected_chain="testnet4"` for Testnet4 (RPC port 48332). Wallet private keys
+remain inside Bitcoin Core; this adapter does not export them.
+
+```python
+import os
+from decimal import Decimal
+from getpass import getpass
+from pathlib import Path
+
+from bitcoin_core_rpc import BitcoinCoreClient
+
+cookie = Path(os.environ["APPDATA"]) / "Bitcoin" / "signet" / ".cookie"
+client = BitcoinCoreClient(cookie)
+client.get_blockchain_info()
+client.create_wallet("SolTestWallet", getpass("New wallet passphrase: "))
+receive_address = client.get_new_address("faucet")
+print("Signet receive address:", receive_address)
+
+# After funding this wallet with valueless Signet coins:
+recipient_address = input("Recipient Signet address: ").strip()
+client.unlock_wallet(getpass("Wallet passphrase: "))
+try:
+    txid = client.send_test_transaction(
+        recipient_address,
+        Decimal("0.00001000"),
+        confirm=True,
+    )
+finally:
+    client.lock_wallet()
+```
+
+`send_test_transaction` broadcasts only when called with `confirm=True`; the
+included tests use a mocked RPC node and do not broadcast. `decide` accepts only a
+`VerifiedEnvelope` returned by `open_envelope`. Its 7-of-11 quorum is still a
+supplied vote count, not a set of independently authenticated voter signatures.
+The adapter does not implement consensus, run a node, or enable mainnet
+transactions. This is not a deployment-ready wallet or protocol.
 
 ## Remaining work before deployment
 
@@ -62,7 +86,7 @@ It is a cryptographic prototype, not a deployment-ready protocol.
   and recovery.
 - Authenticate individual quorum votes rather than accepting a numeric count.
 - Persist replay state across restarts and coordinate it safely across processes.
-- Specify transport framing, message size limits, timeouts, version negotiation,
-  and operational failure behavior.
+- Handle uncertain transaction-broadcast outcomes without risking duplicate sends.
+- Add live-node Signet integration checks after Bitcoin Core is installed and synced.
 - Obtain an independent cryptographic and protocol security review before any
   operational use.
