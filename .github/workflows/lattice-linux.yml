@@ -58,6 +58,10 @@ jobs:
             sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/audits/gate07-phase5-nbtin-cfrp-2026-12-20/test_gate07_nbtin_cfrp.py \
             sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/audits/gate08-prefab-2026-12-20/test_eh_gate08.py
 
+      - name: Verify Event Horizon download package matches tracked sources
+        working-directory: sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-download-parts
+        run: python -m unittest -v test_build_parts test_load_parts
+
       - name: Verify Omega pin assignments
         run: |
           python sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/flash-fix-2026-12-19/verify_lpf_pins.py \

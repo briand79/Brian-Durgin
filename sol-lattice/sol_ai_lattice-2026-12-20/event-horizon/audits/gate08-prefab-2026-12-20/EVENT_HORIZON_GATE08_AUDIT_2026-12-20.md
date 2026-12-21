@@ -104,6 +104,7 @@ GATE_08 items still requiring real hardware, labs or vendors:
 - test_eh_gate08.py: **37/37 PASS** (mass sums, record totals, copper Z 1,240.9 t, radiator area, bus record kg/m, stored/fault/per-segment energies, dump tau, clearing sweep, IEEE 1584 range check, gate statuses, governance flags, separation check).
 - Existing Event Horizon advanced suite rerun: **73/73 PASS**. Existing test_eh_002g_prefab.py: **3/3 PASS**.
 - Originals: SHA-256 of all 251 files in the advanced-test and Q9-cleanup folders compared before/after. All source, report and ruling files are unchanged. Side effect: the existing 73-check runner recompiles four generated C binaries in tests/c_bins_run/ and refreshes __pycache__ files in place; those regenerated build artefacts differ byte-for-byte from the earlier builds (no source change). No new downloads were needed; all ruling inputs were already local.
+- 2026-12-21 Linux CI run [50800661448](https://github.com/briand79/Brian-Durgin/actions/runs/50800661448): the combined Gate 07/08 regression step passed, **182 passed, 3 skipped**. Skips are optional checks whose external advanced-test or baseline-checksum files are not staged in the repository. This is simulation/analytical validation, not physical sign-off.
 
 ## 6. Files
 - eh_gate08_bom_closure.py, eh_gate08_electrical_arcflash.py, eh_gate08_audit.py, test_eh_gate08.py

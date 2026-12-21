@@ -29,9 +29,9 @@ event-horizon-part-02.zip,audits/gate07-research-2026-12-20/SHA256SUMS,554,f3e48
 event-horizon-part-02.zip,audits/gate07-research-2026-12-20/build_report.py,10748,cb8fb25b9f4d1c4d83e00faf9a364d054aa2c6adbedca661f2236593ce21c1cc
 event-horizon-part-02.zip,audits/gate07-research-2026-12-20/eh_gate07_study.py,27296,bd708e339fc72edd320bf8fa10c7b6e445e5f310a80db71a3fbce0beba4a62f7
 event-horizon-part-02.zip,audits/gate07-research-2026-12-20/gate07_results_2026-12-20.json,29305,a2612709f67cfb271e4449e308941b998f6d5cf887b8db73c6d7f386b0333ffe
-event-horizon-part-02.zip,audits/gate07-research-2026-12-20/test_eh_gate07.py,8156,b7110d44864cff1912f74cf4e45d98664b92c3728c69b8509eaac8cb94884e62
+event-horizon-part-02.zip,audits/gate07-research-2026-12-20/test_eh_gate07.py,8159,85cbf74f525031f5b7779aaf6db8c7694846cb74c05f6d367441d4be89ded724
 event-horizon-part-02.zip,audits/gate07-research-2026-12-20/test_output.txt,3556,212636a972f89c942741981e9fdfd79e6692278fe930808cc2c6de2fd3cc9926
-event-horizon-part-02.zip,audits/gate08-prefab-2026-12-20/EVENT_HORIZON_GATE08_AUDIT_2026-12-20.md,11767,8c96013f8aaec54fad4c7a04bf171ddc18a5b90aed7cad5f9a7c60ba58c7f4d6
+event-horizon-part-02.zip,audits/gate08-prefab-2026-12-20/EVENT_HORIZON_GATE08_AUDIT_2026-12-20.md,12132,8889fce11b398e8264b9705ef88ddd5b88076d5f5208b024d5bdfea023800302
 event-horizon-part-02.zip,audits/gate08-prefab-2026-12-20/SHA256SUMS,748,97102fc9b89e081be7569382beaedfbbce32a735a6c5e915fe55cea80577275f
 event-horizon-part-02.zip,audits/gate08-prefab-2026-12-20/eh_gate08_audit.py,5752,99b88e5eb04615049bde669dd2acbfa857925ee67ce0e40d8d81d2ce5497a495
 event-horizon-part-02.zip,audits/gate08-prefab-2026-12-20/eh_gate08_bom_closure.py,15981,3dd0ec8b31f475fccfa4eb10d75da9140111c583e96d565aa90df680f5848719

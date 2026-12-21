@@ -53,7 +53,9 @@ requested. Local Windows ASan/UBSan coverage remains unavailable because the
 installed runtimes are missing. `.github/workflows/lattice-linux.yml` now
 runs the aggregate suite and sanitizer-enabled Rank 5 and gateway-board tests
 on Ubuntu, plus crypto, pin-map, simulation, constrained-PNR, and Event
-Horizon Gate 07/08 regression checks. The new gate step passed in
+Horizon Gate 07/08 regression checks. It also checks that the Event Horizon
+ZIP parts, manifest, and checksums match the tracked source files. The gate
+step passed in
 [workflow run 50800386256](https://github.com/briand79/Brian-Durgin/actions/runs/50800386256):
 182 passed and 3 skipped. The skips are optional regressions whose external
 advanced-test or baseline-checksum files are not staged in this repository.
