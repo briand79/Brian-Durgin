@@ -280,6 +280,7 @@ Stiction: once contact occurs, Casimir + van der Waals adhesion and capillary fo
 ## 6. Verification
 
 - Test suite: 37 unit tests, **37 PASS, 0 FAIL, 0 ERROR** (see test_output.txt).
+- `SHA256SUMS` records hashes of the exact Git blob bytes used in the download archives. A Windows checkout may use different line endings, so raw checkout hashes can differ.
 - Checks include Phase 1 baseline match, loss-degraded squeezing, loss ceilings, thermal wavelength, NFRHT enhancement, CTE at 300 K vs 4 K, drift tolerance, pull-in stiffness, heat-load rollup, honest HOLD_SOURCE_OPEN, exact Muse credit line, absence of the previous coder name, zero references to other projects or to any other ring count, and Omega-clean Python (0 comments, 0 docstrings, 0 dollar signs).
 
 ## 7. Status Statement
