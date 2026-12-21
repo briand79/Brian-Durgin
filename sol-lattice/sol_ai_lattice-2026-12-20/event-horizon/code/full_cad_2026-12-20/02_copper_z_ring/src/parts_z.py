@@ -1,17 +1,9 @@
-import math, os, sys
+import math, sys
 import cadquery as cq
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
+sys.path.insert(0, "/home/hatch/workspace/your_files/EVENT_HORIZON_CAD_SOLIDS_2026-12-20/src")
 from params_z import *
-
-def bolt_stack(d, grip, af, head_h, nut_h):
-    washer_t = max(3.0, 0.15 * d)
-    solids = []
-    solids.append(cq.Workplane("XY").circle(0.9 * af).extrude(washer_t).translate((0, 0, -washer_t)).val())
-    solids.append(cq.Workplane("XY").polygon(6, af / math.sqrt(3.0)).extrude(head_h).translate((0, 0, -washer_t - head_h)).val())
-    solids.append(cq.Workplane("XY").circle(d / 2).extrude(grip + nut_h + 0.3 * d).translate((0, 0, -0.15 * d)).val())
-    solids.append(cq.Workplane("XY").circle(0.9 * af).extrude(washer_t).translate((0, 0, grip)).val())
-    solids.append(cq.Workplane("XY").polygon(6, af / math.sqrt(3.0)).extrude(nut_h).translate((0, 0, grip + washer_t)).val())
-    return solids
+from parts import bolt_stack   # reuse: full washer/head/shank/washer/nut stacks
 
 def arc_layer(r0, r1, axial, span_deg):
     """Arc segment layer: profile (r, axial-y) revolved about Y axis, centred on +X

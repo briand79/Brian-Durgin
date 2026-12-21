@@ -107,7 +107,8 @@ def md_table(headers, rows):
 def write_text(path, text):
     path = pathlib.Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(text.rstrip() + "\n", encoding="utf-8")
+    with path.open("w", encoding="utf-8", newline="\n") as handle:
+        handle.write(text.rstrip() + "\n")
     return path
 
 

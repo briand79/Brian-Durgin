@@ -116,14 +116,14 @@ def strip_balls_sheet(ax):
         s.circ(x0 + 80 + i * 145, y0 + 95, 42); s.circ(x0 + 80 + i * 145, y0 + 95, 3, fill="#b00")
     s.txt(x0 + 510, y0 + 165, f"Si3N4 BALLS Dia120 (B2A) AT ~300 ARC PITCH (DEFAULT INFERENCE FROM B2A) - {BR['ball_counts'][ax]} BALLS THIS RING", 13.5)
     s.txt(x0 + 510, y0 + 195, "BALLS SEATED ON STRIP INNER FACE, +4 EMBED (B2A), IN GAPS BETWEEN CRYSTALS, NEVER OVER A CRYSTAL (RECORD)", 13)
-    s.txt(x0 + 510, y0 + 250, f"STRIP SEAT: BORE FACE OF HOLLOW SECTION R{bore_face_R(ax):.0f}", 13)
+    s.txt(x0 + 510, y0 + 250, f"STRIP SEAT: BORE FACE OF HOLLOW SECTION R{bore_face_R(ax):.0f} - SEE REPORT NOTE vs PRIOR R20430 PLACEMENT", 13)
     s.txt(x0 + 510, y0 + 300, "RETENTION: MECHANICAL KEYING OF RECORD (B2 SEGMENT TABS 40x20x10, 3 PER 600 SEGMENT - REFERENCED, NOT REMODELLED)", 13)
     s.save(f"DRAWING_GR3_GR4_STRIP_BALLS_{ax}", GEN + [
         f"MASSES: STRIP {MASS[f'GR3_TRACK_STRIP_FULL_{ax}']:.1f} kg HARDENED STEEL; BALLS {MASS[f'GR4_BALL_COMPLEMENT_{ax}']:.1f} kg Si3N4 3200 kg/m3.",
-        "CRYSTAL BAYS: 10 PER RING AT 36 DEG (RECORD) - LOCAL B4 MOUNT."])
+        "CRYSTAL BAYS: 10 PER RING AT 36 DEG (RECORD) - B4 MOUNT REFERENCED FROM PRIOR PACKAGE, NOT REMODELLED."])
 
 def assembly_sheet():
-    s = Sheet("GOLD PAIR ASSEMBLY - RINGS X + Y", "Perpendicular hub-locked pair (RECORD) - shared centre - local hubs")
+    s = Sheet("GOLD PAIR ASSEMBLY - RINGS X + Y", "Perpendicular hub-locked pair (RECORD) - shared centre - hubs are subsystem 3 (B3 referenced)")
     cx, cy = 400, 430
     s.circ(cx, cy, 300); s.circ(cx, cy, 262, dash="5,4")
     s.txt(cx, cy - 330, "RING X Dia42860 CENTRELINE - PLANE OF PAGE", 14.5)

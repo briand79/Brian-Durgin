@@ -27,13 +27,13 @@ Each part contains at most 1048576 bytes of uncompressed source content.
 | Archive | Files | Source size | ZIP size | SHA-256 |
 |---|---:|---:|---:|---|
 | [event-horizon-part-01.zip](event-horizon-part-01.zip) | 1 | 624703 bytes | 234212 bytes | `a214df77c90c36cbd9fa7df62cc86eda004cd9fc365fe216b3e800fa67d6c712` |
-| [event-horizon-part-02.zip](event-horizon-part-02.zip) | 41 | 709033 bytes | 200755 bytes | `d6fe0eeb3f29a26e55b149b32b3fed7434583e0c53dca4017a8928388ec28672` |
+| [event-horizon-part-02.zip](event-horizon-part-02.zip) | 41 | 709461 bytes | 200893 bytes | `9102d178a9d5e19b677f9ec7e2634254c7483c3ed40ceea96a514229f2eef342` |
 | [event-horizon-part-03.zip](event-horizon-part-03.zip) | 81 | 1044244 bytes | 395188 bytes | `1c4ed71f289c50e6549cbaa8b0db3e491c2e684eaf52b902a5611fcf804347bc` |
 | [event-horizon-part-04.zip](event-horizon-part-04.zip) | 147 | 715390 bytes | 274738 bytes | `984d802312620ce2416aea36c58f94fa88deab8d2823def5b58275cce20a44aa` |
 | [event-horizon-part-05.zip](event-horizon-part-05.zip) | 44 | 1019594 bytes | 263028 bytes | `86c5f4ef70e6440a786ad52ae1f2461bb8fc78500ef7633cb6491b086ef15a84` |
-| [event-horizon-part-06.zip](event-horizon-part-06.zip) | 169 | 827378 bytes | 319799 bytes | `1e7bf8791e6ced0379429ac4cee44cc18987753f7b58eba6c633c6b8f2fa1dce` |
+| [event-horizon-part-06.zip](event-horizon-part-06.zip) | 169 | 827838 bytes | 320016 bytes | `5358850938a4ca7d3f101b71d61dcab42c088e7d7b7dcd5c1bb7d0ae47f50b52` |
 
-Total: 483 tracked files, 4940342 uncompressed bytes.
+Total: 483 tracked files, 4941230 uncompressed bytes.
 `MANIFEST.csv` maps every source file to its part and records its
 size and SHA-256. `SHA256SUMS` verifies the ZIPs and package metadata.
 

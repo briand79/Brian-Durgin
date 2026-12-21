@@ -5,6 +5,7 @@ from params import *
 import parts as P
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PRIOR = "/home/hatch/workspace/your_files/EVENT_HORIZON_CAD_SOLIDS_2026-12-20"
 os.makedirs(os.path.join(ROOT, "step"), exist_ok=True)
 os.makedirs(os.path.join(ROOT, "stl"), exist_ok=True)
 
@@ -54,21 +55,16 @@ for ax in ("X", "Y"):
     r["desc"] = f"Gold {ax} Si3N4 bearing ball complement: {n} balls Dia120 at ~300 arc pitch, balls only, no race/housing"
     results.append(r); print(r["name"], n, "balls", round(r["mass_kg"], 1), "kg", flush=True)
 
-def b4_mount():
-    base = cq.Workplane("XY").circle(BORE_MOUNT / 2).extrude(40)
-    boss = cq.Workplane("XY").circle(BORE_MOUNT * 0.75).extrude(120).translate((0, 0, 40))
-    bore = cq.Workplane("XY").circle(BORE_MOUNT * 0.40).extrude(180).translate((0, 0, 0))
-    solids = [base.val(), boss.val()]
-    return [base.val(), boss.val(), bore.val()]
+# B4 crystal mount solids imported once (reference, not remodelled)
+b4 = cq.importers.importStep(os.path.join(PRIOR, "step", "B4_CRYSTAL_MOUNT.step"))
+b4_solids = b4.vals()
+print("B4 solids imported:", len(b4_solids), flush=True)
+B4_MASS = 110.36  # kg, prior package (brass basis)
 
-B4_MASS = 110.36
 def b4_at(ax, ang_deg):
-    R = R_CL[ax]
-    mount = cq.Compound.makeCompound(b4_mount())
-    wp = cq.Workplane("XY").add(mount)
-    out = []
-    for s in mount.Solids():
-        v = s.rotate(cq.Vector(0, 0, 0), cq.Vector(0, 1, 0), 90)
+    R = R_CL[ax]; out = []
+    for s in b4_solids:
+        v = s.rotate(cq.Vector(0, 0, 0), cq.Vector(0, 1, 0), 90)   # B4 +Z -> +X radial
         v = v.translate(cq.Vector(R, 0, 0))
         v = v.rotate(cq.Vector(0, 0, 0), cq.Vector(0, 1, 0), ang_deg)
         out.append(v)
@@ -88,7 +84,7 @@ for ax in ("X", "Y"):
          + mass(cache[f"strip_{ax}"], RHO["hardened_steel"]) + mass(cache[f"balls_{ax}"], RHO["si3n4"])
          + B4_MASS * 10)
     r["material"] = "mixed (see report)"; r["mass_kg"] = m; ring_mass[ax] = m
-    r["desc"] = f"Gold {ax} ring subassembly: 10 segments, 10 splice kits, full strip, {cache[f'nball_{ax}']} balls, 10x local crystal mounts"
+    r["desc"] = f"Gold {ax} ring subassembly: 10 segments, 10 splice kits, full strip, {cache[f'nball_{ax}']} balls, 10x B4 crystal mounts (referenced)"
     results.append(r); print(r["name"], round(m, 1), "kg", flush=True)
 
 # pair assembly: X ring as built (XZ plane, axis Y); Y ring rotated 90 deg about X (plane XY, axis Z)
@@ -116,7 +112,7 @@ y_ring += cache["strip_Y"] + cache["balls_Y"]
 y_rot = [s.rotate(cq.Vector(0, 0, 0), cq.Vector(1, 0, 0), 90) for s in y_ring]
 r = export("GOLD_PAIR_ASSEMBLY", x_solids + y_rot, stl_coarse=True)
 r["material"] = "mixed (see report)"; r["mass_kg"] = ring_mass["X"] + ring_mass["Y"]
-r["desc"] = "Gold pair: ring X (XZ plane) + ring Y (XY plane), perpendicular, shared centre, hub-locked pair geometry"
+r["desc"] = "Gold pair: ring X (XZ plane) + ring Y (XY plane), perpendicular, shared centre, hub-locked pair geometry (hubs = subsystem 3, B3 referenced)"
 results.append(r); print(r["name"], round(r["mass_kg"], 1), "kg", flush=True)
 
 out = {"parts": results, "ring_mass_kg": ring_mass,

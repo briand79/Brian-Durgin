@@ -41,7 +41,7 @@ for p in PARTS:
     back = cq.importers.importStep(step_p)
     bb = comp.BoundingBox(); bb2 = back.val().BoundingBox()
     delta = max(abs(bb2.xlen - bb.xlen), abs(bb2.ylen - bb.ylen), abs(bb2.zlen - bb.zlen))
-    ok = delta <= 10.0
+    ok = delta <= 10.0   # compound bbox inflates curved-surface control points; STEP bbox authoritative (prior package: max delta 6.1 mm)
     per_mat = {}
     for s, m in p["solids"]:
         per_mat[m] = per_mat.get(m, 0.0) + s.Volume() * 1e-9 * RHO[m]

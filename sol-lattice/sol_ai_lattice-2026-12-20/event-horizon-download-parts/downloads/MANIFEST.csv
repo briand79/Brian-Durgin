@@ -15,14 +15,14 @@ event-horizon-part-02.zip,audits/gate07-phase3-blackness-2026-12-20/gate07_black
 event-horizon-part-02.zip,audits/gate07-phase3-blackness-2026-12-20/test_gate07_blackness.py,11580,b66bbb02c6a51be47b8261ec39f967b1ac8f2c98ff558ef18e93e9678592d750
 event-horizon-part-02.zip,audits/gate07-phase4-r0-fixes-2026-12-20/GATE07_PHASE4_R0_FIXES_REPORT.md,12418,54add8a384372fda9f99c1930f636f0de7382518c1f32d3e4d8a6b8b28d6e842
 event-horizon-part-02.zip,audits/gate07-phase4-r0-fixes-2026-12-20/README.md,1278,ce4513cb7aca7766870960fe8d5244d26891e7f687660dd83c23637cd368acd8
-event-horizon-part-02.zip,audits/gate07-phase4-r0-fixes-2026-12-20/gate07_r0_fixes_prototype.py,33354,ddf538b4725c501ed42c1686b5d85df9a44dedd7df9a178f7cfa9a680d5de531
+event-horizon-part-02.zip,audits/gate07-phase4-r0-fixes-2026-12-20/gate07_r0_fixes_prototype.py,33470,f13cfd6c94b47a8d571dab04e88aa20dfd5a1ef1ee6098a061fdb51fea7a4001
 event-horizon-part-02.zip,audits/gate07-phase4-r0-fixes-2026-12-20/gate07_r0_fixes_results_2026-12-20.json,41850,6cee1d9f310b1853de09f5d8d8eb37bc0ca4783ef689e243f3398a4695c4ff56
 event-horizon-part-02.zip,audits/gate07-phase4-r0-fixes-2026-12-20/gate07_r0_fixes_summary.csv,2825,37d9de5b834f69bb90c8c2cf42ca6d333695673e7e130565c86a060241241496
 event-horizon-part-02.zip,audits/gate07-phase4-r0-fixes-2026-12-20/test_gate07_r0_fixes.py,11067,9d485fd8319406896d0d27dae0beb9d41ea74e1034a316440e1135d7473517bb
 event-horizon-part-02.zip,audits/gate07-phase5-nbtin-cfrp-2026-12-20/GATE07_PHASE5_NBTIN_CFRP_SPEC.md,11389,e83defbe43c1ad91b5bb48e6237618b886a4be47aea59edf6afeb4f2354b3a1a
 event-horizon-part-02.zip,audits/gate07-phase5-nbtin-cfrp-2026-12-20/README.md,1356,9773229a6e02019bd24ea6d5efaf9824f4185fda611c4fa872e82b4c6ab8e829
 event-horizon-part-02.zip,audits/gate07-phase5-nbtin-cfrp-2026-12-20/gate07_nbtin_cfrp_results_2026-12-20.json,108182,97b7cc47abb006cba918599ce4ab6d0bb9b280b2913d5eb04e94b83c92674a8a
-event-horizon-part-02.zip,audits/gate07-phase5-nbtin-cfrp-2026-12-20/gate07_nbtin_cfrp_stack.py,28301,4374fcb313b2e3e8c6e605e14840ff1bbbc024336ebc2bddc8161204ad099a8c
+event-horizon-part-02.zip,audits/gate07-phase5-nbtin-cfrp-2026-12-20/gate07_nbtin_cfrp_stack.py,28532,a2d98f33746baafb62d6c03531de9d2a52ccb13d9abff5ef1ba0e95f72f0bb6d
 event-horizon-part-02.zip,audits/gate07-phase5-nbtin-cfrp-2026-12-20/gate07_nbtin_cfrp_summary.csv,13651,f85d81e5ce3093e71542a715e05ec37b51d2356d6f76aebf7df246967678627c
 event-horizon-part-02.zip,audits/gate07-phase5-nbtin-cfrp-2026-12-20/test_gate07_nbtin_cfrp.py,11899,9987dc872863b86b14297ac4b896543817288ea2a092d8230e45eb9b67440223
 event-horizon-part-02.zip,audits/gate07-research-2026-12-20/EVENT_HORIZON_GATE07_RESEARCH_PACKAGE_2026-12-20.md,17799,99b5873b359f70649a86778988c8ccb4138d174fa3e38996f89a6ad210038141
@@ -39,7 +39,7 @@ event-horizon-part-02.zip,audits/gate08-prefab-2026-12-20/eh_gate08_bom_closure.
 event-horizon-part-02.zip,audits/gate08-prefab-2026-12-20/eh_gate08_electrical_arcflash.py,8315,731f0960c355f95095013950c15f4824eb0a8cc8033c7c919a3a70bcc52c08b0
 event-horizon-part-02.zip,audits/gate08-prefab-2026-12-20/existing_73_suite_rerun.json,12488,32e59f3bd0c2400d792bb8aa24ba229343dd08310fbf3ec547604de326601d33
 event-horizon-part-02.zip,audits/gate08-prefab-2026-12-20/gate08_results_2026-12-20.json,38520,41211f203962ef074e0ef93b19d71e9571ba9874b68183d57ec9d7317e9f41ed
-event-horizon-part-02.zip,audits/gate08-prefab-2026-12-20/test_eh_gate08.py,13213,b8d75ca8d82b2073847c93c060e42a783f069667c9568560d23498701787b349
+event-horizon-part-02.zip,audits/gate08-prefab-2026-12-20/test_eh_gate08.py,13294,8fc959aea1408803a243d0ed15f93a639f7a42cc703824038140b260dd26d615
 event-horizon-part-02.zip,audits/gate08-prefab-2026-12-20/test_output.txt,3453,abdb69b0adc1cc8781d568aaf3e3a9fc6f071d914a8f9dee5bcd117523c44270
 event-horizon-part-03.zip,cheat-sheets/EVENT_HORIZON_ADVANCED_TEST_AND_FIXES_2026-12-19.md,13331,39b984556fa34fca38d9ff87f3a34a3459ae1058ce729f7c91c8814f80dce48d
 event-horizon-part-03.zip,cheat-sheets/EVENT_HORIZON_COMPLETE_2026-12-19.md,617746,54fc42b0cf2bbb63b8d0ea2a267a642c0af3a9493a4b6362abb2c0ba42c40fc6
@@ -384,7 +384,7 @@ event-horizon-part-06.zip,code/overtone_excitation_2026-12-19/overtone_excitatio
 event-horizon-part-06.zip,code/overtone_excitation_2026-12-19/test_overtone_excitation.py,4842,7ba8466d69ea1e8467d1b28534cd3b9bdc251d41ccd6610893e847ff48fb07ea
 event-horizon-part-06.zip,code/overtones_2026-12-19/MASTER_NOTE_OVERTONES_2026-12-19.md,1061,6c12e476488f4a539f956c455a55bfb9dd787396ccc8bf9739e8c32422fa7d3b
 event-horizon-part-06.zip,code/overtones_2026-12-19/OVERTONES_2026-12-19.md,4516,058414604ef2836baea75b1ba578d64d431ff2ce36d97a66ea22a0f82ea9a5eb
-event-horizon-part-06.zip,code/overtones_2026-12-19/make_cheat_sheet.py,2189,c71b209943819f4e7bb5fd3f8e7558b72c9cff3a836ad4861c6a0182493674a6
+event-horizon-part-06.zip,code/overtones_2026-12-19/make_cheat_sheet.py,2268,0813b2e065ff02b0105357fbd1c46af059fe4eddf03835f2506aa4299837b425
 event-horizon-part-06.zip,code/overtones_2026-12-19/qnm_overtones.py,5685,3ff609ae36601f24ce343b67323f440e8e1494fc00d500995346ca7962c8c4c4
 event-horizon-part-06.zip,code/overtones_2026-12-19/test_qnm_overtones.py,2629,7177e34f64a4085fcbff5598ffa6cefce7e38859067d0751151d7873a1caff08
 event-horizon-part-06.zip,code/qnm_pseudospectrum_2026-12-19/MASTER_NOTE_QNM_PSEUDOSPECTRUM_2026-12-19.md,823,2a8a26d1b2f5fbf2c9792ba99d74c1a91e27319d874f9666c0c5e82013c856fc
@@ -427,7 +427,7 @@ event-horizon-part-06.zip,code/tails_superradiance_2026-12-19/tails_superradianc
 event-horizon-part-06.zip,code/tails_superradiance_2026-12-19/test_tails_superradiance.py,869,9e72fc7a49e0deb38df102a719527ac68cb3eb5e694e5924d6e42e7bae7f5d8a
 event-horizon-part-06.zip,code/teukolsky_em_2026-12-19/MASTER_NOTE_TEUKOLSKY_EM_2026-12-19.md,849,34fa7de0a7d23616ca11afcf8c6d1498c5cbf68dc9377324969045af7610714f
 event-horizon-part-06.zip,code/teukolsky_em_2026-12-19/TEUKOLSKY_EM_2026-12-19.md,2515,43b2bde041321a136c982d96caea1a940302a9da15b77123fef3a995a13ada72
-event-horizon-part-06.zip,code/teukolsky_em_2026-12-19/make_cheat_sheet.py,1374,49f41efff09f18cd5e3afffd9df58532cee02b3d9e571c86f04a5839e04fee36
+event-horizon-part-06.zip,code/teukolsky_em_2026-12-19/make_cheat_sheet.py,1468,a983b4dd225200cb614194ffb782bd26b980124188109312cc2c290534bf2e97
 event-horizon-part-06.zip,code/teukolsky_em_2026-12-19/test_teukolsky_em_leaver.py,2288,0878460df067854fd8ef85e78ed05da214cd4bb06df3d76fe962f3aa1d3db9b4
 event-horizon-part-06.zip,code/teukolsky_em_2026-12-19/teukolsky_em_leaver.py,4114,7ed843fbf84bb796ffe5dba4b53e90e14c3012d0fbe73320e8653b30fe06d41d
 event-horizon-part-06.zip,code/teukolsky_grav_2026-12-19/TEUKOLSKY_GRAV_2026-12-19.md,2224,ed94260023980673a3bea39e1da8ecca21febbc7ba5abd0bd8dcc03c28bcb3ae
@@ -466,9 +466,9 @@ event-horizon-part-06.zip,code/verified-fixes-2026-12-19/q9-cleanup-2026-12-20/1
 event-horizon-part-06.zip,code/verified-fixes-2026-12-19/q9-cleanup-2026-12-20/Q9_CLEANUP_RECORD_2026-12-20.md,1621,1801041bed3037d7211d195dda6630f33680caf37be670d49be446719b65361e
 event-horizon-part-06.zip,code/verified-fixes-2026-12-19/q9-cleanup-2026-12-20/after_q9_cleanup_results.json,12488,32e59f3bd0c2400d792bb8aa24ba229343dd08310fbf3ec547604de326601d33
 event-horizon-part-06.zip,code/verified-fixes-2026-12-19/q9-cleanup-2026-12-20/q9_cleanup.diff,6655,459acb7d7566616952b7ffb398a07c2f1c3dbe376f43333484f1f554006c2cb7
-event-horizon-part-06.zip,code/verified-fixes-2026-12-19/run_advanced_test.py,23625,e741c0809388f041d5a85198a90b255cb3ac86f3587fdb971fdd6a269ef2fdfa
+event-horizon-part-06.zip,code/verified-fixes-2026-12-19/run_advanced_test.py,23820,2ad37442213eb09f903c32dd3f5703999b74a02e8cc9db552addfc4e60cf49b7
 event-horizon-part-06.zip,code/wb5_high_spin_fix_2026-12-19/WB5_HIGH_SPIN_FIX_2026-12-19.md,2920,941e80863580ba7668ae6f9774c3cb7563c65d06e74e5177f9060658ff317172
-event-horizon-part-06.zip,code/wb5_high_spin_fix_2026-12-19/make_cheat_sheet.py,1469,5efe01ce07ee22bfb0b54f1be3dc5bc951132691d761330dccd46eabc1cf4e1e
+event-horizon-part-06.zip,code/wb5_high_spin_fix_2026-12-19/make_cheat_sheet.py,1561,6ce4b6aec1cd38df0a2f2356ffdf111cc43ea1daba21df6bbc71f7652b12d4a9
 event-horizon-part-06.zip,code/wb5_high_spin_fix_2026-12-19/test_teukolsky_grav_leaver.py,2003,e57036445847d1fcd9342f5c902ac573e119afdeaeb700d37e3eab5b366ae891
 event-horizon-part-06.zip,code/wb5_high_spin_fix_2026-12-19/teukolsky_grav_leaver.py,3380,3e7e324ca586c0914b2da3540d9de200782d9a76ba018c4cc887a1bd9592d619
 event-horizon-part-06.zip,code/wb6_kerr_extension_2026-12-19/RULING_WB6_KERR_EXTENSION_2026-12-19.md,2150,e0d4c66044e2238d31e51ddda525575bbfc8707d88eb2558d5f965d93144f737

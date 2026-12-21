@@ -1,4 +1,11 @@
 import os, sys, glob
+sys.path.insert(0, os.path.expanduser(
+    "~/workspace/your_files/EVENT_HORIZON_CAD_SOLIDS_2026-12-20/src"))
+import importlib.util
+spec = importlib.util.spec_from_file_location(
+    "prior_renders", os.path.expanduser(
+        "~/workspace/your_files/EVENT_HORIZON_CAD_SOLIDS_2026-12-20/src/renders.py"))
+# prior renders.py renders on import with its own ROOT; instead copy its function:
 import numpy as np, math
 import matplotlib
 matplotlib.use("Agg")

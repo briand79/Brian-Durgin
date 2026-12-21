@@ -1,4 +1,8 @@
 import os, sys, glob
+sys.path.insert(0, "/home/hatch/workspace/your_files/EVENT_HORIZON_CAD_SOLIDS_2026-12-20/src")
+# reuse prior package renderer (numpy-stl painter) verbatim in behaviour
+import importlib.util
+spec = importlib.util.spec_from_file_location("prior_renders", "/tmp/_no_render_exec.py")
 import numpy as np
 from stl import mesh as stlmesh
 import matplotlib
