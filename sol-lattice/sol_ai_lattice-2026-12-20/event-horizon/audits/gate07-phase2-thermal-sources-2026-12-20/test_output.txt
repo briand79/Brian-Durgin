@@ -10,6 +10,10 @@ test_30_ring_count_separation (__main__.TestCompliance.test_30_ring_count_separa
 test_31_omega_clean_python (__main__.TestCompliance.test_31_omega_clean_python) ... ok
 test_32_two_ring_core (__main__.TestCompliance.test_32_two_ring_core) ... ok
 test_33_phase1_untouched_readable (__main__.TestCompliance.test_33_phase1_untouched_readable) ... ok
+test_drude_and_plasma_match_recorded_project_factors (__main__.TestLifshitzCasimir.test_drude_and_plasma_match_recorded_project_factors) ... ok
+test_perfect_conductor_control_matches_ideal_pressure (__main__.TestLifshitzCasimir.test_perfect_conductor_control_matches_ideal_pressure) ... ok
+test_quadrature_converges_and_gap_tolerance_is_monotone (__main__.TestLifshitzCasimir.test_quadrature_converges_and_gap_tolerance_is_monotone) ... ok
+test_report_labels_model_envelope_as_non_statistical (__main__.TestLifshitzCasimir.test_report_labels_model_envelope_as_non_statistical) ... ok
 test_21_cte_values (__main__.TestMechanics.test_21_cte_values) ... ok
 test_22_cte_drop_300k_to_4k (__main__.TestMechanics.test_22_cte_drop_300k_to_4k) ... ok
 test_23_drift_and_allowable_dt (__main__.TestMechanics.test_23_drift_and_allowable_dt) ... ok
@@ -33,7 +37,7 @@ test_19_nfrht_decreases_with_temperature (__main__.TestThermal.test_19_nfrht_dec
 test_20_root_branch (__main__.TestThermal.test_20_root_branch) ... ok
 
 ----------------------------------------------------------------------
-Ran 33 tests in 0.374s
+Ran 37 tests in 0.443s
 
 OK
-Ran 33 tests: 33 PASS, 0 FAIL, 0 ERROR
+Ran 37 tests: 37 PASS, 0 FAIL, 0 ERROR

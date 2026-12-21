@@ -11,12 +11,15 @@ gate. It does not control utilities or SCADA and never requests all-stop.
 
 - `sol_ai_lattice.py` and `test_sol_ai_lattice.py`: core advisory model and verification.
 - `lattice/`: Sol Lattice software, papers, boards, and hardware packages.
-- `q9/`: Quantum Nine simulation, chip papers, and RTL.
+- `q9/`: Quantum Nine simulation, chip papers, and RTL. The Prime simulation
+  scales finite amplitudes before normalization to avoid overflow and underflow.
 - `plane-omega-prime/`: whole-system OS and integration material.
 - `sol-lattice/`: A125 hold timer and CDC synchronizer ruling packages.
 - `event-horizon/`: Event Horizon engineering, simulations, and reports.
 - `bitcoin/`: cryptographic-envelope prototype and local Bitcoin Core RPC adapter
   for Signet/Testnet; no node implementation or mainnet transaction support.
+- `MUSE_VIDEO_SCRIPTS_BY_FOLDER.md`: short, Muse-ready scripts for each top-level
+  project folder, including transparent status clips for currently empty folders.
 - `reports/`: historical verification and test reports.
 - `REPOSITORY_OVERVIEW.md`: original repository overview.
 - `.gitignore`: a copy of the root Git ignore rules.
@@ -28,12 +31,15 @@ gate. It does not control utilities or SCADA and never requests all-stop.
   atmosphere; gas stress cascades toward housing.
 - Stress enters HOLD; only three consecutive calm ticks clear it, and `reset()` cannot bypass that release rule.
 - Values map to a 3 by 3 Q9 grid with a parity row and column.
-- Records carry SHA-256 seals.
+- Records carry SHA-256 seals and identify their lattice instance and tick.
 - The proposal gate requires an IDLE record with no data-quality fault, 7-of-11 quorum,
-  explicit operator approval, and valid operator/signature/replay/expiry checks.
+  explicit operator approval, and valid operator/signature/replay/expiry checks. Only the
+  most recent record from the same instance is accepted; reset invalidates that record.
 
 ## Honest limits
 
 Paper/simulation only. No real telemetry, physical control, deployed node, or physical Q9 chip.
 The SHA-256 seal detects record alteration but is not a keyed signature. Repository metadata
 (`.git`) and the active root `.gitignore` remain outside this subsystem.
+The latest-record check prevents accidental use of stale model output within an instance;
+it is not authentication, durable replay protection, or a substitute for trusted signatures.

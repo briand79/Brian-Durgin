@@ -164,9 +164,10 @@ def main():
         "unsigned hold",
     )
     check(timer.proposal_gate(altered, 7) == "HOLD_TAMPER", "tamper hold")
-    bad_quality = SolAILattice().tick({"electric": float("nan")})
+    bad_quality_timer = SolAILattice()
+    bad_quality = bad_quality_timer.tick({"electric": float("nan")})
     check(
-        timer.proposal_gate(bad_quality, 7, operator_approved=True)
+        bad_quality_timer.proposal_gate(bad_quality, 7, operator_approved=True)
         == "HOLD_DATA_QUALITY",
         "bad input quality blocks proposal",
     )
@@ -185,6 +186,39 @@ def main():
             == "HOLD_INVALID_GATE_INPUT",
             "non-boolean gate flag rejected: " + flag,
         )
+
+    fresh_timer = SolAILattice()
+    first_ready = fresh_timer.tick(clean)
+    next_ready = fresh_timer.tick(clean)
+    approval = {
+        "operator_chip_present": True,
+        "operator_approved": True,
+        "signature_valid": True,
+    }
+    check(
+        fresh_timer.proposal_gate(first_ready, 7, **approval) == "HOLD_STALE_RECORD",
+        "identical earlier tick cannot authorize",
+    )
+    check(
+        fresh_timer.proposal_gate(next_ready, 7, **approval)
+        == "OPERATOR_APPROVED_EXECUTION_PERMITTED",
+        "latest clean tick can authorize",
+    )
+    foreign_ready = SolAILattice().tick(clean)
+    check(
+        fresh_timer.proposal_gate(foreign_ready, 7, **approval) == "HOLD_STALE_RECORD",
+        "record from another lattice cannot authorize",
+    )
+    fresh_timer.tick(stressed)
+    check(
+        fresh_timer.proposal_gate(next_ready, 7, **approval) == "HOLD_STALE_RECORD",
+        "earlier clean tick cannot authorize after stress",
+    )
+    fresh_timer.reset()
+    check(
+        fresh_timer.proposal_gate(next_ready, 7, **approval) == "HOLD_STALE_RECORD",
+        "reset invalidates the previous record",
+    )
 
     bad_ratio, bad_flag = validate_ratio(False)
     check(bad_ratio == 1.0 and bad_flag, "boolean ratio invalid")

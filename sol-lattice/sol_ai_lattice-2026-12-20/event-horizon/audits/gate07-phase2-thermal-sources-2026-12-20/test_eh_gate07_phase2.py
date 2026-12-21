@@ -8,6 +8,7 @@ import unittest
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import eh_gate07_phase2_study as s
+import lifshitz_casimir as lifshitz
 
 RESULTS = os.path.join(HERE, "gate07_phase2_results_2026-12-20.json")
 BAD_CREDIT_NAME = "Mora" + "dib"
@@ -156,6 +157,57 @@ class TestThermal(unittest.TestCase):
         z = s.root_pos_imag(-4.0, 0.0)
         self.assertGreaterEqual(z.imag, 0.0)
         self.assertAlmostEqual(abs(z), 2.0, places=12)
+
+
+class TestLifshitzCasimir(unittest.TestCase):
+    def test_perfect_conductor_control_matches_ideal_pressure(self):
+        for gap_m in (30e-9, 100e-9, 1e-6):
+            with self.subTest(gap_m=gap_m):
+                pressure = lifshitz.lifshitz_pressure(gap_m, "perfect")
+                ideal = lifshitz.ideal_pressure_magnitude(gap_m)
+                self.assertAlmostEqual(abs(pressure) / ideal, 1.0, places=8)
+
+    def test_drude_and_plasma_match_recorded_project_factors(self):
+        expected = {
+            30.0: (0.196, 0.197),
+            100.0: (0.437, 0.443),
+            300.0: (0.699, 0.711),
+            1000.0: (0.878, 0.894),
+        }
+        for gap_nm, (drude_expected, plasma_expected) in expected.items():
+            with self.subTest(gap_nm=gap_nm):
+                gap_m = gap_nm * 1e-9
+                self.assertAlmostEqual(
+                    lifshitz.reduction_factor(gap_m, "drude"),
+                    drude_expected,
+                    delta=0.001,
+                )
+                self.assertAlmostEqual(
+                    lifshitz.reduction_factor(gap_m, "plasma"),
+                    plasma_expected,
+                    delta=0.001,
+                )
+
+    def test_quadrature_converges_and_gap_tolerance_is_monotone(self):
+        coarse = lifshitz.reduction_factor(100e-9, order=48)
+        fine = lifshitz.reduction_factor(100e-9, order=96)
+        self.assertLess(abs(fine - coarse), 1e-6)
+        pressures = lifshitz.gap_tolerance_sensitivity()
+        low_gap, nominal_gap, high_gap = (
+            pressures["29.5"],
+            pressures["30.0"],
+            pressures["30.5"],
+        )
+        self.assertGreater(low_gap, nominal_gap)
+        self.assertGreater(nominal_gap, high_gap)
+
+    def test_report_labels_model_envelope_as_non_statistical(self):
+        result = lifshitz.benchmark_table()
+        row = next(item for item in result["rows"] if item["gap_nm"] == 30.0)
+        self.assertGreater(row["model_sensitivity_max"], row["model_sensitivity_min"])
+        self.assertIn("not a statistical", row["uncertainty_note"])
+        self.assertIn("no fit", result["experimental_validation"]["status"])
+        self.assertIn("point-by-point", result["experimental_validation"]["status"])
 
 
 class TestMechanics(unittest.TestCase):

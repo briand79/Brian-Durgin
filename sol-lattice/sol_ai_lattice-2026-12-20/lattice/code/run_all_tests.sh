@@ -1,18 +1,32 @@
 #!/bin/sh
 set -e
-cd "$(dirname "$0")"
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+cd "$ROOT"
+
+run_pytest_suite() {
+    name="$1"
+    directory="$2"
+    test_file="$3"
+    echo "== ${name} =="
+    if [ ! -d "$directory" ]; then
+        echo "missing suite directory: $directory" >&2
+        exit 1
+    fi
+    if [ ! -f "${directory}/${test_file}" ]; then
+        echo "missing suite test file: ${directory}/${test_file}" >&2
+        exit 1
+    fi
+    cd "$directory"
+    python3 -m pytest -q "$test_file"
+    cd "$ROOT"
+}
+
 echo "== C system + Plane Base Omega + Verilog =="
 make -C PLANE_BASE_OMEGA_C_REST_2026-12-15 test
-echo "== A152 simulation =="
-(cd ALL_PAPERWORK_A152_2026-12-16 && python3 -m pytest -q test_a152.py 2>/dev/null || python3 test_a152.py)
-echo "== A151 readiness =="
-(cd EVERYTHING_PREP_A151_2026-12-16/EVERYTHING_PREP_A151_2026-12-16 && python3 -m pytest -q test_readiness_check.py 2>/dev/null || python3 test_readiness_check.py)
-echo "== A149 B network/crypto =="
-(cd REMAINING_CODING_ALL_2026-12-15/B_NETWORK_CRYPTO && python3 -m pytest -q test_b_network_crypto.py 2>/dev/null || python3 test_b_network_crypto.py)
-echo "== A149 C storage =="
-(cd REMAINING_CODING_ALL_2026-12-15/C_STORAGE_FIRMWARE && python3 -m pytest -q tests/test_storage.py 2>/dev/null || python3 tests/test_storage.py)
-echo "== A149 D OS/AI/HIL =="
-(cd REMAINING_CODING_ALL_2026-12-15/D_OS_AI_HIL && python3 -m pytest -q tests/test_d_os_ai_hil.py 2>/dev/null || python3 tests/test_d_os_ai_hil.py)
-echo "== A150 HIL/provider =="
-(cd NEXT_SOFTWARE_A150_2026-12-16/NEXT_SOFTWARE_2026-12-16 && python3 -m pytest -q tests/test_a150.py 2>/dev/null || python3 tests/test_a150.py)
+run_pytest_suite "A152 simulation" "ALL_PAPERWORK_A152_2026-12-16" "test_a152.py"
+run_pytest_suite "A151 readiness" "EVERYTHING_PREP_A151_2026-12-16/EVERYTHING_PREP_A151_2026-12-16" "test_readiness_check.py"
+run_pytest_suite "A149 B network/crypto" "REMAINING_CODING_ALL_2026-12-15/B_NETWORK_CRYPTO" "test_b_network_crypto.py"
+run_pytest_suite "A149 C storage" "REMAINING_CODING_ALL_2026-12-15/C_STORAGE_FIRMWARE" "tests/test_storage.py"
+run_pytest_suite "A149 D OS/AI/HIL" "REMAINING_CODING_ALL_2026-12-15/D_OS_AI_HIL" "tests/test_d_os_ai_hil.py"
+run_pytest_suite "A150 HIL/provider" "NEXT_SOFTWARE_A150_2026-12-16/NEXT_SOFTWARE_2026-12-16" "tests/test_a150.py"
 echo "ALL RUNNABLE TESTS PASS"

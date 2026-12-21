@@ -1,6 +1,7 @@
 import hashlib
 import json
 import math
+import uuid
 from collections.abc import Mapping
 
 OMEGA = 4.0 * 3.141592653589793
@@ -232,10 +233,14 @@ class SolAILattice:
         self.alert_latch = False
         self.calm_ticks = 0
         self.previous = {name: 1.0 for name in SECTORS}
+        self._instance_id = uuid.uuid4().hex
+        self._tick_number = 0
+        self._latest_record_bytes = None
 
     def reset(self):
         self.calm_ticks = 0
         self.previous = {name: 1.0 for name in SECTORS}
+        self._latest_record_bytes = None
 
     def tick(self, frame):
         effective, deltas, composite, peak, data_fault = lattice_vector(frame)
@@ -270,7 +275,10 @@ class SolAILattice:
                 self.calm_ticks = 0
 
         grid = encode_q9_lattice(effective)
+        self._tick_number += 1
         record = {
+            "instance_id": self._instance_id,
+            "tick_number": self._tick_number,
             "state": "HOLD" if self.alert_latch else "IDLE",
             "alert_latch": int(self.alert_latch),
             "calm_ticks": self.calm_ticks,
@@ -284,7 +292,9 @@ class SolAILattice:
             "all_stop_request": 0,
         }
         self.previous = dict(effective)
-        return seal_record(record)
+        sealed = seal_record(record)
+        self._latest_record_bytes = _record_bytes(sealed)
+        return sealed
 
     def proposal_gate(
         self, record, votes, operator_chip_present=False,
@@ -293,6 +303,11 @@ class SolAILattice:
     ):
         if not verify_record(record):
             return "HOLD_TAMPER"
+        if (
+            self._latest_record_bytes is None
+            or _record_bytes(record) != self._latest_record_bytes
+        ):
+            return "HOLD_STALE_RECORD"
         gate_flags = (
             operator_chip_present,
             operator_approved,
