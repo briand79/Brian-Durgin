@@ -16,10 +16,12 @@ Each system is split the same way: cheat sheets in `cheat-sheets/`, code in `cod
 - `lattice/code/` — Sol Lattice Clean Omega code: Python, C, Verilog, shell, tests, and the Sol Lattice master. `verified-fixes-2026-12-19/` holds the verified negative-test and advanced/driver fixes. `deep-paper-layer-2026-12-19/` holds the assurance validator and tests.
 - `sol-lattice/` — A125 hold-timer and space-facing ruling packages; the active Sol AI Lattice subsystem is this directory.
 - `lattice/hardware/galactus-255-adapter-rev2-routed-2026-12-19/` — Galactus-255 Adapter Card Rev 2 routed PCB and fab package: 4-layer 150×112 mm board, 212/212 nets connected, 0 DRC errors, 0 unconnected items. Gerbers, BOM, CPL, and renders included. Pre-fab bench checks still pending before board ordering.
+- `lattice/hardware/galactus-255-adapter-rev2-routed-2026-12-19/high-resolution-views/` — new top and bottom visualizations of the existing PCB; two component models were unavailable. See its README for limitations.
 - `q9/cheat-sheets/` — Quantum Nine Prime cheat sheets and master formulas.
 - `q9/code/` — Quantum Nine Prime simulation code, tests, and RTL bridge (`rtl/`, `tb/`). Simulation/advisory only, no physical chip yet.
 - `event-horizon/cheat-sheets/` — Event Horizon engine/ship cheat sheets, papers, the complete Event Horizon file, and the 2026-12-19 advanced runover test and fixes report.
 - `event-horizon/code/` — Event Horizon simulation code and tests. `verified-fixes-2026-12-19/` holds the verified `build.py` negative-test fix plus the 18 advanced-runover fixed files, `run_advanced_test.py`, and before/after JSON logs. `verified-fixes-2026-12-19/q9-cleanup-2026-12-20/` holds the cleaned startup/shutdown files with legacy `q9_*` helpers stripped. Paper/simulation only. Quantum Nine stays in `q9/`.
+- `event-horizon-concept-art/` — new reference-inspired ship illustrations. These are speculative concepts, not the missing historical images or engineering drawings.
 - `bitcoin/cheat-sheets/` — Bitcoin project brief.
 - `bitcoin/code/` — Bitcoin/Q9 cryptographic-envelope prototype, tests, and a
   loopback-only Bitcoin Core wallet adapter for Signet/Testnet. The adapter does
