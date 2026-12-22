@@ -8,6 +8,25 @@ import build_parts
 
 
 class DownloadPartsTests(unittest.TestCase):
+    def test_featured_links_follow_the_generated_part_assignment(self):
+        source = "audits/gate07-research-2026-12-20/gate07_calculator.py"
+        entries = {
+            "a.txt": {"data": b"first", "mode": 0o100644},
+            source: {"data": b"calculator", "mode": 0o100644},
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            summaries = build_parts.create_archives(entries, tmp, max_part_bytes=10)
+            build_parts.write_package_metadata(tmp, entries, summaries, 10)
+            readme = (pathlib.Path(tmp) / "README.md").read_text(encoding="utf-8")
+            assigned = next(part["name"] for part in summaries if source in part["paths"])
+            self.assertIn(
+                "[Gate 07 calculator](../../event-horizon/" + source + ")"
+                " — [" + assigned + "](" + assigned + ")",
+                readme,
+            )
+            self.assertNotIn("[Gate 07 cheat sheet]", readme)
+            self.assertIn("use **all** parts", readme)
+
     def test_partition_keeps_groups_and_caps_source_bytes(self):
         sizes = {
             "audits/gate07/a.md": 4,

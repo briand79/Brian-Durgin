@@ -3,6 +3,7 @@ import hashlib
 import pathlib
 import subprocess
 import zipfile
+from urllib.parse import quote
 
 SOURCE_PREFIX = pathlib.PurePosixPath(
     "sol-lattice/sol_ai_lattice-2026-12-20/event-horizon"
@@ -330,8 +331,39 @@ def write_package_metadata(output_dir, entries, summaries, max_part_bytes):
                 )
 
     total_bytes = sum(len(entry["data"]) for entry in entries.values())
+    paths_to_parts = {
+        path: summary["name"]
+        for summary in summaries
+        for path in summary["paths"]
+    }
     readme = [
         "# Event Horizon download parts",
+        "",
+        "## Start here",
+        "",
+        "Choose a file to browse on GitHub, or download its listed ZIP part.",
+        "A single part is only a subset; the calculator also needs other files.",
+        "To restore and verify the complete package, use **all** parts below.",
+        "",
+    ]
+    featured = (
+        ("Gate 07 cheat sheet", "cheat-sheets/GATE_07_RESEARCH_CHEAT_SHEET.md"),
+        ("Gate 07 calculator", "audits/gate07-research-2026-12-20/gate07_calculator.py"),
+        ("Gate 07 study code", "audits/gate07-research-2026-12-20/eh_gate07_study.py"),
+        ("Gate 07 research report",
+         "audits/gate07-research-2026-12-20/EVENT_HORIZON_GATE07_RESEARCH_PACKAGE_2026-12-20.md"),
+        ("Spacetime and warp research", "spacetime-warp-research.md"),
+    )
+    for label, path in featured:
+        if path in paths_to_parts:
+            part = paths_to_parts[path]
+            readme.append(
+                "- [" + label + "](../../event-horizon/" + quote(path, safe="/")
+                + ") — [" + part + "](" + quote(part) + ")"
+            )
+    readme.extend([
+        "",
+        "## Complete download and restore",
         "",
         "These ZIPs split the Git-tracked Event Horizon files for smaller downloads.",
         "Packages contain the exact staged Git blob contents, consistent across",
@@ -339,10 +371,11 @@ def write_package_metadata(output_dir, entries, summaries, max_part_bytes):
         "`event-horizon/` folder is unchanged.",
         "Generated caches and other untracked files are not included.",
         "",
-        "Download every part and extract all ZIPs into",
-        "`sol-lattice/sol_ai_lattice-2026-12-20/`. Each archive preserves the",
-        "`event-horizon/...` paths, so the extracted files merge back into the",
-        "original directory tree.",
+        "From a repository checkout, the parts, manifest, and scripts are already",
+        "in place. For a manual download, keep every ZIP, [MANIFEST.csv](MANIFEST.csv),",
+        "[SHA256SUMS](SHA256SUMS), this README, and the",
+        "[loader](../load_parts.py) and [builder](../build_parts.py) in the same",
+        "directory layout as the repository.",
         "",
         "To verify and extract the package safely, run from the repository root:",
         "",
@@ -355,13 +388,17 @@ def write_package_metadata(output_dir, entries, summaries, max_part_bytes):
         "a file with different contents. Use `--destination <folder>` to restore",
         "into another directory.",
         "",
+        "Each archive preserves `event-horizon/...` paths. If you extract ZIPs",
+        "manually instead, put all parts into the same destination; manual",
+        "extraction does not perform the loader's verification.",
+        "",
         "Each part contains at most "
         + format(max_part_bytes)
         + " bytes of uncompressed source content.",
         "",
         "| Archive | Files | Source size | ZIP size | SHA-256 |",
         "|---|---:|---:|---:|---|",
-    ]
+    ])
     for summary in summaries:
         readme.append(
             "| ["
