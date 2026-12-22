@@ -167,6 +167,50 @@ spacetime, consistent units and boundary conditions, and independent checks of
 the field equations and energy conditions; the papers alone do not supply a
 working engine design.
 
+## Reference problem and review handoff
+
+The following is a **research control**, not a defined physical engine or a
+zero-volume solution. Set \(G=c=1\), let time have units of length, and use
+the Alcubierre metric above with \(R=23\,\mathrm m\),
+\(\sigma=0.24\,\mathrm m^{-1}\), \(v_s=0.1\), and \(x_s(t)=0.1t\).
+The reference trajectory is prescribed at constant speed for all times; it
+does not describe bubble creation, acceleration, or shutdown.
+
+Boundary assumptions: the smooth profile approaches zero at spatial infinity,
+where the metric tends to Minkowski space. It has a decaying tail, not a sharp
+finite outer boundary. The constant-time spatial metric is Euclidean, so every
+finite region of positive coordinate volume has positive proper volume.
+
+The stress-energy mathematically **required** by this geometry would be
+\(T_{\mu\nu}=G_{\mu\nu}/(8\pi)\), with zero cosmological constant. This is
+an inverse-geometry definition, not an identified physical material or beam.
+No source, equation of state, or coupling for the proposed engines or a
+tachyonic field has been specified.
+
+An independent calculation of the Eulerian energy-density projection uses the
+3+1 Hamiltonian constraint. For unit lapse, flat spatial metric, and shift
+\(\beta^x=-v_s f\), its extrinsic-curvature components give
+\(K^2-K_{ij}K^{ij}=-v_s^2[(\partial_y f)^2+(\partial_z f)^2]/2\).
+The constraint therefore reproduces the density in the Alcubierre comparison
+above. At \(t=0\), \((x,y,z)=(0,23,0)\,\mathrm m\), this gives approximately
+\(-1.734\times10^{38}\,\mathrm{J/m^3}\) after restoring SI units.
+A finite-difference regression check evaluates this constraint separately
+from the analytic radial derivative.
+
+This negative value for a timelike Eulerian observer **violates the weak
+energy condition** at that point. It is not a complete assessment of all
+energy conditions or all spacetime points, nor an independent solution of
+every Einstein equation. Stability remains **undetermined**: a metric alone
+and a negative energy-density result do not establish the dynamics of
+perturbations without a specified source model and evolution equations.
+
+For an external general-relativity and relevant laboratory review, provide
+this reference metric and test, and ask reviewers to check the tensor
+conventions and units, required stress-energy and conservation, energy
+conditions beyond the sampled point, stability and boundary assumptions, and
+whether any proposed experiment measures a relevant quantity. **No specialist
+review or laboratory validation has been obtained.**
+
 ## Tachyonic fields and the zero-volume condition
 
 The word “tachyonic” is used in two related but distinct ways. In a particle

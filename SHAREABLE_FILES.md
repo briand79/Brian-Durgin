@@ -6,7 +6,7 @@ These relative links open files in the branch you are viewing.
 Regenerate the index after adding files with
 `python generate_shareable_file_index.py`.
 
-Files indexed: 1,366.
+Files indexed: 1,368.
 
 ## .github
 
@@ -52,6 +52,7 @@ Files indexed: 1,366.
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-concept-art/carrier-flight-deck-views-concept.png](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-concept-art/carrier-flight-deck-views-concept.png)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-concept-art/carrier-side-hangar-concept.png](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-concept-art/carrier-side-hangar-concept.png)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-concept-art/carrier-side-hangar-views-concept.png](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-concept-art/carrier-side-hangar-views-concept.png)
+- [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-concept-art/gate-07-research-infographic.png](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-concept-art/gate-07-research-infographic.png)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-concept-art/README.md](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-concept-art/README.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-concept-art/ship-decks-concept.png](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-concept-art/ship-decks-concept.png)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-concept-art/ship-engine-cutaway-concept.png](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-concept-art/ship-engine-cutaway-concept.png)
@@ -137,6 +138,7 @@ Files indexed: 1,366.
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/cheat-sheets/EVENT_HORIZON_ADVANCED_TEST_AND_FIXES_2026-12-19.md](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/cheat-sheets/EVENT_HORIZON_ADVANCED_TEST_AND_FIXES_2026-12-19.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/cheat-sheets/EVENT_HORIZON_COMPLETE_2026-12-19.md](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/cheat-sheets/EVENT_HORIZON_COMPLETE_2026-12-19.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/cheat-sheets/EVENT_HORIZON_HOLES_AUDIT_2026-12-19.md](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/cheat-sheets/EVENT_HORIZON_HOLES_AUDIT_2026-12-19.md)
+- [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/cheat-sheets/GATE_07_RESEARCH_CHEAT_SHEET.md](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/cheat-sheets/GATE_07_RESEARCH_CHEAT_SHEET.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/breeding_blanket_2026-12-19/breeding_blanket.py](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/breeding_blanket_2026-12-19/breeding_blanket.py)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/breeding_blanket_2026-12-19/EVENT_HORIZON_BREEDING_BLANKET_2026-12-19.md](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/breeding_blanket_2026-12-19/EVENT_HORIZON_BREEDING_BLANKET_2026-12-19.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/breeding_blanket_2026-12-19/make_cheat_sheet.py](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/breeding_blanket_2026-12-19/make_cheat_sheet.py)

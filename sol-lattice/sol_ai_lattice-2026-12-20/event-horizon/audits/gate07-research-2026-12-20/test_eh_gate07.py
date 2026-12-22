@@ -135,6 +135,41 @@ class TestMetricSide(unittest.TestCase):
         actual = g.alcubierre_total_energy(radius, sigma, speed, samples=10001)
         self.assertAlmostEqual(actual / expected, 1.0, places=6)
 
+    def test_reference_wall_density_from_hamiltonian_constraint(self):
+        radius, sigma, speed = 23.0, 0.24, 0.1
+        point = (0.0, radius, 0.0)
+        step = 1e-3
+
+        def shift(coords):
+            r = math.sqrt(sum(x * x for x in coords))
+            return -speed * g.alcubierre_shape(r, radius, sigma)
+
+        gradient = []
+        for axis in range(3):
+            high, low = list(point), list(point)
+            high[axis] += step
+            low[axis] -= step
+            gradient.append((shift(high) - shift(low)) / (2 * step))
+
+        extrinsic = [
+            [
+                0.5 * ((gradient[i] if j == 0 else 0.0) +
+                       (gradient[j] if i == 0 else 0.0))
+                for j in range(3)
+            ]
+            for i in range(3)
+        ]
+        trace = sum(extrinsic[i][i] for i in range(3))
+        norm_squared = sum(value * value for row in extrinsic for value in row)
+        rho = g.C ** 4 / (16 * math.pi * g.G) * (trace ** 2 - norm_squared)
+
+        derivative = sigma * (
+            1.0 / math.cosh(2 * sigma * radius) ** 2 - 1.0
+        ) / (2 * math.tanh(sigma * radius))
+        expected = -g.K_ALC * speed ** 2 * derivative ** 2
+        self.assertLess(rho, 0.0)
+        self.assertAlmostEqual(rho / expected, 1.0, places=7)
+
     def test_sigma_matches_record_need(self):
         s = g.sigma_for_record_need(23.0)
         self.assertAlmostEqual(g.alcubierre_peak_density(23.0, s)[0] / g.NEED, 1.0, places=6)

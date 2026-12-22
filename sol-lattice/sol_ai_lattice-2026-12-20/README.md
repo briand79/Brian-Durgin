@@ -17,7 +17,8 @@ gate. It does not control utilities or SCADA and never requests all-stop.
 - `sol-lattice/`: A125 hold timer and CDC synchronizer ruling packages.
 - `event-horizon/`: Event Horizon engineering, simulations, and reports,
   including [spacetime and warp research](event-horizon/spacetime-warp-research.md),
-  a theoretical comparison of fold ideas and published warp metrics.
+  a theoretical comparison of fold ideas and published warp metrics, and the
+  [Gate 07 research cheat sheet](event-horizon/cheat-sheets/GATE_07_RESEARCH_CHEAT_SHEET.md).
 - `bitcoin/`: cryptographic-envelope prototype and local Bitcoin Core RPC adapter
   for Signet/Testnet; no node implementation or mainnet transaction support.
 - `MUSE_VIDEO_SCRIPTS_BY_FOLDER.md`: short, Muse-ready scripts for each top-level

@@ -17,3 +17,9 @@ of record. The original Event Horizon documents and their links are unchanged.
 - `carrier-side-hangar-views-concept.png`
 - `carrier-flight-deck-concept.png`
 - `carrier-flight-deck-views-concept.png`
+
+`gate-07-research-infographic.png` summarizes a theoretical reference model,
+not an experiment or engineering design. Its bubble drawing is schematic:
+the arrow labeled radius spans the bubble's diameter; the specified **radius**
+is 23 m. "No experiment" refers to this proposed reference geometry, not to
+all warp-related research.

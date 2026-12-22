@@ -48,11 +48,11 @@ event-horizon-part-02.zip,audits/gate07-phase5-nbtin-cfrp-2026-12-20/gate07_nbti
 event-horizon-part-02.zip,audits/gate07-phase5-nbtin-cfrp-2026-12-20/gate07_nbtin_cfrp_summary.csv,13651,f85d81e5ce3093e71542a715e05ec37b51d2356d6f76aebf7df246967678627c
 event-horizon-part-02.zip,audits/gate07-phase5-nbtin-cfrp-2026-12-20/test_gate07_nbtin_cfrp.py,11899,9987dc872863b86b14297ac4b896543817288ea2a092d8230e45eb9b67440223
 event-horizon-part-02.zip,audits/gate07-research-2026-12-20/EVENT_HORIZON_GATE07_RESEARCH_PACKAGE_2026-12-20.md,18154,10a83d5dad92e6ee9a6e4a7994b42c82137f240367a94e7285535bfa99f33dd7
-event-horizon-part-02.zip,audits/gate07-research-2026-12-20/SHA256SUMS,548,78f2ae6cc749aa8a1675319204a0235b4f948c4f330d4547a75036de3cb11198
+event-horizon-part-02.zip,audits/gate07-research-2026-12-20/SHA256SUMS,548,097177892e03414f0d22533b964cee4e4cfa45e01a94402ec07dcaa82a72bf2d
 event-horizon-part-02.zip,audits/gate07-research-2026-12-20/build_report.py,10912,3d990adc9ecee9cbcfea4988cb4a1d992b18ca679d1c410039ee3c4c02ed8ba5
 event-horizon-part-02.zip,audits/gate07-research-2026-12-20/eh_gate07_study.py,26804,04c786957f8b764b585ac108f12bb4671bc82a450c9bf8ca86be4408b0a5b666
 event-horizon-part-02.zip,audits/gate07-research-2026-12-20/gate07_results_2026-12-20.json,28693,83795edf599a0cbb3edb3921df6c6629b423f6c682159a0ddbfdc201a1d4d34b
-event-horizon-part-02.zip,audits/gate07-research-2026-12-20/test_eh_gate07.py,10018,8c448f16390f7714d128c184dd7df1fdf24d9d46f8b844670419e51fe174815d
+event-horizon-part-02.zip,audits/gate07-research-2026-12-20/test_eh_gate07.py,11312,0ea42201ac59a46d8c43125d9881f0948d49353c1e0cb06aaf0928a5862881c7
 event-horizon-part-02.zip,audits/gate07-research-2026-12-20/test_output.txt,3515,c9a1f3f7e64357e7af0b40c12fc910af5303e4a817155a51f209da8ee0b06369
 event-horizon-part-02.zip,audits/gate08-prefab-2026-12-20/EVENT_HORIZON_GATE08_AUDIT_2026-12-20.md,12016,b85a42f5670af8ed1b8d7d9103cb8ff830ece9986fc0a42532afbfb6de4699ec
 event-horizon-part-02.zip,audits/gate08-prefab-2026-12-20/SHA256SUMS,740,56dce98def66fc1080f5f792a8563693e946b6a7f1d7ef9da57e61805ce905fd
@@ -66,6 +66,7 @@ event-horizon-part-02.zip,audits/gate08-prefab-2026-12-20/test_output.txt,3453,a
 event-horizon-part-03.zip,cheat-sheets/EVENT_HORIZON_ADVANCED_TEST_AND_FIXES_2026-12-19.md,13331,39b984556fa34fca38d9ff87f3a34a3459ae1058ce729f7c91c8814f80dce48d
 event-horizon-part-03.zip,cheat-sheets/EVENT_HORIZON_COMPLETE_2026-12-19.md,617746,54fc42b0cf2bbb63b8d0ea2a267a642c0af3a9493a4b6362abb2c0ba42c40fc6
 event-horizon-part-03.zip,cheat-sheets/EVENT_HORIZON_HOLES_AUDIT_2026-12-19.md,7692,eb8975fec36f864d6390543cd7075ae29e8ea96fbe6c89f73a06fdda3bbad50c
+event-horizon-part-03.zip,cheat-sheets/GATE_07_RESEARCH_CHEAT_SHEET.md,1747,7034691512fcd49431523e345e015b7477205f34f4079b511e416ec4e255d56c
 event-horizon-part-03.zip,code/HOLES_AUDIT_CHECKS_2026-12-19.csv,11444,6317d079fa6936ad71b679e41c4e456ba5dc3b3eff299884bfdd316e07e4eabe
 event-horizon-part-03.zip,code/VERIFICATION_HOLES_AUDIT_2026-12-19.txt,5258,1db1ba3028cd2cc91b55c574afa1873376e7b5e0baf7c59f8771b6d5f32593ad
 event-horizon-part-03.zip,code/breeding_blanket_2026-12-19/EVENT_HORIZON_BREEDING_BLANKET_2026-12-19.md,15254,f6faf74beb744b8d53904e6329eecea38800b078bdf90c66c8dac066df9a3e48
@@ -515,4 +516,4 @@ event-horizon-part-06.zip,shield_layers23_2026-12-20/run_tests.py,668,c36140a717
 event-horizon-part-06.zip,shield_layers23_2026-12-20/shield_layers.py,8543,eb4a94c348f6b3db09db4316a70e466b04c12b75b3afc9a46b9ac25ed3b37d6f
 event-horizon-part-06.zip,shield_layers23_2026-12-20/test_output.txt,757,745b82e7d807f6249ad06723ec22637f4835d8858659e46026c01413d48ac5e7
 event-horizon-part-06.zip,shield_layers23_2026-12-20/test_shield_layers.py,4333,9e3b6e329711a2fb26c7738225f45b505f8b7f50e4d649e1704f63ce4afb1a1a
-event-horizon-part-06.zip,spacetime-warp-research.md,10702,ce3f0f73c4cd3d7f8ef5d9fdf2c255465e5f0f7661e9e1ec07b3f7f40ff2bf1f
+event-horizon-part-06.zip,spacetime-warp-research.md,13271,32fbeebfbaa446af7433dc130368dd876e8c5f626781f11f2b7dbec552420109
