@@ -7,7 +7,7 @@ This index links to every tracked file in this branch. Each link opens
 the file on GitHub. Regenerate it after adding files with
 `python generate_shareable_file_index.py`.
 
-Files indexed: 1,286.
+Files indexed: 1,289.
 
 ## .github
 
@@ -524,6 +524,7 @@ Files indexed: 1,286.
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/verified-fixes-2026-12-19/q9-cleanup-2026-12-20/q9_cleanup.diff](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/verified-fixes-2026-12-19/q9-cleanup-2026-12-20/q9_cleanup.diff)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/verified-fixes-2026-12-19/q9-cleanup-2026-12-20/Q9_CLEANUP_RECORD_2026-12-20.md](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/verified-fixes-2026-12-19/q9-cleanup-2026-12-20/Q9_CLEANUP_RECORD_2026-12-20.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/verified-fixes-2026-12-19/run_advanced_test.py](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/verified-fixes-2026-12-19/run_advanced_test.py)
+- [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/verified-fixes-2026-12-19/test_run_advanced_test.py](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/verified-fixes-2026-12-19/test_run_advanced_test.py)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/wb5_high_spin_fix_2026-12-19/make_cheat_sheet.py](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/wb5_high_spin_fix_2026-12-19/make_cheat_sheet.py)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/wb5_high_spin_fix_2026-12-19/test_teukolsky_grav_leaver.py](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/wb5_high_spin_fix_2026-12-19/test_teukolsky_grav_leaver.py)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/wb5_high_spin_fix_2026-12-19/teukolsky_grav_leaver.py](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/wb5_high_spin_fix_2026-12-19/teukolsky_grav_leaver.py)
@@ -790,6 +791,7 @@ Files indexed: 1,286.
 - [sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/galactus_board_pinconstrained_pnr_2026-12-20/sources/sync_fifo.v](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/galactus_board_pinconstrained_pnr_2026-12-20/sources/sync_fifo.v)
 - [sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/galactus_board_pinconstrained_pnr_2026-12-20/sources/synth.ys](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/galactus_board_pinconstrained_pnr_2026-12-20/sources/synth.ys)
 - [sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/galactus_board_pinconstrained_pnr_2026-12-20/sources/ulx3s_v20_runB_original.lpf](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/galactus_board_pinconstrained_pnr_2026-12-20/sources/ulx3s_v20_runB_original.lpf)
+- [sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/gateway-board-2026-12-19/.gitattributes](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/gateway-board-2026-12-19/.gitattributes)
 - [sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/gateway-board-2026-12-19/01_AUDIT_HAVE_VS_MISSING.md](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/gateway-board-2026-12-19/01_AUDIT_HAVE_VS_MISSING.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/gateway-board-2026-12-19/02_PINOUT_AND_CONNECTORS.md](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/gateway-board-2026-12-19/02_PINOUT_AND_CONNECTORS.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/gateway-board-2026-12-19/04_POWER_THERMAL.md](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/gateway-board-2026-12-19/04_POWER_THERMAL.md)
@@ -812,6 +814,7 @@ Files indexed: 1,286.
 - [sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/gateway-board-2026-12-19/power_thermal.py](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/gateway-board-2026-12-19/power_thermal.py)
 - [sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/gateway-board-2026-12-19/README.md](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/gateway-board-2026-12-19/README.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/gateway-board-2026-12-19/run_tests.sh](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/gateway-board-2026-12-19/run_tests.sh)
+- [sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/gateway-board-2026-12-19/test_manifest_checkout.py](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/gateway-board-2026-12-19/test_manifest_checkout.py)
 - [sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/gateway-board-2026-12-19/tests/test_gateway_board.py](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/gateway-board-2026-12-19/tests/test_gateway_board.py)
 - [sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/gateway-board-2026-12-19/wireguard/gateway_wireguard.py](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/gateway-board-2026-12-19/wireguard/gateway_wireguard.py)
 - [sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/gateway-board-2026-12-19/wireguard/wg-hub.conf.example](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/gateway-board-2026-12-19/wireguard/wg-hub.conf.example)
