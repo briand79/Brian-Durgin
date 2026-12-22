@@ -1,4 +1,7 @@
+import io
 import math, os, sys, json
+from reportlab.graphics import renderPDF
+from svglib.svglib import svg2rlg
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
 from params import *
 
@@ -44,12 +47,12 @@ class Sheet:
 <text x="{W - 200}" y="{H - 56}" font-size="13.5" text-anchor="middle" font-family="DejaVu Sans">EVENT HORIZON 002 - PAPER CAD - DO NOT FABRICATE</text>
 <text x="{W - 200}" y="{H - 38}" font-size="13.5" text-anchor="middle" font-family="DejaVu Sans">UNITS mm - GEN TOL ISO 2768-mK UNLESS NOTED - 2026-12-20</text>
 </svg>'''
-        open(os.path.join(OUT, name + ".svg"), "w").write(svg)
-        try:
-            import cairosvg
-            cairosvg.svg2pdf(svg, write_to=os.path.join(OUT, name + ".pdf"))
-        except Exception as ex:
-            print("pdf skip", name, ex)
+        with open(os.path.join(OUT, name + ".svg"), "w", encoding="utf-8") as output:
+            output.write(svg)
+        drawing = svg2rlg(io.BytesIO(svg.encode("utf-8")))
+        if drawing is None:
+            raise ValueError("could not convert drawing to PDF: " + name)
+        renderPDF.drawToFile(drawing, os.path.join(OUT, name + ".pdf"))
 
 GEN = ["GENERAL TOLERANCE ISO 2768-mK. BREAK EDGES 0.5 MAX. FITS: BORES H7, SHAFTS k6 UNLESS NOTED.",
        "ITEMS MARKED (DEFAULT) ARE STATED ENGINEERING DEFAULTS - NOT IN THE RECORD - BRIAN MAY RULE."]

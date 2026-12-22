@@ -38,6 +38,9 @@ jobs:
       - name: Run available Event Horizon source checks
         run: python sol-lattice/sol_ai_lattice-2026-12-20/test_event_horizon_available_sources.py
 
+      - name: Check CAD launcher workflow
+        run: python -m unittest discover -s sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/cad_solids_2026-12-20 -p test_generate_cad.py -v
+
       - name: Run aggregate C, Python, and RTL simulations
         run: bash sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/run_all_tests.sh
 

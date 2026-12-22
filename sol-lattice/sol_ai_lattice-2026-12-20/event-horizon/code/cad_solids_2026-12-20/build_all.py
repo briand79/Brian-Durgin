@@ -5,6 +5,7 @@ from params import *
 import parts as P
 import cables as C
 import pinions as G
+from geometry_bounds import geometry_dimensions
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -55,20 +56,24 @@ for p in PARTS:
     cq.exporters.export(wp, stl_p)
     # verify re-open
     back = cq.importers.importStep(step_p)
-    bb = comp.BoundingBox()
+    bbox = geometry_dimensions(comp)
     vol = sum(s.Volume() for s in solids)
     rho = RHO[p["material"]]
     mass = vol * 1e-9 * rho  # mm3 -> m3 * kg/m3
-    bb2 = back.val().BoundingBox()
-    ok = abs(bb2.xlen - bb.xlen) < 1.0 and abs(bb2.zlen - bb.zlen) < 1.0
+    reopened_bbox = geometry_dimensions(back.val())
+    max_delta = max(abs(a - b) for a, b in zip(bbox, reopened_bbox))
+    ok = max_delta <= 0.1
     results.append({"name": p["name"], "desc": p["desc"], "material": p["material"],
                     "host": p["host"], "n_solids": len(solids),
-                    "bbox_mm": [round(bb.xlen, 1), round(bb.ylen, 1), round(bb.zlen, 1)],
+                    "bbox_mm": [round(d, 1) for d in bbox],
                     "volume_m3": round(vol * 1e-9, 5), "mass_kg": round(mass, 2),
                     "step_reopen_ok": bool(ok),
+                    "step_reopen_max_delta_mm": round(max_delta, 6),
                     "step_bytes": os.path.getsize(step_p), "stl_bytes": os.path.getsize(stl_p)})
     print(p["name"], "vol", round(vol * 1e-9, 4), "mass", round(mass, 1), "reopen", ok)
 
 json.dump({"parts": results, "pinion_dims": PIN_DIMS},
           open(os.path.join(ROOT, "build_results.json"), "w"), indent=1)
 print("DONE", len(results))
+if not all(result["step_reopen_ok"] for result in results):
+    sys.exit(1)

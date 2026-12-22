@@ -62,12 +62,11 @@ surviving source files; it is not the original suite or its source tree.
 
 For the extracted Event Horizon download parts, the `kerr_followups` and
 `kerr_hawking_totals` numerical test files passed when allowed more than the
-original 60-second timeout (22 and 8 tests, respectively). In the review
-environment, NumPy, SciPy, and Pillow were available, but CadQuery, Matplotlib,
-and numpy-stl were not. The CAD build stopped at its CadQuery import, and the
-extracted copy did not contain the `code/step`, `code/stl`, `code/drawings`,
-or `code/renders` output directories expected by the CAD scripts. The
-historical CAD verification report therefore has not been reproduced.
+original 60-second timeout (22 and 8 tests, respectively). The separate
+`event-horizon/code/cad_solids_2026-12-20/README.md` explains how to install
+CAD dependencies and generate models in a new output directory. A Windows
+isolated-environment run completed 75 internal checks; it does not establish
+fabrication readiness or reproduce the historical report's exact measurements.
 
 The historical gateway-board manifest references
 `CHEAT_SHEET_GATEWAY_BOARD_2026-12-19.png`, which is not present in the
