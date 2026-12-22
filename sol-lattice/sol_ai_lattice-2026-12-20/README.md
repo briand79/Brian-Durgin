@@ -41,6 +41,16 @@ gate. It does not control utilities or SCADA and never requests all-stop.
 
 ## Simulation status
 
+To see a sample stress event and recovery using simulated inputs, run from
+the repository root:
+
+```powershell
+python .\sol-lattice\sol_ai_lattice-2026-12-20\sol_lattice_demo.py
+```
+
+The demo shows why HOLD activates and each neutral-input tick until IDLE.
+It is a fixed example, not real telemetry or hardware control.
+
 After each `tick(frame)`, call `lattice.status_report()` to see the last HOLD
 triggers, the latest frame's release blockers, and the number of consecutive
 calm ticks still required. `full_report(frame)` includes the same information

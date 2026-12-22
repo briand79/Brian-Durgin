@@ -6,7 +6,7 @@ These relative links open files in the branch you are viewing.
 Regenerate the index after adding files with
 `python generate_shareable_file_index.py`.
 
-Files indexed: 1,370.
+Files indexed: 1,371.
 
 ## .github
 
@@ -1389,6 +1389,7 @@ Files indexed: 1,370.
 - [sol-lattice/sol_ai_lattice-2026-12-20/sol-lattice/rulings/a149-cdc-synchronizer-ruling-2026-12-20/CDC_SYNCHRONIZER_RULING_OPTIONS_2026-12-20.pdf](sol-lattice/sol_ai_lattice-2026-12-20/sol-lattice/rulings/a149-cdc-synchronizer-ruling-2026-12-20/CDC_SYNCHRONIZER_RULING_OPTIONS_2026-12-20.pdf)
 - [sol-lattice/sol_ai_lattice-2026-12-20/sol-lattice/rulings/a149-cdc-synchronizer-ruling-2026-12-20/README.md](sol-lattice/sol_ai_lattice-2026-12-20/sol-lattice/rulings/a149-cdc-synchronizer-ruling-2026-12-20/README.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/sol_ai_lattice.py](sol-lattice/sol_ai_lattice-2026-12-20/sol_ai_lattice.py)
+- [sol-lattice/sol_ai_lattice-2026-12-20/sol_lattice_demo.py](sol-lattice/sol_ai_lattice-2026-12-20/sol_lattice_demo.py)
 - [sol-lattice/sol_ai_lattice-2026-12-20/test_event_horizon_available_sources.py](sol-lattice/sol_ai_lattice-2026-12-20/test_event_horizon_available_sources.py)
 - [sol-lattice/sol_ai_lattice-2026-12-20/test_simulation_boundaries.py](sol-lattice/sol_ai_lattice-2026-12-20/test_simulation_boundaries.py)
 - [sol-lattice/sol_ai_lattice-2026-12-20/test_sol_ai_lattice.py](sol-lattice/sol_ai_lattice-2026-12-20/test_sol_ai_lattice.py)

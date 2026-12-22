@@ -1,4 +1,6 @@
 import copy
+import pathlib
+import subprocess
 import sys
 
 from sol_ai_lattice import (
@@ -335,6 +337,17 @@ def main():
     check(report["operator_chip_required"], "operator chip required")
     check(verify_record(report["record"]), "report record sealed")
     check(report["status"]["state"] == report["record"]["state"], "report includes status")
+
+    demo = pathlib.Path(__file__).with_name("sol_lattice_demo.py")
+    output = subprocess.run(
+        [sys.executable, str(demo)], check=True, capture_output=True, text=True
+    ).stdout
+    check("Tick 1 - simulated stress: HOLD" in output, "demo shows stress hold")
+    check("A rapid increase was detected in electric." in output, "demo explains hold")
+    check("Calm progress: 1/3; 2 more required." in output, "demo shows first calm tick")
+    check("Calm progress: 2/3; 1 more required." in output, "demo shows second calm tick")
+    check("Tick 4 - neutral input 3: IDLE" in output, "demo shows release to idle")
+    check("IDLE does not mean operator approval" in output, "demo states approval limit")
 
     sys.stdout.write("SOL_AI_LATTICE_PASS checks=" + str(checks) + "\n")
 
