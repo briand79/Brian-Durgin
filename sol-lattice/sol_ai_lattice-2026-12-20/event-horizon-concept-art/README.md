@@ -1,9 +1,10 @@
 # Event Horizon concept images
 
-These are new 1536 x 1024 AI-generated illustrations, inspired by a reference
-image supplied by the user. The exterior concept was approved as a basis for
-the other images. Interiors and the engine cutaway are speculative; they are
-not engineering drawings or verified layouts.
+These are new 1536 x 1024 AI-generated illustrations. The ship exterior was
+inspired by a reference supplied by the user. The side-hangar carrier and the
+separate open-flight-deck carrier concepts were approved as visual directions.
+The additional views, interiors, and engine cutaway are speculative: details
+may differ between views. None are engineering drawings or verified layouts.
 
 They are not the missing historical ship or carrier images and are not images
 of record. The original Event Horizon documents and their links are unchanged.
@@ -11,3 +12,8 @@ of record. The original Event Horizon documents and their links are unchanged.
 - `ship-exterior-concept.png`
 - `ship-decks-concept.png`
 - `ship-engine-cutaway-concept.png`
+- `ship-profile-stern-concept.png`
+- `carrier-side-hangar-concept.png`
+- `carrier-side-hangar-views-concept.png`
+- `carrier-flight-deck-concept.png`
+- `carrier-flight-deck-views-concept.png`
