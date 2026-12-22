@@ -8,8 +8,12 @@ import os
 import py_compile
 import subprocess
 import sys
+import tempfile
 
-ROOT = "/workspace/event_horizon_advanced_test_2026-12-19"
+ROOT = os.path.abspath(os.environ.get(
+    "EVENT_HORIZON_ADVANCED_TEST_ROOT",
+    os.path.join(os.path.dirname(os.path.abspath(__file__)), "advanced_test"),
+))
 SRC = os.path.join(ROOT, "source_pull")
 
 
@@ -117,14 +121,24 @@ class Runner:
             path = self.resolve(rel)
             cmd = [c.format(p=path) for c in cmd_t]
             env = os.environ.copy()
-            env["PYTHONPATH"] = f"{self.target_dir}/05_GATE05_Structure:{SRC}/05_GATE05_Structure:{self.target_dir}/11_Master_Computer_Code:{SRC}/11_Master_Computer_Code"
+            env["PYTHONPATH"] = os.pathsep.join([
+                os.path.join(base, folder)
+                for folder in ("05_GATE05_Structure", "11_Master_Computer_Code")
+                for base in (self.target_dir, SRC)
+            ])
             r = subprocess.run(cmd, cwd=os.path.dirname(path), env=env, capture_output=True, text=True, timeout=15)
             self.record(cat, f"run_portable_{os.path.basename(rel)}", r.returncode == 0, (r.stderr.strip().splitlines()[-1] if r.stderr.strip() else r.stdout.strip()[:120]) if r.returncode else "PASS")
 
-        # 1e. Run steering_spin.py (local /workspace/negzero_search/steering_spin.py or fixed copy)
+        # 1e. Run steering_spin.py from the target or the fixed copy
         steer_cand = os.path.join(self.target_dir, "local/steering_spin.py")
-        steer_path = steer_cand if os.path.exists(steer_cand) else "/workspace/negzero_search/steering_spin.py"
-        r = subprocess.run([sys.executable, steer_path], capture_output=True, text=True, timeout=15)
+        steer_path = steer_cand if os.path.exists(steer_cand) else os.environ.get(
+            "EVENT_HORIZON_STEERING_SPIN",
+            os.path.join(os.path.dirname(os.path.abspath(__file__)), "local", "steering_spin.py"),
+        )
+        with tempfile.TemporaryDirectory() as output_dir:
+            env = os.environ.copy()
+            env["EH_OUT_DIR"] = output_dir
+            r = subprocess.run([sys.executable, steer_path], env=env, capture_output=True, text=True, timeout=15)
         self.record(cat, "run_portable_steering_spin.py", r.returncode == 0, (r.stderr.strip().splitlines()[-1] if r.stderr.strip() else "") if r.returncode else "PASS")
 
         # 1f. Existing unit tests pass
@@ -138,13 +152,10 @@ class Runner:
             "12_Formulas_Studies/test_wave_master.py",
         ]
         env = os.environ.copy()
-        env["PYTHONPATH"] = ":".join([
-            f"{self.target_dir}/11_Master_Computer_Code",
-            f"{self.target_dir}/12_Formulas_Studies",
-            f"{self.target_dir}/05_GATE05_Structure",
-            f"{SRC}/11_Master_Computer_Code",
-            f"{SRC}/12_Formulas_Studies",
-            f"{SRC}/05_GATE05_Structure",
+        env["PYTHONPATH"] = os.pathsep.join([
+            os.path.join(base, folder)
+            for base in (self.target_dir, SRC)
+            for folder in ("11_Master_Computer_Code", "12_Formulas_Studies", "05_GATE05_Structure")
         ])
         for rel in unit_tests:
             path = self.resolve(rel)
@@ -395,6 +406,16 @@ def main():
     ap.add_argument("--target", default=SRC)
     ap.add_argument("--json-out", default=None)
     args = ap.parse_args()
+    args.target = os.path.abspath(args.target)
+    if not os.path.isdir(SRC):
+        ap.error(
+            f"Missing advanced-test source tree: {SRC}. "
+            "Set EVENT_HORIZON_ADVANCED_TEST_ROOT to a directory containing source_pull."
+        )
+    if not os.path.isdir(args.target):
+        ap.error(f"Target directory does not exist: {args.target}")
+    if not glob.glob(os.path.join(SRC, "**", "*.py"), recursive=True):
+        ap.error(f"No Python source files found in advanced-test source tree: {SRC}")
     r = Runner(args.target)
     results = r.run_all()
     by_cat = {}
@@ -418,7 +439,8 @@ def main():
     if args.json_out:
         with open(args.json_out, "w") as fh:
             json.dump({"target": args.target, "summary": by_cat, "total_pass": tot_p, "total_tests": tot_n, "results": results}, fh, indent=2)
+    return 0 if tot_n and tot_p == tot_n else 1
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
