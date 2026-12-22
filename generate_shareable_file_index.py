@@ -37,9 +37,6 @@ def _markdown_label(path):
 
 def generate(repo_root):
     repo_root = pathlib.Path(repo_root).resolve()
-    branch = _git(repo_root, "branch", "--show-current")
-    if not branch:
-        branch = _git(repo_root, "rev-parse", "HEAD")
     repository = _repository_slug(repo_root)
     raw_paths = subprocess.check_output(
         ["git", "-C", str(repo_root), "ls-files", "-z"]
@@ -51,15 +48,13 @@ def generate(repo_root):
     }
     paths.update((INDEX_PATH.as_posix(), GENERATOR_PATH.as_posix()))
 
-    ref = quote(branch, safe="")
     lines = [
         "# Shareable GitHub file index",
         "",
         "Repository: [" + repository + "](https://github.com/" + repository + ")",
-        "Branch: `" + branch + "`",
         "",
-        "This index links to every tracked file in this branch. Each link opens",
-        "the file on GitHub. Regenerate it after adding files with",
+        "These relative links open files in the branch you are viewing.",
+        "Regenerate the index after adding files with",
         "`python generate_shareable_file_index.py`.",
         "",
         "Files indexed: " + format(len(paths), ",") + ".",
@@ -75,14 +70,7 @@ def generate(repo_root):
         heading = "Repository root" if group == "Repository root" else group
         lines.extend(["## " + heading, ""])
         for path in groups[group]:
-            file_url = (
-                "https://github.com/"
-                + repository
-                + "/blob/"
-                + ref
-                + "/"
-                + quote(path, safe="/")
-            )
+            file_url = quote(path, safe="/")
             lines.append("- [" + _markdown_label(path) + "](" + file_url + ")")
         lines.append("")
 
