@@ -4,7 +4,12 @@
 **Project:** Sol Lattice / The Plane — Galactus-255 Hardware Interface  
 **Board:** Galactus-255 Adapter Card Rev 2 (4-Layer, 150.0 mm x 112.0 mm)  
 **Design:** Brian Joseph Durgin  
-**Status:** **100% Routed & DRC-Verified (0 DRC Errors, 0 Unconnected Items)**
+**Reported status:** 100% routed, with 0 DRC errors and 0 unconnected items
+
+> **Review required:** The status and DRC results below are historical claims
+> from the included report, not a new independent engineering or fabrication
+> approval. Verify the board design, manufacturing outputs, and the checklist in
+> Section 5 with a qualified engineer before ordering or building hardware.
 
 ---
 
@@ -38,7 +43,7 @@ All 212 nets across all 179 placed footprints on the **Galactus-255 Adapter Card
 
 ---
 
-## 3. Fabrication Specifications (JLCPCB / PCBWay Ready)
+## 3. Reported Fabrication Specifications (Verify Before Ordering)
 
 | Parameter | Specification |
 | :--- | :--- |
@@ -58,7 +63,9 @@ All 212 nets across all 179 placed footprints on the **Galactus-255 Adapter Card
 
 - `galactus255_adapter_rev2_routed_2026-12-19.kicad_pcb` — Final routed 4-layer KiCad 9 PCB
 - `galactus255_adapter_rev2_routed_2026-12-19.kicad_pro` — Matching KiCad project & design rules
-- `galactus255_adapter_rev2_gerbers_2026-12-19.zip` — Ready-to-upload Gerber X2 + Excellon PTH/NPTH drill + drill map archive
+- `galactus255_adapter_rev2_gerbers_2026-12-19.zip` — Original Gerber X2 + Excellon PTH/NPTH drill + drill map archive (review required)
+- [`gerbers/`](gerbers/) — Unpacked, byte-for-byte copies of the original archive entries; use a Gerber viewer to inspect them
+- `test_gerber_archive.py` — Checks the extracted files against the unchanged archive (`python test_gerber_archive.py`); this does not validate the board design
 - `galactus255_adapter_rev2_bom_2026-12-19.csv` — Bill of Materials (BOM)
 - `galactus255_adapter_rev2_cpl_pos_2026-12-19.csv` — Pick-and-Place / Component Placement List (CPL, mm)
 - `drc_report_2026-12-19.json` — Full `kicad-cli pcb drc --severity-all` JSON verification report (0 errors, 0 unconnected)
