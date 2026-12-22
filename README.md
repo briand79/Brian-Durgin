@@ -17,7 +17,8 @@ that hardware has been flashed, fabricated, or deployed.
 
 The [exploratory CAD models and drawings](sol-lattice/sol_ai_lattice-2026-12-20/cad-downloads/README.md)
 are available as a download. They require independent engineering review
-before fabrication.
+before fabrication. GitHub Actions runs CAD pipeline unit tests and a STEP
+round-trip geometry test on Linux and Windows, plus launcher tests on Windows.
 
 This repository is public. [`SHAREABLE_FILES.md`](SHAREABLE_FILES.md) links to
 every tracked file on the current branch. The
