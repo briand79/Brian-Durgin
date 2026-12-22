@@ -53,6 +53,16 @@ simulated value. A value of `1` is neutral; some values will not trigger HOLD.
 The demo then returns all sectors to neutral and shows each tick until IDLE.
 These are simulated inputs, not real telemetry or hardware control.
 
+To save the inputs, simulated records, and status timeline as JSON, specify a
+new file with `--output`:
+
+```powershell
+python .\sol-lattice\sol_ai_lattice-2026-12-20\sol_lattice_demo.py --interactive --output .\simulation-report.json
+```
+
+The demo refuses to overwrite an existing file. Without `--output`, it does
+not save a report.
+
 After each `tick(frame)`, call `lattice.status_report()` to see the last HOLD
 triggers, the latest frame's release blockers, and the number of consecutive
 calm ticks still required. `full_report(frame)` includes the same information

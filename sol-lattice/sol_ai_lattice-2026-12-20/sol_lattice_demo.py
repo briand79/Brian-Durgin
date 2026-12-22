@@ -1,6 +1,7 @@
 """Demonstrate a simulated HOLD and recovery to IDLE."""
 
 import argparse
+import json
 
 from sol_ai_lattice import SECTORS, SolAILattice, validate_ratio
 
@@ -30,7 +31,7 @@ def show_tick(lattice, label, frame):
         print("  HOLD cleared; the calm counter has reset.")
     else:
         print("  No lattice HOLD is active.")
-    return status
+    return {"label": label, "input": dict(frame), "record": record, "status": status}
 
 
 def interactive_scenario():
@@ -53,6 +54,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description="Run a simulation-only HOLD recovery demo.")
     parser.add_argument("--interactive", action="store_true",
                         help="choose the simulated sector and value")
+    parser.add_argument("--output", metavar="FILE",
+                        help="save a JSON timeline to a new file without overwriting")
     args = parser.parse_args(argv)
     print("Sol Lattice demo - simulated inputs only; no hardware control.")
     try:
@@ -71,15 +74,33 @@ def main(argv=None):
         print("  - " + condition)
     print("  Reset limit: {:.3f}".format(lattice.reset_limit))
 
-    show_tick(lattice, "simulated input" if args.interactive else "simulated stress", stressed)
+    timeline = [
+        show_tick(lattice, "simulated input" if args.interactive else "simulated stress", stressed)
+    ]
     for tick in range(1, lattice.required_calm_ticks + 2):
-        status = show_tick(lattice, "neutral input {}".format(tick), neutral)
-        if status["state"] == "IDLE":
+        entry = show_tick(lattice, "neutral input {}".format(tick), neutral)
+        timeline.append(entry)
+        if entry["status"]["state"] == "IDLE":
             break
     else:
         parser.exit(1, "Recovery did not reach IDLE in the expected number of ticks.\n")
 
     print("\nIDLE does not mean operator approval; proposal-gate checks still apply.")
+    if args.output is not None:
+        report = {
+            "type": "sol_lattice_demo",
+            "simulation_only": True,
+            "notice": "Simulated inputs only; no hardware control. IDLE is not operator approval.",
+            "scenario": {"sector": sector, "value": value, "neutral_value": 1.0},
+            "timeline": timeline,
+        }
+        content = json.dumps(report, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
+        try:
+            with open(args.output, "x", encoding="utf-8", newline="\n") as output:
+                output.write(content)
+        except OSError as error:
+            parser.exit(1, "Could not save simulation report: {}\n".format(error))
+        print("Saved simulation report: " + args.output)
 
 
 if __name__ == "__main__":

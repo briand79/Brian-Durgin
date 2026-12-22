@@ -1,7 +1,9 @@
 import copy
+import json
 import pathlib
 import subprocess
 import sys
+import tempfile
 
 from sol_ai_lattice import (
     OMEGA,
@@ -375,6 +377,40 @@ def main():
     missing_input = interactive_demo("")
     check(missing_input.returncode != 0 and "input ended" in missing_input.stderr,
           "incomplete interactive input rejected")
+
+    with tempfile.TemporaryDirectory() as temp_dir:
+        output_path = pathlib.Path(temp_dir) / "scenario.json"
+        exported = subprocess.run(
+            [sys.executable, str(demo), "--interactive", "--output", str(output_path)],
+            input="electric\n0\n", capture_output=True, text=True,
+        )
+        check(exported.returncode == 0 and output_path.exists(), "demo saves requested report")
+        report_data = json.loads(output_path.read_text(encoding="utf-8"))
+        timeline = report_data["timeline"]
+        check(report_data["simulation_only"], "export identifies simulated data")
+        check(report_data["scenario"]["sector"] == "electric"
+              and report_data["scenario"]["value"] == 0.0, "export records chosen input")
+        check([entry["status"]["state"] for entry in timeline]
+              == ["IDLE", "HOLD", "HOLD", "HOLD", "IDLE"], "export preserves rebound timeline")
+        check(timeline[0]["input"]["electric"] == 0.0
+              and timeline[1]["input"]["electric"] == 1.0, "export records actual frames")
+        check(all(verify_record(entry["record"]) for entry in timeline),
+              "export preserves complete simulation records")
+        original = output_path.read_bytes()
+        refused = subprocess.run(
+            [sys.executable, str(demo), "--output", str(output_path)],
+            capture_output=True, text=True,
+        )
+        check(refused.returncode != 0 and "Could not save" in refused.stderr,
+              "export rejects an existing file")
+        check(output_path.read_bytes() == original, "export never overwrites an existing file")
+        missing_dir = subprocess.run(
+            [sys.executable, str(demo), "--output",
+             str(pathlib.Path(temp_dir) / "missing" / "report.json")],
+            capture_output=True, text=True,
+        )
+        check(missing_dir.returncode != 0 and "Could not save" in missing_dir.stderr,
+              "export reports unavailable destinations")
 
     sys.stdout.write("SOL_AI_LATTICE_PASS checks=" + str(checks) + "\n")
 
