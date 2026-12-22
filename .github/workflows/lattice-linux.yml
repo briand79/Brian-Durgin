@@ -35,6 +35,11 @@ jobs:
       - name: Run CAD pipeline unit and geometry checks
         run: python -m unittest -v test_generate_cad.GenerateCadTests test_generate_cad.GeometryBoundsTests
 
+      - name: Generate and validate all CAD outputs
+        if: runner.os == 'Linux'
+        working-directory: .
+        run: python -m unittest discover -s sol-lattice/sol_ai_lattice-2026-12-20/cad-tests -p test_cad_pipeline.py -v
+
       - name: Run Windows launcher checks
         if: runner.os == 'Windows'
         run: python -m unittest -v test_generate_cad.WindowsLauncherTests

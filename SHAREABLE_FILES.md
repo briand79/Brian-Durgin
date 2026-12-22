@@ -6,7 +6,7 @@ These relative links open files in the branch you are viewing.
 Regenerate the index after adding files with
 `python generate_shareable_file_index.py`.
 
-Files indexed: 1,364.
+Files indexed: 1,365.
 
 ## .github
 
@@ -47,6 +47,7 @@ Files indexed: 1,364.
 - [sol-lattice/sol_ai_lattice-2026-12-20/cad-downloads/README.md](sol-lattice/sol_ai_lattice-2026-12-20/cad-downloads/README.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/cad-downloads/SHA256SUMS](sol-lattice/sol_ai_lattice-2026-12-20/cad-downloads/SHA256SUMS)
 - [sol-lattice/sol_ai_lattice-2026-12-20/cad-downloads/test_cad_download.py](sol-lattice/sol_ai_lattice-2026-12-20/cad-downloads/test_cad_download.py)
+- [sol-lattice/sol_ai_lattice-2026-12-20/cad-tests/test_cad_pipeline.py](sol-lattice/sol_ai_lattice-2026-12-20/cad-tests/test_cad_pipeline.py)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-concept-art/carrier-flight-deck-concept.png](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-concept-art/carrier-flight-deck-concept.png)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-concept-art/carrier-flight-deck-views-concept.png](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-concept-art/carrier-flight-deck-views-concept.png)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-concept-art/carrier-side-hangar-concept.png](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-concept-art/carrier-side-hangar-concept.png)
