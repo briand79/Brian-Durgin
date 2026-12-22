@@ -7,7 +7,7 @@ This index links to every tracked file in this branch. Each link opens
 the file on GitHub. Regenerate it after adding files with
 `python generate_shareable_file_index.py`.
 
-Files indexed: 1,316.
+Files indexed: 1,323.
 
 ## .github
 
@@ -43,6 +43,10 @@ Files indexed: 1,316.
 - [sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/code/test_bitcoin_lattice_q9.py](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/code/test_bitcoin_lattice_q9.py)
 - [sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/README.md](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/README.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/requirements.txt](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/requirements.txt)
+- [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-concept-art/README.md](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-concept-art/README.md)
+- [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-concept-art/ship-decks-concept.png](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-concept-art/ship-decks-concept.png)
+- [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-concept-art/ship-engine-cutaway-concept.png](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-concept-art/ship-engine-cutaway-concept.png)
+- [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-concept-art/ship-exterior-concept.png](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-concept-art/ship-exterior-concept.png)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-download-parts/build_parts.py](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-download-parts/build_parts.py)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-download-parts/downloads/.gitattributes](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-download-parts/downloads/.gitattributes)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-download-parts/downloads/event-horizon-part-01.zip](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-download-parts/downloads/event-horizon-part-01.zip)
@@ -1250,6 +1254,9 @@ Files indexed: 1,316.
 - [sol-lattice/sol_ai_lattice-2026-12-20/lattice/hardware/galactus-255-adapter-rev2-routed-2026-12-19/galactus255_adapter_rev2_routed_2026-12-19.kicad_pro](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/lattice/hardware/galactus-255-adapter-rev2-routed-2026-12-19/galactus255_adapter_rev2_routed_2026-12-19.kicad_pro)
 - [sol-lattice/sol_ai_lattice-2026-12-20/lattice/hardware/galactus-255-adapter-rev2-routed-2026-12-19/galactus255_adapter_rev2_top_2026-12-19.png](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/lattice/hardware/galactus-255-adapter-rev2-routed-2026-12-19/galactus255_adapter_rev2_top_2026-12-19.png)
 - [sol-lattice/sol_ai_lattice-2026-12-20/lattice/hardware/galactus-255-adapter-rev2-routed-2026-12-19/galactus255_adapter_rev2_top_copper_2026-12-19.png](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/lattice/hardware/galactus-255-adapter-rev2-routed-2026-12-19/galactus255_adapter_rev2_top_copper_2026-12-19.png)
+- [sol-lattice/sol_ai_lattice-2026-12-20/lattice/hardware/galactus-255-adapter-rev2-routed-2026-12-19/high-resolution-views/board-bottom-7704x5744.png](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/lattice/hardware/galactus-255-adapter-rev2-routed-2026-12-19/high-resolution-views/board-bottom-7704x5744.png)
+- [sol-lattice/sol_ai_lattice-2026-12-20/lattice/hardware/galactus-255-adapter-rev2-routed-2026-12-19/high-resolution-views/board-top-7704x5744.png](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/lattice/hardware/galactus-255-adapter-rev2-routed-2026-12-19/high-resolution-views/board-top-7704x5744.png)
+- [sol-lattice/sol_ai_lattice-2026-12-20/lattice/hardware/galactus-255-adapter-rev2-routed-2026-12-19/high-resolution-views/README.md](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/lattice/hardware/galactus-255-adapter-rev2-routed-2026-12-19/high-resolution-views/README.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/lattice/hardware/galactus-255-adapter-rev2-routed-2026-12-19/ROUTING_AND_FAB_REPORT_2026-12-19.md](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/lattice/hardware/galactus-255-adapter-rev2-routed-2026-12-19/ROUTING_AND_FAB_REPORT_2026-12-19.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/MUSE_VIDEO_SCRIPTS_BY_FOLDER.md](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/MUSE_VIDEO_SCRIPTS_BY_FOLDER.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/cheat-sheets/PLANE_OMEGA_PRIME_AI_SYSTEM_PAPER_2026-12-19.md](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/cheat-sheets/PLANE_OMEGA_PRIME_AI_SYSTEM_PAPER_2026-12-19.md)
