@@ -2,6 +2,7 @@ import os, sys, json
 import cadquery as cq
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
 from params import *
+from geometry_bounds import geometry_dimensions
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 tests = []
@@ -14,9 +15,9 @@ for p in data["parts"]:
     sp = os.path.join(ROOT, "step", n + ".step"); tp = os.path.join(ROOT, "stl", n + ".stl")
     T(f"{n} STEP exists", os.path.getsize(sp) > 0 if os.path.exists(sp) else False)
     T(f"{n} STL exists", os.path.getsize(tp) > 0 if os.path.exists(tp) else False)
-    bb = cq.importers.importStep(sp).val().BoundingBox()
-    d = max(abs(bb.xlen - p["bbox_mm"][0]), abs(bb.ylen - p["bbox_mm"][1]), abs(bb.zlen - p["bbox_mm"][2]))
-    T(f"{n} STEP re-opens, bbox within 10 mm", d <= 10.0, f"max delta {d:.1f} mm")
+    bbox = geometry_dimensions(cq.importers.importStep(sp).val())
+    d = max(abs(actual - recorded) for actual, recorded in zip(bbox, p["bbox_mm"]))
+    T(f"{n} STEP re-opens, bbox within 0.1 mm", d <= 0.1, f"max delta {d:.3f} mm")
     T(f"{n} volume > 0", p["volume_m3"] > 0, f"{p['volume_m3']} m3, {p['mass_kg']} kg")
 for ax, g in GEAR.items():
     d = data["pinion_dims"][ax]
@@ -48,3 +49,5 @@ print(f"{passed}/{len(tests)} PASS")
 for t in tests:
     if not t["pass"]:
         print("FAIL:", t)
+if passed != len(tests):
+    sys.exit(1)

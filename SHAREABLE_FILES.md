@@ -6,7 +6,7 @@ These relative links open files in the branch you are viewing.
 Regenerate the index after adding files with
 `python generate_shareable_file_index.py`.
 
-Files indexed: 1,351.
+Files indexed: 1,360.
 
 ## .github
 
@@ -141,10 +141,14 @@ Files indexed: 1,351.
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/breeding_blanket_2026-12-19/run_tests.py](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/breeding_blanket_2026-12-19/run_tests.py)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/breeding_blanket_2026-12-19/test_breeding_blanket.py](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/breeding_blanket_2026-12-19/test_breeding_blanket.py)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/breeding_blanket_2026-12-19/test_output.txt](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/breeding_blanket_2026-12-19/test_output.txt)
+- [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/cad_solids_2026-12-20/.gitattributes](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/cad_solids_2026-12-20/.gitattributes)
+- [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/cad_solids_2026-12-20/.gitignore](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/cad_solids_2026-12-20/.gitignore)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/cad_solids_2026-12-20/assembly_clearance.py](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/cad_solids_2026-12-20/assembly_clearance.py)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/cad_solids_2026-12-20/build_all.py](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/cad_solids_2026-12-20/build_all.py)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/cad_solids_2026-12-20/build_results.json](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/cad_solids_2026-12-20/build_results.json)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/cad_solids_2026-12-20/cables.py](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/cad_solids_2026-12-20/cables.py)
+- [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/cad_solids_2026-12-20/cad_launcher.c](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/cad_solids_2026-12-20/cad_launcher.c)
+- [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/cad_solids_2026-12-20/cad_launcher.exe](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/cad_solids_2026-12-20/cad_launcher.exe)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/cad_solids_2026-12-20/cheat_sheet.py](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/cad_solids_2026-12-20/cheat_sheet.py)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/cad_solids_2026-12-20/clearance_results.json](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/cad_solids_2026-12-20/clearance_results.json)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/cad_solids_2026-12-20/DRAWING_ASSEMBLY.svg](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/cad_solids_2026-12-20/DRAWING_ASSEMBLY.svg)
@@ -157,11 +161,16 @@ Files indexed: 1,351.
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/cad_solids_2026-12-20/DRAWING_P_X_PINION.svg](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/cad_solids_2026-12-20/DRAWING_P_X_PINION.svg)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/cad_solids_2026-12-20/DRAWING_P_Y_PINION.svg](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/cad_solids_2026-12-20/DRAWING_P_Y_PINION.svg)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/cad_solids_2026-12-20/drawings.py](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/cad_solids_2026-12-20/drawings.py)
+- [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/cad_solids_2026-12-20/generate_cad.py](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/cad_solids_2026-12-20/generate_cad.py)
+- [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/cad_solids_2026-12-20/geometry_bounds.py](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/cad_solids_2026-12-20/geometry_bounds.py)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/cad_solids_2026-12-20/params.py](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/cad_solids_2026-12-20/params.py)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/cad_solids_2026-12-20/parts.py](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/cad_solids_2026-12-20/parts.py)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/cad_solids_2026-12-20/pinions.py](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/cad_solids_2026-12-20/pinions.py)
+- [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/cad_solids_2026-12-20/README.md](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/cad_solids_2026-12-20/README.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/cad_solids_2026-12-20/renders.py](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/cad_solids_2026-12-20/renders.py)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/cad_solids_2026-12-20/REPORT_CAD_SOLIDS_2026-12-20.md](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/cad_solids_2026-12-20/REPORT_CAD_SOLIDS_2026-12-20.md)
+- [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/cad_solids_2026-12-20/requirements-cad.txt](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/cad_solids_2026-12-20/requirements-cad.txt)
+- [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/cad_solids_2026-12-20/test_generate_cad.py](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/cad_solids_2026-12-20/test_generate_cad.py)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/cad_solids_2026-12-20/VERIFICATION_CAD_SOLIDS_2026-12-20.txt](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/cad_solids_2026-12-20/VERIFICATION_CAD_SOLIDS_2026-12-20.txt)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/cad_solids_2026-12-20/verify.py](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/cad_solids_2026-12-20/verify.py)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/delegated_rulings_2026-12-19/delegated_rulings.py](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/delegated_rulings_2026-12-19/delegated_rulings.py)

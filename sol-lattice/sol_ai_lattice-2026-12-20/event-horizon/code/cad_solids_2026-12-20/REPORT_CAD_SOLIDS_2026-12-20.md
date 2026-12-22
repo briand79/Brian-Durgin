@@ -1,5 +1,10 @@
 # Event Horizon 002 — CAD solids: brackets, cables, pinions (paper CAD only)
 
+> This is a historical report, not fabrication approval. See `README.md` for
+> the current generator, its checks, and their limitations. The historical
+> STEP bounding-box measurements below used cached triangulation and are not
+> directly comparable to the current geometry-based measurements.
+
 Brian's orders 2026-12-20 17:15–17:16 CST: build the CAD solids the 2026-12-17
 clearance sweep left open, at the highest-end CAD standard — dimensioned well
 enough to look up and build the part from — and draw every line, every joint,
