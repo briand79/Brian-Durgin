@@ -93,21 +93,22 @@ Ford-Roman quantum inequality (massless scalar): the sampled negative density ob
 
 ## 4. Metric-demand-side reduction trade study
 
-Alcubierre equatorial energy density: ρ = −(c⁴ / 32πG) v_s² (df/dr_s)², f = [tanh σ(r_s+R) − tanh σ(r_s−R)] / [2 tanh σR]. Peak |ρ| scales as (v/c)² σ² ≈ (v/c)² / Δ².
+Alcubierre equatorial energy density: ρ = −(c⁴ / 32πG) (v_s/c)² (df/dr_s)², f = [tanh σ(r_s+R) − tanh σ(r_s−R)] / [2 tanh σR]. Peak |ρ| scales as (v/c)² σ² ≈ (v/c)² / Δ².
+The integrated energy below is the Eulerian-observer energy density integrated over a constant-time spatial slice, not the ADM mass. Its spherical angular factor is ∫sin²θ dΩ = 8π/3. Earlier versions used 4π/3 and understated this integral and its mass-equivalent columns by a factor of two.
 
 The recorded 1.73e40 J/m3 equals the Alcubierre equatorial peak for R = 23 m at sigma about 0.24 /m (wall 10-90 thickness about 9.16 m); at sigma = 1 /m the peak would be 3.010e+41 J/m3.
 
 ### 4.1 Wall-thickness scaling, 46 m bubble (R = 23 m), v = c
 
-| σ (1/m) | Wall 10–90 thickness (m) | Peak \|ρ\| (J/m³) | Orders above Casimir 30 nm | Total negative energy (J) | Mass equivalent (solar) |
+| σ (1/m) | Wall 10–90 thickness (m) | Peak \|ρ\| (J/m³) | Orders above Casimir 30 nm | Integrated Eulerian energy (J) | Mass equivalent (solar) |
 |---:|---:|---:|---:|---:|---:|
-| 10 | 0.2197 | 3.010e+43 | 40.75 | -8.892e+45 | -4.975e-02 |
-| 1 | 2.197 | 3.010e+41 | 38.75 | -8.897e+44 | -4.978e-03 |
-| 0.2397 | 9.164 | 1.730e+40 | 37.51 | -2.155e+44 | -1.206e-03 |
-| 0.1 | 21.2 | 3.131e+39 | 36.77 | -9.809e+43 | -5.488e-04 |
-| 0.01 | 150.8 | 6.892e+37 | 35.11 | -2.274e+44 | -1.272e-03 |
-| 0.001 | 1491 | 7.131e+35 | 33.12 | -2.213e+45 | -1.238e-02 |
-| 0.0001 | 1.491e+04 | 7.134e+33 | 31.12 | -2.212e+46 | -1.238e-01 |
+| 10 | 0.2197 | 3.010e+43 | 40.75 | -1.778e+46 | -9.951e-02 |
+| 1 | 2.197 | 3.010e+41 | 38.75 | -1.779e+45 | -9.957e-03 |
+| 0.2397 | 9.164 | 1.730e+40 | 37.51 | -4.309e+44 | -2.411e-03 |
+| 0.1 | 21.2 | 3.131e+39 | 36.77 | -1.962e+44 | -1.098e-03 |
+| 0.01 | 150.8 | 6.892e+37 | 35.11 | -4.547e+44 | -2.544e-03 |
+| 0.001 | 1491 | 7.131e+35 | 33.12 | -4.425e+45 | -2.476e-02 |
+| 0.0001 | 1.491e+04 | 7.134e+33 | 31.12 | -4.424e+46 | -2.475e-01 |
 
 Widening the wall lowers peak density only as 1/Δ², and very wide walls raise the total negative energy again. Reaching the 30 nm Casimir density by widening alone needs a wall about 5.69e+18 times thicker than the record wall.
 
@@ -217,7 +218,7 @@ Planning estimates only. No experiment has been built, commissioned or measured.
 ## 7. Verification
 
 - `eh_gate07_study.py` writes `gate07_results_2026-12-20.json` deterministically.
-- `test_eh_gate07.py` checks formulas, baseline reproduction, Ford-Roman bounds, Bobrick-Martire zero exotic energy, honest HOLD_SOURCE_OPEN status, credit, determinism and separation. Output in `test_output.txt`.
+- `test_eh_gate07.py` checks formulas, baseline reproduction, Ford-Roman bounds, Bobrick-Martire zero exotic energy, honest HOLD_SOURCE_OPEN status, credit, determinism and separation. `test_output.txt` is a historical run, not the output of the current tests.
 - `SHA256SUMS` covers every package file.
 
 ## Honesty statement

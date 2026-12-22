@@ -112,6 +112,29 @@ class TestMetricSide(unittest.TestCase):
         half = g.alcubierre_peak_density(2.0, 0.4, v_over_c=0.5, samples=1001)[0]
         self.assertAlmostEqual(half / full, 0.25, places=12)
 
+    def test_alcubierre_energy_matches_spatial_density_integral(self):
+        radius, sigma, speed = 2.0, 0.4, 0.5
+        count = 10000
+        step = (radius + 30.0 / sigma) / count
+        denominator = 2.0 * math.tanh(sigma * radius)
+        radial = 0.0
+        for i in range(count):
+            r = (i + 0.5) * step
+            left = sigma * (r + radius)
+            right = sigma * (r - radius)
+            derivative = sigma * (
+                1.0 / math.cosh(left) ** 2 - 1.0 / math.cosh(right) ** 2
+            ) / denominator
+            radial += r ** 2 * derivative ** 2 * step
+        angle_step = math.pi / 2000
+        angular = sum(
+            math.sin((i + 0.5) * angle_step) ** 3 * angle_step
+            for i in range(2000)
+        ) * 2.0 * math.pi
+        expected = -g.K_ALC * speed ** 2 * radial * angular
+        actual = g.alcubierre_total_energy(radius, sigma, speed, samples=10001)
+        self.assertAlmostEqual(actual / expected, 1.0, places=6)
+
     def test_sigma_matches_record_need(self):
         s = g.sigma_for_record_need(23.0)
         self.assertAlmostEqual(g.alcubierre_peak_density(23.0, s)[0] / g.NEED, 1.0, places=6)

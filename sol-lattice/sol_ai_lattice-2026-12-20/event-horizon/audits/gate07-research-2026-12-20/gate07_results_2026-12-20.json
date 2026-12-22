@@ -308,63 +308,63 @@
         "wall_thickness_10_90_m": 0.2197224577336243,
         "peak_density_magnitude_j_m3_v_c": 3.009562442029409e+43,
         "orders_short_vs_casimir_30nm": 40.75012426462789,
-        "total_negative_energy_j_v_c": -8.89207098851216e+45,
-        "total_negative_mass_equivalent_kg": -9.89376328380081e+28,
-        "total_negative_mass_solar": -0.049754907135030474
+        "total_negative_energy_j_v_c": -1.778414197702071e+46,
+        "total_negative_mass_equivalent_kg": -1.9787526567597602e+29,
+        "total_negative_mass_solar": -0.09950981427004074
       },
       {
         "sigma_per_m": 1.0,
         "wall_thickness_10_90_m": 2.1972245773362147,
         "peak_density_magnitude_j_m3_v_c": 3.009656141921779e+41,
         "orders_short_vs_casimir_30nm": 38.7501377857671,
-        "total_negative_energy_j_v_c": -8.897436977418934e+44,
-        "total_negative_mass_equivalent_kg": -9.899733751658715e+27,
-        "total_negative_mass_solar": -0.004978493211797191
+        "total_negative_energy_j_v_c": -1.7794873954810957e+45,
+        "total_negative_mass_equivalent_kg": -1.9799467503287486e+28,
+        "total_negative_mass_solar": -0.009956986423579324
       },
       {
         "sigma_per_m": 0.23974550351412025,
         "wall_thickness_10_90_m": 9.164218989684478,
         "peak_density_magnitude_j_m3_v_c": 1.7300000000126685e+40,
         "orders_short_vs_casimir_30nm": 37.50966700931737,
-        "total_negative_energy_j_v_c": -2.1545697928889163e+44,
-        "total_negative_mass_equivalent_kg": -2.397282200829286e+27,
-        "total_negative_mass_solar": -0.001205573146004167
+        "total_negative_energy_j_v_c": -4.3091395857698535e+44,
+        "total_negative_mass_equivalent_kg": -4.794564401649694e+27,
+        "total_negative_mass_solar": -0.0024111462920038693
       },
       {
         "sigma_per_m": 0.1,
         "wall_thickness_10_90_m": 21.195453651434498,
         "peak_density_magnitude_j_m3_v_c": 3.1306058729303865e+39,
         "orders_short_vs_casimir_30nm": 36.76724930181713,
-        "total_negative_energy_j_v_c": -9.808839741632207e+43,
-        "total_negative_mass_equivalent_kg": -1.0913806088348037e+27,
-        "total_negative_mass_solar": -0.000548846169894294
+        "total_negative_energy_j_v_c": -1.9617679483267556e+44,
+        "total_negative_mass_equivalent_kg": -2.1827612176699567e+27,
+        "total_negative_mass_solar": -0.0010976923397887637
       },
       {
         "sigma_per_m": 0.01,
         "wall_thickness_10_90_m": 150.75130169759206,
-        "peak_density_magnitude_j_m3_v_c": 6.891741508011926e+37,
-        "orders_short_vs_casimir_30nm": 35.109949885967,
-        "total_negative_energy_j_v_c": -2.2736508497245988e+44,
-        "total_negative_mass_equivalent_kg": -2.5297777453924323e+27,
-        "total_negative_mass_solar": -0.001272204045960489
+        "peak_density_magnitude_j_m3_v_c": 6.891741512408713e+37,
+        "orders_short_vs_casimir_30nm": 35.10994988624407,
+        "total_negative_energy_j_v_c": -4.547301699445555e+44,
+        "total_negative_mass_equivalent_kg": -5.059555490780811e+27,
+        "total_negative_mass_solar": -0.002544408091918939
       },
       {
         "sigma_per_m": 0.001,
-        "wall_thickness_10_90_m": 1491.1635720992435,
+        "wall_thickness_10_90_m": 1491.1635720992417,
         "peak_density_magnitude_j_m3_v_c": 7.131488481211247e+35,
         "orders_short_vs_casimir_30nm": 33.12480109125598,
-        "total_negative_energy_j_v_c": -2.212603758676433e+45,
-        "total_negative_mass_equivalent_kg": -2.46185369611578e+28,
-        "total_negative_mass_solar": -0.012380456103172139
+        "total_negative_energy_j_v_c": -4.4252075115938283e+45,
+        "total_negative_mass_equivalent_kg": -4.923707385823766e+28,
+        "total_negative_mass_solar": -0.024760912174120023
       },
       {
         "sigma_per_m": 0.0001,
-        "wall_thickness_10_90_m": 14909.979818376212,
-        "peak_density_magnitude_j_m3_v_c": 7.134026332124783e+33,
-        "orders_short_vs_casimir_30nm": 31.124955614198015,
-        "total_negative_energy_j_v_c": -2.2119953465412242e+46,
-        "total_negative_mass_equivalent_kg": -2.461176746319436e+29,
-        "total_negative_mass_solar": -0.12377051779328319
+        "wall_thickness_10_90_m": 14909.97981837619,
+        "peak_density_magnitude_j_m3_v_c": 7.133929259533534e+33,
+        "orders_short_vs_casimir_30nm": 31.12494970471919,
+        "total_negative_energy_j_v_c": -4.4239904754045134e+46,
+        "total_negative_mass_equivalent_kg": -4.922353250439506e+29,
+        "total_negative_mass_solar": -0.24754102340656303
       }
     ],
     "speed_rows": [

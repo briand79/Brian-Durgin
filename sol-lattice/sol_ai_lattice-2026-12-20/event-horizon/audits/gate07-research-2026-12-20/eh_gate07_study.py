@@ -117,7 +117,7 @@ def alcubierre_total_energy(radius_m, sigma_per_m, v_over_c=1.0, samples=200001)
         if i:
             total += 0.5 * (cur + prev) * dr
         prev = cur
-    return -K_ALC * v_over_c ** 2 * total * 4.0 * math.pi / 3.0
+    return -K_ALC * v_over_c ** 2 * total * 8.0 * math.pi / 3.0
 
 
 def sigma_for_record_need(radius_m):
