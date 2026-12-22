@@ -15,7 +15,7 @@ Each system is split the same way: cheat sheets in `cheat-sheets/`, code in `cod
 - `lattice/cheat-sheets/` — Sol Lattice cheat sheets, plus the 2026-12-19 deep paper layer (specs, plans, assurance).
 - `lattice/code/` — Sol Lattice Clean Omega code: Python, C, Verilog, shell, tests, and the Sol Lattice master. `verified-fixes-2026-12-19/` holds the verified negative-test and advanced/driver fixes. `deep-paper-layer-2026-12-19/` holds the assurance validator and tests.
 - `sol-lattice/` — A125 hold-timer and space-facing ruling packages; the active Sol AI Lattice subsystem is this directory.
-- `lattice/hardware/galactus-255-adapter-rev2-routed-2026-12-19/` — Galactus-255 Adapter Card Rev 2 routed PCB and fab package: 4-layer 150×112 mm board, 212/212 nets connected, 0 DRC errors, 0 unconnected items. Gerbers, BOM, CPL, and renders included. Pre-fab bench checks still pending before board ordering.
+- `lattice/hardware/galactus-255-adapter-rev2-routed-2026-12-19/` — Galactus-255 Adapter Card Rev 2 PCB package. The original Gerber ZIP and its unpacked `gerbers/` files are included alongside the BOM, CPL, and renders. The reported DRC results are historical; engineering review and pre-fab checks remain necessary before ordering.
 - `lattice/hardware/galactus-255-adapter-rev2-routed-2026-12-19/high-resolution-views/` — new top and bottom visualizations of the existing PCB; two component models were unavailable. See its README for limitations.
 - `lattice/hardware/gateway-interconnect-visualizations/` — high-resolution outline view and scalable schematic export of the existing paper-only gateway design. It is not a routed or fabrication-ready board.
 - `q9/cheat-sheets/` — Quantum Nine Prime cheat sheets and master formulas.
@@ -59,6 +59,15 @@ root's `tests/` and reports a nonzero exit status for missing inputs or failed
 checks.
 `test_event_horizon_available_sources.py` is a new, smaller test set using
 surviving source files; it is not the original suite or its source tree.
+
+For the extracted Event Horizon download parts, the `kerr_followups` and
+`kerr_hawking_totals` numerical test files passed when allowed more than the
+original 60-second timeout (22 and 8 tests, respectively). In the review
+environment, NumPy, SciPy, and Pillow were available, but CadQuery, Matplotlib,
+and numpy-stl were not. The CAD build stopped at its CadQuery import, and the
+extracted copy did not contain the `code/step`, `code/stl`, `code/drawings`,
+or `code/renders` output directories expected by the CAD scripts. The
+historical CAD verification report therefore has not been reproduced.
 
 The historical gateway-board manifest references
 `CHEAT_SHEET_GATEWAY_BOARD_2026-12-19.png`, which is not present in the
