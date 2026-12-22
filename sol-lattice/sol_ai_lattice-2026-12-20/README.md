@@ -48,8 +48,10 @@ the repository root:
 python .\sol-lattice\sol_ai_lattice-2026-12-20\sol_lattice_demo.py
 ```
 
-The demo shows why HOLD activates and each neutral-input tick until IDLE.
-It is a fixed example, not real telemetry or hardware control.
+For an interactive example, add `--interactive` and choose a sector and a
+simulated value. A value of `1` is neutral; some values will not trigger HOLD.
+The demo then returns all sectors to neutral and shows each tick until IDLE.
+These are simulated inputs, not real telemetry or hardware control.
 
 After each `tick(frame)`, call `lattice.status_report()` to see the last HOLD
 triggers, the latest frame's release blockers, and the number of consecutive

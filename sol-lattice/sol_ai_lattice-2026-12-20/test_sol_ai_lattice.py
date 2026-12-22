@@ -349,6 +349,33 @@ def main():
     check("Tick 4 - neutral input 3: IDLE" in output, "demo shows release to idle")
     check("IDLE does not mean operator approval" in output, "demo states approval limit")
 
+    def interactive_demo(text):
+        return subprocess.run(
+            [sys.executable, str(demo), "--interactive"],
+            input=text, capture_output=True, text=True,
+        )
+
+    custom = interactive_demo("gas\n2\n")
+    check(custom.returncode == 0 and "gas = 2" in custom.stdout, "demo accepts selected sector")
+    check("detected in gas." in custom.stdout, "demo reports selected sector spike")
+    check("neutral input 3: IDLE" in custom.stdout, "custom scenario recovers")
+    neutral_demo = interactive_demo("water\n1\n")
+    check(neutral_demo.returncode == 0, "neutral scenario succeeds")
+    check("simulated input: IDLE" in neutral_demo.stdout, "neutral scenario remains idle")
+    check("HOLD cleared" not in neutral_demo.stdout, "idle scenario does not claim release")
+    low = interactive_demo("electric\n0\n")
+    check(low.returncode == 0, "low input scenario succeeds")
+    check("neutral input 4: IDLE" in low.stdout, "neutral rebound spike gets full recovery")
+    invalid_sector = interactive_demo("not_a_sector\n")
+    check(invalid_sector.returncode != 0 and "unknown sector" in invalid_sector.stderr,
+          "unknown sector rejected")
+    invalid_value = interactive_demo("electric\nnan\n")
+    check(invalid_value.returncode != 0 and "finite number" in invalid_value.stderr,
+          "non-finite demo value rejected")
+    missing_input = interactive_demo("")
+    check(missing_input.returncode != 0 and "input ended" in missing_input.stderr,
+          "incomplete interactive input rejected")
+
     sys.stdout.write("SOL_AI_LATTICE_PASS checks=" + str(checks) + "\n")
 
 
