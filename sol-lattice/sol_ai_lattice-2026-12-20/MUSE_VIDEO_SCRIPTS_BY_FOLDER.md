@@ -1,24 +1,27 @@
 # Muse-Ready Video Scripts by Project Folder
 
-Prepared for the current top-level folders in `sol_ai_lattice-2026-12-20`. Each numbered section is a separate short video. The four empty folders are included as transparent status clips rather than inventing project material. Generated cache folders are excluded.
+Each numbered section is a separate short video based on files in
+`sol_ai_lattice-2026-12-20`. Paths below link to the current repository
+layout. These are scripts for Muse, not executable programs or finished videos.
+Generated cache folders are excluded.
 
 ## Shared Muse direction
 
 Create a clear, cinematic technology explainer in 16:9. Use the scene descriptions as visual prompts and read the narration as written. Treat diagrams, circuit boards, simulations, and spacecraft as illustrations unless the script explicitly says otherwise. Do not depict unbuilt hardware as operational, invent test results, or imply certification or deployment. Add readable captions and use the on-screen text exactly as supplied.
 
-## 1. `audits/` — Empty top-level folder
+## 1. [Event Horizon audits](event-horizon/audits/) — Dated project records
 
 **Length:** 15 seconds
 
 **Scene 1 (0:00–0:07)**<br>
-**Visual:** Open a clean project directory view and highlight the top-level `audits` folder.<br>
-**Narration:** “This top-level audits folder is empty in the current project snapshot.”<br>
-**On-screen text:** “No files in this folder”
+**Visual:** Open the Event Horizon audits folder and show its dated study folders.<br>
+**Narration:** “Event Horizon audit materials are stored within the Event Horizon project.”<br>
+**On-screen text:** “Event Horizon / audits”
 
 **Scene 2 (0:07–0:15)**<br>
 **Visual:** Pull back to show audit materials alongside their related project areas.<br>
-**Narration:** “Audit notes and test evidence are kept with the relevant subsystems. This folder has no standalone results to present yet.”<br>
-**On-screen text:** “No results invented”
+**Narration:** “The other subsystems keep their own reports and test evidence alongside their code. Each record has its own scope and date.”<br>
+**On-screen text:** “Read scope and date”
 
 ## 2. `bitcoin/` — Test-network prototype
 
@@ -39,28 +42,28 @@ Create a clear, cinematic technology explainer in 16:9. Use the scene descriptio
 **Narration:** “This is not a deployment-ready wallet or protocol. Mainnet transactions are not supported, and key management, authenticated quorum votes, and independent security review remain open work.”<br>
 **On-screen text:** “No mainnet support • Review required”
 
-## 3. `cheat-sheets/` — Empty top-level folder
+## 3. [Lattice cheat sheets](lattice/cheat-sheets/) — Subsystem guides
 
 **Length:** 15 seconds
 
 **Scene 1 (0:00–0:07)**<br>
-**Visual:** Highlight the top-level `cheat-sheets` folder, then show it contains no files.<br>
-**Narration:** “The top-level cheat-sheets folder has no files in this checkout.”<br>
-**On-screen text:** “Empty in this snapshot”
+**Visual:** Open the Lattice cheat-sheets folder and show its documents.<br>
+**Narration:** “Lattice guides are stored within the Lattice subsystem.”<br>
+**On-screen text:** “Lattice / cheat-sheets”
 
 **Scene 2 (0:07–0:15)**<br>
 **Visual:** Show guides nested under the individual system folders.<br>
 **Narration:** “The project’s guides are organized beside their systems, including Lattice, Quantum Nine, and Plane Omega Prime.”<br>
 **On-screen text:** “Browse subsystem guides”
 
-## 4. `code/` — Empty top-level folder
+## 4. [Lattice code](lattice/code/) — Subsystem code and tests
 
 **Length:** 15 seconds
 
 **Scene 1 (0:00–0:07)**<br>
-**Visual:** Open the top-level `code` folder and show the empty listing.<br>
-**Narration:** “There are no source files in this top-level code folder.”<br>
-**On-screen text:** “No source files here”
+**Visual:** Open the Lattice code folder and show its project packages.<br>
+**Narration:** “The Lattice source files and tests are inside the Lattice subsystem.”<br>
+**On-screen text:** “Lattice / code”
 
 **Scene 2 (0:07–0:15)**<br>
 **Visual:** Move through the separate system directories that hold their own code and tests.<br>
@@ -92,8 +95,8 @@ Create a clear, cinematic technology explainer in 16:9. Use the scene descriptio
 
 **Scene 1 (0:00–0:10)**<br>
 **Visual:** Six small archive tiles assemble into one folder tree.<br>
-**Narration:** “This folder splits the tracked Event Horizon files into six smaller ZIP downloads: 482 files in total, with about 4.9 megabytes of source content.”<br>
-**On-screen text:** “6 parts • 482 tracked files”
+**Narration:** “This folder splits the tracked Event Horizon files into smaller ZIP downloads. The download page lists the current parts and their contents.”<br>
+**On-screen text:** “Smaller downloads • See current manifest”
 
 **Scene 2 (0:10–0:25)**<br>
 **Visual:** Animate file hashes being checked and paths being restored into the original directory layout.<br>
@@ -181,19 +184,19 @@ Create a clear, cinematic technology explainer in 16:9. Use the scene descriptio
 **Narration:** “A test report is not, by itself, an independent audit, safety certification, or proof of deployment. Use the underlying evidence and current status before repeating a claim.”<br>
 **On-screen text:** “Reports are evidence—not certification”
 
-## 11. `shield_layers23_2026-12-20/` — Empty folder
+## 11. [Shield layers 2 and 3](event-horizon/shield_layers23_2026-12-20/README.md) — Paper study
 
 **Length:** 15 seconds
 
 **Scene 1 (0:00–0:08)**<br>
-**Visual:** Show the folder name and an empty file listing.<br>
-**Narration:** “The shield-layers folder is present, but contains no files in the current project snapshot.”<br>
-**On-screen text:** “No design files present”
+**Visual:** Open the shield-study folder and show its study, source code and test files.<br>
+**Narration:** “The shield-layers folder contains a paper study, code and historical test results.”<br>
+**On-screen text:** “Study • Code • Test records”
 
 **Scene 2 (0:08–0:15)**<br>
-**Visual:** Leave a blank project card with a “content not yet available” label.<br>
-**Narration:** “There is no design or test evidence here to describe yet. This status clip avoids guessing what the folder was intended to contain.”<br>
-**On-screen text:** “Awaiting source material”
+**Visual:** Highlight the study's paper-only status and missing historical cheat-sheet image.<br>
+**Narration:** “The study is not a validated physical shield. Its original cheat-sheet image is missing.”<br>
+**On-screen text:** “Paper study • Original image missing”
 
 ## 12. `sol-lattice/` — Hold timer and synchronizer rulings
 
