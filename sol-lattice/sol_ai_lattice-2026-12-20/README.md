@@ -16,8 +16,8 @@ gate. It does not control utilities or SCADA and never requests all-stop.
 - `plane-omega-prime/`: whole-system OS and integration material.
 - `sol-lattice/`: A125 hold timer and CDC synchronizer ruling packages.
 - `event-horizon/`: Event Horizon engineering, simulations, and reports,
-  including a clearly labeled mathematical note on a speculative
-  zero-physical-volume folded-space idea.
+  including [spacetime and warp research](event-horizon/spacetime-warp-research.md),
+  a theoretical comparison of fold ideas and published warp metrics.
 - `bitcoin/`: cryptographic-envelope prototype and local Bitcoin Core RPC adapter
   for Signet/Testnet; no node implementation or mainnet transaction support.
 - `MUSE_VIDEO_SCRIPTS_BY_FOLDER.md`: short, Muse-ready scripts for each top-level

@@ -52,7 +52,7 @@ event-horizon-part-02.zip,audits/gate07-research-2026-12-20/SHA256SUMS,548,eca9e
 event-horizon-part-02.zip,audits/gate07-research-2026-12-20/build_report.py,10548,6fe77a7309ac2a670fb558513399b63dbb7add1152a9e1bf04edc3569a631855
 event-horizon-part-02.zip,audits/gate07-research-2026-12-20/eh_gate07_study.py,26804,531ccddb6180659ed7d60286a750591ca43b23ca19698b5e8b2fb34af3131742
 event-horizon-part-02.zip,audits/gate07-research-2026-12-20/gate07_results_2026-12-20.json,28686,341cfd7030b9e2e304e517ab75f8d035757412dd6a8d8ed5c9a103b71ecea09e
-event-horizon-part-02.zip,audits/gate07-research-2026-12-20/test_eh_gate07.py,7962,abf3ef34b005e4aeaf493e2748421adbfb1dd194ba4d67af62e87e8bc4131e6e
+event-horizon-part-02.zip,audits/gate07-research-2026-12-20/test_eh_gate07.py,9036,0a0e3bb431e91c744cd015d9a116d60e1faa1b893db1e3f773f46c9647327f97
 event-horizon-part-02.zip,audits/gate07-research-2026-12-20/test_output.txt,3515,c9a1f3f7e64357e7af0b40c12fc910af5303e4a817155a51f209da8ee0b06369
 event-horizon-part-02.zip,audits/gate08-prefab-2026-12-20/EVENT_HORIZON_GATE08_AUDIT_2026-12-20.md,12016,b85a42f5670af8ed1b8d7d9103cb8ff830ece9986fc0a42532afbfb6de4699ec
 event-horizon-part-02.zip,audits/gate08-prefab-2026-12-20/SHA256SUMS,740,56dce98def66fc1080f5f792a8563693e946b6a7f1d7ef9da57e61805ce905fd
@@ -515,4 +515,4 @@ event-horizon-part-06.zip,shield_layers23_2026-12-20/run_tests.py,668,c36140a717
 event-horizon-part-06.zip,shield_layers23_2026-12-20/shield_layers.py,8543,eb4a94c348f6b3db09db4316a70e466b04c12b75b3afc9a46b9ac25ed3b37d6f
 event-horizon-part-06.zip,shield_layers23_2026-12-20/test_output.txt,757,745b82e7d807f6249ad06723ec22637f4835d8858659e46026c01413d48ac5e7
 event-horizon-part-06.zip,shield_layers23_2026-12-20/test_shield_layers.py,4333,9e3b6e329711a2fb26c7738225f45b505f8b7f50e4d649e1704f63ce4afb1a1a
-event-horizon-part-06.zip,zero-physical-volume-folded-space-2026-12-22.md,4528,753665c893cf3527c110ee40fe090e2c7dd97a582e5912c0fb1ddbad88bb08f1
+event-horizon-part-06.zip,spacetime-warp-research.md,10390,69dad3e990449965d05e7faac31cff84bd68d2c084bf1603840ee4518a35652d
