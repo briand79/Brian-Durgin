@@ -90,6 +90,28 @@ class TestSourceSide(unittest.TestCase):
 
 
 class TestMetricSide(unittest.TestCase):
+    def test_alcubierre_profile_and_derivative_match_analytic_form(self):
+        radius, sigma = 2.0, 0.4
+        denominator = 2.0 * math.tanh(sigma * radius)
+        for r in (0.0, 1.3, 2.0, 6.0):
+            left = sigma * (r + radius)
+            right = sigma * (r - radius)
+            expected = (math.tanh(left) - math.tanh(right)) / denominator
+            derivative = sigma * (
+                1.0 / math.cosh(left) ** 2 - 1.0 / math.cosh(right) ** 2
+            ) / denominator
+            with self.subTest(r=r):
+                self.assertAlmostEqual(g.alcubierre_shape(r, radius, sigma), expected)
+                self.assertAlmostEqual(
+                    g.alcubierre_shape_derivative(r, radius, sigma), derivative,
+                    delta=1e-9,
+                )
+
+    def test_alcubierre_peak_scales_with_speed_squared(self):
+        full = g.alcubierre_peak_density(2.0, 0.4, v_over_c=1.0, samples=1001)[0]
+        half = g.alcubierre_peak_density(2.0, 0.4, v_over_c=0.5, samples=1001)[0]
+        self.assertAlmostEqual(half / full, 0.25, places=12)
+
     def test_sigma_matches_record_need(self):
         s = g.sigma_for_record_need(23.0)
         self.assertAlmostEqual(g.alcubierre_peak_density(23.0, s)[0] / g.NEED, 1.0, places=6)
