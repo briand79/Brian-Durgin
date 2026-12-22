@@ -39,6 +39,18 @@ gate. It does not control utilities or SCADA and never requests all-stop.
   explicit operator approval, and valid operator/signature/replay/expiry checks. Only the
   most recent record from the same instance is accepted; reset invalidates that record.
 
+## Simulation status
+
+After each `tick(frame)`, call `lattice.status_report()` to see the last HOLD
+triggers, the latest frame's release blockers, and the number of consecutive
+calm ticks still required. `full_report(frame)` includes the same information
+under `status`; it starts a new lattice for that report. A `null`/`None` last
+frame means no frame has been evaluated since initialization or `reset()`.
+Reset restarts the calm count but does not clear an active HOLD.
+
+The report is advisory only. IDLE is not operator approval: a data-quality
+fault and other proposal-gate requirements can still block a proposal.
+
 ## Honest limits
 
 Paper/simulation only. No real telemetry, physical control, deployed node, or physical Q9 chip.

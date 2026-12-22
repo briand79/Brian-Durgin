@@ -111,6 +111,86 @@ def main():
     check(calm["alert_latch"] == 0, "three calm ticks clear latch")
     check(calm["calm_ticks"] == 0, "clear resets calm count")
 
+    status_lattice = SolAILattice()
+    initial_status = status_lattice.status_report()
+    check(initial_status["state"] == "IDLE", "initial status is idle")
+    check(
+        initial_status["release"]["last_frame_blockers"] is None,
+        "initial status has no evaluated frame",
+    )
+    status_record = status_lattice.tick(stressed)
+    held_status = status_lattice.status_report()
+    check(held_status["state"] == "HOLD", "status reports hold")
+    check(
+        "Peak exceeded the trip limit." in held_status["last_hold_triggers"]
+        and "A rapid increase was detected in electric." in held_status["last_hold_triggers"],
+        "status explains peak and spike triggers",
+    )
+    check(held_status["release"]["remaining_calm_ticks"] == 3, "three calm ticks needed")
+    held_status["last_hold_triggers"].clear()
+    check(status_lattice.status_report()["last_hold_triggers"], "status is an independent snapshot")
+    check(verify_record(status_record), "status reporting preserves the sealed record")
+    status_lattice.tick(dict(clean, police=1.2))
+    threshold_status = status_lattice.status_report()
+    check(
+        "Peak is above the reset limit." in threshold_status["release"]["last_frame_blockers"],
+        "above-reset value blocks calm progress without a fresh trip",
+    )
+    check(threshold_status["release"]["calm_ticks"] == 0, "above-reset tick is not calm")
+    status_lattice.tick(dict(clean, police=1.15))
+    check(
+        status_lattice.status_report()["release"]["calm_ticks"] == 1,
+        "value at reset limit counts as calm",
+    )
+    status_lattice.tick(clean)
+    progress = status_lattice.status_report()
+    check(progress["release"]["calm_ticks"] == 2, "status reports calm progress")
+    check(progress["release"]["remaining_calm_ticks"] == 1, "status reports remaining ticks")
+    check(progress["release"]["last_frame_blockers"] == [], "calm frame has no blockers")
+    status_lattice.tick({"electric": float("nan")})
+    fault_status = status_lattice.status_report()
+    check(fault_status["release"]["calm_ticks"] == 0, "data fault resets calm progress")
+    check(fault_status["release"]["remaining_calm_ticks"] == 3, "data fault restarts countdown")
+    check(
+        "The frame has a data-quality fault." in fault_status["release"]["last_frame_blockers"],
+        "data fault shown as release blocker",
+    )
+    check(fault_status["last_hold_triggers"], "hold reason survives a non-trip frame")
+    status_lattice.reset()
+    reset_status = status_lattice.status_report()
+    check(reset_status["state"] == "HOLD", "reset preserves reported hold")
+    check(reset_status["release"]["last_frame_blockers"] is None, "reset invalidates last frame")
+    check(reset_status["last_hold_triggers"], "reset preserves last hold triggers")
+    for _ in range(3):
+        status_lattice.tick(clean)
+    released_status = status_lattice.status_report()
+    check(released_status["state"] == "IDLE", "status reports release")
+    check(released_status["release"]["remaining_calm_ticks"] == 0, "no ticks required when idle")
+    check(not released_status["last_hold_triggers"], "released hold triggers cleared")
+
+    spike_only = SolAILattice(trip_limit=5, reset_limit=2.5, required_calm_ticks=5)
+    spike_only.tick(stressed)
+    spike_status = spike_only.status_report()
+    check(
+        spike_status["last_hold_triggers"] == ["A rapid increase was detected in electric."],
+        "spike-only hold explained",
+    )
+    check(spike_status["release"]["remaining_calm_ticks"] == 5, "custom calm count shown")
+    check(spike_status["release"]["reset_limit"] == 2.5, "custom reset limit shown")
+    composite_lattice = SolAILattice()
+    composite_lattice.tick({name: 2.0 for name in SECTORS})
+    check(
+        "Composite exceeded the trip limit." in composite_lattice.status_report()["last_hold_triggers"],
+        "composite trigger explained",
+    )
+    idle_fault = SolAILattice()
+    idle_fault.tick({"electric": float("nan")})
+    check(
+        idle_fault.status_report()["state"] == "IDLE"
+        and "blocks proposals" in idle_fault.status_report()["summary"],
+        "idle data-quality fault is not mislabeled as hold",
+    )
+
     timer.reset()
     held = timer.tick(stressed)
     check(
@@ -254,6 +334,7 @@ def main():
     check(report["all_stop_request"] == 0, "report never all-stop")
     check(report["operator_chip_required"], "operator chip required")
     check(verify_record(report["record"]), "report record sealed")
+    check(report["status"]["state"] == report["record"]["state"], "report includes status")
 
     sys.stdout.write("SOL_AI_LATTICE_PASS checks=" + str(checks) + "\n")
 

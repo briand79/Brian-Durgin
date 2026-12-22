@@ -236,15 +236,21 @@ class SolAILattice:
         self._instance_id = uuid.uuid4().hex
         self._tick_number = 0
         self._latest_record_bytes = None
+        self._hold_reasons = ()
+        self._last_blockers = None
+        self._last_data_fault = None
 
     def reset(self):
         self.calm_ticks = 0
         self.previous = {name: 1.0 for name in SECTORS}
         self._latest_record_bytes = None
+        self._last_blockers = None
+        self._last_data_fault = None
 
     def tick(self, frame):
         effective, deltas, composite, peak, data_fault = lattice_vector(frame)
         spike = False
+        spike_sector = None
         if not data_fault:
             for name in SECTORS:
                 prior = self.previous[name]
@@ -258,11 +264,22 @@ class SolAILattice:
                     prior > self.prior_threshold and ratio > self.spike_ratio
                 ):
                     spike = True
+                    spike_sector = name
                     break
 
-        if peak > self.trip_limit or composite > self.trip_limit or spike:
+        peak_trip = peak > self.trip_limit
+        composite_trip = composite > self.trip_limit
+        if peak_trip or composite_trip or spike:
             self.alert_latch = True
             self.calm_ticks = 0
+            reasons = []
+            if peak_trip:
+                reasons.append("Peak exceeded the trip limit.")
+            if composite_trip:
+                reasons.append("Composite exceeded the trip limit.")
+            if spike:
+                reasons.append("A rapid increase was detected in " + spike_sector + ".")
+            self._hold_reasons = tuple(reasons)
         elif self.alert_latch:
             calm = peak <= self.reset_limit and composite <= self.reset_limit
             calm = calm and not spike and not data_fault
@@ -273,6 +290,18 @@ class SolAILattice:
                     self.calm_ticks = 0
             else:
                 self.calm_ticks = 0
+
+        if not self.alert_latch:
+            self._hold_reasons = ()
+        blockers = []
+        if peak > self.reset_limit:
+            blockers.append("Peak is above the reset limit.")
+        if composite > self.reset_limit:
+            blockers.append("Composite is above the reset limit.")
+        if spike:
+            blockers.append("A rapid increase was detected in " + spike_sector + ".")
+        if data_fault:
+            blockers.append("The frame has a data-quality fault.")
 
         grid = encode_q9_lattice(effective)
         self._tick_number += 1
@@ -294,7 +323,42 @@ class SolAILattice:
         self.previous = dict(effective)
         sealed = seal_record(record)
         self._latest_record_bytes = _record_bytes(sealed)
+        self._last_blockers = tuple(blockers)
+        self._last_data_fault = data_fault
         return sealed
+
+    def status_report(self):
+        state = "HOLD" if self.alert_latch else "IDLE"
+        remaining = max(0, self.required_calm_ticks - self.calm_ticks) if self.alert_latch else 0
+        if self.alert_latch:
+            summary = "HOLD: {} consecutive calm tick(s) still needed.".format(remaining)
+        elif self._last_data_fault:
+            summary = "IDLE, but the latest data-quality fault blocks proposals."
+        elif self._last_data_fault is None:
+            summary = "IDLE; no frame has been evaluated since initialization or reset."
+        else:
+            summary = "IDLE: no lattice hold is active."
+        return {
+            "advisory_only": True,
+            "state": state,
+            "summary": summary,
+            "last_hold_triggers": list(self._hold_reasons),
+            "last_frame_data_quality_fault": self._last_data_fault,
+            "release": {
+                "calm_ticks": self.calm_ticks,
+                "required_calm_ticks": self.required_calm_ticks,
+                "remaining_calm_ticks": remaining,
+                "reset_limit": self.reset_limit,
+                "conditions": [
+                    "Peak and composite must both be at or below the reset limit.",
+                    "No rapid increase may be detected.",
+                    "The frame must have no data-quality fault.",
+                ],
+                "last_frame_blockers": (
+                    list(self._last_blockers) if self._last_blockers is not None else None
+                ),
+            },
+        }
 
     def proposal_gate(
         self, record, votes, operator_chip_present=False,
@@ -365,4 +429,5 @@ def full_report(frame=None):
         "operator_chip_required": True,
         "all_stop_request": 0,
         "record": record,
+        "status": lattice.status_report(),
     }
