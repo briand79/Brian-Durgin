@@ -134,27 +134,29 @@ class DownloadPartsTests(unittest.TestCase):
         ).as_posix()
         self.assertEqual(entries[relative]["data"], expected)
 
-    def test_phase2_audit_checksums_match_packaged_contents(self):
+    def test_gate07_audit_checksums_match_packaged_contents(self):
         downloads = pathlib.Path(__file__).resolve().parent / "downloads"
-        prefix = (
-            "event-horizon/audits/"
-            "gate07-phase2-thermal-sources-2026-12-20/"
-        )
-        contents = {}
-        for path in downloads.glob("event-horizon-part-*.zip"):
-            with zipfile.ZipFile(path) as archive:
-                for name in archive.namelist():
-                    if name.startswith(prefix):
-                        contents[name[len(prefix):]] = archive.read(name)
-        manifest = contents["SHA256SUMS"].decode("utf-8").splitlines()
-        self.assertTrue(manifest)
-        for line in manifest:
-            digest, name = line.split("  ", 1)
-            self.assertEqual(
-                digest,
-                build_parts.hashlib.sha256(contents[name]).hexdigest(),
-                name,
-            )
+        for directory in (
+            "gate07-research-2026-12-20",
+            "gate07-phase2-thermal-sources-2026-12-20",
+        ):
+            with self.subTest(directory=directory):
+                prefix = "event-horizon/audits/" + directory + "/"
+                contents = {}
+                for path in downloads.glob("event-horizon-part-*.zip"):
+                    with zipfile.ZipFile(path) as archive:
+                        for name in archive.namelist():
+                            if name.startswith(prefix):
+                                contents[name[len(prefix):]] = archive.read(name)
+                manifest = contents["SHA256SUMS"].decode("utf-8").splitlines()
+                self.assertTrue(manifest)
+                for line in manifest:
+                    digest, name = line.split("  ", 1)
+                    self.assertEqual(
+                        digest,
+                        build_parts.hashlib.sha256(contents[name]).hexdigest(),
+                        name,
+                    )
 
 
 if __name__ == "__main__":

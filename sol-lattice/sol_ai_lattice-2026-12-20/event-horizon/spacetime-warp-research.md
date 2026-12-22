@@ -156,8 +156,12 @@ plane, restoring units gives
 Focused tests compare the coded profile and finite-difference derivative with
 the paper's profile and its analytic derivative, and check speed-squared
 scaling of the sampled peak. These are software checks, not a physical
-validation of a warp drive. The script does not implement the complete Fuchs
-shell solution, an engine-generated bubble, a tachyon source, or a zero-volume
+validation of a warp drive. A separate check numerically integrates the full
+angular dependence of the Eulerian energy density. The spherical angular
+factor is \(8\pi/3\); an earlier version of the script used \(4\pi/3\) and
+therefore understated the integrated energy magnitude by a factor of two.
+This slice integral is not the ADM mass. The script does not implement the
+complete Fuchs shell solution, an engine-generated bubble, a tachyon source, or a zero-volume
 metric. Modeling those would require an explicitly specified source and
 spacetime, consistent units and boundary conditions, and independent checks of
 the field equations and energy conditions; the papers alone do not supply a
