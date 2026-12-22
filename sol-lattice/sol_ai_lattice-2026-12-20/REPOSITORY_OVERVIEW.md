@@ -17,6 +17,7 @@ Each system is split the same way: cheat sheets in `cheat-sheets/`, code in `cod
 - `sol-lattice/` — A125 hold-timer and space-facing ruling packages; the active Sol AI Lattice subsystem is this directory.
 - `lattice/hardware/galactus-255-adapter-rev2-routed-2026-12-19/` — Galactus-255 Adapter Card Rev 2 routed PCB and fab package: 4-layer 150×112 mm board, 212/212 nets connected, 0 DRC errors, 0 unconnected items. Gerbers, BOM, CPL, and renders included. Pre-fab bench checks still pending before board ordering.
 - `lattice/hardware/galactus-255-adapter-rev2-routed-2026-12-19/high-resolution-views/` — new top and bottom visualizations of the existing PCB; two component models were unavailable. See its README for limitations.
+- `lattice/hardware/gateway-interconnect-visualizations/` — high-resolution outline view and scalable schematic export of the existing paper-only gateway design. It is not a routed or fabrication-ready board.
 - `q9/cheat-sheets/` — Quantum Nine Prime cheat sheets and master formulas.
 - `q9/code/` — Quantum Nine Prime simulation code, tests, and RTL bridge (`rtl/`, `tb/`). Simulation/advisory only, no physical chip yet.
 - `event-horizon/cheat-sheets/` — Event Horizon engine/ship cheat sheets, papers, the complete Event Horizon file, and the 2026-12-19 advanced runover test and fixes report.

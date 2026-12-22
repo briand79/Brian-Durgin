@@ -7,7 +7,7 @@ This index links to every tracked file in this branch. Each link opens
 the file on GitHub. Regenerate it after adding files with
 `python generate_shareable_file_index.py`.
 
-Files indexed: 1,328.
+Files indexed: 1,331.
 
 ## .github
 
@@ -1263,6 +1263,9 @@ Files indexed: 1,328.
 - [sol-lattice/sol_ai_lattice-2026-12-20/lattice/hardware/galactus-255-adapter-rev2-routed-2026-12-19/high-resolution-views/board-top-7704x5744.png](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/lattice/hardware/galactus-255-adapter-rev2-routed-2026-12-19/high-resolution-views/board-top-7704x5744.png)
 - [sol-lattice/sol_ai_lattice-2026-12-20/lattice/hardware/galactus-255-adapter-rev2-routed-2026-12-19/high-resolution-views/README.md](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/lattice/hardware/galactus-255-adapter-rev2-routed-2026-12-19/high-resolution-views/README.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/lattice/hardware/galactus-255-adapter-rev2-routed-2026-12-19/ROUTING_AND_FAB_REPORT_2026-12-19.md](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/lattice/hardware/galactus-255-adapter-rev2-routed-2026-12-19/ROUTING_AND_FAB_REPORT_2026-12-19.md)
+- [sol-lattice/sol_ai_lattice-2026-12-20/lattice/hardware/gateway-interconnect-visualizations/gateway-outline-top-7704x5744.png](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/lattice/hardware/gateway-interconnect-visualizations/gateway-outline-top-7704x5744.png)
+- [sol-lattice/sol_ai_lattice-2026-12-20/lattice/hardware/gateway-interconnect-visualizations/gateway-schematic.svg](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/lattice/hardware/gateway-interconnect-visualizations/gateway-schematic.svg)
+- [sol-lattice/sol_ai_lattice-2026-12-20/lattice/hardware/gateway-interconnect-visualizations/README.md](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/lattice/hardware/gateway-interconnect-visualizations/README.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/MUSE_VIDEO_SCRIPTS_BY_FOLDER.md](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/MUSE_VIDEO_SCRIPTS_BY_FOLDER.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/cheat-sheets/PLANE_OMEGA_PRIME_AI_SYSTEM_PAPER_2026-12-19.md](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/cheat-sheets/PLANE_OMEGA_PRIME_AI_SYSTEM_PAPER_2026-12-19.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/cheat-sheets/PLANE_OMEGA_PRIME_README_2026-12-19.md](https://github.com/briand79/Brian-Durgin/blob/briand79-sol-ai-lattice/sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/cheat-sheets/PLANE_OMEGA_PRIME_README_2026-12-19.md)
