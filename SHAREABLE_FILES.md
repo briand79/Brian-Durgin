@@ -6,7 +6,7 @@ These relative links open files in the branch you are viewing.
 Regenerate the index after adding files with
 `python generate_shareable_file_index.py`.
 
-Files indexed: 1,365.
+Files indexed: 1,366.
 
 ## .github
 
@@ -587,6 +587,7 @@ Files indexed: 1,365.
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/shield_layers23_2026-12-20/SHIELD_LAYERS23_2026-12-20.md](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/shield_layers23_2026-12-20/SHIELD_LAYERS23_2026-12-20.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/shield_layers23_2026-12-20/test_output.txt](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/shield_layers23_2026-12-20/test_output.txt)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/shield_layers23_2026-12-20/test_shield_layers.py](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/shield_layers23_2026-12-20/test_shield_layers.py)
+- [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/zero-physical-volume-folded-space-2026-12-22.md](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/zero-physical-volume-folded-space-2026-12-22.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/lattice/cheat-sheets/CHEAT_SHEET_FLASH_FIX_2026-12-19.md](sol-lattice/sol_ai_lattice-2026-12-20/lattice/cheat-sheets/CHEAT_SHEET_FLASH_FIX_2026-12-19.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/lattice/cheat-sheets/CHEAT_SHEET_GATEWAY_WIREGUARD_10_99_2026-12-19.md](sol-lattice/sol_ai_lattice-2026-12-20/lattice/cheat-sheets/CHEAT_SHEET_GATEWAY_WIREGUARD_10_99_2026-12-19.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/lattice/cheat-sheets/CHEAT_SHEET_LPF_PIN_FIX_NITROKEY_2026-12-19.md](sol-lattice/sol_ai_lattice-2026-12-20/lattice/cheat-sheets/CHEAT_SHEET_LPF_PIN_FIX_NITROKEY_2026-12-19.md)
