@@ -23,3 +23,7 @@ not an experiment or engineering design. Its bubble drawing is schematic:
 the arrow labeled radius spans the bubble's diameter; the specified **radius**
 is 23 m. "No experiment" refers to this proposed reference geometry, not to
 all warp-related research.
+
+`gate-07-energy-comparison.png` compares calculated wall-point energy densities
+at a 23 m reference radius for different speeds and wall scales. These are
+theoretical estimates, not measurements or evidence of a physical source.

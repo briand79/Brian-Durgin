@@ -6,7 +6,7 @@ These relative links open files in the branch you are viewing.
 Regenerate the index after adding files with
 `python generate_shareable_file_index.py`.
 
-Files indexed: 1,371.
+Files indexed: 1,372.
 
 ## .github
 
@@ -52,6 +52,7 @@ Files indexed: 1,371.
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-concept-art/carrier-flight-deck-views-concept.png](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-concept-art/carrier-flight-deck-views-concept.png)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-concept-art/carrier-side-hangar-concept.png](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-concept-art/carrier-side-hangar-concept.png)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-concept-art/carrier-side-hangar-views-concept.png](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-concept-art/carrier-side-hangar-views-concept.png)
+- [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-concept-art/gate-07-energy-comparison.png](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-concept-art/gate-07-energy-comparison.png)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-concept-art/gate-07-research-infographic.png](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-concept-art/gate-07-research-infographic.png)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-concept-art/README.md](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-concept-art/README.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-concept-art/ship-decks-concept.png](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-concept-art/ship-decks-concept.png)
