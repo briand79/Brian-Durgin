@@ -31,9 +31,9 @@ Each part contains at most 1048576 bytes of uncompressed source content.
 | [event-horizon-part-03.zip](event-horizon-part-03.zip) | 81 | 1024272 bytes | 397262 bytes | `d8cf9dcc76e261633c9daadc26a18d3244ed5f422d88fb46000fa1a67f22a3b9` |
 | [event-horizon-part-04.zip](event-horizon-part-04.zip) | 156 | 796907 bytes | 291965 bytes | `d3a270fb9b3c929ff7e442d23b341593cbe4127b4dcbbb9cac5e5ad297857118` |
 | [event-horizon-part-05.zip](event-horizon-part-05.zip) | 44 | 1019594 bytes | 263028 bytes | `86c5f4ef70e6440a786ad52ae1f2461bb8fc78500ef7633cb6491b086ef15a84` |
-| [event-horizon-part-06.zip](event-horizon-part-06.zip) | 172 | 837162 bytes | 323795 bytes | `6de416667d20153d3fa6b1f74975528023d5b348d53641a3339e09f4b79cccb0` |
+| [event-horizon-part-06.zip](event-horizon-part-06.zip) | 172 | 839627 bytes | 324893 bytes | `68886b0feb43b204a04376b164676c238c20dd9b875f3057373a7e8bdc090bf7` |
 
-Total: 517 tracked files, 5104524 uncompressed bytes.
+Total: 517 tracked files, 5106989 uncompressed bytes.
 `MANIFEST.csv` maps every source file to its part and records its
 size and SHA-256. `SHA256SUMS` verifies the ZIPs and package metadata.
 
