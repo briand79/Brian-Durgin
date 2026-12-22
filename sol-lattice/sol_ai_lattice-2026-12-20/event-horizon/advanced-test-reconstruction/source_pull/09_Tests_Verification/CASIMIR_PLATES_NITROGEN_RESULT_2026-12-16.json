@@ -1,0 +1,145 @@
+{
+  "shell_radius_m": 25.0,
+  "shell_area_m2": 7853.981633974483,
+  "tiles_100mm": 785399,
+  "rows": [
+    {
+      "gap_nm": 100,
+      "rho": -4.333752574825843,
+      "e_per_m2": -4.3337525748258435e-07,
+      "pressure_pa": 13.00125772447753,
+      "shell_total_j": -0.0034037213128871803,
+      "orders_short": 39.60118199043554,
+      "tile_force_n": 0.1300125772447753
+    },
+    {
+      "gap_nm": 30,
+      "rho": -535.0311820772646,
+      "e_per_m2": -1.6050935462317936e-05,
+      "pressure_pa": 1605.0935462317937,
+      "shell_total_j": -0.1260637523291548,
+      "orders_short": 37.50966700931419,
+      "tile_force_n": 16.050935462317938
+    },
+    {
+      "gap_nm": 10,
+      "rho": -43337.52574825844,
+      "e_per_m2": -0.0004333752574825844,
+      "pressure_pa": 130012.57724477533,
+      "shell_total_j": -3.4037213128871806,
+      "orders_short": 35.60118199043554,
+      "tile_force_n": 1300.1257724477532
+    },
+    {
+      "gap_nm": 1,
+      "rho": -433375257.48258436,
+      "e_per_m2": -0.4333752574825844,
+      "pressure_pa": 1300125772.447753,
+      "shell_total_j": -3403.7213128871804,
+      "orders_short": 31.60118199043554,
+      "tile_force_n": 13001257.72447753
+    }
+  ],
+  "layers": [
+    {
+      "layers": 1,
+      "total_j": -0.12606375232915487,
+      "avg_rho": -0.016050453948699486,
+      "orders_short_avg": 42.032558783233554
+    },
+    {
+      "layers": 10,
+      "total_j": -1.2606375232915488,
+      "avg_rho": -0.016050453948699486,
+      "orders_short_avg": 42.032558783233554
+    },
+    {
+      "layers": 100,
+      "total_j": -12.606375232915488,
+      "avg_rho": -0.016050453948699486,
+      "orders_short_avg": 42.032558783233554
+    },
+    {
+      "layers": 1000,
+      "total_j": -126.06375232915487,
+      "avg_rho": -0.016050453948699486,
+      "orders_short_avg": 42.032558783233554
+    }
+  ],
+  "nitrogen": {
+    "gas_binder": -42200000.0,
+    "liquid_binder": -27300000000.0,
+    "gas_orders": 32.61273365216712,
+    "liquid_orders": 29.80188345608804,
+    "eps_gas": 1.00058
+  },
+  "ledger_gw": 50.167,
+  "checks": [
+    {
+      "name": "rho 100nm -4.334",
+      "pass_": true
+    },
+    {
+      "name": "rho 30nm -535",
+      "pass_": true
+    },
+    {
+      "name": "rho 10nm -43338",
+      "pass_": true
+    },
+    {
+      "name": "orders 30nm 37.51",
+      "pass_": true
+    },
+    {
+      "name": "shell area 7854",
+      "pass_": true
+    },
+    {
+      "name": "shell total 30nm -0.126J",
+      "pass_": true
+    },
+    {
+      "name": "pressure 30nm 1605Pa",
+      "pass_": true
+    },
+    {
+      "name": "tile force 10nm ~1300N",
+      "pass_": true
+    },
+    {
+      "name": "1000 layers total x1000",
+      "pass_": true
+    },
+    {
+      "name": "avg density diluted by plate",
+      "pass_": true
+    },
+    {
+      "name": "N2 gas binder 32.61 orders",
+      "pass_": true
+    },
+    {
+      "name": "LN2 binder 29.80 orders",
+      "pass_": true
+    },
+    {
+      "name": "ledger 50.167",
+      "pass_": true
+    },
+    {
+      "name": "tiles ~785399",
+      "pass_": true
+    },
+    {
+      "name": "density unchanged by area",
+      "pass_": true
+    },
+    {
+      "name": "need sign exotic",
+      "pass_": true
+    }
+  ],
+  "passed": 16,
+  "total": 16
+}

@@ -45,16 +45,33 @@ Each system is split the same way: cheat sheets in `cheat-sheets/`, code in `cod
 - Event Horizon Quantum 9 helper cleanup (2026-12-20): legacy `q9_*` helpers stripped from `startup_shutdown_sim.py` / `.c` (0 Q9 references, 39/39 unit tests + 73/73 advanced suite PASS). Package: `event-horizon/code/verified-fixes-2026-12-19/q9-cleanup-2026-12-20/`. Baseline files unchanged.
 - Closed space-facing rulings from Brian's Dec 19 Muse packages: 10% waste-heat radiator capacity (51,060 m² two-sided radiating area), 20 crystals / 40 bays at 54.033 GW, GATE_05 locked at 1.489× (above 1.39× floor). Only GATE_07 (negative-energy source) and GATE_08 (6 TBD BOM masses & fab sign-off) remain open.
 
-The Event Horizon advanced-suite results above are historical. The runner needs
-the original external source tree, which is not included here. Set
-`EVENT_HORIZON_ADVANCED_TEST_ROOT` to a directory containing `source_pull/`.
-The runner writes compiled test binaries under that directory's `tests/`.
-It reports a nonzero exit status for missing inputs or failed checks.
+The Event Horizon advanced-suite results above are historical. The original
+external source tree is not included here. A partial current-source snapshot is
+available at `event-horizon/advanced-test-reconstruction/source_pull/`; it has
+21 checked-in files (15 Python), not the historical 43-file Python input, and
+does not reproduce the historical 73/73 run. Details are in that directory's
+`README.md`. The runner writes compiled test binaries under the configured
+root's `tests/` and reports a nonzero exit status for missing inputs or failed
+checks.
+`test_event_horizon_available_sources.py` is a new, smaller test set using
+surviving source files; it is not the original suite or its source tree.
 
 The historical gateway-board manifest references
 `CHEAT_SHEET_GATEWAY_BOARD_2026-12-19.png`, which is not present in the
-repository. Checkout tests verify the manifest entries that are tracked; they
-do not replace or verify the missing image.
+repository. `lattice/code/gateway-board-2026-12-19/GATEWAY_BOARD_REPLACEMENT.png`
+is a clearly labeled replacement summarized from surviving documentation. It
+is not the original image, does not satisfy the original manifest entry, and
+is not a wiring or fabrication drawing. To regenerate it, install Pillow and
+run the adjacent `make_replacement_cheat_sheet.py`. Checkout tests verify the
+manifest entries that are tracked; they do not verify the missing original
+image. `CHEAT_SHEET_GATEWAY_BOARD_2026-12-19_RECONSTRUCTED.png` is a second
+illustrative substitute, not the original image or a wiring drawing.
+
+`test_simulation_boundaries.py` exercises the separate Sol Lattice, Quantum
+Nine, and Plane Omega simulation interfaces. The test passes outputs between
+them explicitly; it does not establish a production connection. Quantum Nine
+phase-correction statuses do not match Plane Omega's phase-report vocabulary,
+so directly supplied statuses are treated as unknown and blocked.
 
 Omega-clean code files keep 0 comments, 0 docstrings, and 0 `$` characters.
 

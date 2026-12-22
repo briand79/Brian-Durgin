@@ -23,14 +23,20 @@ jobs:
           sudo apt-get update
           sudo apt-get install --yes build-essential libssl-dev iverilog verilator yosys nextpnr-ecp5
 
-      - name: Install Python test runner
-        run: python -m pip install pytest
+      - name: Install Python test dependencies
+        run: python -m pip install pytest numpy
 
       - name: Run Sol AI Lattice advisory checks
         run: python sol-lattice/sol_ai_lattice-2026-12-20/test_sol_ai_lattice.py
 
       - name: Run Quantum Nine Prime simulation checks
         run: python sol-lattice/sol_ai_lattice-2026-12-20/q9/code/test_quantum_nine_prime.py
+
+      - name: Run simulation boundary checks
+        run: python sol-lattice/sol_ai_lattice-2026-12-20/test_simulation_boundaries.py
+
+      - name: Run available Event Horizon source checks
+        run: python sol-lattice/sol_ai_lattice-2026-12-20/test_event_horizon_available_sources.py
 
       - name: Run aggregate C, Python, and RTL simulations
         run: bash sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/run_all_tests.sh
