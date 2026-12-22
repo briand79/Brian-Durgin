@@ -23,6 +23,7 @@ Each system is split the same way: cheat sheets in `cheat-sheets/`, code in `cod
 - `event-horizon/cheat-sheets/` — Event Horizon engine/ship cheat sheets, papers, the complete Event Horizon file, and the 2026-12-19 advanced runover test and fixes report.
 - `event-horizon/code/` — Event Horizon simulation code and tests. `verified-fixes-2026-12-19/` holds the verified `build.py` negative-test fix plus the 18 advanced-runover fixed files, `run_advanced_test.py`, and before/after JSON logs. `verified-fixes-2026-12-19/q9-cleanup-2026-12-20/` holds the cleaned startup/shutdown files with legacy `q9_*` helpers stripped. Paper/simulation only. Quantum Nine stays in `q9/`.
 - `event-horizon-concept-art/` — new reference-inspired ship, side-hangar carrier, and flight-deck carrier illustrations. These are speculative concepts, not the missing historical images or engineering drawings.
+- `event-horizon/shield_layers23_2026-12-20/` — paper/simulation study and tests for shield layers 2 and 3; see its README for the files and limitations.
 - `bitcoin/cheat-sheets/` — Bitcoin project brief.
 - `bitcoin/code/` — Bitcoin/Q9 cryptographic-envelope prototype, tests, and a
   loopback-only Bitcoin Core wallet adapter for Signet/Testnet. The adapter does
