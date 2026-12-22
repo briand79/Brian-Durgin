@@ -15,6 +15,26 @@ No suitable source or working warp bubble has been demonstrated.
 These are **model estimates**, not measured or extractable engine energy. The
 comparison depends on the specified geometry, speed, and ideal plate assumptions.
 
+## Calculate a reference case
+
+From the repository root, run:
+
+```powershell
+python .\sol-lattice\sol_ai_lattice-2026-12-20\event-horizon\audits\gate07-research-2026-12-20\gate07_calculator.py --interactive
+```
+
+Enter the bubble **radius** in metres, wall scale in metres, and speed as a
+fraction of light speed. Press Enter to accept the defaults: 23 m, 4.1667 m,
+and 0.1c. Wall scale means `1/sigma`; the smooth profile has no sharp wall
+boundary, and this scale is not its 10%-to-90% thickness. The output is the
+theoretical energy density at one equatorial point at radius `R`, not power,
+total energy, a stability result, or evidence of a physical source.
+
+The calculator accepts radii and wall scales from `1e-6` to `1e9` metres,
+with radius divided by wall scale between `0.01` and `1000`, and speeds from
+`0` to `1` times light speed. These are numerical input limits, not claims
+that a geometry is physically achievable.
+
 ## What the research says
 
 - **Alcubierre model:** Its bubble-wall calculation calls for negative energy

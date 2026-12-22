@@ -6,7 +6,7 @@ These relative links open files in the branch you are viewing.
 Regenerate the index after adding files with
 `python generate_shareable_file_index.py`.
 
-Files indexed: 1,368.
+Files indexed: 1,370.
 
 ## .github
 
@@ -122,9 +122,11 @@ Files indexed: 1,368.
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/audits/gate07-research-2026-12-20/build_report.py](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/audits/gate07-research-2026-12-20/build_report.py)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/audits/gate07-research-2026-12-20/eh_gate07_study.py](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/audits/gate07-research-2026-12-20/eh_gate07_study.py)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/audits/gate07-research-2026-12-20/EVENT_HORIZON_GATE07_RESEARCH_PACKAGE_2026-12-20.md](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/audits/gate07-research-2026-12-20/EVENT_HORIZON_GATE07_RESEARCH_PACKAGE_2026-12-20.md)
+- [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/audits/gate07-research-2026-12-20/gate07_calculator.py](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/audits/gate07-research-2026-12-20/gate07_calculator.py)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/audits/gate07-research-2026-12-20/gate07_results_2026-12-20.json](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/audits/gate07-research-2026-12-20/gate07_results_2026-12-20.json)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/audits/gate07-research-2026-12-20/SHA256SUMS](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/audits/gate07-research-2026-12-20/SHA256SUMS)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/audits/gate07-research-2026-12-20/test_eh_gate07.py](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/audits/gate07-research-2026-12-20/test_eh_gate07.py)
+- [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/audits/gate07-research-2026-12-20/test_gate07_calculator.py](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/audits/gate07-research-2026-12-20/test_gate07_calculator.py)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/audits/gate07-research-2026-12-20/test_output.txt](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/audits/gate07-research-2026-12-20/test_output.txt)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/audits/gate08-prefab-2026-12-20/eh_gate08_audit.py](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/audits/gate08-prefab-2026-12-20/eh_gate08_audit.py)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/audits/gate08-prefab-2026-12-20/eh_gate08_bom_closure.py](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/audits/gate08-prefab-2026-12-20/eh_gate08_bom_closure.py)
