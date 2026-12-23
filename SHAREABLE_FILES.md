@@ -6,7 +6,7 @@ These relative links open files in the branch you are viewing.
 Regenerate the index after adding files with
 `python generate_shareable_file_index.py`.
 
-Files indexed: 1,372.
+Files indexed: 1,373.
 
 ## .github
 
@@ -1328,6 +1328,7 @@ Files indexed: 1,372.
 - [sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/code/verified-fixes-2026-12-19/advanced-fixes/sol_os_net_zero_barrier.h](sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/code/verified-fixes-2026-12-19/advanced-fixes/sol_os_net_zero_barrier.h)
 - [sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/code/verified-fixes-2026-12-19/advanced-fixes/sol_plane_base_omega.c](sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/code/verified-fixes-2026-12-19/advanced-fixes/sol_plane_base_omega.c)
 - [sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/code/verified-fixes-2026-12-19/negative-test/sol_plane_base_omega.c](sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/code/verified-fixes-2026-12-19/negative-test/sol_plane_base_omega.c)
+- [sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/README.md](sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/README.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/q9/cheat-sheets/00_MASTER_FORMULAS_ALL_FILES_2026-12-15.md](sol-lattice/sol_ai_lattice-2026-12-20/q9/cheat-sheets/00_MASTER_FORMULAS_ALL_FILES_2026-12-15.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/q9/cheat-sheets/Q9_CHIP_AUDIT_2026-12-19.md](sol-lattice/sol_ai_lattice-2026-12-20/q9/cheat-sheets/Q9_CHIP_AUDIT_2026-12-19.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/q9/cheat-sheets/Q9_FAULT_QEC_CHEAT_SHEET_2026-12-19.md](sol-lattice/sol_ai_lattice-2026-12-20/q9/cheat-sheets/Q9_FAULT_QEC_CHEAT_SHEET_2026-12-19.md)
