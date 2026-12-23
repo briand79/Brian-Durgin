@@ -63,6 +63,13 @@ python .\sol-lattice\sol_ai_lattice-2026-12-20\sol_lattice_demo.py --interactive
 The demo refuses to overwrite an existing file. Without `--output`, it does
 not save a report.
 
+For a visual timeline, add `--timeline-svg .\simulation-timeline.svg` and open
+the new SVG in a browser. It shows each tick's simulated sector inputs, state,
+last HOLD triggers, current release blockers, and calm progress. Input values
+are displayed to eight significant digits. The SVG is advisory-only and does
+not control hardware. This option also refuses to overwrite an existing file;
+it can be used with `--output` or on its own.
+
 After each `tick(frame)`, call `lattice.status_report()` to see the last HOLD
 triggers, the latest frame's release blockers, and the number of consecutive
 calm ticks still required. `full_report(frame)` includes the same information

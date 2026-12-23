@@ -4,6 +4,7 @@ import pathlib
 import subprocess
 import sys
 import tempfile
+import xml.etree.ElementTree as ET
 
 from sol_ai_lattice import (
     OMEGA,
@@ -396,6 +397,54 @@ def main():
               and timeline[1]["input"]["electric"] == 1.0, "export records actual frames")
         check(all(verify_record(entry["record"]) for entry in timeline),
               "export preserves complete simulation records")
+        svg_path = pathlib.Path(temp_dir) / "timeline.svg"
+        visual = subprocess.run(
+            [sys.executable, str(demo), "--interactive", "--timeline-svg", str(svg_path)],
+            input="electric\n0\n", capture_output=True, text=True,
+        )
+        check(visual.returncode == 0 and svg_path.exists(), "demo saves visual timeline")
+        svg = ET.parse(svg_path).getroot()
+        svg_text = " ".join(svg.itertext())
+        check("Advisory only" in svg_text and "no hardware control" in svg_text,
+              "visual timeline states simulation limits")
+        for entry in timeline:
+            tick = entry["record"]["tick_number"]
+            card = svg.find(".//{{http://www.w3.org/2000/svg}}g[@id='tick-{}']".format(tick))
+            check(card is not None, "visual timeline includes each tick")
+            text = " ".join(card.itertext())
+            check(entry["status"]["state"] in text, "visual timeline shows actual state")
+            check(all("{}: {}".format(name, format(entry["input"][name], ".8g")) in text
+                      for name in SECTORS), "visual timeline shows sector inputs")
+        rebound = svg.find(".//{http://www.w3.org/2000/svg}g[@id='tick-2']")
+        rebound_text = " ".join(rebound.itertext())
+        check("Last HOLD triggers" in rebound_text and "Current release blockers" in rebound_text
+              and "rapid increase was detected in electric" in rebound_text,
+              "visual timeline shows rebound and current blocker")
+        calm = svg.find(".//{http://www.w3.org/2000/svg}g[@id='tick-3']")
+        check("Current release blockers: None." in " ".join(calm.itertext()),
+              "visual timeline distinguishes remembered trigger from current blockers")
+        svg_original = svg_path.read_bytes()
+        refused_svg = subprocess.run(
+            [sys.executable, str(demo), "--timeline-svg", str(svg_path)],
+            capture_output=True, text=True,
+        )
+        check(refused_svg.returncode != 0 and "Could not save visual timeline" in refused_svg.stderr
+              and svg_path.read_bytes() == svg_original, "visual timeline never overwrites")
+        invalid_svg = subprocess.run(
+            [sys.executable, str(demo), "--timeline-svg", str(pathlib.Path(temp_dir) / "bad.txt")],
+            capture_output=True, text=True,
+        )
+        check(invalid_svg.returncode != 0 and ".svg extension" in invalid_svg.stderr,
+              "visual timeline rejects non-SVG paths")
+        neutral_svg = pathlib.Path(temp_dir) / "neutral.svg"
+        neutral_visual = subprocess.run(
+            [sys.executable, str(demo), "--interactive", "--timeline-svg", str(neutral_svg)],
+            input="gas\n1\n", capture_output=True, text=True,
+        )
+        check(neutral_visual.returncode == 0, "neutral visual scenario succeeds")
+        neutral_text = " ".join(ET.parse(neutral_svg).getroot().itertext())
+        check("gas: 1" in neutral_text and "HOLD triggers" not in neutral_text,
+              "neutral visual scenario does not invent HOLD")
         original = output_path.read_bytes()
         refused = subprocess.run(
             [sys.executable, str(demo), "--output", str(output_path)],

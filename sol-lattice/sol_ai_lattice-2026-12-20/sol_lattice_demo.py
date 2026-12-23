@@ -2,6 +2,9 @@
 
 import argparse
 import json
+import textwrap
+from pathlib import Path
+from xml.sax.saxutils import escape
 
 from sol_ai_lattice import SECTORS, SolAILattice, validate_ratio
 
@@ -50,13 +53,83 @@ def interactive_scenario():
     return sector, value
 
 
+def write_timeline_svg(path, timeline):
+    cards = []
+    y = 90
+    for entry in timeline:
+        record, status, frame = entry["record"], entry["status"], entry["input"]
+        release = status["release"]
+        lines = []
+        if status["state"] == "HOLD":
+            lines.append("Calm ticks: {}/{}; {} more required.".format(
+                release["calm_ticks"], release["required_calm_ticks"],
+                release["remaining_calm_ticks"],
+            ))
+            for title, items in (
+                ("Last HOLD triggers", status["last_hold_triggers"]),
+                ("Current release blockers", release["last_frame_blockers"]),
+            ):
+                lines.extend(textwrap.wrap(
+                    "{}: {}".format(title, "; ".join(items) if items else "None."),
+                    width=82,
+                ))
+        else:
+            lines.append("No HOLD is active; IDLE is not operator approval.")
+        card_height = 180 + len(lines) * 19
+        state_color = "#b03425" if status["state"] == "HOLD" else "#17643b"
+        card = [
+            '<g id="tick-{}">'.format(record["tick_number"]),
+            '<rect x="36" y="{}" width="650" height="{}" rx="8" '
+            'fill="#f7f9fc" stroke="#bcc9d8"/>'.format(y, card_height),
+            '<circle cx="18" cy="{}" r="7" fill="{}"/>'.format(y + 24, state_color),
+            '<text x="54" y="{}" font-size="17" font-weight="bold" fill="{}">'
+            'Tick {} - {}: {}</text>'.format(
+                y + 29, state_color, record["tick_number"],
+                escape(entry["label"]), escape(status["state"])
+            ),
+            '<text x="54" y="{}">Simulated sector inputs (1 = neutral; '
+            '8 significant digits):</text>'.format(y + 52),
+        ]
+        for index, name in enumerate(SECTORS):
+            x = 54 + (index // 5) * 205
+            row_y = y + 72 + (index % 5) * 17
+            card.append('<text x="{}" y="{}">{}: {}</text>'.format(
+                x, row_y, escape(name), escape(format(frame[name], ".8g"))
+            ))
+        for index, line in enumerate(lines):
+            card.append('<text x="54" y="{}">{}</text>'.format(
+                y + 170 + index * 19, escape(line)
+            ))
+        card.append("</g>")
+        cards.extend(card)
+        y += card_height + 20
+    height = y + 35
+    svg = """<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 720 {height}">
+<rect width="720" height="{height}" fill="white"/>
+<g font-family="sans-serif" font-size="13" fill="#172334">
+<text x="360" y="27" text-anchor="middle" font-size="19" font-weight="bold">Sol Lattice simulation timeline</text>
+<text x="360" y="50" text-anchor="middle">Advisory only; simulated inputs; no hardware control.</text>
+<path d="M 18 105 V {line_end}" stroke="#bcc9d8" stroke-width="2"/>
+{cards}
+<text x="360" y="{footer}" text-anchor="middle">IDLE does not mean operator approval.</text>
+</g>
+</svg>
+""".format(height=height, line_end=y - 20, cards="\n".join(cards), footer=height - 15)
+    with open(path, "x", encoding="utf-8", newline="\n") as output:
+        output.write(svg)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Run a simulation-only HOLD recovery demo.")
     parser.add_argument("--interactive", action="store_true",
                         help="choose the simulated sector and value")
     parser.add_argument("--output", metavar="FILE",
                         help="save a JSON timeline to a new file without overwriting")
+    parser.add_argument("--timeline-svg", metavar="FILE.svg",
+                        help="save a visual timeline to a new SVG file without overwriting")
     args = parser.parse_args(argv)
+    if args.timeline_svg is not None and Path(args.timeline_svg).suffix.lower() != ".svg":
+        parser.error("visual timeline output must have an .svg extension")
     print("Sol Lattice demo - simulated inputs only; no hardware control.")
     try:
         sector, value = interactive_scenario() if args.interactive else ("electric", 2.0)
@@ -101,6 +174,12 @@ def main(argv=None):
         except OSError as error:
             parser.exit(1, "Could not save simulation report: {}\n".format(error))
         print("Saved simulation report: " + args.output)
+    if args.timeline_svg is not None:
+        try:
+            write_timeline_svg(args.timeline_svg, timeline)
+        except OSError as error:
+            parser.exit(1, "Could not save visual timeline: {}\n".format(error))
+        print("Saved visual timeline: " + args.timeline_svg)
 
 
 if __name__ == "__main__":
