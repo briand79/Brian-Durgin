@@ -1,12 +1,20 @@
 """A small visual interface for the simulation-only lattice demo."""
 
+import json
 import subprocess
 import sys
+import tempfile
 import tkinter as tk
 from pathlib import Path
 from tkinter import ttk
 
 from sol_ai_lattice import SECTORS, validate_ratio
+
+ARTWORK = (
+    Path(__file__).resolve().parents[2] / "published-updates"
+    / "ec0a2f198aff0e320359109ff7c57787b647b8d9a1856f765768c2ec2bb58ab4"
+    / "0-sol-ai-lattice-progress.png"
+)
 
 
 def run_simulation(sector, value_text, simulated_key=False, simulated_approval=False,
@@ -30,35 +38,64 @@ def run_simulation(sector, value_text, simulated_key=False, simulated_approval=F
     if simulated_stop:
         command.append("--simulate-stop")
     try:
-        result = subprocess.run(
-            command,
-            input=f"{sector}\n{value}\n",
-            capture_output=True,
-            text=True,
-            timeout=30,
-            creationflags=subprocess.CREATE_NO_WINDOW if sys.platform == "win32" else 0,
-        )
-    except (OSError, subprocess.TimeoutExpired) as error:
-        raise RuntimeError(f"Could not run the simulation: {error}") from error
-    if result.returncode:
-        raise RuntimeError(
-            f"Simulation failed (exit {result.returncode}):\n"
-            + (result.stderr.strip() or result.stdout.strip() or "No error details were returned.")
-        )
-    return result.stdout
+        with tempfile.TemporaryDirectory(prefix="sol-lattice-") as directory:
+            report_path = Path(directory) / "simulation.json"
+            result = subprocess.run(
+                command + ["--output", str(report_path)],
+                input=f"{sector}\n{value}\n",
+                capture_output=True,
+                text=True,
+                timeout=30,
+                creationflags=subprocess.CREATE_NO_WINDOW if sys.platform == "win32" else 0,
+            )
+            if result.returncode:
+                raise RuntimeError(
+                    f"Simulation failed (exit {result.returncode}):\n"
+                    + (result.stderr.strip() or result.stdout.strip() or "No error details were returned.")
+                )
+            report = json.loads(report_path.read_text(encoding="utf-8"))
+            timeline = report["timeline"]
+            if not isinstance(timeline, list) or not timeline:
+                raise ValueError("Simulation timeline is empty or invalid.")
+            for entry in timeline:
+                if entry["status"]["state"] not in ("HOLD", "IDLE"):
+                    raise ValueError("Simulation timeline has an unknown state.")
+                if not isinstance(entry["record"]["tick_number"], int):
+                    raise ValueError("Simulation timeline has an invalid tick number.")
+                if not isinstance(entry["simulated_proposal_gate"], str):
+                    raise ValueError("Simulation timeline has an invalid gate result.")
+            output = result.stdout.replace(f"Saved simulation report: {report_path}\n", "")
+            return output, timeline
+    except (OSError, subprocess.TimeoutExpired, ValueError, KeyError, TypeError) as error:
+        raise RuntimeError(f"Could not read simulation results: {error}") from error
 
 
 class SimulationWindow:
     def __init__(self, root):
         self.root = root
         root.title("Sol AI Lattice simulation")
-        root.geometry("780x600")
+        root.geometry("850x680")
 
         frame = ttk.Frame(root, padding=12)
         frame.pack(fill="both", expand=True)
-        ttk.Label(frame, text="Simulation only - no hardware is controlled.").pack(anchor="w")
-        ttk.Label(frame, text="IDLE is not operator approval.").pack(anchor="w", pady=(0, 10))
-        ttk.Label(frame, text="Key and approval below are simulated; no real key or VPN is checked.").pack(anchor="w")
+        header = ttk.Frame(frame)
+        header.pack(fill="x")
+        notice = ttk.Frame(header)
+        notice.pack(side="left", fill="x", expand=True)
+        ttk.Label(notice, text="Sol AI Lattice", font=("TkDefaultFont", 16, "bold")).pack(anchor="w")
+        ttk.Label(notice, text="Simulation only - no hardware is controlled.").pack(anchor="w")
+        ttk.Label(notice, text="IDLE is not operator approval.").pack(anchor="w")
+        ttk.Label(notice, text="Key and approval are simulated; no real key or VPN is checked.").pack(anchor="w")
+        artwork = ttk.Frame(header)
+        artwork.pack(side="right")
+        try:
+            source = tk.PhotoImage(file=str(ARTWORK))
+            scale = max(1, (max(source.width(), source.height()) + 129) // 130)
+            self.artwork_image = source.subsample(scale, scale)
+            ttk.Label(artwork, image=self.artwork_image).pack()
+            ttk.Label(artwork, text="Concept illustration").pack()
+        except (tk.TclError, OSError) as error:
+            ttk.Label(artwork, text=f"Concept image unavailable: {error}", wraplength=220).pack()
         simulated = ttk.Frame(frame)
         simulated.pack(fill="x", pady=(0, 8))
         self.simulated_key = tk.BooleanVar(value=False)
@@ -81,6 +118,12 @@ class SimulationWindow:
         self.value.pack(side="left", padx=6)
         ttk.Button(inputs, text="Run simulation", command=self.run).pack(side="left", padx=6)
 
+        ttk.Label(frame, text="Last run: simulated timeline (controls apply on next run)",
+                  font=("TkDefaultFont", 10, "bold")).pack(anchor="w", pady=(10, 4))
+        self.timeline_frame = ttk.Frame(frame)
+        self.timeline_frame.pack(fill="x")
+        self.gate_summary = ttk.Label(frame, text="Run a simulation to see its results.")
+        self.gate_summary.pack(anchor="w", pady=(4, 0))
         ttk.Label(frame, text="Results").pack(anchor="w", pady=(12, 4))
         output_frame = ttk.Frame(frame)
         output_frame.pack(fill="both", expand=True)
@@ -90,12 +133,30 @@ class SimulationWindow:
         scrollbar.pack(side="right", fill="y")
         self.output.pack(side="left", fill="both", expand=True)
 
+    def show_timeline(self, timeline):
+        for child in self.timeline_frame.winfo_children():
+            child.destroy()
+        for entry in timeline:
+            state = entry["status"]["state"]
+            color = "#a62e22" if state == "HOLD" else "#17643b"
+            tick = entry["record"]["tick_number"]
+            tk.Label(self.timeline_frame, text=f"Tick {tick}\n{state}", bg=color, fg="white",
+                     padx=14, pady=6).pack(side="left", padx=(0, 4))
+        if timeline:
+            gate = timeline[-1]["simulated_proposal_gate"]
+            result = "PASSED" if gate == "OPERATOR_APPROVED_EXECUTION_PERMITTED" else "LOCKED"
+            self.gate_summary.configure(text=f"Last run simulated gate: {result} ({gate})")
+        else:
+            self.gate_summary.configure(text="No simulation results to display.")
+
     def run(self):
         try:
-            text = run_simulation(self.sector.get(), self.value.get().strip(),
-                                  self.simulated_key.get(), self.simulated_approval.get(),
-                                  self.simulated_stop.get())
+            text, timeline = run_simulation(self.sector.get(), self.value.get().strip(),
+                                            self.simulated_key.get(), self.simulated_approval.get(),
+                                            self.simulated_stop.get())
+            self.show_timeline(timeline)
         except (ValueError, RuntimeError) as error:
+            self.show_timeline([])
             text = f"Could not run simulation:\n{error}"
         self.output.configure(state="normal")
         self.output.delete("1.0", "end")

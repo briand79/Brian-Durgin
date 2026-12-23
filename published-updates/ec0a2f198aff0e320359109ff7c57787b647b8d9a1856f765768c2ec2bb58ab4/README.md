@@ -1,6 +1,6 @@
 # Sol AI Lattice progress graphic
 
-This image is a conceptual illustration for a social-media progress update,
+This AI-generated image is a conceptual illustration for a social-media progress update,
 not a depiction of deployed hardware or simulation results.
 
 <!-- directory-navigation:start -->

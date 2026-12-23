@@ -87,9 +87,19 @@ class VisualSimulationTests(unittest.TestCase):
     def test_selected_inputs_produce_different_simulated_states(self):
         for value, expected in (("2", "HOLD"), ("1", "IDLE")):
             with self.subTest(value=value):
-                result = self.visual.run_simulation("water", value)
+                result, timeline = self.visual.run_simulation("water", value)
                 self.assertIn(f"Tick 1 - simulated input: {expected}", result)
                 self.assertIn("no hardware control", result)
+                self.assertEqual(timeline[0]["status"]["state"], expected)
+                self.assertEqual(timeline[-1]["simulated_proposal_gate"], "HOLD_NO_OPERATOR_CHIP")
+                self.assertNotIn("Saved simulation report:", result)
+
+    def test_timeline_reports_emergency_stop(self):
+        _, timeline = self.visual.run_simulation("water", "2", True, True, True)
+        self.assertEqual([entry["status"]["state"] for entry in timeline],
+                         ["HOLD", "HOLD", "HOLD", "IDLE"])
+        self.assertTrue(all(entry["simulated_proposal_gate"] == "DENIED_ALL_STOP"
+                            for entry in timeline))
 
     def test_invalid_inputs_are_reported(self):
         for sector, value in (("unknown", "1"), ("water", "nan"), ("water", "-1"), ("water", "bad")):
@@ -103,6 +113,12 @@ class VisualSimulationTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "Demo failed"):
                 self.visual.run_simulation("water", "2")
 
+    def test_missing_simulation_report_is_reported(self):
+        success = subprocess.CompletedProcess([], 0, stdout="", stderr="")
+        with mock.patch.object(self.visual.subprocess, "run", return_value=success):
+            with self.assertRaisesRegex(RuntimeError, "Could not read simulation results"):
+                self.visual.run_simulation("water", "2")
+
     @unittest.skipUnless(os.name == "nt", "Windows visual interface")
     def test_window_runs_and_displays_errors(self):
         root = self.visual.tk.Tk()
@@ -113,8 +129,12 @@ class VisualSimulationTests(unittest.TestCase):
             app.value.delete(0, "end")
             app.value.insert(0, "2")
             app.run()
+            self.assertTrue(hasattr(app, "artwork_image"))
             self.assertIn("Tick 1 - simulated input: HOLD", app.output.get("1.0", "end"))
             self.assertIn("LOCKED (HOLD_NO_OPERATOR_CHIP)", app.output.get("1.0", "end"))
+            self.assertEqual([child.cget("text") for child in app.timeline_frame.winfo_children()],
+                             ["Tick 1\nHOLD", "Tick 2\nHOLD", "Tick 3\nHOLD", "Tick 4\nIDLE"])
+            self.assertIn("LOCKED (HOLD_NO_OPERATOR_CHIP)", app.gate_summary.cget("text"))
             app.simulated_key.set(True)
             app.run()
             self.assertIn("LOCKED (PROPOSAL_ONLY_AWAITING_OPERATOR)", app.output.get("1.0", "end"))
@@ -124,6 +144,7 @@ class VisualSimulationTests(unittest.TestCase):
             app.simulated_stop.set(True)
             app.run()
             self.assertIn("LOCKED (DENIED_ALL_STOP)", app.output.get("1.0", "end"))
+            self.assertIn("LOCKED (DENIED_ALL_STOP)", app.gate_summary.cget("text"))
             self.assertNotIn("Simulated proposal gate: PASSED", app.output.get("1.0", "end"))
             app.simulated_stop.set(False)
             app.run()
@@ -135,10 +156,14 @@ class VisualSimulationTests(unittest.TestCase):
             app.value.insert(0, "1")
             app.run()
             self.assertIn("Tick 1 - simulated input: IDLE", app.output.get("1.0", "end"))
+            self.assertEqual([child.cget("text") for child in app.timeline_frame.winfo_children()],
+                             ["Tick 1\nIDLE", "Tick 2\nIDLE"])
             app.value.delete(0, "end")
             app.value.insert(0, "bad")
             app.run()
             self.assertIn("Enter a number", app.output.get("1.0", "end"))
+            self.assertFalse(app.timeline_frame.winfo_children())
+            self.assertIn("No simulation results", app.gate_summary.cget("text"))
         finally:
             root.destroy()
 

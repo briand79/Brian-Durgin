@@ -19,7 +19,9 @@ The window remains open after the result or an error.
 
 For a visual screen, double-click `VISUAL_SOL_LATTICE.cmd`. Select a sector,
 enter a value, and click **Run simulation**. Change the inputs and run again
-to compare results. It requires Python's Tkinter component.
+to compare results. The window shows the last run's simulated HOLD and IDLE
+timeline and gate result alongside a conceptual illustration. It requires
+Python's Tkinter component.
 
 The visual simulation starts with the simulated key and approval absent. The
 proposal gate stays locked when IDLE until both simulated checkboxes are
