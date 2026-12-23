@@ -13,6 +13,8 @@ The main Sol AI Lattice repository and subsystem documentation are under
 The repository describes paper and simulation work as such; it does not claim
 that hardware has been flashed, fabricated, or deployed.
 
+For runnable suites and their limits, see the [simulation test guide](SIMULATION_TESTS_README.md).
+
 ## Sharing
 
 The [exploratory CAD models and drawings](sol-lattice/sol_ai_lattice-2026-12-20/cad-downloads/README.md)

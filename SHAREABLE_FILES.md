@@ -6,7 +6,7 @@ These relative links open files in the branch you are viewing.
 Regenerate the index after adding files with
 `python generate_shareable_file_index.py`.
 
-Files indexed: 1,374.
+Files indexed: 1,376.
 
 ## .github
 
@@ -31,6 +31,7 @@ Files indexed: 1,374.
 - [generate_shareable_file_index.py](generate_shareable_file_index.py)
 - [README.md](README.md)
 - [SHAREABLE_FILES.md](SHAREABLE_FILES.md)
+- [SIMULATION_TESTS_README.md](SIMULATION_TESTS_README.md)
 - [test_generate_shareable_file_index.py](test_generate_shareable_file_index.py)
 
 ## sol-lattice
@@ -47,6 +48,7 @@ Files indexed: 1,374.
 - [sol-lattice/sol_ai_lattice-2026-12-20/cad-downloads/README.md](sol-lattice/sol_ai_lattice-2026-12-20/cad-downloads/README.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/cad-downloads/SHA256SUMS](sol-lattice/sol_ai_lattice-2026-12-20/cad-downloads/SHA256SUMS)
 - [sol-lattice/sol_ai_lattice-2026-12-20/cad-downloads/test_cad_download.py](sol-lattice/sol_ai_lattice-2026-12-20/cad-downloads/test_cad_download.py)
+- [sol-lattice/sol_ai_lattice-2026-12-20/cad-tests/README.md](sol-lattice/sol_ai_lattice-2026-12-20/cad-tests/README.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/cad-tests/test_cad_pipeline.py](sol-lattice/sol_ai_lattice-2026-12-20/cad-tests/test_cad_pipeline.py)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-concept-art/carrier-flight-deck-concept.png](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-concept-art/carrier-flight-deck-concept.png)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-concept-art/carrier-flight-deck-views-concept.png](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-concept-art/carrier-flight-deck-views-concept.png)
