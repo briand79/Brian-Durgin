@@ -1,5 +1,7 @@
 # cheat-sheets
 
+[Start here](START_HERE.md) for the simulation-test launcher and limitations.
+
 This directory index lists tracked files and subfolders. Consult the linked files and project documentation for their purpose and status.
 
 ## Contents
@@ -17,7 +19,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 5 tracked files and 0 tracked subfolders.
+This folder contains 7 tracked files and 0 tracked subfolders.
 
 ## Index
 
@@ -30,6 +32,8 @@ There are no tracked subfolders.
 - [PLANE_OMEGA_PRIME_AI_SYSTEM_PAPER_2026-12-19.md](PLANE_OMEGA_PRIME_AI_SYSTEM_PAPER_2026-12-19.md)
 - [PLANE_OMEGA_PRIME_README_2026-12-19.md](PLANE_OMEGA_PRIME_README_2026-12-19.md)
 - [README.md](README.md)
+- [RUN_ME.py](RUN_ME.py)
+- [START_HERE.md](START_HERE.md)
 - [WHOLE_SYSTEM_OVERVIEW_AND_COPY_LIST_2026-12-19.md](WHOLE_SYSTEM_OVERVIEW_AND_COPY_LIST_2026-12-19.md)
 - [WHOLE_SYSTEM_VIDEO_SCRIPT_2026-12-19.txt](WHOLE_SYSTEM_VIDEO_SCRIPT_2026-12-19.txt)
 

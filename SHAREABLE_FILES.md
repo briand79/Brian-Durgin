@@ -6,7 +6,7 @@ These relative links open files in the branch you are viewing.
 Regenerate the index after adding files with
 `python generate_shareable_file_index.py`.
 
-Files indexed: 1,655.
+Files indexed: 1,667.
 
 ## .github
 
@@ -18,6 +18,9 @@ Files indexed: 1,655.
 
 - [bitcoin/cheat-sheets/BITCOIN_PROJECT_BRIEF.md](bitcoin/cheat-sheets/BITCOIN_PROJECT_BRIEF.md)
 - [bitcoin/cheat-sheets/README.md](bitcoin/cheat-sheets/README.md)
+- [bitcoin/cheat-sheets/RUN_ME.py](bitcoin/cheat-sheets/RUN_ME.py)
+- [bitcoin/cheat-sheets/START_HERE.md](bitcoin/cheat-sheets/START_HERE.md)
+- [bitcoin/cheat-sheets/test_run_me.py](bitcoin/cheat-sheets/test_run_me.py)
 - [bitcoin/README.md](bitcoin/README.md)
 
 ## lattice
@@ -47,6 +50,7 @@ Files indexed: 1,655.
 - [SHAREABLE_FILES.md](SHAREABLE_FILES.md)
 - [simulation-report.json](simulation-report.json)
 - [SIMULATION_TESTS_README.md](SIMULATION_TESTS_README.md)
+- [test_cheat_sheet_launchers.py](test_cheat_sheet_launchers.py)
 - [test_generate_directory_navigation.py](test_generate_directory_navigation.py)
 - [test_generate_shareable_file_index.py](test_generate_shareable_file_index.py)
 - [test_setup_lattice.py](test_setup_lattice.py)
@@ -176,6 +180,8 @@ Files indexed: 1,655.
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/cheat-sheets/EVENT_HORIZON_HOLES_AUDIT_2026-12-19.md](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/cheat-sheets/EVENT_HORIZON_HOLES_AUDIT_2026-12-19.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/cheat-sheets/GATE_07_RESEARCH_CHEAT_SHEET.md](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/cheat-sheets/GATE_07_RESEARCH_CHEAT_SHEET.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/cheat-sheets/README.md](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/cheat-sheets/README.md)
+- [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/cheat-sheets/RUN_ME.py](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/cheat-sheets/RUN_ME.py)
+- [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/cheat-sheets/START_HERE.md](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/cheat-sheets/START_HERE.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/breeding_blanket_2026-12-19/breeding_blanket.py](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/breeding_blanket_2026-12-19/breeding_blanket.py)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/breeding_blanket_2026-12-19/EVENT_HORIZON_BREEDING_BLANKET_2026-12-19.md](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/breeding_blanket_2026-12-19/EVENT_HORIZON_BREEDING_BLANKET_2026-12-19.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/breeding_blanket_2026-12-19/make_cheat_sheet.py](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/breeding_blanket_2026-12-19/make_cheat_sheet.py)
@@ -761,9 +767,11 @@ Files indexed: 1,655.
 - [sol-lattice/sol_ai_lattice-2026-12-20/lattice/cheat-sheets/LATTICE_QUANTUM_IMPLEMENTATION_2026-12-10.md](sol-lattice/sol_ai_lattice-2026-12-20/lattice/cheat-sheets/LATTICE_QUANTUM_IMPLEMENTATION_2026-12-10.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/lattice/cheat-sheets/LATTICE_STORYBOARD_PITCH_CHECKED_NOTE_2026-12-11.md](sol-lattice/sol_ai_lattice-2026-12-20/lattice/cheat-sheets/LATTICE_STORYBOARD_PITCH_CHECKED_NOTE_2026-12-11.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/lattice/cheat-sheets/README.md](sol-lattice/sol_ai_lattice-2026-12-20/lattice/cheat-sheets/README.md)
+- [sol-lattice/sol_ai_lattice-2026-12-20/lattice/cheat-sheets/RUN_ME.py](sol-lattice/sol_ai_lattice-2026-12-20/lattice/cheat-sheets/RUN_ME.py)
 - [sol-lattice/sol_ai_lattice-2026-12-20/lattice/cheat-sheets/SOC2_SECURITY_OPS_CHEAT_SHEET_2026-12-19.md](sol-lattice/sol_ai_lattice-2026-12-20/lattice/cheat-sheets/SOC2_SECURITY_OPS_CHEAT_SHEET_2026-12-19.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/lattice/cheat-sheets/SOL_LATTICE_PLANE_ACT_LIFECYCLE_PAPER_2026-12-19.md](sol-lattice/sol_ai_lattice-2026-12-20/lattice/cheat-sheets/SOL_LATTICE_PLANE_ACT_LIFECYCLE_PAPER_2026-12-19.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/lattice/cheat-sheets/SOL_LATTICE_VLAN_CHEAT_SHEET_2026-12-19.md](sol-lattice/sol_ai_lattice-2026-12-20/lattice/cheat-sheets/SOL_LATTICE_VLAN_CHEAT_SHEET_2026-12-19.md)
+- [sol-lattice/sol_ai_lattice-2026-12-20/lattice/cheat-sheets/START_HERE.md](sol-lattice/sol_ai_lattice-2026-12-20/lattice/cheat-sheets/START_HERE.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/255_LATTICE_MASTER_2026-12-13.py](sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/255_LATTICE_MASTER_2026-12-13.py)
 - [sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/A149_REMAINING_CODING_ADDENDUM_2026-12-15.md](sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/A149_REMAINING_CODING_ADDENDUM_2026-12-15.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/A150_NEXT_SOFTWARE_ADDENDUM_2026-12-16.md](sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/A150_NEXT_SOFTWARE_ADDENDUM_2026-12-16.md)
@@ -1568,6 +1576,8 @@ Files indexed: 1,655.
 - [sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/cheat-sheets/PLANE_OMEGA_PRIME_AI_SYSTEM_PAPER_2026-12-19.md](sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/cheat-sheets/PLANE_OMEGA_PRIME_AI_SYSTEM_PAPER_2026-12-19.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/cheat-sheets/PLANE_OMEGA_PRIME_README_2026-12-19.md](sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/cheat-sheets/PLANE_OMEGA_PRIME_README_2026-12-19.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/cheat-sheets/README.md](sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/cheat-sheets/README.md)
+- [sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/cheat-sheets/RUN_ME.py](sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/cheat-sheets/RUN_ME.py)
+- [sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/cheat-sheets/START_HERE.md](sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/cheat-sheets/START_HERE.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/cheat-sheets/WHOLE_SYSTEM_OVERVIEW_AND_COPY_LIST_2026-12-19.md](sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/cheat-sheets/WHOLE_SYSTEM_OVERVIEW_AND_COPY_LIST_2026-12-19.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/cheat-sheets/WHOLE_SYSTEM_VIDEO_SCRIPT_2026-12-19.txt](sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/cheat-sheets/WHOLE_SYSTEM_VIDEO_SCRIPT_2026-12-19.txt)
 - [sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/code/master_addendum_lattice_omega_q9_ai_2026-12-19/ADDENDUM_BLOCK_2026-12-19.md](sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/code/master_addendum_lattice_omega_q9_ai_2026-12-19/ADDENDUM_BLOCK_2026-12-19.md)
@@ -1605,6 +1615,8 @@ Files indexed: 1,655.
 - [sol-lattice/sol_ai_lattice-2026-12-20/q9/cheat-sheets/QUANTUM_NINE_PRIME_MASTER_BUILD_FILM_A89UPDATE_POSTKIT_2026-12-13.md](sol-lattice/sol_ai_lattice-2026-12-20/q9/cheat-sheets/QUANTUM_NINE_PRIME_MASTER_BUILD_FILM_A89UPDATE_POSTKIT_2026-12-13.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/q9/cheat-sheets/QUANTUM_NINE_PRIME_MASTER_BUILD_FILM_POSTKIT_2026-12-13.md](sol-lattice/sol_ai_lattice-2026-12-20/q9/cheat-sheets/QUANTUM_NINE_PRIME_MASTER_BUILD_FILM_POSTKIT_2026-12-13.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/q9/cheat-sheets/README.md](sol-lattice/sol_ai_lattice-2026-12-20/q9/cheat-sheets/README.md)
+- [sol-lattice/sol_ai_lattice-2026-12-20/q9/cheat-sheets/RUN_ME.py](sol-lattice/sol_ai_lattice-2026-12-20/q9/cheat-sheets/RUN_ME.py)
+- [sol-lattice/sol_ai_lattice-2026-12-20/q9/cheat-sheets/START_HERE.md](sol-lattice/sol_ai_lattice-2026-12-20/q9/cheat-sheets/START_HERE.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/q9/code/chip_complete_2026-12-19/chip_complete.py](sol-lattice/sol_ai_lattice-2026-12-20/q9/code/chip_complete_2026-12-19/chip_complete.py)
 - [sol-lattice/sol_ai_lattice-2026-12-20/q9/code/chip_complete_2026-12-19/chip_report.json](sol-lattice/sol_ai_lattice-2026-12-20/q9/code/chip_complete_2026-12-19/chip_report.json)
 - [sol-lattice/sol_ai_lattice-2026-12-20/q9/code/chip_complete_2026-12-19/pinout.csv](sol-lattice/sol_ai_lattice-2026-12-20/q9/code/chip_complete_2026-12-19/pinout.csv)

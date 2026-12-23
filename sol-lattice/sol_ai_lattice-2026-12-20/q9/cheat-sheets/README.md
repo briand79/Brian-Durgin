@@ -1,5 +1,7 @@
 # cheat-sheets
 
+[Start here](START_HERE.md) for the Python simulation-test launcher and limits.
+
 This directory index lists tracked files and subfolders. Consult the linked files and project documentation for their purpose and status.
 
 ## Contents
@@ -22,7 +24,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 10 tracked files and 0 tracked subfolders.
+This folder contains 12 tracked files and 0 tracked subfolders.
 
 ## Index
 
@@ -42,6 +44,8 @@ There are no tracked subfolders.
 - [QUANTUM_NINE_PRIME_MASTER_BUILD_FILM_A89UPDATE_POSTKIT_2026-12-13.md](QUANTUM_NINE_PRIME_MASTER_BUILD_FILM_A89UPDATE_POSTKIT_2026-12-13.md)
 - [QUANTUM_NINE_PRIME_MASTER_BUILD_FILM_POSTKIT_2026-12-13.md](QUANTUM_NINE_PRIME_MASTER_BUILD_FILM_POSTKIT_2026-12-13.md)
 - [README.md](README.md)
+- [RUN_ME.py](RUN_ME.py)
+- [START_HERE.md](START_HERE.md)
 
 ## Notes
 

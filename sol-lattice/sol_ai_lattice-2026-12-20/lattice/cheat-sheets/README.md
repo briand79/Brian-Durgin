@@ -1,5 +1,7 @@
 # Lattice cheat sheets and papers
 
+[Start here](START_HERE.md) for the setup and selected-check launcher.
+
 This folder collects Lattice design notes, cheat sheets, and historical paper
 packages. They describe proposed designs and simulations, not deployed systems,
 hardware certification, or independent audit. Older documents and recorded test
@@ -50,7 +52,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 31 tracked files and 1 tracked subfolders.
+This folder contains 33 tracked files and 1 tracked subfolders.
 
 ## Index
 
@@ -87,9 +89,11 @@ This folder contains 31 tracked files and 1 tracked subfolders.
 - [LATTICE_QUANTUM_IMPLEMENTATION_2026-12-10.md](LATTICE_QUANTUM_IMPLEMENTATION_2026-12-10.md)
 - [LATTICE_STORYBOARD_PITCH_CHECKED_NOTE_2026-12-11.md](LATTICE_STORYBOARD_PITCH_CHECKED_NOTE_2026-12-11.md)
 - [README.md](README.md)
+- [RUN_ME.py](RUN_ME.py)
 - [SOC2_SECURITY_OPS_CHEAT_SHEET_2026-12-19.md](SOC2_SECURITY_OPS_CHEAT_SHEET_2026-12-19.md)
 - [SOL_LATTICE_PLANE_ACT_LIFECYCLE_PAPER_2026-12-19.md](SOL_LATTICE_PLANE_ACT_LIFECYCLE_PAPER_2026-12-19.md)
 - [SOL_LATTICE_VLAN_CHEAT_SHEET_2026-12-19.md](SOL_LATTICE_VLAN_CHEAT_SHEET_2026-12-19.md)
+- [START_HERE.md](START_HERE.md)
 
 ## Notes
 
