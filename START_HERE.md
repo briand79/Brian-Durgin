@@ -5,6 +5,13 @@ The [shareable file index](SHAREABLE_FILES.md) lets you browse all tracked
 files by area. For Python 3.12 and optional dependencies, see the
 [repository setup guide](SETUP.md).
 
+## Try the Sol Lattice simulation on Windows
+
+Extract the complete ZIP, then double-click `RUN_SOL_LATTICE.cmd` in the
+extracted folder. Python 3.12 or newer must already be installed. The window
+stays open so you can read the result or any error. It runs the default
+simulation only and does not save a report or control hardware.
+
 ## Subsystems
 
 - **Sol Lattice:** [Start and tests](sol-lattice/sol_ai_lattice-2026-12-20/lattice/cheat-sheets/START_HERE.md) |

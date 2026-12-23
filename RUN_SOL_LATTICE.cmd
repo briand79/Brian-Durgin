@@ -1,0 +1,45 @@
+@echo off
+setlocal
+set "SCRIPT=%~dp0sol-lattice\sol_ai_lattice-2026-12-20\sol_lattice_demo.py"
+set "RESULT=1"
+
+echo Sol Lattice simulation only. No hardware is controlled.
+echo.
+if not exist "%SCRIPT%" (
+    echo Simulation file not found. Extract the complete ZIP before running this launcher.
+    goto finish
+)
+
+where py.exe >nul 2>&1
+if not errorlevel 1 goto use_py
+goto try_python
+
+:use_py
+py.exe -3 -c "import sys; sys.exit(0 if sys.version_info >= (3, 12) else 1)" >nul 2>&1
+if errorlevel 1 goto try_python
+py.exe -3 "%SCRIPT%"
+set "RESULT=%ERRORLEVEL%"
+goto finish
+
+:try_python
+where python.exe >nul 2>&1
+if not errorlevel 1 goto use_python
+echo Python was not found. Install Python 3.12 or newer, then try again.
+goto finish
+
+:use_python
+python.exe -c "import sys; sys.exit(0 if sys.version_info >= (3, 12) else 1)" >nul 2>&1
+if errorlevel 1 goto wrong_version
+python.exe "%SCRIPT%"
+set "RESULT=%ERRORLEVEL%"
+goto finish
+
+:wrong_version
+echo Python 3.12 or newer is required. Check the Python installation and try again.
+
+:finish
+echo.
+if not "%RESULT%"=="0" echo The simulation did not finish successfully. Read the message above.
+echo Press any key to close this window.
+pause >nul
+exit /b %RESULT%

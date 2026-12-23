@@ -54,6 +54,11 @@ jobs:
         if: runner.os == 'Windows'
         run: python -m unittest -v test_generate_cad.WindowsLauncherTests
 
+      - name: Run Windows simulation launcher checks
+        if: runner.os == 'Windows'
+        working-directory: .
+        run: python -m unittest -v test_cheat_sheet_launchers.WindowsDemoLauncherTests
+
   lattice-tests:
     runs-on: ubuntu-latest
     steps:

@@ -1,6 +1,8 @@
 # Brian-Durgin
 
 [Start here](START_HERE.md) for subsystem setup, shortcuts, and tests.
+On Windows, `RUN_SOL_LATTICE.cmd` runs the default simulation and keeps the
+result window open.
 
 The main Sol AI Lattice repository and subsystem documentation are under
 [`sol-lattice/sol_ai_lattice-2026-12-20/`](sol-lattice/sol_ai_lattice-2026-12-20/README.md).
@@ -405,7 +407,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 19 tracked files and 6 tracked subfolders.
+This folder contains 20 tracked files and 6 tracked subfolders.
 
 ## Index
 
@@ -426,6 +428,7 @@ This folder contains 19 tracked files and 6 tracked subfolders.
 - [RECOVERY_GUIDE.md](RECOVERY_GUIDE.md)
 - [requirements-tests.txt](requirements-tests.txt)
 - [RUN_EXAMPLES.md](RUN_EXAMPLES.md)
+- [RUN_SOL_LATTICE.cmd](RUN_SOL_LATTICE.cmd)
 - [SETUP.md](SETUP.md)
 - [setup_lattice.py](setup_lattice.py)
 - [SHAREABLE_FILES.md](SHAREABLE_FILES.md)

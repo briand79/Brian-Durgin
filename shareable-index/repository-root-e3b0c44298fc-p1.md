@@ -14,6 +14,7 @@ Links open files in the branch you are viewing.
 - [RECOVERY_GUIDE.md](../RECOVERY_GUIDE.md)
 - [requirements-tests.txt](../requirements-tests.txt)
 - [RUN_EXAMPLES.md](../RUN_EXAMPLES.md)
+- [RUN_SOL_LATTICE.cmd](../RUN_SOL_LATTICE.cmd)
 - [SETUP.md](../SETUP.md)
 - [setup_lattice.py](../setup_lattice.py)
 - [SHAREABLE_FILES.md](../SHAREABLE_FILES.md)
