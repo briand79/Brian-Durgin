@@ -9,6 +9,16 @@ permissions:
   contents: read
 
 jobs:
+  shareable-index:
+    name: Verify shareable file indexes
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python generate_shareable_file_index.py --check
+
   cad-tests:
     name: CAD tests (${{ matrix.os }})
     runs-on: ${{ matrix.os }}

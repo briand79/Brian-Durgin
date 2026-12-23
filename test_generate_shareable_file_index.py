@@ -112,6 +112,49 @@ class ShareableFileIndexTests(unittest.TestCase):
             generate(self.root)
         self.assertEqual(page.read_text(encoding="utf-8"), "Personal notes\n")
 
+    def test_check_detects_outdated_links_without_writing(self):
+        self.write("folder/file.txt")
+        self.stage()
+        generate(self.root)
+        self.stage()
+        self.assertEqual(generate(self.root, check=True), 3)
+        page = next(p for p in (self.root / "shareable-index").glob("*-p1.md")
+                    if "../folder/file.txt" in p.read_text(encoding="utf-8"))
+        damaged = page.read_text(encoding="utf-8").replace(
+            "../folder/file.txt", "../folder/missing.txt"
+        )
+        page.write_text(damaged, encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "outdated index page"):
+            generate(self.root, check=True)
+        self.assertEqual(page.read_text(encoding="utf-8"), damaged)
+
+    def test_check_detects_untracked_pages_and_missing_sources(self):
+        self.write("folder/file.txt")
+        self.stage()
+        generate(self.root)
+        with self.assertRaisesRegex(ValueError, "index page is not tracked"):
+            generate(self.root, check=True)
+        self.stage()
+        (self.root / "folder" / "file.txt").unlink()
+        with self.assertRaisesRegex(ValueError, "missing tracked file: folder/file.txt"):
+            generate(self.root, check=True)
+
+    def test_check_detects_added_files_and_missing_index_pages(self):
+        self.write("folder/first.txt")
+        self.stage()
+        generate(self.root)
+        self.stage()
+        self.write("folder/second.txt")
+        subprocess.run(["git", "-C", str(self.root), "add", "folder/second.txt"],
+                       check=True)
+        with self.assertRaisesRegex(ValueError, "outdated index page"):
+            generate(self.root, check=True)
+        generate(self.root)
+        page = next((self.root / "shareable-index").glob("folder-*-p1.md"))
+        page.unlink()
+        with self.assertRaisesRegex(ValueError, "missing index page"):
+            generate(self.root, check=True)
+
 
 if __name__ == "__main__":
     unittest.main()

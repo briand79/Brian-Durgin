@@ -16,6 +16,11 @@ to refresh folder navigation. If the index generator reports obsolete generated
 pages, review and remove those specific pages from Git and disk before rerunning
 both generators. It does not automatically delete files.
 
+To check the indexes without changing files, run
+`python .\generate_shareable_file_index.py --check`. The same check runs in
+GitHub Actions. Stage newly generated pages before checking so that Git can
+verify they will be included.
+
 <!-- directory-navigation:start -->
 ## Start here
 

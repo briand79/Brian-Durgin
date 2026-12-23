@@ -1,3 +1,4 @@
+import argparse
 import hashlib
 import html
 import pathlib
@@ -115,17 +116,19 @@ def _section_label(directory, category):
     return directory + "/" if directory else "Repository root"
 
 
-def generate(repo_root):
+def generate(repo_root, *, check=False):
     repo_root = pathlib.Path(repo_root).resolve()
     repository = _repository_slug(repo_root)
     raw_paths = subprocess.check_output(
         ["git", "-C", str(repo_root), "ls-files", "-z"]
     )
-    paths = {
+    tracked = {
         path.decode("utf-8")
         for path in raw_paths.split(b"\0")
-        if path and not path.decode("utf-8").startswith(INDEX_DIRECTORY.as_posix() + "/")
+        if path
     }
+    paths = {path for path in tracked
+             if not path.startswith(INDEX_DIRECTORY.as_posix() + "/")}
     paths.update((INDEX_PATH.as_posix(), GENERATOR_PATH.as_posix()))
     paths = sorted(paths, key=_sort_key)
     groups = _groups(paths)
@@ -159,8 +162,10 @@ def generate(repo_root):
                 "obsolete generated index pages need review and removal: "
                 + ", ".join(sorted(stale))
             )
-    output_dir.mkdir(parents=True, exist_ok=True)
+    if not check:
+        output_dir.mkdir(parents=True, exist_ok=True)
 
+    generated = {}
     lines = [
         "# Shareable GitHub file index",
         "",
@@ -220,17 +225,44 @@ def generate(repo_root):
                 for path in files
             )
             page.append("")
-            (output_dir / name).write_text("\n".join(page), encoding="utf-8", newline="\n")
+            generated[INDEX_DIRECTORY / name] = "\n".join(page)
         area.append("")
-        (output_dir / area_name).write_text("\n".join(area), encoding="utf-8", newline="\n")
+        generated[INDEX_DIRECTORY / area_name] = "\n".join(area)
 
     lines.append("")
-    (repo_root / INDEX_PATH).write_text("\n".join(lines), encoding="utf-8", newline="\n")
+    generated[INDEX_PATH] = "\n".join(lines)
+    if check:
+        problems = []
+        for path in paths:
+            if not (repo_root / path).is_file():
+                problems.append(f"missing tracked file: {path}")
+        for path, content in generated.items():
+            if path.as_posix() not in tracked:
+                problems.append(f"index page is not tracked: {path.as_posix()}")
+            destination = repo_root / path
+            if not destination.is_file():
+                problems.append(f"missing index page: {path.as_posix()}")
+            elif destination.read_text(encoding="utf-8") != content:
+                problems.append(f"outdated index page: {path.as_posix()}")
+        if problems:
+            raise ValueError("shareable index check failed:\n" + "\n".join(problems))
+    else:
+        for path, content in generated.items():
+            (repo_root / path).write_text(content, encoding="utf-8", newline="\n")
     return len(paths)
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Generate or verify shareable file indexes.")
+    parser.add_argument("--check", action="store_true",
+                        help="verify tracked index pages without changing files")
+    args = parser.parse_args()
     repository_root = pathlib.Path(
         _git(pathlib.Path(__file__).resolve().parent, "rev-parse", "--show-toplevel")
     )
-    print("Indexed " + format(generate(repository_root), ",") + " files.")
+    try:
+        count = generate(repository_root, check=args.check)
+    except (OSError, ValueError, subprocess.CalledProcessError) as error:
+        parser.exit(1, f"{error}\n")
+    action = "Verified" if args.check else "Indexed"
+    print(action + " " + format(count, ",") + " files.")
