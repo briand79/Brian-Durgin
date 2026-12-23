@@ -1,0 +1,348 @@
+{
+  "type": "sol_lattice_demo",
+  "simulation_only": true,
+  "notice": "Simulated inputs only; no hardware control. IDLE is not operator approval.",
+  "scenario": {
+    "sector": "electric",
+    "value": 2.0,
+    "neutral_value": 1.0
+  },
+  "timeline": [
+    {
+      "label": "simulated input",
+      "input": {
+        "electric": 2.0,
+        "water": 1.0,
+        "sewer": 1.0,
+        "trash": 1.0,
+        "gas": 1.0,
+        "hospitals": 1.0,
+        "police": 1.0,
+        "fire": 1.0,
+        "military": 1.0,
+        "transport_comms": 1.0,
+        "housing": 1.0,
+        "plants": 1.0,
+        "organics": 1.0,
+        "rocks": 1.0,
+        "atmosphere": 1.0
+      },
+      "record": {
+        "instance_id": "6b10ddd0b3b8447bb0e6556bfa5bdabf",
+        "tick_number": 1,
+        "state": "HOLD",
+        "alert_latch": 1,
+        "calm_ticks": 0,
+        "peak": 2.0,
+        "composite": 1.0534579439252336,
+        "spike": 1,
+        "data_quality_flag": 0,
+        "cascades": {
+          "electric_to_water": 0.04,
+          "electric_to_hospitals": 0.04,
+          "rocks_to_organics": 0.0,
+          "organics_to_plants": 0.0,
+          "plants_to_atmosphere": 0.0,
+          "gas_to_housing": 0.0
+        },
+        "q9_grid": [
+          [
+            4,
+            2,
+            2,
+            1
+          ],
+          [
+            2,
+            2,
+            2,
+            3
+          ],
+          [
+            3,
+            5,
+            5,
+            5
+          ]
+        ],
+        "q9_codeword": 1,
+        "all_stop_request": 0,
+        "seal": "af52106644c716b28218bd20ecd6b51d99dd9d5d30524400cd50370a6d87ad6b"
+      },
+      "status": {
+        "advisory_only": true,
+        "state": "HOLD",
+        "summary": "HOLD: 3 consecutive calm tick(s) still needed.",
+        "last_hold_triggers": [
+          "Peak exceeded the trip limit.",
+          "A rapid increase was detected in electric."
+        ],
+        "last_frame_data_quality_fault": false,
+        "release": {
+          "calm_ticks": 0,
+          "required_calm_ticks": 3,
+          "remaining_calm_ticks": 3,
+          "reset_limit": 1.15,
+          "conditions": [
+            "Peak and composite must both be at or below the reset limit.",
+            "No rapid increase may be detected.",
+            "The frame must have no data-quality fault."
+          ],
+          "last_frame_blockers": [
+            "Peak is above the reset limit.",
+            "A rapid increase was detected in electric."
+          ]
+        }
+      }
+    },
+    {
+      "label": "neutral input 1",
+      "input": {
+        "electric": 1.0,
+        "water": 1.0,
+        "sewer": 1.0,
+        "trash": 1.0,
+        "gas": 1.0,
+        "hospitals": 1.0,
+        "police": 1.0,
+        "fire": 1.0,
+        "military": 1.0,
+        "transport_comms": 1.0,
+        "housing": 1.0,
+        "plants": 1.0,
+        "organics": 1.0,
+        "rocks": 1.0,
+        "atmosphere": 1.0
+      },
+      "record": {
+        "instance_id": "6b10ddd0b3b8447bb0e6556bfa5bdabf",
+        "tick_number": 2,
+        "state": "HOLD",
+        "alert_latch": 1,
+        "calm_ticks": 1,
+        "peak": 1.0,
+        "composite": 0.9999999999999999,
+        "spike": 0,
+        "data_quality_flag": 0,
+        "cascades": {
+          "electric_to_water": 0.0,
+          "electric_to_hospitals": 0.0,
+          "rocks_to_organics": 0.0,
+          "organics_to_plants": 0.0,
+          "plants_to_atmosphere": 0.0,
+          "gas_to_housing": 0.0
+        },
+        "q9_grid": [
+          [
+            2,
+            2,
+            2,
+            3
+          ],
+          [
+            2,
+            2,
+            2,
+            3
+          ],
+          [
+            5,
+            5,
+            5,
+            3
+          ]
+        ],
+        "q9_codeword": 1,
+        "all_stop_request": 0,
+        "seal": "9c0e6e8f86af53e6310d13771b249394ce2ca85bc7a5d3aeb07a31a17df0801e"
+      },
+      "status": {
+        "advisory_only": true,
+        "state": "HOLD",
+        "summary": "HOLD: 2 consecutive calm tick(s) still needed.",
+        "last_hold_triggers": [
+          "Peak exceeded the trip limit.",
+          "A rapid increase was detected in electric."
+        ],
+        "last_frame_data_quality_fault": false,
+        "release": {
+          "calm_ticks": 1,
+          "required_calm_ticks": 3,
+          "remaining_calm_ticks": 2,
+          "reset_limit": 1.15,
+          "conditions": [
+            "Peak and composite must both be at or below the reset limit.",
+            "No rapid increase may be detected.",
+            "The frame must have no data-quality fault."
+          ],
+          "last_frame_blockers": []
+        }
+      }
+    },
+    {
+      "label": "neutral input 2",
+      "input": {
+        "electric": 1.0,
+        "water": 1.0,
+        "sewer": 1.0,
+        "trash": 1.0,
+        "gas": 1.0,
+        "hospitals": 1.0,
+        "police": 1.0,
+        "fire": 1.0,
+        "military": 1.0,
+        "transport_comms": 1.0,
+        "housing": 1.0,
+        "plants": 1.0,
+        "organics": 1.0,
+        "rocks": 1.0,
+        "atmosphere": 1.0
+      },
+      "record": {
+        "instance_id": "6b10ddd0b3b8447bb0e6556bfa5bdabf",
+        "tick_number": 3,
+        "state": "HOLD",
+        "alert_latch": 1,
+        "calm_ticks": 2,
+        "peak": 1.0,
+        "composite": 0.9999999999999999,
+        "spike": 0,
+        "data_quality_flag": 0,
+        "cascades": {
+          "electric_to_water": 0.0,
+          "electric_to_hospitals": 0.0,
+          "rocks_to_organics": 0.0,
+          "organics_to_plants": 0.0,
+          "plants_to_atmosphere": 0.0,
+          "gas_to_housing": 0.0
+        },
+        "q9_grid": [
+          [
+            2,
+            2,
+            2,
+            3
+          ],
+          [
+            2,
+            2,
+            2,
+            3
+          ],
+          [
+            5,
+            5,
+            5,
+            3
+          ]
+        ],
+        "q9_codeword": 1,
+        "all_stop_request": 0,
+        "seal": "2d438d41ce81c148b92b39214f35cf6d5ee0659e1672e687913fb16a946041fd"
+      },
+      "status": {
+        "advisory_only": true,
+        "state": "HOLD",
+        "summary": "HOLD: 1 consecutive calm tick(s) still needed.",
+        "last_hold_triggers": [
+          "Peak exceeded the trip limit.",
+          "A rapid increase was detected in electric."
+        ],
+        "last_frame_data_quality_fault": false,
+        "release": {
+          "calm_ticks": 2,
+          "required_calm_ticks": 3,
+          "remaining_calm_ticks": 1,
+          "reset_limit": 1.15,
+          "conditions": [
+            "Peak and composite must both be at or below the reset limit.",
+            "No rapid increase may be detected.",
+            "The frame must have no data-quality fault."
+          ],
+          "last_frame_blockers": []
+        }
+      }
+    },
+    {
+      "label": "neutral input 3",
+      "input": {
+        "electric": 1.0,
+        "water": 1.0,
+        "sewer": 1.0,
+        "trash": 1.0,
+        "gas": 1.0,
+        "hospitals": 1.0,
+        "police": 1.0,
+        "fire": 1.0,
+        "military": 1.0,
+        "transport_comms": 1.0,
+        "housing": 1.0,
+        "plants": 1.0,
+        "organics": 1.0,
+        "rocks": 1.0,
+        "atmosphere": 1.0
+      },
+      "record": {
+        "instance_id": "6b10ddd0b3b8447bb0e6556bfa5bdabf",
+        "tick_number": 4,
+        "state": "IDLE",
+        "alert_latch": 0,
+        "calm_ticks": 0,
+        "peak": 1.0,
+        "composite": 0.9999999999999999,
+        "spike": 0,
+        "data_quality_flag": 0,
+        "cascades": {
+          "electric_to_water": 0.0,
+          "electric_to_hospitals": 0.0,
+          "rocks_to_organics": 0.0,
+          "organics_to_plants": 0.0,
+          "plants_to_atmosphere": 0.0,
+          "gas_to_housing": 0.0
+        },
+        "q9_grid": [
+          [
+            2,
+            2,
+            2,
+            3
+          ],
+          [
+            2,
+            2,
+            2,
+            3
+          ],
+          [
+            5,
+            5,
+            5,
+            3
+          ]
+        ],
+        "q9_codeword": 1,
+        "all_stop_request": 0,
+        "seal": "b3d786d7c9f708b8dfc2978dc283fd217e23a20aaf74f45854932a1a65306ae4"
+      },
+      "status": {
+        "advisory_only": true,
+        "state": "IDLE",
+        "summary": "IDLE: no lattice hold is active.",
+        "last_hold_triggers": [],
+        "last_frame_data_quality_fault": false,
+        "release": {
+          "calm_ticks": 0,
+          "required_calm_ticks": 3,
+          "remaining_calm_ticks": 0,
+          "reset_limit": 1.15,
+          "conditions": [
+            "Peak and composite must both be at or below the reset limit.",
+            "No rapid increase may be detected.",
+            "The frame must have no data-quality fault."
+          ],
+          "last_frame_blockers": []
+        }
+      }
+    }
+  ]
+}

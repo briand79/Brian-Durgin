@@ -62,8 +62,8 @@
   },
   {
    "path": "README.md",
-   "bytes": 1545,
-   "sha256": "96498595f1023983589759c888d83b2d070c999b5c4d1e0518d32b61d12b20e5"
+   "bytes": 3174,
+   "sha256": "5996ff9c1a5c88dcced748deb8638da6f1abf2f4ab8b204c47c014727bdd023b"
   },
   {
    "path": "firmware/stm32h753/gateway_board.c",

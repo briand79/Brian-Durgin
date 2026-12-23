@@ -14,6 +14,7 @@ The repository describes paper and simulation work as such; it does not claim
 that hardware has been flashed, fabricated, or deployed.
 
 For runnable suites and their limits, see the [simulation test guide](SIMULATION_TESTS_README.md).
+For a Python environment and optional dependencies, see the [setup guide](SETUP.md).
 
 ## Run simulations
 
@@ -394,7 +395,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 8 tracked files and 4 tracked subfolders.
+This folder contains 13 tracked files and 4 tracked subfolders.
 
 ## Index
 
@@ -409,10 +410,15 @@ This folder contains 8 tracked files and 4 tracked subfolders.
 - [generate_directory_navigation.py](generate_directory_navigation.py)
 - [generate_shareable_file_index.py](generate_shareable_file_index.py)
 - [README.md](README.md)
+- [requirements-tests.txt](requirements-tests.txt)
+- [SETUP.md](SETUP.md)
+- [setup_lattice.py](setup_lattice.py)
 - [SHAREABLE_FILES.md](SHAREABLE_FILES.md)
+- [simulation-report.json](simulation-report.json)
 - [SIMULATION_TESTS_README.md](SIMULATION_TESTS_README.md)
 - [test_generate_directory_navigation.py](test_generate_directory_navigation.py)
 - [test_generate_shareable_file_index.py](test_generate_shareable_file_index.py)
+- [test_setup_lattice.py](test_setup_lattice.py)
 
 ## Notes
 

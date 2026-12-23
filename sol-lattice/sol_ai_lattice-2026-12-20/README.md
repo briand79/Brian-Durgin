@@ -41,6 +41,9 @@ gate. It does not control utilities or SCADA and never requests all-stop.
 
 ## Simulation status
 
+See the [setup guide](../../SETUP.md) to create a Python environment and
+install optional dependencies for tests, CAD, or the Bitcoin prototype.
+
 To see a sample stress event and recovery using simulated inputs, run from
 the repository root:
 

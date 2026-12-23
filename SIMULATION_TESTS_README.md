@@ -8,6 +8,9 @@ independent audit, or a working warp drive.
 
 ## Run core simulations
 
+For an isolated environment and optional dependencies, see the
+[setup guide](SETUP.md).
+
 From the repository root with Python 3.12:
 
 ```powershell

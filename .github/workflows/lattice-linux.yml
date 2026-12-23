@@ -59,7 +59,10 @@ jobs:
           sudo apt-get install --yes build-essential libssl-dev iverilog verilator yosys nextpnr-ecp5
 
       - name: Install Python test dependencies
-        run: python -m pip install pytest numpy
+        run: python -m pip install -r requirements-tests.txt
+
+      - name: Verify setup and directory navigation
+        run: python -m unittest -v test_setup_lattice test_generate_directory_navigation test_generate_shareable_file_index
 
       - name: Run Sol AI Lattice advisory checks
         run: python sol-lattice/sol_ai_lattice-2026-12-20/test_sol_ai_lattice.py

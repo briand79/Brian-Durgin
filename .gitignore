@@ -1,5 +1,6 @@
 .env
 .env.*
+.venv/
 *.pem
 *.key
 id_rsa

@@ -6,7 +6,7 @@ These relative links open files in the branch you are viewing.
 Regenerate the index after adding files with
 `python generate_shareable_file_index.py`.
 
-Files indexed: 1,647.
+Files indexed: 1,652.
 
 ## .github
 
@@ -35,10 +35,15 @@ Files indexed: 1,647.
 - [generate_directory_navigation.py](generate_directory_navigation.py)
 - [generate_shareable_file_index.py](generate_shareable_file_index.py)
 - [README.md](README.md)
+- [requirements-tests.txt](requirements-tests.txt)
+- [SETUP.md](SETUP.md)
+- [setup_lattice.py](setup_lattice.py)
 - [SHAREABLE_FILES.md](SHAREABLE_FILES.md)
+- [simulation-report.json](simulation-report.json)
 - [SIMULATION_TESTS_README.md](SIMULATION_TESTS_README.md)
 - [test_generate_directory_navigation.py](test_generate_directory_navigation.py)
 - [test_generate_shareable_file_index.py](test_generate_shareable_file_index.py)
+- [test_setup_lattice.py](test_setup_lattice.py)
 
 ## sol-lattice
 
