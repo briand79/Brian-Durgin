@@ -37,6 +37,9 @@ See the simulation test guide for more tests, dependencies, and limitations.
 Each tracked folder has a README with a start guide, overview, index, manifest,
 and notes. After adding or removing tracked files, stage their paths and run
 `python generate_directory_navigation.py` to refresh the navigation.
+The [shareable file index](SHAREABLE_FILES.md) groups file links into smaller
+areas; its [maintenance guide](shareable-index/README.md) explains how to
+refresh those pages.
 The [download package builder](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-download-parts/README.md)
 separately regenerates its downloads README.
 
@@ -399,7 +402,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 16 tracked files and 5 tracked subfolders.
+This folder contains 16 tracked files and 6 tracked subfolders.
 
 ## Index
 
@@ -407,6 +410,7 @@ This folder contains 16 tracked files and 5 tracked subfolders.
 - [bitcoin/](bitcoin/README.md)
 - [lattice/](lattice/README.md)
 - [published-updates/](published-updates/README.md)
+- [shareable-index/](shareable-index/README.md)
 - [sol-lattice/](sol-lattice/README.md)
 
 ## Manifest

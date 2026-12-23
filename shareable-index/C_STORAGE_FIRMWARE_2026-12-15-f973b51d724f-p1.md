@@ -1,0 +1,40 @@
+<!-- generated-shareable-index -->
+# code/REMAINING_CODING_ALL_2026-12-15/C_STORAGE_FIRMWARE_2026-12-15/
+
+[All areas](../SHAREABLE_FILES.md) | [Sol Lattice: lattice](lattice-f82463714524-areas.md)
+
+Names are relative to `sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/REMAINING_CODING_ALL_2026-12-15/C_STORAGE_FIRMWARE_2026-12-15`.
+Links open files in the branch you are viewing.
+
+- [C_STORAGE_FIRMWARE/ADDENDUM_C_STORAGE_FIRMWARE_2026-12-15.md](../sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/REMAINING_CODING_ALL_2026-12-15/C_STORAGE_FIRMWARE_2026-12-15/C_STORAGE_FIRMWARE/ADDENDUM_C_STORAGE_FIRMWARE_2026-12-15.md)
+- [C_STORAGE_FIRMWARE/config/README.md](../sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/REMAINING_CODING_ALL_2026-12-15/C_STORAGE_FIRMWARE_2026-12-15/C_STORAGE_FIRMWARE/config/README.md)
+- [C_STORAGE_FIRMWARE/config/storage.toml.example](../sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/REMAINING_CODING_ALL_2026-12-15/C_STORAGE_FIRMWARE_2026-12-15/C_STORAGE_FIRMWARE/config/storage.toml.example)
+- [C_STORAGE_FIRMWARE/firmware/README.md](../sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/REMAINING_CODING_ALL_2026-12-15/C_STORAGE_FIRMWARE_2026-12-15/C_STORAGE_FIRMWARE/firmware/README.md)
+- [C_STORAGE_FIRMWARE/firmware/stm32/bootloader/bootloader.c](../sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/REMAINING_CODING_ALL_2026-12-15/C_STORAGE_FIRMWARE_2026-12-15/C_STORAGE_FIRMWARE/firmware/stm32/bootloader/bootloader.c)
+- [C_STORAGE_FIRMWARE/firmware/stm32/bootloader/bootloader.h](../sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/REMAINING_CODING_ALL_2026-12-15/C_STORAGE_FIRMWARE_2026-12-15/C_STORAGE_FIRMWARE/firmware/stm32/bootloader/bootloader.h)
+- [C_STORAGE_FIRMWARE/firmware/stm32/bootloader/README.md](../sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/REMAINING_CODING_ALL_2026-12-15/C_STORAGE_FIRMWARE_2026-12-15/C_STORAGE_FIRMWARE/firmware/stm32/bootloader/README.md)
+- [C_STORAGE_FIRMWARE/firmware/stm32/include/bsp.h](../sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/REMAINING_CODING_ALL_2026-12-15/C_STORAGE_FIRMWARE_2026-12-15/C_STORAGE_FIRMWARE/firmware/stm32/include/bsp.h)
+- [C_STORAGE_FIRMWARE/firmware/stm32/include/README.md](../sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/REMAINING_CODING_ALL_2026-12-15/C_STORAGE_FIRMWARE_2026-12-15/C_STORAGE_FIRMWARE/firmware/stm32/include/README.md)
+- [C_STORAGE_FIRMWARE/firmware/stm32/linker/README.md](../sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/REMAINING_CODING_ALL_2026-12-15/C_STORAGE_FIRMWARE_2026-12-15/C_STORAGE_FIRMWARE/firmware/stm32/linker/README.md)
+- [C_STORAGE_FIRMWARE/firmware/stm32/linker/stm32h753zi.ld](../sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/REMAINING_CODING_ALL_2026-12-15/C_STORAGE_FIRMWARE_2026-12-15/C_STORAGE_FIRMWARE/firmware/stm32/linker/stm32h753zi.ld)
+- [C_STORAGE_FIRMWARE/firmware/stm32/Makefile](../sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/REMAINING_CODING_ALL_2026-12-15/C_STORAGE_FIRMWARE_2026-12-15/C_STORAGE_FIRMWARE/firmware/stm32/Makefile)
+- [C_STORAGE_FIRMWARE/firmware/stm32/README.md](../sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/REMAINING_CODING_ALL_2026-12-15/C_STORAGE_FIRMWARE_2026-12-15/C_STORAGE_FIRMWARE/firmware/stm32/README.md)
+- [C_STORAGE_FIRMWARE/firmware/stm32/src/bsp.c](../sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/REMAINING_CODING_ALL_2026-12-15/C_STORAGE_FIRMWARE_2026-12-15/C_STORAGE_FIRMWARE/firmware/stm32/src/bsp.c)
+- [C_STORAGE_FIRMWARE/firmware/stm32/src/README.md](../sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/REMAINING_CODING_ALL_2026-12-15/C_STORAGE_FIRMWARE_2026-12-15/C_STORAGE_FIRMWARE/firmware/stm32/src/README.md)
+- [C_STORAGE_FIRMWARE/firmware/stm32/src/startup_stm32h753.c](../sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/REMAINING_CODING_ALL_2026-12-15/C_STORAGE_FIRMWARE_2026-12-15/C_STORAGE_FIRMWARE/firmware/stm32/src/startup_stm32h753.c)
+- [C_STORAGE_FIRMWARE/README.md](../sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/REMAINING_CODING_ALL_2026-12-15/C_STORAGE_FIRMWARE_2026-12-15/C_STORAGE_FIRMWARE/README.md)
+- [C_STORAGE_FIRMWARE/scripts/_guard.sh](../sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/REMAINING_CODING_ALL_2026-12-15/C_STORAGE_FIRMWARE_2026-12-15/C_STORAGE_FIRMWARE/scripts/_guard.sh)
+- [C_STORAGE_FIRMWARE/scripts/ab_update.sh](../sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/REMAINING_CODING_ALL_2026-12-15/C_STORAGE_FIRMWARE_2026-12-15/C_STORAGE_FIRMWARE/scripts/ab_update.sh)
+- [C_STORAGE_FIRMWARE/scripts/backup_restore_drill.sh](../sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/REMAINING_CODING_ALL_2026-12-15/C_STORAGE_FIRMWARE_2026-12-15/C_STORAGE_FIRMWARE/scripts/backup_restore_drill.sh)
+- [C_STORAGE_FIRMWARE/scripts/luks_setup.sh](../sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/REMAINING_CODING_ALL_2026-12-15/C_STORAGE_FIRMWARE_2026-12-15/C_STORAGE_FIRMWARE/scripts/luks_setup.sh)
+- [C_STORAGE_FIRMWARE/scripts/README.md](../sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/REMAINING_CODING_ALL_2026-12-15/C_STORAGE_FIRMWARE_2026-12-15/C_STORAGE_FIRMWARE/scripts/README.md)
+- [C_STORAGE_FIRMWARE/scripts/readonly_system.sh](../sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/REMAINING_CODING_ALL_2026-12-15/C_STORAGE_FIRMWARE_2026-12-15/C_STORAGE_FIRMWARE/scripts/readonly_system.sh)
+- [C_STORAGE_FIRMWARE/scripts/secure_erase_allstop.sh](../sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/REMAINING_CODING_ALL_2026-12-15/C_STORAGE_FIRMWARE_2026-12-15/C_STORAGE_FIRMWARE/scripts/secure_erase_allstop.sh)
+- [C_STORAGE_FIRMWARE/scripts/smart_health.sh](../sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/REMAINING_CODING_ALL_2026-12-15/C_STORAGE_FIRMWARE_2026-12-15/C_STORAGE_FIRMWARE/scripts/smart_health.sh)
+- [C_STORAGE_FIRMWARE/storage/README.md](../sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/REMAINING_CODING_ALL_2026-12-15/C_STORAGE_FIRMWARE_2026-12-15/C_STORAGE_FIRMWARE/storage/README.md)
+- [C_STORAGE_FIRMWARE/storage/sol_storage.py](../sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/REMAINING_CODING_ALL_2026-12-15/C_STORAGE_FIRMWARE_2026-12-15/C_STORAGE_FIRMWARE/storage/sol_storage.py)
+- [C_STORAGE_FIRMWARE/tests/README.md](../sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/REMAINING_CODING_ALL_2026-12-15/C_STORAGE_FIRMWARE_2026-12-15/C_STORAGE_FIRMWARE/tests/README.md)
+- [C_STORAGE_FIRMWARE/tests/run_firmware_host.sh](../sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/REMAINING_CODING_ALL_2026-12-15/C_STORAGE_FIRMWARE_2026-12-15/C_STORAGE_FIRMWARE/tests/run_firmware_host.sh)
+- [C_STORAGE_FIRMWARE/tests/test_firmware_host.c](../sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/REMAINING_CODING_ALL_2026-12-15/C_STORAGE_FIRMWARE_2026-12-15/C_STORAGE_FIRMWARE/tests/test_firmware_host.c)
+- [C_STORAGE_FIRMWARE/tests/test_storage.py](../sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/REMAINING_CODING_ALL_2026-12-15/C_STORAGE_FIRMWARE_2026-12-15/C_STORAGE_FIRMWARE/tests/test_storage.py)
+- [README.md](../sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/REMAINING_CODING_ALL_2026-12-15/C_STORAGE_FIRMWARE_2026-12-15/README.md)

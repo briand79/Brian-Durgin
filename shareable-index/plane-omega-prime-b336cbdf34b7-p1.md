@@ -1,0 +1,40 @@
+<!-- generated-shareable-index -->
+# Files in this area
+
+[All areas](../SHAREABLE_FILES.md) | [Sol Lattice: plane-omega-prime](plane-omega-prime-b336cbdf34b7-areas.md)
+
+Names are relative to `sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime`.
+Links open files in the branch you are viewing.
+
+- [cheat-sheets/PLANE_OMEGA_PRIME_AI_SYSTEM_PAPER_2026-12-19.md](../sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/cheat-sheets/PLANE_OMEGA_PRIME_AI_SYSTEM_PAPER_2026-12-19.md)
+- [cheat-sheets/PLANE_OMEGA_PRIME_README_2026-12-19.md](../sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/cheat-sheets/PLANE_OMEGA_PRIME_README_2026-12-19.md)
+- [cheat-sheets/README.md](../sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/cheat-sheets/README.md)
+- [cheat-sheets/RUN_ME.py](../sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/cheat-sheets/RUN_ME.py)
+- [cheat-sheets/START_HERE.md](../sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/cheat-sheets/START_HERE.md)
+- [cheat-sheets/WHOLE_SYSTEM_OVERVIEW_AND_COPY_LIST_2026-12-19.md](../sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/cheat-sheets/WHOLE_SYSTEM_OVERVIEW_AND_COPY_LIST_2026-12-19.md)
+- [cheat-sheets/WHOLE_SYSTEM_VIDEO_SCRIPT_2026-12-19.txt](../sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/cheat-sheets/WHOLE_SYSTEM_VIDEO_SCRIPT_2026-12-19.txt)
+- [code/master_addendum_lattice_omega_q9_ai_2026-12-19/ADDENDUM_BLOCK_2026-12-19.md](../sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/code/master_addendum_lattice_omega_q9_ai_2026-12-19/ADDENDUM_BLOCK_2026-12-19.md)
+- [code/master_addendum_lattice_omega_q9_ai_2026-12-19/make_cheat_sheet.py](../sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/code/master_addendum_lattice_omega_q9_ai_2026-12-19/make_cheat_sheet.py)
+- [code/master_addendum_lattice_omega_q9_ai_2026-12-19/MASTER_ADDENDUM_LATTICE_OMEGA_Q9_AI_2026-12-19.md](../sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/code/master_addendum_lattice_omega_q9_ai_2026-12-19/MASTER_ADDENDUM_LATTICE_OMEGA_Q9_AI_2026-12-19.md)
+- [code/master_addendum_lattice_omega_q9_ai_2026-12-19/MASTER_NOTE_2026-12-19.md](../sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/code/master_addendum_lattice_omega_q9_ai_2026-12-19/MASTER_NOTE_2026-12-19.md)
+- [code/master_addendum_lattice_omega_q9_ai_2026-12-19/README.md](../sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/code/master_addendum_lattice_omega_q9_ai_2026-12-19/README.md)
+- [code/master_addendum_lattice_omega_q9_ai_2026-12-19/test_master_addendum.py](../sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/code/master_addendum_lattice_omega_q9_ai_2026-12-19/test_master_addendum.py)
+- [code/omega_q9_phase_advisory_2026-12-19/make_cheat_sheet.py](../sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/code/omega_q9_phase_advisory_2026-12-19/make_cheat_sheet.py)
+- [code/omega_q9_phase_advisory_2026-12-19/MASTER_NOTE_OMEGA_Q9_PHASE_ADVISORY_2026-12-19.md](../sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/code/omega_q9_phase_advisory_2026-12-19/MASTER_NOTE_OMEGA_Q9_PHASE_ADVISORY_2026-12-19.md)
+- [code/omega_q9_phase_advisory_2026-12-19/omega_q9_phase_advisory.py](../sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/code/omega_q9_phase_advisory_2026-12-19/omega_q9_phase_advisory.py)
+- [code/omega_q9_phase_advisory_2026-12-19/OMEGA_Q9_PHASE_ADVISORY_2026-12-19.md](../sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/code/omega_q9_phase_advisory_2026-12-19/OMEGA_Q9_PHASE_ADVISORY_2026-12-19.md)
+- [code/omega_q9_phase_advisory_2026-12-19/README.md](../sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/code/omega_q9_phase_advisory_2026-12-19/README.md)
+- [code/omega_q9_phase_advisory_2026-12-19/test_omega_q9_phase_advisory.py](../sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/code/omega_q9_phase_advisory_2026-12-19/test_omega_q9_phase_advisory.py)
+- [code/plane_omega_prime.py](../sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/code/plane_omega_prime.py)
+- [code/README.md](../sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/code/README.md)
+- [code/run_plane_omega_prime.py](../sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/code/run_plane_omega_prime.py)
+- [code/test_plane_omega_prime.py](../sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/code/test_plane_omega_prime.py)
+- [code/verified-fixes-2026-12-19/advanced-fixes/README.md](../sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/code/verified-fixes-2026-12-19/advanced-fixes/README.md)
+- [code/verified-fixes-2026-12-19/advanced-fixes/sol_bottom_layers.c](../sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/code/verified-fixes-2026-12-19/advanced-fixes/sol_bottom_layers.c)
+- [code/verified-fixes-2026-12-19/advanced-fixes/sol_os_net_zero_barrier.c](../sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/code/verified-fixes-2026-12-19/advanced-fixes/sol_os_net_zero_barrier.c)
+- [code/verified-fixes-2026-12-19/advanced-fixes/sol_os_net_zero_barrier.h](../sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/code/verified-fixes-2026-12-19/advanced-fixes/sol_os_net_zero_barrier.h)
+- [code/verified-fixes-2026-12-19/advanced-fixes/sol_plane_base_omega.c](../sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/code/verified-fixes-2026-12-19/advanced-fixes/sol_plane_base_omega.c)
+- [code/verified-fixes-2026-12-19/negative-test/README.md](../sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/code/verified-fixes-2026-12-19/negative-test/README.md)
+- [code/verified-fixes-2026-12-19/negative-test/sol_plane_base_omega.c](../sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/code/verified-fixes-2026-12-19/negative-test/sol_plane_base_omega.c)
+- [code/verified-fixes-2026-12-19/README.md](../sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/code/verified-fixes-2026-12-19/README.md)
+- [README.md](../sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/README.md)
