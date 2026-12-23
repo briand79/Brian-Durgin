@@ -46,6 +46,9 @@ server=1
 signet=1
 ```
 
+See the [Signet configuration example](bitcoin-signet.conf.example). It is
+for review and is not loaded automatically by the Python prototype.
+
 The client checks the active chain before wallet actions and refuses mainnet or
 regtest. Use `expected_chain="test"` for Testnet3 (RPC port 18332) or
 `expected_chain="testnet4"` for Testnet4 (RPC port 48332). Wallet private keys
@@ -92,6 +95,8 @@ transaction in the wallet history by its `sol-ai-manifest:<id>` comment, then us
 adapter verifies that the wallet transaction comment, recipient, and amount match
 the manifest before reconciling. The manifest contains addresses and amounts, so
 keep its local database access-controlled and backed up appropriately.
+For uncertain sends and confirmation updates, follow the
+[transaction recovery guide](TRANSACTION_RECOVERY.md).
 
 The adapter does not implement consensus, run a node, or enable mainnet
 transactions. `decide` accepts only a `VerifiedEnvelope` returned by
@@ -119,7 +124,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 2 tracked files and 1 tracked subfolders.
+This folder contains 4 tracked files and 1 tracked subfolders.
 
 ## Index
 
@@ -128,8 +133,10 @@ This folder contains 2 tracked files and 1 tracked subfolders.
 
 ## Manifest
 
+- [bitcoin-signet.conf.example](bitcoin-signet.conf.example)
 - [README.md](README.md)
 - [requirements.txt](requirements.txt)
+- [TRANSACTION_RECOVERY.md](TRANSACTION_RECOVERY.md)
 
 ## Notes
 

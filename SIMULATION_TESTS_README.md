@@ -10,6 +10,8 @@ independent audit, or a working warp drive.
 
 For an isolated environment and optional dependencies, see the
 [setup guide](SETUP.md).
+See [run examples](RUN_EXAMPLES.md) and [recovery guidance](RECOVERY_GUIDE.md)
+for the main component workflows.
 
 From the repository root with Python 3.12:
 

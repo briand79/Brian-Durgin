@@ -51,6 +51,8 @@ for details.
 ## Tests and other tools
 
 See [simulation tests](SIMULATION_TESTS_README.md) for individual commands.
+The [run examples](RUN_EXAMPLES.md) and [recovery guide](RECOVERY_GUIDE.md)
+cover the main component workflows and interrupted outputs.
 The aggregate C and RTL tests also need system tools such as a POSIX shell,
 C compiler, `make`, Icarus Verilog, Verilator, Yosys, and nextpnr-ecp5.
 The setup command does not install these system tools or run hardware.

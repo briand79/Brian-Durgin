@@ -1,0 +1,10 @@
+# Example for a separate, local Bitcoin Core Signet node.
+# Copy into a dedicated test data directory as bitcoin.conf after review.
+# This file is not loaded by the Python prototype or its test launcher.
+signet=1
+server=1
+
+# Bitcoin Core's default Signet RPC endpoint is 127.0.0.1:38332.
+# Cookie authentication is provided by Bitcoin Core in the Signet data
+# directory. Do not put credentials, wallet data, or keys in this file.
+# Do not expose RPC to remote hosts.

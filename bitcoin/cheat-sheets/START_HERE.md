@@ -64,6 +64,8 @@ mainnet wallet with this prototype.
 - [Bitcoin subsystem guide](../../sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/README.md):
   test-network configuration, transaction safeguards, and limitations.
 - [Code and test index](../../sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/code/README.md).
+- [Signet configuration example](../../sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/bitcoin-signet.conf.example)
+  and [transaction recovery guide](../../sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/TRANSACTION_RECOVERY.md).
 - [Project research brief](BITCOIN_PROJECT_BRIEF.md): dated background research.
 - [Repository test guide](../../SIMULATION_TESTS_README.md).
 

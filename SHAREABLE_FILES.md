@@ -6,7 +6,7 @@ These relative links open files in the branch you are viewing.
 Regenerate the index after adding files with
 `python generate_shareable_file_index.py`.
 
-Files indexed: 1,667.
+Files indexed: 1,671.
 
 ## .github
 
@@ -44,7 +44,9 @@ Files indexed: 1,667.
 - [generate_directory_navigation.py](generate_directory_navigation.py)
 - [generate_shareable_file_index.py](generate_shareable_file_index.py)
 - [README.md](README.md)
+- [RECOVERY_GUIDE.md](RECOVERY_GUIDE.md)
 - [requirements-tests.txt](requirements-tests.txt)
+- [RUN_EXAMPLES.md](RUN_EXAMPLES.md)
 - [SETUP.md](SETUP.md)
 - [setup_lattice.py](setup_lattice.py)
 - [SHAREABLE_FILES.md](SHAREABLE_FILES.md)
@@ -59,6 +61,7 @@ Files indexed: 1,667.
 
 - [sol-lattice/README.md](sol-lattice/README.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/.gitignore](sol-lattice/sol_ai_lattice-2026-12-20/.gitignore)
+- [sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/bitcoin-signet.conf.example](sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/bitcoin-signet.conf.example)
 - [sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/code/bitcoin_core_rpc.py](sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/code/bitcoin_core_rpc.py)
 - [sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/code/bitcoin_lattice_q9.py](sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/code/bitcoin_lattice_q9.py)
 - [sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/code/README.md](sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/code/README.md)
@@ -67,6 +70,7 @@ Files indexed: 1,667.
 - [sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/code/test_bitcoin_lattice_q9.py](sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/code/test_bitcoin_lattice_q9.py)
 - [sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/README.md](sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/README.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/requirements.txt](sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/requirements.txt)
+- [sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/TRANSACTION_RECOVERY.md](sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/TRANSACTION_RECOVERY.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/cad-downloads/event-horizon-cad-exploratory-2026-12-20.zip](sol-lattice/sol_ai_lattice-2026-12-20/cad-downloads/event-horizon-cad-exploratory-2026-12-20.zip)
 - [sol-lattice/sol_ai_lattice-2026-12-20/cad-downloads/README.md](sol-lattice/sol_ai_lattice-2026-12-20/cad-downloads/README.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/cad-downloads/SHA256SUMS](sol-lattice/sol_ai_lattice-2026-12-20/cad-downloads/SHA256SUMS)
