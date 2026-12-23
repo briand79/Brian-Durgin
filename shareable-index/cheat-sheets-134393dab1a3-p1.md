@@ -62,6 +62,7 @@ Links open files in the branch you are viewing.
 - [LATTICE_STORYBOARD_PITCH_CHECKED_NOTE_2026-12-11.md](../sol-lattice/sol_ai_lattice-2026-12-20/lattice/cheat-sheets/LATTICE_STORYBOARD_PITCH_CHECKED_NOTE_2026-12-11.md)
 - [README.md](../sol-lattice/sol_ai_lattice-2026-12-20/lattice/cheat-sheets/README.md)
 - [RUN_ME.py](../sol-lattice/sol_ai_lattice-2026-12-20/lattice/cheat-sheets/RUN_ME.py)
+- [shortcuts.md](../sol-lattice/sol_ai_lattice-2026-12-20/lattice/cheat-sheets/shortcuts.md)
 - [SOC2_SECURITY_OPS_CHEAT_SHEET_2026-12-19.md](../sol-lattice/sol_ai_lattice-2026-12-20/lattice/cheat-sheets/SOC2_SECURITY_OPS_CHEAT_SHEET_2026-12-19.md)
 - [SOL_LATTICE_PLANE_ACT_LIFECYCLE_PAPER_2026-12-19.md](../sol-lattice/sol_ai_lattice-2026-12-20/lattice/cheat-sheets/SOL_LATTICE_PLANE_ACT_LIFECYCLE_PAPER_2026-12-19.md)
 - [SOL_LATTICE_VLAN_CHEAT_SHEET_2026-12-19.md](../sol-lattice/sol_ai_lattice-2026-12-20/lattice/cheat-sheets/SOL_LATTICE_VLAN_CHEAT_SHEET_2026-12-19.md)

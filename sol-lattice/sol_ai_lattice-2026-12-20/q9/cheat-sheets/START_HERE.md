@@ -16,3 +16,10 @@ returns a nonzero exit code on failure. It does not build RTL or test
 hardware. On Linux or macOS, use `python3` and forward slashes. For separate
 system-tool requirements, see the [setup guide](../../../../SETUP.md).
 For interrupted checks, see the [recovery guide](../../../../RECOVERY_GUIDE.md).
+
+## Short links to historical post kits
+
+- [Original build film](build-film.md)
+- [Build film, A89 update](build-film-a89.md)
+
+These pages link to historical post text, not videos or evidence of hardware.

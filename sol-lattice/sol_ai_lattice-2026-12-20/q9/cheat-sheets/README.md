@@ -1,6 +1,8 @@
 # cheat-sheets
 
 [Start here](START_HERE.md) for the Python simulation-test launcher and limits.
+Short post-kit shortcuts: [original](build-film.md) and
+[A89 update](build-film-a89.md). They preserve the original historical files.
 
 This directory index lists tracked files and subfolders. Consult the linked files and project documentation for their purpose and status.
 
@@ -24,7 +26,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 12 tracked files and 0 tracked subfolders.
+This folder contains 14 tracked files and 0 tracked subfolders.
 
 ## Index
 
@@ -35,6 +37,8 @@ There are no tracked subfolders.
 ## Manifest
 
 - [00_MASTER_FORMULAS_ALL_FILES_2026-12-15.md](00_MASTER_FORMULAS_ALL_FILES_2026-12-15.md)
+- [build-film-a89.md](build-film-a89.md)
+- [build-film.md](build-film.md)
 - [Q9_CHIP_AUDIT_2026-12-19.md](Q9_CHIP_AUDIT_2026-12-19.md)
 - [Q9_FAULT_QEC_CHEAT_SHEET_2026-12-19.md](Q9_FAULT_QEC_CHEAT_SHEET_2026-12-19.md)
 - [QUANTUM_NINE_BUILD_README.md](QUANTUM_NINE_BUILD_README.md)
