@@ -1,0 +1,35 @@
+# Start here
+
+Choose a subsystem below for its setup, tests, and important documents.
+The [shareable file index](SHAREABLE_FILES.md) lets you browse all tracked
+files by area. For Python 3.12 and optional dependencies, see the
+[repository setup guide](SETUP.md).
+
+## Subsystems
+
+- **Sol Lattice:** [Start and tests](sol-lattice/sol_ai_lattice-2026-12-20/lattice/cheat-sheets/START_HERE.md) |
+  [Document shortcuts](sol-lattice/sol_ai_lattice-2026-12-20/lattice/cheat-sheets/shortcuts.md) |
+  [Advisory demo](sol-lattice/sol_ai_lattice-2026-12-20/README.md)
+- **Quantum Nine (Q9):** [Start and tests](sol-lattice/sol_ai_lattice-2026-12-20/q9/cheat-sheets/START_HERE.md) |
+  [Original build-film post kit](sol-lattice/sol_ai_lattice-2026-12-20/q9/cheat-sheets/build-film.md) |
+  [A89 update post kit](sol-lattice/sol_ai_lattice-2026-12-20/q9/cheat-sheets/build-film-a89.md)
+- **Plane Omega Prime:** [Start and tests](sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/cheat-sheets/START_HERE.md) |
+  [Document shortcuts](sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/cheat-sheets/shortcuts.md)
+- **Event Horizon:** [Start and tests](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/cheat-sheets/START_HERE.md) |
+  [Document shortcuts](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/cheat-sheets/shortcuts.md) |
+  [Download package](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-download-parts/downloads/README.md)
+- **Bitcoin prototype:** [Setup and tests](bitcoin/cheat-sheets/START_HERE.md) |
+  [Signet configuration example](sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/bitcoin-signet.conf.example) |
+  [Transaction recovery](sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/TRANSACTION_RECOVERY.md)
+
+The Bitcoin launcher uses mocked RPC; its optional live Signet check is
+separate. It is not a production wallet.
+
+## More help
+
+[Run examples](RUN_EXAMPLES.md) | [Simulation test guide](SIMULATION_TESTS_README.md) |
+[Recovery guide](RECOVERY_GUIDE.md)
+
+Most project materials describe paper designs or simulations. They do not
+establish deployed hardware, a working drive, certification, or fabrication
+approval. Historical documents may contain superseded plans or claims.

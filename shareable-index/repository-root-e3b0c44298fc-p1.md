@@ -18,6 +18,7 @@ Links open files in the branch you are viewing.
 - [SHAREABLE_FILES.md](../SHAREABLE_FILES.md)
 - [simulation-report.json](../simulation-report.json)
 - [SIMULATION_TESTS_README.md](../SIMULATION_TESTS_README.md)
+- [START_HERE.md](../START_HERE.md)
 - [test_cheat_sheet_launchers.py](../test_cheat_sheet_launchers.py)
 - [test_generate_directory_navigation.py](../test_generate_directory_navigation.py)
 - [test_generate_shareable_file_index.py](../test_generate_shareable_file_index.py)

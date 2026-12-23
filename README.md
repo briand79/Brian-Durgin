@@ -1,5 +1,7 @@
 # Brian-Durgin
 
+[Start here](START_HERE.md) for subsystem setup, shortcuts, and tests.
+
 The main Sol AI Lattice repository and subsystem documentation are under
 [`sol-lattice/sol_ai_lattice-2026-12-20/`](sol-lattice/sol_ai_lattice-2026-12-20/README.md).
 
@@ -402,7 +404,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 16 tracked files and 6 tracked subfolders.
+This folder contains 17 tracked files and 6 tracked subfolders.
 
 ## Index
 
@@ -427,6 +429,7 @@ This folder contains 16 tracked files and 6 tracked subfolders.
 - [SHAREABLE_FILES.md](SHAREABLE_FILES.md)
 - [simulation-report.json](simulation-report.json)
 - [SIMULATION_TESTS_README.md](SIMULATION_TESTS_README.md)
+- [START_HERE.md](START_HERE.md)
 - [test_cheat_sheet_launchers.py](test_cheat_sheet_launchers.py)
 - [test_generate_directory_navigation.py](test_generate_directory_navigation.py)
 - [test_generate_shareable_file_index.py](test_generate_shareable_file_index.py)
