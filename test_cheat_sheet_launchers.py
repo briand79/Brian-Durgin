@@ -53,6 +53,24 @@ class SimulatedGateTests(unittest.TestCase):
                 self.assertEqual(report["simulated_authorization"]["key_present"], "--simulate-key" in flags)
                 self.assertEqual(report["simulated_authorization"]["operator_approved"], "--simulate-approval" in flags)
 
+    def test_simulated_stop_denies_every_tick_even_with_key_and_approval(self):
+        demo = SUBSYSTEM / "sol_lattice_demo.py"
+        with tempfile.TemporaryDirectory() as directory:
+            report_path = Path(directory) / "report.json"
+            result = subprocess.run(
+                [sys.executable, str(demo), "--simulate-stop", "--simulate-key",
+                 "--simulate-approval", "--output", str(report_path)],
+                capture_output=True, text=True, timeout=30,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            report = json.loads(report_path.read_text(encoding="utf-8"))
+            self.assertTrue(report["simulated_authorization"]["emergency_stop"])
+            self.assertEqual(report["timeline"][-1]["status"]["state"], "IDLE")
+            self.assertTrue(all(entry["simulated_proposal_gate"] == "DENIED_ALL_STOP"
+                                for entry in report["timeline"]))
+            self.assertIn("LOCKED (DENIED_ALL_STOP)", result.stdout)
+            self.assertNotIn("Simulated proposal gate: PASSED", result.stdout)
+
 
 @unittest.skipUnless(
     importlib.util.find_spec("tkinter") and importlib.util.find_spec("_tkinter"),
@@ -101,6 +119,13 @@ class VisualSimulationTests(unittest.TestCase):
             app.run()
             self.assertIn("LOCKED (PROPOSAL_ONLY_AWAITING_OPERATOR)", app.output.get("1.0", "end"))
             app.simulated_approval.set(True)
+            app.run()
+            self.assertIn("PASSED (OPERATOR_APPROVED_EXECUTION_PERMITTED)", app.output.get("1.0", "end"))
+            app.simulated_stop.set(True)
+            app.run()
+            self.assertIn("LOCKED (DENIED_ALL_STOP)", app.output.get("1.0", "end"))
+            self.assertNotIn("Simulated proposal gate: PASSED", app.output.get("1.0", "end"))
+            app.simulated_stop.set(False)
             app.run()
             self.assertIn("PASSED (OPERATOR_APPROVED_EXECUTION_PERMITTED)", app.output.get("1.0", "end"))
             app.simulated_key.set(False)

@@ -9,7 +9,8 @@ from tkinter import ttk
 from sol_ai_lattice import SECTORS, validate_ratio
 
 
-def run_simulation(sector, value_text, simulated_key=False, simulated_approval=False):
+def run_simulation(sector, value_text, simulated_key=False, simulated_approval=False,
+                   simulated_stop=False):
     if sector not in SECTORS:
         raise ValueError("Choose a sector from the list.")
     try:
@@ -26,6 +27,8 @@ def run_simulation(sector, value_text, simulated_key=False, simulated_approval=F
         command.append("--simulate-key")
     if simulated_approval:
         command.append("--simulate-approval")
+    if simulated_stop:
+        command.append("--simulate-stop")
     try:
         result = subprocess.run(
             command,
@@ -62,6 +65,9 @@ class SimulationWindow:
         self.simulated_approval = tk.BooleanVar(value=False)
         ttk.Checkbutton(simulated, text="Simulate key present", variable=self.simulated_key).pack(side="left")
         ttk.Checkbutton(simulated, text="Simulate operator approval", variable=self.simulated_approval).pack(side="left", padx=12)
+        self.simulated_stop = tk.BooleanVar(value=False)
+        ttk.Checkbutton(frame, text="Simulate emergency stop (applies when you run)",
+                        variable=self.simulated_stop).pack(anchor="w", pady=(0, 8))
 
         inputs = ttk.Frame(frame)
         inputs.pack(fill="x")
@@ -87,7 +93,8 @@ class SimulationWindow:
     def run(self):
         try:
             text = run_simulation(self.sector.get(), self.value.get().strip(),
-                                  self.simulated_key.get(), self.simulated_approval.get())
+                                  self.simulated_key.get(), self.simulated_approval.get(),
+                                  self.simulated_stop.get())
         except (ValueError, RuntimeError) as error:
             text = f"Could not run simulation:\n{error}"
         self.output.configure(state="normal")

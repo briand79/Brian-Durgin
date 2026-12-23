@@ -9,7 +9,8 @@ from xml.sax.saxutils import escape
 from sol_ai_lattice import QUORUM_REQUIRED, SECTORS, SolAILattice, validate_ratio
 
 
-def show_tick(lattice, label, frame, simulated_key=False, simulated_approval=False):
+def show_tick(lattice, label, frame, simulated_key=False, simulated_approval=False,
+              simulated_stop=False):
     was_held = lattice.status_report()["state"] == "HOLD"
     record = lattice.tick(frame)
     status = lattice.status_report()
@@ -36,7 +37,7 @@ def show_tick(lattice, label, frame, simulated_key=False, simulated_approval=Fal
         print("  No lattice HOLD is active.")
     gate = lattice.proposal_gate(
         record, QUORUM_REQUIRED, operator_chip_present=simulated_key,
-        operator_approved=simulated_approval, signature_valid=True,
+        operator_approved=simulated_approval, signature_valid=True, all_stop=simulated_stop,
     )
     passed = gate == "OPERATOR_APPROVED_EXECUTION_PERMITTED"
     print("  Simulated proposal gate: {} ({})".format(
@@ -143,6 +144,8 @@ def main(argv=None):
                         help="simulate an operator key being present (not authentication)")
     parser.add_argument("--simulate-approval", action="store_true",
                         help="simulate operator approval (not real authorization)")
+    parser.add_argument("--simulate-stop", action="store_true",
+                        help="simulate emergency stop for the entire run (no hardware control)")
     args = parser.parse_args(argv)
     if args.timeline_svg is not None and Path(args.timeline_svg).suffix.lower() != ".svg":
         parser.error("visual timeline output must have an .svg extension")
@@ -166,11 +169,11 @@ def main(argv=None):
 
     timeline = [
         show_tick(lattice, "simulated input" if args.interactive else "simulated stress",
-                  stressed, args.simulate_key, args.simulate_approval)
+                  stressed, args.simulate_key, args.simulate_approval, args.simulate_stop)
     ]
     for tick in range(1, lattice.required_calm_ticks + 2):
         entry = show_tick(lattice, "neutral input {}".format(tick), neutral,
-                          args.simulate_key, args.simulate_approval)
+                          args.simulate_key, args.simulate_approval, args.simulate_stop)
         timeline.append(entry)
         if entry["status"]["state"] == "IDLE":
             break
@@ -187,6 +190,7 @@ def main(argv=None):
             "simulated_authorization": {
                 "key_present": args.simulate_key,
                 "operator_approved": args.simulate_approval,
+                "emergency_stop": args.simulate_stop,
                 "notice": "All gate inputs are simulated; no real key or VPN is verified.",
             },
             "timeline": timeline,

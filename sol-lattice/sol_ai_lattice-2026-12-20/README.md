@@ -62,6 +62,9 @@ even after IDLE. The visual demo can simulate each with checkboxes; the command
 line options `--simulate-key` and `--simulate-approval` do the same. Quorum and
 signature validity are simulated for this demonstration, not verified. These
 inputs are not a real key, VPN connection, authorization, or safety interlock.
+Select **Simulate emergency stop** in the visual demo, or pass `--simulate-stop`,
+to deny the simulated proposal gate throughout a run. Changes to the checkbox
+apply on the next run; it does not stop real hardware.
 
 To save the inputs, simulated records, and status timeline as JSON, specify a
 new file with `--output`:
