@@ -8,8 +8,13 @@ echo Sol Lattice simulation only. No hardware is controlled.
 echo.
 if "%~1"=="" goto start
 if "%~1"=="--interactive" goto interactive
+if "%~1"=="--visual" goto visual
 echo Unrecognized launcher option.
 goto finish
+
+:visual
+set "SCRIPT=%~dp0sol-lattice\sol_ai_lattice-2026-12-20\sol_lattice_visual.py"
+goto start
 
 :interactive
 set "MODE=--interactive"

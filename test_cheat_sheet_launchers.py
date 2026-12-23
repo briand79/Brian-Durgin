@@ -3,6 +3,7 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 from unittest import mock
@@ -24,6 +25,60 @@ class CheatSheetLauncherTests(unittest.TestCase):
                 with mock.patch.object(launcher.subprocess, "run", return_value=result) as run:
                     self.assertEqual(launcher.main(), 3)
                 self.assertEqual(run.call_count, 1)
+
+
+@unittest.skipUnless(
+    importlib.util.find_spec("tkinter") and importlib.util.find_spec("_tkinter"),
+    "Tkinter is not installed",
+)
+class VisualSimulationTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        with mock.patch.object(sys, "path", [str(SUBSYSTEM)] + sys.path):
+            spec = importlib.util.spec_from_file_location("sol_lattice_visual", SUBSYSTEM / "sol_lattice_visual.py")
+            cls.visual = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(cls.visual)
+
+    def test_selected_inputs_produce_different_simulated_states(self):
+        for value, expected in (("2", "HOLD"), ("1", "IDLE")):
+            with self.subTest(value=value):
+                result = self.visual.run_simulation("water", value)
+                self.assertIn(f"Tick 1 - simulated input: {expected}", result)
+                self.assertIn("no hardware control", result)
+
+    def test_invalid_inputs_are_reported(self):
+        for sector, value in (("unknown", "1"), ("water", "nan"), ("water", "-1"), ("water", "bad")):
+            with self.subTest(sector=sector, value=value):
+                with self.assertRaises(ValueError):
+                    self.visual.run_simulation(sector, value)
+
+    def test_simulation_failure_is_reported(self):
+        failure = subprocess.CompletedProcess([], 7, stdout="", stderr="Demo failed")
+        with mock.patch.object(self.visual.subprocess, "run", return_value=failure):
+            with self.assertRaisesRegex(RuntimeError, "Demo failed"):
+                self.visual.run_simulation("water", "2")
+
+    @unittest.skipUnless(os.name == "nt", "Windows visual interface")
+    def test_window_runs_and_displays_errors(self):
+        root = self.visual.tk.Tk()
+        try:
+            root.withdraw()
+            app = self.visual.SimulationWindow(root)
+            app.sector.set("water")
+            app.value.delete(0, "end")
+            app.value.insert(0, "2")
+            app.run()
+            self.assertIn("Tick 1 - simulated input: HOLD", app.output.get("1.0", "end"))
+            app.value.delete(0, "end")
+            app.value.insert(0, "1")
+            app.run()
+            self.assertIn("Tick 1 - simulated input: IDLE", app.output.get("1.0", "end"))
+            app.value.delete(0, "end")
+            app.value.insert(0, "bad")
+            app.run()
+            self.assertIn("Enter a number", app.output.get("1.0", "end"))
+        finally:
+            root.destroy()
 
 
 @unittest.skipUnless(os.name == "nt", "Windows launcher")
@@ -67,6 +122,19 @@ class WindowsDemoLauncherTests(unittest.TestCase):
             result = self.run_launcher(launcher)
             self.assertNotEqual(result.returncode, 0)
             self.assertIn("Launcher not found", result.stdout)
+            self.assertIn("Press any key to close", result.stdout)
+
+    def test_visual_launcher_invokes_visual_script(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / "project with spaces"
+            target = root / "sol-lattice" / "sol_ai_lattice-2026-12-20"
+            target.mkdir(parents=True)
+            for name in ("RUN_SOL_LATTICE.cmd", "VISUAL_SOL_LATTICE.cmd"):
+                shutil.copy(ROOT / name, root)
+            (target / "sol_lattice_visual.py").write_text("print('VISUAL STARTED')\n")
+            result = self.run_launcher(root / "VISUAL_SOL_LATTICE.cmd", cwd=directory)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertIn("VISUAL STARTED", result.stdout)
             self.assertIn("Press any key to close", result.stdout)
 
     def test_runs_from_another_directory_and_keeps_output(self):

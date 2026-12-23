@@ -17,6 +17,10 @@ Type a sector from the displayed list and press Enter, then type a value and
 press Enter. Pressing Enter without typing accepts the displayed default.
 The window remains open after the result or an error.
 
+For a visual screen, double-click `VISUAL_SOL_LATTICE.cmd`. Select a sector,
+enter a value, and click **Run simulation**. Change the inputs and run again
+to compare results. It requires Python's Tkinter component.
+
 ## Subsystems
 
 - **Sol Lattice:** [Start and tests](sol-lattice/sol_ai_lattice-2026-12-20/lattice/cheat-sheets/START_HERE.md) |

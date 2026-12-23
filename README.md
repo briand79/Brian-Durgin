@@ -3,6 +3,7 @@
 [Start here](START_HERE.md) for subsystem setup, shortcuts, and tests.
 On Windows, `RUN_SOL_LATTICE.cmd` runs the default simulation and keeps the
 result window open; `TRY_SOL_LATTICE.cmd` lets you choose simulated inputs.
+For a visual interface, use `VISUAL_SOL_LATTICE.cmd`.
 
 The main Sol AI Lattice repository and subsystem documentation are under
 [`sol-lattice/sol_ai_lattice-2026-12-20/`](sol-lattice/sol_ai_lattice-2026-12-20/README.md).
@@ -407,7 +408,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 21 tracked files and 6 tracked subfolders.
+This folder contains 22 tracked files and 6 tracked subfolders.
 
 ## Index
 
@@ -441,6 +442,7 @@ This folder contains 21 tracked files and 6 tracked subfolders.
 - [test_setup_lattice.py](test_setup_lattice.py)
 - [test_start_page_links.py](test_start_page_links.py)
 - [TRY_SOL_LATTICE.cmd](TRY_SOL_LATTICE.cmd)
+- [VISUAL_SOL_LATTICE.cmd](VISUAL_SOL_LATTICE.cmd)
 
 ## Notes
 

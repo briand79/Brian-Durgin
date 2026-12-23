@@ -99,7 +99,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 9 tracked files and 11 tracked subfolders.
+This folder contains 10 tracked files and 11 tracked subfolders.
 
 ## Index
 
@@ -124,6 +124,7 @@ This folder contains 9 tracked files and 11 tracked subfolders.
 - [REPOSITORY_OVERVIEW.md](REPOSITORY_OVERVIEW.md)
 - [sol_ai_lattice.py](sol_ai_lattice.py)
 - [sol_lattice_demo.py](sol_lattice_demo.py)
+- [sol_lattice_visual.py](sol_lattice_visual.py)
 - [test_event_horizon_available_sources.py](test_event_horizon_available_sources.py)
 - [test_simulation_boundaries.py](test_simulation_boundaries.py)
 - [test_sol_ai_lattice.py](test_sol_ai_lattice.py)

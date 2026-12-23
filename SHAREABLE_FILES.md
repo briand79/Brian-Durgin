@@ -6,20 +6,20 @@ Choose an area below to find links to its files. Links open files in
 the branch you are viewing. Files in the index directory are not counted
 as source files.
 
-Files indexed: 1,681.
+Files indexed: 1,683.
 
 After adding or removing tracked files, see the
 [index maintenance guide](shareable-index/README.md).
 
 ## Areas
 
-- [Repository root](shareable-index/repository-root-e3b0c44298fc-areas.md) - 21 files
+- [Repository root](shareable-index/repository-root-e3b0c44298fc-areas.md) - 22 files
 - [.github/](shareable-index/github-bdcc6a2a85f6-areas.md) - 3 files
 - [bitcoin/](shareable-index/bitcoin-6b88c087247a-areas.md) - 6 files
 - [lattice/](shareable-index/lattice-4cbe09597b76-areas.md) - 6 files
 - [published-updates/](shareable-index/published-updates-dbbcf862818f-areas.md) - 3 files
 - [sol-lattice/](shareable-index/sol-lattice-6c52cc79cca0-areas.md) - 1 files
-- [Sol Lattice: core](shareable-index/sol_ai_lattice-2026-12-20-a8e73a56a1cb-areas.md) - 9 files
+- [Sol Lattice: core](shareable-index/sol_ai_lattice-2026-12-20-a8e73a56a1cb-areas.md) - 10 files
 - [Sol Lattice: bitcoin](shareable-index/bitcoin-f950d25cfffa-areas.md) - 10 files
 - [Sol Lattice: cad-downloads](shareable-index/cad-downloads-6ee51af3e5e7-areas.md) - 4 files
 - [Sol Lattice: cad-tests](shareable-index/cad-tests-889208a75972-areas.md) - 2 files
