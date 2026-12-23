@@ -35,6 +35,17 @@ with radius divided by wall scale between `0.01` and `1000`, and speeds from
 `0` to `1` times light speed. These are numerical input limits, not claims
 that a geometry is physically achievable.
 
+To also save a plot, add `--plot wall-profile.svg` to the command above and
+open the SVG in a browser. The option also works with `--radius-m`,
+`--wall-scale-m`, and `--speed-fraction` instead of `--interactive`; an
+existing output file at that path will be replaced.
+
+The plot shows the theoretical energy density along an **equatorial radial
+slice**, from `max(0, R - 4 * wall scale)` to `R + 4 * wall scale`. It includes
+`R` exactly and is not a map of the entire bubble, total energy, or evidence
+of a physical source or working drive. Its vertical range follows the sampled
+values; the largest sampled magnitude is not asserted to be the exact peak.
+
 ## What the research says
 
 - **Alcubierre model:** Its bubble-wall calculation calls for negative energy

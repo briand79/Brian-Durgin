@@ -2,7 +2,9 @@ import math
 import os
 import subprocess
 import sys
+import tempfile
 import unittest
+import xml.etree.ElementTree as ET
 
 import gate07_calculator as calculator
 
@@ -47,6 +49,56 @@ class CalculatorTests(unittest.TestCase):
         )
         self.assertNotEqual(invalid.returncode, 0)
         self.assertIn("inputs must be finite", invalid.stderr)
+
+    def test_profile_matches_analytic_derivative_and_point(self):
+        for radius, scale in ((0.01, 1.0), (1.0, 1.0), (23.0, 1 / 0.24),
+                              (1000.0, 1.0)):
+            with self.subTest(radius=radius, scale=scale):
+                points = calculator.wall_profile(radius, scale, 0.1)
+                self.assertEqual(len(points), 401)
+                self.assertEqual(points[200][0], radius)
+                self.assertTrue(math.isclose(
+                    points[200][1], calculator.calculate(radius, scale, 0.1),
+                    rel_tol=1e-12
+                ))
+                for r, density in points[::40]:
+                    def sech_squared(value):
+                        e = math.exp(-2 * abs(value))
+                        return 4 * e / (1 + e) ** 2
+                    derivative = (
+                        sech_squared((r + radius) / scale)
+                        - sech_squared((r - radius) / scale)
+                    ) / (2 * scale * math.tanh(radius / scale))
+                    expected = -calculator.study.K_ALC * 0.1 ** 2 * derivative ** 2
+                    self.assertTrue(math.isclose(density, expected, rel_tol=1e-9,
+                                                 abs_tol=1e-290))
+                self.assertTrue(all(r >= 0 and math.isfinite(d) and d <= 0
+                                    for r, d in points))
+
+    def test_profile_svg_cli_and_zero_speed(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = os.path.join(directory, "profile.svg")
+            result = subprocess.run(
+                [sys.executable, SCRIPT, "--radius-m", "2", "--wall-scale-m", "4",
+                 "--speed-fraction", "0", "--plot", path],
+                text=True, capture_output=True, check=True,
+            )
+            root = ET.parse(path).getroot()
+            text = " ".join(root.itertext())
+            self.assertIn("theoretical", text.lower())
+            self.assertIn("Equatorial radial slice only", text)
+            self.assertIn("Energy density (J/m^3)", text)
+            self.assertIn("R = 2 m", text)
+            self.assertIn("plot written", result.stdout)
+            self.assertTrue(all(density == 0 for _, density in
+                                calculator.wall_profile(2, 4, 0)))
+
+            invalid = subprocess.run(
+                [sys.executable, SCRIPT, "--plot", os.path.join(directory, "plot.png")],
+                text=True, capture_output=True,
+            )
+            self.assertNotEqual(invalid.returncode, 0)
+            self.assertIn(".svg extension", invalid.stderr)
 
 
 if __name__ == "__main__":
