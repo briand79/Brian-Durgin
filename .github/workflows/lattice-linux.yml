@@ -73,7 +73,7 @@ jobs:
 
       - name: Verify setup and directory navigation
         run: |
-          python -m unittest -v test_setup_lattice test_generate_directory_navigation test_generate_shareable_file_index test_cheat_sheet_launchers
+          python -m unittest -v test_setup_lattice test_generate_directory_navigation test_generate_shareable_file_index test_cheat_sheet_launchers test_start_page_links
           python -m unittest discover -s bitcoin/cheat-sheets -p test_run_me.py -v
 
       - name: Run Sol AI Lattice advisory checks

@@ -6,14 +6,14 @@ Choose an area below to find links to its files. Links open files in
 the branch you are viewing. Files in the index directory are not counted
 as source files.
 
-Files indexed: 1,677.
+Files indexed: 1,678.
 
 After adding or removing tracked files, see the
 [index maintenance guide](shareable-index/README.md).
 
 ## Areas
 
-- [Repository root](shareable-index/repository-root-e3b0c44298fc-areas.md) - 17 files
+- [Repository root](shareable-index/repository-root-e3b0c44298fc-areas.md) - 18 files
 - [.github/](shareable-index/github-bdcc6a2a85f6-areas.md) - 3 files
 - [bitcoin/](shareable-index/bitcoin-6b88c087247a-areas.md) - 6 files
 - [lattice/](shareable-index/lattice-4cbe09597b76-areas.md) - 6 files

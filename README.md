@@ -404,7 +404,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 17 tracked files and 6 tracked subfolders.
+This folder contains 18 tracked files and 6 tracked subfolders.
 
 ## Index
 
@@ -434,6 +434,7 @@ This folder contains 17 tracked files and 6 tracked subfolders.
 - [test_generate_directory_navigation.py](test_generate_directory_navigation.py)
 - [test_generate_shareable_file_index.py](test_generate_shareable_file_index.py)
 - [test_setup_lattice.py](test_setup_lattice.py)
+- [test_start_page_links.py](test_start_page_links.py)
 
 ## Notes
 
