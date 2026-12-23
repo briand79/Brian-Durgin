@@ -6,7 +6,7 @@ Choose an area below to find links to its files. Links open files in
 the branch you are viewing. Files in the index directory are not counted
 as source files.
 
-Files indexed: 1,674.
+Files indexed: 1,675.
 
 After adding or removing tracked files, see the
 [index maintenance guide](shareable-index/README.md).
@@ -27,7 +27,7 @@ After adding or removing tracked files, see the
 - [Sol Lattice: event-horizon-concept-art](shareable-index/event-horizon-concept-art-007ef239343b-areas.md) - 11 files
 - [Sol Lattice: event-horizon-download-parts](shareable-index/event-horizon-download-parts-a1d3e1d57cde-areas.md) - 15 files
 - [Sol Lattice: lattice](shareable-index/lattice-f82463714524-areas.md) - 861 files
-- [Sol Lattice: plane-omega-prime](shareable-index/plane-omega-prime-b336cbdf34b7-areas.md) - 32 files
+- [Sol Lattice: plane-omega-prime](shareable-index/plane-omega-prime-b336cbdf34b7-areas.md) - 33 files
 - [Sol Lattice: q9](shareable-index/q9-02eea3c5a62c-areas.md) - 48 files
 - [Sol Lattice: reports](shareable-index/reports-a2ba4f58634b-areas.md) - 25 files
 - [Sol Lattice: sol-lattice](shareable-index/sol-lattice-3cc2bc6c5ac9-areas.md) - 9 files
