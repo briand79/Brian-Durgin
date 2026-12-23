@@ -12,6 +12,11 @@ extracted folder. Python 3.12 or newer must already be installed. The window
 stays open so you can read the result or any error. It runs the default
 simulation only and does not save a report or control hardware.
 
+To choose a different simulated input, double-click `TRY_SOL_LATTICE.cmd`.
+Type a sector from the displayed list and press Enter, then type a value and
+press Enter. Pressing Enter without typing accepts the displayed default.
+The window remains open after the result or an error.
+
 ## Subsystems
 
 - **Sol Lattice:** [Start and tests](sol-lattice/sol_ai_lattice-2026-12-20/lattice/cheat-sheets/START_HERE.md) |

@@ -2,9 +2,19 @@
 setlocal
 set "SCRIPT=%~dp0sol-lattice\sol_ai_lattice-2026-12-20\sol_lattice_demo.py"
 set "RESULT=1"
+set "MODE="
 
 echo Sol Lattice simulation only. No hardware is controlled.
 echo.
+if "%~1"=="" goto start
+if "%~1"=="--interactive" goto interactive
+echo Unrecognized launcher option.
+goto finish
+
+:interactive
+set "MODE=--interactive"
+
+:start
 if not exist "%SCRIPT%" (
     echo Simulation file not found. Extract the complete ZIP before running this launcher.
     goto finish
@@ -17,7 +27,7 @@ goto try_python
 :use_py
 py.exe -3 -c "import sys; sys.exit(0 if sys.version_info >= (3, 12) else 1)" >nul 2>&1
 if errorlevel 1 goto try_python
-py.exe -3 "%SCRIPT%"
+py.exe -3 "%SCRIPT%" %MODE%
 set "RESULT=%ERRORLEVEL%"
 goto finish
 
@@ -30,7 +40,7 @@ goto finish
 :use_python
 python.exe -c "import sys; sys.exit(0 if sys.version_info >= (3, 12) else 1)" >nul 2>&1
 if errorlevel 1 goto wrong_version
-python.exe "%SCRIPT%"
+python.exe "%SCRIPT%" %MODE%
 set "RESULT=%ERRORLEVEL%"
 goto finish
 

@@ -28,11 +28,46 @@ class CheatSheetLauncherTests(unittest.TestCase):
 
 @unittest.skipUnless(os.name == "nt", "Windows launcher")
 class WindowsDemoLauncherTests(unittest.TestCase):
-    def run_launcher(self, launcher, **kwargs):
+    def run_launcher(self, launcher, input_text="\n", **kwargs):
         return subprocess.run(
             f'"{os.environ["COMSPEC"]}" /d /c call "{launcher}"',
-            input="\n", capture_output=True, text=True, timeout=30, **kwargs,
+            input=input_text, capture_output=True, text=True, timeout=30, **kwargs,
         )
+
+    def test_interactive_launcher_uses_selected_input_and_reports_errors(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / "project with spaces"
+            target = root / "sol-lattice" / "sol_ai_lattice-2026-12-20"
+            target.mkdir(parents=True)
+            for name in ("RUN_SOL_LATTICE.cmd", "TRY_SOL_LATTICE.cmd"):
+                shutil.copy(ROOT / name, root)
+            for name in ("sol_lattice_demo.py", "sol_ai_lattice.py"):
+                shutil.copy(SUBSYSTEM / name, target)
+            launcher = root / "TRY_SOL_LATTICE.cmd"
+            for input_text, sample, first_state in (
+                ("water\n2\n\n", "water = 2", "HOLD"),
+                ("water\n1\n\n", "water = 1", "IDLE"),
+                ("\n\n\n", "electric = 2", "HOLD"),
+            ):
+                with self.subTest(sample=sample):
+                    result = self.run_launcher(launcher, input_text=input_text, cwd=directory)
+                    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                    self.assertIn(f"Sample input: {sample}", result.stdout)
+                    self.assertIn(f"Tick 1 - simulated input: {first_state}", result.stdout)
+                    self.assertIn("Press any key to close", result.stdout)
+            result = self.run_launcher(launcher, input_text="unknown\n\n", cwd=directory)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("unknown sector", result.stderr)
+            self.assertIn("Press any key to close", result.stdout)
+
+    def test_interactive_launcher_reports_missing_base_launcher(self):
+        with tempfile.TemporaryDirectory() as directory:
+            launcher = Path(directory) / "TRY_SOL_LATTICE.cmd"
+            shutil.copy(ROOT / launcher.name, launcher)
+            result = self.run_launcher(launcher)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("Launcher not found", result.stdout)
+            self.assertIn("Press any key to close", result.stdout)
 
     def test_runs_from_another_directory_and_keeps_output(self):
         with tempfile.TemporaryDirectory() as directory:

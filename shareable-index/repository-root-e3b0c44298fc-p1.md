@@ -26,3 +26,4 @@ Links open files in the branch you are viewing.
 - [test_generate_shareable_file_index.py](../test_generate_shareable_file_index.py)
 - [test_setup_lattice.py](../test_setup_lattice.py)
 - [test_start_page_links.py](../test_start_page_links.py)
+- [TRY_SOL_LATTICE.cmd](../TRY_SOL_LATTICE.cmd)
