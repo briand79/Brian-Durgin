@@ -1,4 +1,5 @@
 import importlib.util
+import json
 import os
 from pathlib import Path
 import shutil
@@ -25,6 +26,32 @@ class CheatSheetLauncherTests(unittest.TestCase):
                 with mock.patch.object(launcher.subprocess, "run", return_value=result) as run:
                     self.assertEqual(launcher.main(), 3)
                 self.assertEqual(run.call_count, 1)
+
+
+class SimulatedGateTests(unittest.TestCase):
+    def test_gate_requires_simulated_key_and_approval_after_hold_clears(self):
+        demo = SUBSYSTEM / "sol_lattice_demo.py"
+        for flags, expected in (
+            ([], "HOLD_NO_OPERATOR_CHIP"),
+            (["--simulate-approval"], "HOLD_NO_OPERATOR_CHIP"),
+            (["--simulate-key"], "PROPOSAL_ONLY_AWAITING_OPERATOR"),
+            (["--simulate-key", "--simulate-approval"], "OPERATOR_APPROVED_EXECUTION_PERMITTED"),
+        ):
+            with self.subTest(flags=flags), tempfile.TemporaryDirectory() as directory:
+                report_path = Path(directory) / "report.json"
+                result = subprocess.run(
+                    [sys.executable, str(demo), "--output", str(report_path), *flags],
+                    capture_output=True, text=True, timeout=30,
+                )
+                self.assertEqual(result.returncode, 0, result.stderr)
+                report = json.loads(report_path.read_text(encoding="utf-8"))
+                timeline = report["timeline"]
+                self.assertEqual(timeline[0]["simulated_proposal_gate"], "HOLD_LATTICE_ALERT")
+                self.assertEqual(timeline[-1]["status"]["state"], "IDLE")
+                self.assertEqual(timeline[-1]["simulated_proposal_gate"], expected)
+                self.assertIn("no real key or VPN is checked", result.stdout)
+                self.assertEqual(report["simulated_authorization"]["key_present"], "--simulate-key" in flags)
+                self.assertEqual(report["simulated_authorization"]["operator_approved"], "--simulate-approval" in flags)
 
 
 @unittest.skipUnless(
@@ -69,6 +96,16 @@ class VisualSimulationTests(unittest.TestCase):
             app.value.insert(0, "2")
             app.run()
             self.assertIn("Tick 1 - simulated input: HOLD", app.output.get("1.0", "end"))
+            self.assertIn("LOCKED (HOLD_NO_OPERATOR_CHIP)", app.output.get("1.0", "end"))
+            app.simulated_key.set(True)
+            app.run()
+            self.assertIn("LOCKED (PROPOSAL_ONLY_AWAITING_OPERATOR)", app.output.get("1.0", "end"))
+            app.simulated_approval.set(True)
+            app.run()
+            self.assertIn("PASSED (OPERATOR_APPROVED_EXECUTION_PERMITTED)", app.output.get("1.0", "end"))
+            app.simulated_key.set(False)
+            app.run()
+            self.assertIn("LOCKED (HOLD_NO_OPERATOR_CHIP)", app.output.get("1.0", "end"))
             app.value.delete(0, "end")
             app.value.insert(0, "1")
             app.run()

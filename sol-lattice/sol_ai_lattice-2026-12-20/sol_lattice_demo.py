@@ -6,10 +6,10 @@ import textwrap
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-from sol_ai_lattice import SECTORS, SolAILattice, validate_ratio
+from sol_ai_lattice import QUORUM_REQUIRED, SECTORS, SolAILattice, validate_ratio
 
 
-def show_tick(lattice, label, frame):
+def show_tick(lattice, label, frame, simulated_key=False, simulated_approval=False):
     was_held = lattice.status_report()["state"] == "HOLD"
     record = lattice.tick(frame)
     status = lattice.status_report()
@@ -34,7 +34,18 @@ def show_tick(lattice, label, frame):
         print("  HOLD cleared; the calm counter has reset.")
     else:
         print("  No lattice HOLD is active.")
-    return {"label": label, "input": dict(frame), "record": record, "status": status}
+    gate = lattice.proposal_gate(
+        record, QUORUM_REQUIRED, operator_chip_present=simulated_key,
+        operator_approved=simulated_approval, signature_valid=True,
+    )
+    passed = gate == "OPERATOR_APPROVED_EXECUTION_PERMITTED"
+    print("  Simulated proposal gate: {} ({})".format(
+        "PASSED" if passed else "LOCKED", gate,
+    ))
+    return {
+        "label": label, "input": dict(frame), "record": record, "status": status,
+        "simulated_proposal_gate": gate,
+    }
 
 
 def interactive_scenario():
@@ -75,6 +86,7 @@ def write_timeline_svg(path, timeline):
                 ))
         else:
             lines.append("No HOLD is active; IDLE is not operator approval.")
+        lines.append("Simulated proposal gate: {}.".format(entry["simulated_proposal_gate"]))
         card_height = 180 + len(lines) * 19
         state_color = "#b03425" if status["state"] == "HOLD" else "#17643b"
         card = [
@@ -127,10 +139,15 @@ def main(argv=None):
                         help="save a JSON timeline to a new file without overwriting")
     parser.add_argument("--timeline-svg", metavar="FILE.svg",
                         help="save a visual timeline to a new SVG file without overwriting")
+    parser.add_argument("--simulate-key", action="store_true",
+                        help="simulate an operator key being present (not authentication)")
+    parser.add_argument("--simulate-approval", action="store_true",
+                        help="simulate operator approval (not real authorization)")
     args = parser.parse_args(argv)
     if args.timeline_svg is not None and Path(args.timeline_svg).suffix.lower() != ".svg":
         parser.error("visual timeline output must have an .svg extension")
     print("Sol Lattice demo - simulated inputs only; no hardware control.")
+    print("Proposal gate uses simulated quorum and signature; no real key or VPN is checked.")
     try:
         sector, value = interactive_scenario() if args.interactive else ("electric", 2.0)
     except EOFError:
@@ -148,10 +165,12 @@ def main(argv=None):
     print("  Reset limit: {:.3f}".format(lattice.reset_limit))
 
     timeline = [
-        show_tick(lattice, "simulated input" if args.interactive else "simulated stress", stressed)
+        show_tick(lattice, "simulated input" if args.interactive else "simulated stress",
+                  stressed, args.simulate_key, args.simulate_approval)
     ]
     for tick in range(1, lattice.required_calm_ticks + 2):
-        entry = show_tick(lattice, "neutral input {}".format(tick), neutral)
+        entry = show_tick(lattice, "neutral input {}".format(tick), neutral,
+                          args.simulate_key, args.simulate_approval)
         timeline.append(entry)
         if entry["status"]["state"] == "IDLE":
             break
@@ -165,6 +184,11 @@ def main(argv=None):
             "simulation_only": True,
             "notice": "Simulated inputs only; no hardware control. IDLE is not operator approval.",
             "scenario": {"sector": sector, "value": value, "neutral_value": 1.0},
+            "simulated_authorization": {
+                "key_present": args.simulate_key,
+                "operator_approved": args.simulate_approval,
+                "notice": "All gate inputs are simulated; no real key or VPN is verified.",
+            },
             "timeline": timeline,
         }
         content = json.dumps(report, indent=2, ensure_ascii=False, allow_nan=False) + "\n"

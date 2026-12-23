@@ -413,6 +413,8 @@ def main():
             check(card is not None, "visual timeline includes each tick")
             text = " ".join(card.itertext())
             check(entry["status"]["state"] in text, "visual timeline shows actual state")
+            check(entry["simulated_proposal_gate"] in text,
+                  "visual timeline shows simulated proposal gate")
             check(all("{}: {}".format(name, format(entry["input"][name], ".8g")) in text
                       for name in SECTORS), "visual timeline shows sector inputs")
         rebound = svg.find(".//{http://www.w3.org/2000/svg}g[@id='tick-2']")

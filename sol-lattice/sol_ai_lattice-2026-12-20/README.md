@@ -56,6 +56,13 @@ simulated value. A value of `1` is neutral; some values will not trigger HOLD.
 The demo then returns all sectors to neutral and shows each tick until IDLE.
 These are simulated inputs, not real telemetry or hardware control.
 
+The demo also displays the existing proposal gate after each tick. By default
+the simulated operator key and approval are absent, so the gate stays locked
+even after IDLE. The visual demo can simulate each with checkboxes; the command
+line options `--simulate-key` and `--simulate-approval` do the same. Quorum and
+signature validity are simulated for this demonstration, not verified. These
+inputs are not a real key, VPN connection, authorization, or safety interlock.
+
 To save the inputs, simulated records, and status timeline as JSON, specify a
 new file with `--output`:
 

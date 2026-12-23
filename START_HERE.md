@@ -21,6 +21,11 @@ For a visual screen, double-click `VISUAL_SOL_LATTICE.cmd`. Select a sector,
 enter a value, and click **Run simulation**. Change the inputs and run again
 to compare results. It requires Python's Tkinter component.
 
+The visual simulation starts with the simulated key and approval absent. The
+proposal gate stays locked when IDLE until both simulated checkboxes are
+selected and the other simulated checks pass. These checkboxes do not verify
+a real key or VPN, and do not provide a real safety lockout.
+
 To browse the extracted files visually, double-click `BROWSE_SOL_LATTICE.cmd`.
 Choose a subsystem or open folders to see their files. Text files can be
 previewed; use **Open folder in Windows** for images or other file types.

@@ -9,7 +9,7 @@ from tkinter import ttk
 from sol_ai_lattice import SECTORS, validate_ratio
 
 
-def run_simulation(sector, value_text):
+def run_simulation(sector, value_text, simulated_key=False, simulated_approval=False):
     if sector not in SECTORS:
         raise ValueError("Choose a sector from the list.")
     try:
@@ -21,9 +21,14 @@ def run_simulation(sector, value_text):
         raise ValueError("Enter a finite number from 0 to 100000.")
 
     demo = Path(__file__).with_name("sol_lattice_demo.py")
+    command = [sys.executable, str(demo), "--interactive"]
+    if simulated_key:
+        command.append("--simulate-key")
+    if simulated_approval:
+        command.append("--simulate-approval")
     try:
         result = subprocess.run(
-            [sys.executable, str(demo), "--interactive"],
+            command,
             input=f"{sector}\n{value}\n",
             capture_output=True,
             text=True,
@@ -50,6 +55,13 @@ class SimulationWindow:
         frame.pack(fill="both", expand=True)
         ttk.Label(frame, text="Simulation only - no hardware is controlled.").pack(anchor="w")
         ttk.Label(frame, text="IDLE is not operator approval.").pack(anchor="w", pady=(0, 10))
+        ttk.Label(frame, text="Key and approval below are simulated; no real key or VPN is checked.").pack(anchor="w")
+        simulated = ttk.Frame(frame)
+        simulated.pack(fill="x", pady=(0, 8))
+        self.simulated_key = tk.BooleanVar(value=False)
+        self.simulated_approval = tk.BooleanVar(value=False)
+        ttk.Checkbutton(simulated, text="Simulate key present", variable=self.simulated_key).pack(side="left")
+        ttk.Checkbutton(simulated, text="Simulate operator approval", variable=self.simulated_approval).pack(side="left", padx=12)
 
         inputs = ttk.Frame(frame)
         inputs.pack(fill="x")
@@ -74,7 +86,8 @@ class SimulationWindow:
 
     def run(self):
         try:
-            text = run_simulation(self.sector.get(), self.value.get().strip())
+            text = run_simulation(self.sector.get(), self.value.get().strip(),
+                                  self.simulated_key.get(), self.simulated_approval.get())
         except (ValueError, RuntimeError) as error:
             text = f"Could not run simulation:\n{error}"
         self.output.configure(state="normal")
