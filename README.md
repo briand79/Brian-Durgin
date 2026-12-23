@@ -56,6 +56,8 @@ older instructions or results.
 - [lattice/code/flash-fix-2026-12-19/README.md](lattice/code/flash-fix-2026-12-19/README.md)
 - [lattice/code/README.md](lattice/code/README.md)
 - [lattice/README.md](lattice/README.md)
+- [published-updates/ec0a2f198aff0e320359109ff7c57787b647b8d9a1856f765768c2ec2bb58ab4/README.md](published-updates/ec0a2f198aff0e320359109ff7c57787b647b8d9a1856f765768c2ec2bb58ab4/README.md)
+- [published-updates/README.md](published-updates/README.md)
 - [README.md](README.md)
 - [SIMULATION_TESTS_README.md](SIMULATION_TESTS_README.md)
 - [sol-lattice/README.md](sol-lattice/README.md)
@@ -395,13 +397,14 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 13 tracked files and 4 tracked subfolders.
+This folder contains 13 tracked files and 5 tracked subfolders.
 
 ## Index
 
 - [.github/](.github/README.md)
 - [bitcoin/](bitcoin/README.md)
 - [lattice/](lattice/README.md)
+- [published-updates/](published-updates/README.md)
 - [sol-lattice/](sol-lattice/README.md)
 
 ## Manifest

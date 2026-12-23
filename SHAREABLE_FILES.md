@@ -6,7 +6,7 @@ These relative links open files in the branch you are viewing.
 Regenerate the index after adding files with
 `python generate_shareable_file_index.py`.
 
-Files indexed: 1,652.
+Files indexed: 1,655.
 
 ## .github
 
@@ -28,6 +28,12 @@ Files indexed: 1,652.
 - [lattice/code/flash-fix-2026-12-19/test_flash_fix.py](lattice/code/flash-fix-2026-12-19/test_flash_fix.py)
 - [lattice/code/README.md](lattice/code/README.md)
 - [lattice/README.md](lattice/README.md)
+
+## published-updates
+
+- [published-updates/ec0a2f198aff0e320359109ff7c57787b647b8d9a1856f765768c2ec2bb58ab4/0-sol-ai-lattice-progress.png](published-updates/ec0a2f198aff0e320359109ff7c57787b647b8d9a1856f765768c2ec2bb58ab4/0-sol-ai-lattice-progress.png)
+- [published-updates/ec0a2f198aff0e320359109ff7c57787b647b8d9a1856f765768c2ec2bb58ab4/README.md](published-updates/ec0a2f198aff0e320359109ff7c57787b647b8d9a1856f765768c2ec2bb58ab4/README.md)
+- [published-updates/README.md](published-updates/README.md)
 
 ## Repository root
 
