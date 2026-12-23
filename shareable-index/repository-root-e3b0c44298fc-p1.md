@@ -7,6 +7,7 @@ Names are relative to `repository root`.
 Links open files in the branch you are viewing.
 
 - [.gitignore](../.gitignore)
+- [BACKUP.md](../BACKUP.md)
 - [generate_directory_navigation.py](../generate_directory_navigation.py)
 - [generate_shareable_file_index.py](../generate_shareable_file_index.py)
 - [README.md](../README.md)

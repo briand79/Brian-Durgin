@@ -3,6 +3,7 @@
 These instructions cover the main simulation, CAD, and download workflows.
 They do not authorize deployment or physical operation. For other historical
 packages, consult their own README and preserve original files and evidence.
+See the [backup guide](BACKUP.md) for separate file and Git-history backups.
 
 ## Python setup or tests
 

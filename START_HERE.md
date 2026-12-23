@@ -28,7 +28,7 @@ separate. It is not a production wallet.
 ## More help
 
 [Run examples](RUN_EXAMPLES.md) | [Simulation test guide](SIMULATION_TESTS_README.md) |
-[Recovery guide](RECOVERY_GUIDE.md)
+[Recovery guide](RECOVERY_GUIDE.md) | [Backup guide](BACKUP.md)
 
 Most project materials describe paper designs or simulations. They do not
 establish deployed hardware, a working drive, certification, or fabrication

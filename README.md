@@ -19,6 +19,7 @@ For runnable suites and their limits, see the [simulation test guide](SIMULATION
 For a Python environment and optional dependencies, see the [setup guide](SETUP.md).
 See [run examples](RUN_EXAMPLES.md) and [recovery guidance](RECOVERY_GUIDE.md)
 for the main runnable components.
+See the [backup guide](BACKUP.md) for file snapshots and Git history.
 
 ## Run simulations
 
@@ -404,7 +405,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 18 tracked files and 6 tracked subfolders.
+This folder contains 19 tracked files and 6 tracked subfolders.
 
 ## Index
 
@@ -418,6 +419,7 @@ This folder contains 18 tracked files and 6 tracked subfolders.
 ## Manifest
 
 - [.gitignore](.gitignore)
+- [BACKUP.md](BACKUP.md)
 - [generate_directory_navigation.py](generate_directory_navigation.py)
 - [generate_shareable_file_index.py](generate_shareable_file_index.py)
 - [README.md](README.md)
