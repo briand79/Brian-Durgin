@@ -46,6 +46,20 @@ slice**, from `max(0, R - 4 * wall scale)` to `R + 4 * wall scale`. It includes
 of a physical source or working drive. Its vertical range follows the sampled
 values; the largest sampled magnitude is not asserted to be the exact peak.
 
+For an overlay, repeat `--compare-speed` or `--compare-wall-scale` alongside
+`--plot`, for example:
+
+```powershell
+python .\sol-lattice\sol_ai_lattice-2026-12-20\event-horizon\audits\gate07-research-2026-12-20\gate07_calculator.py --plot comparison.svg --compare-speed 0.01 --compare-speed 0.5 --compare-wall-scale 8
+```
+
+The baseline uses the normal radius, wall scale, and speed inputs. Each speed
+comparison changes only speed; each wall-scale comparison changes only wall
+scale. Up to five distinct comparisons share the same radius and linear axes.
+The horizontal range covers the widest sampled wall range; narrow curves and
+small densities can be hard to distinguish at very different scales, and
+identical curves may overlap. The legend identifies the cases.
+
 ## What the research says
 
 - **Alcubierre model:** Its bubble-wall calculation calls for negative energy

@@ -100,6 +100,58 @@ class CalculatorTests(unittest.TestCase):
             self.assertNotEqual(invalid.returncode, 0)
             self.assertIn(".svg extension", invalid.stderr)
 
+    def test_comparison_plot_has_shared_axes_and_scaled_curves(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = os.path.join(directory, "comparison.svg")
+            subprocess.run(
+                [sys.executable, SCRIPT, "--plot", path, "--compare-speed", "0.2"],
+                text=True, capture_output=True, check=True,
+            )
+            root = ET.parse(path).getroot()
+            curves = root.findall(".//{http://www.w3.org/2000/svg}polyline")
+            self.assertEqual(len(curves), 2)
+            center = [tuple(map(float, c.attrib["points"].split()[200].split(",")))
+                      for c in curves]
+            self.assertEqual(center[0][0], center[1][0])
+            self.assertAlmostEqual((center[1][1] - 110) / (center[0][1] - 110), 4)
+            self.assertIn("stroke-dasharray", curves[1].attrib)
+            text = " ".join(root.itertext())
+            self.assertIn("shared linear axes", text)
+            self.assertIn("Baseline: scale", text)
+            self.assertIn("speed 0.2 c", text)
+
+            subprocess.run(
+                [sys.executable, SCRIPT, "--plot", path, "--compare-wall-scale", "8",
+                 "--compare-speed", "0.5"],
+                text=True, capture_output=True, check=True,
+            )
+            root = ET.parse(path).getroot()
+            curves = root.findall(".//{http://www.w3.org/2000/svg}polyline")
+            self.assertEqual(len(curves), 3)
+            for curve in curves:
+                coordinates = curve.attrib["points"].split()
+                self.assertEqual(float(coordinates[0].split(",")[0]), 120)
+                self.assertEqual(float(coordinates[-1].split(",")[0]), 760)
+            self.assertIn("scale 8 m", " ".join(root.itertext()))
+
+    def test_comparison_input_errors_do_not_create_output(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = os.path.join(directory, "comparison.svg")
+            cases = (
+                (["--compare-speed", "0.2"], "require --plot"),
+                (["--plot", path, "--compare-speed", "nan"], "inputs must be finite"),
+                (["--plot", path, "--compare-wall-scale", "0"], "between"),
+                (["--plot", path, "--compare-speed", "0.1"], "must be distinct"),
+                (["--plot", path] + ["--compare-speed", "0.2"] * 6, "at most five"),
+            )
+            for args, message in cases:
+                with self.subTest(args=args):
+                    result = subprocess.run([sys.executable, SCRIPT] + args,
+                                            text=True, capture_output=True)
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertIn(message, result.stderr)
+                    self.assertFalse(os.path.exists(path))
+
 
 if __name__ == "__main__":
     unittest.main()
