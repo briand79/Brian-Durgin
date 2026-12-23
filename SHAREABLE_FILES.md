@@ -6,7 +6,7 @@ These relative links open files in the branch you are viewing.
 Regenerate the index after adding files with
 `python generate_shareable_file_index.py`.
 
-Files indexed: 1,373.
+Files indexed: 1,374.
 
 ## .github
 
@@ -645,6 +645,7 @@ Files indexed: 1,373.
 - [sol-lattice/sol_ai_lattice-2026-12-20/lattice/cheat-sheets/LATTICE_QUANTUM_AMENDMENT_RevB_2026-12-10.md](sol-lattice/sol_ai_lattice-2026-12-20/lattice/cheat-sheets/LATTICE_QUANTUM_AMENDMENT_RevB_2026-12-10.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/lattice/cheat-sheets/LATTICE_QUANTUM_IMPLEMENTATION_2026-12-10.md](sol-lattice/sol_ai_lattice-2026-12-20/lattice/cheat-sheets/LATTICE_QUANTUM_IMPLEMENTATION_2026-12-10.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/lattice/cheat-sheets/LATTICE_STORYBOARD_PITCH_CHECKED_NOTE_2026-12-11.md](sol-lattice/sol_ai_lattice-2026-12-20/lattice/cheat-sheets/LATTICE_STORYBOARD_PITCH_CHECKED_NOTE_2026-12-11.md)
+- [sol-lattice/sol_ai_lattice-2026-12-20/lattice/cheat-sheets/README.md](sol-lattice/sol_ai_lattice-2026-12-20/lattice/cheat-sheets/README.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/lattice/cheat-sheets/SOC2_SECURITY_OPS_CHEAT_SHEET_2026-12-19.md](sol-lattice/sol_ai_lattice-2026-12-20/lattice/cheat-sheets/SOC2_SECURITY_OPS_CHEAT_SHEET_2026-12-19.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/lattice/cheat-sheets/SOL_LATTICE_PLANE_ACT_LIFECYCLE_PAPER_2026-12-19.md](sol-lattice/sol_ai_lattice-2026-12-20/lattice/cheat-sheets/SOL_LATTICE_PLANE_ACT_LIFECYCLE_PAPER_2026-12-19.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/lattice/cheat-sheets/SOL_LATTICE_VLAN_CHEAT_SHEET_2026-12-19.md](sol-lattice/sol_ai_lattice-2026-12-20/lattice/cheat-sheets/SOL_LATTICE_VLAN_CHEAT_SHEET_2026-12-19.md)
