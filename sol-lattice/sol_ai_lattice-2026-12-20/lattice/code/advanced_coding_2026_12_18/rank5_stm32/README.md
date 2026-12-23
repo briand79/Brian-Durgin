@@ -60,3 +60,34 @@ The ML-DSA-87 test vector in tests/mldsa87_test_vector.h is test data only. It i
 ## What this is not
 
 Not flashed. Not deployed. Not hardware-tested. Not a manufacturing package. Porting to a real STM32 means replacing the host-mock driver layer with register-level drivers, supplying hardware-born keys on Brian's hardware, and re-running this same logic against the board. That step is fabrication and deployment, which stay next and not done until Brian orders them.
+
+<!-- directory-navigation:start -->
+## Start here
+
+Read the existing guidance in this README, then use the index to browse
+subfolders and the manifest to find files in this folder.
+
+## Overview
+
+This folder contains 4 tracked files and 3 tracked subfolders.
+
+## Index
+
+- [Parent folder](../README.md)
+- [include/](include/README.md)
+- [src/](src/README.md)
+- [tests/](tests/README.md)
+
+## Manifest
+
+- [Makefile](Makefile)
+- [README.md](README.md)
+- [results.json](results.json)
+- [run_tests.py](run_tests.py)
+
+## Notes
+
+This is a snapshot of Git-tracked files; ignored and untracked files
+are not listed. Refer to the existing documentation for usage, status,
+and limitations.
+<!-- directory-navigation:end -->

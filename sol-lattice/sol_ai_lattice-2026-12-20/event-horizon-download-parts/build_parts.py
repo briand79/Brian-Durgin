@@ -1,7 +1,9 @@
 import csv
 import hashlib
 import pathlib
+import stat
 import subprocess
+import tempfile
 import zipfile
 from urllib.parse import quote
 
@@ -58,18 +60,28 @@ def partition_files(file_sizes, max_part_bytes=MAX_PART_BYTES):
 
 
 def _write_zip(path, file_entries, paths):
-    with zipfile.ZipFile(
-        path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9
-    ) as archive:
-        for source_path in paths:
-            entry = file_entries[source_path]
-            info = zipfile.ZipInfo(
-                ARCHIVE_ROOT + "/" + source_path, date_time=ZIP_TIMESTAMP
-            )
-            info.compress_type = zipfile.ZIP_DEFLATED
-            info.create_system = 3
-            info.external_attr = (entry["mode"] & 0xFFFF) << 16
-            archive.writestr(info, entry["data"], compress_type=zipfile.ZIP_DEFLATED)
+    with tempfile.NamedTemporaryFile(
+        dir=path.parent, prefix=path.name + ".", suffix=".tmp", delete=False
+    ) as stream:
+        temporary = pathlib.Path(stream.name)
+    try:
+        if path.exists():
+            temporary.chmod(stat.S_IMODE(path.stat().st_mode))
+        with zipfile.ZipFile(
+            temporary, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9
+        ) as archive:
+            for source_path in paths:
+                entry = file_entries[source_path]
+                info = zipfile.ZipInfo(
+                    ARCHIVE_ROOT + "/" + source_path, date_time=ZIP_TIMESTAMP
+                )
+                info.compress_type = zipfile.ZIP_DEFLATED
+                info.create_system = 3
+                info.external_attr = (entry["mode"] & 0xFFFF) << 16
+                archive.writestr(info, entry["data"], compress_type=zipfile.ZIP_DEFLATED)
+        temporary.replace(path)
+    finally:
+        temporary.unlink(missing_ok=True)
 
 
 def create_archives(file_entries, output_dir, max_part_bytes=MAX_PART_BYTES):
@@ -433,8 +445,34 @@ def write_package_metadata(output_dir, entries, summaries, max_part_bytes):
             "python .\\sol-lattice\\sol_ai_lattice-2026-12-20\\event-horizon-download-parts\\build_parts.py",
             "```",
             "",
+            "## Overview",
+            "",
+            "This folder contains the download archives and their verification metadata.",
+            "",
+            "## Index",
+            "",
+            "- [Parent folder](../README.md)",
+            "",
+            "There are no tracked subfolders.",
+            "",
+            "## Manifest",
+            "",
         ]
     )
+    for name in sorted(
+        [".gitattributes", "MANIFEST.csv", "README.md", "SHA256SUMS"]
+        + [summary["name"] for summary in summaries],
+        key=str.casefold,
+    ):
+        readme.append("- [" + name + "](" + quote(name) + ")")
+    readme.extend([
+        "",
+        "## Notes",
+        "",
+        "This manifest covers the tracked download files. See the instructions",
+        "above for verification and restoration limitations.",
+        "",
+    ])
     readme_path = output_dir / "README.md"
     readme_path.write_text("\n".join(readme), encoding="utf-8", newline="\n")
 

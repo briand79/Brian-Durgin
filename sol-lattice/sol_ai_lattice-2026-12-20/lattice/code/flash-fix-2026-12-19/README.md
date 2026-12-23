@@ -23,3 +23,37 @@ both `MB1364_VERIFIED=1` after bench sign-off and `BRIAN_FLASH_ORDER=1` from
 Brian, plus a verified bitstream and `FLASH_DRY_RUN=0`. Do not use the real
 flash path without those approvals. See the report for the full gate sequence
 and test history.
+
+<!-- directory-navigation:start -->
+## Start here
+
+Read the existing guidance in this README, then use the index to browse
+subfolders and the manifest to find files in this folder.
+
+## Overview
+
+This folder contains 7 tracked files and 3 tracked subfolders.
+
+## Index
+
+- [Parent folder](../README.md)
+- [constraints/](constraints/README.md)
+- [rtl/](rtl/README.md)
+- [scripts/](scripts/README.md)
+
+## Manifest
+
+- [FLASH_FIX_REPORT_2026-12-19.md](FLASH_FIX_REPORT_2026-12-19.md)
+- [Makefile](Makefile)
+- [README.md](README.md)
+- [SHA256SUMS](SHA256SUMS)
+- [test_flash_fix.py](test_flash_fix.py)
+- [verify_flash_package.py](verify_flash_package.py)
+- [verify_lpf_pins.py](verify_lpf_pins.py)
+
+## Notes
+
+This is a snapshot of Git-tracked files; ignored and untracked files
+are not listed. Refer to the existing documentation for usage, status,
+and limitations.
+<!-- directory-navigation:end -->

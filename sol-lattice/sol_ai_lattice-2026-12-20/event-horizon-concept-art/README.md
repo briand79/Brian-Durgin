@@ -27,3 +27,40 @@ all warp-related research.
 `gate-07-energy-comparison.png` compares calculated wall-point energy densities
 at a 23 m reference radius for different speeds and wall scales. These are
 theoretical estimates, not measurements or evidence of a physical source.
+
+<!-- directory-navigation:start -->
+## Start here
+
+Read the existing guidance in this README, then use the index to browse
+subfolders and the manifest to find files in this folder.
+
+## Overview
+
+This folder contains 11 tracked files and 0 tracked subfolders.
+
+## Index
+
+- [Parent folder](../README.md)
+
+There are no tracked subfolders.
+
+## Manifest
+
+- [carrier-flight-deck-concept.png](carrier-flight-deck-concept.png)
+- [carrier-flight-deck-views-concept.png](carrier-flight-deck-views-concept.png)
+- [carrier-side-hangar-concept.png](carrier-side-hangar-concept.png)
+- [carrier-side-hangar-views-concept.png](carrier-side-hangar-views-concept.png)
+- [gate-07-energy-comparison.png](gate-07-energy-comparison.png)
+- [gate-07-research-infographic.png](gate-07-research-infographic.png)
+- [README.md](README.md)
+- [ship-decks-concept.png](ship-decks-concept.png)
+- [ship-engine-cutaway-concept.png](ship-engine-cutaway-concept.png)
+- [ship-exterior-concept.png](ship-exterior-concept.png)
+- [ship-profile-stern-concept.png](ship-profile-stern-concept.png)
+
+## Notes
+
+This is a snapshot of Git-tracked files; ignored and untracked files
+are not listed. Refer to the existing documentation for usage, status,
+and limitations.
+<!-- directory-navigation:end -->

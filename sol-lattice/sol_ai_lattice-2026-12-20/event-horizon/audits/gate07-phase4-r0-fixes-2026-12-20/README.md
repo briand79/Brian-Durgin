@@ -16,3 +16,35 @@
 python3 gate07_r0_fixes_prototype.py
 python3 test_gate07_r0_fixes.py
 ```
+
+<!-- directory-navigation:start -->
+## Start here
+
+Read the existing guidance in this README, then use the index to browse
+subfolders and the manifest to find files in this folder.
+
+## Overview
+
+This folder contains 6 tracked files and 0 tracked subfolders.
+
+## Index
+
+- [Parent folder](../README.md)
+
+There are no tracked subfolders.
+
+## Manifest
+
+- [GATE07_PHASE4_R0_FIXES_REPORT.md](GATE07_PHASE4_R0_FIXES_REPORT.md)
+- [gate07_r0_fixes_prototype.py](gate07_r0_fixes_prototype.py)
+- [gate07_r0_fixes_results_2026-12-20.json](gate07_r0_fixes_results_2026-12-20.json)
+- [gate07_r0_fixes_summary.csv](gate07_r0_fixes_summary.csv)
+- [README.md](README.md)
+- [test_gate07_r0_fixes.py](test_gate07_r0_fixes.py)
+
+## Notes
+
+This is a snapshot of Git-tracked files; ignored and untracked files
+are not listed. Refer to the existing documentation for usage, status,
+and limitations.
+<!-- directory-navigation:end -->

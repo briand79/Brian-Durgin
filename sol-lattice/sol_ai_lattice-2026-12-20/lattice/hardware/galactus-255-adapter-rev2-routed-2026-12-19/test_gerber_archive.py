@@ -21,8 +21,10 @@ class GerberArchiveTests(unittest.TestCase):
             ))
             extracted = {
                 path.name for path in GERBERS.iterdir()
-                if path.is_file() and path.name != ".gitattributes"
+                if path.is_file() and path.name not in {".gitattributes", "README.md"}
             }
+            self.assertTrue((GERBERS / "README.md").is_file())
+            self.assertNotIn("README.md", names)
             self.assertEqual(extracted, set(names))
             for name in names:
                 with self.subTest(name=name):

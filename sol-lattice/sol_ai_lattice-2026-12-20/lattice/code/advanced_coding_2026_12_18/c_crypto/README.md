@@ -66,3 +66,38 @@ keygen entry points.
 test_vectors.h is generated ML-DSA-87 test data.
 test_main.c is the test runner.
 Makefile builds and runs the tests.
+
+<!-- directory-navigation:start -->
+## Start here
+
+Read the existing guidance in this README, then use the index to browse
+subfolders and the manifest to find files in this folder.
+
+## Overview
+
+This folder contains 9 tracked files and 0 tracked subfolders.
+
+## Index
+
+- [Parent folder](../README.md)
+
+There are no tracked subfolders.
+
+## Manifest
+
+- [aes_gcm.c](aes_gcm.c)
+- [crypto_verify.h](crypto_verify.h)
+- [keccak.c](keccak.c)
+- [keccak.h](keccak.h)
+- [Makefile](Makefile)
+- [mldsa87_verify.c](mldsa87_verify.c)
+- [README.md](README.md)
+- [test_main.c](test_main.c)
+- [test_vectors.h](test_vectors.h)
+
+## Notes
+
+This is a snapshot of Git-tracked files; ignored and untracked files
+are not listed. Refer to the existing documentation for usage, status,
+and limitations.
+<!-- directory-navigation:end -->

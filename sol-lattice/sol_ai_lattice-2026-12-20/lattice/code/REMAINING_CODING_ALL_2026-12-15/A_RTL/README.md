@@ -125,3 +125,35 @@ DAC pin activity, ALL_STOP, glitch tamper zeroize).
   not yet a proven real-world decision system.
 - Law 7 remains unauthorised; `congress_auth` must stay low until
   Congress authorises the USB steward handoff.
+
+<!-- directory-navigation:start -->
+## Start here
+
+Read the existing guidance in this README, then use the index to browse
+subfolders and the manifest to find files in this folder.
+
+## Overview
+
+This folder contains 3 tracked files and 5 tracked subfolders.
+
+## Index
+
+- [Parent folder](../README.md)
+- [A_RTL/](A_RTL/README.md)
+- [constraints/](constraints/README.md)
+- [rtl/](rtl/README.md)
+- [scripts/](scripts/README.md)
+- [tb/](tb/README.md)
+
+## Manifest
+
+- [A_RTL_ADDENDUM_2026-12-15.md](A_RTL_ADDENDUM_2026-12-15.md)
+- [Makefile](Makefile)
+- [README.md](README.md)
+
+## Notes
+
+This is a snapshot of Git-tracked files; ignored and untracked files
+are not listed. Refer to the existing documentation for usage, status,
+and limitations.
+<!-- directory-navigation:end -->

@@ -32,3 +32,36 @@ RTL and formal files contain no comments, no hashes and no dollar signs. Python 
 ## Honest limits
 
 Local simulation and bounded formal proof only, depth 6 cycles for the sequential assertions, exhaustive combinational simulation for quorum and law combinations. No fabrication, no flashing, no board, no physical chip, no real nodes or keys, no deployment, no certification. `final_denied` power-on value uses FPGA-style initialisation; an ASIC version needs a separate always-on latch design. CDC metastability cannot be proved by RTL simulation; synchroniser placement and timing constraints are board work not done here. Congress authorisation for Law 7 has not been obtained; it is an input that defaults to whoever drives the top level, and the gate denies Law 7 without it. Quantum Nine Prime remains software, formulas and tests held and complete, fabrication next.
+
+<!-- directory-navigation:start -->
+## Start here
+
+Read the existing guidance in this README, then use the index to browse
+subfolders and the manifest to find files in this folder.
+
+## Overview
+
+This folder contains 5 tracked files and 4 tracked subfolders.
+
+## Index
+
+- [Parent folder](../README.md)
+- [formal/](formal/README.md)
+- [rtl/](rtl/README.md)
+- [tb/](tb/README.md)
+- [vectors/](vectors/README.md)
+
+## Manifest
+
+- [.gitignore](.gitignore)
+- [gen_q9_vectors.py](gen_q9_vectors.py)
+- [README.md](README.md)
+- [results.json](results.json)
+- [run_rank4.py](run_rank4.py)
+
+## Notes
+
+This is a snapshot of Git-tracked files; ignored and untracked files
+are not listed. Refer to the existing documentation for usage, status,
+and limitations.
+<!-- directory-navigation:end -->

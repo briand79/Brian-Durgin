@@ -19,3 +19,35 @@
 python3 gate07_nbtin_cfrp_stack.py
 pytest -v test_gate07_nbtin_cfrp.py
 ```
+
+<!-- directory-navigation:start -->
+## Start here
+
+Read the existing guidance in this README, then use the index to browse
+subfolders and the manifest to find files in this folder.
+
+## Overview
+
+This folder contains 6 tracked files and 0 tracked subfolders.
+
+## Index
+
+- [Parent folder](../README.md)
+
+There are no tracked subfolders.
+
+## Manifest
+
+- [gate07_nbtin_cfrp_results_2026-12-20.json](gate07_nbtin_cfrp_results_2026-12-20.json)
+- [gate07_nbtin_cfrp_stack.py](gate07_nbtin_cfrp_stack.py)
+- [gate07_nbtin_cfrp_summary.csv](gate07_nbtin_cfrp_summary.csv)
+- [GATE07_PHASE5_NBTIN_CFRP_SPEC.md](GATE07_PHASE5_NBTIN_CFRP_SPEC.md)
+- [README.md](README.md)
+- [test_gate07_nbtin_cfrp.py](test_gate07_nbtin_cfrp.py)
+
+## Notes
+
+This is a snapshot of Git-tracked files; ignored and untracked files
+are not listed. Refer to the existing documentation for usage, status,
+and limitations.
+<!-- directory-navigation:end -->

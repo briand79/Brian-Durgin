@@ -27,3 +27,51 @@ Nothing ordered, manufactured, flashed or deployed. Keys USER_SUPPLY.
 Honest status: software, formulas, design and simulation held and
 complete for this stage. Fabrication, flashing, hardware-born
 keys, real nodes, deployment and outside audit are next.
+
+<!-- directory-navigation:start -->
+## Start here
+
+Read the existing guidance in this README, then use the index to browse
+subfolders and the manifest to find files in this folder.
+
+## Overview
+
+This folder contains 20 tracked files and 4 tracked subfolders.
+
+## Index
+
+- [Parent folder](../README.md)
+- [firmware/](firmware/README.md)
+- [kicad/](kicad/README.md)
+- [tests/](tests/README.md)
+- [wireguard/](wireguard/README.md)
+
+## Manifest
+
+- [.gitattributes](.gitattributes)
+- [01_AUDIT_HAVE_VS_MISSING.md](01_AUDIT_HAVE_VS_MISSING.md)
+- [02_PINOUT_AND_CONNECTORS.md](02_PINOUT_AND_CONNECTORS.md)
+- [04_POWER_THERMAL.md](04_POWER_THERMAL.md)
+- [05_KICAD_PACKAGE.md](05_KICAD_PACKAGE.md)
+- [06_FIRMWARE_DRIVERS.md](06_FIRMWARE_DRIVERS.md)
+- [07_WIREGUARD.md](07_WIREGUARD.md)
+- [08_TESTS.md](08_TESTS.md)
+- [09_BRINGUP_CHECKLIST.md](09_BRINGUP_CHECKLIST.md)
+- [BOM.csv](BOM.csv)
+- [CHEAT_SHEET_GATEWAY_BOARD_2026-12-19.md](CHEAT_SHEET_GATEWAY_BOARD_2026-12-19.md)
+- [CHEAT_SHEET_GATEWAY_BOARD_2026-12-19_RECONSTRUCTED.png](CHEAT_SHEET_GATEWAY_BOARD_2026-12-19_RECONSTRUCTED.png)
+- [GATEWAY_BOARD_REPLACEMENT.png](GATEWAY_BOARD_REPLACEMENT.png)
+- [make_replacement_cheat_sheet.py](make_replacement_cheat_sheet.py)
+- [MANIFEST.json](MANIFEST.json)
+- [pinout.csv](pinout.csv)
+- [power_thermal.py](power_thermal.py)
+- [README.md](README.md)
+- [run_tests.sh](run_tests.sh)
+- [test_manifest_checkout.py](test_manifest_checkout.py)
+
+## Notes
+
+This is a snapshot of Git-tracked files; ignored and untracked files
+are not listed. Refer to the existing documentation for usage, status,
+and limitations.
+<!-- directory-navigation:end -->

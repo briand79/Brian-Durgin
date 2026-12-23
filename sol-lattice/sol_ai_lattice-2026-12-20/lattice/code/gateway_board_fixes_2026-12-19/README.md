@@ -50,3 +50,33 @@ nodes, live Ethernet/WireGuard/USB/SE050 proof, KiCad ERC/DRC
 in KiCad, fabrication, deployment, independent audit.
 WireGuard subnet of record: 10.99.0.0/16. The retired 10.255.0.0/16
 range is no longer of record.
+
+<!-- directory-navigation:start -->
+## Start here
+
+Read the existing guidance in this README, then use the index to browse
+subfolders and the manifest to find files in this folder.
+
+## Overview
+
+This folder contains 3 tracked files and 3 tracked subfolders.
+
+## Index
+
+- [Parent folder](../README.md)
+- [firmware/](firmware/README.md)
+- [kicad/](kicad/README.md)
+- [tests/](tests/README.md)
+
+## Manifest
+
+- [board_fixes.py](board_fixes.py)
+- [README.md](README.md)
+- [run_tests.sh](run_tests.sh)
+
+## Notes
+
+This is a snapshot of Git-tracked files; ignored and untracked files
+are not listed. Refer to the existing documentation for usage, status,
+and limitations.
+<!-- directory-navigation:end -->

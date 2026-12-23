@@ -30,3 +30,33 @@ Defaults: repository `~/workspace/Brian-Durgin`, test results scanned from the p
 ## Gaps paper cannot close
 
 Live services under observation, signed quorum attestations, test runs linked to each exact commit, access/HR/vendor/incident evidence, approved and deployed policies, signatures, and an independent CPA audit. Until those exist and an auditor reports, the honest status stays: not compliant, not certified.
+
+<!-- directory-navigation:start -->
+## Start here
+
+Read the existing guidance in this README, then use the index to browse
+subfolders and the manifest to find files in this folder.
+
+## Overview
+
+This folder contains 5 tracked files and 1 tracked subfolders.
+
+## Index
+
+- [Parent folder](../README.md)
+- [evidence/](evidence/README.md)
+
+## Manifest
+
+- [EVIDENCE_PACK.md](EVIDENCE_PACK.md)
+- [README.md](README.md)
+- [results.json](results.json)
+- [soc2_evidence.py](soc2_evidence.py)
+- [test_soc2_evidence.py](test_soc2_evidence.py)
+
+## Notes
+
+This is a snapshot of Git-tracked files; ignored and untracked files
+are not listed. Refer to the existing documentation for usage, status,
+and limitations.
+<!-- directory-navigation:end -->

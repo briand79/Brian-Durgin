@@ -104,3 +104,33 @@ Advisory module, not deployed, no real sector data, no utility control, no autom
 The SHA-256 seal detects accidental or casual alteration of a record; it is not a keyed signature.
 
 Design by Brian Joseph Durgin. Code by Muse, built with help from @grok.
+
+<!-- directory-navigation:start -->
+## Start here
+
+Read the existing guidance in this README, then use the index to browse
+subfolders and the manifest to find files in this folder.
+
+## Overview
+
+This folder contains 4 tracked files and 0 tracked subfolders.
+
+## Index
+
+- [Parent folder](../README.md)
+
+There are no tracked subfolders.
+
+## Manifest
+
+- [a125_hold_timer.py](a125_hold_timer.py)
+- [A125_spec.md](A125_spec.md)
+- [README.md](README.md)
+- [test_a125_hold_timer.py](test_a125_hold_timer.py)
+
+## Notes
+
+This is a snapshot of Git-tracked files; ignored and untracked files
+are not listed. Refer to the existing documentation for usage, status,
+and limitations.
+<!-- directory-navigation:end -->

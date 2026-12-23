@@ -21,3 +21,32 @@ Status: draft for Brian's ruling. No RTL or A149 code was changed.
 
 - CDC_SYNCHRONIZER_RULING_OPTIONS_2026-12-20.md `2acfcba4c8ed935f1bf1417a2d14688742fc2e8fb4bc4d51637dbbca462ee632`
 - CDC_SYNCHRONIZER_RULING_OPTIONS_2026-12-20.pdf `fd61d0fc3f0cb54db3cf9801b29ca846cc5413aed1a50b7c532a7216acc4389c`
+
+<!-- directory-navigation:start -->
+## Start here
+
+Read the existing guidance in this README, then use the index to browse
+subfolders and the manifest to find files in this folder.
+
+## Overview
+
+This folder contains 3 tracked files and 0 tracked subfolders.
+
+## Index
+
+- [Parent folder](../README.md)
+
+There are no tracked subfolders.
+
+## Manifest
+
+- [CDC_SYNCHRONIZER_RULING_OPTIONS_2026-12-20.md](CDC_SYNCHRONIZER_RULING_OPTIONS_2026-12-20.md)
+- [CDC_SYNCHRONIZER_RULING_OPTIONS_2026-12-20.pdf](CDC_SYNCHRONIZER_RULING_OPTIONS_2026-12-20.pdf)
+- [README.md](README.md)
+
+## Notes
+
+This is a snapshot of Git-tracked files; ignored and untracked files
+are not listed. Refer to the existing documentation for usage, status,
+and limitations.
+<!-- directory-navigation:end -->

@@ -39,3 +39,48 @@ bash run_tests.sh
 ## Limits before real use
 
 Brian's hardware must generate and hold the ML-DSA-87, AES-256-GCM, WireGuard and mTLS keys; certificates and endpoints are USER_SUPPLY. An ML-DSA-87 backend (OpenSSL 3.5 or later, or liboqs) must be present where verification runs. Live nodes, hub deployment, outside audit and certification remain ahead. Zero barrier stays observation only: no utility control, no SCADA, no connection to today's utility, postal, telephone, financial, transport or emergency networks.
+
+<!-- directory-navigation:start -->
+## Start here
+
+Read the existing guidance in this README, then use the index to browse
+subfolders and the manifest to find files in this folder.
+
+## Overview
+
+This folder contains 19 tracked files and 0 tracked subfolders.
+
+## Index
+
+- [Parent folder](../README.md)
+
+There are no tracked subfolders.
+
+## Manifest
+
+- [ADDENDUM_B_NETWORK_CRYPTO_2026-12-15.md](ADDENDUM_B_NETWORK_CRYPTO_2026-12-15.md)
+- [crypto_layer.py](crypto_layer.py)
+- [daemon.py](daemon.py)
+- [envelope.py](envelope.py)
+- [fuzz_parser.py](fuzz_parser.py)
+- [key_ceremony.py](key_ceremony.py)
+- [ledger.py](ledger.py)
+- [mtls.py](mtls.py)
+- [persist.py](persist.py)
+- [README.md](README.md)
+- [replay_store.py](replay_store.py)
+- [run_tests.sh](run_tests.sh)
+- [sol_core.py](sol_core.py)
+- [sol_frame.c](sol_frame.c)
+- [sol_frame.h](sol_frame.h)
+- [test_b_network_crypto.py](test_b_network_crypto.py)
+- [test_sol_frame.c](test_sol_frame.c)
+- [time_sync.py](time_sync.py)
+- [wireguard.py](wireguard.py)
+
+## Notes
+
+This is a snapshot of Git-tracked files; ignored and untracked files
+are not listed. Refer to the existing documentation for usage, status,
+and limitations.
+<!-- directory-navigation:end -->

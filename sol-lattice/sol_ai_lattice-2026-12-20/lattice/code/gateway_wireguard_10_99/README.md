@@ -30,3 +30,41 @@ to program hardware.
 Nine ULX3S I/O assignments were moved from invalid CABGA381 sites to sites
 that pass PNR. Verify physical connector wiring before hardware use. No board
 was flashed or physically tested.
+
+<!-- directory-navigation:start -->
+## Start here
+
+Read the existing guidance in this README, then use the index to browse
+subfolders and the manifest to find files in this folder.
+
+## Overview
+
+This folder contains 11 tracked files and 3 tracked subfolders.
+
+## Index
+
+- [Parent folder](../README.md)
+- [constraints/](constraints/README.md)
+- [rtl/](rtl/README.md)
+- [tb/](tb/README.md)
+
+## Manifest
+
+- [check_timing.py](check_timing.py)
+- [gateway_wireguard_10_99.py](gateway_wireguard_10_99.py)
+- [GATEWAY_WIREGUARD_10_99_REPORT_2026-12-19.md](GATEWAY_WIREGUARD_10_99_REPORT_2026-12-19.md)
+- [Makefile](Makefile)
+- [README.md](README.md)
+- [sol_hw_trust.c](sol_hw_trust.c)
+- [sol_hw_trust.h](sol_hw_trust.h)
+- [test_gateway_wireguard_10_99.py](test_gateway_wireguard_10_99.py)
+- [test_omega_rulings.py](test_omega_rulings.py)
+- [test_sol_hw_trust.c](test_sol_hw_trust.c)
+- [verify_omega_drift.py](verify_omega_drift.py)
+
+## Notes
+
+This is a snapshot of Git-tracked files; ignored and untracked files
+are not listed. Refer to the existing documentation for usage, status,
+and limitations.
+<!-- directory-navigation:end -->

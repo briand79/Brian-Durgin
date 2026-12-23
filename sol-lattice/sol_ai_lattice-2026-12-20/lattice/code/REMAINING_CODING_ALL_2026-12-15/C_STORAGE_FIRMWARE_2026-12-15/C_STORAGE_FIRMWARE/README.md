@@ -100,3 +100,34 @@ BOARD_INDUSTRY_STANDARDS_2026-12-15 (ULX3S ECP5 25 MHz, NUCLEO-H753ZI,
 SE050, Nitrokey, NVMe/eMMC ruling), SOL_C_LAYERS_2026-12-15 (C bottom
 layers, HW trust USER_SUPPLY). This package extends those; it does not
 overwrite them.
+
+<!-- directory-navigation:start -->
+## Start here
+
+Read the existing guidance in this README, then use the index to browse
+subfolders and the manifest to find files in this folder.
+
+## Overview
+
+This folder contains 2 tracked files and 5 tracked subfolders.
+
+## Index
+
+- [Parent folder](../README.md)
+- [config/](config/README.md)
+- [firmware/](firmware/README.md)
+- [scripts/](scripts/README.md)
+- [storage/](storage/README.md)
+- [tests/](tests/README.md)
+
+## Manifest
+
+- [ADDENDUM_C_STORAGE_FIRMWARE_2026-12-15.md](ADDENDUM_C_STORAGE_FIRMWARE_2026-12-15.md)
+- [README.md](README.md)
+
+## Notes
+
+This is a snapshot of Git-tracked files; ignored and untracked files
+are not listed. Refer to the existing documentation for usage, status,
+and limitations.
+<!-- directory-navigation:end -->

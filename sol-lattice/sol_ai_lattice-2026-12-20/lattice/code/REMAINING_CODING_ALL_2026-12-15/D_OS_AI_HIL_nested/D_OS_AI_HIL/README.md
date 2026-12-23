@@ -38,3 +38,38 @@ Result 2026-12-15: **40 tests ran, 40 passed, 0 failed** (Core 3, Logging 2, Ins
 ## USER_SUPPLY items before any real use
 
 Binary and config paths, service account creation on each target, IP allow-list, credential environment file, AI vendor endpoints/models/credentials and an operator-provided HTTPS transport, update signing key and verifier, authenticator credential and verifier, HIL board attachment, log retention values. Each refuses or stays dry-run until Brian enrolls it.
+
+<!-- directory-navigation:start -->
+## Start here
+
+Read the existing guidance in this README, then use the index to browse
+subfolders and the manifest to find files in this folder.
+
+## Overview
+
+This folder contains 9 tracked files and 2 tracked subfolders.
+
+## Index
+
+- [Parent folder](../README.md)
+- [installers/](installers/README.md)
+- [tests/](tests/README.md)
+
+## Manifest
+
+- [ADDENDUM.md](ADDENDUM.md)
+- [ai_adapters.py](ai_adapters.py)
+- [core.py](core.py)
+- [hil_rig.py](hil_rig.py)
+- [operator_ai.py](operator_ai.py)
+- [README.md](README.md)
+- [service_installers.py](service_installers.py)
+- [signed_updates.py](signed_updates.py)
+- [sol_logging.py](sol_logging.py)
+
+## Notes
+
+This is a snapshot of Git-tracked files; ignored and untracked files
+are not listed. Refer to the existing documentation for usage, status,
+and limitations.
+<!-- directory-navigation:end -->

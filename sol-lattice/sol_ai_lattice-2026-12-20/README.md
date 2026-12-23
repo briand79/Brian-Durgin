@@ -87,3 +87,47 @@ The SHA-256 seal detects record alteration but is not a keyed signature. Reposit
 (`.git`) and the active root `.gitignore` remain outside this subsystem.
 The latest-record check prevents accidental use of stale model output within an instance;
 it is not authentication, durable replay protection, or a substitute for trusted signatures.
+
+<!-- directory-navigation:start -->
+## Start here
+
+Read the existing guidance in this README, then use the index to browse
+subfolders and the manifest to find files in this folder.
+
+## Overview
+
+This folder contains 9 tracked files and 11 tracked subfolders.
+
+## Index
+
+- [Parent folder](../README.md)
+- [bitcoin/](bitcoin/README.md)
+- [cad-downloads/](cad-downloads/README.md)
+- [cad-tests/](cad-tests/README.md)
+- [event-horizon/](event-horizon/README.md)
+- [event-horizon-concept-art/](event-horizon-concept-art/README.md)
+- [event-horizon-download-parts/](event-horizon-download-parts/README.md)
+- [lattice/](lattice/README.md)
+- [plane-omega-prime/](plane-omega-prime/README.md)
+- [q9/](q9/README.md)
+- [reports/](reports/README.md)
+- [sol-lattice/](sol-lattice/README.md)
+
+## Manifest
+
+- [.gitignore](.gitignore)
+- [MUSE_VIDEO_SCRIPTS_BY_FOLDER.md](MUSE_VIDEO_SCRIPTS_BY_FOLDER.md)
+- [README.md](README.md)
+- [REPOSITORY_OVERVIEW.md](REPOSITORY_OVERVIEW.md)
+- [sol_ai_lattice.py](sol_ai_lattice.py)
+- [sol_lattice_demo.py](sol_lattice_demo.py)
+- [test_event_horizon_available_sources.py](test_event_horizon_available_sources.py)
+- [test_simulation_boundaries.py](test_simulation_boundaries.py)
+- [test_sol_ai_lattice.py](test_sol_ai_lattice.py)
+
+## Notes
+
+This is a snapshot of Git-tracked files; ignored and untracked files
+are not listed. Refer to the existing documentation for usage, status,
+and limitations.
+<!-- directory-navigation:end -->

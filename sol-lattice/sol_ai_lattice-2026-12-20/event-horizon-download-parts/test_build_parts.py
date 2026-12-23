@@ -3,6 +3,7 @@ import subprocess
 import tempfile
 import unittest
 import zipfile
+from unittest import mock
 
 import build_parts
 
@@ -26,6 +27,9 @@ class DownloadPartsTests(unittest.TestCase):
             )
             self.assertNotIn("[Gate 07 cheat sheet]", readme)
             self.assertIn("use **all** parts", readme)
+            for heading in ("Start here", "Overview", "Index", "Manifest", "Notes"):
+                self.assertIn("## " + heading, readme)
+            self.assertIn("[MANIFEST.csv](MANIFEST.csv)", readme)
 
     def test_partition_keeps_groups_and_caps_source_bytes(self):
         sizes = {
@@ -75,6 +79,17 @@ class DownloadPartsTests(unittest.TestCase):
     def test_rejects_a_single_file_over_the_limit(self):
         with self.assertRaisesRegex(ValueError, "exceeds the part-size limit"):
             build_parts.partition_files({"one/file.bin": 11}, max_part_bytes=10)
+
+    def test_failed_zip_write_preserves_existing_archive(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            archive = pathlib.Path(tmp) / "part.zip"
+            archive.write_bytes(b"existing")
+            entries = {"file.txt": {"data": b"data", "mode": 0o100644}}
+            with mock.patch.object(zipfile.ZipFile, "writestr", side_effect=OSError("write failed")):
+                with self.assertRaisesRegex(OSError, "write failed"):
+                    build_parts._write_zip(archive, entries, ["file.txt"])
+            self.assertEqual(archive.read_bytes(), b"existing")
+            self.assertEqual(list(pathlib.Path(tmp).iterdir()), [archive])
 
     def test_generated_parts_reconstruct_all_tracked_files(self):
         script_dir = pathlib.Path(__file__).resolve().parent

@@ -22,3 +22,33 @@ Get-FileHash .\event-horizon-cad-exploratory-2026-12-20.zip -Algorithm SHA256
 ```
 
 Compare the displayed hash with the value in `SHA256SUMS`.
+
+<!-- directory-navigation:start -->
+## Start here
+
+Read the existing guidance in this README, then use the index to browse
+subfolders and the manifest to find files in this folder.
+
+## Overview
+
+This folder contains 4 tracked files and 0 tracked subfolders.
+
+## Index
+
+- [Parent folder](../README.md)
+
+There are no tracked subfolders.
+
+## Manifest
+
+- [event-horizon-cad-exploratory-2026-12-20.zip](event-horizon-cad-exploratory-2026-12-20.zip)
+- [README.md](README.md)
+- [SHA256SUMS](SHA256SUMS)
+- [test_cad_download.py](test_cad_download.py)
+
+## Notes
+
+This is a snapshot of Git-tracked files; ignored and untracked files
+are not listed. Refer to the existing documentation for usage, status,
+and limitations.
+<!-- directory-navigation:end -->
