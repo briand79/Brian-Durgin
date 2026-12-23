@@ -81,6 +81,67 @@ class VisualSimulationTests(unittest.TestCase):
             root.destroy()
 
 
+@unittest.skipUnless(
+    importlib.util.find_spec("tkinter") and importlib.util.find_spec("_tkinter"),
+    "Tkinter is not installed",
+)
+class VisualFileBrowserTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location("browse_sol_lattice", ROOT / "browse_sol_lattice.py")
+        cls.browser = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.browser)
+
+    def test_preview_text_binary_and_large_files(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            text = root / "notes.md"
+            text.write_text("Test notes", encoding="utf-8")
+            self.assertEqual(self.browser.preview_file(root, text), "Test notes")
+            text.write_bytes(b"binary\0data")
+            self.assertIn("Binary file", self.browser.preview_file(root, text))
+            text.write_bytes(b"a" * (self.browser.PREVIEW_LIMIT - 1) + "é".encode("utf-8"))
+            self.assertIn("Preview limited", self.browser.preview_file(root, text))
+
+    def test_rejects_files_outside_repository(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / "repo"
+            root.mkdir()
+            other = Path(directory) / "other.txt"
+            other.write_text("outside")
+            with self.assertRaisesRegex(ValueError, "outside the repository"):
+                self.browser.preview_file(root, other)
+
+    def test_subsystem_shortcuts_point_to_existing_folders(self):
+        for name, path in self.browser.SUBSYSTEMS.items():
+            with self.subTest(name=name):
+                self.assertTrue((ROOT / path).is_dir())
+
+    @unittest.skipUnless(os.name == "nt", "Windows visual interface")
+    def test_window_navigates_and_previews_without_executing_files(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root_dir = Path(directory)
+            folder = root_dir / "example"
+            folder.mkdir()
+            (folder / "test.cmd").write_text("echo do not run", encoding="utf-8")
+            window = self.browser.tk.Tk()
+            try:
+                window.withdraw()
+                app = self.browser.BrowserWindow(window, root_dir)
+                app.files.selection_set(0)
+                app.open_item()
+                self.assertEqual(app.current, folder)
+                app.files.selection_set(0)
+                app.select_item()
+                self.assertIn("echo do not run", app.preview.get("1.0", "end"))
+                app.open_item()
+                self.assertEqual(app.current, folder)
+                app.go_up()
+                self.assertEqual(app.current, root_dir)
+            finally:
+                window.destroy()
+
+
 @unittest.skipUnless(os.name == "nt", "Windows launcher")
 class WindowsDemoLauncherTests(unittest.TestCase):
     def run_launcher(self, launcher, input_text="\n", **kwargs):
@@ -136,6 +197,17 @@ class WindowsDemoLauncherTests(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             self.assertIn("VISUAL STARTED", result.stdout)
             self.assertIn("Press any key to close", result.stdout)
+
+    def test_browser_launcher_invokes_browser_script(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / "project with spaces"
+            root.mkdir()
+            for name in ("RUN_SOL_LATTICE.cmd", "BROWSE_SOL_LATTICE.cmd"):
+                shutil.copy(ROOT / name, root)
+            (root / "browse_sol_lattice.py").write_text("print('BROWSER STARTED')\n")
+            result = self.run_launcher(root / "BROWSE_SOL_LATTICE.cmd", cwd=directory)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertIn("BROWSER STARTED", result.stdout)
 
     def test_runs_from_another_directory_and_keeps_output(self):
         with tempfile.TemporaryDirectory() as directory:

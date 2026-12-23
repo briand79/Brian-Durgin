@@ -8,6 +8,8 @@ Links open files in the branch you are viewing.
 
 - [.gitignore](../.gitignore)
 - [BACKUP.md](../BACKUP.md)
+- [BROWSE_SOL_LATTICE.cmd](../BROWSE_SOL_LATTICE.cmd)
+- [browse_sol_lattice.py](../browse_sol_lattice.py)
 - [generate_directory_navigation.py](../generate_directory_navigation.py)
 - [generate_shareable_file_index.py](../generate_shareable_file_index.py)
 - [README.md](../README.md)

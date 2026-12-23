@@ -4,13 +4,18 @@ set "SCRIPT=%~dp0sol-lattice\sol_ai_lattice-2026-12-20\sol_lattice_demo.py"
 set "RESULT=1"
 set "MODE="
 
-echo Sol Lattice simulation only. No hardware is controlled.
+echo Sol Lattice tools. Simulations do not control hardware.
 echo.
 if "%~1"=="" goto start
 if "%~1"=="--interactive" goto interactive
 if "%~1"=="--visual" goto visual
+if "%~1"=="--browse" goto browse
 echo Unrecognized launcher option.
 goto finish
+
+:browse
+set "SCRIPT=%~dp0browse_sol_lattice.py"
+goto start
 
 :visual
 set "SCRIPT=%~dp0sol-lattice\sol_ai_lattice-2026-12-20\sol_lattice_visual.py"

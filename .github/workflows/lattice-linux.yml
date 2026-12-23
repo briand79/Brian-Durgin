@@ -57,7 +57,7 @@ jobs:
       - name: Run Windows simulation launcher checks
         if: runner.os == 'Windows'
         working-directory: .
-        run: python -m unittest -v test_cheat_sheet_launchers.WindowsDemoLauncherTests test_cheat_sheet_launchers.VisualSimulationTests
+        run: python -m unittest -v test_cheat_sheet_launchers.WindowsDemoLauncherTests test_cheat_sheet_launchers.VisualSimulationTests test_cheat_sheet_launchers.VisualFileBrowserTests
 
   lattice-tests:
     runs-on: ubuntu-latest

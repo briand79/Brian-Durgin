@@ -4,6 +4,7 @@
 On Windows, `RUN_SOL_LATTICE.cmd` runs the default simulation and keeps the
 result window open; `TRY_SOL_LATTICE.cmd` lets you choose simulated inputs.
 For a visual interface, use `VISUAL_SOL_LATTICE.cmd`.
+Use `BROWSE_SOL_LATTICE.cmd` to browse the extracted files and subsystems.
 
 The main Sol AI Lattice repository and subsystem documentation are under
 [`sol-lattice/sol_ai_lattice-2026-12-20/`](sol-lattice/sol_ai_lattice-2026-12-20/README.md).
@@ -408,7 +409,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 22 tracked files and 6 tracked subfolders.
+This folder contains 24 tracked files and 6 tracked subfolders.
 
 ## Index
 
@@ -423,6 +424,8 @@ This folder contains 22 tracked files and 6 tracked subfolders.
 
 - [.gitignore](.gitignore)
 - [BACKUP.md](BACKUP.md)
+- [BROWSE_SOL_LATTICE.cmd](BROWSE_SOL_LATTICE.cmd)
+- [browse_sol_lattice.py](browse_sol_lattice.py)
 - [generate_directory_navigation.py](generate_directory_navigation.py)
 - [generate_shareable_file_index.py](generate_shareable_file_index.py)
 - [README.md](README.md)

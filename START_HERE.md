@@ -21,6 +21,12 @@ For a visual screen, double-click `VISUAL_SOL_LATTICE.cmd`. Select a sector,
 enter a value, and click **Run simulation**. Change the inputs and run again
 to compare results. It requires Python's Tkinter component.
 
+To browse the extracted files visually, double-click `BROWSE_SOL_LATTICE.cmd`.
+Choose a subsystem or open folders to see their files. Text files can be
+previewed; use **Open folder in Windows** for images or other file types.
+The browser does not automatically run files. It requires Python's Tkinter
+component and does not provide a separate interface for every tool.
+
 ## Subsystems
 
 - **Sol Lattice:** [Start and tests](sol-lattice/sol_ai_lattice-2026-12-20/lattice/cheat-sheets/START_HERE.md) |
