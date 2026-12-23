@@ -1,6 +1,7 @@
 # cheat-sheets
 
 [Start here](START_HERE.md) for setup and the safe research-test launcher.
+[Shortcuts](shortcuts.md) provides concise links to the research documents.
 
 This directory index lists tracked files and subfolders. Consult the linked files and project documentation for their purpose and status.
 
@@ -19,7 +20,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 7 tracked files and 0 tracked subfolders.
+This folder contains 8 tracked files and 0 tracked subfolders.
 
 ## Index
 
@@ -35,6 +36,7 @@ There are no tracked subfolders.
 - [GATE_07_RESEARCH_CHEAT_SHEET.md](GATE_07_RESEARCH_CHEAT_SHEET.md)
 - [README.md](README.md)
 - [RUN_ME.py](RUN_ME.py)
+- [shortcuts.md](shortcuts.md)
 - [START_HERE.md](START_HERE.md)
 
 ## Notes

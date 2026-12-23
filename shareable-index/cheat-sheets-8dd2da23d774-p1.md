@@ -12,4 +12,5 @@ Links open files in the branch you are viewing.
 - [GATE_07_RESEARCH_CHEAT_SHEET.md](../sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/cheat-sheets/GATE_07_RESEARCH_CHEAT_SHEET.md)
 - [README.md](../sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/cheat-sheets/README.md)
 - [RUN_ME.py](../sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/cheat-sheets/RUN_ME.py)
+- [shortcuts.md](../sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/cheat-sheets/shortcuts.md)
 - [START_HERE.md](../sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/cheat-sheets/START_HERE.md)

@@ -3,6 +3,8 @@
 These are theoretical research materials, not a working drive or evidence
 that a physical energy source has been demonstrated.
 
+Use the [shortcuts](shortcuts.md) for concise links to historical documents.
+
 - [Gate 07 research cheat sheet](GATE_07_RESEARCH_CHEAT_SHEET.md): the
   reference calculation, interactive calculator, and limits.
 - [Event Horizon source and downloads](../../event-horizon-download-parts/README.md).
