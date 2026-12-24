@@ -20,7 +20,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 8 tracked files and 0 tracked subfolders.
+This folder contains 9 tracked files and 0 tracked subfolders.
 
 ## Index
 
@@ -30,6 +30,7 @@ There are no tracked subfolders.
 
 ## Manifest
 
+- [ECLIPSE_FORMULA_ORIGIN_2026-08-13.md](ECLIPSE_FORMULA_ORIGIN_2026-08-13.md)
 - [EVENT_HORIZON_ADVANCED_TEST_AND_FIXES_2026-12-19.md](EVENT_HORIZON_ADVANCED_TEST_AND_FIXES_2026-12-19.md)
 - [EVENT_HORIZON_COMPLETE_2026-12-19.md](EVENT_HORIZON_COMPLETE_2026-12-19.md)
 - [EVENT_HORIZON_HOLES_AUDIT_2026-12-19.md](EVENT_HORIZON_HOLES_AUDIT_2026-12-19.md)
