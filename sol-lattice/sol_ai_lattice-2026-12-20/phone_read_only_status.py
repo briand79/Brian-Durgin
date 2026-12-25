@@ -14,6 +14,19 @@ DEFAULT_REPORT = (
 ALLOWED_STATES = {"HOLD", "IDLE"}
 
 
+def _unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("duplicate JSON key: " + key)
+        result[key] = value
+    return result
+
+
+def _reject_nonfinite(value):
+    raise ValueError("non-standard JSON number: " + value)
+
+
 def build_phone_status_view(report, source_name):
     """Return a minimized simulation-only view without inferring live health."""
     if not isinstance(report, dict):
@@ -101,8 +114,11 @@ def main(argv=None):
 
     try:
         with pathlib.Path(args.input).open(encoding="utf-8") as handle:
-            report = json.load(handle)
-    except (OSError, UnicodeError, json.JSONDecodeError) as error:
+            report = json.load(
+                handle, object_pairs_hook=_unique_object,
+                parse_constant=_reject_nonfinite,
+            )
+    except (OSError, UnicodeError, ValueError) as error:
         print("Could not read simulation report: " + str(error), file=sys.stderr)
         return 2
 
