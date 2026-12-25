@@ -1,15 +1,15 @@
 # Bitcoin cheat sheets
 
-Start with [setup and run instructions](START_HERE.md). The default
+Start with [setup and run instructions](start-here.md). The default
 [test launcher](RUN_ME.py) runs offline with mocked RPC and disables the live
-Signet smoke test. The [research brief](BITCOIN_PROJECT_BRIEF.md) is dated
+Signet smoke test. The [research brief](bitcoin-project-brief.md) is dated
 background research, not a current market guide.
 
 ## Contents
 
-- [BITCOIN_PROJECT_BRIEF.md](BITCOIN_PROJECT_BRIEF.md)
+- [bitcoin-project-brief.md](bitcoin-project-brief.md)
 - [RUN_ME.py](RUN_ME.py)
-- [START_HERE.md](START_HERE.md)
+- [start-here.md](start-here.md)
 - [test_run_me.py](test_run_me.py)
 
 <!-- directory-navigation:start -->
@@ -30,10 +30,10 @@ There are no tracked subfolders.
 
 ## Manifest
 
-- [BITCOIN_PROJECT_BRIEF.md](BITCOIN_PROJECT_BRIEF.md)
+- [bitcoin-project-brief.md](bitcoin-project-brief.md)
 - [README.md](README.md)
 - [RUN_ME.py](RUN_ME.py)
-- [START_HERE.md](START_HERE.md)
+- [start-here.md](start-here.md)
 - [test_run_me.py](test_run_me.py)
 
 ## Notes

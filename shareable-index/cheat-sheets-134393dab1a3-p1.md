@@ -66,4 +66,4 @@ Links open files in the branch you are viewing.
 - [SOC2_SECURITY_OPS_CHEAT_SHEET_2026-12-19.md](../sol-lattice/sol_ai_lattice-2026-12-20/lattice/cheat-sheets/SOC2_SECURITY_OPS_CHEAT_SHEET_2026-12-19.md)
 - [SOL_LATTICE_PLANE_ACT_LIFECYCLE_PAPER_2026-12-19.md](../sol-lattice/sol_ai_lattice-2026-12-20/lattice/cheat-sheets/SOL_LATTICE_PLANE_ACT_LIFECYCLE_PAPER_2026-12-19.md)
 - [SOL_LATTICE_VLAN_CHEAT_SHEET_2026-12-19.md](../sol-lattice/sol_ai_lattice-2026-12-20/lattice/cheat-sheets/SOL_LATTICE_VLAN_CHEAT_SHEET_2026-12-19.md)
-- [START_HERE.md](../sol-lattice/sol_ai_lattice-2026-12-20/lattice/cheat-sheets/START_HERE.md)
+- [start-here.md](../sol-lattice/sol_ai_lattice-2026-12-20/lattice/cheat-sheets/start-here.md)

@@ -74,5 +74,5 @@ comment, recipient, and amount before updating the entry. A mismatch or
 missing transaction raises an error; do not bypass it.
 
 See the [subsystem guide](README.md) and
-[Bitcoin start guide](compatibility/cheat-sheets/START_HERE.md) for setup
+[Bitcoin start guide](compatibility/cheat-sheets/start-here.md) for setup
 and test-network limitations.

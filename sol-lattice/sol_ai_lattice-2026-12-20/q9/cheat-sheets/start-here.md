@@ -15,7 +15,7 @@ The launcher runs the Quantum Nine Prime Python simulation test only and
 returns a nonzero exit code on failure. It does not build RTL or test
 hardware. On Linux or macOS, use `python3` and forward slashes. For separate
 system-tool requirements, see the [setup guide](../../../../docs/SETUP.md).
-For interrupted checks, see the [recovery guide](../../../../docs/RECOVERY_GUIDE.md).
+For interrupted checks, see the [recovery guide](../../../../docs/recovery-guide.md).
 
 ## Short links to historical post kits
 

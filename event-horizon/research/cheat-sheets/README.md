@@ -1,6 +1,6 @@
 # cheat-sheets
 
-[Start here](START_HERE.md) for setup and the safe research-test launcher.
+[Start here](start-here.md) for setup and the safe research-test launcher.
 [Shortcuts](shortcuts.md) provides concise links to the research documents.
 
 This directory index lists tracked files and subfolders. Consult the linked files and project documentation for their purpose and status.
@@ -38,7 +38,7 @@ There are no tracked subfolders.
 - [README.md](README.md)
 - [RUN_ME.py](RUN_ME.py)
 - [shortcuts.md](shortcuts.md)
-- [START_HERE.md](START_HERE.md)
+- [start-here.md](start-here.md)
 
 ## Notes
 

@@ -14,4 +14,4 @@ Links open files in the branch you are viewing.
 - [README.md](../event-horizon/research/cheat-sheets/README.md)
 - [RUN_ME.py](../event-horizon/research/cheat-sheets/RUN_ME.py)
 - [shortcuts.md](../event-horizon/research/cheat-sheets/shortcuts.md)
-- [START_HERE.md](../event-horizon/research/cheat-sheets/START_HERE.md)
+- [start-here.md](../event-horizon/research/cheat-sheets/start-here.md)

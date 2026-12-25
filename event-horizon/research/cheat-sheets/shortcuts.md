@@ -9,5 +9,5 @@ drive or evidence of a physical energy source.
 - [Historical project summary](EVENT_HORIZON_COMPLETE_2026-12-19.md)
 - [Historical holes audit](EVENT_HORIZON_HOLES_AUDIT_2026-12-19.md)
 
-For runnable research tests and their limits, see [Start here](START_HERE.md).
+For runnable research tests and their limits, see [Start here](start-here.md).
 CAD models are exploratory and not approved for fabrication.

@@ -11,7 +11,7 @@ import build_parts
 
 
 DOWNLOADS_DIR = pathlib.Path(__file__).resolve().parent / "downloads"
-DEFAULT_DESTINATION = pathlib.Path(__file__).resolve().parent.parent
+DEFAULT_DESTINATION = pathlib.Path(__file__).resolve().parents[2]
 SHA256_PATTERN = re.compile(r"^[0-9a-fA-F]{64}$")
 ARCHIVE_ROOT_PARTS = pathlib.PurePosixPath(build_parts.ARCHIVE_ROOT).parts
 

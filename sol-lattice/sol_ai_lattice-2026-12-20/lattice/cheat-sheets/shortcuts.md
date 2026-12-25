@@ -10,4 +10,4 @@ not deployed systems or certified hardware. Network plans may be superseded.
 - [Flash-fix notes](CHEAT_SHEET_FLASH_FIX_2026-12-19.md)
 - [Deep Paper Layer](deep-paper-layer-2026-12-19/README.md)
 
-For the runnable simulation tests and their limits, see [Start here](START_HERE.md).
+For the runnable simulation tests and their limits, see [Start here](start-here.md).

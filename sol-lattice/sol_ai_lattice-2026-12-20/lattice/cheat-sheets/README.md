@@ -1,6 +1,6 @@
 # Lattice cheat sheets and papers
 
-[Start here](START_HERE.md) for the setup and selected-check launcher.
+[Start here](start-here.md) for the setup and selected-check launcher.
 [Shortcuts](shortcuts.md) provides concise links to selected papers.
 
 This folder collects Lattice design notes, cheat sheets, and historical paper
@@ -95,7 +95,7 @@ This folder contains 34 tracked files and 1 tracked subfolders.
 - [SOC2_SECURITY_OPS_CHEAT_SHEET_2026-12-19.md](SOC2_SECURITY_OPS_CHEAT_SHEET_2026-12-19.md)
 - [SOL_LATTICE_PLANE_ACT_LIFECYCLE_PAPER_2026-12-19.md](SOL_LATTICE_PLANE_ACT_LIFECYCLE_PAPER_2026-12-19.md)
 - [SOL_LATTICE_VLAN_CHEAT_SHEET_2026-12-19.md](SOL_LATTICE_VLAN_CHEAT_SHEET_2026-12-19.md)
-- [START_HERE.md](START_HERE.md)
+- [start-here.md](start-here.md)
 
 ## Notes
 

@@ -18,7 +18,7 @@ On Linux or macOS, use `python3` and forward slashes. See the
 
 For an interactive advisory simulation, see the
 [Sol Lattice guide](../../README.md).
-See the [recovery guide](../../../../docs/RECOVERY_GUIDE.md) for interrupted runs.
+See the [recovery guide](../../../../docs/recovery-guide.md) for interrupted runs.
 
 Use the [shortcuts](shortcuts.md) for concise links to selected historical
 cheat sheets and papers.

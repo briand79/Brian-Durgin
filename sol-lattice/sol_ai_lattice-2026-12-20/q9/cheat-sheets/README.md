@@ -1,6 +1,6 @@
 # cheat-sheets
 
-[Start here](START_HERE.md) for the Python simulation-test launcher and limits.
+[Start here](start-here.md) for the Python simulation-test launcher and limits.
 Short post-kit shortcuts: [original](build-film.md) and
 [A89 update](build-film-a89.md). They preserve the original historical files.
 
@@ -49,7 +49,7 @@ There are no tracked subfolders.
 - [QUANTUM_NINE_PRIME_MASTER_BUILD_FILM_POSTKIT_2026-12-13.md](QUANTUM_NINE_PRIME_MASTER_BUILD_FILM_POSTKIT_2026-12-13.md)
 - [README.md](README.md)
 - [RUN_ME.py](RUN_ME.py)
-- [START_HERE.md](START_HERE.md)
+- [start-here.md](start-here.md)
 
 ## Notes
 

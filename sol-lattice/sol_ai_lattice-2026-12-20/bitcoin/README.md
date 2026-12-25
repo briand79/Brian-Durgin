@@ -96,7 +96,7 @@ adapter verifies that the wallet transaction comment, recipient, and amount matc
 the manifest before reconciling. The manifest contains addresses and amounts, so
 keep its local database access-controlled and backed up appropriately.
 For uncertain sends and confirmation updates, follow the
-[transaction recovery guide](TRANSACTION_RECOVERY.md).
+[transaction recovery guide](transaction-recovery.md).
 
 The adapter does not implement consensus, run a node, or enable mainnet
 transactions. `decide` accepts only a `VerifiedEnvelope` returned by
@@ -137,7 +137,7 @@ This folder contains 4 tracked files and 2 tracked subfolders.
 - [bitcoin-signet.conf.example](bitcoin-signet.conf.example)
 - [README.md](README.md)
 - [requirements.txt](requirements.txt)
-- [TRANSACTION_RECOVERY.md](TRANSACTION_RECOVERY.md)
+- [transaction-recovery.md](transaction-recovery.md)
 
 ## Notes
 

@@ -6,7 +6,7 @@ These cases define future acceptance expectations only; they are not
 instructions to test a live network or device.
 
 The matrix follows the proposed phone-to-Lattice path and the
-[read-only status data contract](PHONE_READ_ONLY_STATUS_DATA_CONTRACT_2026-12-25.md).
+[read-only status data contract](phone-read-only-status-data-contract.md).
 All connection details and test evidence remain unknown until an
 authorized owner approves a lab scope.
 

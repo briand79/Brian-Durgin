@@ -1,6 +1,6 @@
 # Brian-Durgin
 
-[Start here](docs/START_HERE.md) for subsystem setup, shortcuts, and tests.
+[Start here](docs/start-here.md) for subsystem setup, shortcuts, and tests.
 On Windows, the launchers are under `tools/launchers/`: `RUN_SOL_LATTICE.cmd`
 runs the default simulation, `TRY_SOL_LATTICE.cmd` chooses simulated inputs,
 and `VISUAL_SOL_LATTICE.cmd` opens the visual demo. Use
@@ -19,9 +19,9 @@ The main Sol AI Lattice repository and subsystem documentation are under
 The repository describes paper and simulation work as such; it does not claim
 that hardware has been flashed, fabricated, or deployed.
 
-For runnable suites and their limits, see the [simulation test guide](docs/SIMULATION_TESTS_README.md).
+For runnable suites and their limits, see the [simulation test guide](docs/simulation-tests.md).
 For a Python environment and optional dependencies, see the [setup guide](docs/SETUP.md).
-See [run examples](docs/RUN_EXAMPLES.md) and [recovery guidance](docs/RECOVERY_GUIDE.md)
+See [run examples](docs/run-examples.md) and [recovery guidance](docs/recovery-guide.md)
 for the main runnable components.
 See the [backup guide](docs/BACKUP.md) for file snapshots and Git history.
 

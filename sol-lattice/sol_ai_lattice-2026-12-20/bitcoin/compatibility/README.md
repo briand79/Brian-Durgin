@@ -1,8 +1,8 @@
 # Bitcoin
 
-Start with the [Bitcoin cheat sheets](cheat-sheets/START_HERE.md) for setup,
+Start with the [Bitcoin cheat sheets](cheat-sheets/start-here.md) for setup,
 the safe test launcher, and the optional live Signet check. The dated research
-brief is in [`cheat-sheets/`](cheat-sheets/BITCOIN_PROJECT_BRIEF.md).
+brief is in [`cheat-sheets/`](cheat-sheets/bitcoin-project-brief.md).
 The supported Bitcoin code lives in the Sol AI Lattice subsystem:
 
 - [Bitcoin Core RPC adapter](../code/bitcoin_core_rpc.py)

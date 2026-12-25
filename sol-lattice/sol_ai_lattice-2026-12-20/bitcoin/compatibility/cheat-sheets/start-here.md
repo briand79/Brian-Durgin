@@ -2,7 +2,7 @@
 
 The runnable code is a **test-network prototype**, not Bitcoin Core or a
 production wallet. Default tests use mocked RPC, do not need a node, and do
-not send transactions. The [research brief](BITCOIN_PROJECT_BRIEF.md) is a
+not send transactions. The [research brief](bitcoin-project-brief.md) is a
 dated historical document, not a current market or financial guide.
 
 ## 1. Set up
@@ -65,9 +65,9 @@ mainnet wallet with this prototype.
   test-network configuration, transaction safeguards, and limitations.
 - [Code and test index](../../code/README.md).
 - [Signet configuration example](../../bitcoin-signet.conf.example)
-  and [transaction recovery guide](../../TRANSACTION_RECOVERY.md).
-- [Project research brief](BITCOIN_PROJECT_BRIEF.md): dated background research.
-- [Repository test guide](../../../../../docs/SIMULATION_TESTS_README.md).
+  and [transaction recovery guide](../../transaction-recovery.md).
+- [Project research brief](bitcoin-project-brief.md): dated background research.
+- [Repository test guide](../../../../../docs/simulation-tests.md).
 
 **Limits:** No mainnet support or production readiness is claimed. Replay
 protection is in-process only; signer identity, key management, persistent

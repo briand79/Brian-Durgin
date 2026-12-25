@@ -13,7 +13,7 @@ check the error before rerunning. The setup command reuses an existing virtual
 environment and rejects an existing non-environment directory. Do not remove
 or overwrite an existing environment without inspecting it first.
 
-The [test guide](SIMULATION_TESTS_README.md) lists separate suites and
+The [test guide](simulation-tests.md) lists separate suites and
 dependencies. A skipped test means its check did not run; a passing simulation
 does not establish hardware safety, security, or deployment readiness.
 
@@ -64,7 +64,7 @@ See the [download instructions](../event-horizon/download-parts/downloads/README
 
 ## Bitcoin and persistent state
 
-The [transaction recovery guide](../sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/TRANSACTION_RECOVERY.md)
+The [transaction recovery guide](../sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/transaction-recovery.md)
 explains how to handle an uncertain test-network broadcast. Never retry
 blindly or discard the manifest. Other packages may have their own persistent
 state and recovery rules: inspect their implementation and documentation

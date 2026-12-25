@@ -43,28 +43,28 @@ separate interface for every tool.
 
 ## Subsystems
 
-- **Sol Lattice:** [Start and tests](../sol-lattice/sol_ai_lattice-2026-12-20/lattice/cheat-sheets/START_HERE.md) |
+- **Sol Lattice:** [Start and tests](../sol-lattice/sol_ai_lattice-2026-12-20/lattice/cheat-sheets/start-here.md) |
   [Document shortcuts](../sol-lattice/sol_ai_lattice-2026-12-20/lattice/cheat-sheets/shortcuts.md) |
   [Advisory demo](../sol-lattice/sol_ai_lattice-2026-12-20/README.md)
-- **Quantum Nine (Q9):** [Start and tests](../sol-lattice/sol_ai_lattice-2026-12-20/q9/cheat-sheets/START_HERE.md) |
+- **Quantum Nine (Q9):** [Start and tests](../sol-lattice/sol_ai_lattice-2026-12-20/q9/cheat-sheets/start-here.md) |
   [Original build-film post kit](../sol-lattice/sol_ai_lattice-2026-12-20/q9/cheat-sheets/build-film.md) |
   [A89 update post kit](../sol-lattice/sol_ai_lattice-2026-12-20/q9/cheat-sheets/build-film-a89.md)
-- **Plane Omega Prime:** [Start and tests](../sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/cheat-sheets/START_HERE.md) |
+- **Plane Omega Prime:** [Start and tests](../sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/cheat-sheets/start-here.md) |
   [Document shortcuts](../sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/cheat-sheets/shortcuts.md)
-- **Event Horizon:** [Research start and tests](../event-horizon/research/cheat-sheets/START_HERE.md) |
+- **Event Horizon:** [Research start and tests](../event-horizon/research/cheat-sheets/start-here.md) |
   [Event Horizon hub](../event-horizon/README.md) |
   [Download package](../event-horizon/download-parts/downloads/README.md)
-- **Bitcoin prototype:** [Setup and tests](../sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/compatibility/cheat-sheets/START_HERE.md) |
+- **Bitcoin prototype:** [Setup and tests](../sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/compatibility/cheat-sheets/start-here.md) |
   [Signet configuration example](../sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/bitcoin-signet.conf.example) |
-  [Transaction recovery](../sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/TRANSACTION_RECOVERY.md)
+  [Transaction recovery](../sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/transaction-recovery.md)
 
 The Bitcoin launcher uses mocked RPC; its optional live Signet check is
 separate. It is not a production wallet.
 
 ## More help
 
-[Run examples](RUN_EXAMPLES.md) | [Simulation test guide](SIMULATION_TESTS_README.md) |
-[Recovery guide](RECOVERY_GUIDE.md) | [Backup guide](BACKUP.md)
+[Run examples](run-examples.md) | [Simulation test guide](simulation-tests.md) |
+[Recovery guide](recovery-guide.md) | [Backup guide](BACKUP.md)
 
 Most project materials describe paper designs or simulations. They do not
 establish deployed hardware, a working drive, certification, or fabrication

@@ -2,6 +2,7 @@ import os
 import pathlib
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -43,6 +44,29 @@ class LoadPartsTests(unittest.TestCase):
         self.assertEqual(
             load_parts.load_parts(self.downloads, repo_root),
             (0, len(files)),
+        )
+
+    def test_default_command_restores_to_repository_root(self):
+        script = pathlib.Path(load_parts.__file__).resolve()
+        repo_root = pathlib.Path(
+            subprocess.check_output(
+                ["git", "-C", str(script.parent), "rev-parse", "--show-toplevel"],
+                text=True,
+            ).strip()
+        ).resolve()
+        self.assertEqual(load_parts.DEFAULT_DESTINATION, repo_root)
+        with tempfile.TemporaryDirectory() as tmp:
+            result = subprocess.run(
+                [sys.executable, str(script)],
+                cwd=tmp,
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+        self.assertIn("wrote 0 files", result.stdout)
+        self.assertIn(
+            f"left {len(load_parts._read_package(self.downloads))} identical files unchanged",
+            result.stdout,
         )
 
     def test_windows_style_checkout_preserves_checksums(self):

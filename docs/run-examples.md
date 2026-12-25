@@ -29,8 +29,8 @@ python .\sol-lattice\sol_ai_lattice-2026-12-20\plane-omega-prime\cheat-sheets\RU
 These use built-in test inputs, not external configuration. The Q9 launcher
 checks the Prime simulation; the Plane launcher runs three Python suites.
 Neither establishes a physical chip, security certification, or deployment.
-See the [Q9 guide](../sol-lattice/sol_ai_lattice-2026-12-20/q9/cheat-sheets/START_HERE.md)
-and [Plane guide](../sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/cheat-sheets/START_HERE.md).
+See the [Q9 guide](../sol-lattice/sol_ai_lattice-2026-12-20/q9/cheat-sheets/start-here.md)
+and [Plane guide](../sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/cheat-sheets/start-here.md).
 
 ## Event Horizon research and CAD
 
@@ -52,12 +52,12 @@ The models are exploratory, not approved fabrication designs.
 
 Use the [Signet configuration example](../sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/bitcoin-signet.conf.example)
 only for a separately configured test node. The
-[Bitcoin start guide](../sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/compatibility/cheat-sheets/START_HERE.md) explains the offline
+[Bitcoin start guide](../sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/compatibility/cheat-sheets/start-here.md) explains the offline
 tests and optional live Signet check. The prototype is not a mainnet wallet.
 
 ## Other code and recovery
 
-The [simulation test guide](SIMULATION_TESTS_README.md) lists additional
+The [simulation test guide](simulation-tests.md) lists additional
 suites and system-tool requirements. Check each dated package's README before
 running it; some require unavailable external inputs or specialized tools.
 For a package not listed here, identify its documented arguments, environment
@@ -65,4 +65,4 @@ variables, input files, and output paths before making a local example. Start
 with test data and new output paths; do not assume one component's settings
 apply to another. Keep credentials and personal data out of examples.
 For interrupted output and download restoration, see the
-[recovery guide](RECOVERY_GUIDE.md).
+[recovery guide](recovery-guide.md).

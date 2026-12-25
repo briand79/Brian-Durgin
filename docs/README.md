@@ -1,12 +1,12 @@
 # Repository Guides
 
-Start with [Start Here](START_HERE.md), then use the focused guides for
+Start with [Start Here](start-here.md), then use the focused guides for
 setup, examples, tests, recovery, and backups.
 
 - [Setup](SETUP.md)
-- [Run examples](RUN_EXAMPLES.md)
-- [Simulation tests](SIMULATION_TESTS_README.md)
-- [Recovery](RECOVERY_GUIDE.md)
+- [Run examples](run-examples.md)
+- [Simulation tests](simulation-tests.md)
+- [Recovery](recovery-guide.md)
 - [Backup](BACKUP.md)
 
 <!-- directory-navigation:start -->
@@ -29,11 +29,11 @@ There are no tracked subfolders.
 
 - [BACKUP.md](BACKUP.md)
 - [README.md](README.md)
-- [RECOVERY_GUIDE.md](RECOVERY_GUIDE.md)
-- [RUN_EXAMPLES.md](RUN_EXAMPLES.md)
+- [recovery-guide.md](recovery-guide.md)
+- [run-examples.md](run-examples.md)
 - [SETUP.md](SETUP.md)
-- [SIMULATION_TESTS_README.md](SIMULATION_TESTS_README.md)
-- [START_HERE.md](START_HERE.md)
+- [simulation-tests.md](simulation-tests.md)
+- [start-here.md](start-here.md)
 
 ## Notes
 

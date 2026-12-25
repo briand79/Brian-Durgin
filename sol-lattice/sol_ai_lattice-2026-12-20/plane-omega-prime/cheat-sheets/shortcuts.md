@@ -9,4 +9,4 @@ not a deployed or certified system.
 - [Whole-system overview and copy list](WHOLE_SYSTEM_OVERVIEW_AND_COPY_LIST_2026-12-19.md)
 - [Whole-system video script](WHOLE_SYSTEM_VIDEO_SCRIPT_2026-12-19.txt) (text, not video)
 
-For runnable simulation checks and limitations, see [Start here](START_HERE.md).
+For runnable simulation checks and limitations, see [Start here](start-here.md).

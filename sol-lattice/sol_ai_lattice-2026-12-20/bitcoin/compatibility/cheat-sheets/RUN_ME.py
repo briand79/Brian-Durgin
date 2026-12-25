@@ -20,7 +20,7 @@ def main():
           flush=True)
     print("If dependencies are missing, follow "
           "sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/compatibility/"
-          "cheat-sheets/START_HERE.md.",
+          "cheat-sheets/start-here.md.",
           flush=True)
     return subprocess.run(
         [sys.executable, "-m", "unittest", "discover", "-s", str(TESTS),
