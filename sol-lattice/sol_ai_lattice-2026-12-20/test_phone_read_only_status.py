@@ -250,6 +250,21 @@ class PhoneReadOnlyStatusTests(unittest.TestCase):
             self.assertTrue(view["frames"])
             self.assertTrue(all(frame["advisory_only"] for frame in view["frames"]))
 
+            preview_path = Path(directory) / "preview.html"
+            preview = subprocess.run(
+                [sys.executable, str(subsystem / "phone_read_only_status.py"),
+                 "--input", str(report_path), "--html-output", str(preview_path)],
+                capture_output=True, text=True, timeout=30,
+            )
+            self.assertEqual(preview.returncode, 0, preview.stderr)
+            page = preview_path.read_text(encoding="utf-8")
+            self.assertIn("Offline, unverified simulation only", page)
+            self.assertIn("No phone connection is implemented", page)
+            self.assertIn("Freshness</dt><dd>Unknown", page)
+            for frame in view["frames"]:
+                self.assertIn("Simulation tick {}".format(frame["tick"]), page)
+                self.assertIn(frame["summary"], page)
+
 
 if __name__ == "__main__":
     unittest.main()
