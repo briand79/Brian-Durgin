@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "site_alias": null,
+  "authorization": {
+    "confirmed": false,
+    "evidence_ref": null
+  },
+  "live_configuration_applied": false,
+  "domains": {
+    "internet_backhaul": {
+      "status": "unknown",
+      "evidence_refs": []
+    },
+    "edge_gateway_firewall": {
+      "status": "unknown",
+      "evidence_refs": []
+    },
+    "wifi": {
+      "status": "unknown",
+      "evidence_refs": []
+    },
+    "wired_lan": {
+      "status": "unknown",
+      "evidence_refs": []
+    },
+    "vlan_boundaries": {
+      "status": "unknown",
+      "evidence_refs": []
+    },
+    "lattice_devices": {
+      "status": "unknown",
+      "evidence_refs": []
+    },
+    "power": {
+      "status": "unknown",
+      "evidence_refs": []
+    },
+    "backup_power": {
+      "status": "unknown",
+      "evidence_refs": []
+    },
+    "physical_access": {
+      "status": "unknown",
+      "evidence_refs": []
+    },
+    "failure_response": {
+      "status": "unknown",
+      "evidence_refs": []
+    }
+  }
+}

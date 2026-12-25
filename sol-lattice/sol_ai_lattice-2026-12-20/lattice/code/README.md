@@ -59,7 +59,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 13 tracked files and 38 tracked subfolders.
+This folder contains 13 tracked files and 39 tracked subfolders.
 
 ## Index
 
@@ -80,6 +80,7 @@ This folder contains 13 tracked files and 38 tracked subfolders.
 - [gateway_wireguard_10_99/](gateway_wireguard_10_99/README.md)
 - [gemini-bash-outline-bom-2026-12-19/](gemini-bash-outline-bom-2026-12-19/README.md)
 - [grok_audit_fixes_2026_12_18/](grok_audit_fixes_2026_12_18/README.md)
+- [ground_site_map_2026-12-25/](ground_site_map_2026-12-25/README.md)
 - [industry_standard_rulings_2026-12-19/](industry_standard_rulings_2026-12-19/README.md)
 - [lattice_reset_split_2026-12-19/](lattice_reset_split_2026-12-19/README.md)
 - [lpf_pin_fix_nitrokey_2026-12-19/](lpf_pin_fix_nitrokey_2026-12-19/README.md)
