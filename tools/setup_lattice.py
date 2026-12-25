@@ -41,7 +41,7 @@ def setup(directory, *, tests=False, cad=False, bitcoin=False):
         requirements.append(ROOT / "requirements-tests.txt")
     if cad:
         requirements.append(
-            SUBSYSTEM / "event-horizon" / "code" / "cad_solids_2026-12-20"
+            ROOT / "event-horizon" / "research" / "code" / "cad_solids_2026-12-20"
             / "requirements-cad.txt"
         )
     if bitcoin:

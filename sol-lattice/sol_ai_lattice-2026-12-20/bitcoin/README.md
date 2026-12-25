@@ -124,12 +124,13 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 4 tracked files and 1 tracked subfolders.
+This folder contains 4 tracked files and 2 tracked subfolders.
 
 ## Index
 
 - [Parent folder](../README.md)
 - [code/](code/README.md)
+- [compatibility/](compatibility/README.md)
 
 ## Manifest
 

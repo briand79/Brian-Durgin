@@ -3,7 +3,10 @@ import sys
 import unittest
 from pathlib import Path
 
-FIXES = Path(__file__).resolve().parent / "event-horizon" / "code" / "verified-fixes-2026-12-19"
+FIXES = (
+    Path(__file__).resolve().parents[2]
+    / "event-horizon" / "research" / "code" / "verified-fixes-2026-12-19"
+)
 sys.path.insert(0, str(FIXES / "11_Master_Computer_Code"))
 sys.path.insert(0, str(FIXES / "12_Formulas_Studies"))
 sys.path.insert(0, str(FIXES / "05_GATE05_Structure"))

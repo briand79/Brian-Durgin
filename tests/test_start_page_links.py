@@ -8,8 +8,14 @@ from urllib.parse import unquote, urlsplit
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SUBSYSTEMS = "sol-lattice/sol_ai_lattice-2026-12-20"
 ENTRY_PAGES = (
+    "README.md",
+    "sol-lattice/sol_ai_lattice-2026-12-20/README.md",
+    "event-horizon/README.md",
+    "event-horizon/research/README.md",
+    "event-horizon/cad-tests/README.md",
+    "event-horizon/download-parts/README.md",
     "docs/START_HERE.md",
-    "bitcoin/cheat-sheets/START_HERE.md",
+    "sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/compatibility/cheat-sheets/START_HERE.md",
     f"{SUBSYSTEMS}/lattice/cheat-sheets/START_HERE.md",
     f"{SUBSYSTEMS}/lattice/cheat-sheets/shortcuts.md",
     f"{SUBSYSTEMS}/q9/cheat-sheets/START_HERE.md",
@@ -17,8 +23,8 @@ ENTRY_PAGES = (
     f"{SUBSYSTEMS}/q9/cheat-sheets/build-film-a89.md",
     f"{SUBSYSTEMS}/plane-omega-prime/cheat-sheets/START_HERE.md",
     f"{SUBSYSTEMS}/plane-omega-prime/cheat-sheets/shortcuts.md",
-    f"{SUBSYSTEMS}/event-horizon/cheat-sheets/START_HERE.md",
-    f"{SUBSYSTEMS}/event-horizon/cheat-sheets/shortcuts.md",
+    "event-horizon/research/cheat-sheets/START_HERE.md",
+    "event-horizon/research/cheat-sheets/shortcuts.md",
 )
 
 
@@ -41,8 +47,9 @@ class StartPageLinkTests(unittest.TestCase):
                 target = (page.parent / unquote(url.path)).resolve()
                 with self.subTest(page=name, link=link):
                     self.assertTrue(target.is_relative_to(ROOT), f"Outside repository: {link}")
-                    relative = target.relative_to(ROOT).as_posix()
-                    self.assertTrue(target.is_file(), f"Missing target: {relative}")
+                    linked_file = target / "README.md" if target.is_dir() else target
+                    relative = linked_file.relative_to(ROOT).as_posix()
+                    self.assertTrue(linked_file.is_file(), f"Missing target: {relative}")
                     self.assertIn(relative, tracked, f"Untracked target: {relative}")
 
 

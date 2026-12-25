@@ -51,10 +51,10 @@ separate interface for every tool.
   [A89 update post kit](../sol-lattice/sol_ai_lattice-2026-12-20/q9/cheat-sheets/build-film-a89.md)
 - **Plane Omega Prime:** [Start and tests](../sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/cheat-sheets/START_HERE.md) |
   [Document shortcuts](../sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/cheat-sheets/shortcuts.md)
-- **Event Horizon:** [Start and tests](../sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/cheat-sheets/START_HERE.md) |
-  [Document shortcuts](../sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/cheat-sheets/shortcuts.md) |
-  [Download package](../sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-download-parts/downloads/README.md)
-- **Bitcoin prototype:** [Setup and tests](../bitcoin/cheat-sheets/START_HERE.md) |
+- **Event Horizon:** [Research start and tests](../event-horizon/research/cheat-sheets/START_HERE.md) |
+  [Event Horizon hub](../event-horizon/README.md) |
+  [Download package](../event-horizon/download-parts/downloads/README.md)
+- **Bitcoin prototype:** [Setup and tests](../sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/compatibility/cheat-sheets/START_HERE.md) |
   [Signet configuration example](../sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/bitcoin-signet.conf.example) |
   [Transaction recovery](../sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/TRANSACTION_RECOVERY.md)
 

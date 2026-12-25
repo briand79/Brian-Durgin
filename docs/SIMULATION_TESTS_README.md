@@ -25,7 +25,7 @@ python .\sol-lattice\sol_ai_lattice-2026-12-20\test_event_horizon_available_sour
 
 See the [Lattice test guide](../sol-lattice/sol_ai_lattice-2026-12-20/lattice/cheat-sheets/README.md),
 [Plane Omega Prime guide](../sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/README.md),
-and [CAD test guide](../sol-lattice/sol_ai_lattice-2026-12-20/cad-tests/README.md)
+and [CAD test guide](../event-horizon/cad-tests/README.md)
 for additional suites and dependencies. The repository's
 [CI workflow](../.github/workflows/lattice-linux.yml) lists its Linux and Windows
 checks; the aggregate Lattice runner requires a POSIX shell and additional

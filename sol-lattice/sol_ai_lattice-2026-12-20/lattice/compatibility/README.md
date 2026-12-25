@@ -5,7 +5,7 @@ contents and primary documentation are in the Sol AI Lattice subsystem:
 
 - [Chip / Plane / Q9 audit report and tests](../code/chip_lattice_plane_q9_audit_2026-12-19/README.md)
 - [Flash-fix files and tests](../code/flash-fix-2026-12-19/README.md)
-- [Shield layers 2 and 3 study](../../event-horizon/shield_layers23_2026-12-20/README.md)
+- [Shield layers 2 and 3 study](../../../../event-horizon/research/shield_layers23_2026-12-20/README.md)
 
 Clicking a Python file on GitHub shows its source; it does not run the test.
 To run a compatibility test on a computer with Python, open a terminal at

@@ -35,24 +35,24 @@ and [Plane guide](../sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/che
 ## Event Horizon research and CAD
 
 ```powershell
-python .\sol-lattice\sol_ai_lattice-2026-12-20\event-horizon\audits\gate07-research-2026-12-20\gate07_calculator.py --radius-m 23 --wall-scale-m 4.1667 --speed-fraction 0.1
+python .\event-horizon\research\audits\gate07-research-2026-12-20\gate07_calculator.py --radius-m 23 --wall-scale-m 4.1667 --speed-fraction 0.1
 ```
 
 These are numerical model parameters, not measured physical performance.
 `--interactive` prompts for values; `--plot FILE.svg` writes a plot and
 **replaces an existing file** at that path. See the
-[research cheat sheet](../sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/cheat-sheets/GATE_07_RESEARCH_CHEAT_SHEET.md)
+[research cheat sheet](../event-horizon/research/cheat-sheets/GATE_07_RESEARCH_CHEAT_SHEET.md)
 for limits. No physical source or working drive has been demonstrated.
 
 CAD generation requires the optional pinned dependencies and a **new output
-directory**. Follow the [CAD setup guide](../sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/cad_solids_2026-12-20/README.md).
+directory**. Follow the [CAD setup guide](../event-horizon/research/code/cad_solids_2026-12-20/README.md).
 The models are exploratory, not approved fabrication designs.
 
 ## Bitcoin prototype
 
 Use the [Signet configuration example](../sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/bitcoin-signet.conf.example)
 only for a separately configured test node. The
-[Bitcoin start guide](../bitcoin/cheat-sheets/START_HERE.md) explains the offline
+[Bitcoin start guide](../sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/compatibility/cheat-sheets/START_HERE.md) explains the offline
 tests and optional live Signet check. The prototype is not a mainnet wallet.
 
 ## Other code and recovery

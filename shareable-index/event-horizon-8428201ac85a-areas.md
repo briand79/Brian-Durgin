@@ -1,0 +1,72 @@
+<!-- generated-shareable-index -->
+# event-horizon/
+
+[All areas](../SHAREABLE_FILES.md)
+
+Choose a section to see its file links.
+
+- [Files in this area](event-horizon-8428201ac85a-p1.md) - 1 files
+- [cad-downloads/](cad-downloads-deb42d6671c2-p1.md) - 4 files
+- [cad-tests/](cad-tests-d9a6f9a15703-p1.md) - 2 files
+- [concept-art/](concept-art-3ad0556168d9-p1.md) - 11 files
+- [download-parts/](download-parts-7be3af891c50-p1.md) - 15 files
+- [research/](research-9c02652551bd-p1.md) - 3 files
+- [research/advanced-test-reconstruction/](advanced-test-reconstruction-ca61eaa0d9cb-p1.md) - 29 files
+- [research/audits/](audits-ce502e734788-p1.md) - 47 files
+- [research/cheat-sheets/](cheat-sheets-6e80b010f9e9-p1.md) - 9 files
+- [research/code/](code-e7867b3e6580-p1.md) - 4 files
+- [research/code/breeding_blanket_2026-12-19/](breeding_blanket_2026-12-19-282c43a0e039-p1.md) - 10 files
+- [research/code/cad_solids_2026-12-20/](cad_solids_2026-12-20-c0a15afbd76c-p1.md) - 32 files
+- [research/code/delegated_rulings_2026-12-19/](delegated_rulings_2026-12-19-7e2efd034252-p1.md) - 6 files
+- [research/code/dt_fuel_addendum_2026-12-19/](dt_fuel_addendum_2026-12-19-1b2785a5df13-p1.md) - 11 files
+- [research/code/evening_foldin_2026-12-19/](evening_foldin_2026-12-19-6863eacaa624-p1.md) - 3 files
+- [research/code/excitation_greybody_2026-12-19/](excitation_greybody_2026-12-19-6ef6c877fc04-p1.md) - 6 files
+- [research/code/facet_bus_ruled_rerun_2026-12-19/](facet_bus_ruled_rerun_2026-12-19-c9078e265dda-p1.md) - 10 files
+- [research/code/facet_bus_rulings_2026-12-19/](facet_bus_rulings_2026-12-19-36be7deaae5b-p1.md) - 4 files
+- [research/code/facet_tolerance_2026-12-19/](facet_tolerance_2026-12-19-fdd4f3773272-p1.md) - 10 files
+- [research/code/fork_tuning_em_2026-12-19/](fork_tuning_em_2026-12-19-9984aa78cfb1-p1.md) - 6 files
+- [research/code/fork_tuning_rerun_2026-12-19/](fork_tuning_rerun_2026-12-19-d5dd864b969a-p1.md) - 5 files
+- [research/code/fork_tuning_tiein_2026-12-19/](fork_tuning_tiein_2026-12-19-d127c9ccb0cf-p1.md) - 5 files
+- [research/code/full_cad_2026-12-20/](full_cad_2026-12-20-4d1cc52018c7-p1.md) - 5 files
+- [research/code/full_cad_2026-12-20/01_gold_rings/](01_gold_rings-cb3e515c1571-p1.md) - 20 files
+- [research/code/full_cad_2026-12-20/02_copper_z_ring/](02_copper_z_ring-b6dc4d46fb83-p1.md) - 19 files
+- [research/code/full_cad_2026-12-20/03_brass_spine/](03_brass_spine-87cce54fc216-p1.md) - 22 files
+- [research/code/full_cad_2026-12-20/04_core_hubs/](04_core_hubs-5ec20010e59b-p1.md) - 20 files
+- [research/code/full_cad_2026-12-20/05_gear_train/](05_gear_train-a0e95d9502d8-p1.md) - 31 files
+- [research/code/full_cad_2026-12-20/06_facets/](06_facets-b334a57801da-p1.md) - 19 files
+- [research/code/full_cad_2026-12-20/07_bus_cells/](07_bus_cells-5816bf70920b-p1.md) - 24 files
+- [research/code/full_cad_2026-12-20/08_wobbler_cradle/](08_wobbler_cradle-e408441a6b81-p1.md) - 22 files
+- [research/code/higher_modes_extremal_2026-12-19/](higher_modes_extremal_2026-12-19-0612d272234b-p1.md) - 6 files
+- [research/code/integration_rulings_2026-12-19/](integration_rulings_2026-12-19-b9f69ea3a2f9-p1.md) - 4 files
+- [research/code/kerr_excitation_2026-12-19/](kerr_excitation_2026-12-19-fb7cfc26c1c7-p1.md) - 6 files
+- [research/code/kerr_followups_2026-12-19/](kerr_followups_2026-12-19-e4ac12a078fa-p1.md) - 7 files
+- [research/code/kerr_greybody_b2_correction_2026-12-19/](kerr_greybody_b2_correction_2026-12-19-2c3bf631303f-p1.md) - 3 files
+- [research/code/kerr_greybody_overtone_fit_2026-12-19/](kerr_greybody_overtone_fit_2026-12-19-6d27402740b6-p1.md) - 6 files
+- [research/code/kerr_hawking_em_grav_2026-12-19/](kerr_hawking_em_grav_2026-12-19-4a730d170120-p1.md) - 6 files
+- [research/code/kerr_hawking_totals_2026-12-19/](kerr_hawking_totals_2026-12-19-13f69c452e3d-p1.md) - 8 files
+- [research/code/kerr_respa_qnm_2026-12-19/](kerr_respa_qnm_2026-12-19-9f26de393e67-p1.md) - 4 files
+- [research/code/kerr_ringdown_2026-12-19/](kerr_ringdown_2026-12-19-7d978c13af5f-p1.md) - 6 files
+- [research/code/kerr_superradiance_tails_bus_2026-12-19/](kerr_superradiance_tails_bus_2026-12-19-b64b95262aaa-p1.md) - 9 files
+- [research/code/leaver_qnm_2026-12-19/](leaver_qnm_2026-12-19-b42961aba66f-p1.md) - 6 files
+- [research/code/master_computer_solver_2026-12-19/](master_computer_solver_2026-12-19-6f31492e1d85-p1.md) - 4 files
+- [research/code/master_consolidation_2026-12-19/](master_consolidation_2026-12-19-7e5ab6e0bc66-p1.md) - 2 files
+- [research/code/master_foldin_2026-12-19/](master_foldin_2026-12-19-0812bba8ef3e-p1.md) - 6 files
+- [research/code/master_foldins_2026-12-20/](master_foldins_2026-12-20-3ecb06312e50-p1.md) - 6 files
+- [research/code/master_merge_2026-12-19/](master_merge_2026-12-19-3a2a9a210f83-p1.md) - 3 files
+- [research/code/neutron_transport_tbr_2026-12-20/](neutron_transport_tbr_2026-12-20-18063958090d-p1.md) - 11 files
+- [research/code/overtone_excitation_2026-12-19/](overtone_excitation_2026-12-19-8f0c9efb3f09-p1.md) - 6 files
+- [research/code/overtones_2026-12-19/](overtones_2026-12-19-832a914b894f-p1.md) - 6 files
+- [research/code/qnm_pseudospectrum_2026-12-19/](qnm_pseudospectrum_2026-12-19-079ae55a93ad-p1.md) - 6 files
+- [research/code/ringdown_2026-12-19/](ringdown_2026-12-19-02d3d4a8bfd3-p1.md) - 6 files
+- [research/code/scalar_wave_solver_2026-12-19/](scalar_wave_solver_2026-12-19-e0aec2a96e80-p1.md) - 4 files
+- [research/code/ship_integration_2026-12-19/](ship_integration_2026-12-19-a82e81083910-p1.md) - 9 files
+- [research/code/ship_power_ledger_2026-12-19/](ship_power_ledger_2026-12-19-4b25a6081acf-p1.md) - 11 files
+- [research/code/ship_rulings_2026-12-19/](ship_rulings_2026-12-19-aee1d6584481-p1.md) - 4 files
+- [research/code/tails_superradiance_2026-12-19/](tails_superradiance_2026-12-19-767986ed3af5-p1.md) - 5 files
+- [research/code/teukolsky_em_2026-12-19/](teukolsky_em_2026-12-19-4a59c8cf3946-p1.md) - 6 files
+- [research/code/teukolsky_grav_2026-12-19/](teukolsky_grav_2026-12-19-2ae21092ed6d-p1.md) - 4 files
+- [research/code/teukolsky_kerr_2026-12-19/](teukolsky_kerr_2026-12-19-2182ee6dad21-p1.md) - 4 files
+- [research/code/verified-fixes-2026-12-19/](verified-fixes-2026-12-19-fb5ddc525c86-p1.md) - 41 files
+- [research/code/wb5_high_spin_fix_2026-12-19/](wb5_high_spin_fix_2026-12-19-956baff98d7b-p1.md) - 5 files
+- [research/code/wb6_kerr_extension_2026-12-19/](wb6_kerr_extension_2026-12-19-237858505866-p1.md) - 3 files
+- [research/shield_layers23_2026-12-20/](shield_layers23_2026-12-20-d7a4b3c08df3-p1.md) - 10 files

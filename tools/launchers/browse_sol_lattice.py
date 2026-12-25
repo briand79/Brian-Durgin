@@ -13,8 +13,8 @@ SUBSYSTEMS = {
     "Sol Lattice": "sol-lattice/sol_ai_lattice-2026-12-20/lattice",
     "Quantum Nine": "sol-lattice/sol_ai_lattice-2026-12-20/q9",
     "Plane Omega Prime": "sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime",
-    "Event Horizon": "sol-lattice/sol_ai_lattice-2026-12-20/event-horizon",
-    "Bitcoin prototype": "bitcoin",
+    "Event Horizon": "event-horizon",
+    "Bitcoin prototype": "sol-lattice/sol_ai_lattice-2026-12-20/bitcoin",
     "Published updates": "published-updates",
 }
 PREVIEW_LIMIT = 256 * 1024

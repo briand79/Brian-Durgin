@@ -28,7 +28,7 @@ jobs:
         os: [ubuntu-latest, windows-latest]
     defaults:
       run:
-        working-directory: sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/cad_solids_2026-12-20
+        working-directory: event-horizon/research/code/cad_solids_2026-12-20
     steps:
       - uses: actions/checkout@v4
 
@@ -48,7 +48,7 @@ jobs:
       - name: Generate and validate all CAD outputs
         if: runner.os == 'Linux'
         working-directory: .
-        run: python -m unittest discover -s sol-lattice/sol_ai_lattice-2026-12-20/cad-tests -p test_cad_pipeline.py -v
+        run: python -m unittest discover -s event-horizon/cad-tests -p test_cad_pipeline.py -v
 
       - name: Run Windows launcher checks
         if: runner.os == 'Windows'
@@ -79,7 +79,7 @@ jobs:
       - name: Verify setup and directory navigation
         run: |
           python -m unittest -v tests.test_setup_lattice tests.test_generate_directory_navigation tests.test_generate_shareable_file_index tests.test_cheat_sheet_launchers tests.test_start_page_links
-          python -m unittest discover -s bitcoin/cheat-sheets -p test_run_me.py -v
+          python -m unittest discover -s sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/compatibility/cheat-sheets -p test_run_me.py -v
 
       - name: Run Sol AI Lattice advisory checks
         run: python sol-lattice/sol_ai_lattice-2026-12-20/test_sol_ai_lattice.py
@@ -94,10 +94,10 @@ jobs:
         run: python sol-lattice/sol_ai_lattice-2026-12-20/test_event_horizon_available_sources.py
 
       - name: Check CAD launcher workflow
-        run: python -m unittest discover -s sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/cad_solids_2026-12-20 -p test_generate_cad.py -v
+        run: python -m unittest discover -s event-horizon/research/code/cad_solids_2026-12-20 -p test_generate_cad.py -v
 
       - name: Verify exploratory CAD download
-        run: python -m unittest discover -s sol-lattice/sol_ai_lattice-2026-12-20/cad-downloads -p test_cad_download.py -v
+        run: python -m unittest discover -s event-horizon/cad-downloads -p test_cad_download.py -v
 
       - name: Run aggregate C, Python, and RTL simulations
         run: bash sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/run_all_tests.sh
@@ -129,17 +129,17 @@ jobs:
 
       - name: Run Event Horizon Gate 07 and 08 regressions
         run: |
-          python -m unittest discover -s sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/verified-fixes-2026-12-19 -p test_run_advanced_test.py -v
+          python -m unittest discover -s event-horizon/research/code/verified-fixes-2026-12-19 -p test_run_advanced_test.py -v
           python -m pytest -q \
-            sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/audits/gate07-research-2026-12-20/test_eh_gate07.py \
-            sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/audits/gate07-phase2-thermal-sources-2026-12-20/test_eh_gate07_phase2.py \
-            sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/audits/gate07-phase3-blackness-2026-12-20/test_gate07_blackness.py \
-            sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/audits/gate07-phase4-r0-fixes-2026-12-20/test_gate07_r0_fixes.py \
-            sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/audits/gate07-phase5-nbtin-cfrp-2026-12-20/test_gate07_nbtin_cfrp.py \
-            sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/audits/gate08-prefab-2026-12-20/test_eh_gate08.py
+            event-horizon/research/audits/gate07-research-2026-12-20/test_eh_gate07.py \
+            event-horizon/research/audits/gate07-phase2-thermal-sources-2026-12-20/test_eh_gate07_phase2.py \
+            event-horizon/research/audits/gate07-phase3-blackness-2026-12-20/test_gate07_blackness.py \
+            event-horizon/research/audits/gate07-phase4-r0-fixes-2026-12-20/test_gate07_r0_fixes.py \
+            event-horizon/research/audits/gate07-phase5-nbtin-cfrp-2026-12-20/test_gate07_nbtin_cfrp.py \
+            event-horizon/research/audits/gate08-prefab-2026-12-20/test_eh_gate08.py
 
       - name: Verify Event Horizon download package matches tracked sources
-        working-directory: sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-download-parts
+        working-directory: event-horizon/download-parts
         run: python -m unittest -v test_build_parts test_load_parts
 
       - name: Verify Omega pin assignments

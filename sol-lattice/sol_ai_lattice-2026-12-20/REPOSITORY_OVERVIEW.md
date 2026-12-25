@@ -8,7 +8,9 @@ Honest status: software, formulas, design and simulation are done/tested where s
 
 ## Directory map
 
-Each system is split the same way: cheat sheets in `cheat-sheets/`, code in `code/`. Quantum Nine (`q9/`) stays separate from Event Horizon (`event-horizon/`).
+Most system packages keep cheat sheets in `cheat-sheets/` and code in `code/`.
+Quantum Nine (`q9/`) stays separate from Event Horizon
+(`../../event-horizon/research/`).
 
 - `plane-omega-prime/cheat-sheets/` — Plane Omega Prime papers, the 2026-12-19 whole-system overview, and the 8K video narration script.
 - `plane-omega-prime/code/` — whole-system integration harness and tests. `verified-fixes-2026-12-19/` holds the verified Plane Base Omega C fixes from the negative-test and advanced-fix passes. Baseline files are unchanged.
@@ -20,11 +22,10 @@ Each system is split the same way: cheat sheets in `cheat-sheets/`, code in `cod
 - `lattice/hardware/gateway-interconnect-visualizations/` — high-resolution outline view and scalable schematic export of the existing paper-only gateway design. It is not a routed or fabrication-ready board.
 - `q9/cheat-sheets/` — Quantum Nine Prime cheat sheets and master formulas.
 - `q9/code/` — Quantum Nine Prime simulation code, tests, and RTL bridge (`rtl/`, `tb/`). Simulation/advisory only, no physical chip yet.
-- `event-horizon/cheat-sheets/` — Event Horizon engine/ship cheat sheets, papers, the complete Event Horizon file, and the 2026-12-19 advanced runover test and fixes report.
-- `event-horizon/code/` — Event Horizon simulation code and tests. `verified-fixes-2026-12-19/` holds the verified `build.py` negative-test fix plus the 18 advanced-runover fixed files, `run_advanced_test.py`, and before/after JSON logs. `verified-fixes-2026-12-19/q9-cleanup-2026-12-20/` holds the cleaned startup/shutdown files with legacy `q9_*` helpers stripped. Paper/simulation only. Quantum Nine stays in `q9/`.
-- `event-horizon-concept-art/` — new reference-inspired ship, side-hangar carrier, and flight-deck carrier illustrations. These are speculative concepts, not the missing historical images or engineering drawings.
-- `event-horizon/shield_layers23_2026-12-20/` — paper/simulation study and tests for shield layers 2 and 3; see its README for the files and limitations.
-- `bitcoin/cheat-sheets/` — Bitcoin project brief.
+- `../../event-horizon/research/cheat-sheets/` and `../../event-horizon/research/code/` — Event Horizon engineering, simulation, and reports.
+- `../../event-horizon/concept-art/` — speculative ship illustrations, not engineering drawings.
+- `../../event-horizon/research/shield_layers23_2026-12-20/` — paper/simulation study and tests for shield layers 2 and 3.
+- `bitcoin/compatibility/cheat-sheets/` — Bitcoin project brief and compatibility launcher.
 - `bitcoin/code/` — Bitcoin/Q9 cryptographic-envelope prototype, tests, and a
   loopback-only Bitcoin Core wallet adapter for Signet/Testnet. The adapter does
   not implement or install a node; its RPC tests use mocks and no Mainnet sends
@@ -38,20 +39,20 @@ Each system is split the same way: cheat sheets in `cheat-sheets/`, code in `cod
 
 ## 2026-12-19 verified deliverables
 
-- Negative tests: 314/314 held up after fixes. Verified copies live under `lattice/code/verified-fixes-2026-12-19/negative-test/`, `plane-omega-prime/code/verified-fixes-2026-12-19/negative-test/`, and `event-horizon/code/verified-fixes-2026-12-19/`.
+- Negative tests: 314/314 held up after fixes. Verified copies live under `lattice/code/verified-fixes-2026-12-19/negative-test/`, `plane-omega-prime/code/verified-fixes-2026-12-19/negative-test/`, and `../../event-horizon/research/code/verified-fixes-2026-12-19/`.
 - Driver hostile test: local driver copies matched Google Drive clean copies; the Drive "Tight" Galactus driver copy does not import.
 - Advanced non-engine system test: five areas covered (Quantum 9, Omega C-Base, Zero Barrier AI, Sol Lattice/chip/drivers, boards/FPGA/PCB). Event Horizon engine was excluded from that advanced run.
 - Advanced and driver fixes: Omega-clean copies re-tested to pass. Hardware-only items remain pending: production Sol 0 FPGA anchor key, and Adapter Card Rev 2 pre-fab bench checks before board ordering.
 - Galactus-255 Adapter Card Rev 2 routed PCB and fab package: `lattice/hardware/galactus-255-adapter-rev2-routed-2026-12-19/`. 4-layer 150×112 mm board, 212/212 nets connected, 0 DRC errors, 0 unconnected items. Gerbers, BOM, CPL, DRC JSON, and top/bottom renders included. Pre-fab bench checks still pending before board ordering.
 - Whole-system overview and 8K narration script: `plane-omega-prime/cheat-sheets/`.
 - Google Drive cleanup log: `reports/2026-12-19/drive-cleanup/`.
-- Event Horizon advanced runover test and fixes: **73/73 PASS**, 0 regressions, 18 fixed files. Report: `event-horizon/cheat-sheets/EVENT_HORIZON_ADVANCED_TEST_AND_FIXES_2026-12-19.md`. Code, runner, and before/after logs: `event-horizon/code/verified-fixes-2026-12-19/`. Event Horizon stays separate from Quantum Nine.
-- Event Horizon Quantum 9 helper cleanup (2026-12-20): legacy `q9_*` helpers stripped from `startup_shutdown_sim.py` / `.c` (0 Q9 references, 39/39 unit tests + 73/73 advanced suite PASS). Package: `event-horizon/code/verified-fixes-2026-12-19/q9-cleanup-2026-12-20/`. Baseline files unchanged.
+- Event Horizon advanced runover test and fixes: **73/73 PASS**, 0 regressions, 18 fixed files. Report: `../../event-horizon/research/cheat-sheets/EVENT_HORIZON_ADVANCED_TEST_AND_FIXES_2026-12-19.md`. Code, runner, and before/after logs: `../../event-horizon/research/code/verified-fixes-2026-12-19/`. Event Horizon stays separate from Quantum Nine.
+- Event Horizon Quantum 9 helper cleanup (2026-12-20): legacy `q9_*` helpers stripped from `startup_shutdown_sim.py` / `.c` (0 Q9 references, 39/39 unit tests + 73/73 advanced suite PASS). Package: `../../event-horizon/research/code/verified-fixes-2026-12-19/q9-cleanup-2026-12-20/`. Baseline files unchanged.
 - Closed space-facing rulings from Brian's Dec 19 Muse packages: 10% waste-heat radiator capacity (51,060 m² two-sided radiating area), 20 crystals / 40 bays at 54.033 GW, GATE_05 locked at 1.489× (above 1.39× floor). Only GATE_07 (negative-energy source) and GATE_08 (6 TBD BOM masses & fab sign-off) remain open.
 
 The Event Horizon advanced-suite results above are historical. The original
 external source tree is not included here. A partial current-source snapshot is
-available at `event-horizon/advanced-test-reconstruction/source_pull/`; it has
+available at `../../event-horizon/research/advanced-test-reconstruction/source_pull/`; it has
 21 checked-in files (15 Python), not the historical 43-file Python input, and
 does not reproduce the historical 73/73 run. Details are in that directory's
 `README.md`. The runner writes compiled test binaries under the configured
@@ -63,7 +64,7 @@ surviving source files; it is not the original suite or its source tree.
 For the extracted Event Horizon download parts, the `kerr_followups` and
 `kerr_hawking_totals` numerical test files passed when allowed more than the
 original 60-second timeout (22 and 8 tests, respectively). The separate
-`event-horizon/code/cad_solids_2026-12-20/README.md` explains how to install
+`../../event-horizon/research/code/cad_solids_2026-12-20/README.md` explains how to install
 CAD dependencies and generate models in a new output directory. A Windows
 isolated-environment run completed 75 internal checks; it does not establish
 fabrication readiness or reproduce the historical report's exact measurements.

@@ -17,9 +17,15 @@ LAUNCHERS = ROOT / "tools" / "launchers"
 
 class CheatSheetLauncherTests(unittest.TestCase):
     def test_launchers_propagate_failures(self):
-        for area in ("event-horizon", "lattice", "plane-omega-prime", "q9"):
+        launchers = (
+            ("event-horizon", ROOT / "event-horizon" / "research" / "cheat-sheets" / "RUN_ME.py"),
+            *(
+                (area, SUBSYSTEM / area / "cheat-sheets" / "RUN_ME.py")
+                for area in ("lattice", "plane-omega-prime", "q9")
+            ),
+        )
+        for area, path in launchers:
             with self.subTest(area=area):
-                path = SUBSYSTEM / area / "cheat-sheets" / "RUN_ME.py"
                 spec = importlib.util.spec_from_file_location("launcher", path)
                 launcher = importlib.util.module_from_spec(spec)
                 spec.loader.exec_module(launcher)

@@ -1,15 +1,15 @@
 # Muse-Ready Video Scripts by Project Folder
 
-Each numbered section is a separate short video based on files in
-`sol_ai_lattice-2026-12-20`. Paths below link to the current repository
-layout. These are scripts for Muse, not executable programs or finished videos.
+Each numbered section is a separate short video based on files in the
+repository's Sol AI Lattice and Event Horizon folders. Paths below link to the
+current repository layout. These are scripts for Muse, not executable programs or finished videos.
 Generated cache folders are excluded.
 
 ## Shared Muse direction
 
 Create a clear, cinematic technology explainer in 16:9. Use the scene descriptions as visual prompts and read the narration as written. Treat diagrams, circuit boards, simulations, and spacecraft as illustrations unless the script explicitly says otherwise. Do not depict unbuilt hardware as operational, invent test results, or imply certification or deployment. Add readable captions and use the on-screen text exactly as supplied.
 
-## 1. [Event Horizon audits](event-horizon/audits/) — Dated project records
+## 1. [Event Horizon audits](../../event-horizon/research/audits/) — Dated project records
 
 **Length:** 15 seconds
 
@@ -70,7 +70,7 @@ Create a clear, cinematic technology explainer in 16:9. Use the scene descriptio
 **Narration:** “Code and tests are stored with the corresponding subsystems, so each project’s implementation stays close to its documentation.”<br>
 **On-screen text:** “Code is organized by subsystem”
 
-## 5. `event-horizon/` — Engineering and simulation record
+## 5. [`event-horizon/research/`](../../event-horizon/research/) — Engineering and simulation record
 
 **Length:** 50 seconds
 
@@ -89,7 +89,7 @@ Create a clear, cinematic technology explainer in 16:9. Use the scene descriptio
 **Narration:** “Gate Seven still requires evidence of a physical negative-energy source. Gate Eight also remains open for its outstanding bill-of-materials and fabrication sign-off. The project is not built or certified.”<br>
 **On-screen text:** “Gate 07: OPEN • Gate 08: OPEN”
 
-## 6. `event-horizon-download-parts/` — Verified smaller downloads
+## 6. [`event-horizon/download-parts/`](../../event-horizon/download-parts/) — Verified smaller downloads
 
 **Length:** 35 seconds
 
@@ -104,8 +104,8 @@ Create a clear, cinematic technology explainer in 16:9. Use the scene descriptio
 **On-screen text:** “Hash-checked • Safe extraction”
 
 **Scene 3 (0:25–0:35)**<br>
-**Visual:** Show the original `event-horizon` folder unchanged beside the restored copy.<br>
-**Narration:** “The split package makes downloads easier to handle while preserving the original Event Horizon folder.”<br>
+**Visual:** Show the original `event-horizon/research` folder unchanged beside the restored copy.<br>
+**Narration:** “The split package makes downloads easier to handle while preserving the Event Horizon research tree.”<br>
 **On-screen text:** “Smaller downloads, same file tree”
 
 ## 7. `lattice/` — Lattice software and hardware work
@@ -184,7 +184,7 @@ Create a clear, cinematic technology explainer in 16:9. Use the scene descriptio
 **Narration:** “A test report is not, by itself, an independent audit, safety certification, or proof of deployment. Use the underlying evidence and current status before repeating a claim.”<br>
 **On-screen text:** “Reports are evidence—not certification”
 
-## 11. [Shield layers 2 and 3](event-horizon/shield_layers23_2026-12-20/README.md) — Paper study
+## 11. [Shield layers 2 and 3](../../event-horizon/research/shield_layers23_2026-12-20/README.md) — Paper study
 
 **Length:** 15 seconds
 
