@@ -1,6 +1,7 @@
 """Format the checked-in simulation report as a conservative local status view."""
 
 import argparse
+import html
 import json
 import pathlib
 import sys
@@ -101,6 +102,85 @@ def build_phone_status_view(report, source_name):
     }
 
 
+def render_phone_status_html(status_view):
+    """Render a validated simulation view without scripts or network resources."""
+    quality_labels = {
+        "reported_fault": "Fault reported (unverified)",
+        "reported_no_fault": "No fault reported (unverified)",
+        "unknown": "Unknown",
+    }
+    cards = []
+    for frame in status_view["frames"]:
+        cards.append(
+            '<li class="card">'
+            '<p class="tick">Simulation tick {tick}</p>'
+            '<h3 class="state state-{state_class}">{state}</h3>'
+            '<p>{summary}</p>'
+            '<p class="quality">Data quality: {quality}</p>'
+            '</li>'.format(
+                tick=frame["tick"],
+                state_class=frame["simulation_state"].lower(),
+                state=html.escape(frame["simulation_state"]),
+                summary=html.escape(frame["summary"]),
+                quality=html.escape(quality_labels[frame["data_quality"]]),
+            )
+        )
+    source = html.escape(status_view["source_name"])
+    template = """<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Sol Lattice simulation preview</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #edf2f7; color: #172334; font: 16px/1.5 system-ui, sans-serif; }
+main { max-width: 46rem; margin: auto; padding: 1.25rem; overflow-wrap: anywhere; }
+h1 { line-height: 1.15; font-size: 1.8rem; }
+.notice, .card { background: white; border: 1px solid #b9c9d8; border-radius: .75rem; padding: 1rem; }
+.notice { border-left: .35rem solid #a25409; }
+.notice p, .card p { margin: .45rem 0; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: .5rem; }
+.facts div { background: white; border-radius: .5rem; padding: .7rem; }
+dt { font-weight: bold; } dd { margin: 0; }
+ol { list-style: none; padding: 0; display: grid; gap: .75rem; }
+.tick, .quality { color: #46596c; }
+.state { margin: .25rem 0; font-size: 1.35rem; }
+.state-hold { color: #9c2a1c; } .state-idle { color: #215238; }
+</style>
+</head>
+<body>
+<main>
+<h1>Sol Lattice simulation</h1>
+<section class="notice" aria-label="Simulation notice">
+<strong>Offline, unverified simulation only</strong>
+<p>Not live telemetry or hardware status. No phone connection is implemented.
+This page cannot control anything. IDLE is not operator approval.</p>
+<p>This is a static snapshot; it does not update automatically.</p>
+</section>
+<h2>Snapshot details</h2>
+<dl class="facts">
+<div><dt>Source file</dt><dd>{source}</dd></div>
+<div><dt>Source verification</dt><dd>Not performed</dd></div>
+<div><dt>Observation time</dt><dd>Unknown</dd></div>
+<div><dt>Freshness</dt><dd>Unknown</dd></div>
+<div><dt>Live status</dt><dd>Unavailable</dd></div>
+<div><dt>Control</dt><dd>Disabled</dd></div>
+</dl>
+<h2>Simulation timeline</h2>
+<ol>
+{cards}
+</ol>
+</main>
+</body>
+</html>
+"""
+    before_source, _, after_source = template.partition("{source}")
+    before_cards, _, after_cards = after_source.partition("{cards}")
+    return before_source + source + before_cards + "\n".join(cards) + after_cards
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(
         description="Print a minimized, simulation-only status view from a local JSON report."
@@ -109,6 +189,10 @@ def main(argv=None):
         "--input",
         default=str(DEFAULT_REPORT),
         help="local simulation report JSON path (defaults to simulation-report.json)",
+    )
+    parser.add_argument(
+        "--html-output",
+        help="write a new offline HTML preview (existing files are not overwritten)",
     )
     args = parser.parse_args(argv)
 
@@ -128,7 +212,17 @@ def main(argv=None):
         print("Invalid simulation report: " + str(error), file=sys.stderr)
         return 2
 
-    print(json.dumps(status_view, indent=2, sort_keys=True))
+    if args.html_output:
+        content = render_phone_status_html(status_view)
+        try:
+            with open(args.html_output, "x", encoding="utf-8", newline="\n") as output:
+                output.write(content)
+        except (OSError, UnicodeError) as error:
+            print("Could not save simulation preview: " + str(error), file=sys.stderr)
+            return 2
+        print("Saved offline simulation preview: " + args.html_output)
+    else:
+        print(json.dumps(status_view, indent=2, sort_keys=True))
     return 0
 
 
