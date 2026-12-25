@@ -7,7 +7,7 @@ Choose a section to see its file links.
 
 - [Files in this area](lattice-f82463714524-p1.md) - 1 files
 - [cheat-sheets/](cheat-sheets-134393dab1a3-p1.md) - 61 files
-- [code/](code-48fc22399b87-p1.md) - 13 files
+- [code/](code-48fc22399b87-p1.md) - 14 files
 - [code/act-lifecycle-2026-12-19/](act-lifecycle-2026-12-19-7031762c082f-p1.md) - 6 files
 - [code/act254_255_overlay_2026-12-19/](act254_255_overlay_2026-12-19-e64797db901a-p1.md) - 5 files
 - [code/advanced_coding_2026_12_18/](advanced_coding_2026_12_18-0d1ac16f9617-p1.md) - 4 files

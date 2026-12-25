@@ -54,8 +54,11 @@ separate owner approval and engineering review.
 4. A failure table for lost signal, blocked transport, gateway outage,
    expired/revoked access, roaming, and phone sleep/wake. Each failure
    must preserve default-deny behavior and leave system state unchanged.
-5. A test matrix that distinguishes simulation, authorized lab tests,
-   and actual deployment evidence.
+   The [phone access-path failure and acceptance matrix](PHONE_ACCESS_PATH_FAILURE_TEST_MATRIX_2026-12-25.md)
+   records proposed cases; none have been executed.
+5. Test evidence that distinguishes simulation, authorized lab tests,
+   and actual deployment observations. A planning matrix is not test
+   evidence.
 
 ## Decisions and evidence needed
 

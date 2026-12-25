@@ -59,7 +59,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 13 tracked files and 39 tracked subfolders.
+This folder contains 14 tracked files and 39 tracked subfolders.
 
 ## Index
 
@@ -115,6 +115,7 @@ This folder contains 13 tracked files and 39 tracked subfolders.
 - [MOBILE_AND_NETWORK_COVERAGE_MAP_2026-12-25.md](MOBILE_AND_NETWORK_COVERAGE_MAP_2026-12-25.md)
 - [NETWORK_FAMILY_COVERAGE_MAP_2026-12-25.md](NETWORK_FAMILY_COVERAGE_MAP_2026-12-25.md)
 - [NEXT_MOBILE_ACCESS_PATH_MAP_2026-12-25.md](NEXT_MOBILE_ACCESS_PATH_MAP_2026-12-25.md)
+- [PHONE_ACCESS_PATH_FAILURE_TEST_MATRIX_2026-12-25.md](PHONE_ACCESS_PATH_FAILURE_TEST_MATRIX_2026-12-25.md)
 - [PHONE_READ_ONLY_STATUS_DATA_CONTRACT_2026-12-25.md](PHONE_READ_ONLY_STATUS_DATA_CONTRACT_2026-12-25.md)
 - [README.md](README.md)
 - [README_RUN.md](README_RUN.md)
