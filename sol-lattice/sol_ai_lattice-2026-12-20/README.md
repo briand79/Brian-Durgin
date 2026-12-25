@@ -15,10 +15,11 @@ gate. It does not control utilities or SCADA and never requests all-stop.
   scales finite amplitudes before normalization to avoid overflow and underflow.
 - `plane-omega-prime/`: whole-system OS and integration material.
 - `sol-lattice/`: A125 hold timer and CDC synchronizer ruling packages.
-- `event-horizon/`: Event Horizon engineering, simulations, and reports,
-  including [spacetime and warp research](event-horizon/spacetime-warp-research.md),
+- Event Horizon engineering, simulations, and reports live in the
+  [repository Event Horizon folder](../../event-horizon/README.md), including
+  [spacetime and warp research](../../event-horizon/research/spacetime-warp-research.md),
   a theoretical comparison of fold ideas and published warp metrics, and the
-  [Gate 07 research cheat sheet](event-horizon/cheat-sheets/GATE_07_RESEARCH_CHEAT_SHEET.md).
+  [Gate 07 research cheat sheet](../../event-horizon/research/cheat-sheets/GATE_07_RESEARCH_CHEAT_SHEET.md).
 - `bitcoin/`: cryptographic-envelope prototype and local Bitcoin Core RPC adapter
   for Signet/Testnet; no node implementation or mainnet transaction support.
 - `MUSE_VIDEO_SCRIPTS_BY_FOLDER.md`: short, Muse-ready scripts for each top-level
@@ -122,17 +123,12 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 12 tracked files and 11 tracked subfolders.
+This folder contains 12 tracked files and 6 tracked subfolders.
 
 ## Index
 
 - [Parent folder](../README.md)
 - [bitcoin/](bitcoin/README.md)
-- [cad-downloads/](cad-downloads/README.md)
-- [cad-tests/](cad-tests/README.md)
-- [event-horizon/](event-horizon/README.md)
-- [event-horizon-concept-art/](event-horizon-concept-art/README.md)
-- [event-horizon-download-parts/](event-horizon-download-parts/README.md)
 - [lattice/](lattice/README.md)
 - [plane-omega-prime/](plane-omega-prime/README.md)
 - [q9/](q9/README.md)

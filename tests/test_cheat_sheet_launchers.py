@@ -17,9 +17,15 @@ LAUNCHERS = ROOT / "tools" / "launchers"
 
 class CheatSheetLauncherTests(unittest.TestCase):
     def test_launchers_propagate_failures(self):
-        for area in ("event-horizon", "lattice", "plane-omega-prime", "q9"):
+        launchers = (
+            ("event-horizon", ROOT / "event-horizon" / "research" / "cheat-sheets" / "RUN_ME.py"),
+            *(
+                (area, SUBSYSTEM / area / "cheat-sheets" / "RUN_ME.py")
+                for area in ("lattice", "plane-omega-prime", "q9")
+            ),
+        )
+        for area, path in launchers:
             with self.subTest(area=area):
-                path = SUBSYSTEM / area / "cheat-sheets" / "RUN_ME.py"
                 spec = importlib.util.spec_from_file_location("launcher", path)
                 launcher = importlib.util.module_from_spec(spec)
                 spec.loader.exec_module(launcher)
@@ -210,7 +216,7 @@ class VisualFileBrowserTests(unittest.TestCase):
     @unittest.skipUnless(os.name == "nt", "Windows visual interface")
     def test_window_navigates_and_previews_without_executing_files(self):
         with tempfile.TemporaryDirectory() as directory:
-            root_dir = Path(directory)
+            root_dir = Path(directory).resolve()
             folder = root_dir / "example"
             folder.mkdir()
             (folder / "test.cmd").write_text("echo do not run", encoding="utf-8")

@@ -1,0 +1,40 @@
+<!-- generated-shareable-index -->
+# research/code/cad_solids_2026-12-20/
+
+[All areas](../SHAREABLE_FILES.md) | [event-horizon/](event-horizon-8428201ac85a-areas.md)
+
+Names are relative to `event-horizon/research/code/cad_solids_2026-12-20`.
+Links open files in the branch you are viewing.
+
+- [.gitattributes](../event-horizon/research/code/cad_solids_2026-12-20/.gitattributes)
+- [.gitignore](../event-horizon/research/code/cad_solids_2026-12-20/.gitignore)
+- [assembly_clearance.py](../event-horizon/research/code/cad_solids_2026-12-20/assembly_clearance.py)
+- [build_all.py](../event-horizon/research/code/cad_solids_2026-12-20/build_all.py)
+- [build_results.json](../event-horizon/research/code/cad_solids_2026-12-20/build_results.json)
+- [cables.py](../event-horizon/research/code/cad_solids_2026-12-20/cables.py)
+- [cad_launcher.c](../event-horizon/research/code/cad_solids_2026-12-20/cad_launcher.c)
+- [cad_launcher.exe](../event-horizon/research/code/cad_solids_2026-12-20/cad_launcher.exe)
+- [cheat_sheet.py](../event-horizon/research/code/cad_solids_2026-12-20/cheat_sheet.py)
+- [clearance_results.json](../event-horizon/research/code/cad_solids_2026-12-20/clearance_results.json)
+- [DRAWING_ASSEMBLY.svg](../event-horizon/research/code/cad_solids_2026-12-20/DRAWING_ASSEMBLY.svg)
+- [DRAWING_B1_NODE_GUSSET_BRACKET.svg](../event-horizon/research/code/cad_solids_2026-12-20/DRAWING_B1_NODE_GUSSET_BRACKET.svg)
+- [DRAWING_B2_TRACK_STRIP.svg](../event-horizon/research/code/cad_solids_2026-12-20/DRAWING_B2_TRACK_STRIP.svg)
+- [DRAWING_B3_HUB_BRACKET.svg](../event-horizon/research/code/cad_solids_2026-12-20/DRAWING_B3_HUB_BRACKET.svg)
+- [DRAWING_B4_CRYSTAL_MOUNT.svg](../event-horizon/research/code/cad_solids_2026-12-20/DRAWING_B4_CRYSTAL_MOUNT.svg)
+- [DRAWING_CABLES_C1_C2_C3.svg](../event-horizon/research/code/cad_solids_2026-12-20/DRAWING_CABLES_C1_C2_C3.svg)
+- [DRAWING_P_BRASS_PINION.svg](../event-horizon/research/code/cad_solids_2026-12-20/DRAWING_P_BRASS_PINION.svg)
+- [DRAWING_P_X_PINION.svg](../event-horizon/research/code/cad_solids_2026-12-20/DRAWING_P_X_PINION.svg)
+- [DRAWING_P_Y_PINION.svg](../event-horizon/research/code/cad_solids_2026-12-20/DRAWING_P_Y_PINION.svg)
+- [drawings.py](../event-horizon/research/code/cad_solids_2026-12-20/drawings.py)
+- [generate_cad.py](../event-horizon/research/code/cad_solids_2026-12-20/generate_cad.py)
+- [geometry_bounds.py](../event-horizon/research/code/cad_solids_2026-12-20/geometry_bounds.py)
+- [params.py](../event-horizon/research/code/cad_solids_2026-12-20/params.py)
+- [parts.py](../event-horizon/research/code/cad_solids_2026-12-20/parts.py)
+- [pinions.py](../event-horizon/research/code/cad_solids_2026-12-20/pinions.py)
+- [README.md](../event-horizon/research/code/cad_solids_2026-12-20/README.md)
+- [renders.py](../event-horizon/research/code/cad_solids_2026-12-20/renders.py)
+- [REPORT_CAD_SOLIDS_2026-12-20.md](../event-horizon/research/code/cad_solids_2026-12-20/REPORT_CAD_SOLIDS_2026-12-20.md)
+- [requirements-cad.txt](../event-horizon/research/code/cad_solids_2026-12-20/requirements-cad.txt)
+- [test_generate_cad.py](../event-horizon/research/code/cad_solids_2026-12-20/test_generate_cad.py)
+- [VERIFICATION_CAD_SOLIDS_2026-12-20.txt](../event-horizon/research/code/cad_solids_2026-12-20/VERIFICATION_CAD_SOLIDS_2026-12-20.txt)
+- [verify.py](../event-horizon/research/code/cad_solids_2026-12-20/verify.py)

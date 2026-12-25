@@ -11,7 +11,7 @@ Links open files in the branch you are viewing.
 - [cheat-sheets/README.md](../sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/cheat-sheets/README.md)
 - [cheat-sheets/RUN_ME.py](../sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/cheat-sheets/RUN_ME.py)
 - [cheat-sheets/shortcuts.md](../sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/cheat-sheets/shortcuts.md)
-- [cheat-sheets/START_HERE.md](../sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/cheat-sheets/START_HERE.md)
+- [cheat-sheets/start-here.md](../sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/cheat-sheets/start-here.md)
 - [cheat-sheets/WHOLE_SYSTEM_OVERVIEW_AND_COPY_LIST_2026-12-19.md](../sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/cheat-sheets/WHOLE_SYSTEM_OVERVIEW_AND_COPY_LIST_2026-12-19.md)
 - [cheat-sheets/WHOLE_SYSTEM_VIDEO_SCRIPT_2026-12-19.txt](../sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/cheat-sheets/WHOLE_SYSTEM_VIDEO_SCRIPT_2026-12-19.txt)
 - [code/master_addendum_lattice_omega_q9_ai_2026-12-19/ADDENDUM_BLOCK_2026-12-19.md](../sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/code/master_addendum_lattice_omega_q9_ai_2026-12-19/ADDENDUM_BLOCK_2026-12-19.md)

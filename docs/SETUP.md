@@ -31,7 +31,7 @@ python .\tools\setup_lattice.py --bitcoin
 - `--tests` installs the Python dependencies used by CI. The core Sol Lattice,
   Quantum Nine, and Plane Omega simulations themselves use the standard library.
 - `--cad` installs the existing pinned Event Horizon CAD requirements. Use
-  Python 3.12; see the [CAD guide](../sol-lattice/sol_ai_lattice-2026-12-20/cad-tests/README.md)
+  Python 3.12; see the [CAD guide](../event-horizon/cad-tests/README.md)
   for generation and verification commands.
 - `--bitcoin` installs the existing Python requirements for the
   [test-network prototype](../sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/README.md).
@@ -45,13 +45,13 @@ $env:CAD_PYTHON = (Resolve-Path .\.venv\Scripts\python.exe).Path
 ```
 
 Or run its Python generator directly with the root environment. See the
-[CAD generator guide](../sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/cad_solids_2026-12-20/README.md)
+[CAD generator guide](../event-horizon/research/code/cad_solids_2026-12-20/README.md)
 for details.
 
 ## Tests and other tools
 
-See [simulation tests](SIMULATION_TESTS_README.md) for individual commands.
-The [run examples](RUN_EXAMPLES.md) and [recovery guide](RECOVERY_GUIDE.md)
+See [simulation tests](simulation-tests.md) for individual commands.
+The [run examples](run-examples.md) and [recovery guide](recovery-guide.md)
 cover the main component workflows and interrupted outputs.
 The aggregate C and RTL tests also need system tools such as a POSIX shell,
 C compiler, `make`, Icarus Verilog, Verilator, Yosys, and nextpnr-ecp5.

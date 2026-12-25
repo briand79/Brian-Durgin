@@ -9,7 +9,7 @@ from urllib.parse import quote
 START = "<!-- directory-navigation:start -->"
 END = "<!-- directory-navigation:end -->"
 GENERATED_DOWNLOADS = (
-    "sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-download-parts/downloads"
+    "event-horizon/download-parts/downloads"
 )
 
 
