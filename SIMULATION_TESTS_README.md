@@ -59,3 +59,39 @@ were not run in this Windows environment: `sh`, `gcc`, `make`, `iverilog`,
 `verilator`, `yosys`, and `nextpnr-ecp5` were unavailable. These results
 do not establish that all simulations or all repository files have been tested.
 No live system or hardware was intentionally operated.
+
+## What the skipped checks need
+
+These are prerequisites for the December 22 results above, not evidence that
+the checks have since passed. On December 24 in this Windows workspace, `sh`,
+`gcc`, `make`, `iverilog`, `verilator`, `yosys`, and `nextpnr-ecp5` were not
+found on PATH. The availability of other inputs has not been rechecked.
+
+- **A152 parts audit:** the test needs `PARTS_LIST_READY_2026-12-16.csv`.
+  It can be placed beside `test_a152.py`, or the existing file can be selected
+  with `SOL_AI_A152_PARTS_CSV`. The test checks its expected counts.
+- **A151 evidence audit:** the test needs the five files listed in
+  `readiness_check.py` under `EXPECTED`: the remaining-coding and A150 ZIPs,
+  the ULX3S bitstream, and the Gerber and assembly ZIPs. Set
+  `SOL_AI_A151_EVIDENCE_ROOT` to their parent evidence folder; the test checks
+  the recorded hashes. Do not invent missing evidence.
+- **A150 optional provider:** the skipped test requires a loadable `liboqs`
+  provider. This is separate from the runnable tests that passed previously.
+- **Event Horizon Gate 08:** three historical checks require the external
+  advanced-test source tree or runner at the absolute path configured by the
+  test, and a pre-existing baseline checksum file at `/tmp/g8_before.sha`.
+  Inspect their setup and preserve the original evidence before rerunning;
+  passing these checks would still not be physical sign-off.
+- **Flash-fix:** the script checks need POSIX `sh`. Package and bitstream
+  checks additionally require the generated FPGA build files listed in
+  `test_flash_fix.py`. Review the scripts and use only their documented
+  dry-run checks; do not flash hardware.
+- **Storage shell checks and aggregate C/RTL checks:** the storage shell tests
+  need POSIX `sh`. The aggregate, sanitizer, and FPGA checks also need the
+  relevant compiler, build, and simulation tools listed above. Review each
+  runner and its output locations before use.
+
+Missing test inputs should come from their original trusted sources. Keep
+private keys and other secrets outside the repository and shareable files.
+Do not treat simulated results or generated build artifacts as approval to
+operate or fabricate equipment.
