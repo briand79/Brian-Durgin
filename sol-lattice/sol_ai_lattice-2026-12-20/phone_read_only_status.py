@@ -118,7 +118,7 @@ def main(argv=None):
                 handle, object_pairs_hook=_unique_object,
                 parse_constant=_reject_nonfinite,
             )
-    except (OSError, UnicodeError, ValueError) as error:
+    except (OSError, UnicodeError, ValueError, RecursionError) as error:
         print("Could not read simulation report: " + str(error), file=sys.stderr)
         return 2
 

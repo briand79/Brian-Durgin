@@ -121,6 +121,23 @@ class PhoneReadOnlyStatusTests(unittest.TestCase):
                     self.assertEqual(output.getvalue(), "")
                     self.assertIn(expected, error.getvalue())
 
+    def test_cli_rejects_excessive_json_nesting_without_traceback(self):
+        subsystem = Path(__file__).resolve().parent
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "nested.json"
+            depth = max(10000, sys.getrecursionlimit() * 5)
+            path.write_text('{"nested":' + "[" * depth + "0" + "]" * depth + "}",
+                            encoding="utf-8")
+            result = subprocess.run(
+                [sys.executable, str(subsystem / "phone_read_only_status.py"),
+                 "--input", str(path)],
+                capture_output=True, text=True, timeout=30,
+            )
+            self.assertEqual(result.returncode, 2)
+            self.assertEqual(result.stdout, "")
+            self.assertIn("Could not read simulation report:", result.stderr)
+            self.assertNotIn("Traceback", result.stderr)
+
     def test_fresh_demo_report_is_formatted_without_live_or_control_claims(self):
         subsystem = Path(__file__).resolve().parent
         with tempfile.TemporaryDirectory() as directory:
