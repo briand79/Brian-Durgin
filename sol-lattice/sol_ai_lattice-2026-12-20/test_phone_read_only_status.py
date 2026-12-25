@@ -49,6 +49,26 @@ class PhoneReadOnlyStatusTests(unittest.TestCase):
         ):
             self.assertNotIn(excluded, serialized)
 
+    def test_unverified_source_summary_is_not_copied(self):
+        report = copy.deepcopy(self.report)
+        report["timeline"][0]["status"]["summary"] = "private report detail"
+        result = build_phone_status_view(report, "simulation-report.json")
+        self.assertNotIn("private report detail", json.dumps(result))
+        self.assertEqual(
+            result["frames"][0]["summary"], "Unverified simulation reports HOLD."
+        )
+        self.assertEqual(
+            result["frames"][-1]["summary"], "Unverified simulation reports IDLE."
+        )
+        self.assertEqual(result["source_verification"], "not_performed")
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "report.json"
+            path.write_text(json.dumps(report), encoding="utf-8")
+            output = StringIO()
+            with redirect_stdout(output):
+                self.assertEqual(main(["--input", str(path)]), 0)
+            self.assertNotIn("private report detail", output.getvalue())
+
     def test_report_timestamps_do_not_create_sample_freshness(self):
         report = copy.deepcopy(self.report)
         report["sample_observed_at"] = "2026-12-25T00:00:00Z"

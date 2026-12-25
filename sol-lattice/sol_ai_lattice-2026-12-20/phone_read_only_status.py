@@ -78,7 +78,7 @@ def build_phone_status_view(report, source_name):
         frames.append({
             "tick": tick,
             "simulation_state": state,
-            "summary": summary,
+            "summary": "Unverified simulation reports {}.".format(state),
             "data_quality": data_quality,
             "advisory_only": True,
         })
