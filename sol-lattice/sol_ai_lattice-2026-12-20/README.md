@@ -42,6 +42,19 @@ gate. It does not control utilities or SCADA and never requests all-stop.
 
 ## Simulation status
 
+### Green-team simulation
+
+Run `python .\sol-lattice\sol_ai_lattice-2026-12-20\green_team_simulation.py`
+from the repository root. Add `--scenario hold`, `--scenario red-alert`, or
+`--scenario red-unknown` to exercise simulated attention cases. The green-team
+demonstration checks an IPv4 route for each paper network band, the saved plan against
+its generator, a lattice tick, and a Q9 advisory sequentially. Red-team alert
+values are scenario inputs, not readings from the
+existing red-team monitor. A passing result means only that these simulation
+checks passed: it does not demonstrate concurrent live operation, a connected
+AI service, a running network or lattice, security, or operator approval. It
+has no control path and does not change network settings.
+
 See the [setup guide](../../docs/SETUP.md) to create a Python environment and
 install optional dependencies for tests, CAD, or the Bitcoin prototype.
 
@@ -140,7 +153,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 12 tracked files and 7 tracked subfolders.
+This folder contains 13 tracked files and 7 tracked subfolders.
 
 ## Index
 
@@ -156,6 +169,7 @@ This folder contains 12 tracked files and 7 tracked subfolders.
 ## Manifest
 
 - [.gitignore](.gitignore)
+- [green_team_simulation.py](green_team_simulation.py)
 - [MUSE_VIDEO_SCRIPTS_BY_FOLDER.md](MUSE_VIDEO_SCRIPTS_BY_FOLDER.md)
 - [phone_read_only_status.py](phone_read_only_status.py)
 - [README.md](README.md)
