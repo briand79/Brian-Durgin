@@ -1,8 +1,10 @@
 import json
+import shutil
 import subprocess
 import sys
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "q9" / "code"))
@@ -120,30 +122,41 @@ class SimulationBoundaryTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             green_team_simulation.run_simulation("live")
 
+    @unittest.skipUnless(shutil.which("iverilog") and shutil.which("vvp"),
+                         "Icarus Verilog tools are required for RTL simulation")
     def test_green_team_timeline_preserves_hold_until_calm_recovery(self):
         result = green_team_simulation.run_timeline()
         timeline = result["timeline"]
         self.assertEqual(result["mode"], "offline_simulation")
-        self.assertEqual([step["lattice"]["tick"] for step in timeline], list(range(1, 8)))
+        self.assertEqual([step["lattice"]["tick"] for step in timeline], list(range(1, 9)))
         self.assertEqual([step["lattice"]["state"] for step in timeline],
-                         ["IDLE", "IDLE", "HOLD", "HOLD", "HOLD", "IDLE", "IDLE"])
+                         ["IDLE", "IDLE", "HOLD", "HOLD", "HOLD", "IDLE", "IDLE", "IDLE"])
         self.assertEqual([step["simulation_checks"] for step in timeline],
                          ["passed", "attention", "attention", "attention",
-                          "attention", "passed", "passed"])
+                          "attention", "passed", "passed", "attention"])
         self.assertTrue(timeline[1]["red_team"]["alert"])
-        self.assertIsNone(timeline[3]["red_team"]["alert"])
-        self.assertTrue(all(step["red_team_monitor"] == "not_connected" for step in timeline))
+        self.assertEqual(timeline[1]["red_team"]["alert_code"], 5)
+        self.assertTrue(timeline[3]["red_team"]["frozen"])
+        self.assertFalse(timeline[4]["red_team"]["alert"])
+        self.assertEqual(timeline[4]["red_team"]["alert_code"], 12)
+        self.assertTrue(timeline[7]["red_team"]["alert"])
+        self.assertTrue(timeline[7]["red_team"]["all_stop"])
+        self.assertTrue(timeline[7]["red_team"]["zeroized"])
+        self.assertEqual(timeline[7]["red_team"]["alert_severity"], 3)
+        self.assertTrue(all(step["red_team_monitor"] == "rtl_simulation_only" for step in timeline))
         self.assertTrue(all(step["ai_service"] == "not_connected" for step in timeline))
         self.assertTrue(all(step["live_network"] == "unknown" for step in timeline))
         self.assertTrue(all(not step["control_available"] for step in timeline))
 
+    @unittest.skipUnless(shutil.which("iverilog") and shutil.which("vvp"),
+                         "Icarus Verilog tools are required for RTL simulation")
     def test_green_team_timeline_cli(self):
         result = subprocess.run(
             [sys.executable, str(ROOT / "green_team_simulation.py"), "--timeline"],
             capture_output=True, text=True, timeout=30,
         )
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual(len(json.loads(result.stdout)["timeline"]), 7)
+        self.assertEqual(len(json.loads(result.stdout)["timeline"]), 8)
         conflicting = subprocess.run(
             [sys.executable, str(ROOT / "green_team_simulation.py"),
              "--timeline", "--scenario", "normal"],
@@ -151,6 +164,22 @@ class SimulationBoundaryTests(unittest.TestCase):
         )
         self.assertNotEqual(conflicting.returncode, 0)
         self.assertEqual(conflicting.stdout, "")
+
+    def test_green_team_rejects_missing_or_invalid_rtl_output(self):
+        with patch.object(green_team_simulation.shutil, "which", return_value=None):
+            with self.assertRaisesRegex(RuntimeError, "required on PATH"):
+                green_team_simulation.run_timeline()
+        for output in ("", "REDTEAM_V1 1 x 5 1 1 0 0", "REDTEAM_V1 2 0 0 0 0 0 0"):
+            with self.subTest(output=output):
+                with self.assertRaises(ValueError):
+                    green_team_simulation._parse_red_trace(output)
+
+    def test_green_team_surfaces_rtl_failure(self):
+        error = subprocess.CalledProcessError(1, ["vvp"], output="assertion failed", stderr="")
+        with patch.object(green_team_simulation.shutil, "which", return_value="tool"):
+            with patch.object(green_team_simulation.subprocess, "run", side_effect=error):
+                with self.assertRaisesRegex(RuntimeError, "assertion failed"):
+                    green_team_simulation.run_timeline()
 
 
 if __name__ == "__main__":

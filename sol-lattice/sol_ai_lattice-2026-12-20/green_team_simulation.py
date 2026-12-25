@@ -3,6 +3,10 @@
 import argparse
 import importlib.util
 import json
+import re
+import shutil
+import subprocess
+import tempfile
 from pathlib import Path
 
 from sol_ai_lattice import SECTORS, SolAILattice
@@ -24,12 +28,18 @@ network = _load_model(
     ROOT / "lattice" / "code" / "networking_complete_2026_12_19" / "networking_complete.py",
 )
 NETWORK_PLAN = ROOT / "lattice" / "code" / "networking_complete_2026_12_19" / "plan.json"
+RED_MONITOR = (ROOT / "lattice" / "code" / "board_pnr_rerun_2026-12-19"
+               / "runA_board" / "redteam_monitor.v")
+RED_TESTBENCH = ROOT / "red_team_monitor_tb.v"
 q9 = _load_model("quantum_nine_prime", ROOT / "q9" / "code" / "quantum_nine_prime.py")
 
 
-def _simulate_tick(lattice, scenario):
-    if scenario not in ("normal", "hold", "red-alert", "red-unknown"):
+def _simulate_tick(lattice, scenario, red_sample=None):
+    if scenario not in ("normal", "hold", "red-alert", "red-unknown",
+                        "red-latched", "red-clear", "red-severe"):
         raise ValueError("unknown simulation scenario")
+    if red_sample is None and scenario in ("red-latched", "red-clear", "red-severe"):
+        raise ValueError("scenario requires an RTL sample")
     frame = {name: 1.0 for name in SECTORS}
     if scenario == "hold":
         frame["electric"] = 2.0
@@ -45,8 +55,15 @@ def _simulate_tick(lattice, scenario):
         saved_plan = json.load(plan_file)
     plan_matches = saved_plan == network.full_plan()
     advice = q9.advisory([frame[name] for name in SECTORS[:9]])
-    red_alert = {"normal": False, "hold": False, "red-alert": True,
-                 "red-unknown": None}[scenario]
+    if red_sample is None:
+        red_alert = {"normal": False, "hold": False, "red-alert": True,
+                     "red-unknown": None}[scenario]
+        red_team = {"evidence": "scenario_input_not_monitor", "alert": red_alert}
+    else:
+        red_alert = (red_sample["frozen"] or red_sample["all_stop"] or
+                     red_sample["zeroized"] or
+                     (red_sample["alert_valid"] and red_sample["alert_severity"] > 0))
+        red_team = {"evidence": "rtl_simulation", "alert": red_alert, **red_sample}
     reasons = []
     if not routes_match:
         reasons.append("A paper network band has a missing or incorrect route.")
@@ -72,14 +89,14 @@ def _simulate_tick(lattice, scenario):
             "state": status["state"], "data_quality_fault": status["last_frame_data_quality_fault"],
         },
         "q9": {"evidence": "simulation", "advisory_only": advice["advisory_only"]},
-        "red_team": {"evidence": "scenario_input_not_monitor", "alert": red_alert},
+        "red_team": red_team,
         "live_network": "unknown",
         "live_lattice": "unknown",
         "ai_service": "not_connected",
-        "red_team_monitor": "not_connected",
+        "red_team_monitor": "rtl_simulation_only" if red_sample is not None else "not_connected",
         "control_available": False,
         "notice": (
-            "Sequential offline models only; no live network, AI service, or red-team "
+            "Sequential offline models only; no live network, AI service, or live red-team "
             "monitor is connected. Passing checks does not establish live operation "
             "or operator approval."
         ),
@@ -91,18 +108,69 @@ def run_simulation(scenario="normal"):
     return _simulate_tick(SolAILattice(), scenario)
 
 
+def _parse_red_trace(output):
+    samples = []
+    for line in output.splitlines():
+        if not line.startswith("REDTEAM_V1"):
+            continue
+        match = re.fullmatch(r"REDTEAM_V1 ([1-8]) ([01]) (\d{1,3}) ([0-3]) ([01]) ([01]) ([01])", line)
+        if match is None:
+            raise ValueError("invalid RTL monitor sample")
+        tick, valid, code, severity, frozen, all_stop, zeroized = map(int, match.groups())
+        if tick != len(samples) + 1 or code > 255:
+            raise ValueError("invalid RTL monitor sample sequence")
+        samples.append({
+            "alert_valid": bool(valid), "alert_code": code, "alert_severity": severity,
+            "frozen": bool(frozen), "all_stop": bool(all_stop), "zeroized": bool(zeroized),
+        })
+    if len(samples) != 8:
+        raise ValueError("incomplete RTL monitor trace")
+    return samples
+
+
+def _run_red_monitor():
+    compiler, runtime = shutil.which("iverilog"), shutil.which("vvp")
+    if compiler is None or runtime is None:
+        raise RuntimeError("Icarus Verilog tools iverilog and vvp are required on PATH")
+    try:
+        with tempfile.TemporaryDirectory() as directory:
+            executable = str(Path(directory) / "red_team.vvp")
+            subprocess.run(
+                [compiler, "-g2012", "-s", "red_team_monitor_tb", "-o", executable,
+                 str(RED_TESTBENCH), str(RED_MONITOR)],
+                check=True, capture_output=True, text=True, timeout=30,
+            )
+            result = subprocess.run(
+                [runtime, executable], check=True, capture_output=True, text=True, timeout=30,
+            )
+    except subprocess.CalledProcessError as error:
+        details = (error.stderr or error.stdout or "").strip()
+        raise RuntimeError("RTL simulator failed (exit {}): {}".format(
+            error.returncode, details or "no diagnostic output"
+        )) from error
+    except (OSError, subprocess.TimeoutExpired) as error:
+        raise RuntimeError("RTL simulator could not complete: " + str(error)) from error
+    try:
+        return _parse_red_trace(result.stdout)
+    except ValueError as error:
+        raise RuntimeError("Invalid RTL simulator output: " + str(error)) from error
+
+
 def run_timeline():
-    """Demonstrate alerts and HOLD recovery on one simulated lattice."""
+    """Run offline RTL and use its sampled outputs alongside simulated lattice ticks."""
+    samples = _run_red_monitor()
     lattice = SolAILattice()
-    scenarios = ("normal", "red-alert", "hold", "red-unknown",
-                 "normal", "normal", "normal")
+    scenarios = ("normal", "red-alert", "hold", "red-latched",
+                 "red-clear", "normal", "normal", "red-severe")
     return {
         "mode": "offline_simulation",
         "notice": (
             "Sequential simulated ticks only, not live monitoring or concurrent "
-            "operation. Red-team alerts are scenario inputs, not monitor readings."
+            "operation. Red-team signals come from an offline RTL testbench, "
+            "not a live monitor."
         ),
-        "timeline": [_simulate_tick(lattice, scenario) for scenario in scenarios],
+        "timeline": [_simulate_tick(lattice, scenario, sample)
+                     for scenario, sample in zip(scenarios, samples)],
     }
 
 
@@ -114,7 +182,10 @@ def main(argv=None):
     selection.add_argument("--timeline", action="store_true",
                            help="simulate an alert and HOLD recovery over multiple ticks")
     args = parser.parse_args(argv)
-    result = run_timeline() if args.timeline else run_simulation(args.scenario or "normal")
+    try:
+        result = run_timeline() if args.timeline else run_simulation(args.scenario or "normal")
+    except RuntimeError as error:
+        parser.exit(2, "Simulation error: " + str(error) + "\n")
     print(json.dumps(result, indent=2))
     return 0
 
