@@ -25,6 +25,25 @@ clearly labeled simulation and paper-plan summaries only. It cannot
 honestly show that a real Lattice node, gateway, carrier connection, or
 board is online or healthy.
 
+## Report lineage
+
+The documented producer is `sol_lattice_demo.py` with its `--output`
+option. The demo builds a scenario from simulated inputs, sets
+`simulation_only` to true, and writes the timeline JSON to a new file
+without overwriting an existing file. The project README describes this
+as a simulation demo, not real telemetry.
+
+`test_sol_ai_lattice.py` exercises report export, checks that the
+simulation label and timeline survive serialization, and verifies that
+an existing output file is not overwritten. These tests establish
+simulator export behavior; they do not establish an API or a live source.
+
+Git history shows that the currently checked-in root
+`simulation-report.json` was added on December 22, 2026. Its exact
+generation command and run time are not recorded in the report or in
+that commit. Treat it as a static simulation example with unknown
+freshness, not as the latest run or current system status.
+
 ## Proposed fields
 
 | Field | Meaning and source | Current availability | Display rule |
