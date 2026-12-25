@@ -123,12 +123,13 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 12 tracked files and 6 tracked subfolders.
+This folder contains 12 tracked files and 7 tracked subfolders.
 
 ## Index
 
 - [Parent folder](../README.md)
 - [bitcoin/](bitcoin/README.md)
+- [images/](images/README.md)
 - [lattice/](lattice/README.md)
 - [plane-omega-prime/](plane-omega-prime/README.md)
 - [q9/](q9/README.md)

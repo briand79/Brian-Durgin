@@ -10,11 +10,7 @@ from tkinter import ttk
 
 from sol_ai_lattice import SECTORS, validate_ratio
 
-ARTWORK = (
-    Path(__file__).resolve().parents[2] / "published-updates"
-    / "ec0a2f198aff0e320359109ff7c57787b647b8d9a1856f765768c2ec2bb58ab4"
-    / "0-sol-ai-lattice-progress.png"
-)
+ARTWORK = Path(__file__).resolve().parent / "images" / "sol-ai-lattice-progress.png"
 
 
 def run_simulation(sector, value_text, simulated_key=False, simulated_approval=False,

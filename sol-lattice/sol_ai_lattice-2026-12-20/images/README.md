@@ -1,6 +1,7 @@
-# Published updates
+# Sol AI Lattice progress graphic
 
-This folder contains graphics prepared for sharing project updates.
+This AI-generated image is a conceptual illustration for a social-media progress update,
+not a depiction of deployed hardware or simulation results.
 
 <!-- directory-navigation:start -->
 ## Start here
@@ -10,16 +11,18 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 1 tracked files and 1 tracked subfolders.
+This folder contains 2 tracked files and 0 tracked subfolders.
 
 ## Index
 
 - [Parent folder](../README.md)
-- [ec0a2f198aff0e320359109ff7c57787b647b8d9a1856f765768c2ec2bb58ab4/](ec0a2f198aff0e320359109ff7c57787b647b8d9a1856f765768c2ec2bb58ab4/README.md)
+
+There are no tracked subfolders.
 
 ## Manifest
 
 - [README.md](README.md)
+- [sol-ai-lattice-progress.png](sol-ai-lattice-progress.png)
 
 ## Notes
 
