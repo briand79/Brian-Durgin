@@ -1,3 +1,5 @@
+import json
+import subprocess
 import sys
 import unittest
 from pathlib import Path
@@ -117,6 +119,38 @@ class SimulationBoundaryTests(unittest.TestCase):
     def test_green_team_rejects_unknown_scenarios(self):
         with self.assertRaises(ValueError):
             green_team_simulation.run_simulation("live")
+
+    def test_green_team_timeline_preserves_hold_until_calm_recovery(self):
+        result = green_team_simulation.run_timeline()
+        timeline = result["timeline"]
+        self.assertEqual(result["mode"], "offline_simulation")
+        self.assertEqual([step["lattice"]["tick"] for step in timeline], list(range(1, 8)))
+        self.assertEqual([step["lattice"]["state"] for step in timeline],
+                         ["IDLE", "IDLE", "HOLD", "HOLD", "HOLD", "IDLE", "IDLE"])
+        self.assertEqual([step["simulation_checks"] for step in timeline],
+                         ["passed", "attention", "attention", "attention",
+                          "attention", "passed", "passed"])
+        self.assertTrue(timeline[1]["red_team"]["alert"])
+        self.assertIsNone(timeline[3]["red_team"]["alert"])
+        self.assertTrue(all(step["red_team_monitor"] == "not_connected" for step in timeline))
+        self.assertTrue(all(step["ai_service"] == "not_connected" for step in timeline))
+        self.assertTrue(all(step["live_network"] == "unknown" for step in timeline))
+        self.assertTrue(all(not step["control_available"] for step in timeline))
+
+    def test_green_team_timeline_cli(self):
+        result = subprocess.run(
+            [sys.executable, str(ROOT / "green_team_simulation.py"), "--timeline"],
+            capture_output=True, text=True, timeout=30,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(len(json.loads(result.stdout)["timeline"]), 7)
+        conflicting = subprocess.run(
+            [sys.executable, str(ROOT / "green_team_simulation.py"),
+             "--timeline", "--scenario", "normal"],
+            capture_output=True, text=True, timeout=30,
+        )
+        self.assertNotEqual(conflicting.returncode, 0)
+        self.assertEqual(conflicting.stdout, "")
 
 
 if __name__ == "__main__":
