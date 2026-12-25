@@ -76,6 +76,12 @@ authenticity. Malformed JSON, duplicate keys, and non-standard numeric values
 are rejected without producing a status view. Its output is not evidence that
 a phone path or gateway exists.
 
+The optional `--html-output` export renders the minimized view as a standalone
+offline snapshot, with no scripts, external resources, or controls. It labels
+the simulation as unverified, identifies unknown freshness, and does not
+establish a phone connection. It creates a new file and refuses to overwrite an
+existing one.
+
 ## Status distinctions
 
 - **Simulation:** a scenario or simulator result. Its `HOLD` or `IDLE`

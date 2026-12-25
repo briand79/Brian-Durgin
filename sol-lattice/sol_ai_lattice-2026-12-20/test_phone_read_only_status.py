@@ -5,6 +5,7 @@ import sys
 import tempfile
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
+from html.parser import HTMLParser
 from io import StringIO
 from pathlib import Path
 
@@ -12,7 +13,17 @@ from phone_read_only_status import (
     DEFAULT_REPORT,
     build_phone_status_view,
     main,
+    render_phone_status_html,
 )
+
+
+class PageInspector(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.elements = []
+
+    def handle_starttag(self, tag, attrs):
+        self.elements.append((tag, dict(attrs)))
 
 
 class PhoneReadOnlyStatusTests(unittest.TestCase):
@@ -111,6 +122,60 @@ class PhoneReadOnlyStatusTests(unittest.TestCase):
         status_view = json.loads(output.getvalue())
         self.assertFalse(status_view["live_status_available"])
         self.assertEqual(status_view["freshness"], "unknown")
+
+    def test_html_preview_is_offline_and_labels_unverified_data(self):
+        report = copy.deepcopy(self.report)
+        report["timeline"][0]["status"]["last_frame_data_quality_fault"] = True
+        report["timeline"][1]["status"]["last_frame_data_quality_fault"] = False
+        report["timeline"][2]["status"]["last_frame_data_quality_fault"] = None
+        report["timeline"][0]["status"]["summary"] = "<script>private</script>"
+        view = build_phone_status_view(report, '<img src="bad">{cards}.json')
+        page = render_phone_status_html(view)
+        self.assertIn("&lt;img src=&quot;bad&quot;&gt;{cards}.json", page)
+        self.assertNotIn("private", page)
+        for expected in (
+            "Offline, unverified simulation only", "No phone connection is implemented",
+            "Not performed", "Freshness", "Unknown", "Live status", "Unavailable",
+            "Control", "Disabled", "IDLE is not operator approval",
+            "Fault reported (unverified)", "No fault reported (unverified)",
+            "Data quality: Unknown", "Simulation tick 1", "HOLD", "IDLE",
+        ):
+            self.assertIn(expected, page)
+
+        inspector = PageInspector()
+        inspector.feed(page)
+        tags = {tag for tag, _ in inspector.elements}
+        self.assertTrue(tags.isdisjoint({"script", "form", "input", "button", "iframe", "img", "link"}))
+        for _, attrs in inspector.elements:
+            self.assertTrue(set(attrs).isdisjoint({"src", "href", "action", "formaction"}))
+        self.assertIn("default-src 'none'", page)
+        self.assertNotIn("@import", page)
+        self.assertNotIn("url(", page)
+
+    def test_cli_html_export_rejects_bad_input_and_existing_output(self):
+        with tempfile.TemporaryDirectory() as directory:
+            report_path = Path(directory) / "report.json"
+            output_path = Path(directory) / "preview.html"
+            report_path.write_text('{"simulation_only": false}', encoding="utf-8")
+            output, error = StringIO(), StringIO()
+            with redirect_stdout(output), redirect_stderr(error):
+                result = main(["--input", str(report_path), "--html-output", str(output_path)])
+            self.assertEqual(result, 2)
+            self.assertFalse(output_path.exists())
+            self.assertIn("Invalid simulation report", error.getvalue())
+
+            report_path.write_text(json.dumps(self.report), encoding="utf-8")
+            with redirect_stdout(StringIO()):
+                self.assertEqual(main(["--input", str(report_path), "--html-output", str(output_path)]), 0)
+            original = output_path.read_text(encoding="utf-8")
+            self.assertIn("Offline, unverified simulation only", original)
+            output, error = StringIO(), StringIO()
+            with redirect_stdout(output), redirect_stderr(error):
+                result = main(["--input", str(report_path), "--html-output", str(output_path)])
+            self.assertEqual(result, 2)
+            self.assertEqual(output.getvalue(), "")
+            self.assertIn("Could not save simulation preview", error.getvalue())
+            self.assertEqual(output_path.read_text(encoding="utf-8"), original)
 
     def test_cli_reports_missing_file_without_success_shaped_output(self):
         output = StringIO()

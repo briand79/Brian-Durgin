@@ -95,6 +95,18 @@ CI and can be run from the subsystem directory with
 `python -m unittest test_phone_read_only_status -v`; they also check a freshly
 generated simulation report.
 
+To create a standalone, phone-friendly offline preview from the same report:
+
+```powershell
+python .\sol-lattice\sol_ai_lattice-2026-12-20\phone_read_only_status.py --html-output .\simulation-preview.html
+```
+
+Optionally add `--input .\simulation-report.json` to select another demo report.
+The output must be a new file; existing files are not overwritten. Open it in a
+browser, or transfer the file to your phone using your own preferred method and
+open it there. It is a static, unverified simulation snapshot, not live status,
+and does not connect to a phone or provide controls.
+
 For a visual timeline, add `--timeline-svg .\simulation-timeline.svg` and open
 the new SVG in a browser. It shows each tick's simulated sector inputs, state,
 last HOLD triggers, current release blockers, and calm progress. Input values
