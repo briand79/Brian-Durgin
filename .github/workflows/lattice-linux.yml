@@ -91,6 +91,9 @@ jobs:
       - name: Run simulation boundary checks
         run: python sol-lattice/sol_ai_lattice-2026-12-20/test_simulation_boundaries.py
 
+      - name: Verify local phone status formatter
+        run: python -m unittest discover -s sol-lattice/sol_ai_lattice-2026-12-20 -p test_phone_read_only_status.py -v
+
       - name: Run available Event Horizon source checks
         run: python sol-lattice/sol_ai_lattice-2026-12-20/test_event_horizon_available_sources.py
 
