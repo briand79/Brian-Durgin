@@ -5,10 +5,10 @@ import unittest
 from urllib.parse import unquote, urlsplit
 
 
-ROOT = pathlib.Path(__file__).resolve().parent
+ROOT = pathlib.Path(__file__).resolve().parents[1]
 SUBSYSTEMS = "sol-lattice/sol_ai_lattice-2026-12-20"
 ENTRY_PAGES = (
-    "START_HERE.md",
+    "docs/START_HERE.md",
     "bitcoin/cheat-sheets/START_HERE.md",
     f"{SUBSYSTEMS}/lattice/cheat-sheets/START_HERE.md",
     f"{SUBSYSTEMS}/lattice/cheat-sheets/shortcuts.md",

@@ -29,8 +29,8 @@ python .\sol-lattice\sol_ai_lattice-2026-12-20\plane-omega-prime\cheat-sheets\RU
 These use built-in test inputs, not external configuration. The Q9 launcher
 checks the Prime simulation; the Plane launcher runs three Python suites.
 Neither establishes a physical chip, security certification, or deployment.
-See the [Q9 guide](sol-lattice/sol_ai_lattice-2026-12-20/q9/cheat-sheets/START_HERE.md)
-and [Plane guide](sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/cheat-sheets/START_HERE.md).
+See the [Q9 guide](../sol-lattice/sol_ai_lattice-2026-12-20/q9/cheat-sheets/START_HERE.md)
+and [Plane guide](../sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/cheat-sheets/START_HERE.md).
 
 ## Event Horizon research and CAD
 
@@ -41,18 +41,18 @@ python .\sol-lattice\sol_ai_lattice-2026-12-20\event-horizon\audits\gate07-resea
 These are numerical model parameters, not measured physical performance.
 `--interactive` prompts for values; `--plot FILE.svg` writes a plot and
 **replaces an existing file** at that path. See the
-[research cheat sheet](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/cheat-sheets/GATE_07_RESEARCH_CHEAT_SHEET.md)
+[research cheat sheet](../sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/cheat-sheets/GATE_07_RESEARCH_CHEAT_SHEET.md)
 for limits. No physical source or working drive has been demonstrated.
 
 CAD generation requires the optional pinned dependencies and a **new output
-directory**. Follow the [CAD setup guide](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/cad_solids_2026-12-20/README.md).
+directory**. Follow the [CAD setup guide](../sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/cad_solids_2026-12-20/README.md).
 The models are exploratory, not approved fabrication designs.
 
 ## Bitcoin prototype
 
-Use the [Signet configuration example](sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/bitcoin-signet.conf.example)
+Use the [Signet configuration example](../sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/bitcoin-signet.conf.example)
 only for a separately configured test node. The
-[Bitcoin start guide](bitcoin/cheat-sheets/START_HERE.md) explains the offline
+[Bitcoin start guide](../bitcoin/cheat-sheets/START_HERE.md) explains the offline
 tests and optional live Signet check. The prototype is not a mainnet wallet.
 
 ## Other code and recovery

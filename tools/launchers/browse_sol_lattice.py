@@ -7,7 +7,7 @@ import tkinter as tk
 from tkinter import ttk
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[2]
 SUBSYSTEMS = {
     "All files": ".",
     "Sol Lattice": "sol-lattice/sol_ai_lattice-2026-12-20/lattice",

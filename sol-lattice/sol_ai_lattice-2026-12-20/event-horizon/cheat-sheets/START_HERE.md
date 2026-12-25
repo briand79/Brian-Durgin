@@ -20,5 +20,5 @@ python .\sol-lattice\sol_ai_lattice-2026-12-20\event-horizon\cheat-sheets\RUN_ME
 The launcher runs the Gate 07 research unit tests only, without controlling
 hardware or generating CAD. It uses the Python standard library and returns
 a nonzero exit code if a test fails. On Linux or macOS, use `python3` and
-forward slashes. See the [repository setup guide](../../../../SETUP.md) for
+forward slashes. See the [repository setup guide](../../../../docs/SETUP.md) for
 optional CAD and test dependencies.

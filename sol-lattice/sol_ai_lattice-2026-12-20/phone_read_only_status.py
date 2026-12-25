@@ -6,7 +6,11 @@ import pathlib
 import sys
 
 
-DEFAULT_REPORT = pathlib.Path(__file__).resolve().parents[2] / "simulation-report.json"
+DEFAULT_REPORT = (
+    pathlib.Path(__file__).resolve().parent
+    / "reports"
+    / "simulation-report.json"
+)
 ALLOWED_STATES = {"HOLD", "IDLE"}
 
 

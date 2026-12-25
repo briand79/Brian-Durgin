@@ -17,7 +17,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python generate_shareable_file_index.py --check
+      - run: python tools/repository/generate_shareable_file_index.py --check
 
   cad-tests:
     name: CAD tests (${{ matrix.os }})
@@ -57,7 +57,7 @@ jobs:
       - name: Run Windows simulation launcher checks
         if: runner.os == 'Windows'
         working-directory: .
-        run: python -m unittest -v test_cheat_sheet_launchers.WindowsDemoLauncherTests test_cheat_sheet_launchers.VisualSimulationTests test_cheat_sheet_launchers.VisualFileBrowserTests
+        run: python -m unittest -v tests.test_cheat_sheet_launchers.WindowsDemoLauncherTests tests.test_cheat_sheet_launchers.VisualSimulationTests tests.test_cheat_sheet_launchers.VisualFileBrowserTests
 
   lattice-tests:
     runs-on: ubuntu-latest
@@ -78,7 +78,7 @@ jobs:
 
       - name: Verify setup and directory navigation
         run: |
-          python -m unittest -v test_setup_lattice test_generate_directory_navigation test_generate_shareable_file_index test_cheat_sheet_launchers test_start_page_links
+          python -m unittest -v tests.test_setup_lattice tests.test_generate_directory_navigation tests.test_generate_shareable_file_index tests.test_cheat_sheet_launchers tests.test_start_page_links
           python -m unittest discover -s bitcoin/cheat-sheets -p test_run_me.py -v
 
       - name: Run Sol AI Lattice advisory checks

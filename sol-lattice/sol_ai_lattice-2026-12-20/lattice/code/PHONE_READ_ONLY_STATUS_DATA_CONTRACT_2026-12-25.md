@@ -7,7 +7,8 @@ service.
 
 ## Evidence found in the repository
 
-The checked-in root `simulation-report.json` is marked
+The checked-in
+`sol-lattice/sol_ai_lattice-2026-12-20/reports/simulation-report.json` is marked
 `simulation_only: true`. It contains four scenario frames: three `HOLD`
 and one `IDLE`; every frame's status is marked `advisory_only: true`.
 The report has no observation or generation timestamp. Its states are
@@ -37,8 +38,8 @@ simulation label and timeline survive serialization, and verifies that
 an existing output file is not overwritten. These tests establish
 simulator export behavior; they do not establish an API or a live source.
 
-Git history shows that the currently checked-in root
-`simulation-report.json` was added on December 22, 2026. Its exact
+Git history shows that the currently checked-in
+`reports/simulation-report.json` was added on December 22, 2026. Its exact
 generation command and run time are not recorded in the report or in
 that commit. Treat it as a static simulation example with unknown
 freshness, not as the latest run or current system status.

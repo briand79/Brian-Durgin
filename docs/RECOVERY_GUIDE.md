@@ -49,7 +49,7 @@ The generator requires a new output directory. A failed stage can leave a
 partial directory; retain it for inspection and choose another unused
 directory after fixing the reported error. A successful process and its
 `verification.json` are not fabrication approval. See the
-[CAD guide](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/cad_solids_2026-12-20/README.md)
+[CAD guide](../sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/code/cad_solids_2026-12-20/README.md)
 for environment and verification details.
 
 ## Event Horizon downloads
@@ -60,11 +60,11 @@ files. If validation or extraction fails, preserve the existing destination,
 check the reported error, and obtain a complete matching set; use an unused
 destination if existing files differ. An interrupted write may leave partial
 files: do not assume they are valid or remove them without inspection.
-See the [download instructions](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-download-parts/downloads/README.md).
+See the [download instructions](../sol-lattice/sol_ai_lattice-2026-12-20/event-horizon-download-parts/downloads/README.md).
 
 ## Bitcoin and persistent state
 
-The [transaction recovery guide](sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/TRANSACTION_RECOVERY.md)
+The [transaction recovery guide](../sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/TRANSACTION_RECOVERY.md)
 explains how to handle an uncertain test-network broadcast. Never retry
 blindly or discard the manifest. Other packages may have their own persistent
 state and recovery rules: inspect their implementation and documentation

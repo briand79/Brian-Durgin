@@ -14,7 +14,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 1 tracked files and 1 tracked subfolders.
+This folder contains 2 tracked files and 1 tracked subfolders.
 
 ## Index
 
@@ -24,6 +24,7 @@ This folder contains 1 tracked files and 1 tracked subfolders.
 ## Manifest
 
 - [README.md](README.md)
+- [simulation-report.json](simulation-report.json)
 
 ## Notes
 

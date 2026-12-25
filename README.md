@@ -1,10 +1,10 @@
 # Brian-Durgin
 
-[Start here](START_HERE.md) for subsystem setup, shortcuts, and tests.
-On Windows, `RUN_SOL_LATTICE.cmd` runs the default simulation and keeps the
-result window open; `TRY_SOL_LATTICE.cmd` lets you choose simulated inputs.
-For a visual interface, use `VISUAL_SOL_LATTICE.cmd`.
-Use `BROWSE_SOL_LATTICE.cmd` to browse the extracted files and subsystems.
+[Start here](docs/START_HERE.md) for subsystem setup, shortcuts, and tests.
+On Windows, the launchers are under `tools/launchers/`: `RUN_SOL_LATTICE.cmd`
+runs the default simulation, `TRY_SOL_LATTICE.cmd` chooses simulated inputs,
+and `VISUAL_SOL_LATTICE.cmd` opens the visual demo. Use
+`BROWSE_SOL_LATTICE.cmd` there to browse the extracted files and subsystems.
 
 The main Sol AI Lattice repository and subsystem documentation are under
 [`sol-lattice/sol_ai_lattice-2026-12-20/`](sol-lattice/sol_ai_lattice-2026-12-20/README.md).
@@ -19,11 +19,11 @@ The main Sol AI Lattice repository and subsystem documentation are under
 The repository describes paper and simulation work as such; it does not claim
 that hardware has been flashed, fabricated, or deployed.
 
-For runnable suites and their limits, see the [simulation test guide](SIMULATION_TESTS_README.md).
-For a Python environment and optional dependencies, see the [setup guide](SETUP.md).
-See [run examples](RUN_EXAMPLES.md) and [recovery guidance](RECOVERY_GUIDE.md)
+For runnable suites and their limits, see the [simulation test guide](docs/SIMULATION_TESTS_README.md).
+For a Python environment and optional dependencies, see the [setup guide](docs/SETUP.md).
+See [run examples](docs/RUN_EXAMPLES.md) and [recovery guidance](docs/RECOVERY_GUIDE.md)
 for the main runnable components.
-See the [backup guide](BACKUP.md) for file snapshots and Git history.
+See the [backup guide](docs/BACKUP.md) for file snapshots and Git history.
 
 ## Run simulations
 
@@ -43,7 +43,7 @@ See the simulation test guide for more tests, dependencies, and limitations.
 
 Each tracked folder has a README with a start guide, overview, index, manifest,
 and notes. After adding or removing tracked files, stage their paths and run
-`python generate_directory_navigation.py` to refresh the navigation.
+`python .\tools\repository\generate_directory_navigation.py` to refresh the navigation.
 The [shareable file index](SHAREABLE_FILES.md) groups file links into smaller
 areas; its [maintenance guide](shareable-index/README.md) explains how to
 refresh those pages.
@@ -71,7 +71,11 @@ older instructions or results.
 - [published-updates/ec0a2f198aff0e320359109ff7c57787b647b8d9a1856f765768c2ec2bb58ab4/README.md](published-updates/ec0a2f198aff0e320359109ff7c57787b647b8d9a1856f765768c2ec2bb58ab4/README.md)
 - [published-updates/README.md](published-updates/README.md)
 - [README.md](README.md)
-- [SIMULATION_TESTS_README.md](SIMULATION_TESTS_README.md)
+- [docs/README.md](docs/README.md)
+- [tests/README.md](tests/README.md)
+- [tools/README.md](tools/README.md)
+- [tools/launchers/README.md](tools/launchers/README.md)
+- [tools/repository/README.md](tools/repository/README.md)
 - [sol-lattice/README.md](sol-lattice/README.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/code/README.md](sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/code/README.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/README.md](sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/README.md)
@@ -409,43 +413,26 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 24 tracked files and 6 tracked subfolders.
+This folder contains 4 tracked files and 9 tracked subfolders.
 
 ## Index
 
 - [.github/](.github/README.md)
 - [bitcoin/](bitcoin/README.md)
+- [docs/](docs/README.md)
 - [lattice/](lattice/README.md)
 - [published-updates/](published-updates/README.md)
 - [shareable-index/](shareable-index/README.md)
 - [sol-lattice/](sol-lattice/README.md)
+- [tests/](tests/README.md)
+- [tools/](tools/README.md)
 
 ## Manifest
 
 - [.gitignore](.gitignore)
-- [BACKUP.md](BACKUP.md)
-- [BROWSE_SOL_LATTICE.cmd](BROWSE_SOL_LATTICE.cmd)
-- [browse_sol_lattice.py](browse_sol_lattice.py)
-- [generate_directory_navigation.py](generate_directory_navigation.py)
-- [generate_shareable_file_index.py](generate_shareable_file_index.py)
 - [README.md](README.md)
-- [RECOVERY_GUIDE.md](RECOVERY_GUIDE.md)
 - [requirements-tests.txt](requirements-tests.txt)
-- [RUN_EXAMPLES.md](RUN_EXAMPLES.md)
-- [RUN_SOL_LATTICE.cmd](RUN_SOL_LATTICE.cmd)
-- [SETUP.md](SETUP.md)
-- [setup_lattice.py](setup_lattice.py)
 - [SHAREABLE_FILES.md](SHAREABLE_FILES.md)
-- [simulation-report.json](simulation-report.json)
-- [SIMULATION_TESTS_README.md](SIMULATION_TESTS_README.md)
-- [START_HERE.md](START_HERE.md)
-- [test_cheat_sheet_launchers.py](test_cheat_sheet_launchers.py)
-- [test_generate_directory_navigation.py](test_generate_directory_navigation.py)
-- [test_generate_shareable_file_index.py](test_generate_shareable_file_index.py)
-- [test_setup_lattice.py](test_setup_lattice.py)
-- [test_start_page_links.py](test_start_page_links.py)
-- [TRY_SOL_LATTICE.cmd](TRY_SOL_LATTICE.cmd)
-- [VISUAL_SOL_LATTICE.cmd](VISUAL_SOL_LATTICE.cmd)
 
 ## Notes
 

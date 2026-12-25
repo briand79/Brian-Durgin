@@ -16,7 +16,7 @@ python .\setup_lattice.py --bitcoin
 
 This creates or reuses the repository's `.venv`; it does not install Bitcoin
 Core, create a wallet, or configure a node. See the
-[setup guide](../../SETUP.md) for other platforms and environment options.
+[setup guide](../../docs/SETUP.md) for other platforms and environment options.
 
 ## 2. Run the tests
 
@@ -67,7 +67,7 @@ mainnet wallet with this prototype.
 - [Signet configuration example](../../sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/bitcoin-signet.conf.example)
   and [transaction recovery guide](../../sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/TRANSACTION_RECOVERY.md).
 - [Project research brief](BITCOIN_PROJECT_BRIEF.md): dated background research.
-- [Repository test guide](../../SIMULATION_TESTS_README.md).
+- [Repository test guide](../../docs/SIMULATION_TESTS_README.md).
 
 **Limits:** No mainnet support or production readiness is claimed. Replay
 protection is in-process only; signer identity, key management, persistent

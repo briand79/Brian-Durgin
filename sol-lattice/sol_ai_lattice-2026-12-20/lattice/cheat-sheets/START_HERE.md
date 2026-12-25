@@ -14,11 +14,11 @@ The launcher runs the advisory core, lifecycle, VLAN simulation, and selected
 paper-validator tests in sequence; it stops on failure and does not configure
 networks or control hardware. These checks do not verify all paper claims.
 On Linux or macOS, use `python3` and forward slashes. See the
-[setup guide](../../../../SETUP.md) for optional tools and dependencies.
+[setup guide](../../../../docs/SETUP.md) for optional tools and dependencies.
 
 For an interactive advisory simulation, see the
 [Sol Lattice guide](../../README.md).
-See the [recovery guide](../../../../RECOVERY_GUIDE.md) for interrupted runs.
+See the [recovery guide](../../../../docs/RECOVERY_GUIDE.md) for interrupted runs.
 
 Use the [shortcuts](shortcuts.md) for concise links to selected historical
 cheat sheets and papers.

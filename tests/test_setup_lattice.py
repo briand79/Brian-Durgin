@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from unittest import mock
 
-import setup_lattice
+from tools import setup_lattice
 
 
 class SetupTests(unittest.TestCase):

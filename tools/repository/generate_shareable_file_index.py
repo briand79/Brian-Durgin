@@ -9,7 +9,7 @@ from urllib.parse import quote, urlparse
 
 INDEX_PATH = pathlib.Path("SHAREABLE_FILES.md")
 INDEX_DIRECTORY = pathlib.Path("shareable-index")
-GENERATOR_PATH = pathlib.Path("generate_shareable_file_index.py")
+GENERATOR_PATH = pathlib.Path("tools/repository/generate_shareable_file_index.py")
 MAX_FILES_PER_PAGE = 80
 GENERATED_MARKER = "<!-- generated-shareable-index -->"
 

@@ -14,8 +14,8 @@ python .\sol-lattice\sol_ai_lattice-2026-12-20\q9\cheat-sheets\RUN_ME.py
 The launcher runs the Quantum Nine Prime Python simulation test only and
 returns a nonzero exit code on failure. It does not build RTL or test
 hardware. On Linux or macOS, use `python3` and forward slashes. For separate
-system-tool requirements, see the [setup guide](../../../../SETUP.md).
-For interrupted checks, see the [recovery guide](../../../../RECOVERY_GUIDE.md).
+system-tool requirements, see the [setup guide](../../../../docs/SETUP.md).
+For interrupted checks, see the [recovery guide](../../../../docs/RECOVERY_GUIDE.md).
 
 ## Short links to historical post kits
 

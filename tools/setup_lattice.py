@@ -7,7 +7,7 @@ import subprocess
 import venv
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 SUBSYSTEM = ROOT / "sol-lattice" / "sol_ai_lattice-2026-12-20"
 
 
@@ -67,7 +67,7 @@ def main(argv=None):
     except (OSError, ValueError, subprocess.CalledProcessError) as exc:
         parser.exit(1, f"Setup failed: {exc}\n")
     print(f"Environment ready: {python}")
-    print("See SETUP.md for commands and component-specific requirements.")
+    print("See docs/SETUP.md for commands and component-specific requirements.")
 
 
 if __name__ == "__main__":

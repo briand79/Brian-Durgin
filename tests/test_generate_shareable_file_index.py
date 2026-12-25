@@ -5,7 +5,12 @@ import tempfile
 import unittest
 from urllib.parse import unquote
 
-from generate_shareable_file_index import GENERATED_MARKER, MAX_FILES_PER_PAGE, generate
+from tools.repository.generate_shareable_file_index import (
+    GENERATED_MARKER,
+    GENERATOR_PATH,
+    MAX_FILES_PER_PAGE,
+    generate,
+)
 
 
 class ShareableFileIndexTests(unittest.TestCase):
@@ -19,8 +24,11 @@ class ShareableFileIndexTests(unittest.TestCase):
              "https://github.com/example/project.git"],
             check=True,
         )
-        for name in ("SHAREABLE_FILES.md", "generate_shareable_file_index.py"):
+        for name in ("SHAREABLE_FILES.md",):
             (self.root / name).write_text("content", encoding="utf-8")
+        generator = self.root / GENERATOR_PATH
+        generator.parent.mkdir(parents=True, exist_ok=True)
+        generator.write_text("content", encoding="utf-8")
 
     def write(self, name):
         path = self.root / name

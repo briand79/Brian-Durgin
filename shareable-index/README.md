@@ -8,16 +8,16 @@ files in the branch being viewed.
 After adding or removing files, stage their paths and run from the repository root:
 
 ```powershell
-python .\generate_shareable_file_index.py
+python .\tools\repository\generate_shareable_file_index.py
 ```
 
-Stage any new generated pages, then run `python .\generate_directory_navigation.py`
+Stage any new generated pages, then run `python .\tools\repository\generate_directory_navigation.py`
 to refresh folder navigation. If the index generator reports obsolete generated
 pages, review and remove those specific pages from Git and disk before rerunning
 both generators. It does not automatically delete files.
 
 To check the indexes without changing files, run
-`python .\generate_shareable_file_index.py --check`. The same check runs in
+`python .\tools\repository\generate_shareable_file_index.py --check`. The same check runs in
 GitHub Actions. Stage newly generated pages before checking so that Git can
 verify they will be included.
 
@@ -29,7 +29,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 155 tracked files and 0 tracked subfolders.
+This folder contains 161 tracked files and 0 tracked subfolders.
 
 ## Index
 
@@ -81,6 +81,8 @@ There are no tracked subfolders.
 - [D_OS_AI_HIL_nested-56308380457e-p1.md](D_OS_AI_HIL_nested-56308380457e-p1.md)
 - [deep-paper-layer-2026-12-19-ee973960db79-p1.md](deep-paper-layer-2026-12-19-ee973960db79-p1.md)
 - [delegated_rulings_2026-12-19-6ff2a592183f-p1.md](delegated_rulings_2026-12-19-6ff2a592183f-p1.md)
+- [docs-46b42b4229cd-areas.md](docs-46b42b4229cd-areas.md)
+- [docs-46b42b4229cd-p1.md](docs-46b42b4229cd-p1.md)
 - [dt_fuel_addendum_2026-12-19-920449320717-p1.md](dt_fuel_addendum_2026-12-19-920449320717-p1.md)
 - [evening_foldin_2026-12-19-f12c6b022bf8-p1.md](evening_foldin_2026-12-19-f12c6b022bf8-p1.md)
 - [event-horizon-9b65be1b7d98-areas.md](event-horizon-9b65be1b7d98-areas.md)
@@ -185,9 +187,13 @@ There are no tracked subfolders.
 - [sol_ai_lattice-2026-12-20-a8e73a56a1cb-areas.md](sol_ai_lattice-2026-12-20-a8e73a56a1cb-areas.md)
 - [sol_ai_lattice-2026-12-20-a8e73a56a1cb-p1.md](sol_ai_lattice-2026-12-20-a8e73a56a1cb-p1.md)
 - [tails_superradiance_2026-12-19-4df19db50374-p1.md](tails_superradiance_2026-12-19-4df19db50374-p1.md)
+- [tests-59830ebc3a41-areas.md](tests-59830ebc3a41-areas.md)
+- [tests-59830ebc3a41-p1.md](tests-59830ebc3a41-p1.md)
 - [teukolsky_em_2026-12-19-e73bcdc3dcfa-p1.md](teukolsky_em_2026-12-19-e73bcdc3dcfa-p1.md)
 - [teukolsky_grav_2026-12-19-3a65b1fb64fd-p1.md](teukolsky_grav_2026-12-19-3a65b1fb64fd-p1.md)
 - [teukolsky_kerr_2026-12-19-768c29da545e-p1.md](teukolsky_kerr_2026-12-19-768c29da545e-p1.md)
+- [tools-f9d35d43770d-areas.md](tools-f9d35d43770d-areas.md)
+- [tools-f9d35d43770d-p1.md](tools-f9d35d43770d-p1.md)
 - [u9_bridge_cdc_2026-12-19-0f43d9bb2364-p1.md](u9_bridge_cdc_2026-12-19-0f43d9bb2364-p1.md)
 - [verified-fixes-2026-12-19-02619465948e-p1.md](verified-fixes-2026-12-19-02619465948e-p1.md)
 - [verified-fixes-2026-12-19-e50125311af2-p1.md](verified-fixes-2026-12-19-e50125311af2-p1.md)

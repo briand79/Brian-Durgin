@@ -3,7 +3,7 @@ import subprocess
 import tempfile
 import unittest
 
-from generate_directory_navigation import END, START, generate
+from tools.repository.generate_directory_navigation import END, START, generate
 
 
 class DirectoryNavigationTests(unittest.TestCase):

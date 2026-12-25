@@ -23,11 +23,11 @@ python .\sol-lattice\sol_ai_lattice-2026-12-20\plane-omega-prime\code\test_plane
 python .\sol-lattice\sol_ai_lattice-2026-12-20\test_event_horizon_available_sources.py
 ```
 
-See the [Lattice test guide](sol-lattice/sol_ai_lattice-2026-12-20/lattice/cheat-sheets/README.md),
-[Plane Omega Prime guide](sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/README.md),
-and [CAD test guide](sol-lattice/sol_ai_lattice-2026-12-20/cad-tests/README.md)
+See the [Lattice test guide](../sol-lattice/sol_ai_lattice-2026-12-20/lattice/cheat-sheets/README.md),
+[Plane Omega Prime guide](../sol-lattice/sol_ai_lattice-2026-12-20/plane-omega-prime/README.md),
+and [CAD test guide](../sol-lattice/sol_ai_lattice-2026-12-20/cad-tests/README.md)
 for additional suites and dependencies. The repository's
-[CI workflow](.github/workflows/lattice-linux.yml) lists its Linux and Windows
+[CI workflow](../.github/workflows/lattice-linux.yml) lists its Linux and Windows
 checks; the aggregate Lattice runner requires a POSIX shell and additional
 compiler and hardware-simulation tools.
 

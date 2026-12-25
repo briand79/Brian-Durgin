@@ -17,7 +17,7 @@ hardware. On Linux or macOS, use `python3` and forward slashes.
 To print the separate scenario report, see the
 [subsystem guide](../README.md). Historical papers and reports do not establish
 real-world safety, independent audit, or deployment.
-For interrupted checks, see the [recovery guide](../../../../RECOVERY_GUIDE.md).
+For interrupted checks, see the [recovery guide](../../../../docs/RECOVERY_GUIDE.md).
 
 Use the [shortcuts](shortcuts.md) for concise links to the historical papers
 and video script.

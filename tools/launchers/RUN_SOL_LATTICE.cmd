@@ -1,6 +1,7 @@
 @echo off
 setlocal
-set "SCRIPT=%~dp0sol-lattice\sol_ai_lattice-2026-12-20\sol_lattice_demo.py"
+set "REPO_ROOT=%~dp0..\.."
+set "SCRIPT=%REPO_ROOT%\sol-lattice\sol_ai_lattice-2026-12-20\sol_lattice_demo.py"
 set "RESULT=1"
 set "MODE="
 
@@ -18,7 +19,7 @@ set "SCRIPT=%~dp0browse_sol_lattice.py"
 goto start
 
 :visual
-set "SCRIPT=%~dp0sol-lattice\sol_ai_lattice-2026-12-20\sol_lattice_visual.py"
+set "SCRIPT=%REPO_ROOT%\sol-lattice\sol_ai_lattice-2026-12-20\sol_lattice_visual.py"
 goto start
 
 :interactive
