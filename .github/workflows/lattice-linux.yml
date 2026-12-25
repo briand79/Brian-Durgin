@@ -18,6 +18,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: python tools/repository/generate_shareable_file_index.py --check
+      - run: python tools/repository/generate_directory_navigation.py --check
 
   cad-tests:
     name: CAD tests (${{ matrix.os }})
