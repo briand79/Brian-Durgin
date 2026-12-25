@@ -47,6 +47,30 @@ connections, component suitability, placement accuracy against the
 physical board, or the lost original CSV. The files may share a source,
 so agreement is not independent engineering validation.
 
+## Design-note follow-up
+
+The A152 bring-up dry-run note dated December 16 explicitly lists
+J10, JP3, R36, R37 and R38 as empty. The December 19 paper assembly
+instructions list the same positions. Both agree with the reconstructed
+list, but neither explains why those positions were selected or resolves
+the differing board flags. They may derive from the same source; this
+is not proof of the lost CSV's contents or of the intended final design.
+
+The checked-in board labels the two pad nets as follows:
+
+| Position | Recorded board nets |
+| --- | --- |
+| JP1 | DIR_ADC and +3V3 |
+| JP3 | CLK_OK and CLK_OK_G |
+| R35 | 2V5_LOC and VCCA_ADC |
+| R38 | DIR_ADC and GND |
+
+These are labels in the saved board file, not verification of the
+intended circuitry or a basis for choosing a population state. The
+fabrication-readiness note says the adapter has no schematic. A
+qualified reviewer needs the intended design configuration and a
+checked electrical review before resolving the discrepancy.
+
 This is a paper record, not approval to order, manufacture or assemble.
 Check the parts and design against the final board and have an
 appropriately qualified person review them before hardware use.
