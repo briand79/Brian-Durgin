@@ -8,7 +8,7 @@ Choose a section to see its file links.
 - [Files in this area](event-horizon-9b65be1b7d98-p1.md) - 3 files
 - [advanced-test-reconstruction/](advanced-test-reconstruction-1aa99d26139a-p1.md) - 29 files
 - [audits/](audits-930e3b2030a8-p1.md) - 47 files
-- [cheat-sheets/](cheat-sheets-8dd2da23d774-p1.md) - 8 files
+- [cheat-sheets/](cheat-sheets-8dd2da23d774-p1.md) - 9 files
 - [code/](code-c48da3284a90-p1.md) - 4 files
 - [code/breeding_blanket_2026-12-19/](breeding_blanket_2026-12-19-a0618121e443-p1.md) - 10 files
 - [code/cad_solids_2026-12-20/](cad_solids_2026-12-20-c5c313b3b869-p1.md) - 32 files

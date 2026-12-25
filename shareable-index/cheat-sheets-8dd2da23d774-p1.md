@@ -6,6 +6,7 @@
 Names are relative to `sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/cheat-sheets`.
 Links open files in the branch you are viewing.
 
+- [ECLIPSE_FORMULA_ORIGIN_2026-08-13.md](../sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/cheat-sheets/ECLIPSE_FORMULA_ORIGIN_2026-08-13.md)
 - [EVENT_HORIZON_ADVANCED_TEST_AND_FIXES_2026-12-19.md](../sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/cheat-sheets/EVENT_HORIZON_ADVANCED_TEST_AND_FIXES_2026-12-19.md)
 - [EVENT_HORIZON_COMPLETE_2026-12-19.md](../sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/cheat-sheets/EVENT_HORIZON_COMPLETE_2026-12-19.md)
 - [EVENT_HORIZON_HOLES_AUDIT_2026-12-19.md](../sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/cheat-sheets/EVENT_HORIZON_HOLES_AUDIT_2026-12-19.md)

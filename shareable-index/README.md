@@ -29,7 +29,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 152 tracked files and 0 tracked subfolders.
+This folder contains 154 tracked files and 0 tracked subfolders.
 
 ## Index
 
@@ -146,6 +146,8 @@ There are no tracked subfolders.
 - [overtone_excitation_2026-12-19-fa3b4bbc024c-p1.md](overtone_excitation_2026-12-19-fa3b4bbc024c-p1.md)
 - [overtones_2026-12-19-cc6478c91c76-p1.md](overtones_2026-12-19-cc6478c91c76-p1.md)
 - [paper_build_package_2026-12-19-b8bc4f3486fb-p1.md](paper_build_package_2026-12-19-b8bc4f3486fb-p1.md)
+- [PARTS_LIST_READY_2026-12-16_RECONSTRUCTED.csv](PARTS_LIST_READY_2026-12-16_RECONSTRUCTED.csv)
+- [PARTS_LIST_RECONSTRUCTION_NOTE.md](PARTS_LIST_RECONSTRUCTION_NOTE.md)
 - [plane-omega-prime-b336cbdf34b7-areas.md](plane-omega-prime-b336cbdf34b7-areas.md)
 - [plane-omega-prime-b336cbdf34b7-p1.md](plane-omega-prime-b336cbdf34b7-p1.md)
 - [PLANE_BASE_OMEGA_C_REST_2026-12-15-bd914bd4ebc2-p1.md](PLANE_BASE_OMEGA_C_REST_2026-12-15-bd914bd4ebc2-p1.md)
