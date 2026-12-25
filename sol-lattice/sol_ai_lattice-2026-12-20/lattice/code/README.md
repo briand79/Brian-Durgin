@@ -59,7 +59,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 11 tracked files and 38 tracked subfolders.
+This folder contains 12 tracked files and 38 tracked subfolders.
 
 ## Index
 
@@ -113,6 +113,7 @@ This folder contains 11 tracked files and 38 tracked subfolders.
 - [ip_overlay.py](ip_overlay.py)
 - [MOBILE_AND_NETWORK_COVERAGE_MAP_2026-12-25.md](MOBILE_AND_NETWORK_COVERAGE_MAP_2026-12-25.md)
 - [NETWORK_FAMILY_COVERAGE_MAP_2026-12-25.md](NETWORK_FAMILY_COVERAGE_MAP_2026-12-25.md)
+- [NEXT_MOBILE_ACCESS_PATH_MAP_2026-12-25.md](NEXT_MOBILE_ACCESS_PATH_MAP_2026-12-25.md)
 - [README.md](README.md)
 - [README_RUN.md](README_RUN.md)
 - [run_all_tests.sh](run_all_tests.sh)
