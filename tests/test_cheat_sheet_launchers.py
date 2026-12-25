@@ -126,6 +126,11 @@ class VisualSimulationTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "Could not read simulation results"):
                 self.visual.run_simulation("water", "2")
 
+    def test_artwork_is_available_in_sol_lattice(self):
+        self.assertTrue(self.visual.ARTWORK.is_relative_to(SUBSYSTEM))
+        with self.visual.ARTWORK.open("rb") as artwork:
+            self.assertEqual(artwork.read(8), b"\x89PNG\r\n\x1a\n")
+
     @unittest.skipUnless(os.name == "nt", "Windows visual interface")
     def test_window_runs_and_displays_errors(self):
         root = self.visual.tk.Tk()

@@ -5,11 +5,13 @@ Run them from the repository root after staging added or removed files:
 
 ```powershell
 python .\tools\repository\generate_directory_navigation.py
+python .\tools\repository\generate_directory_navigation.py --check
 python .\tools\repository\generate_shareable_file_index.py
 python .\tools\repository\generate_shareable_file_index.py --check
 ```
 
-The check is read-only. Review generated pages and do not remove obsolete
+The checks are read-only and use the Git index to identify tracked files.
+Review generated pages and do not remove obsolete
 pages unless their contents and scope are understood.
 
 <!-- directory-navigation:start -->

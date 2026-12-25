@@ -1,5 +1,6 @@
 import pathlib
 import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -45,6 +46,52 @@ class DirectoryNavigationTests(unittest.TestCase):
             subprocess.run(["git", "-C", str(root), "add", "data.txt"], check=True)
             with self.assertRaisesRegex(ValueError, "no tracked README.md"):
                 generate(root)
+
+    def test_check_reports_stale_navigation_without_writing(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = pathlib.Path(directory)
+            subprocess.run(["git", "init", "--quiet", str(root)], check=True)
+            readme = root / "README.md"
+            readme.write_text("# Guidance\n", encoding="utf-8")
+            subprocess.run(["git", "-C", str(root), "add", "README.md"], check=True)
+            generate(root)
+            self.assertEqual(generate(root, check=True), 1)
+            windows_content = (
+                readme.read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
+            )
+            readme.write_bytes(windows_content)
+            self.assertEqual(generate(root, check=True), 1)
+            self.assertEqual(readme.read_bytes(), windows_content)
+
+            (root / "new file.txt").write_text("content", encoding="utf-8")
+            subprocess.run(["git", "-C", str(root), "add", "new file.txt"], check=True)
+            before = readme.read_bytes()
+            with self.assertRaisesRegex(ValueError, "outdated directory navigation: README.md"):
+                generate(root, check=True)
+            self.assertEqual(readme.read_bytes(), before)
+
+            script = (
+                pathlib.Path(__file__).resolve().parents[1] / "tools" / "repository"
+                / "generate_directory_navigation.py"
+            )
+            result = subprocess.run(
+                [sys.executable, str(script), "--check"], cwd=root,
+                capture_output=True, text=True,
+            )
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("outdated directory navigation: README.md", result.stderr)
+            self.assertEqual(readme.read_bytes(), before)
+
+    def test_check_reports_missing_navigation(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = pathlib.Path(directory)
+            subprocess.run(["git", "init", "--quiet", str(root)], check=True)
+            readme = root / "README.md"
+            readme.write_text("# Guidance\n", encoding="utf-8")
+            subprocess.run(["git", "-C", str(root), "add", "README.md"], check=True)
+            with self.assertRaisesRegex(ValueError, "outdated directory navigation: README.md"):
+                generate(root, check=True)
+            self.assertEqual(readme.read_text(encoding="utf-8"), "# Guidance\n")
 
 
 if __name__ == "__main__":

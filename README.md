@@ -166,14 +166,13 @@ older instructions or results.
 - [event-horizon/research/code/wb6_kerr_extension_2026-12-19/README.md](event-horizon/research/code/wb6_kerr_extension_2026-12-19/README.md)
 - [event-horizon/research/README.md](event-horizon/research/README.md)
 - [event-horizon/research/shield_layers23_2026-12-20/README.md](event-horizon/research/shield_layers23_2026-12-20/README.md)
-- [published-updates/ec0a2f198aff0e320359109ff7c57787b647b8d9a1856f765768c2ec2bb58ab4/README.md](published-updates/ec0a2f198aff0e320359109ff7c57787b647b8d9a1856f765768c2ec2bb58ab4/README.md)
-- [published-updates/README.md](published-updates/README.md)
 - [shareable-index/README.md](shareable-index/README.md)
 - [sol-lattice/README.md](sol-lattice/README.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/code/README.md](sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/code/README.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/compatibility/cheat-sheets/README.md](sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/compatibility/cheat-sheets/README.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/compatibility/README.md](sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/compatibility/README.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/README.md](sol-lattice/sol_ai_lattice-2026-12-20/bitcoin/README.md)
+- [sol-lattice/sol_ai_lattice-2026-12-20/images/README.md](sol-lattice/sol_ai_lattice-2026-12-20/images/README.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/lattice/cheat-sheets/deep-paper-layer-2026-12-19/assurance/README.md](sol-lattice/sol_ai_lattice-2026-12-20/lattice/cheat-sheets/deep-paper-layer-2026-12-19/assurance/README.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/lattice/cheat-sheets/deep-paper-layer-2026-12-19/plans/README.md](sol-lattice/sol_ai_lattice-2026-12-20/lattice/cheat-sheets/deep-paper-layer-2026-12-19/plans/README.md)
 - [sol-lattice/sol_ai_lattice-2026-12-20/lattice/cheat-sheets/deep-paper-layer-2026-12-19/README.md](sol-lattice/sol_ai_lattice-2026-12-20/lattice/cheat-sheets/deep-paper-layer-2026-12-19/README.md)
@@ -410,14 +409,13 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 4 tracked files and 8 tracked subfolders.
+This folder contains 4 tracked files and 7 tracked subfolders.
 
 ## Index
 
 - [.github/](.github/README.md)
 - [docs/](docs/README.md)
 - [event-horizon/](event-horizon/README.md)
-- [published-updates/](published-updates/README.md)
 - [shareable-index/](shareable-index/README.md)
 - [sol-lattice/](sol-lattice/README.md)
 - [tests/](tests/README.md)

@@ -1,5 +1,6 @@
 """Add directory navigation to the README of each Git-tracked folder."""
 
+import argparse
 import html
 import pathlib
 import subprocess
@@ -56,7 +57,7 @@ def _navigation(directory, files, children):
     return "\n".join(lines)
 
 
-def generate(repo_root):
+def generate(repo_root, *, check=False):
     root = pathlib.Path(repo_root)
     result = subprocess.run(
         ["git", "-C", str(root), "ls-files", "-z"],
@@ -74,13 +75,15 @@ def generate(repo_root):
             tree.setdefault(directory, {"files": set(), "children": set()})
         tree[directory]["files"].add(parts[-1])
 
+    outdated = []
     for directory, entries in tree.items():
         if "README.md" not in entries["files"]:
             raise ValueError(f"{directory} has no tracked README.md")
         if directory == GENERATED_DOWNLOADS:
             continue
         readme = root.joinpath(*pathlib.PurePosixPath(directory).parts, "README.md")
-        content = readme.read_bytes().decode("utf-8")
+        original = readme.read_bytes().decode("utf-8")
+        content = original
         block = _navigation(
             directory,
             sorted(entries["files"], key=str.casefold),
@@ -94,9 +97,24 @@ def generate(repo_root):
             content = before + block.rstrip("\n") + after
         else:
             content = content.rstrip("\r\n") + "\n\n" + block
-        readme.write_bytes(content.encode("utf-8"))
+        if check:
+            if content.replace("\r\n", "\n") != original.replace("\r\n", "\n"):
+                outdated.append(readme.relative_to(root).as_posix())
+        elif content != original:
+            readme.write_bytes(content.encode("utf-8"))
+    if outdated:
+        raise ValueError("outdated directory navigation: " + ", ".join(sorted(outdated)))
     return len(tree)
 
 
 if __name__ == "__main__":
-    print(f"Updated navigation for {generate(pathlib.Path.cwd())} tracked folders.")
+    parser = argparse.ArgumentParser(description="Generate or verify directory navigation.")
+    parser.add_argument("--check", action="store_true",
+                        help="verify navigation without changing files")
+    args = parser.parse_args()
+    try:
+        count = generate(pathlib.Path.cwd(), check=args.check)
+    except (OSError, ValueError, subprocess.CalledProcessError) as error:
+        parser.exit(1, f"{error}\n")
+    action = "Verified" if args.check else "Updated"
+    print(f"{action} navigation for {count} tracked folders.")
