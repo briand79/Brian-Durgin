@@ -62,4 +62,5 @@ Choose a section to see its file links.
 - [code/u9_bridge_cdc_2026-12-19/](u9_bridge_cdc_2026-12-19-0f43d9bb2364-p1.md) - 10 files
 - [code/verified-fixes-2026-12-19/](verified-fixes-2026-12-19-e50125311af2-p1.md) - 19 files
 - [code/vlan_mapping_2026_12_19/](vlan_mapping_2026_12_19-9e640e609d59-p1.md) - 5 files
+- [compatibility/](compatibility-6870a4b506ba-p1.md) - 6 files
 - [hardware/](hardware-f6612f393d29-p1.md) - 38 files

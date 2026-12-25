@@ -11,8 +11,8 @@ The main Sol AI Lattice repository and subsystem documentation are under
 
 - [`bitcoin/`](bitcoin/README.md) contains the research brief and points to the
   supported Bitcoin code in the Sol AI Lattice subsystem.
-- [`lattice/`](lattice/README.md) contains root-level compatibility test
-  entrypoints for two dated lattice packages.
+- [Lattice compatibility tests](sol-lattice/sol_ai_lattice-2026-12-20/lattice/compatibility/README.md)
+  are grouped with the canonical Sol AI Lattice subsystem.
 - [Shield layers 2 and 3](sol-lattice/sol_ai_lattice-2026-12-20/event-horizon/shield_layers23_2026-12-20/README.md)
   contains a paper/simulation study, code, and historical test output.
 
@@ -64,10 +64,10 @@ older instructions or results.
 - [.github/workflows/README.md](.github/workflows/README.md)
 - [bitcoin/cheat-sheets/README.md](bitcoin/cheat-sheets/README.md)
 - [bitcoin/README.md](bitcoin/README.md)
-- [lattice/code/chip_lattice_plane_q9_audit_2026-12-19/README.md](lattice/code/chip_lattice_plane_q9_audit_2026-12-19/README.md)
-- [lattice/code/flash-fix-2026-12-19/README.md](lattice/code/flash-fix-2026-12-19/README.md)
-- [lattice/code/README.md](lattice/code/README.md)
-- [lattice/README.md](lattice/README.md)
+- [sol-lattice/sol_ai_lattice-2026-12-20/lattice/compatibility/code/chip_lattice_plane_q9_audit_2026-12-19/README.md](sol-lattice/sol_ai_lattice-2026-12-20/lattice/compatibility/code/chip_lattice_plane_q9_audit_2026-12-19/README.md)
+- [sol-lattice/sol_ai_lattice-2026-12-20/lattice/compatibility/code/flash-fix-2026-12-19/README.md](sol-lattice/sol_ai_lattice-2026-12-20/lattice/compatibility/code/flash-fix-2026-12-19/README.md)
+- [sol-lattice/sol_ai_lattice-2026-12-20/lattice/compatibility/code/README.md](sol-lattice/sol_ai_lattice-2026-12-20/lattice/compatibility/code/README.md)
+- [sol-lattice/sol_ai_lattice-2026-12-20/lattice/compatibility/README.md](sol-lattice/sol_ai_lattice-2026-12-20/lattice/compatibility/README.md)
 - [published-updates/ec0a2f198aff0e320359109ff7c57787b647b8d9a1856f765768c2ec2bb58ab4/README.md](published-updates/ec0a2f198aff0e320359109ff7c57787b647b8d9a1856f765768c2ec2bb58ab4/README.md)
 - [published-updates/README.md](published-updates/README.md)
 - [README.md](README.md)
@@ -413,14 +413,13 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 4 tracked files and 9 tracked subfolders.
+This folder contains 4 tracked files and 8 tracked subfolders.
 
 ## Index
 
 - [.github/](.github/README.md)
 - [bitcoin/](bitcoin/README.md)
 - [docs/](docs/README.md)
-- [lattice/](lattice/README.md)
 - [published-updates/](published-updates/README.md)
 - [shareable-index/](shareable-index/README.md)
 - [sol-lattice/](sol-lattice/README.md)

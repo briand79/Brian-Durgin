@@ -3,7 +3,7 @@ import subprocess
 import sys
 import unittest
 
-REPOSITORY_ROOT = pathlib.Path(__file__).resolve().parents[3]
+REPOSITORY_ROOT = pathlib.Path(__file__).resolve().parents[6]
 CANONICAL_PACKAGE = (
     REPOSITORY_ROOT
     / "sol-lattice"

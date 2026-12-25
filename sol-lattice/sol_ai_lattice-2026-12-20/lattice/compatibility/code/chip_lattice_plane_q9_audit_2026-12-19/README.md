@@ -1,7 +1,7 @@
 # Chip Lattice Audit Test Entrypoint
 
 This folder contains a compatibility test runner for the canonical
-[chip / Plane / Q9 audit package](../../../sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/chip_lattice_plane_q9_audit_2026-12-19/README.md).
+[chip / Plane / Q9 audit package](../../../code/chip_lattice_plane_q9_audit_2026-12-19/README.md).
 The audit report, test suite, and optional staged-package checks are maintained
 there.
 

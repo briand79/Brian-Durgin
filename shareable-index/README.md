@@ -29,7 +29,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 161 tracked files and 0 tracked subfolders.
+This folder contains 160 tracked files and 0 tracked subfolders.
 
 ## Index
 
@@ -76,6 +76,7 @@ There are no tracked subfolders.
 - [chip_lattice_plane_q9_audit_2026-12-19-a3485a0f9c70-p1.md](chip_lattice_plane_q9_audit_2026-12-19-a3485a0f9c70-p1.md)
 - [code-48fc22399b87-p1.md](code-48fc22399b87-p1.md)
 - [code-c48da3284a90-p1.md](code-c48da3284a90-p1.md)
+- [compatibility-6870a4b506ba-p1.md](compatibility-6870a4b506ba-p1.md)
 - [crypto_complete_2026-12-19-6d39810ce723-p1.md](crypto_complete_2026-12-19-6d39810ce723-p1.md)
 - [D_OS_AI_HIL-33d26318fae6-p1.md](D_OS_AI_HIL-33d26318fae6-p1.md)
 - [D_OS_AI_HIL_nested-56308380457e-p1.md](D_OS_AI_HIL_nested-56308380457e-p1.md)
@@ -123,8 +124,6 @@ There are no tracked subfolders.
 - [kerr_respa_qnm_2026-12-19-ade61796015e-p1.md](kerr_respa_qnm_2026-12-19-ade61796015e-p1.md)
 - [kerr_ringdown_2026-12-19-72a470563689-p1.md](kerr_ringdown_2026-12-19-72a470563689-p1.md)
 - [kerr_superradiance_tails_bus_2026-12-19-35d5c1a31aaf-p1.md](kerr_superradiance_tails_bus_2026-12-19-35d5c1a31aaf-p1.md)
-- [lattice-4cbe09597b76-areas.md](lattice-4cbe09597b76-areas.md)
-- [lattice-4cbe09597b76-p1.md](lattice-4cbe09597b76-p1.md)
 - [lattice-f82463714524-areas.md](lattice-f82463714524-areas.md)
 - [lattice-f82463714524-p1.md](lattice-f82463714524-p1.md)
 - [lattice_reset_split_2026-12-19-fdb05673e8ea-p1.md](lattice_reset_split_2026-12-19-fdb05673e8ea-p1.md)

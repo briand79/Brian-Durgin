@@ -16,13 +16,14 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 1 tracked files and 3 tracked subfolders.
+This folder contains 1 tracked files and 4 tracked subfolders.
 
 ## Index
 
 - [Parent folder](../README.md)
 - [cheat-sheets/](cheat-sheets/README.md)
 - [code/](code/README.md)
+- [compatibility/](compatibility/README.md)
 - [hardware/](hardware/README.md)
 
 ## Manifest
