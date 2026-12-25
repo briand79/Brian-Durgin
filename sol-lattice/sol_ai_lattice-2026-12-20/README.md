@@ -86,6 +86,7 @@ python .\sol-lattice\sol_ai_lattice-2026-12-20\phone_read_only_status.py
 The formatter reads only the local JSON file. It labels all frames as
 simulation, excludes raw inputs and internal records, reports sample time and
 freshness as unknown, and keeps live status unavailable and control disabled.
+It rejects malformed JSON, including duplicate keys and non-standard numbers.
 It is not a phone client, API, or live telemetry connection. Its tests run in
 CI and can be run from the subsystem directory with
 `python -m unittest test_phone_read_only_status -v`; they also check a freshly

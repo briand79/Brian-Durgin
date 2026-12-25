@@ -101,6 +101,26 @@ class PhoneReadOnlyStatusTests(unittest.TestCase):
         self.assertEqual(output.getvalue(), "")
         self.assertIn("Could not read simulation report", error.getvalue())
 
+    def test_cli_rejects_ambiguous_and_nonstandard_json(self):
+        samples = (
+            ('{"simulation_only":false,"simulation_only":true}', "duplicate JSON key"),
+            ('{"nested":{"state":"HOLD","state":"IDLE"}}', "duplicate JSON key"),
+            ('{"value":NaN}', "non-standard JSON number"),
+            ('{"value":Infinity}', "non-standard JSON number"),
+            ('{"value":-Infinity}', "non-standard JSON number"),
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "report.json"
+            for content, expected in samples:
+                with self.subTest(content=content):
+                    path.write_text(content, encoding="utf-8")
+                    output, error = StringIO(), StringIO()
+                    with redirect_stdout(output), redirect_stderr(error):
+                        result = main(["--input", str(path)])
+                    self.assertEqual(result, 2)
+                    self.assertEqual(output.getvalue(), "")
+                    self.assertIn(expected, error.getvalue())
+
     def test_fresh_demo_report_is_formatted_without_live_or_control_claims(self):
         subsystem = Path(__file__).resolve().parent
         with tempfile.TemporaryDirectory() as directory:

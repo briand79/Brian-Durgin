@@ -70,8 +70,9 @@ verification as not performed, source revision and observation time as
 unknown, freshness as unknown, network connection as not implemented, live
 status as unavailable, and control as disabled. It does not read a network,
 phone, device, or hardware source, and it does not verify the report's
-authenticity. Its output is not evidence that a phone path or gateway
-exists.
+authenticity. Malformed JSON, duplicate keys, and non-standard numeric values
+are rejected without producing a status view. Its output is not evidence that
+a phone path or gateway exists.
 
 ## Status distinctions
 
