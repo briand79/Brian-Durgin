@@ -1,8 +1,12 @@
 import copy
 import json
+import subprocess
+import sys
+import tempfile
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
 from io import StringIO
+from pathlib import Path
 
 from phone_read_only_status import (
     DEFAULT_REPORT,
@@ -96,6 +100,33 @@ class PhoneReadOnlyStatusTests(unittest.TestCase):
         self.assertEqual(result, 2)
         self.assertEqual(output.getvalue(), "")
         self.assertIn("Could not read simulation report", error.getvalue())
+
+    def test_fresh_demo_report_is_formatted_without_live_or_control_claims(self):
+        subsystem = Path(__file__).resolve().parent
+        with tempfile.TemporaryDirectory() as directory:
+            report_path = Path(directory) / "simulation.json"
+            demo = subprocess.run(
+                [sys.executable, str(subsystem / "sol_lattice_demo.py"),
+                 "--output", str(report_path)],
+                capture_output=True, text=True, timeout=30,
+            )
+            self.assertEqual(demo.returncode, 0, demo.stderr)
+            formatted = subprocess.run(
+                [sys.executable, str(subsystem / "phone_read_only_status.py"),
+                 "--input", str(report_path)],
+                capture_output=True, text=True, timeout=30,
+            )
+            self.assertEqual(formatted.returncode, 0, formatted.stderr)
+            view = json.loads(formatted.stdout)
+            self.assertEqual(view["evidence_mode"], "simulation")
+            self.assertEqual(view["source_verification"], "not_performed")
+            self.assertEqual(view["network_connection"], "not_implemented")
+            self.assertEqual(view["freshness"], "unknown")
+            self.assertIsNone(view["sample_observed_at"])
+            self.assertFalse(view["live_status_available"])
+            self.assertFalse(view["control_available"])
+            self.assertTrue(view["frames"])
+            self.assertTrue(all(frame["advisory_only"] for frame in view["frames"]))
 
 
 if __name__ == "__main__":
