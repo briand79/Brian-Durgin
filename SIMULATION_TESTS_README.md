@@ -95,3 +95,17 @@ Missing test inputs should come from their original trusted sources. Keep
 private keys and other secrets outside the repository and shareable files.
 Do not treat simulated results or generated build artifacts as approval to
 operate or fabricate equipment.
+
+## Gate 08 recheck, 2026-12-24
+
+On Windows at Git revision `ca57215`, the Gate 08 analytical suite ran 37
+tests: 34 passed and 3 skipped. The external advanced-test source tree and
+runner were absent, as was the earlier baseline checksum file. The skipped
+regressions remain unverified in this environment. No hardware was tested;
+Gate 08 physical sign-off remains open.
+
+The separately checked-in reconstruction contains a partial version of one
+missing source test. Running its `test_eh_002g_prefab.py` produced 2 passes
+and 1 skip: the HV bus and propulsion source module is absent. This partial
+fixture is not the original external source tree and does not reproduce the
+historical 73-test suite or clear the skipped Gate 08 regressions.
