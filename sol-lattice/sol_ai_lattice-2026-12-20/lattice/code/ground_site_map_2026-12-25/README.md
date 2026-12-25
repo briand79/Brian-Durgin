@@ -45,6 +45,11 @@ Each domain is `unknown`, `planned`, or `observed`. `planned` and
 map is only `complete_for_review`; it never means the site is approved,
 deployed, safe, or ready to connect.
 
+For non-site-specific outage and recovery evidence questions, see the
+[ground-site failure evidence matrix](GROUND_SITE_FAILURE_EVIDENCE_MATRIX_2026-12-25.md).
+It is an unpopulated worksheet; the `failure_response` inventory status
+remains `unknown` until approved, site-specific evidence is reviewed.
+
 ## Test
 
 ```powershell
@@ -59,7 +64,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 4 tracked files and 0 tracked subfolders.
+This folder contains 5 tracked files and 0 tracked subfolders.
 
 ## Index
 
@@ -69,6 +74,7 @@ There are no tracked subfolders.
 
 ## Manifest
 
+- [GROUND_SITE_FAILURE_EVIDENCE_MATRIX_2026-12-25.md](GROUND_SITE_FAILURE_EVIDENCE_MATRIX_2026-12-25.md)
 - [README.md](README.md)
 - [site_inventory.template.json](site_inventory.template.json)
 - [test_validate_site_inventory.py](test_validate_site_inventory.py)

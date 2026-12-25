@@ -31,7 +31,7 @@ Choose a section to see its file links.
 - [code/gateway_wireguard_10_99/](gateway_wireguard_10_99-0e19e53af3c8-p1.md) - 18 files
 - [code/gemini-bash-outline-bom-2026-12-19/](gemini-bash-outline-bom-2026-12-19-8113a64ebae9-p1.md) - 9 files
 - [code/grok_audit_fixes_2026_12_18/](grok_audit_fixes_2026_12_18-bf060ad5e14e-p1.md) - 10 files
-- [code/ground_site_map_2026-12-25/](ground_site_map_2026-12-25-59fc9af2d395-p1.md) - 4 files
+- [code/ground_site_map_2026-12-25/](ground_site_map_2026-12-25-59fc9af2d395-p1.md) - 5 files
 - [code/industry_standard_rulings_2026-12-19/](industry_standard_rulings_2026-12-19-62dbcb1683a2-p1.md) - 3 files
 - [code/lattice_reset_split_2026-12-19/](lattice_reset_split_2026-12-19-fdb05673e8ea-p1.md) - 6 files
 - [code/lpf_pin_fix_nitrokey_2026-12-19/](lpf_pin_fix_nitrokey_2026-12-19-f3bbbec5eb54-p1.md) - 6 files

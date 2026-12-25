@@ -29,7 +29,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 154 tracked files and 0 tracked subfolders.
+This folder contains 155 tracked files and 0 tracked subfolders.
 
 ## Index
 
@@ -107,6 +107,7 @@ There are no tracked subfolders.
 - [github-bdcc6a2a85f6-areas.md](github-bdcc6a2a85f6-areas.md)
 - [github-bdcc6a2a85f6-p1.md](github-bdcc6a2a85f6-p1.md)
 - [grok_audit_fixes_2026_12_18-bf060ad5e14e-p1.md](grok_audit_fixes_2026_12_18-bf060ad5e14e-p1.md)
+- [ground_site_map_2026-12-25-59fc9af2d395-p1.md](ground_site_map_2026-12-25-59fc9af2d395-p1.md)
 - [hardware-f6612f393d29-p1.md](hardware-f6612f393d29-p1.md)
 - [higher_modes_extremal_2026-12-19-61e2c62d3bb2-p1.md](higher_modes_extremal_2026-12-19-61e2c62d3bb2-p1.md)
 - [industry_standard_rulings_2026-12-19-62dbcb1683a2-p1.md](industry_standard_rulings_2026-12-19-62dbcb1683a2-p1.md)
