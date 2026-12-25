@@ -27,14 +27,12 @@ NETWORK_PLAN = ROOT / "lattice" / "code" / "networking_complete_2026_12_19" / "p
 q9 = _load_model("quantum_nine_prime", ROOT / "q9" / "code" / "quantum_nine_prime.py")
 
 
-def run_simulation(scenario="normal"):
-    """Run sequential local models and assess only their simulated outputs."""
+def _simulate_tick(lattice, scenario):
     if scenario not in ("normal", "hold", "red-alert", "red-unknown"):
         raise ValueError("unknown simulation scenario")
     frame = {name: 1.0 for name in SECTORS}
     if scenario == "hold":
         frame["electric"] = 2.0
-    lattice = SolAILattice()
     record = lattice.tick(frame)
     status = lattice.status_report()
     routes = {
@@ -88,12 +86,36 @@ def run_simulation(scenario="normal"):
     }
 
 
+def run_simulation(scenario="normal"):
+    """Run a single offline simulation tick."""
+    return _simulate_tick(SolAILattice(), scenario)
+
+
+def run_timeline():
+    """Demonstrate alerts and HOLD recovery on one simulated lattice."""
+    lattice = SolAILattice()
+    scenarios = ("normal", "red-alert", "hold", "red-unknown",
+                 "normal", "normal", "normal")
+    return {
+        "mode": "offline_simulation",
+        "notice": (
+            "Sequential simulated ticks only, not live monitoring or concurrent "
+            "operation. Red-team alerts are scenario inputs, not monitor readings."
+        ),
+        "timeline": [_simulate_tick(lattice, scenario) for scenario in scenarios],
+    }
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--scenario", choices=("normal", "hold", "red-alert", "red-unknown"),
-                        default="normal", help="select a simulated scenario")
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--scenario", choices=("normal", "hold", "red-alert", "red-unknown"),
+                           help="select a simulated scenario")
+    selection.add_argument("--timeline", action="store_true",
+                           help="simulate an alert and HOLD recovery over multiple ticks")
     args = parser.parse_args(argv)
-    print(json.dumps(run_simulation(args.scenario), indent=2))
+    result = run_timeline() if args.timeline else run_simulation(args.scenario or "normal")
+    print(json.dumps(result, indent=2))
     return 0
 
 

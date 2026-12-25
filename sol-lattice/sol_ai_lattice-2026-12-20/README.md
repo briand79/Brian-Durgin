@@ -55,6 +55,11 @@ checks passed: it does not demonstrate concurrent live operation, a connected
 AI service, a running network or lattice, security, or operator approval. It
 has no control path and does not change network settings.
 
+For a multi-tick demonstration, add `--timeline`. It runs a simulated red-team
+alert, a lattice HOLD, an unknown alert, and recovery over consecutive ticks
+on the same simulated lattice. The output is a static JSON timeline, not a
+live monitor; the alert inputs are not connected to the red-team monitor.
+
 See the [setup guide](../../docs/SETUP.md) to create a Python environment and
 install optional dependencies for tests, CAD, or the Bitcoin prototype.
 
