@@ -50,7 +50,7 @@ freshness, not as the latest run or current system status.
 | --- | --- | --- | --- |
 | `evidence_mode` | Provenance class of the item: simulation, paper plan, lab observation, or deployed observation. Set by the trusted producer, not inferred by the phone. | Current sources identify simulation and paper plan only. | Always visible beside the status. Never promote paper/simulation data to lab or deployed. |
 | `service_state` | A state emitted by the named source, such as the simulation's `HOLD` or `IDLE`. | Available for the four scenario frames only. | Label as a simulation state. Do not equate it with network connectivity or device health. |
-| `summary` | Short human-readable explanation from the same source. | Available in simulation frames. | Preserve its advisory context; do not turn it into an instruction or control action. |
+| `summary` | Short human-readable description of the reported state. | Generated locally from the simulation state. | Label it as unverified simulation; do not copy free-form source text or turn it into an instruction or control action. |
 | `data_quality` | Whether the source reports valid, faulty, or unknown input quality, with a reason when available. | Partial simulation-only fields exist. | Missing or malformed quality information is `unknown`, never assumed valid. |
 | `sample_observed_at` | Time the underlying source actually observed the displayed sample. | Missing from current simulation report and paper network plan. | If absent, display observation time as unknown and freshness as unknown. Do not substitute file modification time. |
 | `freshness` | Whether a timestamped sample meets an explicitly approved freshness policy. | Cannot be calculated from current source files. | Do not choose an arbitrary timeout. Until a policy and trustworthy sample time exist, report unknown. |
@@ -65,7 +65,9 @@ or malformed values safely.
 ## Local formatter behavior
 
 `phone_read_only_status.py` reads a local `sol_lattice_demo` JSON report
-and emits only a minimized simulation summary. It reports source
+and emits only a minimized simulation summary. It does not copy free-form
+source summaries; each description is generated from the reported state.
+It reports source
 verification as not performed, source revision and observation time as
 unknown, freshness as unknown, network connection as not implemented, live
 status as unavailable, and control as disabled. It does not read a network,
