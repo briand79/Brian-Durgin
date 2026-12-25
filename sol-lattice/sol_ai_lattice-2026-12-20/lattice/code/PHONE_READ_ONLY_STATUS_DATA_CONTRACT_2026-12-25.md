@@ -1,10 +1,9 @@
 # Phone Read-Only Status Data Contract
 
-**Status: proposed documentation contract.** No phone client, live
-status API, or live Lattice telemetry is established. This contract
-describes what a future read-only phone view may display and how it must
-label evidence so simulated or missing data cannot look like live system
-health.
+**Status: proposed contract with a local simulation-only formatter.** No
+phone client, live status API, or live Lattice telemetry is established.
+The local formatter does not provide phone connectivity or a live status
+service.
 
 ## Evidence found in the repository
 
@@ -61,6 +60,17 @@ freshness, not as the latest run or current system status.
 These are proposed conceptual field names, not an implemented schema or
 API. A later implementation must version the schema and reject unknown
 or malformed values safely.
+
+## Local formatter behavior
+
+`phone_read_only_status.py` reads a local `sol_lattice_demo` JSON report
+and emits only a minimized simulation summary. It reports source
+verification as not performed, source revision and observation time as
+unknown, freshness as unknown, network connection as not implemented, live
+status as unavailable, and control as disabled. It does not read a network,
+phone, device, or hardware source, and it does not verify the report's
+authenticity. Its output is not evidence that a phone path or gateway
+exists.
 
 ## Status distinctions
 

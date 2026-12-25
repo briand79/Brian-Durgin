@@ -76,6 +76,19 @@ python .\sol-lattice\sol_ai_lattice-2026-12-20\sol_lattice_demo.py --interactive
 The demo refuses to overwrite an existing file. Without `--output`, it does
 not save a report.
 
+To format the checked-in report as a minimized, read-only status summary:
+
+```powershell
+python .\sol-lattice\sol_ai_lattice-2026-12-20\phone_read_only_status.py
+```
+
+The formatter reads only the local JSON file. It labels all frames as
+simulation, excludes raw inputs and internal records, reports sample time and
+freshness as unknown, and keeps live status unavailable and control disabled.
+It is not a phone client, API, or live telemetry connection. Run its tests
+from the subsystem directory with
+`python -m unittest test_phone_read_only_status -v`.
+
 For a visual timeline, add `--timeline-svg .\simulation-timeline.svg` and open
 the new SVG in a browser. It shows each tick's simulated sector inputs, state,
 last HOLD triggers, current release blockers, and calm progress. Input values
@@ -109,7 +122,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 10 tracked files and 11 tracked subfolders.
+This folder contains 12 tracked files and 11 tracked subfolders.
 
 ## Index
 
@@ -130,12 +143,14 @@ This folder contains 10 tracked files and 11 tracked subfolders.
 
 - [.gitignore](.gitignore)
 - [MUSE_VIDEO_SCRIPTS_BY_FOLDER.md](MUSE_VIDEO_SCRIPTS_BY_FOLDER.md)
+- [phone_read_only_status.py](phone_read_only_status.py)
 - [README.md](README.md)
 - [REPOSITORY_OVERVIEW.md](REPOSITORY_OVERVIEW.md)
 - [sol_ai_lattice.py](sol_ai_lattice.py)
 - [sol_lattice_demo.py](sol_lattice_demo.py)
 - [sol_lattice_visual.py](sol_lattice_visual.py)
 - [test_event_horizon_available_sources.py](test_event_horizon_available_sources.py)
+- [test_phone_read_only_status.py](test_phone_read_only_status.py)
 - [test_simulation_boundaries.py](test_simulation_boundaries.py)
 - [test_sol_ai_lattice.py](test_sol_ai_lattice.py)
 
