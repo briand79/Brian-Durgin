@@ -216,7 +216,7 @@ class VisualFileBrowserTests(unittest.TestCase):
     @unittest.skipUnless(os.name == "nt", "Windows visual interface")
     def test_window_navigates_and_previews_without_executing_files(self):
         with tempfile.TemporaryDirectory() as directory:
-            root_dir = Path(directory)
+            root_dir = Path(directory).resolve()
             folder = root_dir / "example"
             folder.mkdir()
             (folder / "test.cmd").write_text("echo do not run", encoding="utf-8")
