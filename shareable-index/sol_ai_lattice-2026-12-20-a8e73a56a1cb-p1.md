@@ -11,6 +11,7 @@ Links open files in the branch you are viewing.
 - [MUSE_VIDEO_SCRIPTS_BY_FOLDER.md](../sol-lattice/sol_ai_lattice-2026-12-20/MUSE_VIDEO_SCRIPTS_BY_FOLDER.md)
 - [phone_read_only_status.py](../sol-lattice/sol_ai_lattice-2026-12-20/phone_read_only_status.py)
 - [README.md](../sol-lattice/sol_ai_lattice-2026-12-20/README.md)
+- [red_team_monitor_tb.v](../sol-lattice/sol_ai_lattice-2026-12-20/red_team_monitor_tb.v)
 - [REPOSITORY_OVERVIEW.md](../sol-lattice/sol_ai_lattice-2026-12-20/REPOSITORY_OVERVIEW.md)
 - [sol_ai_lattice.py](../sol-lattice/sol_ai_lattice-2026-12-20/sol_ai_lattice.py)
 - [sol_lattice_demo.py](../sol-lattice/sol_ai_lattice-2026-12-20/sol_lattice_demo.py)

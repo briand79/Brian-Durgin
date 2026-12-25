@@ -47,18 +47,26 @@ gate. It does not control utilities or SCADA and never requests all-stop.
 Run `python .\sol-lattice\sol_ai_lattice-2026-12-20\green_team_simulation.py`
 from the repository root. Add `--scenario hold`, `--scenario red-alert`, or
 `--scenario red-unknown` to exercise simulated attention cases. The green-team
-demonstration checks an IPv4 route for each paper network band, the saved plan against
-its generator, a lattice tick, and a Q9 advisory sequentially. Red-team alert
-values are scenario inputs, not readings from the
-existing red-team monitor. A passing result means only that these simulation
+demonstration checks an IPv4 route for each paper network band, the saved plan
+against its generator, a lattice tick, and a Q9 advisory sequentially.
+Single-scenario red-team alert values are preset inputs, not readings from a
+monitor. A passing result means only that these simulation
 checks passed: it does not demonstrate concurrent live operation, a connected
 AI service, a running network or lattice, security, or operator approval. It
 has no control path and does not change network settings.
 
-For a multi-tick demonstration, add `--timeline`. It runs a simulated red-team
-alert, a lattice HOLD, an unknown alert, and recovery over consecutive ticks
-on the same simulated lattice. The output is a static JSON timeline, not a
-live monitor; the alert inputs are not connected to the red-team monitor.
+For a multi-tick demonstration, install Icarus Verilog (`iverilog` and `vvp`)
+and make both commands available on `PATH`, then add `--timeline`. The offline
+RTL testbench feeds simulated red-team monitor outputs to Green Team alongside
+consecutive simulated lattice ticks. It exercises an alert, a refused clear, an
+authorized simulated clear, a lattice HOLD and recovery, and a simulated mesh
+break. The JSON timeline is not a live monitor or hardware test. Missing tools,
+failed RTL assertions, or invalid monitor output stop the timeline with an
+error; no preset alert is substituted. Single `--scenario` runs still use
+explicit preset alert inputs and do not run the RTL monitor.
+The monitor's `alert_code` and `alert_severity` represent an event only when
+`alert_valid` is true; frozen and severe-state signals remain relevant between
+events.
 
 See the [setup guide](../../docs/SETUP.md) to create a Python environment and
 install optional dependencies for tests, CAD, or the Bitcoin prototype.
@@ -158,7 +166,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 13 tracked files and 7 tracked subfolders.
+This folder contains 14 tracked files and 7 tracked subfolders.
 
 ## Index
 
@@ -178,6 +186,7 @@ This folder contains 13 tracked files and 7 tracked subfolders.
 - [MUSE_VIDEO_SCRIPTS_BY_FOLDER.md](MUSE_VIDEO_SCRIPTS_BY_FOLDER.md)
 - [phone_read_only_status.py](phone_read_only_status.py)
 - [README.md](README.md)
+- [red_team_monitor_tb.v](red_team_monitor_tb.v)
 - [REPOSITORY_OVERVIEW.md](REPOSITORY_OVERVIEW.md)
 - [sol_ai_lattice.py](sol_ai_lattice.py)
 - [sol_lattice_demo.py](sol_lattice_demo.py)
