@@ -331,7 +331,7 @@ class SimulationBoundaryTests(unittest.TestCase):
             self.assertEqual(destination.read_bytes(), original)
             bad = Path(directory) / "bad.html"
             for options in (["--recover"], ["--recover", "--sequence", "2"],
-                            ["--recover", "--compare-frames", str(source), str(source)]):
+                            ["--recover", "--compare", "2"]):
                 with self.subTest(options=options):
                     result = subprocess.run([sys.executable, program] + options + [
                         "--html-output", str(bad)], capture_output=True, text=True, timeout=30)
@@ -428,6 +428,70 @@ class SimulationBoundaryTests(unittest.TestCase):
             simulate.assert_not_called()
         with self.assertRaises(ValueError):
             application_lattice_simulation.build_custom_frames_comparison([examples[0]])
+
+    def test_custom_comparison_recovery_is_independent_and_validated_first(self):
+        examples = [("stress", [{"electric": 2}]), ("return", [{"electric": 0}])]
+        report = application_lattice_simulation.build_custom_frames_comparison(
+            examples, recover=True
+        )
+        self.assertTrue(report["simulation_only"])
+        self.assertFalse(report["live_status_available"])
+        self.assertFalse(report["control_available"])
+        for run, (_, frames) in zip(report["runs"], examples):
+            independent = application_lattice_simulation.build_custom_frames_report(
+                frames, recover=True
+            )
+            self.assertEqual(run["scenarios"], independent["scenarios"])
+        scenarios = [run["scenarios"][0] for run in report["runs"]]
+        self.assertEqual([item["recovery"]["added_neutral_ticks"] for item in scenarios], [3, 4])
+        self.assertEqual([item["overview"]["first_hold_tick"] for item in scenarios], [1, 2])
+        page = application_lattice_simulation.render_comparison(report)
+        self.assertIn("Automatic neutral recovery adds at least one tick", page)
+        self.assertNotIn("No extra recovery ticks are added", page)
+        self.assertEqual(page.count("Tick source: supplied frame"), 2)
+        self.assertEqual(page.count("Tick source: automatic neutral recovery"), 7)
+        with patch.object(application_lattice_simulation, "_simulate_custom_frames") as simulate:
+            with self.assertRaisesRegex(ValueError, "input 2"):
+                application_lattice_simulation.build_custom_frames_comparison(
+                    [("good", [{}]), ("bad", [{"gas": True}])], recover=True
+                )
+            simulate.assert_not_called()
+
+    def test_custom_comparison_recovery_cli_outputs_and_errors(self):
+        program = str(ROOT / "application_lattice_simulation.py")
+        with tempfile.TemporaryDirectory() as directory:
+            first = Path(directory) / "first.json"
+            second = Path(directory) / "second.json"
+            destination = Path(directory) / "comparison.html"
+            first.write_text('[{"electric": 2}]', encoding="utf-8")
+            second.write_text('[{"electric": 0}]', encoding="utf-8")
+            args = ["--compare-frames", str(first), str(second), "--recover"]
+            result = subprocess.run([sys.executable, program] + args + [
+                "--html-output", str(destination)], capture_output=True, text=True, timeout=30)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            report = json.loads(result.stdout)
+            self.assertEqual([run["scenarios"][0]["recovery"]["added_neutral_ticks"]
+                              for run in report["runs"]], [3, 4])
+            page = destination.read_text(encoding="utf-8")
+            self.assertEqual(page.count("Tick source: automatic neutral recovery"), 7)
+            original = destination.read_bytes()
+            repeated = subprocess.run([sys.executable, program] + args + [
+                "--html-output", str(destination)], capture_output=True, text=True, timeout=30)
+            self.assertNotEqual(repeated.returncode, 0)
+            self.assertEqual(destination.read_bytes(), original)
+            output = Path(directory) / "report.json"
+            saved = subprocess.run([sys.executable, program] + args + [
+                "--output", str(output)], capture_output=True, text=True, timeout=30)
+            self.assertEqual(saved.returncode, 0, saved.stderr)
+            self.assertEqual(json.loads(saved.stdout), json.loads(output.read_text(encoding="utf-8")))
+            second.write_text('[{"electric": true}]', encoding="utf-8")
+            invalid_output = Path(directory) / "invalid.html"
+            invalid = subprocess.run([sys.executable, program] + args + [
+                "--html-output", str(invalid_output)], capture_output=True, text=True, timeout=30)
+            self.assertNotEqual(invalid.returncode, 0)
+            self.assertEqual(invalid.stdout, "")
+            self.assertIn("input 2", invalid.stderr)
+            self.assertFalse(invalid_output.exists())
 
     def test_custom_frame_comparison_cli_and_failures(self):
         program = str(ROOT / "application_lattice_simulation.py")

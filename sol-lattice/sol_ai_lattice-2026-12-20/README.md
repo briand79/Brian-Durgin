@@ -132,7 +132,7 @@ sequence ended in IDLE: the return to neutral can trigger HOLD. It adds at most
 four ticks and stops once a generated tick reaches IDLE. JSON records which
 ticks were supplied or generated and whether IDLE was reached; the HTML labels
 each source. Without `--recover`, the original exact-tick behavior remains.
-The option applies only to `--frames-json`, not comparisons or other input
+The option applies to `--frames-json` and `--compare-frames`, not other input
 modes. These are hypothetical model results, not live system recovery.
 
 To compare two or more local frame files side by side, use:
@@ -157,6 +157,11 @@ file name and order, not full paths. `--output` saves JSON instead of HTML;
 both options require a new output file. This is hypothetical, offline, and
 not a team-monitor reading. `--compare-frames` cannot be combined with a
 selected scenario, other input modes, or `--team-timeline`.
+
+Add `--recover` to the comparison command to append neutral recovery
+independently to each sequence. Each input is validated before any simulation;
+each run has its own recovery limit and its JSON and HTML identify generated
+ticks. Without the option, comparison runs only the supplied ticks.
 
 For each application lattice HOLD, the comparison shows the last simulated
 HOLD triggers, current release blockers, and calm ticks remaining. The trigger

@@ -225,8 +225,8 @@ def build_custom_frames_report(frames, recover=False):
     }
 
 
-def build_custom_frames_comparison(named_frames):
-    """Compare independently simulated frame sequences after validating all inputs."""
+def build_custom_frames_comparison(named_frames, recover=False):
+    """Compare independent frame sequences, optionally adding neutral recovery."""
     if len(named_frames) < 2:
         raise ValueError("at least two frame sequences are required")
     validated = []
@@ -243,7 +243,7 @@ def build_custom_frames_comparison(named_frames):
         "control_available": False,
         "notice": NOTICE,
         "runs": [
-            {"source_name": name, "scenarios": [_simulate_custom_frames(frames)]}
+            {"source_name": name, "scenarios": [_simulate_custom_frames(frames, recover=recover)]}
             for name, frames in validated
         ],
     }
@@ -301,7 +301,7 @@ def render_comparison(report):
             "Each column is an independent simulation. Each supplied frame is one "
             "simulated tick. Omitted sectors are neutral (1.0). "
         )
-        if report["type"] == "application_lattice_custom_frames" and "recovery" in report["scenarios"][0]:
+        if any("recovery" in run["scenarios"][0] for run in runs):
             explanation += (
                 "Automatic neutral recovery adds at least one tick and up to four; "
                 "the final state may remain HOLD if the limit is reached."
@@ -506,7 +506,7 @@ def main(argv=None):
     parser.add_argument("--team-timeline", action="store_true",
                         help="include the independent offline Green/Red Team RTL demonstration")
     parser.add_argument("--recover", action="store_true",
-                        help="append neutral recovery ticks after --frames-json")
+                        help="append neutral recovery ticks after custom frame inputs")
     args = parser.parse_args(argv)
     if (args.html_output is not None and args.compare is None
             and args.sequence is None and args.frames_json is None
@@ -518,8 +518,8 @@ def main(argv=None):
         parser.error("custom frame inputs cannot be combined with a selected --scenario")
     if args.compare_frames is not None and len(args.compare_frames) < 2:
         parser.error("--compare-frames requires at least two files")
-    if args.recover and args.frames_json is None:
-        parser.error("--recover requires --frames-json")
+    if args.recover and args.frames_json is None and args.compare_frames is None:
+        parser.error("--recover requires --frames-json or --compare-frames")
     names = tuple(SCENARIOS) if args.scenario == "all" else (args.scenario,)
     try:
         if args.compare is not None:
@@ -541,7 +541,7 @@ def main(argv=None):
                 except (ValueError, RecursionError, OSError) as error:
                     raise ValueError("input {}: {}".format(index, error)) from error
                 inputs.append((Path(path).name, frames))
-            report = build_custom_frames_comparison(inputs)
+            report = build_custom_frames_comparison(inputs, recover=args.recover)
         else:
             report = build_report(names, args.value if args.value is not None else 2.0)
         if args.team_timeline:
