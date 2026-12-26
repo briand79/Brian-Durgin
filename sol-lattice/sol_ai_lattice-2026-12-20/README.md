@@ -53,12 +53,15 @@ gate. It does not control utilities or SCADA and never requests all-stop.
 
 ### Application lattice scenarios
 
-For an interactive phone-friendly version, download
-[phone_simulator.html](phone_simulator.html) and open the saved file in a
-browser with JavaScript enabled. On GitHub, use the file's download option
-rather than its source preview. Transfer that single file to your phone if
-needed; some file viewers show HTML source instead of running it. It works
-offline without a server or external resources.
+For an interactive phone-friendly version, open the
+[simulator in your browser](https://briand79.github.io/Brian-Durgin/). No
+simulator or scenario file needs to be saved on your phone. The hosted page
+needs an internet connection to open; the simulation then runs in the page
+without sending inputs or results to a server. Valid inputs are remembered
+only in that browser on that device.
+
+The [standalone simulator file](phone_simulator.html) remains available for
+optional offline use. It works without a server or external resources.
 
 For a quick start, choose an **example scenario** and select **Load example**.
 The neutral example uses all sectors at 1 and 7 imaginary votes. The HOLD and
