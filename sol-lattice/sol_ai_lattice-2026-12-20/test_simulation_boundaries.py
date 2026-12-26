@@ -122,6 +122,38 @@ class SimulationBoundaryTests(unittest.TestCase):
             self.assertNotEqual(invalid.returncode, 0)
             self.assertEqual(invalid.stdout, "")
 
+    def test_application_scenario_custom_value_and_recovery(self):
+        baseline = application_lattice_simulation.simulate_scenario("energy-water", 1.0)
+        self.assertEqual(baseline["simulated_value"], 1.0)
+        self.assertEqual([frame["simulation_state"] for frame in baseline["timeline"]],
+                         ["IDLE", "IDLE"])
+        reduced = application_lattice_simulation.simulate_scenario("energy-water", 0.0)
+        self.assertEqual([frame["simulation_state"] for frame in reduced["timeline"]],
+                         ["IDLE", "HOLD", "HOLD", "HOLD", "IDLE"])
+        self.assertEqual(reduced["timeline"][-1]["remaining_calm_ticks"], 0)
+        with self.assertRaises(ValueError):
+            application_lattice_simulation.simulate_scenario("energy-water", True)
+
+    def test_application_cli_rejects_bad_values_before_creating_output(self):
+        program = str(ROOT / "application_lattice_simulation.py")
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "report.json"
+            for value in ("nan", "inf", "-1", "100001", "invalid"):
+                with self.subTest(value=value):
+                    result = subprocess.run(
+                        [sys.executable, program, "--value", value, "--output", str(path)],
+                        capture_output=True, text=True, timeout=30,
+                    )
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertEqual(result.stdout, "")
+                    self.assertFalse(path.exists())
+            result = subprocess.run(
+                [sys.executable, program, "--scenario", "it-networks", "--value", "1.0"],
+                capture_output=True, text=True, timeout=30,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(json.loads(result.stdout)["scenarios"][0]["simulated_value"], 1.0)
+
     def test_green_team_simulation_does_not_claim_live_operation(self):
         result = green_team_simulation.run_simulation()
         self.assertEqual(result["simulation_checks"], "passed")
