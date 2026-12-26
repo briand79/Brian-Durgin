@@ -214,6 +214,18 @@ def main():
     )
     check(spike_status["release"]["remaining_calm_ticks"] == 5, "custom calm count shown")
     check(spike_status["release"]["reset_limit"] == 2.5, "custom reset limit shown")
+    high_cascade = SolAILattice(trip_limit=1000000, reset_limit=1000000)
+    high_cascade.tick({"electric": 1000, "water": 99999})
+    check(high_cascade.previous["water"] > 100000, "cascade exceeds raw input limit")
+    rising = high_cascade.tick({"electric": 999, "water": 100000})
+    check(rising["spike"] == 1, "spike uses previous effective value above raw input limit")
+    check(
+        high_cascade.status_report()["last_hold_triggers"] ==
+        ["A rapid increase was detected in water."],
+        "high cascade spike identifies affected sector",
+    )
+    falling = high_cascade.tick({"electric": 998, "water": 99999})
+    check(falling["spike"] == 0, "decreasing high cascade is not a spike")
     composite_lattice = SolAILattice()
     composite_lattice.tick({name: 2.0 for name in SECTORS})
     check(

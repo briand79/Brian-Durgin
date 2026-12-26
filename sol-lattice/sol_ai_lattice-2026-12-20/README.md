@@ -33,6 +33,8 @@ gate. It does not control utilities or SCADA and never requests all-stop.
 - Bad and out-of-range sector values become neutral 1.0 and set the data-quality flag.
 - Electric stress cascades to water and hospitals; rocks cascade through organics, plants, and
   atmosphere; gas stress cascades toward housing.
+- Cascades can produce modeled effective values above the raw input limit; rapid-increase
+  checks compare these effective values rather than treating them as invalid inputs.
 - Stress enters HOLD; only three consecutive calm ticks clear it, and `reset()` cannot bypass that release rule.
 - The first nine effective sector values map to a 3 by 3 grid of Q9 data
   cells with a separate parity row and column (`q9_full_grid`, 4 by 4).
