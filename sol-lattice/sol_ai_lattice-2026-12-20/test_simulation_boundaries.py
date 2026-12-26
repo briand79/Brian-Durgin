@@ -381,6 +381,29 @@ class SimulationBoundaryTests(unittest.TestCase):
                     self.assertNotEqual(invalid.returncode, 0)
                     self.assertEqual(invalid.stdout, "")
 
+    def test_included_frame_examples_compare_neutral_return(self):
+        examples = [ROOT / "reports" / "example-multi-sector-frames.json",
+                    ROOT / "reports" / "example-neutral-return-frames.json"]
+        program = ROOT / "application_lattice_simulation.py"
+        with tempfile.TemporaryDirectory() as directory:
+            destination = Path(directory) / "comparison.html"
+            result = subprocess.run(
+                [sys.executable, str(program), "--compare-frames",
+                 *(str(path) for path in examples), "--html-output", str(destination)],
+                capture_output=True, text=True, timeout=30,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            runs = json.loads(result.stdout)["runs"]
+            states = [[frame["simulation_state"] for frame in run["scenarios"][0]["timeline"]]
+                      for run in runs]
+            self.assertEqual(states, [["HOLD", "HOLD", "HOLD", "IDLE"],
+                                      ["IDLE", "HOLD", "HOLD", "HOLD", "IDLE"]])
+            page = destination.read_text(encoding="utf-8")
+            self.assertIn("example-multi-sector-frames.json", page)
+            self.assertIn("example-neutral-return-frames.json", page)
+            self.assertIn("Simulated HOLD ticks: 3 of 4", page)
+            self.assertIn("Simulated HOLD ticks: 3 of 5", page)
+
     def test_application_comparison_matches_independent_simulations(self):
         names = ("energy-water", "it-networks")
         report = application_lattice_simulation.build_comparison(names, [0.0, 1.0, 2.0])
