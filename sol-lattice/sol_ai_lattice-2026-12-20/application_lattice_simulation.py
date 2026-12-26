@@ -283,7 +283,7 @@ def render_comparison(report):
             "Each column is an independent simulation. After the first input tick, "
             "neutral ticks continue until IDLE or the recovery limit."
         )
-    headers = "".join("<th scope=\"col\">{}</th>".format(
+    headers = "".join("<th scope=\"col\" role=\"columnheader\">{}</th>".format(
         html.escape(run["header"])) for run in runs)
     rows = []
     summary_rows = []
@@ -294,10 +294,13 @@ def render_comparison(report):
             timeline = run["scenarios"][index]["timeline"]
             holds = sum(item["simulation_state"] == "HOLD" for item in timeline)
             final = timeline[-1]["simulation_state"]
+            mobile_label = '<span class="mobile-label" aria-hidden="true">{}</span>'.format(
+                html.escape(run["header"])
+            )
             summary_cells.append(
-                "<td>Simulated HOLD ticks: {} of {}<br>"
+                "<td role=\"cell\">{}Simulated HOLD ticks: {} of {}<br>"
                 "Final simulated lattice state: {} / {} label</td>".format(
-                    holds, len(timeline), html.escape(final),
+                    mobile_label, holds, len(timeline), html.escape(final),
                     html.escape(STATE_TEAM_LABELS[final]),
                 )
             )
@@ -338,10 +341,10 @@ def render_comparison(report):
                     .format(state.lower(), item["tick"], html.escape(state),
                             html.escape(label), input_detail, hold_detail, detail)
                 )
-            cells.append("<td><ol>{}</ol></td>".format("".join(steps)))
-        rows.append("<tr><th scope=\"row\">{}</th>{}</tr>".format(
+            cells.append("<td role=\"cell\">{}<ol>{}</ol></td>".format(mobile_label, "".join(steps)))
+        rows.append("<tr role=\"row\"><th scope=\"row\" role=\"rowheader\">{}</th>{}</tr>".format(
             html.escape(scenario["label"]), "".join(cells)))
-        summary_rows.append("<tr><th scope=\"row\">{}</th>{}</tr>".format(
+        summary_rows.append("<tr role=\"row\"><th scope=\"row\" role=\"rowheader\">{}</th>{}</tr>".format(
             html.escape(scenario["label"]), "".join(summary_cells)))
     teams = ""
     if "team_timeline" in report:
@@ -391,6 +394,14 @@ ol { list-style: none; margin: 0; padding: 0; }
 li + li { margin-top: .65rem; }
 .state-hold { color: #a32015; }
 .state-idle { color: #165c30; }
+.mobile-label { display: none; }
+@media (max-width: 40rem) {
+  .comparison, .comparison tbody, .comparison tr, .comparison th, .comparison td { display: block; }
+  .comparison thead { position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0, 0, 0, 0); white-space: nowrap; }
+  .comparison th, .comparison td { min-width: 0; overflow-wrap: anywhere; }
+  .comparison .mobile-label { display: block; font-weight: bold; margin-bottom: .4rem; }
+}
 </style>
 </head>
 <body>
@@ -401,7 +412,7 @@ li + li { margin-top: .65rem; }
 <p>Display labels: lattice HOLD = Red Team; lattice IDLE = Green Team.
 These labels do not report the separate team monitor or establish approval,
 health, or a live connection.</p>
-<p>$explanation Scroll horizontally to see more values.</p>
+<p>$explanation On narrow screens, results are stacked; other wide tables can scroll horizontally.</p>
 <p>Tick details show nonzero, unitless cascade deltas from the model, rounded
 to eight significant digits, not observations or predictions. No nonzero
 cascade does not mean a real system is healthy or unaffected.</p>
@@ -409,13 +420,13 @@ cascade does not mean a real system is healthy or unaffected.</p>
 <p>HOLD ticks are counted over the entire simulated timeline. A final IDLE
 does not erase earlier HOLD ticks or imply real-world health.</p>
 <div class="table-wrap">
-<table><thead><tr><th scope="col">Scenario</th>$headers</tr></thead>
-<tbody>$summary_rows</tbody></table>
+<table class="comparison" role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Scenario</th>$headers</tr></thead>
+<tbody role="rowgroup">$summary_rows</tbody></table>
 </div>
 <h2>Tick details</h2>
 <div class="table-wrap">
-<table><thead><tr><th scope="col">Scenario</th>$headers</tr></thead>
-<tbody>$rows</tbody></table>
+<table class="comparison" role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Scenario</th>$headers</tr></thead>
+<tbody role="rowgroup">$rows</tbody></table>
 </div>
 $teams
 </main>

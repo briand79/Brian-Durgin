@@ -73,6 +73,8 @@ python .\sol-lattice\sol_ai_lattice-2026-12-20\application_lattice_simulation.py
 
 Open the new HTML file in a browser; on a phone, transfer it using your own
 preferred method. The page has no scripts, external resources, or controls.
+On narrow screens the comparison results stack with their input labels; wider
+tables such as the optional independent team demonstration can scroll sideways.
 Each tick lists nonzero, unitless cascade deltas calculated by the model,
 rounded to eight significant digits. A
 tick with no nonzero cascades does not imply a real system is healthy or
