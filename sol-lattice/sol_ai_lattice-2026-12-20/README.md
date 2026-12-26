@@ -76,14 +76,13 @@ After comparing, choose **Save comparison (.txt)** to download that summary.
 Enter values for the 15 sectors and select **Run simulation**. Each run starts
 independently with one supplied frame; optional neutral recovery is enabled by
 default and adds up to four ticks. The page shows the simulated state, model
-metrics, cascades, and HOLD explanations. To keep a run, select **Save results
-(.txt)** and check your browser's downloads or your phone's file app. You can
-share the saved text file using your phone's usual sharing options. Alternatively,
-select **Share results** to open your device's sharing menu and choose whether
-and where to send the report. If sharing is unavailable, expand **View report to
-copy manually** and select its text. Browser download and sharing support vary;
-the simulator does not send anything on its own. Results are
-not saved automatically and disappear when the page is refreshed or closed,
+metrics, cascades, and HOLD explanations. To share without saving a file, select
+**Copy results** to copy the report to your device clipboard, or **Share results**
+to open your device's sharing menu. If clipboard access is unavailable, select
+and copy the report from **View report for manual copy**. **Save results (.txt)**
+remains optional. Browser download and sharing support vary; the simulator does
+not send anything on its own. Results are not saved automatically and disappear
+when the page is refreshed or closed,
 inputs are reset, or a new run starts. Changing an input, recovery setting, or
 vote requires a new run before saving or sharing, so the report matches the
 displayed results.
