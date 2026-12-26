@@ -262,6 +262,18 @@ class SimulationBoundaryTests(unittest.TestCase):
         self.assertEqual(timeline[1]["simulation_state"], "HOLD")
         self.assertFalse(any(frame["data_quality_fault"] for frame in timeline))
 
+    def test_application_custom_frames_report_spike_above_input_limit(self):
+        report = application_lattice_simulation.build_custom_frames_report([
+            {"electric": 1000, "water": 99999},
+            {"electric": 999, "water": 100000},
+        ])
+        second = report["scenarios"][0]["timeline"][1]
+        self.assertIn("A rapid increase was detected in water.", second["last_hold_triggers"])
+        self.assertIn("A rapid increase was detected in water.", second["release_blockers"])
+        self.assertFalse(second["data_quality_fault"])
+        page = application_lattice_simulation.render_comparison(report)
+        self.assertIn("A rapid increase was detected in water.", page)
+
     def test_custom_frames_optional_recovery_handles_return_to_neutral(self):
         cases = [
             (2, ["HOLD", "HOLD", "HOLD", "IDLE"], 3),

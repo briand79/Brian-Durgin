@@ -285,9 +285,8 @@ class SolAILattice:
         spike_sector = None
         if not data_fault:
             for name in SECTORS:
-                prior = self.previous[name]
-                prior, prior_fault = validate_ratio(prior)
-                if prior_fault:
+                prior = _finite_number(self.previous[name])
+                if prior is None or prior < 0.0:
                     continue
                 current = effective[name]
                 step = current - prior
