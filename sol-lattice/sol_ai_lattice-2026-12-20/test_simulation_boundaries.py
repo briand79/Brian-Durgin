@@ -400,6 +400,132 @@ process.stdout.write(JSON.stringify({results, stages, rejected, rejectedVotes}))
                 self.assertEqual([item["remaining"] for item in process["recovery"]],
                                  [item["remaining_calm_ticks"] for item in expected_recovery])
 
+    @unittest.skipUnless(shutil.which("node"), "JavaScript runtime not available")
+    def test_phone_simulator_saves_current_results_only(self):
+        page = (ROOT / "phone_simulator.html").read_text(encoding="utf-8")
+        script = page.split("<script>", 1)[1].split("</script>", 1)[0]
+        runner = """
+const assert = require("node:assert/strict");
+const vm = require("node:vm");
+const script = require("node:fs").readFileSync(0, "utf8");
+let captured, downloaded;
+class Element {
+  constructor(tag) {
+    this.tag = tag; this.children = []; this.listeners = {}; this._text = "";
+    this.value = ""; this.disabled = false; this.checked = false;
+  }
+  set textContent(value) { this._text = String(value); this.children = []; }
+  get textContent() { return this._text + this.children.map(child => child.textContent).join(""); }
+  get valueAsNumber() { return this.value === "" ? NaN : Number(this.value); }
+  appendChild(child) { this.children.push(child); return child; }
+  replaceChildren() { this.children = []; this._text = ""; }
+  addEventListener(type, handler) { this.listeners[type] = handler; }
+  dispatch(type) { if (this.listeners[type]) this.listeners[type](); }
+  click() {
+    if (this.disabled) return;
+    if (this.tag === "a") downloaded = {name: this.download, href: this.href};
+    else this.dispatch("click");
+  }
+  remove() {}
+  focus() {}
+  querySelectorAll() {
+    const found = [];
+    function visit(node) {
+      for (const child of node.children) {
+        if (child.tag === "h3" || child.tag === "p") found.push(child);
+        visit(child);
+      }
+    }
+    visit(this);
+    return found;
+  }
+}
+const ids = {};
+for (const name of ["fields", "error", "results", "stages", "votes", "recover",
+                    "save", "save-status", "run", "neutral"]) ids[name] = new Element("div");
+ids.votes.value = "0";
+ids.recover.checked = true;
+ids.save.disabled = true;
+globalThis.document = {
+  body: new Element("body"),
+  getElementById: name => ids[name],
+  createElement: tag => new Element(tag)
+};
+globalThis.URL = {
+  createObjectURL(blob) { captured = blob; return "blob:test"; },
+  revokeObjectURL() {}
+};
+globalThis.setTimeout = () => 1;
+vm.runInThisContext(script);
+(async () => {
+  const electric = ids.fields.children[0].children[0];
+  assert.equal(ids.save.disabled, true);
+  ids.save.click();
+  assert.equal(downloaded, undefined);
+  electric.value = "0";
+  electric.dispatch("input");
+  ids.votes.value = "7";
+  ids.votes.dispatch("input");
+  ids.run.click();
+  assert.equal(ids.save.disabled, false);
+  ids.save.click();
+  assert.deepEqual(downloaded, {name: "sol-lattice-simulation.txt", href: "blob:test"});
+  assert.equal(captured.type, "text/plain;charset=utf-8");
+  const report = await captured.text();
+  assert.match(ids["save-status"].textContent, /browser was asked/i);
+  electric.value = "2";
+  electric.dispatch("input");
+  assert.equal(ids.save.disabled, true);
+  ids.run.click();
+  assert.equal(ids.save.disabled, false);
+  ids.votes.value = "6";
+  ids.save.click();
+  assert.equal(ids.save.disabled, true);
+  ids.run.click();
+  ids.recover.checked = false;
+  ids.recover.dispatch("change");
+  assert.equal(ids.save.disabled, true);
+  ids.run.click();
+  assert.equal(ids.save.disabled, false);
+  ids.save.click();
+  const secondReport = await captured.text();
+  assert.match(secondReport, /Imaginary votes: 6 of 11/);
+  assert.match(secondReport, /electric: 2/);
+  assert.doesNotMatch(secondReport, /Source: neutral recovery/);
+  assert.doesNotMatch(secondReport, /Recovery tick/);
+  URL.createObjectURL = () => { throw new Error("downloads blocked"); };
+  ids.save.click();
+  assert.match(ids["save-status"].textContent, /Could not request a save:.*downloads blocked/);
+  ids.votes.value = "12";
+  ids.votes.dispatch("input");
+  ids.run.click();
+  assert.equal(ids.save.disabled, true);
+  assert.match(ids.error.textContent, /whole number from 0 to 11/);
+  ids.neutral.click();
+  assert.equal(ids.save.disabled, true);
+  assert.equal(electric.value, "1");
+  assert.equal(ids.votes.value, "0");
+  process.stdout.write(report);
+})().catch(error => { console.error(error); process.exitCode = 1; });
+"""
+        result = subprocess.run(
+            [shutil.which("node"), "-e", runner], input=script,
+            capture_output=True, text=True, timeout=30,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        report = result.stdout
+        self.assertIn("Hypothetical and advisory only", report)
+        self.assertIn("not live readings", report)
+        self.assertIn("electric: 0", report)
+        for sector in SECTORS[1:]:
+            self.assertIn(sector + ": 1", report)
+        self.assertIn("Tick 1: IDLE / Green Team label", report)
+        self.assertIn("Source: neutral recovery", report)
+        self.assertIn("A rapid increase was detected in electric.", report)
+        self.assertIn("Imaginary votes: 7 of 11", report)
+        self.assertIn("4. HOLD and recovery", report)
+        self.assertIn("no VPN, chip, real votes, or code changes", report)
+
     def test_custom_frames_optional_recovery_handles_return_to_neutral(self):
         cases = [
             (2, ["HOLD", "HOLD", "HOLD", "IDLE"], 3),

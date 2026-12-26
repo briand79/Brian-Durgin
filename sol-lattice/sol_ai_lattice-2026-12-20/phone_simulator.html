@@ -23,6 +23,7 @@
   .actions { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: 1rem; }
   button { min-height: 2.8rem; padding: .65rem 1rem; border: 1px solid #145d75; border-radius: .5rem; background: #145d75; color: white; font: inherit; font-weight: 700; cursor: pointer; }
   button.secondary { background: white; color: #145d75; }
+  button:disabled { opacity: .5; cursor: not-allowed; }
   button:focus-visible, input:focus-visible { outline: 3px solid #bf6900; outline-offset: 2px; }
   .error { color: #a32015; font-weight: 700; }
   .state-hold { color: #a32015; }
@@ -65,6 +66,8 @@
   </section>
   <section class="panel" aria-labelledby="result-heading" aria-live="polite">
     <h2 id="result-heading">2. Simulated result</h2>
+    <button id="save" class="secondary" type="button" disabled>Save results (.txt)</button>
+    <p id="save-status" class="muted" role="status">Run a simulation to enable saving.</p>
     <div id="results"><p>Enter inputs and run the simulation to see its timeline.</p></div>
   </section>
   <section class="panel" aria-labelledby="stages-heading" aria-live="polite">
@@ -74,7 +77,7 @@
     <div id="stages"><p>Run a simulation to see the four stages.</p></div>
   </section>
   <p class="muted">Runs entirely in this page without a network connection.
-  Model numbers are rounded to eight significant digits. Results are not saved and do
+  Model numbers are rounded to eight significant digits. Results are not saved automatically and do
   not include Q9 grids, record seals, the separate team monitor, or the operator gate.
   HOLD / Red Team and IDLE / Green Team are display labels for this simulated lattice only.</p>
 </main>
@@ -195,7 +198,27 @@
     };
   }
 
-  globalThis.solPhoneSimulator = {sectors, simulate, fourStage};
+  function makeReport(frame, timelineLines, stageLines) {
+    return [
+      "Sol AI Lattice - Offline simulation report",
+      "Hypothetical and advisory only. These are not live readings, safety findings,",
+      "operator approval, actual votes, a connected VPN chip, or real-world repairs.",
+      "HOLD / Red Team and IDLE / Green Team are simulation display labels only.",
+      "Model numbers in the timeline are rounded to eight significant digits.",
+      "",
+      "Supplied simulated sector inputs (unitless; 1 is neutral):",
+      ...sectors.map(name => name + ": " + frame[name]),
+      "",
+      "Simulated timeline:",
+      ...timelineLines,
+      "",
+      "Four-stage demonstration:",
+      ...stageLines,
+      ""
+    ].join("\n");
+  }
+
+  globalThis.solPhoneSimulator = {sectors, simulate, fourStage, makeReport};
   if (typeof document === "undefined") return;
 
   const fields = document.getElementById("fields");
@@ -219,6 +242,25 @@
   const results = document.getElementById("results");
   const stages = document.getElementById("stages");
   const votesInput = document.getElementById("votes");
+  const recoverInput = document.getElementById("recover");
+  const saveButton = document.getElementById("save");
+  const saveStatus = document.getElementById("save-status");
+  let report = null;
+  let reportInputs = null;
+  const inputSnapshot = () => JSON.stringify({
+    sectors: sectors.map(name => inputs[name].value),
+    votes: votesInput.value,
+    recover: recoverInput.checked
+  });
+  const invalidateReport = () => {
+    report = null;
+    reportInputs = null;
+    saveButton.disabled = true;
+    saveStatus.textContent = "Inputs changed. Run the simulation again to save results.";
+  };
+  for (const name of sectors) inputs[name].addEventListener("input", invalidateReport);
+  votesInput.addEventListener("input", invalidateReport);
+  recoverInput.addEventListener("change", invalidateReport);
   const addText = (parent, tag, text, className) => {
     const element = document.createElement(tag);
     element.textContent = text;
@@ -230,6 +272,10 @@
 
   document.getElementById("run").addEventListener("click", () => {
     error.textContent = "";
+    report = null;
+    reportInputs = null;
+    saveButton.disabled = true;
+    saveStatus.textContent = "Run a valid simulation to enable saving.";
     const frame = {};
     for (const name of sectors) {
       const input = inputs[name];
@@ -251,7 +297,7 @@
       votesInput.focus();
       return;
     }
-    const timeline = simulate(frame, document.getElementById("recover").checked);
+    const timeline = simulate(frame, recoverInput.checked);
     const process = fourStage(frame, votes);
     results.replaceChildren();
     stages.replaceChildren();
@@ -312,6 +358,36 @@
       addText(recoveryCard, "p", "Final simulated state: " + last.state +
         ". IDLE does not establish that anything was corrected or is safe.");
     }
+    const lines = section => Array.from(section.querySelectorAll("h3, p"), node => node.textContent);
+    report = makeReport(frame, lines(results), lines(stages));
+    reportInputs = inputSnapshot();
+    saveButton.disabled = false;
+    saveStatus.textContent = "Results are ready to save as a text file.";
+  });
+  saveButton.addEventListener("click", () => {
+    if (report === null || reportInputs !== inputSnapshot()) {
+      invalidateReport();
+      return;
+    }
+    let url = null;
+    try {
+      url = URL.createObjectURL(new Blob([report], {type: "text/plain;charset=utf-8"}));
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "sol-lattice-simulation.txt";
+      document.body.appendChild(link);
+      try {
+        link.click();
+      } finally {
+        link.remove();
+      }
+      const savedUrl = url;
+      setTimeout(() => URL.revokeObjectURL(savedUrl), 60000);
+      saveStatus.textContent = "Your browser was asked to save the file. Check downloads or your phone's file app.";
+    } catch (error) {
+      if (url !== null) URL.revokeObjectURL(url);
+      saveStatus.textContent = "Could not request a save: " + String(error);
+    }
   });
   document.getElementById("neutral").addEventListener("click", () => {
     for (const name of sectors) inputs[name].value = "1";
@@ -319,6 +395,7 @@
     error.textContent = "";
     results.replaceChildren();
     stages.replaceChildren();
+    invalidateReport();
     addText(results, "p", "Inputs reset. Run a new simulation to see its timeline.");
     addText(stages, "p", "Run a simulation to see the four stages.");
   });
