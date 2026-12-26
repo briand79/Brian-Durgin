@@ -380,7 +380,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 16 tracked files and 7 tracked subfolders.
+This folder contains 17 tracked files and 7 tracked subfolders.
 
 ## Index
 
@@ -404,6 +404,7 @@ This folder contains 16 tracked files and 7 tracked subfolders.
 - [README.md](README.md)
 - [red_team_monitor_tb.v](red_team_monitor_tb.v)
 - [REPOSITORY_OVERVIEW.md](REPOSITORY_OVERVIEW.md)
+- [simulation_workbench.py](simulation_workbench.py)
 - [sol_ai_lattice.py](sol_ai_lattice.py)
 - [sol_lattice_demo.py](sol_lattice_demo.py)
 - [sol_lattice_visual.py](sol_lattice_visual.py)

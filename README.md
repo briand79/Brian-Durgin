@@ -5,7 +5,9 @@ Open the [Sol AI Lattice simulator in your browser](https://briand79.github.io/B
 to use it without downloading a simulator file to your phone.
 On Windows, the launchers are under `tools/launchers/`: `RUN_SOL_LATTICE.cmd`
 runs the default simulation, `TRY_SOL_LATTICE.cmd` chooses simulated inputs,
-and `VISUAL_SOL_LATTICE.cmd` opens the visual demo. Use
+`VISUAL_SOL_LATTICE.cmd` opens the visual demo, and
+`SIMULATION_WORKBENCH.cmd` opens selected other models with copy and
+remembered-input controls. Use
 `BROWSE_SOL_LATTICE.cmd` there to browse the extracted files and subsystems.
 
 The main Sol AI Lattice repository and subsystem documentation are under
