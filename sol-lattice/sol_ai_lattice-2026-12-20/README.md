@@ -4,7 +4,7 @@ Design by Brian Joseph Durgin.
 
 This subsystem consolidates the repository's files while preserving the original project
 directories. The core Sol AI lattice is advisory-only: it models 15 planetary sectors, a
-calm-tick hold, a 3 by 3 Q9 parity grid, SHA-256 record seals, and an operator-chip proposal
+calm-tick hold, a Q9 grid simulation, SHA-256 record seals, and an operator-chip proposal
 gate. It does not control utilities or SCADA and never requests all-stop.
 
 ## Subsystem map
@@ -34,7 +34,11 @@ gate. It does not control utilities or SCADA and never requests all-stop.
 - Electric stress cascades to water and hospitals; rocks cascade through organics, plants, and
   atmosphere; gas stress cascades toward housing.
 - Stress enters HOLD; only three consecutive calm ticks clear it, and `reset()` cannot bypass that release rule.
-- Values map to a 3 by 3 Q9 grid with a parity row and column.
+- The first nine effective sector values map to a 3 by 3 grid of Q9 data
+  cells with a separate parity row and column (`q9_full_grid`, 4 by 4).
+  The original `q9_grid` remains a 3 by 4 compatibility field: its third
+  row is parity, so it represents only the first six sector values.
+  These model checks do not establish physical chip behavior or security.
 - Records carry SHA-256 seals and identify their lattice instance and tick.
 - The proposal gate requires an IDLE record with no data-quality fault, 7-of-11 quorum,
   explicit operator approval, and valid operator/signature/replay/expiry checks. Only the

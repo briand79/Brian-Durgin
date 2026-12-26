@@ -11,12 +11,15 @@ from sol_ai_lattice import (
     PSI0,
     SECTORS,
     SolAILattice,
+    encode_q9_full_lattice,
     encode_q9_lattice,
     full_report,
     is_q9_codeword,
+    is_q9_full_codeword,
     lattice_vector,
     normalize_weights,
     q9_index,
+    q9_full_syndrome,
     q9_syndrome,
     seal_record,
     validate_frame,
@@ -86,12 +89,41 @@ def main():
     check(all(value == 0 for value in row_sums), "zero row syndrome")
     check(all(value == 0 for value in column_sums), "zero column syndrome")
 
+    full_grid = encode_q9_full_lattice(clean)
+    check(len(full_grid) == 4 and all(len(row) == 4 for row in full_grid),
+          "full Q9 grid shape")
+    check(is_q9_full_codeword(full_grid), "full Q9 grid codeword")
+    rows, columns = q9_full_syndrome(full_grid)
+    check(all(value == 0 for value in rows + columns), "full Q9 zero syndromes")
+    for index, name in enumerate(SECTORS[:9]):
+        changed = dict(clean, **{name: 1.5})
+        full_changed = encode_q9_full_lattice(changed)
+        check(full_changed[index // 3][index % 3] == q9_index(1.5),
+              "full Q9 preserves " + name)
+        check(full_changed != full_grid and is_q9_full_codeword(full_changed),
+              "full Q9 includes " + name)
+    check(encode_q9_lattice(dict(clean, police=1.5)) == grid,
+          "legacy grid compatibility")
+    for row in range(4):
+        for column in range(4):
+            damaged = [list(values) for values in full_grid]
+            damaged[row][column] = (damaged[row][column] + 1) % 9
+            check(not is_q9_full_codeword(damaged), "full Q9 detects a changed cell")
+    expect_error(lambda: q9_full_syndrome(grid), "full Q9 rejects legacy shape")
+    expect_error(lambda: encode_q9_full_lattice({}), "full Q9 rejects incomplete lattice")
+
     timer = SolAILattice(required_calm_ticks=3)
     first = timer.tick(stressed)
     check(first["alert_latch"] == 1, "stress trips latch")
     check(first["spike"] == 1, "electric stress spike")
     check(first["all_stop_request"] == 0, "never all-stop")
     check(verify_record(first), "seal verifies")
+    check(len(first["q9_grid"]) == 3 and len(first["q9_full_grid"]) == 4,
+          "records retain legacy and full Q9 grids")
+    check(first["q9_full_codeword"] == 1, "record full Q9 codeword")
+    altered_full = copy.deepcopy(first)
+    altered_full["q9_full_grid"] = damaged
+    check(not verify_record(altered_full), "modified full Q9 grid invalidates record seal")
 
     altered = copy.deepcopy(first)
     altered["calm_ticks"] = 99

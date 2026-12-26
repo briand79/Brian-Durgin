@@ -123,6 +123,7 @@ def q9_index(value):
 
 
 def encode_q9_lattice(sectors):
+    """Encode the legacy 3-by-4 grid, which contains six data cells."""
     if not isinstance(sectors, Mapping):
         raise ValueError("sector lattice must be a mapping")
     if set(SECTORS[:9]) - set(sectors.keys()):
@@ -135,6 +136,21 @@ def encode_q9_lattice(sectors):
         grid[ROWS - 1][column] = (
             -sum(grid[row][column] for row in range(ROWS - 1))
         ) % Q9
+    return tuple(tuple(row) for row in grid)
+
+
+def encode_q9_full_lattice(sectors):
+    """Encode nine data cells with a separate parity row and column."""
+    if not isinstance(sectors, Mapping):
+        raise ValueError("sector lattice must be a mapping")
+    if set(SECTORS[:9]) - set(sectors.keys()):
+        raise ValueError("sector lattice is incomplete")
+    values = [q9_index(sectors[name]) for name in SECTORS[:9]]
+    grid = [values[row * COLS:(row + 1) * COLS] for row in range(ROWS)]
+    for row in grid:
+        row.append((-sum(row)) % Q9)
+    grid.append([(-sum(row[column] for row in grid)) % Q9
+                 for column in range(COLS + 1)])
     return tuple(tuple(row) for row in grid)
 
 
@@ -151,6 +167,22 @@ def q9_syndrome(grid):
 
 def is_q9_codeword(grid):
     row_sums, column_sums = q9_syndrome(grid)
+    return all(value == 0 for value in row_sums) and all(value == 0 for value in column_sums)
+
+
+def q9_full_syndrome(grid):
+    if len(grid) != ROWS + 1 or any(len(row) != COLS + 1 for row in grid):
+        raise ValueError("invalid 4 by 4 lattice")
+    row_sums = tuple(sum(row) % Q9 for row in grid)
+    column_sums = tuple(
+        sum(grid[row][column] for row in range(ROWS + 1)) % Q9
+        for column in range(COLS + 1)
+    )
+    return row_sums, column_sums
+
+
+def is_q9_full_codeword(grid):
+    row_sums, column_sums = q9_full_syndrome(grid)
     return all(value == 0 for value in row_sums) and all(value == 0 for value in column_sums)
 
 
@@ -304,6 +336,7 @@ class SolAILattice:
             blockers.append("The frame has a data-quality fault.")
 
         grid = encode_q9_lattice(effective)
+        full_grid = encode_q9_full_lattice(effective)
         self._tick_number += 1
         record = {
             "instance_id": self._instance_id,
@@ -318,6 +351,8 @@ class SolAILattice:
             "cascades": deltas,
             "q9_grid": grid,
             "q9_codeword": int(is_q9_codeword(grid)),
+            "q9_full_grid": full_grid,
+            "q9_full_codeword": int(is_q9_full_codeword(full_grid)),
             "all_stop_request": 0,
         }
         self.previous = dict(effective)
