@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Application lattice custom frame comparison</title>
+<style>
+body { margin: 0; background: #edf2f7; color: #172334; font: 16px/1.5 system-ui, sans-serif; }
+main { max-width: 90rem; margin: auto; padding: 1.25rem; }
+.notice { background: white; border-left: .35rem solid #a25409; padding: 1rem; }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; background: white; }
+th, td { padding: .8rem; border: 1px solid #b9c9d8; text-align: left; vertical-align: top; min-width: 9rem; }
+ol { list-style: none; margin: 0; padding: 0; }
+li + li { margin-top: .65rem; }
+.state-hold { color: #a32015; }
+.state-idle { color: #165c30; }
+</style>
+</head>
+<body>
+<main>
+<h1>Application lattice custom frame comparison</h1>
+<div class="notice"><strong>Offline, hypothetical simulation only</strong>
+<p>Hypothetical offline simulation only; inputs are invented and not calibrated or observed. No live network, AI service, hardware, or external data is connected. This advisory result cannot control anything, establish safety, or replace operator judgment. IDLE is not operator approval.</p></div>
+<p>Display labels: lattice HOLD = Red Team; lattice IDLE = Green Team.
+These labels do not report the separate team monitor or establish approval,
+health, or a live connection.</p>
+<p>Each column is an independent simulation. Each supplied frame is one simulated tick. Omitted sectors are neutral (1.0). No extra recovery ticks are added; the final state may remain HOLD. Scroll horizontally to see more values.</p>
+<p>Tick details show nonzero, unitless cascade deltas from the model, rounded
+to eight significant digits, not observations or predictions. No nonzero
+cascade does not mean a real system is healthy or unaffected.</p>
+<h2>Simulation overview</h2>
+<p>HOLD ticks are counted over the entire simulated timeline. A final IDLE
+does not erase earlier HOLD ticks or imply real-world health.</p>
+<div class="table-wrap">
+<table><thead><tr><th scope="col">Scenario</th><th scope="col">Input 1: example-multi-sector-frames.json (4 ticks)</th><th scope="col">Input 2: example-neutral-return-frames.json (5 ticks)</th></tr></thead>
+<tbody><tr><th scope="row">Custom sector inputs</th><td>Simulated HOLD ticks: 3 of 4<br>Final simulated lattice state: IDLE / Green Team label</td><td>Simulated HOLD ticks: 3 of 5<br>Final simulated lattice state: IDLE / Green Team label</td></tr></tbody></table>
+</div>
+<h2>Tick details</h2>
+<div class="table-wrap">
+<table><thead><tr><th scope="col">Scenario</th><th scope="col">Input 1: example-multi-sector-frames.json (4 ticks)</th><th scope="col">Input 2: example-neutral-return-frames.json (5 ticks)</th></tr></thead>
+<tbody><tr><th scope="row">Custom sector inputs</th><td><ol><li><strong class="state-hold">Tick 1: HOLD / Red Team label</strong><br>Simulated inputs: electric: 2.0; gas: 2.0<br>Last HOLD triggers: Peak exceeded the trip limit.; A rapid increase was detected in electric.<br>Current release blockers: Peak is above the reset limit.; A rapid increase was detected in electric.<br>Calm ticks remaining: 3<br>electric to water: +0.04; electric to hospitals: +0.04; gas to housing: +0.04</li><li><strong class="state-hold">Tick 2: HOLD / Red Team label</strong><br>Simulated inputs: all sectors neutral (1.0)<br>Last HOLD triggers: Peak exceeded the trip limit.; A rapid increase was detected in electric.<br>Current release blockers: None<br>Calm ticks remaining: 2<br>No nonzero modeled cascades.</li><li><strong class="state-hold">Tick 3: HOLD / Red Team label</strong><br>Simulated inputs: all sectors neutral (1.0)<br>Last HOLD triggers: Peak exceeded the trip limit.; A rapid increase was detected in electric.<br>Current release blockers: None<br>Calm ticks remaining: 1<br>No nonzero modeled cascades.</li><li><strong class="state-idle">Tick 4: IDLE / Green Team label</strong><br>Simulated inputs: all sectors neutral (1.0)<br>No nonzero modeled cascades.</li></ol></td><td><ol><li><strong class="state-idle">Tick 1: IDLE / Green Team label</strong><br>Simulated inputs: electric: 0.0<br>No nonzero modeled cascades.</li><li><strong class="state-hold">Tick 2: HOLD / Red Team label</strong><br>Simulated inputs: all sectors neutral (1.0)<br>Last HOLD triggers: A rapid increase was detected in electric.<br>Current release blockers: A rapid increase was detected in electric.<br>Calm ticks remaining: 3<br>No nonzero modeled cascades.</li><li><strong class="state-hold">Tick 3: HOLD / Red Team label</strong><br>Simulated inputs: all sectors neutral (1.0)<br>Last HOLD triggers: A rapid increase was detected in electric.<br>Current release blockers: None<br>Calm ticks remaining: 2<br>No nonzero modeled cascades.</li><li><strong class="state-hold">Tick 4: HOLD / Red Team label</strong><br>Simulated inputs: all sectors neutral (1.0)<br>Last HOLD triggers: A rapid increase was detected in electric.<br>Current release blockers: None<br>Calm ticks remaining: 1<br>No nonzero modeled cascades.</li><li><strong class="state-idle">Tick 5: IDLE / Green Team label</strong><br>Simulated inputs: all sectors neutral (1.0)<br>No nonzero modeled cascades.</li></ol></td></tr></tbody></table>
+</div>
+
+</main>
+</body>
+</html>

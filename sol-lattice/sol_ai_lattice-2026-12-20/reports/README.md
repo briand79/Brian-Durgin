@@ -14,7 +14,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 4 tracked files and 1 tracked subfolders.
+This folder contains 5 tracked files and 1 tracked subfolders.
 
 ## Index
 
@@ -23,6 +23,7 @@ This folder contains 4 tracked files and 1 tracked subfolders.
 
 ## Manifest
 
+- [example-frames-comparison.html](example-frames-comparison.html)
 - [example-multi-sector-frames.json](example-multi-sector-frames.json)
 - [example-neutral-return-frames.json](example-neutral-return-frames.json)
 - [README.md](README.md)

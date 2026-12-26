@@ -21,6 +21,13 @@ IDLE is not operator approval, and no hardware is controlled.
 
 ## Offline multi-sector simulation
 
+For a ready-made phone-friendly comparison, download
+[the static example](../sol-lattice/sol_ai_lattice-2026-12-20/reports/example-frames-comparison.html)
+and open the saved file in a browser that supports local HTML. No Python is
+needed on the phone. If a file viewer shows source text instead, try a
+compatible browser or transfer the file to another device. It is a fixed
+hypothetical example, not a live or interactive status page.
+
 From the repository root, generate a static HTML preview from the included
 hypothetical electric and gas inputs:
 

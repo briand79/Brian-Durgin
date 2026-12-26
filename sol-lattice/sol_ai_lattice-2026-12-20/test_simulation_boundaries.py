@@ -399,6 +399,8 @@ class SimulationBoundaryTests(unittest.TestCase):
             self.assertEqual(states, [["HOLD", "HOLD", "HOLD", "IDLE"],
                                       ["IDLE", "HOLD", "HOLD", "HOLD", "IDLE"]])
             page = destination.read_text(encoding="utf-8")
+            bundled = ROOT / "reports" / "example-frames-comparison.html"
+            self.assertEqual(page, bundled.read_text(encoding="utf-8"))
             self.assertIn("example-multi-sector-frames.json", page)
             self.assertIn("example-neutral-return-frames.json", page)
             self.assertIn("Simulated HOLD ticks: 3 of 4", page)
