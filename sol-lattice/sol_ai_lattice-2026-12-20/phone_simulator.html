@@ -32,6 +32,9 @@
   .state-idle { color: #165c30; }
   .tick h3 { margin-top: 0; }
   .tick p { margin: .4rem 0; overflow-wrap: anywhere; }
+  .table-wrap { overflow-x: auto; }
+  table { border-collapse: collapse; min-width: 34rem; width: 100%; }
+  th, td { border: 1px solid #c5d5df; padding: .5rem; text-align: left; vertical-align: top; }
   .muted { color: #40596c; }
 </style>
 </head>
@@ -60,6 +63,10 @@
     <p class="muted">Loading an example replaces the current inputs, votes, and recovery setting.
     All other sectors are 1 and neutral recovery is enabled. Examples are invented, not real readings.</p>
     <button id="load-example" class="secondary" type="button">Load example</button>
+    <button id="compare-examples" class="secondary" type="button">Compare all examples</button>
+    <div id="example-comparison" aria-live="polite">
+      <p class="muted">Compare the three invented examples without changing current inputs.</p>
+    </div>
     <div id="fields" class="fields"></div>
     <p><label><input id="recover" type="checkbox" checked>
       Add neutral recovery ticks after the input</label></p>
@@ -307,6 +314,18 @@
     return element;
   };
   const format = value => Number(value.toPrecision(8)).toString();
+  const exampleScenario = name => {
+    if (!["neutral", "hold", "below"].includes(name)) return null;
+    const frame = Object.fromEntries(sectors.map(sector => [sector, 1]));
+    if (name !== "neutral") frame.military = 2;
+    return {
+      label: name === "neutral" ? "Neutral" :
+        name === "hold" ? "HOLD and recovery" : "Below vote threshold",
+      sectors: frame,
+      votes: name === "below" ? 5 : 7,
+      recover: true
+    };
+  };
   const applyScenario = (frame, votes, recover, label) => {
     for (const name of sectors) inputs[name].value = String(frame[name]);
     votesInput.value = String(votes);
@@ -321,13 +340,44 @@
   };
   document.getElementById("load-example").addEventListener("click", () => {
     const example = document.getElementById("example").value;
-    if (!["neutral", "hold", "below"].includes(example)) {
+    const scenario = exampleScenario(example);
+    if (!scenario) {
       scenarioStatus.textContent = "Choose an example before loading it.";
       return;
     }
-    const frame = Object.fromEntries(sectors.map(name => [name, 1]));
-    if (example !== "neutral") frame.military = 2;
-    applyScenario(frame, example === "below" ? 5 : 7, true, "Example scenario");
+    applyScenario(scenario.sectors, scenario.votes, scenario.recover, "Example scenario");
+  });
+  document.getElementById("compare-examples").addEventListener("click", () => {
+    const comparison = document.getElementById("example-comparison");
+    comparison.replaceChildren();
+    addText(comparison, "p",
+      "Invented model scenarios only; this comparison does not test real systems.");
+    const wrapper = addText(comparison, "div", "", "table-wrap");
+    const table = addText(wrapper, "table", "");
+    addText(table, "caption", "Side-by-side simulated example outcomes");
+    const head = addText(table, "thead", "");
+    const header = addText(head, "tr", "");
+    for (const title of ["Example", "Supplied tick", "Ordinary timeline", "Four-stage recovery"]) {
+      addText(header, "th", title);
+    }
+    const body = addText(table, "tbody", "");
+    for (const name of ["neutral", "hold", "below"]) {
+      const scenario = exampleScenario(name);
+      const timeline = simulate(scenario.sectors, scenario.recover);
+      const process = fourStage(scenario.sectors, scenario.votes);
+      const holdTicks = timeline.filter(item => item.state === "HOLD").length;
+      const recoveryText = process.thresholdMet ?
+        process.recovery.length + " recovery tick(s); final " +
+          (process.recovery.length ? process.recovery[process.recovery.length - 1].state : "no recovery needed") :
+        "Not run (5 of 11 imaginary votes)";
+      const row = addText(body, "tr", "");
+      for (const value of [
+        scenario.label + " (" + scenario.votes + " of 11 imaginary votes)",
+        timeline[0].state,
+        holdTicks + " HOLD tick(s) of " + timeline.length + "; final " + timeline[timeline.length - 1].state,
+        recoveryText
+      ]) addText(row, "td", value);
+    }
   });
   const readScenario = () => {
     error.textContent = "";

@@ -444,7 +444,7 @@ const ids = {};
 for (const name of ["fields", "error", "results", "stages", "votes", "recover",
                     "save", "share", "save-status", "report-preview", "report-text",
                     "run", "neutral", "save-scenario", "load-scenario", "example", "load-example",
-                    "scenario-status"]) ids[name] = new Element("div");
+                    "compare-examples", "example-comparison", "scenario-status"]) ids[name] = new Element("div");
 ids.votes.value = "0";
 ids.recover.checked = true;
 ids.save.disabled = true;
@@ -639,6 +639,21 @@ vm.runInThisContext(script);
     assert.ok(ids.stages.textContent.includes(threshold));
     assert.equal(ids.stages.textContent.includes("Recovery tick"), example !== "below");
   }
+  const currentInputs = [electric.value, military.value, ids.votes.value, ids.recover.checked];
+  const priorReport = ids["report-text"].value;
+  ids["compare-examples"].click();
+  const comparison = ids["example-comparison"].textContent;
+  assert.match(comparison, /Side-by-side simulated example outcomes/);
+  assert.ok(comparison.includes("Neutral (7 of 11 imaginary votes)IDLE0 HOLD tick(s) of 2; final IDLE"));
+  assert.ok(comparison.includes("HOLD and recovery (7 of 11 imaginary votes)HOLD3 HOLD tick(s) of 4; final IDLE"));
+  assert.ok(comparison.includes("Below vote threshold (5 of 11 imaginary votes)HOLD3 HOLD tick(s) of 4; final IDLENot run (5 of 11 imaginary votes)"));
+  assert.deepEqual([electric.value, military.value, ids.votes.value, ids.recover.checked], currentInputs);
+  assert.equal(ids["report-text"].value, priorReport);
+  assert.equal(ids.save.disabled, false);
+  ids["example"].value = "";
+  ids["load-example"].click();
+  assert.match(ids["scenario-status"].textContent, /Choose an example/);
+  assert.deepEqual([electric.value, military.value, ids.votes.value, ids.recover.checked], currentInputs);
   ids["save-scenario"].click();
   const exampleFile = JSON.parse(await captured.text());
   assert.equal(exampleFile.sectors.military, 2);
