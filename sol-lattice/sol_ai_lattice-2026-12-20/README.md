@@ -52,11 +52,15 @@ agriculture and environment. From the repository root, run:
 python .\sol-lattice\sol_ai_lattice-2026-12-20\application_lattice_simulation.py
 ```
 
-The JSON output shows a simulated stress tick and three recovery ticks for each
+The JSON output shows a simulated input tick and neutral recovery ticks for each
 scenario. Use `--scenario it-networks` (or `energy-water`, `emergency-planning`,
 `research-training`, `agriculture-environment`) to select one. Add
 `--output .\application-report.json` to save a new file without overwriting an
-existing one. These examples use invented, uncalibrated model inputs: the IT
+existing one. Use `--value 1.0` to choose a different invented first-tick
+sector value (0 to 100000, default 2; 1 is neutral). The same value applies to
+each selected scenario. Recovery is simulated until IDLE or at most four neutral
+ticks; returning to neutral can itself trigger a HOLD. These examples use
+invented, uncalibrated model inputs: the IT
 scenario uses the existing transport/comms sector as a proxy, not a network
 integration. They do not monitor or control real systems, verify safety, or
 replace human judgment. IDLE is not operator approval.
