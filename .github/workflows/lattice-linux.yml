@@ -92,6 +92,7 @@ jobs:
         run: |
           command -v iverilog
           command -v vvp
+          command -v node
           python sol-lattice/sol_ai_lattice-2026-12-20/test_simulation_boundaries.py
 
       - name: Verify local phone status formatter

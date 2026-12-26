@@ -1,4 +1,6 @@
 import json
+import math
+import random
 import shutil
 import subprocess
 import sys
@@ -292,6 +294,79 @@ class SimulationBoundaryTests(unittest.TestCase):
         self.assertIn("Simulated inputs: all sectors neutral (1.0)", page)
         self.assertIn("Modeled peak: 1; composite: 1; rapid increase: yes", page)
         self.assertIn("not a live alert or measurement", page)
+
+    @unittest.skipUnless(shutil.which("node"), "JavaScript runtime not available")
+    def test_phone_simulator_matches_python_model(self):
+        page = (ROOT / "phone_simulator.html").read_text(encoding="utf-8")
+        self.assertIn("connect-src 'none'", page)
+        self.assertNotIn("<script src=", page)
+        self.assertEqual(page.count("<script>"), 1)
+        script = page.split("<script>", 1)[1].split("</script>", 1)[0]
+        neutral = {name: 1.0 for name in SECTORS}
+        cases = []
+        for sector in SECTORS:
+            for value in (0, 0.05, 0.75, 1, 1.15, 1.35, 1.75, 2, 100000):
+                cases.append({"input": dict(neutral, **{sector: value}), "recover": True})
+            for value in (1.15, 1.35, 1.75, 1.8):
+                for adjacent in (math.nextafter(value, 0), math.nextafter(value, math.inf)):
+                    cases.append({"input": dict(neutral, **{sector: adjacent}), "recover": True})
+        cases.extend([
+            {"input": dict(neutral, electric=1000, water=99999), "recover": False},
+            {"input": dict(neutral, rocks=2, organics=2, plants=2), "recover": True},
+            {"input": {name: 1.35 for name in SECTORS}, "recover": False},
+            {"input": {name: 100000 for name in SECTORS}, "recover": True},
+        ])
+        generator = random.Random(20261226)
+        for _ in range(60):
+            frame = dict(neutral)
+            for sector in generator.sample(SECTORS, 4):
+                frame[sector] = generator.uniform(0, 3)
+            cases.append({"input": frame, "recover": bool(generator.getrandbits(1))})
+        runner = """
+const vm = require("node:vm");
+const input = JSON.parse(require("node:fs").readFileSync(0, "utf8"));
+vm.runInThisContext(input.script);
+const {simulate} = globalThis.solPhoneSimulator;
+const results = input.cases.map(item => simulate(item.input, item.recover));
+const rejected = input.invalid.map(item => {
+  try { simulate(item.input, item.recover); return false; }
+  catch (error) { return error instanceof Error; }
+});
+process.stdout.write(JSON.stringify({results, rejected}));
+"""
+        invalid = [
+            {"input": dict(neutral, electric=value), "recover": True}
+            for value in (-1, 100001, True, None, "1")
+        ] + [
+            {"input": {}, "recover": True},
+            {"input": dict(neutral, unknown=1), "recover": True},
+            {"input": neutral, "recover": "yes"},
+        ]
+        result = subprocess.run(
+            [shutil.which("node"), "-e", runner],
+            input=json.dumps({"script": script, "cases": cases, "invalid": invalid}),
+            capture_output=True, text=True, timeout=30,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        output = json.loads(result.stdout)
+        self.assertTrue(all(output["rejected"]))
+        for case, actual in zip(cases, output["results"]):
+            with self.subTest(case=case):
+                expected = application_lattice_simulation.build_custom_frames_report(
+                    [case["input"]], recover=case["recover"]
+                )["scenarios"][0]["timeline"]
+                self.assertEqual(len(actual), len(expected))
+                for browser_tick, python_tick in zip(actual, expected):
+                    self.assertEqual(browser_tick["state"], python_tick["simulation_state"])
+                    self.assertEqual(browser_tick["spike"], python_tick["rapid_increase_detected"])
+                    self.assertEqual(browser_tick["reasons"], python_tick["last_hold_triggers"])
+                    self.assertEqual(browser_tick["blockers"], python_tick["release_blockers"])
+                    self.assertEqual(browser_tick["remaining"], python_tick["remaining_calm_ticks"])
+                    self.assertEqual(browser_tick["source"], python_tick.get("input_origin", "supplied"))
+                    self.assertAlmostEqual(browser_tick["peak"], python_tick["modeled_peak"], delta=1e-10)
+                    self.assertAlmostEqual(browser_tick["composite"], python_tick["modeled_composite"], delta=1e-10)
+                    for name, value in python_tick["modeled_cascades"].items():
+                        self.assertAlmostEqual(browser_tick["cascades"][name], value, delta=1e-10)
 
     def test_custom_frames_optional_recovery_handles_return_to_neutral(self):
         cases = [

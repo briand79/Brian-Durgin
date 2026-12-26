@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Sol Lattice Offline Simulator</title>
+<style>
+  :root { color-scheme: light; font-family: system-ui, sans-serif; color: #17283b; background: #edf3f7; }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  main { max-width: 62rem; margin: auto; padding: 1rem; }
+  h1 { font-size: clamp(1.7rem, 7vw, 2.5rem); margin: .4rem 0; }
+  h2 { font-size: 1.3rem; }
+  p { line-height: 1.5; }
+  .eyebrow { color: #225d72; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+  .notice, .panel, .tick { background: white; border: 1px solid #c5d5df; border-radius: .8rem; padding: 1rem; margin: 1rem 0; }
+  .notice { border-left: .35rem solid #a25409; }
+  .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .8rem; }
+  label { display: block; font-weight: 650; }
+  input[type="number"] { display: block; width: 100%; margin-top: .3rem; padding: .65rem; border: 1px solid #698397; border-radius: .4rem; font: inherit; }
+  input[type="checkbox"] { width: 1.2rem; height: 1.2rem; vertical-align: middle; }
+  .actions { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: 1rem; }
+  button { min-height: 2.8rem; padding: .65rem 1rem; border: 1px solid #145d75; border-radius: .5rem; background: #145d75; color: white; font: inherit; font-weight: 700; cursor: pointer; }
+  button.secondary { background: white; color: #145d75; }
+  button:focus-visible, input:focus-visible { outline: 3px solid #bf6900; outline-offset: 2px; }
+  .error { color: #a32015; font-weight: 700; }
+  .state-hold { color: #a32015; }
+  .state-idle { color: #165c30; }
+  .tick h3 { margin-top: 0; }
+  .tick p { margin: .4rem 0; overflow-wrap: anywhere; }
+  .muted { color: #40596c; }
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">Sol AI Lattice</div>
+  <h1>Offline simulator</h1>
+  <div class="notice">
+    <strong>Hypothetical and advisory only.</strong>
+    <p>These invented inputs are not live readings or calibrated predictions. This page
+    cannot monitor or control hardware, establish safety, or approve an action.
+    IDLE is not proof of health or operator approval.</p>
+  </div>
+  <noscript><p class="error">JavaScript must be enabled to run this local simulation.</p></noscript>
+  <section class="panel" aria-labelledby="input-heading">
+    <h2 id="input-heading">1. Choose simulated inputs</h2>
+    <p>Enter a value from 0 to 100000 for each sector. <strong>1 is neutral.</strong>
+    Values are unitless and are not measurements. Each run starts a new simulation.</p>
+    <div id="fields" class="fields"></div>
+    <p><label><input id="recover" type="checkbox" checked>
+      Add neutral recovery ticks after the input</label></p>
+    <p class="muted">Recovery adds at least one neutral tick, up to four.
+    Returning to neutral can itself trigger HOLD.</p>
+    <div class="actions">
+      <button id="run" type="button">Run simulation</button>
+      <button id="neutral" class="secondary" type="button">Reset inputs to neutral</button>
+    </div>
+    <p id="error" class="error" role="alert"></p>
+  </section>
+  <section class="panel" aria-labelledby="result-heading" aria-live="polite">
+    <h2 id="result-heading">2. Simulated result</h2>
+    <div id="results"><p>Enter inputs and run the simulation to see its timeline.</p></div>
+  </section>
+  <p class="muted">Runs entirely in this page without a network connection.
+  Model numbers are rounded to eight significant digits. Results are not saved and do
+  not include Q9 grids, record seals, the separate team monitor, or the operator gate.
+  HOLD / Red Team and IDLE / Green Team are display labels for this simulated lattice only.</p>
+</main>
+<script>
+"use strict";
+(() => {
+  // Keep the offline model aligned with sol_ai_lattice.py and its parity tests.
+  const sectors = [
+    "electric", "water", "sewer", "trash", "gas", "hospitals", "police", "fire",
+    "military", "transport_comms", "housing", "plants", "organics", "rocks", "atmosphere"
+  ];
+  const weights = [0.05, 0.06, 0.05, 0.05, 0.06, 0.12, 0.07, 0.08, 0.08, 0.08, 0.08, 0.10, 0.07, 0.06, 0.06];
+  const boosts = [
+    ["electric", "water", 0.04], ["electric", "hospitals", 0.04],
+    ["rocks", "organics", 0.05], ["organics", "plants", 0.05],
+    ["plants", "atmosphere", 0.05], ["gas", "housing", 0.04]
+  ];
+
+  function sum(values) {
+    let high = 0;
+    let low = 0;
+    for (const value of values) {
+      const next = high + value;
+      low += Math.abs(high) >= Math.abs(value) ? (high - next) + value : (value - next) + high;
+      high = next;
+    }
+    return high + low;
+  }
+
+  function simulate(input, recover) {
+    if (!input || typeof input !== "object" || Array.isArray(input) ||
+        Object.keys(input).some(name => !sectors.includes(name)) ||
+        sectors.some(name => typeof input[name] !== "number" ||
+          !Number.isFinite(input[name]) || input[name] < 0 || input[name] > 100000) ||
+        typeof recover !== "boolean") {
+      throw new Error("Every sector needs a finite value from 0 to 100000.");
+    }
+    const neutral = Object.fromEntries(sectors.map(name => [name, 1]));
+    const normalized = weights.map(weight => weight / sum(weights));
+    let previous = {...neutral};
+    let held = false;
+    let calm = 0;
+    let reasons = [];
+    const timeline = [];
+
+    function tick(frame, source) {
+      const effective = {...frame};
+      const cascades = {};
+      for (const [from, to, factor] of boosts) {
+        const delta = Math.max(0, effective[from] - 1) * factor;
+        cascades[from + "_to_" + to] = delta;
+        effective[to] = Math.max(0, effective[to] + delta);
+      }
+      const peak = Math.max(...sectors.map(name => effective[name]));
+      const composite = sum(sectors.map((name, index) => effective[name] * normalized[index]));
+      let spikeSector = null;
+      for (const name of sectors) {
+        const prior = previous[name];
+        const current = effective[name];
+        if (current - prior > 0.75 || (prior > 0.05 && current / prior > 1.80)) {
+          spikeSector = name;
+          break;
+        }
+      }
+      const spike = spikeSector !== null;
+      if (peak > 1.35 || composite > 1.35 || spike) {
+        held = true;
+        calm = 0;
+        reasons = [];
+        if (peak > 1.35) reasons.push("Peak exceeded the trip limit.");
+        if (composite > 1.35) reasons.push("Composite exceeded the trip limit.");
+        if (spike) reasons.push("A rapid increase was detected in " + spikeSector + ".");
+      } else if (held) {
+        if (peak <= 1.15 && composite <= 1.15) {
+          calm += 1;
+          if (calm >= 3) {
+            held = false;
+            calm = 0;
+          }
+        } else {
+          calm = 0;
+        }
+      }
+      if (!held) reasons = [];
+      const blockers = [];
+      if (peak > 1.15) blockers.push("Peak is above the reset limit.");
+      if (composite > 1.15) blockers.push("Composite is above the reset limit.");
+      if (spike) blockers.push("A rapid increase was detected in " + spikeSector + ".");
+      timeline.push({
+        tick: timeline.length + 1, source, input: {...frame}, state: held ? "HOLD" : "IDLE",
+        peak, composite, spike, cascades, reasons: [...reasons], blockers,
+        remaining: held ? 3 - calm : 0
+      });
+      previous = effective;
+    }
+    tick(input, "supplied");
+    if (recover) {
+      for (let index = 0; index < 4; index += 1) {
+        tick(neutral, "neutral_recovery");
+        if (!held) break;
+      }
+    }
+    return timeline;
+  }
+
+  globalThis.solPhoneSimulator = {sectors, simulate};
+  if (typeof document === "undefined") return;
+
+  const fields = document.getElementById("fields");
+  const inputs = {};
+  const pretty = name => name.replace(/_/g, " ").replace(/\b\w/g, char => char.toUpperCase());
+  for (const name of sectors) {
+    const label = document.createElement("label");
+    label.textContent = pretty(name);
+    const input = document.createElement("input");
+    input.type = "number";
+    input.min = "0";
+    input.max = "100000";
+    input.step = "any";
+    input.value = "1";
+    input.inputMode = "decimal";
+    label.appendChild(input);
+    fields.appendChild(label);
+    inputs[name] = input;
+  }
+  const error = document.getElementById("error");
+  const results = document.getElementById("results");
+  const addText = (parent, tag, text, className) => {
+    const element = document.createElement(tag);
+    element.textContent = text;
+    if (className) element.className = className;
+    parent.appendChild(element);
+    return element;
+  };
+  const format = value => Number(value.toPrecision(8)).toString();
+
+  document.getElementById("run").addEventListener("click", () => {
+    error.textContent = "";
+    const frame = {};
+    for (const name of sectors) {
+      const input = inputs[name];
+      const value = input.valueAsNumber;
+      if (input.value === "" || !Number.isFinite(value) || value < 0 || value > 100000) {
+        results.replaceChildren();
+        error.textContent = pretty(name) + " needs a finite value from 0 to 100000.";
+        input.focus();
+        return;
+      }
+      frame[name] = value;
+    }
+    const timeline = simulate(frame, document.getElementById("recover").checked);
+    results.replaceChildren();
+    const final = timeline[timeline.length - 1];
+    const holdCount = timeline.filter(item => item.state === "HOLD").length;
+    addText(results, "p", "Final simulated state: " + final.state +
+      " | HOLD ticks: " + holdCount + " of " + timeline.length + ".");
+    for (const item of timeline) {
+      const card = addText(results, "article", "", "tick");
+      const team = item.state === "HOLD" ? "Red Team" : "Green Team";
+      addText(card, "h3", "Tick " + item.tick + ": " + item.state + " / " + team + " label",
+        item.state === "HOLD" ? "state-hold" : "state-idle");
+      addText(card, "p", item.source === "supplied" ? "Source: supplied inputs" : "Source: neutral recovery");
+      const changes = sectors.filter(name => item.input[name] !== 1)
+        .map(name => pretty(name) + ": " + item.input[name]);
+      addText(card, "p", "Simulated inputs: " + (changes.join("; ") || "all sectors neutral (1)"));
+      addText(card, "p", "Modeled peak: " + format(item.peak) + "; composite: " +
+        format(item.composite) + "; rapid increase: " + (item.spike ? "yes" : "no") + ".");
+      const cascades = Object.entries(item.cascades).filter(entry => entry[1] > 0)
+        .map(([name, value]) => name.replace("_to_", " to ").replace(/_/g, " ") + ": +" + format(value));
+      addText(card, "p", "Modeled cascades: " + (cascades.join("; ") || "none"));
+      if (item.state === "HOLD") {
+        addText(card, "p", "Last HOLD triggers: " + (item.reasons.join("; ") || "none"));
+        addText(card, "p", "Current release blockers: " + (item.blockers.join("; ") || "none"));
+        addText(card, "p", "Calm ticks remaining: " + item.remaining);
+      }
+    }
+  });
+  document.getElementById("neutral").addEventListener("click", () => {
+    for (const name of sectors) inputs[name].value = "1";
+    error.textContent = "";
+    results.replaceChildren();
+    addText(results, "p", "Inputs reset. Run a new simulation to see its timeline.");
+  });
+})();
+</script>
+</body>
+</html>

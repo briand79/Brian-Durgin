@@ -53,6 +53,22 @@ gate. It does not control utilities or SCADA and never requests all-stop.
 
 ### Application lattice scenarios
 
+For an interactive phone-friendly version, download
+[phone_simulator.html](phone_simulator.html) and open the saved file in a
+browser with JavaScript enabled. On GitHub, use the file's download option
+rather than its source preview. Transfer that single file to your phone if
+needed; some file viewers show HTML source instead of running it. It works
+offline without a server or external resources.
+
+Enter values for the 15 sectors and select **Run simulation**. Each run starts
+independently with one supplied frame; optional neutral recovery is enabled by
+default and adds up to four ticks. The page shows the simulated state, model
+metrics, cascades, and HOLD explanations. Results are not saved and disappear
+when the page is refreshed or closed, inputs are reset, or a new run starts.
+This browser implementation is checked against the Python model but does not
+include the separate team monitor, Q9 grid, record seals, or operator gate. Inputs are hypothetical,
+not telemetry; the page cannot control equipment or establish safety.
+
 Explore five independent, hypothetical scenarios built on the existing lattice:
 energy and water, emergency planning, IT networks, research and training, and
 agriculture and environment. From the repository root, run:
@@ -316,7 +332,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 15 tracked files and 7 tracked subfolders.
+This folder contains 16 tracked files and 7 tracked subfolders.
 
 ## Index
 
@@ -336,6 +352,7 @@ This folder contains 15 tracked files and 7 tracked subfolders.
 - [green_team_simulation.py](green_team_simulation.py)
 - [MUSE_VIDEO_SCRIPTS_BY_FOLDER.md](MUSE_VIDEO_SCRIPTS_BY_FOLDER.md)
 - [phone_read_only_status.py](phone_read_only_status.py)
+- [phone_simulator.html](phone_simulator.html)
 - [README.md](README.md)
 - [red_team_monitor_tb.v](red_team_monitor_tb.v)
 - [REPOSITORY_OVERVIEW.md](REPOSITORY_OVERVIEW.md)
