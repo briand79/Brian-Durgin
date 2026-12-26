@@ -63,8 +63,13 @@ offline without a server or external resources.
 Enter values for the 15 sectors and select **Run simulation**. Each run starts
 independently with one supplied frame; optional neutral recovery is enabled by
 default and adds up to four ticks. The page shows the simulated state, model
-metrics, cascades, and HOLD explanations. Results are not saved and disappear
-when the page is refreshed or closed, inputs are reset, or a new run starts.
+metrics, cascades, and HOLD explanations. To keep a run, select **Save results
+(.txt)** and check your browser's downloads or your phone's file app. You can
+share the saved text file using your phone's usual sharing options. Browser
+download support varies; the page does not send anything itself. Results are
+not saved automatically and disappear when the page is refreshed or closed,
+inputs are reset, or a new run starts. Changing an input or vote requires a new
+run before saving, so the file matches the displayed results.
 This browser implementation is checked against the Python model but does not
 include the separate team monitor, Q9 grid, record seals, or operator gate. Inputs are hypothetical,
 not telemetry; the page cannot control equipment or establish safety.
