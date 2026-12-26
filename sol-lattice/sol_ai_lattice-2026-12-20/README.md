@@ -95,19 +95,16 @@ ticks, so it may end in HOLD. Omit `--scenario` to run the sequence
 independently for all five scenarios. Output remains hypothetical and offline.
 Use `--output` instead of `--html-output` for a JSON file.
 
-For hypothetical simultaneous changes to several sectors, create a local
-UTF-8 JSON file such as `frames.json`:
+To try hypothetical simultaneous changes to several sectors, run the included
+example from the repository root:
 
-```json
-[
-  {"electric": 2, "gas": 2},
-  {},
-  {},
-  {}
-]
+```powershell
+python .\sol-lattice\sol_ai_lattice-2026-12-20\application_lattice_simulation.py --frames-json .\sol-lattice\sol_ai_lattice-2026-12-20\reports\example-multi-sector-frames.json --html-output .\frames-preview.html
 ```
 
-Run `python .\sol-lattice\sol_ai_lattice-2026-12-20\application_lattice_simulation.py --frames-json .\frames.json --html-output .\frames-preview.html`.
+This example applies electric and gas inputs of 2, then three neutral ticks.
+It produces three simulated HOLD ticks followed by IDLE. To try other inputs,
+copy the example to a new UTF-8 JSON file and pass that path to `--frames-json`.
 Each object is one tick; omitted sectors are assumed neutral (1.0), and no
 extra recovery ticks are added. Sector names must match the model; duplicate
 keys, unknown sectors, non-finite numbers, booleans, and values outside 0 to

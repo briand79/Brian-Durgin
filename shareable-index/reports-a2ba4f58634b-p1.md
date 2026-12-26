@@ -30,5 +30,6 @@ Links open files in the branch you are viewing.
 - [2026-12-19/negative-test-fixes/RETEST_LOG_2026-12-19.md](../sol-lattice/sol_ai_lattice-2026-12-20/reports/2026-12-19/negative-test-fixes/RETEST_LOG_2026-12-19.md)
 - [2026-12-19/negative-test-fixes/retest_python_results.json](../sol-lattice/sol_ai_lattice-2026-12-20/reports/2026-12-19/negative-test-fixes/retest_python_results.json)
 - [2026-12-19/README.md](../sol-lattice/sol_ai_lattice-2026-12-20/reports/2026-12-19/README.md)
+- [example-multi-sector-frames.json](../sol-lattice/sol_ai_lattice-2026-12-20/reports/example-multi-sector-frames.json)
 - [README.md](../sol-lattice/sol_ai_lattice-2026-12-20/reports/README.md)
 - [simulation-report.json](../sol-lattice/sol_ai_lattice-2026-12-20/reports/simulation-report.json)
