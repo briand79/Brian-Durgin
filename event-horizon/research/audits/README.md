@@ -8,6 +8,7 @@ This directory index lists tracked files and subfolders. Consult the linked file
 - [gate07-phase3-blackness-2026-12-20/](gate07-phase3-blackness-2026-12-20/)
 - [gate07-phase4-r0-fixes-2026-12-20/](gate07-phase4-r0-fixes-2026-12-20/)
 - [gate07-phase5-nbtin-cfrp-2026-12-20/](gate07-phase5-nbtin-cfrp-2026-12-20/)
+- [gate07-phase6-lab-plan-2026-12-20/](gate07-phase6-lab-plan-2026-12-20/)
 - [gate07-research-2026-12-20/](gate07-research-2026-12-20/)
 - [gate08-prefab-2026-12-20/](gate08-prefab-2026-12-20/)
 
@@ -19,7 +20,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 1 tracked files and 6 tracked subfolders.
+This folder contains 1 tracked files and 7 tracked subfolders.
 
 ## Index
 
@@ -28,6 +29,7 @@ This folder contains 1 tracked files and 6 tracked subfolders.
 - [gate07-phase3-blackness-2026-12-20/](gate07-phase3-blackness-2026-12-20/README.md)
 - [gate07-phase4-r0-fixes-2026-12-20/](gate07-phase4-r0-fixes-2026-12-20/README.md)
 - [gate07-phase5-nbtin-cfrp-2026-12-20/](gate07-phase5-nbtin-cfrp-2026-12-20/README.md)
+- [gate07-phase6-lab-plan-2026-12-20/](gate07-phase6-lab-plan-2026-12-20/README.md)
 - [gate07-research-2026-12-20/](gate07-research-2026-12-20/README.md)
 - [gate08-prefab-2026-12-20/](gate08-prefab-2026-12-20/README.md)
 

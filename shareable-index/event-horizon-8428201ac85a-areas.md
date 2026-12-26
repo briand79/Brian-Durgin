@@ -12,7 +12,7 @@ Choose a section to see its file links.
 - [download-parts/](download-parts-7be3af891c50-p1.md) - 15 files
 - [research/](research-9c02652551bd-p1.md) - 3 files
 - [research/advanced-test-reconstruction/](advanced-test-reconstruction-ca61eaa0d9cb-p1.md) - 29 files
-- [research/audits/](audits-ce502e734788-p1.md) - 47 files
+- [research/audits/](audits-ce502e734788-p1.md) - 54 files
 - [research/cheat-sheets/](cheat-sheets-6e80b010f9e9-p1.md) - 9 files
 - [research/code/](code-e7867b3e6580-p1.md) - 4 files
 - [research/code/breeding_blanket_2026-12-19/](breeding_blanket_2026-12-19-282c43a0e039-p1.md) - 10 files
