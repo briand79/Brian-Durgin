@@ -82,6 +82,14 @@ to 100000 can be typed. Individual settings are remembered locally when the
 existing remember option is enabled and removed by **Forget saved scenario**.
 Individual and combined inputs remain separate.
 
+**Compare two sector scenarios** runs A and B independently with adjustable
+sector values and optional neutral recovery. Its table compares timelines,
+HOLD counts, initial modeled peaks, composites, and cascades. Identical cases
+are allowed; comparisons are not a real-world safety ranking. Copy/share
+reports and share comparison-input links without a download, or optionally
+save text. Opening a comparison link loads both cases; it does not run them.
+Comparison inputs are remembered locally under the same remember/forget choice.
+
 Enter values for the 15 sectors and select **Run simulation**. Each run starts
 independently with one supplied frame; optional neutral recovery is enabled by
 default and adds up to four ticks. The page shows the simulated state, model

@@ -434,6 +434,48 @@ process.stdout.write("scenario link checks passed");
         self.assertEqual(result.stdout, "scenario link checks passed")
 
     @unittest.skipUnless(shutil.which("node"), "JavaScript runtime not available")
+    def test_sector_comparison_matches_independent_python_runs(self):
+        page = (ROOT / "phone_simulator.html").read_text(encoding="utf-8")
+        script = page.split("<script>", 1)[1].split("</script>", 1)[0]
+        comparisons = [
+            {"format": "sol-lattice-comparison", "version": 1, "recover": recovery,
+             "cases": [{"sector": sector, "value": value}, {"sector": "water", "value": 1}]}
+            for sector in SECTORS for value in (0, 1, 2, 100000) for recovery in (False, True)
+        ]
+        runner = """
+const vm = require("node:vm"), fs = require("node:fs"), assert = require("node:assert/strict");
+const data = JSON.parse(fs.readFileSync(0, "utf8"));
+vm.runInThisContext(data.script);
+const api = globalThis.solPhoneSimulator;
+const valid = data.comparisons[0];
+for (const bad of [null, {}, {...valid, cases: []}, {...valid, recover: "yes"},
+  {...valid, cases: [{sector: "unknown", value: 2}, valid.cases[1]]},
+  {...valid, cases: [{sector: "electric", value: -1}, valid.cases[1]]},
+  {...valid, cases: [{sector: "electric", value: true}, valid.cases[1]]},
+  {...valid, cases: [{sector: "electric", value: Infinity}, valid.cases[1]]}])
+  assert.throws(() => api.compareSectors(bad));
+process.stdout.write(JSON.stringify(data.comparisons.map(api.compareSectors)));
+"""
+        result = subprocess.run(
+            [shutil.which("node"), "-e", runner],
+            input=json.dumps({"script": script, "comparisons": comparisons}),
+            capture_output=True, text=True, timeout=30)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        for comparison, actual in zip(comparisons, json.loads(result.stdout)):
+            for inputs, case in zip(comparison["cases"], actual):
+                with self.subTest(inputs=inputs, recover=comparison["recover"]):
+                    frame = {name: inputs["value"] if name == inputs["sector"] else 1 for name in SECTORS}
+                    expected = application_lattice_simulation.build_custom_frames_report(
+                        [frame], recover=comparison["recover"])["scenarios"][0]["timeline"]
+                    self.assertEqual([tick["state"] for tick in case["timeline"]],
+                                     [tick["simulation_state"] for tick in expected])
+                    self.assertEqual(case["timeline"][0]["input"], frame)
+                    for browser_tick, python_tick in zip(case["timeline"], expected):
+                        self.assertAlmostEqual(browser_tick["peak"], python_tick["modeled_peak"], delta=1e-10)
+                        self.assertAlmostEqual(browser_tick["composite"], python_tick["modeled_composite"], delta=1e-10)
+                        self.assertEqual(browser_tick["reasons"], python_tick["last_hold_triggers"])
+
+    @unittest.skipUnless(shutil.which("node"), "JavaScript runtime not available")
     def test_phone_simulator_saves_and_shares_current_results_only(self):
         page = (ROOT / "phone_simulator.html").read_text(encoding="utf-8")
         script = page.split("<script>", 1)[1].split("</script>", 1)[0]
@@ -486,7 +528,15 @@ for (const name of ["fields", "error", "results", "stages", "votes", "recover",
                     "individual-sectors", "individual-input-status", "individual-results",
                     "individual-status", "individual-preview", "individual-report",
                     "individual-link-preview", "individual-link-text", "individual-copy",
-                    "individual-share", "individual-save", "individual-link"]) ids[name] = new Element("div");
+                    "individual-share", "individual-save", "individual-link",
+                    "pair-fields", "pair-recover", "pair-results", "pair-status",
+                    "pair-storage-status", "pair-preview", "pair-report", "pair-copy",
+                    "pair-share", "pair-save", "pair-link", "pair-link-preview",
+                    "pair-link-text", "pair-run"]) ids[name] = new Element("div");
+ids["pair-recover"].checked = true;
+ids["pair-copy"].disabled = true;
+ids["pair-share"].disabled = true;
+ids["pair-save"].disabled = true;
 ids.votes.value = "0";
 ids.recover.checked = true;
 ids["remember-scenario"].checked = true;
@@ -586,6 +636,67 @@ vm.runInThisContext(script);
   assert.match(ids["individual-status"].textContent, /finite value/);
   assert.equal(JSON.parse(localStorage.getItem("sol-lattice-individual-inputs-v1")).electric, 42);
   navigator.clipboard = undefined;
+  const pairA = ids["pair-fields"].children[0];
+  const pairB = ids["pair-fields"].children[1];
+  const pairValueA = pairA.children[2].children[0];
+  const pairSliderA = pairA.children[3].children[0];
+  const pairValueB = pairB.children[2].children[0];
+  const beforeCombined = electric.value;
+  ids["pair-run"].click();
+  assert.match(ids["pair-report"].value, /Side-by-side sector comparison/);
+  assert.ok(ids["pair-report"].value.includes("Initial state | HOLD | IDLE"));
+  assert.equal(electric.value, beforeCombined);
+  let pairCopied, pairShared;
+  navigator.clipboard = {writeText: async value => { pairCopied = value; }};
+  await ids["pair-copy"].click();
+  assert.equal(pairCopied, ids["pair-report"].value);
+  navigator.share = async value => { pairShared = value; };
+  await ids["pair-share"].click();
+  assert.equal(pairShared.text, pairCopied);
+  await ids["pair-link"].click();
+  const pairData = JSON.parse(decodeURIComponent(pairShared.url.split("#comparison=")[1]));
+  assert.equal(pairData.cases[0].value, 2);
+  assert.equal(pairData.cases[1].value, 1);
+  pairSliderA.value = "1";
+  pairSliderA.dispatch("input");
+  assert.equal(pairValueA.value, "1");
+  assert.equal(ids["pair-copy"].disabled, true);
+  assert.equal(ids["pair-report"].value, "");
+  ids["pair-run"].click();
+  assert.ok(ids["pair-report"].value.includes("Initial state | IDLE | IDLE"));
+  pairValueA.value = "42";
+  pairValueA.dispatch("input");
+  assert.equal(pairSliderA.value, "10");
+  assert.equal(pairValueA.value, "42");
+  const storedPair = localStorage.getItem("sol-lattice-comparison-v1");
+  pairValueB.value = "-1";
+  pairValueB.dispatch("input");
+  assert.equal(localStorage.getItem("sol-lattice-comparison-v1"), storedPair);
+  ids["pair-run"].click();
+  assert.match(ids["pair-status"].textContent, /Invalid or unsupported comparison/);
+  assert.equal(ids["pair-copy"].disabled, true);
+  pairValueB.value = "1";
+  pairValueB.dispatch("input");
+  ids["pair-recover"].checked = false;
+  ids["pair-recover"].dispatch("change");
+  ids["pair-run"].click();
+  assert.ok(ids["pair-report"].value.includes("Neutral recovery: disabled"));
+  assert.ok(!ids["pair-report"].value.includes("Tick 2"));
+  navigator.share = undefined;
+  navigator.clipboard = undefined;
+  await ids["pair-copy"].click();
+  assert.equal(ids["pair-preview"].open, true);
+  assert.match(ids["pair-status"].textContent, /Clipboard unavailable/);
+  let finishPairShare;
+  navigator.share = () => new Promise(resolve => { finishPairShare = resolve; });
+  const pendingPairShare = ids["pair-share"].click();
+  pairSliderA.value = "2";
+  pairSliderA.dispatch("input");
+  const pairStatus = ids["pair-status"].textContent;
+  finishPairShare();
+  await pendingPairShare;
+  assert.equal(ids["pair-status"].textContent, pairStatus);
+  navigator.share = undefined;
   assert.equal(electric.value, "1");
   assert.equal(ids.votes.value, "0");
   assert.match(ids["scenario-status"].textContent, /Shared-link scenario loaded/);
@@ -872,6 +983,7 @@ vm.runInThisContext(script);
   ids["forget-scenario"].click();
   assert.equal(localStorage.getItem("sol-lattice-offline-scenario-v1"), null);
   assert.equal(localStorage.getItem("sol-lattice-individual-inputs-v1"), null);
+  assert.equal(localStorage.getItem("sol-lattice-comparison-v1"), null);
   assert.equal(ids["remember-scenario"].checked, false);
   assert.equal(electric.value, "4");
   ids["forget-scenario"].click();
