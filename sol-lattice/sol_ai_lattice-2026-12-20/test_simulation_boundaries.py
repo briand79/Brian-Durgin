@@ -477,7 +477,7 @@ class Element {
 }
 const ids = {};
 for (const name of ["fields", "error", "results", "stages", "votes", "recover",
-                    "save", "share", "save-status", "report-preview", "report-text",
+                    "copy-results", "save", "share", "save-status", "report-preview", "report-text",
                     "run", "neutral", "save-scenario", "load-scenario", "example", "load-example",
                     "compare-examples", "save-example-comparison", "comparison-status",
                     "example-comparison", "scenario-status", "remember-scenario",
@@ -486,6 +486,7 @@ for (const name of ["fields", "error", "results", "stages", "votes", "recover",
 ids.votes.value = "0";
 ids.recover.checked = true;
 ids["remember-scenario"].checked = true;
+ids["copy-results"].disabled = true;
 ids.save.disabled = true;
 ids.share.disabled = true;
 ids["save-example-comparison"].disabled = true;
@@ -531,6 +532,7 @@ vm.runInThisContext(script);
   assert.match(ids["scenario-status"].textContent, /Shared-link scenario loaded/);
   assert.deepEqual(JSON.parse(localStorage.getItem("sol-lattice-offline-scenario-v1")), linkedScenario);
   assert.equal(ids.save.disabled, true);
+  assert.equal(ids["copy-results"].disabled, true);
   assert.equal(ids.share.disabled, true);
   assert.equal(ids["report-preview"].hidden, true);
   ids.save.click();
@@ -544,7 +546,21 @@ vm.runInThisContext(script);
   assert.equal(remembered.votes, 7);
   assert.equal(remembered.recover, true);
   ids.run.click();
+  assert.equal(ids["copy-results"].disabled, false);
   assert.equal(ids.save.disabled, false);
+  await ids["copy-results"].click();
+  assert.equal(ids["report-preview"].open, true);
+  assert.equal(ids["report-text"].selected, true);
+  assert.match(ids["save-status"].textContent, /Clipboard access is unavailable/);
+  let copiedReport;
+  navigator.clipboard = {writeText: async text => { copiedReport = text; }};
+  await ids["copy-results"].click();
+  assert.equal(copiedReport, ids["report-text"].value);
+  assert.match(ids["save-status"].textContent, /copied to your clipboard/);
+  navigator.clipboard = {writeText: async () => { throw new Error("clipboard blocked"); }};
+  await ids["copy-results"].click();
+  assert.match(ids["save-status"].textContent, /Could not copy the report:.*clipboard blocked/);
+  navigator.clipboard = undefined;
   ids.save.click();
   assert.deepEqual(downloaded, {name: "sol-lattice-simulation.txt", href: "blob:test"});
   assert.equal(captured.type, "text/plain;charset=utf-8");
@@ -573,6 +589,7 @@ vm.runInThisContext(script);
   electric.value = "2";
   electric.dispatch("input");
   assert.equal(ids.save.disabled, true);
+  assert.equal(ids["copy-results"].disabled, true);
   assert.equal(ids.share.disabled, true);
   assert.equal(ids["report-preview"].hidden, true);
   assert.equal(ids["report-text"].value, "");

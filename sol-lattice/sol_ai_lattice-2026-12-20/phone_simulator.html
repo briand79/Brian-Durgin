@@ -104,13 +104,14 @@
   <section class="panel" aria-labelledby="result-heading" aria-live="polite">
     <h2 id="result-heading">2. Simulated result</h2>
     <div class="actions">
+      <button id="copy-results" class="secondary" type="button" disabled>Copy results</button>
       <button id="save" class="secondary" type="button" disabled>Save results (.txt)</button>
       <button id="share" class="secondary" type="button" disabled>Share results</button>
     </div>
-    <p id="save-status" class="muted" role="status">Run a simulation to enable saving or sharing.</p>
+    <p id="save-status" class="muted" role="status">Run a simulation to enable copying, saving, or sharing.</p>
     <details id="report-preview" hidden>
-      <summary>View report to copy manually</summary>
-      <label for="report-text">Select and copy this report using your device's usual controls.</label>
+      <summary>View report for manual copy</summary>
+      <label for="report-text">Select and copy this report if clipboard copying is unavailable.</label>
       <textarea id="report-text" rows="12" readonly></textarea>
     </details>
     <div id="results"><p>Enter inputs and run the simulation to see its timeline.</p></div>
@@ -326,6 +327,7 @@
   const stages = document.getElementById("stages");
   const votesInput = document.getElementById("votes");
   const recoverInput = document.getElementById("recover");
+  const copyButton = document.getElementById("copy-results");
   const saveButton = document.getElementById("save");
   const shareButton = document.getElementById("share");
   const saveStatus = document.getElementById("save-status");
@@ -342,6 +344,7 @@
   let report = null;
   let reportInputs = null;
   let reportVersion = 0;
+  let copyPending = false;
   let sharePending = false;
   let loadVersion = 0;
   const inputSnapshot = () => JSON.stringify({
@@ -353,6 +356,7 @@
     reportVersion += 1;
     report = null;
     reportInputs = null;
+    copyButton.disabled = true;
     saveButton.disabled = true;
     shareButton.disabled = true;
     reportPreview.hidden = true;
@@ -360,7 +364,7 @@
     reportText.value = "";
     saveStatus.textContent = message;
   };
-  const invalidateReport = () => clearReport("Inputs changed. Run the simulation again to save or share results.");
+  const invalidateReport = () => clearReport("Inputs changed. Run the simulation again to copy, save, or share results.");
   const addText = (parent, tag, text, className) => {
     const element = document.createElement(tag);
     element.textContent = text;
@@ -579,7 +583,7 @@
   };
 
   document.getElementById("run").addEventListener("click", () => {
-    clearReport("Run a valid simulation to enable saving or sharing.");
+    clearReport("Run a valid simulation to enable copying, saving, or sharing.");
     const scenario = readScenario();
     if (!scenario) {
       results.replaceChildren();
@@ -653,9 +657,42 @@
     reportInputs = inputSnapshot();
     reportText.value = report;
     reportPreview.hidden = false;
+    copyButton.disabled = copyPending;
     saveButton.disabled = false;
     shareButton.disabled = sharePending;
-    saveStatus.textContent = "Results are ready to save or share.";
+    saveStatus.textContent = "Results are ready to copy, save, or share.";
+  });
+  copyButton.addEventListener("click", async () => {
+    if (report === null || reportInputs !== inputSnapshot()) {
+      invalidateReport();
+      return;
+    }
+    if (!navigator.clipboard || typeof navigator.clipboard.writeText !== "function") {
+      reportPreview.open = true;
+      reportText.focus();
+      reportText.select();
+      saveStatus.textContent = "Clipboard access is unavailable. Copy the selected report below, or use Share results.";
+      return;
+    }
+    const version = reportVersion;
+    copyPending = true;
+    copyButton.disabled = true;
+    try {
+      await navigator.clipboard.writeText(report);
+      if (version === reportVersion) {
+        saveStatus.textContent = "Simulation report copied to your clipboard. No file was saved.";
+      }
+    } catch (error) {
+      if (version === reportVersion) {
+        reportPreview.open = true;
+        reportText.focus();
+        reportText.select();
+        saveStatus.textContent = "Could not copy the report: " + String(error) + ". Copy the selected report below instead.";
+      }
+    } finally {
+      copyPending = false;
+      copyButton.disabled = report === null;
+    }
   });
   saveButton.addEventListener("click", () => {
     if (report === null || reportInputs !== inputSnapshot()) {
@@ -756,7 +793,7 @@
     }
     if (typeof navigator.share !== "function") {
       reportPreview.open = true;
-      saveStatus.textContent = "Sharing is unavailable in this browser. Select and copy the report below, or save the text file.";
+      saveStatus.textContent = "Sharing is unavailable in this browser. Use Copy results or select and copy the report below.";
       return;
     }
     const version = reportVersion;
@@ -771,8 +808,8 @@
       if (version === reportVersion) {
         reportPreview.open = true;
         saveStatus.textContent = error && error.name === "AbortError" ?
-          "Sharing was cancelled or unavailable. You can copy the report below or save the text file." :
-          "Could not open sharing: " + String(error) + ". You can copy the report below or save the text file.";
+          "Sharing was cancelled or unavailable. Use Copy results or copy the report below." :
+          "Could not open sharing: " + String(error) + ". Use Copy results or copy the report below.";
       }
     } finally {
       sharePending = false;
