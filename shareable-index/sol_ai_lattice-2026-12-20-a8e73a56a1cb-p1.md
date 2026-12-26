@@ -7,6 +7,7 @@ Names are relative to `sol-lattice/sol_ai_lattice-2026-12-20`.
 Links open files in the branch you are viewing.
 
 - [.gitignore](../sol-lattice/sol_ai_lattice-2026-12-20/.gitignore)
+- [application_lattice_simulation.py](../sol-lattice/sol_ai_lattice-2026-12-20/application_lattice_simulation.py)
 - [green_team_simulation.py](../sol-lattice/sol_ai_lattice-2026-12-20/green_team_simulation.py)
 - [MUSE_VIDEO_SCRIPTS_BY_FOLDER.md](../sol-lattice/sol_ai_lattice-2026-12-20/MUSE_VIDEO_SCRIPTS_BY_FOLDER.md)
 - [phone_read_only_status.py](../sol-lattice/sol_ai_lattice-2026-12-20/phone_read_only_status.py)

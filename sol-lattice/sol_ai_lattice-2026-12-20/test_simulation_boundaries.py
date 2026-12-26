@@ -2,6 +2,7 @@ import json
 import shutil
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -12,6 +13,7 @@ sys.path.insert(0, str(ROOT / "q9" / "code" / "q9_phase_fault_correction_2026-12
 sys.path.insert(0, str(ROOT / "plane-omega-prime" / "code" / "omega_q9_phase_advisory_2026-12-19"))
 
 from sol_ai_lattice import SECTORS, SolAILattice
+import application_lattice_simulation
 import green_team_simulation
 from quantum_nine_prime import advisory
 from q9_phase_fault import apply_phase_fault, correct_phase_state, dual_syndrome_table, logical_phase_state
@@ -75,6 +77,50 @@ class SimulationBoundaryTests(unittest.TestCase):
         self.assertTrue(result.allowed)
         self.assertFalse(self.system.executed[0]["q9_authority"])
         self.assertEqual(self.record["all_stop_request"], 0)
+
+    def test_application_scenarios_are_independent_and_simulation_only(self):
+        names = tuple(application_lattice_simulation.SCENARIOS)
+        report = application_lattice_simulation.build_report(names)
+        self.assertTrue(report["simulation_only"])
+        self.assertFalse(report["live_status_available"])
+        self.assertFalse(report["control_available"])
+        self.assertEqual(len(report["scenarios"]), 5)
+        for scenario in report["scenarios"]:
+            with self.subTest(scenario=scenario["scenario"]):
+                timeline = scenario["timeline"]
+                self.assertEqual([frame["tick"] for frame in timeline], [1, 2, 3, 4])
+                self.assertEqual([frame["simulation_state"] for frame in timeline],
+                                 ["HOLD", "HOLD", "HOLD", "IDLE"])
+                self.assertEqual([frame["remaining_calm_ticks"] for frame in timeline],
+                                 [3, 2, 1, 0])
+                self.assertTrue(all(not frame["data_quality_fault"] for frame in timeline))
+                self.assertEqual(timeline[0]["input"][scenario["stress_sector"]], 2.0)
+                self.assertEqual(timeline[-1]["input"], {name: 1.0 for name in SECTORS})
+        energy, research = report["scenarios"][0], report["scenarios"][3]
+        self.assertGreater(energy["timeline"][0]["modeled_cascades"]["electric_to_water"], 0)
+        self.assertGreater(research["timeline"][0]["modeled_cascades"]["rocks_to_organics"], 0)
+
+    def test_application_scenario_cli_exports_without_overwriting(self):
+        program = str(ROOT / "application_lattice_simulation.py")
+        with tempfile.TemporaryDirectory() as directory:
+            destination = Path(directory) / "report.json"
+            command = [sys.executable, program, "--scenario", "it-networks",
+                       "--output", str(destination)]
+            result = subprocess.run(command, capture_output=True, text=True, timeout=30)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            report = json.loads(result.stdout)
+            self.assertEqual(report, json.loads(destination.read_text(encoding="utf-8")))
+            self.assertEqual([item["scenario"] for item in report["scenarios"]], ["it-networks"])
+            original = destination.read_bytes()
+            repeated = subprocess.run(command, capture_output=True, text=True, timeout=30)
+            self.assertNotEqual(repeated.returncode, 0)
+            self.assertEqual(repeated.stdout, "")
+            self.assertIn("Could not save simulation report", repeated.stderr)
+            self.assertEqual(destination.read_bytes(), original)
+            invalid = subprocess.run([sys.executable, program, "--scenario", "live"],
+                                     capture_output=True, text=True, timeout=30)
+            self.assertNotEqual(invalid.returncode, 0)
+            self.assertEqual(invalid.stdout, "")
 
     def test_green_team_simulation_does_not_claim_live_operation(self):
         result = green_team_simulation.run_simulation()
