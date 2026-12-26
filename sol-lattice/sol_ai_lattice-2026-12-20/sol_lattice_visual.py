@@ -7,7 +7,7 @@ import sys
 import tempfile
 import tkinter as tk
 from pathlib import Path
-from tkinter import filedialog, ttk
+from tkinter import filedialog, simpledialog, ttk
 
 from sol_ai_lattice import SECTORS, validate_ratio
 
@@ -138,6 +138,8 @@ class SimulationWindow:
         self.copy_button.pack(side="left")
         self.save_button = ttk.Button(actions, text="Save results (.txt)", command=self.save_results, state="disabled")
         self.save_button.pack(side="left", padx=6)
+        ttk.Button(actions, text="Copy scenario", command=self.copy_scenario).pack(side="left", padx=6)
+        ttk.Button(actions, text="Paste scenario", command=self.paste_scenario).pack(side="left")
         self.action_status = ttk.Label(frame, text="Run a simulation to copy or save results.")
         self.action_status.pack(anchor="w")
         self.report = None
@@ -239,6 +241,43 @@ class SimulationWindow:
             self.action_status.configure(text=f"Results saved to {path}")
         except OSError as error:
             self.action_status.configure(text=f"Could not save results: {error}")
+
+    def copy_scenario(self):
+        sector, value = self.sector.get(), self.value.get().strip()
+        try:
+            valid_inputs(sector, value)
+            scenario = json.dumps({"type": "sol-lattice-desktop-scenario", "version": 1,
+                                   "sector": sector, "value": value})
+            self.root.clipboard_clear()
+            self.root.clipboard_append(scenario)
+            self.action_status.configure(text="Scenario copied. Paste it into the desktop simulator; no file was saved.")
+        except (ValueError, tk.TclError) as error:
+            self.action_status.configure(text=f"Could not copy scenario: {error}")
+
+    def paste_scenario(self):
+        text = simpledialog.askstring("Paste scenario", "Paste a desktop simulator scenario:",
+                                      parent=self.root)
+        if text is None:
+            return
+        try:
+            if len(text) > 4096:
+                raise ValueError("Scenario is too long.")
+            data = json.loads(text)
+            if (not isinstance(data, dict)
+                    or set(data) != {"type", "version", "sector", "value"}
+                    or data["type"] != "sol-lattice-desktop-scenario"
+                    or type(data["version"]) is not int or data["version"] != 1
+                    or not isinstance(data["sector"], str) or not isinstance(data["value"], str)):
+                raise ValueError("Not a supported desktop scenario.")
+            valid_inputs(data["sector"], data["value"])
+        except (ValueError, TypeError) as error:
+            self.action_status.configure(text=f"Could not load scenario: {error}")
+            return
+        self.simulated_key.set(False)
+        self.simulated_approval.set(False)
+        self.sector_var.set(data["sector"])
+        self.value_var.set(data["value"])
+        self.action_status.configure(text="Scenario loaded. Simulated key and approval reset; stop unchanged. Run to see results.")
 
     def show_timeline(self, timeline):
         for child in self.timeline_frame.winfo_children():

@@ -205,6 +205,40 @@ class VisualSimulationTests(unittest.TestCase):
             root.destroy()
 
     @unittest.skipUnless(os.name == "nt", "Windows visual interface")
+    def test_scenario_copy_and_paste_without_files(self):
+        root = self.visual.tk.Tk()
+        root.withdraw()
+        try:
+            app = self.visual.SimulationWindow(root)
+            app.sector.set("water")
+            app.value_var.set("3")
+            with mock.patch.object(root, "clipboard_clear"), \
+                    mock.patch.object(root, "clipboard_append") as append:
+                app.copy_scenario()
+            scenario = append.call_args.args[0]
+            self.assertEqual(json.loads(scenario)["sector"], "water")
+            app.sector.set("electric")
+            app.value_var.set("1")
+            app.simulated_key.set(True)
+            app.simulated_approval.set(True)
+            app.simulated_stop.set(True)
+            with mock.patch.object(self.visual.simpledialog, "askstring", return_value=scenario):
+                app.paste_scenario()
+            self.assertEqual((app.sector.get(), app.value.get()), ("water", "3"))
+            self.assertFalse(app.simulated_key.get())
+            self.assertFalse(app.simulated_approval.get())
+            self.assertTrue(app.simulated_stop.get())
+            for bad in ("not json", scenario.replace('"3"', '"nan"'), "x" * 4097,
+                        scenario.replace('"version": 1', '"version": true')):
+                with self.subTest(bad=bad[:40]), \
+                        mock.patch.object(self.visual.simpledialog, "askstring", return_value=bad):
+                    app.paste_scenario()
+                    self.assertIn("Could not load scenario", app.action_status.cget("text"))
+                    self.assertEqual((app.sector.get(), app.value.get()), ("water", "3"))
+        finally:
+            root.destroy()
+
+    @unittest.skipUnless(os.name == "nt", "Windows visual interface")
     def test_window_runs_and_displays_errors(self):
         root = self.visual.tk.Tk()
         try:
