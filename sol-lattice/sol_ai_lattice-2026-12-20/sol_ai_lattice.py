@@ -354,7 +354,8 @@ class SolAILattice:
             "q9_full_codeword": int(is_q9_full_codeword(full_grid)),
             "all_stop_request": 0,
         }
-        self.previous = dict(effective)
+        if not data_fault:
+            self.previous = dict(effective)
         sealed = seal_record(record)
         self._latest_record_bytes = _record_bytes(sealed)
         self._last_blockers = tuple(blockers)

@@ -31,6 +31,9 @@ gate. It does not control utilities or SCADA and never requests all-stop.
 ## Core behavior
 
 - Bad and out-of-range sector values become neutral 1.0 and set the data-quality flag.
+- Faulty frames do not replace the rapid-increase baseline: the next valid frame is
+  compared with the last valid effective values, even if faulty ticks intervened.
+  This comparison has no elapsed-time information.
 - Electric stress cascades to water and hospitals; rocks cascade through organics, plants, and
   atmosphere; gas stress cascades toward housing.
 - Cascades can produce modeled effective values above the raw input limit; rapid-increase
