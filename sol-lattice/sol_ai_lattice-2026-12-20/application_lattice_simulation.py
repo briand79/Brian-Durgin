@@ -265,8 +265,9 @@ def build_report(names, value=2.0):
 
 
 def build_comparison(names, values):
-    """Run each value independently against each selected scenario."""
+    """Run a nonempty iterable of values independently against each scenario."""
     names = tuple(names)
+    values = tuple(values)
     if not values:
         raise ValueError("at least one comparison value is required")
     return {

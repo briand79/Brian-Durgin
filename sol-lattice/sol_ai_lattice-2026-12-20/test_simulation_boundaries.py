@@ -1172,6 +1172,14 @@ vm.runInThisContext(script);
         with self.assertRaises(ValueError):
             application_lattice_simulation.build_comparison(names, [])
 
+    def test_application_comparison_accepts_nonempty_iterators_and_rejects_empty_ones(self):
+        names = ("energy-water", "it-networks")
+        expected = application_lattice_simulation.build_comparison(names, [0, 2])
+        actual = application_lattice_simulation.build_comparison(iter(names), iter([0, 2]))
+        self.assertEqual(actual, expected)
+        with self.assertRaisesRegex(ValueError, "at least one comparison value"):
+            application_lattice_simulation.build_comparison(names, iter(()))
+
     def test_application_comparison_html_cli_and_failures(self):
         class Inspector(HTMLParser):
             def __init__(self):
