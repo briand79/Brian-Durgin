@@ -118,10 +118,12 @@ real systems. `--frames-json` cannot be combined with a selected scenario,
 To compare two or more local frame files side by side, use:
 
 ```powershell
-python .\sol-lattice\sol_ai_lattice-2026-12-20\application_lattice_simulation.py --compare-frames .\first.json .\second.json --html-output .\frames-comparison.html
+python .\sol-lattice\sol_ai_lattice-2026-12-20\application_lattice_simulation.py --compare-frames .\sol-lattice\sol_ai_lattice-2026-12-20\reports\example-multi-sector-frames.json .\sol-lattice\sol_ai_lattice-2026-12-20\reports\example-neutral-return-frames.json --html-output .\frames-comparison.html
 ```
 
-Create these files using the format above. Each file is validated before any
+The second included example starts with an electric input of 0; its return to
+neutral triggers a simulated HOLD. Copy either example to create your own
+files using the format above. Each file is validated before any
 simulation and runs independently for exactly its supplied ticks; sequences may
 have different lengths or finish in HOLD. The report identifies inputs by
 file name and order, not full paths. `--output` saves JSON instead of HTML;
