@@ -60,6 +60,13 @@ rather than its source preview. Transfer that single file to your phone if
 needed; some file viewers show HTML source instead of running it. It works
 offline without a server or external resources.
 
+For a quick start, choose an **example scenario** and select **Load example**.
+The neutral example uses all sectors at 1 and 7 imaginary votes. The HOLD and
+recovery example uses military 2 and 7 votes; the below-threshold example uses
+military 2 and 5 votes. All other sectors are 1, and neutral recovery is on.
+Loading replaces current inputs and settings; select **Run simulation** to see
+the results. These examples are invented, not actual readings or votes.
+
 Enter values for the 15 sectors and select **Run simulation**. Each run starts
 independently with one supplied frame; optional neutral recovery is enabled by
 default and adds up to four ticks. The page shows the simulated state, model
