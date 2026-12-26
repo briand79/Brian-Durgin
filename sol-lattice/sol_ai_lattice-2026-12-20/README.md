@@ -121,6 +121,13 @@ To compare two or more local frame files side by side, use:
 python .\sol-lattice\sol_ai_lattice-2026-12-20\application_lattice_simulation.py --compare-frames .\sol-lattice\sol_ai_lattice-2026-12-20\reports\example-multi-sector-frames.json .\sol-lattice\sol_ai_lattice-2026-12-20\reports\example-neutral-return-frames.json --html-output .\frames-comparison.html
 ```
 
+For a ready-made result, download
+[example-frames-comparison.html](reports/example-frames-comparison.html) and
+open the saved file in a browser that supports local HTML. No Python is needed
+on the phone. Some file viewers display HTML source instead; use a compatible
+browser or transfer the file to another device. This is a fixed example, not
+an interactive simulator or a live status page.
+
 The second included example starts with an electric input of 0; its return to
 neutral triggers a simulated HOLD. Copy either example to create your own
 files using the format above. Each file is validated before any
