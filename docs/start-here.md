@@ -5,18 +5,27 @@ The [shareable file index](../SHAREABLE_FILES.md) lets you browse all tracked
 files by area. For Python 3.12 and optional dependencies, see the
 [repository setup guide](SETUP.md).
 
+## Use the simulator in a browser
+
+Open the [Sol AI Lattice simulator](https://briand79.github.io/Brian-Durgin/)
+on a phone or laptop. No simulator or scenario file needs to be downloaded.
+Opening the hosted page requires an internet connection; the simulation runs
+in the browser and does not send its inputs or results to a server. Remembered
+inputs stay in that browser on that device, not across devices.
+
+This is the application lattice simulation and its four-stage demonstration,
+not every simulator in the repository. It does not include the separate team
+monitor, Q9 grids, record seals, or operator gate. For the other local
+simulations, see the [simulation test guide](simulation-tests.md) and subsystem
+links below. Their existing programs have different dependencies and do not
+become browser-accessible automatically.
+
 ## Try the Sol Lattice simulation on Windows
 
-Extract the complete ZIP, then double-click
-`tools/launchers/RUN_SOL_LATTICE.cmd` in the extracted folder. Python 3.12 or
-newer must already be installed. The window stays open so you can read the
-result or any error. It runs the default simulation only and does not save a
-report or control hardware.
-
-For an offline, phone-readable application simulation, see the
-[multi-sector example](run-examples.md#offline-multi-sector-simulation).
-It creates a static HTML file that can be transferred to a phone; it is not
-a live phone connection.
+In an existing local repository checkout or extracted ZIP, double-click
+`tools/launchers/RUN_SOL_LATTICE.cmd`. Python 3.12 or newer must already be
+installed. The window stays open so you can read the result or any error. It
+runs the default simulation only and does not save a report or control hardware.
 
 To choose a different simulated input, double-click
 `tools/launchers/TRY_SOL_LATTICE.cmd`. Type a sector from the displayed list
