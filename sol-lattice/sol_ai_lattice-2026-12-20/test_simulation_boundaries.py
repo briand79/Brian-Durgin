@@ -4,6 +4,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from html.parser import HTMLParser
 from pathlib import Path
 from unittest.mock import patch
 
@@ -153,6 +154,76 @@ class SimulationBoundaryTests(unittest.TestCase):
             )
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertEqual(json.loads(result.stdout)["scenarios"][0]["simulated_value"], 1.0)
+
+    def test_application_comparison_matches_independent_simulations(self):
+        names = ("energy-water", "it-networks")
+        report = application_lattice_simulation.build_comparison(names, [0.0, 1.0, 2.0])
+        self.assertTrue(report["simulation_only"])
+        self.assertFalse(report["live_status_available"])
+        self.assertFalse(report["control_available"])
+        self.assertEqual([run["simulated_value"] for run in report["runs"]], [0.0, 1.0, 2.0])
+        for run in report["runs"]:
+            self.assertEqual(
+                run["scenarios"],
+                application_lattice_simulation.build_report(names, run["simulated_value"])["scenarios"],
+            )
+        self.assertEqual(
+            [step["simulation_state"] for step in report["runs"][0]["scenarios"][0]["timeline"]],
+            ["IDLE", "HOLD", "HOLD", "HOLD", "IDLE"],
+        )
+        with self.assertRaises(ValueError):
+            application_lattice_simulation.build_comparison(names, [])
+
+    def test_application_comparison_html_cli_and_failures(self):
+        class Inspector(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.elements = []
+
+            def handle_starttag(self, tag, attrs):
+                self.elements.append((tag, dict(attrs)))
+
+        program = str(ROOT / "application_lattice_simulation.py")
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "comparison.html"
+            command = [sys.executable, program, "--scenario", "energy-water",
+                       "--compare", "0", "1", "2", "--html-output", str(path)]
+            result = subprocess.run(command, capture_output=True, text=True, timeout=30)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(len(json.loads(result.stdout)["runs"]), 3)
+            page = path.read_text(encoding="utf-8")
+            for text in ("Offline, hypothetical simulation only", "IDLE is not operator approval",
+                         "Input 0.0", "Input 1.0", "Input 2.0", "Tick 5: IDLE"):
+                self.assertIn(text, page)
+            inspector = Inspector()
+            inspector.feed(page)
+            self.assertTrue({tag for tag, _ in inspector.elements}.isdisjoint(
+                {"script", "form", "input", "button", "iframe", "img", "link"}))
+            for _, attrs in inspector.elements:
+                self.assertTrue(set(attrs).isdisjoint({"src", "href", "action", "formaction"}))
+            self.assertIn("default-src 'none'", page)
+            original = path.read_bytes()
+            repeated = subprocess.run(command, capture_output=True, text=True, timeout=30)
+            self.assertNotEqual(repeated.returncode, 0)
+            self.assertEqual(repeated.stdout, "")
+            self.assertEqual(path.read_bytes(), original)
+            bad_path = Path(directory) / "bad.html"
+            for options in (["--compare", "1", "nan", "--html-output", str(bad_path)],
+                            ["--html-output", str(bad_path)],
+                            ["--value", "1", "--compare", "2"]):
+                with self.subTest(options=options):
+                    bad = subprocess.run([sys.executable, program] + options,
+                                         capture_output=True, text=True, timeout=30)
+                    self.assertNotEqual(bad.returncode, 0)
+                    self.assertEqual(bad.stdout, "")
+                    self.assertFalse(bad_path.exists())
+
+    def test_application_comparison_escapes_dynamic_text(self):
+        report = application_lattice_simulation.build_comparison(("energy-water",), [1.0])
+        report["runs"][0]["scenarios"][0]["label"] = '<script>alert("x")</script>'
+        page = application_lattice_simulation.render_comparison(report)
+        self.assertIn("&lt;script&gt;", page)
+        self.assertNotIn("<script>", page)
 
     def test_green_team_simulation_does_not_claim_live_operation(self):
         result = green_team_simulation.run_simulation()
