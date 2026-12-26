@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Sol AI Lattice laptop scenario</title>
+<style>
+  body { font: 1rem system-ui, sans-serif; color: #17283b; background: #edf3f7; margin: 0; }
+  main { max-width: 46rem; margin: auto; padding: 1rem; }
+  section { background: white; border: 1px solid #c5d5df; border-radius: .8rem; padding: 1rem; }
+  p { line-height: 1.5; }
+  textarea { box-sizing: border-box; display: block; width: 100%; padding: .7rem; font: inherit; }
+  button { padding: .7rem 1rem; margin: .5rem .3rem .5rem 0; font: inherit; cursor: pointer; }
+  #status { font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Laptop simulation scenario</h1>
+  <section>
+    <p>This link contains hypothetical inputs, not results or live data. It does not run a simulation.
+    Share it only with people you trust: anyone with the link can read its inputs.</p>
+    <p>On your laptop, copy the text below, open the matching simulator or workbench, and choose
+    <strong>Paste scenario or link</strong>. No scenario file is needed.</p>
+    <label for="scenario">Scenario text</label>
+    <textarea id="scenario" rows="8" readonly></textarea>
+    <button id="copy" type="button" disabled>Copy scenario text</button>
+    <button id="share" type="button" disabled>Share link</button>
+    <p id="status" role="status">Reading scenario link...</p>
+    <p>Inputs remain in the link fragment and are not sent to this page's server.
+    The receiving laptop validates them when pasted. This page cannot control hardware.</p>
+  </section>
+</main>
+<script>
+"use strict";
+const text = document.getElementById("scenario");
+const status = document.getElementById("status");
+const copy = document.getElementById("copy");
+const share = document.getElementById("share");
+try {
+  const fragment = location.hash.slice(1);
+  if (!fragment.startsWith("scenario=") || fragment.length > 98304) throw new Error("Missing or oversized scenario.");
+  const raw = decodeURIComponent(fragment.slice("scenario=".length));
+  if (raw.length > 8192) throw new Error("Scenario is too long.");
+  const data = JSON.parse(raw);
+  if (!data || typeof data !== "object" || Array.isArray(data) || data.version !== 1 ||
+      !["sol-lattice-desktop-scenario", "sol-lattice-workbench-scenario"].includes(data.type)) {
+    throw new Error("Unsupported laptop scenario.");
+  }
+  text.value = raw;
+  copy.disabled = false;
+  share.disabled = false;
+  status.textContent = data.type === "sol-lattice-desktop-scenario"
+    ? "Open the Sol Lattice visual simulator on your laptop."
+    : "Open the simulation workbench on your laptop.";
+} catch (error) {
+  status.textContent = "Could not read scenario: " + error.message;
+}
+copy.addEventListener("click", async () => {
+  try {
+    if (!navigator.clipboard) throw new Error("Clipboard unavailable; select and copy the text instead.");
+    await navigator.clipboard.writeText(text.value);
+    status.textContent = "Scenario text copied.";
+  } catch (error) {
+    status.textContent = "Could not copy: " + error.message;
+  }
+});
+share.addEventListener("click", async () => {
+  try {
+    if (navigator.share) {
+      await navigator.share({title: "Laptop simulation scenario", url: location.href});
+      status.textContent = "Share request completed.";
+    } else if (navigator.clipboard) {
+      await navigator.clipboard.writeText(location.href);
+      status.textContent = "Link copied. Paste it into the app you want to use.";
+    } else {
+      throw new Error("Sharing is unavailable; copy the link from the browser address bar.");
+    }
+  } catch (error) {
+    status.textContent = error.name === "AbortError" ? "Sharing cancelled." : "Could not share: " + error.message;
+  }
+});
+</script>
+</body>
+</html>

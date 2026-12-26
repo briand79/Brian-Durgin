@@ -215,14 +215,16 @@ class VisualSimulationTests(unittest.TestCase):
             with mock.patch.object(root, "clipboard_clear"), \
                     mock.patch.object(root, "clipboard_append") as append:
                 app.copy_scenario()
-            scenario = append.call_args.args[0]
+                app.copy_scenario(as_link=True)
+            scenario = append.call_args_list[0].args[0]
+            link = append.call_args_list[1].args[0]
             self.assertEqual(json.loads(scenario)["sector"], "water")
             app.sector.set("electric")
             app.value_var.set("1")
             app.simulated_key.set(True)
             app.simulated_approval.set(True)
             app.simulated_stop.set(True)
-            with mock.patch.object(self.visual.simpledialog, "askstring", return_value=scenario):
+            with mock.patch.object(self.visual.simpledialog, "askstring", return_value=link):
                 app.paste_scenario()
             self.assertEqual((app.sector.get(), app.value.get()), ("water", "3"))
             self.assertFalse(app.simulated_key.get())
@@ -324,6 +326,53 @@ class SimulationWorkbenchTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.workbench.parse_scenario('{"type":"other","version":1,"simulator":"Q9 advisory","inputs":{}}')
 
+    def test_scenario_link_roundtrip_and_untrusted_url(self):
+        inputs = {"scenario": "hold"}
+        text = json.dumps({"type": "sol-lattice-workbench-scenario", "version": 1,
+                           "simulator": "Green team", "inputs": inputs})
+        link = self.workbench.scenario_sharing.create_link(text)
+        self.assertEqual(self.workbench.parse_scenario(link), ("Green team", inputs))
+        with self.assertRaises(ValueError):
+            self.workbench.parse_scenario(link.replace("briand79.github.io", "example.com"))
+
+    @unittest.skipUnless(shutil.which("node"), "Node.js is not installed")
+    def test_scenario_page_shows_and_shares_without_running(self):
+        text = json.dumps({"type": "sol-lattice-workbench-scenario", "version": 1,
+                           "simulator": "Green team", "inputs": {"scenario": "hold"}})
+        link = self.workbench.scenario_sharing.create_link(text)
+        script = r"""
+const vm = require("vm"), assert = require("assert"), fs = require("fs");
+const source = fs.readFileSync(0, "utf8").match(/<script>([\s\S]*?)<\/script>/)[1];
+function load(url) {
+  const elements = {};
+  for (const id of ["scenario", "status", "copy", "share"])
+    elements[id] = {value: "", textContent: "", disabled: true,
+                    addEventListener: function (_, f) { this.click = f; }};
+  let copied, shared;
+  const navigator = {clipboard: {writeText: async value => { copied = value; }},
+                     share: async value => { shared = value; }};
+  vm.runInNewContext(source, {document: {getElementById: id => elements[id]},
+    location: {hash: new URL(url).hash, href: url}, navigator, decodeURIComponent, JSON, Error});
+  return {elements, getCopied: () => copied, getShared: () => shared};
+}
+(async () => {
+  const page = load(process.argv[1]);
+  assert.equal(page.elements.copy.disabled, false);
+  assert.equal(JSON.parse(page.elements.scenario.value).simulator, "Green team");
+  await page.elements.copy.click();
+  assert.equal(page.getCopied(), page.elements.scenario.value);
+  await page.elements.share.click();
+  assert.equal(page.getShared().url, process.argv[1]);
+  const bad = load("https://example.com/#scenario=%7B%7D");
+  assert.equal(bad.elements.copy.disabled, true);
+  assert.match(bad.elements.status.textContent, /Could not read/);
+})().catch(error => { console.error(error); process.exitCode = 1; });
+"""
+        result = subprocess.run(
+            ["node", "-e", script, link], input=(SUBSYSTEM / "laptop_scenario.html").read_text(encoding="utf-8"),
+            capture_output=True, text=True, timeout=30)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
     @unittest.skipUnless(os.name == "nt", "Windows visual interface")
     def test_copy_save_scenario_and_remember(self):
         with tempfile.TemporaryDirectory() as directory, mock.patch.object(
@@ -342,13 +391,15 @@ class SimulationWorkbenchTests(unittest.TestCase):
                     self.assertEqual(append.call_args.args[0], app.report)
                     app.copy_scenario()
                     scenario = append.call_args.args[0]
+                    app.copy_scenario(as_link=True)
+                    link = append.call_args.args[0]
                 report_path = Path(directory) / "report.txt"
                 with mock.patch.object(self.workbench.filedialog, "asksaveasfilename", return_value=str(report_path)):
                     app.save_results()
                 self.assertEqual(report_path.read_text(encoding="utf-8"), app.report)
                 app.profile.set("Q9 advisory")
                 app.select_profile()
-                with mock.patch.object(self.workbench.simpledialog, "askstring", return_value=scenario):
+                with mock.patch.object(self.workbench.simpledialog, "askstring", return_value=link):
                     app.paste_scenario()
                 self.assertEqual(app.profile.get(), "Application lattice")
                 self.assertEqual(app.current_inputs()["value"], "3")

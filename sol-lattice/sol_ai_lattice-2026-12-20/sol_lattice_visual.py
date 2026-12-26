@@ -10,6 +10,7 @@ from pathlib import Path
 from tkinter import filedialog, simpledialog, ttk
 
 from sol_ai_lattice import SECTORS, validate_ratio
+import scenario_sharing
 
 ARTWORK = Path(__file__).resolve().parent / "images" / "sol-ai-lattice-progress.png"
 SETTINGS_PATH = Path(os.environ.get("LOCALAPPDATA") or Path.home() / ".local" / "share") / "sol-ai-lattice" / "visual-inputs.json"
@@ -138,8 +139,12 @@ class SimulationWindow:
         self.copy_button.pack(side="left")
         self.save_button = ttk.Button(actions, text="Save results (.txt)", command=self.save_results, state="disabled")
         self.save_button.pack(side="left", padx=6)
-        ttk.Button(actions, text="Copy scenario", command=self.copy_scenario).pack(side="left", padx=6)
-        ttk.Button(actions, text="Paste scenario", command=self.paste_scenario).pack(side="left")
+        scenario_actions = ttk.Frame(frame)
+        scenario_actions.pack(fill="x", pady=4)
+        ttk.Button(scenario_actions, text="Copy scenario", command=self.copy_scenario).pack(side="left")
+        ttk.Button(scenario_actions, text="Copy scenario link",
+                   command=lambda: self.copy_scenario(as_link=True)).pack(side="left", padx=6)
+        ttk.Button(scenario_actions, text="Paste scenario or link", command=self.paste_scenario).pack(side="left")
         self.action_status = ttk.Label(frame, text="Run a simulation to copy or save results.")
         self.action_status.pack(anchor="w")
         self.report = None
@@ -242,24 +247,28 @@ class SimulationWindow:
         except OSError as error:
             self.action_status.configure(text=f"Could not save results: {error}")
 
-    def copy_scenario(self):
+    def copy_scenario(self, as_link=False):
         sector, value = self.sector.get(), self.value.get().strip()
         try:
             valid_inputs(sector, value)
             scenario = json.dumps({"type": "sol-lattice-desktop-scenario", "version": 1,
                                    "sector": sector, "value": value})
+            if as_link:
+                scenario = scenario_sharing.create_link(scenario)
             self.root.clipboard_clear()
             self.root.clipboard_append(scenario)
-            self.action_status.configure(text="Scenario copied. Paste it into the desktop simulator; no file was saved.")
+            self.action_status.configure(text="Scenario link copied; share it only with people you trust." if as_link
+                                         else "Scenario copied. Paste it into the desktop simulator; no file was saved.")
         except (ValueError, tk.TclError) as error:
             self.action_status.configure(text=f"Could not copy scenario: {error}")
 
     def paste_scenario(self):
-        text = simpledialog.askstring("Paste scenario", "Paste a desktop simulator scenario:",
+        text = simpledialog.askstring("Paste scenario", "Paste a desktop simulator scenario or link:",
                                       parent=self.root)
         if text is None:
             return
         try:
+            text = scenario_sharing.scenario_text(text)
             if len(text) > 4096:
                 raise ValueError("Scenario is too long.")
             data = json.loads(text)

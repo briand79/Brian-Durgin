@@ -6,6 +6,7 @@ on:
     paths:
       - .github/workflows/deploy-phone-simulator.yml
       - sol-lattice/sol_ai_lattice-2026-12-20/phone_simulator.html
+      - sol-lattice/sol_ai_lattice-2026-12-20/laptop_scenario.html
   workflow_dispatch:
 
 permissions:
@@ -29,6 +30,7 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/phone-simulator-site"
           cp sol-lattice/sol_ai_lattice-2026-12-20/phone_simulator.html "$RUNNER_TEMP/phone-simulator-site/index.html"
+          cp sol-lattice/sol_ai_lattice-2026-12-20/laptop_scenario.html "$RUNNER_TEMP/phone-simulator-site/laptop-scenario.html"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ${{ runner.temp }}/phone-simulator-site
