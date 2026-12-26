@@ -48,6 +48,22 @@ NOTICE = (
 STATE_TEAM_LABELS = {"HOLD": "Red Team", "IDLE": "Green Team"}
 
 
+def _record_tick(lattice, frame):
+    record = lattice.tick(frame)
+    status = lattice.status_report()
+    return {
+        "tick": record["tick_number"],
+        "input": dict(frame),
+        "simulation_state": status["state"],
+        "team_display_label": STATE_TEAM_LABELS[status["state"]],
+        "data_quality_fault": status["last_frame_data_quality_fault"],
+        "last_hold_triggers": status["last_hold_triggers"],
+        "release_blockers": status["release"]["last_frame_blockers"],
+        "remaining_calm_ticks": status["release"]["remaining_calm_ticks"],
+        "modeled_cascades": record["cascades"],
+    }
+
+
 def simulate_scenario(name, value=2.0):
     """Run one independent model through an input and neutral recovery ticks."""
     if name not in SCENARIOS:
@@ -61,20 +77,8 @@ def simulate_scenario(name, value=2.0):
     initial = dict(neutral, **{scenario["sector"]: value})
     timeline = []
     for frame in (initial,) + (neutral,) * (lattice.required_calm_ticks + 1):
-        record = lattice.tick(frame)
-        status = lattice.status_report()
-        timeline.append({
-            "tick": record["tick_number"],
-            "input": dict(frame),
-            "simulation_state": status["state"],
-            "team_display_label": STATE_TEAM_LABELS[status["state"]],
-            "data_quality_fault": status["last_frame_data_quality_fault"],
-            "last_hold_triggers": status["last_hold_triggers"],
-            "release_blockers": status["release"]["last_frame_blockers"],
-            "remaining_calm_ticks": status["release"]["remaining_calm_ticks"],
-            "modeled_cascades": record["cascades"],
-        })
-        if len(timeline) > 1 and status["state"] == "IDLE":
+        timeline.append(_record_tick(lattice, frame))
+        if len(timeline) > 1 and timeline[-1]["simulation_state"] == "IDLE":
             break
     return {
         "scenario": name,
@@ -84,6 +88,54 @@ def simulate_scenario(name, value=2.0):
         "simulated_value": value,
         "simulation_only": True,
         "timeline": timeline,
+    }
+
+
+def simulate_sequence(name, values):
+    """Run exactly the supplied simulated ticks on an independent lattice."""
+    if name not in SCENARIOS:
+        raise ValueError("unknown application scenario")
+    values = tuple(values)
+    if not values:
+        raise ValueError("at least one sequence value is required")
+    clean_values = []
+    for value in values:
+        clean, fault = validate_ratio(value)
+        if fault:
+            raise ValueError("simulated value must be a finite number from 0 to 100000")
+        clean_values.append(clean)
+    scenario = SCENARIOS[name]
+    lattice = SolAILattice()
+    neutral = {sector: 1.0 for sector in SECTORS}
+    timeline = [
+        _record_tick(lattice, dict(neutral, **{scenario["sector"]: value}))
+        for value in clean_values
+    ]
+    return {
+        "scenario": name,
+        "label": scenario["label"],
+        "description": scenario["description"],
+        "stress_sector": scenario["sector"],
+        "simulated_values": clean_values,
+        "simulation_only": True,
+        "timeline": timeline,
+    }
+
+
+def build_sequence_report(names, values):
+    """Build an offline report for an exact sequence of simulated ticks."""
+    values = tuple(values)
+    if not values:
+        raise ValueError("at least one sequence value is required")
+    scenarios = [simulate_sequence(name, values) for name in names]
+    return {
+        "type": "application_lattice_sequence",
+        "simulation_only": True,
+        "live_status_available": False,
+        "control_available": False,
+        "notice": NOTICE,
+        "simulated_values": values,
+        "scenarios": scenarios,
     }
 
 
@@ -119,9 +171,24 @@ def build_comparison(names, values):
 
 def render_comparison(report):
     """Render a static, offline table from a generated comparison."""
-    runs = report["runs"]
-    headers = "".join("<th scope=\"col\">Input {}</th>".format(
-        html.escape(str(run["simulated_value"]))) for run in runs)
+    if report["type"] == "application_lattice_sequence":
+        title = "Application lattice simulation sequence"
+        runs = [{"header": "Sequence: " + ", ".join(str(value) for value in report["simulated_values"]),
+                 "scenarios": report["scenarios"]}]
+        explanation = (
+            "The supplied values are simulated in order, one per tick. No extra "
+            "recovery ticks are added; the final state may remain HOLD."
+        )
+    else:
+        title = "Application lattice simulation comparison"
+        runs = [{"header": "Input " + str(run["simulated_value"]),
+                 "scenarios": run["scenarios"]} for run in report["runs"]]
+        explanation = (
+            "Each column is an independent simulation. After the first input tick, "
+            "neutral ticks continue until IDLE or the recovery limit."
+        )
+    headers = "".join("<th scope=\"col\">{}</th>".format(
+        html.escape(run["header"])) for run in runs)
     rows = []
     summary_rows = []
     for index, scenario in enumerate(runs[0]["scenarios"]):
@@ -205,7 +272,7 @@ def render_comparison(report):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>Application lattice simulation comparison</title>
+<title>$title</title>
 <style>
 body { margin: 0; background: #edf2f7; color: #172334; font: 16px/1.5 system-ui, sans-serif; }
 main { max-width: 90rem; margin: auto; padding: 1.25rem; }
@@ -221,15 +288,13 @@ li + li { margin-top: .65rem; }
 </head>
 <body>
 <main>
-<h1>Application lattice simulation comparison</h1>
+<h1>$title</h1>
 <div class="notice"><strong>Offline, hypothetical simulation only</strong>
 <p>$notice</p></div>
 <p>Display labels: lattice HOLD = Red Team; lattice IDLE = Green Team.
 These labels do not report the separate team monitor or establish approval,
 health, or a live connection.</p>
-<p>Each column is an independent simulation. After the first input tick,
-neutral ticks continue until IDLE or the recovery limit. Scroll horizontally
-to see more values.</p>
+<p>$explanation Scroll horizontally to see more values.</p>
 <p>Tick details show nonzero, unitless cascade deltas from the model, rounded
 to eight significant digits, not observations or predictions. No nonzero
 cascade does not mean a real system is healthy or unaffected.</p>
@@ -252,7 +317,8 @@ $teams
 """
     return Template(template).substitute(
         notice=html.escape(report["notice"]), headers=headers, rows="".join(rows),
-        summary_rows="".join(summary_rows), teams=teams,
+        summary_rows="".join(summary_rows), teams=teams, explanation=html.escape(explanation),
+        title=html.escape(title),
     )
 
 
@@ -264,20 +330,24 @@ def main(argv=None):
     values.add_argument("--value", type=float, help="first-tick value (default: 2)")
     values.add_argument("--compare", type=float, nargs="+", metavar="VALUE",
                         help="compare invented first-tick values side by side")
+    values.add_argument("--sequence", type=float, nargs="+", metavar="VALUE",
+                        help="simulate the supplied values in order, one per tick")
     outputs = parser.add_mutually_exclusive_group()
     outputs.add_argument("--output", metavar="FILE", help="save JSON to a new file")
-    outputs.add_argument("--html-output", metavar="FILE", help="save an offline comparison page")
+    outputs.add_argument("--html-output", metavar="FILE", help="save an offline simulation page")
     parser.add_argument("--team-timeline", action="store_true",
                         help="include the independent offline Green/Red Team RTL demonstration")
     args = parser.parse_args(argv)
-    if args.html_output is not None and args.compare is None:
-        parser.error("--html-output requires --compare")
+    if args.html_output is not None and args.compare is None and args.sequence is None:
+        parser.error("--html-output requires --compare or --sequence")
     if args.team_timeline and args.compare is None:
         parser.error("--team-timeline requires --compare")
     names = tuple(SCENARIOS) if args.scenario == "all" else (args.scenario,)
     try:
         if args.compare is not None:
             report = build_comparison(names, args.compare)
+        elif args.sequence is not None:
+            report = build_sequence_report(names, args.sequence)
         else:
             report = build_report(names, args.value if args.value is not None else 2.0)
         if args.team_timeline:
