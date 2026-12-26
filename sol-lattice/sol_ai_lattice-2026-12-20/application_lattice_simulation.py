@@ -66,6 +66,18 @@ def _record_tick(lattice, frame):
     }
 
 
+def _summarize_timeline(timeline):
+    holds = [item["tick"] for item in timeline if item["simulation_state"] == "HOLD"]
+    final = timeline[-1]["simulation_state"]
+    return {
+        "simulated_ticks": len(timeline),
+        "hold_ticks": len(holds),
+        "first_hold_tick": holds[0] if holds else None,
+        "final_simulation_state": final,
+        "final_team_display_label": STATE_TEAM_LABELS[final],
+    }
+
+
 def simulate_scenario(name, value=2.0):
     """Run one independent model through an input and neutral recovery ticks."""
     if name not in SCENARIOS:
@@ -90,6 +102,7 @@ def simulate_scenario(name, value=2.0):
         "simulated_value": value,
         "simulation_only": True,
         "timeline": timeline,
+        "overview": _summarize_timeline(timeline),
     }
 
 
@@ -121,6 +134,7 @@ def simulate_sequence(name, values):
         "simulated_values": clean_values,
         "simulation_only": True,
         "timeline": timeline,
+        "overview": _summarize_timeline(timeline),
     }
 
 
@@ -168,12 +182,14 @@ def _validate_custom_frames(frames):
 
 def _simulate_custom_frames(clean_frames):
     lattice = SolAILattice()
+    timeline = [_record_tick(lattice, frame) for frame in clean_frames]
     return {
         "scenario": "custom-frames",
         "label": "Custom sector inputs",
         "description": "Explicit simulated frames; omitted sectors are neutral.",
         "simulation_only": True,
-        "timeline": [_record_tick(lattice, frame) for frame in clean_frames],
+        "timeline": timeline,
+        "overview": _summarize_timeline(timeline),
     }
 
 

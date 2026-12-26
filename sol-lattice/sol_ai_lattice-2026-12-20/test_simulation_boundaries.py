@@ -135,6 +135,30 @@ class SimulationBoundaryTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             application_lattice_simulation.simulate_scenario("energy-water", True)
 
+    def test_application_json_overviews_cover_hold_and_recovery(self):
+        baseline = application_lattice_simulation.simulate_scenario("energy-water", 1)
+        self.assertEqual(baseline["overview"], {
+            "simulated_ticks": 2, "hold_ticks": 0, "first_hold_tick": None,
+            "final_simulation_state": "IDLE", "final_team_display_label": "Green Team",
+        })
+        recovery = application_lattice_simulation.simulate_scenario("energy-water", 0)
+        self.assertEqual(recovery["overview"], {
+            "simulated_ticks": 5, "hold_ticks": 3, "first_hold_tick": 2,
+            "final_simulation_state": "IDLE", "final_team_display_label": "Green Team",
+        })
+        sequence = application_lattice_simulation.simulate_sequence("energy-water", [2, 1])
+        self.assertEqual(sequence["overview"], {
+            "simulated_ticks": 2, "hold_ticks": 2, "first_hold_tick": 1,
+            "final_simulation_state": "HOLD", "final_team_display_label": "Red Team",
+        })
+        comparison = application_lattice_simulation.build_custom_frames_comparison([
+            ("neutral", [{}]), ("hold", [{"gas": 2}, {}]),
+        ])
+        self.assertIsNone(comparison["runs"][0]["scenarios"][0]["overview"]["first_hold_tick"])
+        self.assertEqual(comparison["runs"][1]["scenarios"][0]["overview"], sequence["overview"])
+        single = application_lattice_simulation.build_custom_frames_report([{"electric": 2}, {}])
+        self.assertEqual(single["scenarios"][0]["overview"], sequence["overview"])
+
     def test_application_cli_rejects_bad_values_before_creating_output(self):
         program = str(ROOT / "application_lattice_simulation.py")
         with tempfile.TemporaryDirectory() as directory:
@@ -339,6 +363,8 @@ class SimulationBoundaryTests(unittest.TestCase):
             self.assertEqual(report["type"], "application_lattice_custom_frames_comparison")
             self.assertEqual([run["source_name"] for run in report["runs"]],
                              ["held.json", "recovered.json"])
+            self.assertEqual(report["runs"][0]["scenarios"][0]["overview"]["hold_ticks"], 1)
+            self.assertEqual(report["runs"][1]["scenarios"][0]["overview"]["hold_ticks"], 3)
             page = page_path.read_text(encoding="utf-8")
             self.assertIn("Input 1: held.json (1 tick)", page)
             self.assertIn("Input 2: recovered.json (4 ticks)", page)
