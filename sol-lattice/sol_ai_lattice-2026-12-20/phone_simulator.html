@@ -62,8 +62,12 @@
     <div class="actions">
       <button id="run" type="button">Run simulation</button>
       <button id="neutral" class="secondary" type="button">Reset inputs and votes</button>
+      <button id="save-scenario" class="secondary" type="button">Save scenario (.json)</button>
     </div>
     <p id="error" class="error" role="alert"></p>
+    <p><label for="load-scenario">Load a saved scenario (.json)</label>
+      <input id="load-scenario" type="file" accept=".json,application/json"></p>
+    <p id="scenario-status" class="muted" role="status">Scenario files contain inputs and settings, not simulation results.</p>
   </section>
   <section class="panel" aria-labelledby="result-heading" aria-live="polite">
     <h2 id="result-heading">2. Simulated result</h2>
@@ -257,10 +261,13 @@
   const saveStatus = document.getElementById("save-status");
   const reportPreview = document.getElementById("report-preview");
   const reportText = document.getElementById("report-text");
+  const scenarioStatus = document.getElementById("scenario-status");
+  const scenarioFile = document.getElementById("load-scenario");
   let report = null;
   let reportInputs = null;
   let reportVersion = 0;
   let sharePending = false;
+  let loadVersion = 0;
   const inputSnapshot = () => JSON.stringify({
     sectors: sectors.map(name => inputs[name].value),
     votes: votesInput.value,
@@ -289,32 +296,59 @@
     return element;
   };
   const format = value => Number(value.toPrecision(8)).toString();
-
-  document.getElementById("run").addEventListener("click", () => {
+  const readScenario = () => {
     error.textContent = "";
-    clearReport("Run a valid simulation to enable saving or sharing.");
     const frame = {};
     for (const name of sectors) {
       const input = inputs[name];
       const value = input.valueAsNumber;
       if (input.value === "" || !Number.isFinite(value) || value < 0 || value > 100000) {
-        results.replaceChildren();
-        stages.replaceChildren();
         error.textContent = pretty(name) + " needs a finite value from 0 to 100000.";
         input.focus();
-        return;
+        return null;
       }
       frame[name] = value;
     }
     const votes = votesInput.valueAsNumber;
     if (votesInput.value === "" || !Number.isInteger(votes) || votes < 0 || votes > 11) {
-      results.replaceChildren();
-      stages.replaceChildren();
       error.textContent = "Imaginary quorum votes must be a whole number from 0 to 11.";
       votesInput.focus();
+      return null;
+    }
+    return {format: "sol-lattice-scenario", version: 1, sectors: frame,
+      votes, recover: recoverInput.checked};
+  };
+  const download = (content, type, filename) => {
+    let url = null;
+    try {
+      url = URL.createObjectURL(new Blob([content], {type}));
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      try {
+        link.click();
+      } finally {
+        link.remove();
+      }
+      const savedUrl = url;
+      setTimeout(() => URL.revokeObjectURL(savedUrl), 60000);
+    } catch (error) {
+      if (url !== null) URL.revokeObjectURL(url);
+      throw error;
+    }
+  };
+
+  document.getElementById("run").addEventListener("click", () => {
+    clearReport("Run a valid simulation to enable saving or sharing.");
+    const scenario = readScenario();
+    if (!scenario) {
+      results.replaceChildren();
+      stages.replaceChildren();
       return;
     }
-    const timeline = simulate(frame, recoverInput.checked);
+    const {sectors: frame, votes, recover} = scenario;
+    const timeline = simulate(frame, recover);
     const process = fourStage(frame, votes);
     results.replaceChildren();
     stages.replaceChildren();
@@ -389,24 +423,68 @@
       invalidateReport();
       return;
     }
-    let url = null;
     try {
-      url = URL.createObjectURL(new Blob([report], {type: "text/plain;charset=utf-8"}));
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = "sol-lattice-simulation.txt";
-      document.body.appendChild(link);
-      try {
-        link.click();
-      } finally {
-        link.remove();
-      }
-      const savedUrl = url;
-      setTimeout(() => URL.revokeObjectURL(savedUrl), 60000);
+      download(report, "text/plain;charset=utf-8", "sol-lattice-simulation.txt");
       saveStatus.textContent = "Your browser was asked to save the file. Check downloads or your phone's file app.";
     } catch (error) {
-      if (url !== null) URL.revokeObjectURL(url);
       saveStatus.textContent = "Could not request a save: " + String(error);
+    }
+  });
+  document.getElementById("save-scenario").addEventListener("click", () => {
+    const scenario = readScenario();
+    if (!scenario) {
+      scenarioStatus.textContent = "Fix the invalid input before saving a scenario.";
+      return;
+    }
+    try {
+      download(JSON.stringify(scenario, null, 2) + "\n", "application/json;charset=utf-8",
+        "sol-lattice-scenario.json");
+      scenarioStatus.textContent = "Your browser was asked to save the scenario. Check downloads or your phone's file app.";
+    } catch (error) {
+      scenarioStatus.textContent = "Could not request a scenario save: " + String(error);
+    }
+  });
+  scenarioFile.addEventListener("change", async () => {
+    const file = scenarioFile.files[0];
+    scenarioFile.value = "";
+    if (!file) return;
+    const load = ++loadVersion;
+    const version = reportVersion;
+    const before = inputSnapshot();
+    scenarioStatus.textContent = "Reading scenario...";
+    try {
+      if (file.size > 65536) throw new Error("Scenario file is too large.");
+      const data = JSON.parse(await file.text());
+      if (load !== loadVersion) return;
+      if (version !== reportVersion || before !== inputSnapshot()) {
+        scenarioStatus.textContent = "Inputs changed while loading. Scenario was not applied.";
+        return;
+      }
+      if (!data || typeof data !== "object" || Array.isArray(data) ||
+          data.format !== "sol-lattice-scenario" || data.version !== 1 ||
+          !data.sectors || typeof data.sectors !== "object" || Array.isArray(data.sectors) ||
+          Object.keys(data.sectors).length !== sectors.length ||
+          sectors.some(name => !Object.prototype.hasOwnProperty.call(data.sectors, name) ||
+            typeof data.sectors[name] !== "number" || !Number.isFinite(data.sectors[name]) ||
+            data.sectors[name] < 0 || data.sectors[name] > 100000) ||
+          !Number.isInteger(data.votes) || data.votes < 0 || data.votes > 11 ||
+          typeof data.recover !== "boolean") {
+        throw new Error("Invalid or unsupported scenario file.");
+      }
+      for (const name of sectors) inputs[name].value = String(data.sectors[name]);
+      votesInput.value = String(data.votes);
+      recoverInput.checked = data.recover;
+      error.textContent = "";
+      invalidateReport();
+      results.replaceChildren();
+      stages.replaceChildren();
+      addText(results, "p", "Scenario loaded. Run the simulation to see its timeline.");
+      addText(stages, "p", "Run the simulation to see the four stages.");
+      scenarioStatus.textContent = "Scenario loaded. Select Run simulation to see new results.";
+    } catch (error) {
+      if (load === loadVersion) {
+        scenarioStatus.textContent = "Could not load scenario: " + String(error) + ". Inputs were not changed.";
+      }
     }
   });
   shareButton.addEventListener("click", async () => {
