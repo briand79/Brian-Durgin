@@ -81,6 +81,10 @@ tick with no nonzero cascades does not imply a real system is healthy or
 unaffected; these are neither observations nor predictions.
 The overview counts HOLD ticks over each complete simulated timeline and
 displays its final lattice state; a final IDLE does not erase earlier HOLDs.
+Each scenario in the JSON output also includes an `overview` with the number
+of simulated ticks and HOLD ticks, the first HOLD tick (`null` if none), and
+the final simulated state and display label. These are historical simulation
+results, not live status or approval.
 Omit `--scenario` to compare all five scenarios. Comparison JSON is also printed
 to standard output; use `--output` instead of `--html-output` to save JSON.
 Both output options refuse to overwrite existing files.
