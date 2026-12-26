@@ -835,6 +835,7 @@ a/M = 0.50: scalar 6.9731e-5, EM 5.4038e-5, grav 3.4101e-5
 a/M = 0.70: scalar 7.1378e-5, EM 1.2243e-4, grav 1.9524e-4
 a/M = 0.90: scalar 1.0270e-4, EM 3.7393e-4, grav 2.0421e-3
 a/M = 0.99: scalar 1.8609e-4, EM 9.7192e-4, grav 1.6620e-2
+Superseded at a/M=0.99 — see CORRECTION_NOTE_2026-12-26: corrected totals scalar 2.24e-4, EM 1.07e-3, grav 1.78e-2 per 1/M²
 Spin growth a = 0 -> 0.99: scalar x2.5, EM x58,
 grav x8,670. Dominant-mode shares at a/M = 0.99:
 grav l = m = 2 77.0%, EM l = m = 1 47.2%,

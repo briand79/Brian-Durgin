@@ -21,6 +21,7 @@ LINES = [
     ("row", "QNM pseudospectrum: fundamentals stable (<1% at eps 0.01); overtones fragile"),
     ("row", "Fork tuning EM: 440 Hz selects 18.231 to 34.029 M_sun; forks sensors only"),
     ("row", "Kerr Hawking totals: at 0.99 scalar 1.8609e-4, EM 9.7192e-4, grav 1.6620e-2 /M^2"),
+    ("row", "Superseded at a/M=0.99 — see CORRECTION_NOTE_2026-12-26: corrected totals scalar 2.24e-4, EM 1.07e-3, grav 1.78e-2 per 1/M²"),
     ("row", "Facet tolerance detail: corner gaps 14.92 / 5.79 / 1.49 mm; MC vs RSS within 2%"),
     ("head", "ALREADY IN THE MASTER (not duplicated)"),
     ("row", "WB-6 Kerr superradiance + Kerr tails (bus portion excluded — rulings block)"),

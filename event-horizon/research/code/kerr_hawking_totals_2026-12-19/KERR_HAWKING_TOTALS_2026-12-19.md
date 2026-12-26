@@ -60,6 +60,7 @@ T_H = √(1−a²) / (4π r₊),  Ω_H = a / (2 r₊).
 | 0.70 | 7.1378e-5 | 1.2243e-4 | 1.9524e-4 |
 | 0.90 | 1.0270e-4 | 3.7393e-4 | 2.0421e-3 |
 | 0.99 | 1.8609e-4 | 9.7192e-4 | 1.6620e-2 |
+Superseded at a/M=0.99 — see CORRECTION_NOTE_2026-12-26: corrected totals scalar 2.24e-4, EM 1.07e-3, grav 1.78e-2 per 1/M²
 
 Reading: the scalar total dips slightly then rises ×2.5 by a/M=0.99; the EM
 total grows ×58 and the grav total ×8,670 over the same range, overtaking

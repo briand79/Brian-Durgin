@@ -15,6 +15,7 @@ all (l, m) modes summed, l ≤ 4, spins 0–0.99:
 | 0.70 | 7.1378e-5 | 1.2243e-4 | 1.9524e-4 |
 | 0.90 | 1.0270e-4 | 3.7393e-4 | 2.0421e-3 |
 | 0.99 | 1.8609e-4 | 9.7192e-4 | 1.6620e-2 |
+Superseded at a/M=0.99 — see CORRECTION_NOTE_2026-12-26: corrected totals scalar 2.24e-4, EM 1.07e-3, grav 1.78e-2 per 1/M²
 
 a=0 reproduces the Schwarzschild record totals (scalar −0.46%, EM +0.11%,
 grav −0.10%). Dominant shares at 0.99: grav l=m=2 77.0%, EM l=m=1 47.2%,

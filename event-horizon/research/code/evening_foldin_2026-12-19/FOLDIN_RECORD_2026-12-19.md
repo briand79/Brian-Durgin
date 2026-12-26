@@ -83,6 +83,7 @@ and before the SOL Lattice master addendum, with the other
    (1/M^2); spin growth x2.5 / x58 / x8,670; a=0 reproduces
    Schwarzschild record within 0.5%; a/M=0.99 truncation
    tail assumed same order, not separately measured.
+   Superseded at a/M=0.99 — see CORRECTION_NOTE_2026-12-26: corrected totals scalar 2.24e-4, EM 1.07e-3, grav 1.78e-2 per 1/M²
 7. Facet tolerance simulation detail
    (EVENT_HORIZON_FACET_TOLERANCE_2026-12-19, tests
    15/15 PASS): Monte Carlo inputs per class, corner gaps
