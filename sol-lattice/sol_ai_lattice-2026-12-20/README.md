@@ -121,6 +121,20 @@ This input is hypothetical, not telemetry; do not use it to assess or control
 real systems. `--frames-json` cannot be combined with a selected scenario,
 `--value`, `--sequence`, `--compare`, `--compare-frames`, or `--team-timeline`.
 
+To append simulated neutral recovery after a custom frame file, add `--recover`:
+
+```powershell
+python .\sol-lattice\sol_ai_lattice-2026-12-20\application_lattice_simulation.py --frames-json .\sol-lattice\sol_ai_lattice-2026-12-20\reports\example-neutral-return-frames.json --recover --html-output .\recovery-preview.html
+```
+
+Recovery always adds at least one all-neutral tick, even if the supplied
+sequence ended in IDLE: the return to neutral can trigger HOLD. It adds at most
+four ticks and stops once a generated tick reaches IDLE. JSON records which
+ticks were supplied or generated and whether IDLE was reached; the HTML labels
+each source. Without `--recover`, the original exact-tick behavior remains.
+The option applies only to `--frames-json`, not comparisons or other input
+modes. These are hypothetical model results, not live system recovery.
+
 To compare two or more local frame files side by side, use:
 
 ```powershell
