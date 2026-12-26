@@ -65,11 +65,15 @@ independently with one supplied frame; optional neutral recovery is enabled by
 default and adds up to four ticks. The page shows the simulated state, model
 metrics, cascades, and HOLD explanations. To keep a run, select **Save results
 (.txt)** and check your browser's downloads or your phone's file app. You can
-share the saved text file using your phone's usual sharing options. Browser
-download support varies; the page does not send anything itself. Results are
+share the saved text file using your phone's usual sharing options. Alternatively,
+select **Share results** to open your device's sharing menu and choose whether
+and where to send the report. If sharing is unavailable, expand **View report to
+copy manually** and select its text. Browser download and sharing support vary;
+the simulator does not send anything on its own. Results are
 not saved automatically and disappear when the page is refreshed or closed,
-inputs are reset, or a new run starts. Changing an input or vote requires a new
-run before saving, so the file matches the displayed results.
+inputs are reset, or a new run starts. Changing an input, recovery setting, or
+vote requires a new run before saving or sharing, so the report matches the
+displayed results.
 This browser implementation is checked against the Python model but does not
 include the separate team monitor, Q9 grid, record seals, or operator gate. Inputs are hypothetical,
 not telemetry; the page cannot control equipment or establish safety.
