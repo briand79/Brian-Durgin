@@ -52,15 +52,26 @@
       Add neutral recovery ticks after the input</label></p>
     <p class="muted">Recovery adds at least one neutral tick, up to four.
     Returning to neutral can itself trigger HOLD.</p>
+    <label for="votes">Imaginary quorum votes (0 to 11)</label>
+    <input id="votes" type="number" min="0" max="11" step="1" value="0" inputmode="numeric">
+    <p class="muted">Enter a pretend vote count for the separate four-stage demonstration.
+    Seven or more allows its neutral-recovery example to run. These are not real voters,
+    operator approval, or the real proposal gate. The ordinary timeline is independent of the vote.</p>
     <div class="actions">
       <button id="run" type="button">Run simulation</button>
-      <button id="neutral" class="secondary" type="button">Reset inputs to neutral</button>
+      <button id="neutral" class="secondary" type="button">Reset inputs and votes</button>
     </div>
     <p id="error" class="error" role="alert"></p>
   </section>
   <section class="panel" aria-labelledby="result-heading" aria-live="polite">
     <h2 id="result-heading">2. Simulated result</h2>
     <div id="results"><p>Enter inputs and run the simulation to see its timeline.</p></div>
+  </section>
+  <section class="panel" aria-labelledby="stages-heading" aria-live="polite">
+    <h2 id="stages-heading">3. Four-stage demonstration</h2>
+    <p>These are four local simulation steps, not independent agents or a connected device.
+    The neutral-input proposal is an example, not a finding that the original values were wrong.</p>
+    <div id="stages"><p>Run a simulation to see the four stages.</p></div>
   </section>
   <p class="muted">Runs entirely in this page without a network connection.
   Model numbers are rounded to eight significant digits. Results are not saved and do
@@ -169,7 +180,22 @@
     return timeline;
   }
 
-  globalThis.solPhoneSimulator = {sectors, simulate};
+  function fourStage(input, votes) {
+    if (!Number.isInteger(votes) || votes < 0 || votes > 11) {
+      throw new Error("Imaginary quorum votes must be a whole number from 0 to 11.");
+    }
+    const inspected = simulate(input, false)[0];
+    const neutral = Object.fromEntries(sectors.map(name => [name, 1]));
+    const comparison = simulate(neutral, false)[0];
+    const changed = sectors.filter(name => input[name] !== 1);
+    const thresholdMet = votes >= 7;
+    return {
+      inspected, comparison, changed, votes, thresholdMet,
+      recovery: thresholdMet ? simulate(input, true).slice(1) : []
+    };
+  }
+
+  globalThis.solPhoneSimulator = {sectors, simulate, fourStage};
   if (typeof document === "undefined") return;
 
   const fields = document.getElementById("fields");
@@ -191,6 +217,8 @@
   }
   const error = document.getElementById("error");
   const results = document.getElementById("results");
+  const stages = document.getElementById("stages");
+  const votesInput = document.getElementById("votes");
   const addText = (parent, tag, text, className) => {
     const element = document.createElement(tag);
     element.textContent = text;
@@ -208,14 +236,25 @@
       const value = input.valueAsNumber;
       if (input.value === "" || !Number.isFinite(value) || value < 0 || value > 100000) {
         results.replaceChildren();
+        stages.replaceChildren();
         error.textContent = pretty(name) + " needs a finite value from 0 to 100000.";
         input.focus();
         return;
       }
       frame[name] = value;
     }
+    const votes = votesInput.valueAsNumber;
+    if (votesInput.value === "" || !Number.isInteger(votes) || votes < 0 || votes > 11) {
+      results.replaceChildren();
+      stages.replaceChildren();
+      error.textContent = "Imaginary quorum votes must be a whole number from 0 to 11.";
+      votesInput.focus();
+      return;
+    }
     const timeline = simulate(frame, document.getElementById("recover").checked);
+    const process = fourStage(frame, votes);
     results.replaceChildren();
+    stages.replaceChildren();
     const final = timeline[timeline.length - 1];
     const holdCount = timeline.filter(item => item.state === "HOLD").length;
     addText(results, "p", "Final simulated state: " + final.state +
@@ -240,12 +279,48 @@
         addText(card, "p", "Calm ticks remaining: " + item.remaining);
       }
     }
+    const stage = (heading, text) => {
+      const card = addText(stages, "article", "", "tick");
+      addText(card, "h3", heading);
+      addText(card, "p", text);
+      return card;
+    };
+    stage("1. Inspect", "The first simulated tick is " + process.inspected.state + ". " +
+      (process.inspected.reasons.join(" ") || "No HOLD was triggered.") +
+      " A model threshold does not establish that an input is wrong.");
+    stage("2. Compare in the lattice", "The supplied frame has modeled peak " +
+      format(process.inspected.peak) + " and composite " + format(process.inspected.composite) +
+      ". An independent all-neutral frame has peak " + format(process.comparison.peak) +
+      " and composite " + format(process.comparison.composite) +
+      ". Both are calculated locally; nothing is sent elsewhere.");
+    stage("3. Propose a neutral example", "Proposed simulated change: " +
+      (process.changed.length ? process.changed.map(pretty).join(", ") + " to 1." :
+        "all inputs are already neutral.") +
+      " Imaginary votes: " + process.votes + " of 11; " +
+      (process.thresholdMet ? "the example threshold of 7 is met." : "the example threshold of 7 is not met.") +
+      " The VPN-chip stage is a label only: no VPN, chip, real votes, or code changes are involved.");
+    const recoveryCard = stage("4. HOLD and recovery", process.thresholdMet ?
+      "The pretend vote threshold is met. The following neutral ticks are simulated, not a real repair." :
+      "The pretend vote threshold is not met, so this demonstration does not run its proposed recovery.");
+    for (const item of process.recovery) {
+      addText(recoveryCard, "p", "Recovery tick " + item.tick + ": " + item.state +
+        "; calm ticks remaining: " + item.remaining +
+        (item.reasons.length ? "; last HOLD triggers: " + item.reasons.join("; ") : "."));
+    }
+    if (process.recovery.length) {
+      const last = process.recovery[process.recovery.length - 1];
+      addText(recoveryCard, "p", "Final simulated state: " + last.state +
+        ". IDLE does not establish that anything was corrected or is safe.");
+    }
   });
   document.getElementById("neutral").addEventListener("click", () => {
     for (const name of sectors) inputs[name].value = "1";
+    votesInput.value = "0";
     error.textContent = "";
     results.replaceChildren();
+    stages.replaceChildren();
     addText(results, "p", "Inputs reset. Run a new simulation to see its timeline.");
+    addText(stages, "p", "Run a simulation to see the four stages.");
   });
 })();
 </script>

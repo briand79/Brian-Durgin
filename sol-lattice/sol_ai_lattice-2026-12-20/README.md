@@ -69,6 +69,16 @@ This browser implementation is checked against the Python model but does not
 include the separate team monitor, Q9 grid, record seals, or operator gate. Inputs are hypothetical,
 not telemetry; the page cannot control equipment or establish safety.
 
+The page also presents a separate four-stage demonstration: it inspects the
+input, compares it with an independent all-neutral simulation, proposes neutral
+inputs as an example, and models neutral recovery after a user-entered
+imaginary vote count reaches 7 of 11. The ordinary simulation timeline is
+independent of this vote count. The vote count does not represent actual voters
+or operator approval; the VPN-chip stage is a label, not a connected chip or
+VPN. The neutral proposal is not evidence that the original input was wrong.
+Neither the demonstration nor HOLD changes program code, connects to a device,
+or fixes a real situation.
+
 Explore five independent, hypothetical scenarios built on the existing lattice:
 energy and water, emergency planning, IT networks, research and training, and
 agriculture and environment. From the repository root, run:
