@@ -443,7 +443,7 @@ class Element {
 const ids = {};
 for (const name of ["fields", "error", "results", "stages", "votes", "recover",
                     "save", "share", "save-status", "report-preview", "report-text",
-                    "run", "neutral", "save-scenario", "load-scenario",
+                    "run", "neutral", "save-scenario", "load-scenario", "example", "load-example",
                     "scenario-status"]) ids[name] = new Element("div");
 ids.votes.value = "0";
 ids.recover.checked = true;
@@ -612,6 +612,48 @@ vm.runInThisContext(script);
   ids["save-scenario"].click();
   assert.match(ids["scenario-status"].textContent, /invalid input/);
   assert.match(ids.error.textContent, /Electric needs/);
+
+  ids["load-example"].click();
+  assert.equal(electric.value, "-1");
+  assert.match(ids["scenario-status"].textContent, /Choose an example/);
+  const military = ids.fields.children[8].children[0];
+  for (const [example, expectedMilitary, expectedVotes, holdCount, threshold] of [
+    ["neutral", "1", "7", "0 of 2", "threshold of 7 is met"],
+    ["hold", "2", "7", "3 of 4", "threshold of 7 is met"],
+    ["below", "2", "5", "3 of 4", "threshold of 7 is not met"]
+  ]) {
+    ids["example"].value = example;
+    ids["load-example"].click();
+    assert.equal(electric.value, "1");
+    assert.equal(military.value, expectedMilitary);
+    assert.equal(ids.votes.value, expectedVotes);
+    assert.equal(ids.recover.checked, true);
+    assert.equal(ids.error.textContent, "");
+    assert.equal(ids.save.disabled, true);
+    assert.equal(ids.share.disabled, true);
+    assert.match(ids.results.textContent, /Example scenario loaded/);
+    assert.doesNotMatch(ids.results.textContent, /Tick 1/);
+    ids.run.click();
+    assert.match(ids.results.textContent, new RegExp("HOLD ticks: " + holdCount));
+    assert.match(ids.results.textContent, /Final simulated state: IDLE/);
+    assert.ok(ids.stages.textContent.includes(threshold));
+    assert.equal(ids.stages.textContent.includes("Recovery tick"), example !== "below");
+  }
+  ids["save-scenario"].click();
+  const exampleFile = JSON.parse(await captured.text());
+  assert.equal(exampleFile.sectors.military, 2);
+  assert.equal(exampleFile.votes, 5);
+  assert.equal(exampleFile.recover, true);
+  let finishExampleLoad;
+  ids["load-scenario"].files = [{size: 100, text: () => new Promise(resolve => { finishExampleLoad = resolve; })}];
+  const loadingBeforeExample = ids["load-scenario"].dispatch("change");
+  ids["example"].value = "neutral";
+  ids["load-example"].click();
+  finishExampleLoad(saved);
+  await loadingBeforeExample;
+  assert.equal(military.value, "1");
+  assert.equal(ids.votes.value, "7");
+  assert.match(ids["scenario-status"].textContent, /not applied/);
   process.stdout.write(report);
 })().catch(error => { console.error(error); process.exitCode = 1; });
 """

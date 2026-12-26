@@ -20,12 +20,13 @@
   label { display: block; font-weight: 650; }
   input[type="number"] { display: block; width: 100%; margin-top: .3rem; padding: .65rem; border: 1px solid #698397; border-radius: .4rem; font: inherit; }
   input[type="checkbox"] { width: 1.2rem; height: 1.2rem; vertical-align: middle; }
+  select { display: block; width: 100%; margin-top: .3rem; padding: .65rem; font: inherit; }
   textarea { display: block; width: 100%; margin-top: .5rem; padding: .65rem; font: inherit; }
   .actions { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: 1rem; }
   button { min-height: 2.8rem; padding: .65rem 1rem; border: 1px solid #145d75; border-radius: .5rem; background: #145d75; color: white; font: inherit; font-weight: 700; cursor: pointer; }
   button.secondary { background: white; color: #145d75; }
   button:disabled { opacity: .5; cursor: not-allowed; }
-  button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 3px solid #bf6900; outline-offset: 2px; }
+  button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 3px solid #bf6900; outline-offset: 2px; }
   .error { color: #a32015; font-weight: 700; }
   .state-hold { color: #a32015; }
   .state-idle { color: #165c30; }
@@ -49,6 +50,16 @@
     <h2 id="input-heading">1. Choose simulated inputs</h2>
     <p>Enter a value from 0 to 100000 for each sector. <strong>1 is neutral.</strong>
     Values are unitless and are not measurements. Each run starts a new simulation.</p>
+    <label for="example">Optional example scenario</label>
+    <select id="example">
+      <option value="">Choose an example</option>
+      <option value="neutral">Neutral: all sectors 1, 7 imaginary votes</option>
+      <option value="hold">HOLD and recovery: military 2, 7 imaginary votes</option>
+      <option value="below">Below vote threshold: military 2, 5 imaginary votes</option>
+    </select>
+    <p class="muted">Loading an example replaces the current inputs, votes, and recovery setting.
+    All other sectors are 1 and neutral recovery is enabled. Examples are invented, not real readings.</p>
+    <button id="load-example" class="secondary" type="button">Load example</button>
     <div id="fields" class="fields"></div>
     <p><label><input id="recover" type="checkbox" checked>
       Add neutral recovery ticks after the input</label></p>
@@ -296,6 +307,28 @@
     return element;
   };
   const format = value => Number(value.toPrecision(8)).toString();
+  const applyScenario = (frame, votes, recover, label) => {
+    for (const name of sectors) inputs[name].value = String(frame[name]);
+    votesInput.value = String(votes);
+    recoverInput.checked = recover;
+    error.textContent = "";
+    invalidateReport();
+    results.replaceChildren();
+    stages.replaceChildren();
+    addText(results, "p", label + " loaded. Run the simulation to see its timeline.");
+    addText(stages, "p", "Run the simulation to see the four stages.");
+    scenarioStatus.textContent = label + " loaded. Select Run simulation to see new results.";
+  };
+  document.getElementById("load-example").addEventListener("click", () => {
+    const example = document.getElementById("example").value;
+    if (!["neutral", "hold", "below"].includes(example)) {
+      scenarioStatus.textContent = "Choose an example before loading it.";
+      return;
+    }
+    const frame = Object.fromEntries(sectors.map(name => [name, 1]));
+    if (example !== "neutral") frame.military = 2;
+    applyScenario(frame, example === "below" ? 5 : 7, true, "Example scenario");
+  });
   const readScenario = () => {
     error.textContent = "";
     const frame = {};
@@ -471,16 +504,7 @@
           typeof data.recover !== "boolean") {
         throw new Error("Invalid or unsupported scenario file.");
       }
-      for (const name of sectors) inputs[name].value = String(data.sectors[name]);
-      votesInput.value = String(data.votes);
-      recoverInput.checked = data.recover;
-      error.textContent = "";
-      invalidateReport();
-      results.replaceChildren();
-      stages.replaceChildren();
-      addText(results, "p", "Scenario loaded. Run the simulation to see its timeline.");
-      addText(stages, "p", "Run the simulation to see the four stages.");
-      scenarioStatus.textContent = "Scenario loaded. Select Run simulation to see new results.";
+      applyScenario(data.sectors, data.votes, data.recover, "Scenario");
     } catch (error) {
       if (load === loadVersion) {
         scenarioStatus.textContent = "Could not load scenario: " + String(error) + ". Inputs were not changed.";
