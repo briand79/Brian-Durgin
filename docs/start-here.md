@@ -13,6 +13,13 @@ Opening the hosted page requires an internet connection; the simulation runs
 in the browser and does not send its inputs or results to a server. Remembered
 inputs stay in that browser on that device, not across devices.
 
+For an individual sector, open its name under **Individual sector simulations**,
+move its simulated-value slider, and select **Run**. Each run starts other
+sectors at neutral and shows modeled recovery and cascades. The slider covers
+0–10; the number field accepts 0–100000. Copy or share results without a
+download; saving a report is optional. Individual settings use the same
+remember/forget choice as the combined scenario.
+
 This is the application lattice simulation and its four-stage demonstration,
 not every simulator in the repository. It does not include the separate team
 monitor, Q9 grids, record seals, or operator gate. For the other local
@@ -36,6 +43,7 @@ result or an error.
 For a visual screen, double-click
 `tools/launchers/VISUAL_SOL_LATTICE.cmd`. Select a sector, enter a value, and
 click **Run simulation**. Change the inputs and run again to compare results.
+The value slider adjusts from 0 to 10; enter larger values in the number field.
 The window shows the last run's simulated HOLD and IDLE timeline and gate
 result alongside a conceptual illustration. It requires Python's Tkinter
 component.

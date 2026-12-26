@@ -20,6 +20,7 @@
   label { display: block; font-weight: 650; }
   input[type="number"] { display: block; width: 100%; margin-top: .3rem; padding: .65rem; border: 1px solid #698397; border-radius: .4rem; font: inherit; }
   input[type="checkbox"] { width: 1.2rem; height: 1.2rem; vertical-align: middle; }
+  input[type="range"] { width: 100%; }
   select { display: block; width: 100%; margin-top: .3rem; padding: .65rem; font: inherit; }
   textarea { display: block; width: 100%; margin-top: .5rem; padding: .65rem; font: inherit; }
   .actions { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: 1rem; }
@@ -49,6 +50,35 @@
     IDLE is not proof of health or operator approval.</p>
   </div>
   <noscript><p class="error">JavaScript must be enabled to run this local simulation.</p></noscript>
+  <section class="panel" aria-labelledby="individual-heading">
+    <h2 id="individual-heading">Individual sector simulations</h2>
+    <p>Open any sector, adjust its hypothetical value, and run it independently.
+    All other sectors start at neutral (1); recovery is simulated. These controls do not
+    change the combined scenario below or operate real systems.</p>
+    <p>The slider covers 0 to 10. Type a value up to 100000 for a wider range;
+    if the value exceeds 10, the slider stays at its maximum until moved.</p>
+    <div id="individual-sectors"></div>
+    <p id="individual-input-status" class="muted" role="status">Valid individual settings are remembered on this device when remembering is on below.</p>
+    <h3>Most recent sector simulation</h3>
+    <div id="individual-results" aria-live="polite"><p>Run a sector simulation to see its results.</p></div>
+    <div class="actions">
+      <button id="individual-copy" class="secondary" type="button" disabled>Copy sector results</button>
+      <button id="individual-share" class="secondary" type="button" disabled>Share sector results</button>
+      <button id="individual-save" class="secondary" type="button" disabled>Save sector results (.txt)</button>
+      <button id="individual-link" class="secondary" type="button" disabled>Share sector scenario link</button>
+    </div>
+    <p id="individual-status" class="muted" role="status">Run a sector simulation to enable sharing.</p>
+    <details id="individual-preview" hidden>
+      <summary>View sector report for manual copy</summary>
+      <label for="individual-report">Select and copy the report.</label>
+      <textarea id="individual-report" rows="8" readonly></textarea>
+    </details>
+    <details id="individual-link-preview" hidden>
+      <summary>View sector scenario link for manual copy</summary>
+      <label for="individual-link-text">Select and copy the link.</label>
+      <textarea id="individual-link-text" rows="3" readonly></textarea>
+    </details>
+  </section>
   <section class="panel" aria-labelledby="input-heading">
     <h2 id="input-heading">1. Choose simulated inputs</h2>
     <p>Enter a value from 0 to 100000 for each sector. <strong>1 is neutral.</strong>
@@ -341,6 +371,8 @@
   const rememberScenario = document.getElementById("remember-scenario");
   const forgetScenario = document.getElementById("forget-scenario");
   const savedScenarioKey = "sol-lattice-offline-scenario-v1";
+  const savedIndividualKey = "sol-lattice-individual-inputs-v1";
+  let rememberIndividual = () => {};
   let report = null;
   let reportInputs = null;
   let reportVersion = 0;
@@ -422,6 +454,7 @@
   rememberScenario.addEventListener("change", () => {
     if (rememberScenario.checked) {
       rememberCurrentScenario();
+      rememberIndividual();
     } else {
       scenarioStatus.textContent = "Remembering is off. The saved scenario remains until you choose Forget saved scenario.";
     }
@@ -429,8 +462,11 @@
   forgetScenario.addEventListener("click", () => {
     try {
       localStorage.removeItem(savedScenarioKey);
+      localStorage.removeItem(savedIndividualKey);
       rememberScenario.checked = false;
       scenarioStatus.textContent = "Saved scenario forgotten on this device. Current inputs are unchanged.";
+      document.getElementById("individual-input-status").textContent =
+        "Saved individual settings forgotten. Current inputs are unchanged.";
     } catch (error) {
       scenarioStatus.textContent = "Could not forget the saved scenario in this browser: " + String(error);
     }
@@ -581,6 +617,244 @@
       throw error;
     }
   };
+
+  const individualFields = document.getElementById("individual-sectors");
+  const individualResults = document.getElementById("individual-results");
+  const individualStatus = document.getElementById("individual-status");
+  const individualInputStatus = document.getElementById("individual-input-status");
+  const individualPreview = document.getElementById("individual-preview");
+  const individualReportText = document.getElementById("individual-report");
+  const individualLinkPreview = document.getElementById("individual-link-preview");
+  const individualLinkText = document.getElementById("individual-link-text");
+  const individualCopy = document.getElementById("individual-copy");
+  const individualShare = document.getElementById("individual-share");
+  const individualSave = document.getElementById("individual-save");
+  const individualLink = document.getElementById("individual-link");
+  const individualInputs = {};
+  const individualSliders = {};
+  const individualSummaries = {};
+  let individualReport = null;
+  let individualScenario = null;
+  let individualSnapshot = null;
+  let individualVersion = 0;
+  const individualButtons = [individualCopy, individualShare, individualSave, individualLink];
+  const clearIndividual = message => {
+    individualVersion += 1;
+    individualReport = null;
+    individualScenario = null;
+    individualSnapshot = null;
+    for (const button of individualButtons) button.disabled = true;
+    individualPreview.hidden = true;
+    individualPreview.open = false;
+    individualLinkPreview.hidden = true;
+    individualLinkPreview.open = false;
+    individualReportText.value = "";
+    individualLinkText.value = "";
+    individualResults.replaceChildren();
+    addText(individualResults, "p", message);
+    individualStatus.textContent = message;
+  };
+  const currentIndividual = () => {
+    if (individualReport === null || individualSnapshot === null ||
+        individualInputs[individualSnapshot.name].value !== individualSnapshot.value) {
+      clearIndividual("Inputs changed. Run a sector simulation again.");
+      return false;
+    }
+    return true;
+  };
+  rememberIndividual = () => {
+    if (!rememberScenario.checked) return;
+    const saved = {};
+    for (const name of sectors) {
+      const input = individualInputs[name];
+      const value = input.valueAsNumber;
+      if (input.value === "" || !Number.isFinite(value) || value < 0 || value > 100000) {
+        individualInputStatus.textContent =
+          "An individual input is invalid; the last saved individual settings are unchanged.";
+        return;
+      }
+      saved[name] = value;
+    }
+    try {
+      localStorage.setItem(savedIndividualKey, JSON.stringify(saved));
+      individualInputStatus.textContent = "Individual settings remembered only in this browser on this device.";
+    } catch (error) {
+      individualInputStatus.textContent = "Could not remember individual settings: " + String(error);
+    }
+  };
+  const runIndividual = name => {
+    const input = individualInputs[name];
+    const value = input.valueAsNumber;
+    if (input.value === "" || !Number.isFinite(value) || value < 0 || value > 100000) {
+      individualSummaries[name].textContent = "Enter a finite value from 0 to 100000.";
+      clearIndividual(pretty(name) + " needs a finite value from 0 to 100000.");
+      input.focus();
+      return;
+    }
+    const frame = Object.fromEntries(sectors.map(sector => [sector, sector === name ? value : 1]));
+    const timeline = simulate(frame, true);
+    individualSummaries[name].textContent = "Value " + value + ": initial " + timeline[0].state +
+      "; after simulated recovery " + timeline[timeline.length - 1].state + ".";
+    individualResults.replaceChildren();
+    addText(individualResults, "h3", pretty(name) + " simulated at " + value);
+    addText(individualResults, "p",
+      "Other sectors start neutral; changes and recovery are hypothetical, not real controls.");
+    for (const item of timeline) {
+      const cascades = Object.entries(item.cascades).filter(entry => entry[1] > 0)
+        .map(([key, amount]) => key.replace("_to_", " to ").replace(/_/g, " ") + ": +" + format(amount));
+      addText(individualResults, "p",
+        "Tick " + item.tick + " (" + (item.source === "supplied" ? "supplied" : "neutral recovery") +
+        "): " + item.state + "; peak " + format(item.peak) + "; composite " +
+        format(item.composite) + "; modeled cascades: " + (cascades.join("; ") || "none") +
+        (item.reasons.length ? "; HOLD triggers: " + item.reasons.join("; ") : ""));
+    }
+    individualReport = [
+      "Sol AI Lattice - Individual sector simulation",
+      "Hypothetical and advisory only; not live measurements, safety findings,",
+      "operator approval, a real control, or a real-world repair.",
+      ...Array.from(individualResults.querySelectorAll("h3, p"), node => node.textContent),
+      ""
+    ].join("\n");
+    individualScenario = {format: "sol-lattice-scenario", version: 1, sectors: frame,
+      votes: 0, recover: true};
+    individualSnapshot = {name, value: input.value};
+    individualVersion += 1;
+    individualReportText.value = individualReport;
+    individualPreview.hidden = false;
+    individualLinkPreview.hidden = true;
+    for (const button of individualButtons) button.disabled = false;
+    individualStatus.textContent = "Sector simulation ready to copy, share, or save.";
+    rememberIndividual();
+  };
+  for (const name of sectors) {
+    const group = addText(individualFields, "details", "", "tick");
+    addText(group, "summary", pretty(name));
+    const numberLabel = addText(group, "label", "Simulated value (1 is neutral)");
+    const number = document.createElement("input");
+    number.type = "number";
+    number.min = "0";
+    number.max = "100000";
+    number.step = "any";
+    number.value = "1";
+    number.inputMode = "decimal";
+    numberLabel.appendChild(number);
+    const sliderLabel = addText(group, "label", "Adjust value from 0 to 10");
+    const slider = document.createElement("input");
+    slider.type = "range";
+    slider.min = "0";
+    slider.max = "10";
+    slider.step = "0.01";
+    slider.value = "1";
+    sliderLabel.appendChild(slider);
+    const run = addText(group, "button", "Run " + pretty(name) + " simulation", "secondary");
+    run.type = "button";
+    individualInputs[name] = number;
+    individualSliders[name] = slider;
+    individualSummaries[name] = addText(group, "p", "Run this sector to see its simulated summary.");
+    number.addEventListener("input", () => {
+      const value = number.valueAsNumber;
+      if (number.value !== "" && Number.isFinite(value) && value >= 0 && value <= 100000) {
+        slider.value = String(Math.min(value, 10));
+      }
+      individualSummaries[name].textContent = "Input changed. Run this sector again.";
+      clearIndividual("Inputs changed. Run a sector simulation again.");
+      rememberIndividual();
+    });
+    slider.addEventListener("input", () => {
+      number.value = slider.value;
+      individualSummaries[name].textContent = "Input changed. Run this sector again.";
+      clearIndividual("Inputs changed. Run a sector simulation again.");
+      rememberIndividual();
+    });
+    run.addEventListener("click", () => runIndividual(name));
+  }
+  try {
+    const stored = localStorage.getItem(savedIndividualKey);
+    if (stored !== null && rememberScenario.checked) {
+      const saved = JSON.parse(stored);
+      if (!saved || typeof saved !== "object" || Array.isArray(saved) ||
+          Object.keys(saved).length !== sectors.length || sectors.some(name =>
+            typeof saved[name] !== "number" || !Number.isFinite(saved[name]) ||
+            saved[name] < 0 || saved[name] > 100000)) {
+        throw new Error("Invalid saved individual settings.");
+      }
+      for (const name of sectors) {
+        individualInputs[name].value = String(saved[name]);
+        individualSliders[name].value = String(Math.min(saved[name], 10));
+      }
+      individualInputStatus.textContent = "Restored individual settings from this browser.";
+    }
+  } catch (error) {
+    individualInputStatus.textContent = "Could not restore individual settings: " + String(error);
+  }
+  individualCopy.addEventListener("click", async () => {
+    if (!currentIndividual()) return;
+    const version = individualVersion;
+    try {
+      if (!navigator.clipboard || typeof navigator.clipboard.writeText !== "function") {
+        throw new Error("Clipboard unavailable");
+      }
+      await navigator.clipboard.writeText(individualReport);
+      if (version === individualVersion) individualStatus.textContent = "Sector report copied; no file was saved.";
+    } catch (error) {
+      if (version === individualVersion) {
+        individualPreview.open = true;
+        individualReportText.focus();
+        individualReportText.select();
+        individualStatus.textContent = "Could not copy: " + String(error) + ". Copy the selected report instead.";
+      }
+    }
+  });
+  individualShare.addEventListener("click", async () => {
+    if (!currentIndividual()) return;
+    const version = individualVersion;
+    try {
+      if (typeof navigator.share !== "function") throw new Error("Sharing unavailable");
+      await navigator.share({title: "Individual sector simulation", text: individualReport});
+      if (version === individualVersion) individualStatus.textContent = "Report handed to your device's sharing menu.";
+    } catch (error) {
+      if (version === individualVersion) {
+        individualPreview.open = true;
+        individualStatus.textContent = "Could not share: " + String(error) + ". Copy the report instead.";
+      }
+    }
+  });
+  individualSave.addEventListener("click", () => {
+    if (!currentIndividual()) return;
+    try {
+      download(individualReport, "text/plain;charset=utf-8", "sol-lattice-sector-simulation.txt");
+      individualStatus.textContent = "Your browser was asked to save the sector report.";
+    } catch (error) {
+      individualStatus.textContent = "Could not request a save: " + String(error);
+    }
+  });
+  individualLink.addEventListener("click", async () => {
+    if (!currentIndividual()) return;
+    const version = individualVersion;
+    try {
+      const link = createScenarioLink(typeof location === "undefined" ? "" : location.href, individualScenario);
+      individualLinkText.value = link;
+      individualLinkPreview.hidden = false;
+      if (typeof navigator.share === "function") {
+        await navigator.share({title: "Individual sector scenario", url: link});
+      } else if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        await navigator.clipboard.writeText(link);
+      } else {
+        throw new Error("Sharing and clipboard unavailable");
+      }
+      if (version === individualVersion) individualStatus.textContent =
+        "Scenario link shared or copied. Opening it loads the combined simulator inputs; run to see results.";
+    } catch (error) {
+      if (version === individualVersion) {
+        if (!individualLinkPreview.hidden) {
+          individualLinkPreview.open = true;
+          individualLinkText.focus();
+          individualLinkText.select();
+        }
+        individualStatus.textContent = "Could not share scenario link: " + String(error);
+      }
+    }
+  });
 
   document.getElementById("run").addEventListener("click", () => {
     clearReport("Run a valid simulation to enable copying, saving, or sharing.");

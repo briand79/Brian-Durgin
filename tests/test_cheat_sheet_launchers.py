@@ -241,6 +241,26 @@ class VisualSimulationTests(unittest.TestCase):
             root.destroy()
 
     @unittest.skipUnless(os.name == "nt", "Windows visual interface")
+    def test_value_slider_controls_the_selected_sector(self):
+        root = self.visual.tk.Tk()
+        root.withdraw()
+        try:
+            app = self.visual.SimulationWindow(root)
+            app.sector.set("water")
+            app.value_scale.set(2.5)
+            self.assertEqual(app.value_var.get(), "2.5")
+            app.run()
+            self.assertIn("Tick 1 - simulated input: HOLD", app.output.get("1.0", "end"))
+            app.value_var.set("42")
+            self.assertEqual(app.value_var.get(), "42")
+            self.assertAlmostEqual(app.value_scale.get(), 10)
+            app.value_var.set("0.5")
+            self.assertAlmostEqual(app.value_scale.get(), 0.5)
+            self.assertEqual(json.loads(self.visual.SETTINGS_PATH.read_text())["value"], "0.5")
+        finally:
+            root.destroy()
+
+    @unittest.skipUnless(os.name == "nt", "Windows visual interface")
     def test_window_runs_and_displays_errors(self):
         root = self.visual.tk.Tk()
         try:

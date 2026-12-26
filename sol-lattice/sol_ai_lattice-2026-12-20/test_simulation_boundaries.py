@@ -482,7 +482,11 @@ for (const name of ["fields", "error", "results", "stages", "votes", "recover",
                     "compare-examples", "save-example-comparison", "comparison-status",
                     "example-comparison", "scenario-status", "remember-scenario",
                     "forget-scenario", "share-scenario", "scenario-link-status",
-                    "scenario-link-preview", "scenario-link-text"]) ids[name] = new Element("div");
+                    "scenario-link-preview", "scenario-link-text",
+                    "individual-sectors", "individual-input-status", "individual-results",
+                    "individual-status", "individual-preview", "individual-report",
+                    "individual-link-preview", "individual-link-text", "individual-copy",
+                    "individual-share", "individual-save", "individual-link"]) ids[name] = new Element("div");
 ids.votes.value = "0";
 ids.recover.checked = true;
 ids["remember-scenario"].checked = true;
@@ -510,6 +514,9 @@ const linkedHash = "#scenario=" + encodeURIComponent(JSON.stringify(linkedScenar
 storedScenarios.set("sol-lattice-offline-scenario-v1", JSON.stringify({
   ...linkedScenario, sectors: {...linkedScenario.sectors, electric: 99}, votes: 11, recover: false
 }));
+storedScenarios.set("sol-lattice-individual-inputs-v1", JSON.stringify({
+  ...linkedScenario.sectors, water: 3
+}));
 globalThis.location = {
   protocol: "https:", href: "https://briand79.github.io/Brian-Durgin/" + linkedHash,
   hash: linkedHash
@@ -527,6 +534,58 @@ globalThis.setTimeout = () => 1;
 vm.runInThisContext(script);
 (async () => {
   const electric = ids.fields.children[0].children[0];
+  assert.equal(ids["individual-sectors"].children.length, 15);
+  const electricSector = ids["individual-sectors"].children[0];
+  const sectorNumber = electricSector.children[1].children[0];
+  const sectorSlider = electricSector.children[2].children[0];
+  const sectorRun = electricSector.children[3];
+  assert.equal(ids["individual-sectors"].children[1].children[1].children[0].value, "3");
+  sectorSlider.value = "2";
+  sectorSlider.dispatch("input");
+  assert.equal(sectorNumber.value, "2");
+  sectorRun.click();
+  assert.match(ids["individual-results"].textContent, /Electric simulated at 2/);
+  assert.match(ids["individual-results"].textContent, /Tick 1 \\(supplied\\): HOLD/);
+  assert.equal(ids["individual-copy"].disabled, false);
+  assert.equal(electric.value, "1");
+  assert.equal(JSON.parse(localStorage.getItem("sol-lattice-individual-inputs-v1")).electric, 2);
+  for (const [index, group] of ids["individual-sectors"].children.entries()) {
+    const slider = group.children[2].children[0];
+    slider.value = "2";
+    slider.dispatch("input");
+    group.children[3].click();
+    const name = globalThis.solPhoneSimulator.sectors[index];
+    const frame = Object.fromEntries(globalThis.solPhoneSimulator.sectors.map(
+      sector => [sector, sector === name ? 2 : 1]));
+    const expected = globalThis.solPhoneSimulator.simulate(frame, true)[0].state;
+    assert.match(ids["individual-results"].textContent,
+      new RegExp("Tick 1 \\\\(supplied\\\\): " + expected));
+    assert.match(group.children[4].textContent, new RegExp("initial " + expected));
+    assert.equal(electric.value, "1");
+  }
+  assert.match(electricSector.children[4].textContent, /initial HOLD/);
+  sectorRun.click();
+  let sectorCopied;
+  navigator.clipboard = {writeText: async value => { sectorCopied = value; }};
+  await ids["individual-copy"].click();
+  assert.match(sectorCopied, /Individual sector simulation/);
+  let sectorLink;
+  navigator.share = async data => { sectorLink = data.url; };
+  await ids["individual-link"].click();
+  const linkedSector = JSON.parse(decodeURIComponent(sectorLink.split("#scenario=")[1]));
+  assert.equal(linkedSector.sectors.electric, 2);
+  assert.equal(linkedSector.sectors.water, 1);
+  navigator.share = undefined;
+  sectorNumber.value = "42";
+  sectorNumber.dispatch("input");
+  assert.equal(sectorSlider.value, "10");
+  assert.equal(ids["individual-copy"].disabled, true);
+  sectorNumber.value = "-1";
+  sectorNumber.dispatch("input");
+  sectorRun.click();
+  assert.match(ids["individual-status"].textContent, /finite value/);
+  assert.equal(JSON.parse(localStorage.getItem("sol-lattice-individual-inputs-v1")).electric, 42);
+  navigator.clipboard = undefined;
   assert.equal(electric.value, "1");
   assert.equal(ids.votes.value, "0");
   assert.match(ids["scenario-status"].textContent, /Shared-link scenario loaded/);
@@ -812,6 +871,7 @@ vm.runInThisContext(script);
   localStorage.setItem = (key, value) => { storedScenarios.set(key, value); };
   ids["forget-scenario"].click();
   assert.equal(localStorage.getItem("sol-lattice-offline-scenario-v1"), null);
+  assert.equal(localStorage.getItem("sol-lattice-individual-inputs-v1"), null);
   assert.equal(ids["remember-scenario"].checked, false);
   assert.equal(electric.value, "4");
   ids["forget-scenario"].click();

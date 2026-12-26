@@ -73,6 +73,15 @@ Select **Compare all examples** to see their simulated timelines and separate
 vote-gated recovery side by side without changing the current inputs or report.
 After comparing, choose **Save comparison (.txt)** to download that summary.
 
+Under **Individual sector simulations**, open any of the 15 sectors and adjust
+its slider or number field. Each individual run uses that value and starts all
+other sectors at neutral, then simulates neutral recovery. Its results can be
+copied, shared, or optionally saved; its scenario link opens the combined
+simulator with the same initial inputs. The slider covers 0 to 10; values up
+to 100000 can be typed. Individual settings are remembered locally when the
+existing remember option is enabled and removed by **Forget saved scenario**.
+Individual and combined inputs remain separate.
+
 Enter values for the 15 sectors and select **Run simulation**. Each run starts
 independently with one supplied frame; optional neutral recovery is enabled by
 default and adds up to four ticks. The page shows the simulated state, model
