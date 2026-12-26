@@ -274,6 +274,25 @@ class SimulationBoundaryTests(unittest.TestCase):
         page = application_lattice_simulation.render_comparison(report)
         self.assertIn("A rapid increase was detected in water.", page)
 
+    def test_application_tick_metrics_match_model_and_render_for_sequences(self):
+        report = application_lattice_simulation.build_sequence_report(
+            ("energy-water",), [0, 1]
+        )
+        timeline = report["scenarios"][0]["timeline"]
+        model = SolAILattice()
+        for item, value in zip(timeline, (0, 1)):
+            record = model.tick({"electric": value})
+            self.assertEqual(item["modeled_peak"], record["peak"])
+            self.assertEqual(item["modeled_composite"], record["composite"])
+            self.assertEqual(item["rapid_increase_detected"], bool(record["spike"]))
+        self.assertFalse(timeline[0]["rapid_increase_detected"])
+        self.assertTrue(timeline[1]["rapid_increase_detected"])
+        page = application_lattice_simulation.render_comparison(report)
+        self.assertIn("Simulated inputs: electric: 0.0", page)
+        self.assertIn("Simulated inputs: all sectors neutral (1.0)", page)
+        self.assertIn("Modeled peak: 1; composite: 1; rapid increase: yes", page)
+        self.assertIn("not a live alert or measurement", page)
+
     def test_custom_frames_optional_recovery_handles_return_to_neutral(self):
         cases = [
             (2, ["HOLD", "HOLD", "HOLD", "IDLE"], 3),

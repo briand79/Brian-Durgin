@@ -62,6 +62,9 @@ def _record_tick(lattice, frame):
         "last_hold_triggers": status["last_hold_triggers"],
         "release_blockers": status["release"]["last_frame_blockers"],
         "remaining_calm_ticks": status["release"]["remaining_calm_ticks"],
+        "modeled_peak": record["peak"],
+        "modeled_composite": record["composite"],
+        "rapid_increase_detected": bool(record["spike"]),
         "modeled_cascades": record["cascades"],
     }
 
@@ -366,26 +369,28 @@ def render_comparison(report):
                     ).format(triggers or "None reported", blockers or "None", item["remaining_calm_ticks"])
                 state = item["simulation_state"]
                 label = STATE_TEAM_LABELS[state]
-                input_detail = ""
-                if report["type"] in ("application_lattice_custom_frames",
-                                       "application_lattice_custom_frames_comparison"):
-                    inputs = [
-                        "{}: {}".format(html.escape(name.replace("_", " ")),
-                                        html.escape(str(value)))
-                        for name, value in item["input"].items() if value != 1.0
-                    ]
-                    input_detail = "<br>Simulated inputs: " + (
-                        "; ".join(inputs) if inputs else "all sectors neutral (1.0)"
+                inputs = [
+                    "{}: {}".format(html.escape(name.replace("_", " ")),
+                                    html.escape(str(value)))
+                    for name, value in item["input"].items() if value != 1.0
+                ]
+                input_detail = "<br>Simulated inputs: " + (
+                    "; ".join(inputs) if inputs else "all sectors neutral (1.0)"
+                )
+                if "input_origin" in item:
+                    input_detail += "<br>Tick source: " + (
+                        "supplied frame" if item["input_origin"] == "supplied"
+                        else "automatic neutral recovery"
                     )
-                    if "input_origin" in item:
-                        input_detail += "<br>Tick source: " + (
-                            "supplied frame" if item["input_origin"] == "supplied"
-                            else "automatic neutral recovery"
-                        )
+                modeled = "<br>Modeled peak: {}; composite: {}; rapid increase: {}".format(
+                    html.escape(format(item["modeled_peak"], ".8g")),
+                    html.escape(format(item["modeled_composite"], ".8g")),
+                    "yes" if item["rapid_increase_detected"] else "no",
+                )
                 steps.append(
-                    "<li><strong class=\"state-{}\">Tick {}: {} / {} label</strong>{}{}<br>{}</li>"
+                    "<li><strong class=\"state-{}\">Tick {}: {} / {} label</strong>{}{}{}<br>{}</li>"
                     .format(state.lower(), item["tick"], html.escape(state),
-                            html.escape(label), input_detail, hold_detail, detail)
+                            html.escape(label), input_detail, modeled, hold_detail, detail)
                 )
             cells.append("<td role=\"cell\">{}<ol>{}</ol></td>".format(mobile_label, "".join(steps)))
         rows.append("<tr role=\"row\"><th scope=\"row\" role=\"rowheader\">{}</th>{}</tr>".format(
@@ -462,6 +467,8 @@ health, or a live connection.</p>
 <p>Tick details show nonzero, unitless cascade deltas from the model, rounded
 to eight significant digits, not observations or predictions. No nonzero
 cascade does not mean a real system is healthy or unaffected.</p>
+<p>Modeled peak and composite are unitless and rounded to eight significant digits.
+Rapid increase is the model's simulated flag, not a live alert or measurement.</p>
 <h2>Simulation overview</h2>
 <p>HOLD ticks are counted over the entire simulated timeline. A final IDLE
 does not erase earlier HOLD ticks or imply real-world health.</p>
