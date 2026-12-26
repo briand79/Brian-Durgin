@@ -96,11 +96,14 @@ device** to stop automatic remembering, or select **Forget saved scenario** to
 remove the stored inputs. Browser storage may be unavailable in some file
 viewers; the page reports storage errors.
 
-Scenario files remain optional for transferring inputs between devices: use
-**Save scenario (.json)** and **Load a saved scenario (.json)**. A scenario file
-contains the 15 inputs, imaginary votes, and recovery setting, not results; a
-text report cannot be loaded as a scenario. Imported values are validated
-before replacing the current inputs. The simulator does not send files itself.
+On the hosted simulator, choose **Share scenario link** to send the inputs as a
+browser link instead of downloading a scenario file. The settings are encoded
+in the URL fragment, which is not sent to the server. Opening the link loads
+the inputs; select **Run simulation** to produce a result. Scenario files remain
+available for offline transfer with **Save scenario (.json)** and **Load a saved
+scenario (.json)**. They contain the 15 inputs, imaginary votes, and recovery
+setting, not results; a text report cannot be loaded as a scenario. Imported
+values are validated before replacing the current inputs.
 This browser implementation is checked against the Python model but does not
 include the separate team monitor, Q9 grid, record seals, or operator gate. Inputs are hypothetical,
 not telemetry; the page cannot control equipment or establish safety.

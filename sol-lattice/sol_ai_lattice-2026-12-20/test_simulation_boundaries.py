@@ -401,6 +401,39 @@ process.stdout.write(JSON.stringify({results, stages, rejected, rejectedVotes}))
                                  [item["remaining_calm_ticks"] for item in expected_recovery])
 
     @unittest.skipUnless(shutil.which("node"), "JavaScript runtime not available")
+    def test_phone_simulator_scenario_links_round_trip_and_validate(self):
+        page = (ROOT / "phone_simulator.html").read_text(encoding="utf-8")
+        script = page.split("<script>", 1)[1].split("</script>", 1)[0]
+        runner = """
+const assert = require("node:assert/strict");
+const vm = require("node:vm");
+const script = require("node:fs").readFileSync(0, "utf8");
+vm.runInThisContext(script);
+const api = globalThis.solPhoneSimulator;
+const scenario = {
+  format: "sol-lattice-scenario", version: 1,
+  sectors: Object.fromEntries(api.sectors.map(name => [name, name === "electric" ? 0 : 1])),
+  votes: 7, recover: false
+};
+const link = api.createScenarioLink("https://briand79.github.io/Brian-Durgin/?mode=test#old", scenario);
+assert.equal(link.split("#", 1)[0], "https://briand79.github.io/Brian-Durgin/?mode=test");
+assert.deepEqual(api.parseScenarioFragment(new URL(link).hash), scenario);
+assert.equal(api.parseScenarioFragment("#other=value"), null);
+assert.throws(() => api.createScenarioLink("file:///phone_simulator.html", scenario),
+  /hosted simulator/);
+const invalid = {...scenario, sectors: {...scenario.sectors, electric: 100001}};
+assert.throws(() => api.parseScenarioFragment("#scenario=" + encodeURIComponent(JSON.stringify(invalid))),
+  /Invalid or unsupported scenario/);
+process.stdout.write("scenario link checks passed");
+"""
+        result = subprocess.run(
+            [shutil.which("node"), "-e", runner], input=script,
+            capture_output=True, text=True, timeout=30,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout, "scenario link checks passed")
+
+    @unittest.skipUnless(shutil.which("node"), "JavaScript runtime not available")
     def test_phone_simulator_saves_and_shares_current_results_only(self):
         page = (ROOT / "phone_simulator.html").read_text(encoding="utf-8")
         script = page.split("<script>", 1)[1].split("</script>", 1)[0]
@@ -429,6 +462,7 @@ class Element {
   }
   remove() {}
   focus() {}
+  select() { this.selected = true; }
   querySelectorAll() {
     const found = [];
     function visit(node) {
@@ -447,7 +481,8 @@ for (const name of ["fields", "error", "results", "stages", "votes", "recover",
                     "run", "neutral", "save-scenario", "load-scenario", "example", "load-example",
                     "compare-examples", "save-example-comparison", "comparison-status",
                     "example-comparison", "scenario-status", "remember-scenario",
-                    "forget-scenario"]) ids[name] = new Element("div");
+                    "forget-scenario", "share-scenario", "scenario-link-status",
+                    "scenario-link-preview", "scenario-link-text"]) ids[name] = new Element("div");
 ids.votes.value = "0";
 ids.recover.checked = true;
 ids["remember-scenario"].checked = true;
@@ -455,11 +490,28 @@ ids.save.disabled = true;
 ids.share.disabled = true;
 ids["save-example-comparison"].disabled = true;
 ids["report-preview"].hidden = true;
+ids["scenario-link-preview"].hidden = true;
 Object.defineProperty(globalThis, "navigator", {value: {}, configurable: true});
 globalThis.document = {
   body: new Element("body"),
   getElementById: name => ids[name],
   createElement: tag => new Element(tag)
+};
+const linkedScenario = {
+  format: "sol-lattice-scenario", version: 1,
+  sectors: Object.fromEntries([
+    "electric", "water", "sewer", "trash", "gas", "hospitals", "police", "fire",
+    "military", "transport_comms", "housing", "plants", "organics", "rocks", "atmosphere"
+  ].map(name => [name, 1])),
+  votes: 0, recover: true
+};
+const linkedHash = "#scenario=" + encodeURIComponent(JSON.stringify(linkedScenario));
+storedScenarios.set("sol-lattice-offline-scenario-v1", JSON.stringify({
+  ...linkedScenario, sectors: {...linkedScenario.sectors, electric: 99}, votes: 11, recover: false
+}));
+globalThis.location = {
+  protocol: "https:", href: "https://briand79.github.io/Brian-Durgin/" + linkedHash,
+  hash: linkedHash
 };
 globalThis.URL = {
   createObjectURL(blob) { captured = blob; return "blob:test"; },
@@ -474,6 +526,10 @@ globalThis.setTimeout = () => 1;
 vm.runInThisContext(script);
 (async () => {
   const electric = ids.fields.children[0].children[0];
+  assert.equal(electric.value, "1");
+  assert.equal(ids.votes.value, "0");
+  assert.match(ids["scenario-status"].textContent, /Shared-link scenario loaded/);
+  assert.deepEqual(JSON.parse(localStorage.getItem("sol-lattice-offline-scenario-v1")), linkedScenario);
   assert.equal(ids.save.disabled, true);
   assert.equal(ids.share.disabled, true);
   assert.equal(ids["report-preview"].hidden, true);
@@ -576,6 +632,25 @@ vm.runInThisContext(script);
   assert.equal(scenario.votes, 7);
   assert.equal(scenario.recover, false);
   assert.equal(Object.keys(scenario.sectors).length, 15);
+  let sharedScenarioLink;
+  navigator.share = async data => { sharedScenarioLink = data; };
+  await ids["share-scenario"].click();
+  assert.equal(sharedScenarioLink.title, "Sol AI Lattice simulated scenario");
+  assert.ok(sharedScenarioLink.url.startsWith("https://briand79.github.io/Brian-Durgin/#scenario="));
+  assert.deepEqual(JSON.parse(decodeURIComponent(sharedScenarioLink.url.split("#scenario=")[1])), scenario);
+  assert.match(ids["scenario-link-status"].textContent, /link shared/);
+  assert.equal(ids["scenario-link-preview"].hidden, false);
+  navigator.share = undefined;
+  let copiedScenarioLink;
+  navigator.clipboard = {writeText: async link => { copiedScenarioLink = link; }};
+  await ids["share-scenario"].click();
+  assert.equal(copiedScenarioLink, sharedScenarioLink.url);
+  assert.match(ids["scenario-link-status"].textContent, /link copied/);
+  navigator.clipboard = undefined;
+  await ids["share-scenario"].click();
+  assert.equal(ids["scenario-link-preview"].open, true);
+  assert.equal(ids["scenario-link-text"].selected, true);
+  assert.equal(ids["scenario-link-text"].value, sharedScenarioLink.url);
   ids.run.click();
   ids.neutral.click();
   async function load(text, size = 100) {
