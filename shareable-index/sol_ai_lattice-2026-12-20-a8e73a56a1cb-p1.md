@@ -15,6 +15,7 @@ Links open files in the branch you are viewing.
 - [README.md](../sol-lattice/sol_ai_lattice-2026-12-20/README.md)
 - [red_team_monitor_tb.v](../sol-lattice/sol_ai_lattice-2026-12-20/red_team_monitor_tb.v)
 - [REPOSITORY_OVERVIEW.md](../sol-lattice/sol_ai_lattice-2026-12-20/REPOSITORY_OVERVIEW.md)
+- [simulation_workbench.py](../sol-lattice/sol_ai_lattice-2026-12-20/simulation_workbench.py)
 - [sol_ai_lattice.py](../sol-lattice/sol_ai_lattice-2026-12-20/sol_ai_lattice.py)
 - [sol_lattice_demo.py](../sol-lattice/sol_ai_lattice-2026-12-20/sol_lattice_demo.py)
 - [sol_lattice_visual.py](../sol-lattice/sol_ai_lattice-2026-12-20/sol_lattice_visual.py)

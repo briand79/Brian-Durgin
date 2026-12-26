@@ -11,6 +11,7 @@ Links open files in the branch you are viewing.
 - [launchers/browse_sol_lattice.py](../tools/launchers/browse_sol_lattice.py)
 - [launchers/README.md](../tools/launchers/README.md)
 - [launchers/RUN_SOL_LATTICE.cmd](../tools/launchers/RUN_SOL_LATTICE.cmd)
+- [launchers/SIMULATION_WORKBENCH.cmd](../tools/launchers/SIMULATION_WORKBENCH.cmd)
 - [launchers/TRY_SOL_LATTICE.cmd](../tools/launchers/TRY_SOL_LATTICE.cmd)
 - [launchers/VISUAL_SOL_LATTICE.cmd](../tools/launchers/VISUAL_SOL_LATTICE.cmd)
 - [README.md](../tools/README.md)

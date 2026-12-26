@@ -291,6 +291,101 @@ class VisualSimulationTests(unittest.TestCase):
     importlib.util.find_spec("tkinter") and importlib.util.find_spec("_tkinter"),
     "Tkinter is not installed",
 )
+class SimulationWorkbenchTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        with mock.patch.object(sys, "path", [str(SUBSYSTEM)] + sys.path):
+            spec = importlib.util.spec_from_file_location("simulation_workbench", SUBSYSTEM / "simulation_workbench.py")
+            cls.workbench = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(cls.workbench)
+
+    def test_each_profile_runs_its_distinct_model(self):
+        expected = {
+            "Application lattice": '"simulation_only": true',
+            "Green team": '"control_available": false',
+            "Q9 advisory": '"advisory_only": true',
+            "Plane Omega Prime": '"paper and simulation only"',
+            "Event Horizon Gate 07": '"equatorial_density_J_per_m3"',
+        }
+        for profile, marker in expected.items():
+            with self.subTest(profile=profile):
+                inputs = {key: item[1] for key, item in self.workbench.PROFILES[profile].items()}
+                report = self.workbench.run_model(profile, inputs)
+                self.assertIn(marker, report)
+
+    def test_invalid_scenarios_are_rejected(self):
+        for profile, inputs in (
+            ("Q9 advisory", {"amplitudes": "1,2"}),
+            ("Event Horizon Gate 07", {"radius": "nan", "wall_scale": "4", "speed": "0.1"}),
+            ("Application lattice", {"scenario": "energy-water", "value": "-1"}),
+        ):
+            with self.subTest(profile=profile), self.assertRaises(ValueError):
+                self.workbench.validate_inputs(profile, inputs)
+        with self.assertRaises(ValueError):
+            self.workbench.parse_scenario('{"type":"other","version":1,"simulator":"Q9 advisory","inputs":{}}')
+
+    @unittest.skipUnless(os.name == "nt", "Windows visual interface")
+    def test_copy_save_scenario_and_remember(self):
+        with tempfile.TemporaryDirectory() as directory, mock.patch.object(
+                self.workbench, "SETTINGS", Path(directory) / "inputs.json"):
+            root = self.workbench.tk.Tk()
+            root.withdraw()
+            try:
+                app = self.workbench.Workbench(root)
+                app.variables["value"].set("3")
+                app.persist_changed()
+                self.assertEqual(json.loads(self.workbench.SETTINGS.read_text())["Application lattice"]["value"], "3")
+                app.run()
+                with mock.patch.object(root, "clipboard_clear"), \
+                        mock.patch.object(root, "clipboard_append") as append:
+                    app.copy_results()
+                    self.assertEqual(append.call_args.args[0], app.report)
+                    app.copy_scenario()
+                    scenario = append.call_args.args[0]
+                report_path = Path(directory) / "report.txt"
+                with mock.patch.object(self.workbench.filedialog, "asksaveasfilename", return_value=str(report_path)):
+                    app.save_results()
+                self.assertEqual(report_path.read_text(encoding="utf-8"), app.report)
+                app.profile.set("Q9 advisory")
+                app.select_profile()
+                with mock.patch.object(self.workbench.simpledialog, "askstring", return_value=scenario):
+                    app.paste_scenario()
+                self.assertEqual(app.profile.get(), "Application lattice")
+                self.assertEqual(app.current_inputs()["value"], "3")
+                with mock.patch.object(self.workbench.simpledialog, "askstring", return_value="bad"):
+                    app.paste_scenario()
+                self.assertIn("Could not load scenario", app.status.cget("text"))
+                app.variables["value"].set("4")
+                app.profile.set("Q9 advisory")
+                app.select_profile()
+                self.assertEqual(json.loads(self.workbench.SETTINGS.read_text())["Application lattice"]["value"], "4")
+                app.variables["amplitudes"].set("2,1,1,1,1,1,1,1,1")
+                app.persist_changed()
+                app2 = self.workbench.Workbench(self.workbench.tk.Toplevel(root))
+                self.assertEqual(app2.current_inputs()["value"], "4")
+                app2.profile.set("Q9 advisory")
+                app2.select_profile()
+                self.assertEqual(app2.current_inputs()["amplitudes"], "2,1,1,1,1,1,1,1,1")
+                app2.root.destroy()
+                app.profile.set("Application lattice")
+                app.select_profile()
+                app.variables["value"].set("bad")
+                app.persist_changed()
+                self.assertEqual(json.loads(self.workbench.SETTINGS.read_text())["Application lattice"]["value"], "4")
+                app.run()
+                self.assertIsNone(app.report)
+                self.assertEqual(str(app.copy_button["state"]), "disabled")
+                app.forget()
+                self.assertFalse(self.workbench.SETTINGS.exists())
+                self.assertFalse(app.remember.get())
+            finally:
+                root.destroy()
+
+
+@unittest.skipUnless(
+    importlib.util.find_spec("tkinter") and importlib.util.find_spec("_tkinter"),
+    "Tkinter is not installed",
+)
 class VisualFileBrowserTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

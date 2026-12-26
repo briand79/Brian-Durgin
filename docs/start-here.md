@@ -67,6 +67,18 @@ Windows** for images or other file types. The browser does not automatically
 run files. It requires Python's Tkinter component and does not provide a
 separate interface for every tool.
 
+For other models, double-click `tools/launchers/SIMULATION_WORKBENCH.cmd`.
+Choose Application lattice, Green team, Q9 advisory, Plane Omega Prime, or
+Event Horizon Gate 07. The screen runs the corresponding local model and
+provides **Copy results**, optional **Save results**, **Copy scenario**, and
+**Paste scenario**. It remembers valid inputs per model on the laptop;
+**Forget saved inputs** removes them and turns remembering off. Sharing is
+manual by pasting text; nothing is automatically sent or synchronized.
+Workbench scenarios are not interchangeable with phone links or the separate
+desktop visual simulator. Plane Omega uses its fixed built-in scenarios;
+the Green team choices are offline scenarios, not a live monitor. The
+workbench does not cover every archived simulation or add phone browser access.
+
 ## Subsystems
 
 - **Sol Lattice:** [Start and tests](../sol-lattice/sol_ai_lattice-2026-12-20/lattice/cheat-sheets/start-here.md) |
