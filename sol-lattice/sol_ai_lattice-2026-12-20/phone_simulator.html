@@ -79,6 +79,36 @@
       <textarea id="individual-link-text" rows="3" readonly></textarea>
     </details>
   </section>
+  <section class="panel" aria-labelledby="pair-heading">
+    <h2 id="pair-heading">Compare two sector scenarios</h2>
+    <p>Adjust A and B independently. Each starts a new model with its selected sector
+    at the supplied value and all others neutral (1). Neither case changes the individual
+    or combined inputs. This compares hypothetical outcomes, not real-world improvements.</p>
+    <div id="pair-fields" class="fields"></div>
+    <label><input id="pair-recover" type="checkbox" checked> Simulate neutral recovery in both cases</label>
+    <p class="muted">Sliders cover 0 to 10; number fields accept 0 to 100000.
+    Returning to neutral can itself trigger HOLD. IDLE is not operator approval.</p>
+    <div class="actions">
+      <button id="pair-run" type="button">Compare scenarios</button>
+      <button id="pair-copy" class="secondary" type="button" disabled>Copy comparison</button>
+      <button id="pair-share" class="secondary" type="button" disabled>Share comparison</button>
+      <button id="pair-save" class="secondary" type="button" disabled>Save comparison (.txt)</button>
+      <button id="pair-link" class="secondary" type="button">Share comparison link</button>
+    </div>
+    <p id="pair-status" role="status">Adjust the cases and compare them.</p>
+    <p id="pair-storage-status" class="muted" role="status">Uses the remember/forget choice below; nothing is automatically shared.</p>
+    <div id="pair-results" aria-live="polite"></div>
+    <details id="pair-preview" hidden>
+      <summary>View comparison for manual copy</summary>
+      <label for="pair-report">Select and copy the report.</label>
+      <textarea id="pair-report" rows="10" readonly></textarea>
+    </details>
+    <details id="pair-link-preview" hidden>
+      <summary>View comparison link for manual copy</summary>
+      <label for="pair-link-text">Anyone with the link can read these inputs.</label>
+      <textarea id="pair-link-text" rows="3" readonly></textarea>
+    </details>
+  </section>
   <section class="panel" aria-labelledby="input-heading">
     <h2 id="input-heading">1. Choose simulated inputs</h2>
     <p>Enter a value from 0 to 100000 for each sector. <strong>1 is neutral.</strong>
@@ -329,9 +359,29 @@
     return base + "#scenario=" + encodeURIComponent(JSON.stringify(validateScenario(scenario)));
   }
 
+  function validateComparison(data) {
+    if (!data || data.format !== "sol-lattice-comparison" || data.version !== 1 ||
+        typeof data.recover !== "boolean" || !Array.isArray(data.cases) || data.cases.length !== 2 ||
+        data.cases.some(item => !item || !sectors.includes(item.sector) ||
+          typeof item.value !== "number" || !Number.isFinite(item.value) ||
+          item.value < 0 || item.value > 100000)) {
+      throw new Error("Invalid or unsupported comparison.");
+    }
+    return {format: data.format, version: 1, recover: data.recover,
+      cases: data.cases.map(item => ({sector: item.sector, value: item.value}))};
+  }
+
+  function compareSectors(data) {
+    const comparison = validateComparison(data);
+    return comparison.cases.map(item => {
+      const frame = Object.fromEntries(sectors.map(name => [name, name === item.sector ? item.value : 1]));
+      return {sector: item.sector, value: item.value, timeline: simulate(frame, comparison.recover)};
+    });
+  }
+
   globalThis.solPhoneSimulator = {
     sectors, simulate, fourStage, makeReport, validateScenario,
-    parseScenarioFragment, createScenarioLink
+    parseScenarioFragment, createScenarioLink, validateComparison, compareSectors
   };
   if (typeof document === "undefined") return;
 
@@ -372,7 +422,9 @@
   const forgetScenario = document.getElementById("forget-scenario");
   const savedScenarioKey = "sol-lattice-offline-scenario-v1";
   const savedIndividualKey = "sol-lattice-individual-inputs-v1";
+  const savedComparisonKey = "sol-lattice-comparison-v1";
   let rememberIndividual = () => {};
+  let rememberComparison = () => {};
   let report = null;
   let reportInputs = null;
   let reportVersion = 0;
@@ -455,6 +507,7 @@
     if (rememberScenario.checked) {
       rememberCurrentScenario();
       rememberIndividual();
+      rememberComparison();
     } else {
       scenarioStatus.textContent = "Remembering is off. The saved scenario remains until you choose Forget saved scenario.";
     }
@@ -463,10 +516,13 @@
     try {
       localStorage.removeItem(savedScenarioKey);
       localStorage.removeItem(savedIndividualKey);
+      localStorage.removeItem(savedComparisonKey);
       rememberScenario.checked = false;
       scenarioStatus.textContent = "Saved scenario forgotten on this device. Current inputs are unchanged.";
       document.getElementById("individual-input-status").textContent =
         "Saved individual settings forgotten. Current inputs are unchanged.";
+      document.getElementById("pair-storage-status").textContent =
+        "Saved comparison inputs forgotten. Current inputs are unchanged.";
     } catch (error) {
       scenarioStatus.textContent = "Could not forget the saved scenario in this browser: " + String(error);
     }
@@ -617,6 +673,249 @@
       throw error;
     }
   };
+
+  const pairFields = document.getElementById("pair-fields");
+  const pairRecover = document.getElementById("pair-recover");
+  const pairResults = document.getElementById("pair-results");
+  const pairStatus = document.getElementById("pair-status");
+  const pairStorageStatus = document.getElementById("pair-storage-status");
+  const pairPreview = document.getElementById("pair-preview");
+  const pairReportText = document.getElementById("pair-report");
+  const pairLinkPreview = document.getElementById("pair-link-preview");
+  const pairLinkText = document.getElementById("pair-link-text");
+  const pairCopy = document.getElementById("pair-copy");
+  const pairShare = document.getElementById("pair-share");
+  const pairSave = document.getElementById("pair-save");
+  const pairInputs = [];
+  let pairReport = null;
+  let pairSnapshot = null;
+  let pairVersion = 0;
+  const pairInputSnapshot = () => JSON.stringify({
+    cases: pairInputs.map(item => [item.sector.value, item.value.value]), recover: pairRecover.checked
+  });
+  const clearPair = message => {
+    pairVersion += 1;
+    pairReport = null;
+    pairSnapshot = null;
+    for (const button of [pairCopy, pairShare, pairSave]) button.disabled = true;
+    pairReportText.value = "";
+    pairPreview.hidden = true;
+    pairPreview.open = false;
+    pairLinkPreview.hidden = true;
+    pairLinkText.value = "";
+    pairResults.replaceChildren();
+    pairStatus.textContent = message;
+  };
+  const readPair = () => validateComparison({
+    format: "sol-lattice-comparison", version: 1, recover: pairRecover.checked,
+    cases: pairInputs.map(item => ({sector: item.sector.value,
+      value: item.value.value === "" ? NaN : item.value.valueAsNumber}))
+  });
+  rememberComparison = () => {
+    if (!rememberScenario.checked) return;
+    let data;
+    try {
+      data = readPair();
+    } catch (error) {
+      pairStorageStatus.textContent = "Incomplete or invalid comparison; saved inputs unchanged.";
+      return;
+    }
+    try {
+      localStorage.setItem(savedComparisonKey, JSON.stringify(data));
+      pairStorageStatus.textContent = "Comparison inputs remembered only in this browser on this device.";
+    } catch (error) {
+      pairStorageStatus.textContent = "Could not remember comparison: " + String(error);
+    }
+  };
+  const pairChanged = () => {
+    clearPair("Inputs changed. Compare again to copy, share, or save.");
+    rememberComparison();
+  };
+  for (const [index, label] of ["A", "B"].entries()) {
+    const card = addText(pairFields, "div", "", "tick");
+    addText(card, "h3", "Scenario " + label);
+    const sectorLabel = addText(card, "label", "Sector");
+    const sector = document.createElement("select");
+    for (const name of sectors) {
+      const option = addText(sector, "option", pretty(name));
+      option.value = name;
+    }
+    sector.value = "electric";
+    sectorLabel.appendChild(sector);
+    const valueLabel = addText(card, "label", "Simulated value (1 is neutral)");
+    const value = document.createElement("input");
+    value.type = "number";
+    value.min = "0";
+    value.max = "100000";
+    value.step = "any";
+    value.inputMode = "decimal";
+    value.value = index === 0 ? "2" : "1";
+    valueLabel.appendChild(value);
+    const sliderLabel = addText(card, "label", "Adjust from 0 to 10");
+    const slider = document.createElement("input");
+    slider.type = "range";
+    slider.min = "0";
+    slider.max = "10";
+    slider.step = "0.01";
+    slider.value = value.value;
+    sliderLabel.appendChild(slider);
+    pairInputs.push({sector, value, slider});
+    sector.addEventListener("change", pairChanged);
+    value.addEventListener("input", () => {
+      if (value.value !== "" && Number.isFinite(value.valueAsNumber) && value.valueAsNumber >= 0) {
+        slider.value = String(Math.min(value.valueAsNumber, 10));
+      }
+      pairChanged();
+    });
+    slider.addEventListener("input", () => {
+      value.value = slider.value;
+      pairChanged();
+    });
+  }
+  pairRecover.addEventListener("change", pairChanged);
+  const applyPair = data => {
+    const comparison = validateComparison(data);
+    comparison.cases.forEach((item, index) => {
+      pairInputs[index].sector.value = item.sector;
+      pairInputs[index].value.value = String(item.value);
+      pairInputs[index].slider.value = String(Math.min(item.value, 10));
+    });
+    pairRecover.checked = comparison.recover;
+    clearPair("Comparison inputs loaded. Select Compare scenarios to see results.");
+  };
+  try {
+    const fragment = typeof location === "undefined" ? "" : location.hash;
+    const parameters = new URLSearchParams(String(fragment || "").replace(/^#/, ""));
+    const linked = parameters.has("comparison");
+    const saved = linked ? parameters.get("comparison") : localStorage.getItem(savedComparisonKey);
+    if (saved !== null) {
+      if (saved.length > 8192) throw new Error("Comparison is too large.");
+      applyPair(JSON.parse(saved));
+      if (linked) rememberComparison();
+    }
+  } catch (error) {
+    pairStatus.textContent = "Could not load comparison inputs: " + String(error);
+  }
+  document.getElementById("pair-run").addEventListener("click", () => {
+    clearPair("Enter valid inputs for both cases.");
+    let data;
+    try {
+      data = readPair();
+    } catch (error) {
+      pairStatus.textContent = String(error);
+      return;
+    }
+    const cases = compareSectors(data);
+    const rows = [];
+    const wrapper = addText(pairResults, "div", "", "table-wrap");
+    const table = addText(wrapper, "table", "");
+    addText(table, "caption", "Independent hypothetical outcomes (not a safety ranking)");
+    const heading = addText(addText(table, "thead", ""), "tr", "");
+    for (const title of ["Metric", "Scenario A", "Scenario B"]) {
+      addText(heading, "th", title).scope = "col";
+    }
+    const body = addText(table, "tbody", "");
+    const addRow = (label, values) => {
+      const row = addText(body, "tr", "");
+      const header = addText(row, "th", label);
+      header.scope = "row";
+      for (const value of values) addText(row, "td", String(value));
+      rows.push(label + " | " + values.join(" | "));
+    };
+    addRow("Input", cases.map(item => pretty(item.sector) + ": " + item.value));
+    addRow("Initial state", cases.map(item => item.timeline[0].state));
+    addRow("Final state", cases.map(item => item.timeline[item.timeline.length - 1].state));
+    addRow("HOLD ticks / total", cases.map(item => item.timeline.filter(tick => tick.state === "HOLD").length + " / " + item.timeline.length));
+    addRow("Initial modeled peak", cases.map(item => format(item.timeline[0].peak)));
+    addRow("Initial modeled composite", cases.map(item => format(item.timeline[0].composite)));
+    addRow("Initial cascades", cases.map(item => Object.entries(item.timeline[0].cascades)
+      .filter(entry => entry[1] > 0).map(([name, amount]) => name.replace("_to_", " to ").replace(/_/g, " ") +
+        ": +" + format(amount)).join("; ") || "none"));
+    addRow("Initial HOLD triggers", cases.map(item => item.timeline[0].reasons.join("; ") || "none"));
+    const maxTicks = Math.max(...cases.map(item => item.timeline.length));
+    for (let index = 0; index < maxTicks; index += 1) {
+      addRow("Tick " + (index + 1), cases.map(item => {
+        const tick = item.timeline[index];
+        return tick ? tick.state + " (" + (tick.source === "supplied" ? "supplied" : "neutral recovery") +
+          "); calm ticks remaining: " + tick.remaining : "No tick (case already ended)";
+      }));
+    }
+    pairReport = ["Sol AI Lattice - Side-by-side sector comparison",
+      "Hypothetical and advisory only. Not live data, operator approval, a safety ranking, or a real repair.",
+      "Each case starts independently; all other sectors start neutral (1).",
+      "Neutral recovery: " + (data.recover ? "enabled" : "disabled"),
+      "Metric | Scenario A | Scenario B", ...rows, ""].join("\n");
+    pairSnapshot = pairInputSnapshot();
+    pairReportText.value = pairReport;
+    pairPreview.hidden = false;
+    for (const button of [pairCopy, pairShare, pairSave]) button.disabled = false;
+    pairStatus.textContent = "Comparison ready to copy, share, or optionally save.";
+    rememberComparison();
+  });
+  const currentPair = () => {
+    if (pairReport === null || pairSnapshot !== pairInputSnapshot()) {
+      clearPair("Inputs changed. Compare again before exporting.");
+      return false;
+    }
+    return true;
+  };
+  for (const [button, action] of [[pairCopy, "copy"], [pairShare, "share"]]) {
+    button.addEventListener("click", async () => {
+      if (!currentPair()) return;
+      const version = pairVersion;
+      try {
+        if (action === "share") {
+          if (typeof navigator.share !== "function") throw new Error("Sharing unavailable");
+          await navigator.share({title: "Sol AI Lattice comparison", text: pairReport});
+        } else {
+          if (!navigator.clipboard || typeof navigator.clipboard.writeText !== "function") throw new Error("Clipboard unavailable");
+          await navigator.clipboard.writeText(pairReport);
+        }
+        if (version === pairVersion) pairStatus.textContent = action === "copy" ?
+          "Comparison copied. No file saved." : "Comparison handed to your device's sharing menu.";
+      } catch (error) {
+        if (version === pairVersion) {
+          pairPreview.open = true;
+          pairReportText.focus();
+          pairReportText.select();
+          pairStatus.textContent = "Could not " + action + ": " + String(error) + ". Copy the report below instead.";
+        }
+      }
+    });
+  }
+  pairSave.addEventListener("click", () => {
+    if (!currentPair()) return;
+    try {
+      download(pairReport, "text/plain;charset=utf-8", "sol-lattice-sector-comparison.txt");
+      pairStatus.textContent = "Your browser was asked to save the comparison.";
+    } catch (error) {
+      pairStatus.textContent = "Could not request a save: " + String(error);
+    }
+  });
+  document.getElementById("pair-link").addEventListener("click", async () => {
+    const version = pairVersion;
+    try {
+      const data = readPair();
+      const base = (typeof location === "undefined" ? "" : location.href).split("#", 1)[0];
+      if (!/^https?:\/\//i.test(base)) throw new Error("Open the hosted simulator to share a comparison link.");
+      const link = base + "#comparison=" + encodeURIComponent(JSON.stringify(data));
+      pairLinkText.value = link;
+      pairLinkPreview.hidden = false;
+      if (typeof navigator.share === "function") await navigator.share({title: "Sol AI Lattice comparison inputs", url: link});
+      else if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") await navigator.clipboard.writeText(link);
+      else throw new Error("Sharing and clipboard unavailable");
+      if (version === pairVersion) pairStatus.textContent = "Comparison link shared or copied. Anyone with it can read the inputs.";
+    } catch (error) {
+      if (version === pairVersion) {
+        if (!pairLinkPreview.hidden) {
+          pairLinkPreview.open = true;
+          pairLinkText.focus();
+          pairLinkText.select();
+        }
+        pairStatus.textContent = "Could not share comparison link: " + String(error);
+      }
+    }
+  });
 
   const individualFields = document.getElementById("individual-sectors");
   const individualResults = document.getElementById("individual-results");

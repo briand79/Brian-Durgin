@@ -20,6 +20,14 @@ sectors at neutral and shows modeled recovery and cascades. The slider covers
 download; saving a report is optional. Individual settings use the same
 remember/forget choice as the combined scenario.
 
+Use **Compare two sector scenarios** to select a sector and value for A and B,
+then compare their independent timelines, HOLD counts, modeled peaks,
+composites, and initial cascades. Recovery can be turned off for both cases.
+The comparison does not change other simulator inputs or rank real-world safety.
+Copy or share its report without downloading; saving is optional. Its scenario
+link loads both cases without running them. Anyone with the link can read the
+inputs. Valid comparison settings use the existing remember/forget choice.
+
 This is the application lattice simulation and its four-stage demonstration,
 not every simulator in the repository. It does not include the separate team
 monitor, Q9 grids, record seals, or operator gate. For the other local
