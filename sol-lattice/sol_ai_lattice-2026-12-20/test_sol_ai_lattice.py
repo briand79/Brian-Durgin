@@ -226,6 +226,35 @@ def main():
     )
     falling = high_cascade.tick({"electric": 998, "water": 99999})
     check(falling["spike"] == 0, "decreasing high cascade is not a spike")
+
+    fault_baseline = SolAILattice()
+    fault_baseline.tick({"electric": 0})
+    for bad_frame in ({"electric": float("nan")}, {"unknown": 1}):
+        faulty = fault_baseline.tick(bad_frame)
+        check(faulty["data_quality_flag"] == 1, "invalid baseline frame remains flagged")
+        check(fault_baseline.previous["electric"] == 0, "fault does not replace valid baseline")
+    rebound = fault_baseline.tick({"electric": 1})
+    check(rebound["spike"] == 1 and rebound["state"] == "HOLD",
+          "rebound after faults compares to last valid frame")
+    check("A rapid increase was detected in electric." in
+          fault_baseline.status_report()["last_hold_triggers"],
+          "rebound after faults identifies the sector")
+    check(fault_baseline.tick({"electric": 1})["spike"] == 0,
+          "valid rebound updates the baseline")
+
+    steady_baseline = SolAILattice(trip_limit=5, reset_limit=2.5)
+    steady_baseline.tick({"electric": 2})
+    steady_baseline.tick({"electric": float("nan")})
+    check(steady_baseline.tick({"electric": 2})["spike"] == 0,
+          "fault placeholder does not create a false spike")
+    fault_with_stress = SolAILattice()
+    fault_with_stress.tick({"electric": 0})
+    partial_stress = fault_with_stress.tick({"electric": float("nan"), "gas": 2})
+    check(partial_stress["data_quality_flag"] == 1 and partial_stress["state"] == "HOLD",
+          "valid stress in a faulty frame still triggers hold")
+    check(fault_with_stress.previous["electric"] == 0 and
+          fault_with_stress.previous["gas"] == 1,
+          "faulty frame leaves the entire baseline unchanged")
     composite_lattice = SolAILattice()
     composite_lattice.tick({name: 2.0 for name in SECTORS})
     check(
