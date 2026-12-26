@@ -68,6 +68,7 @@ Loading replaces current inputs and settings; select **Run simulation** to see
 the results. These examples are invented, not actual readings or votes.
 Select **Compare all examples** to see their simulated timelines and separate
 vote-gated recovery side by side without changing the current inputs or report.
+After comparing, choose **Save comparison (.txt)** to download that summary.
 
 Enter values for the 15 sectors and select **Run simulation**. Each run starts
 independently with one supplied frame; optional neutral recovery is enabled by

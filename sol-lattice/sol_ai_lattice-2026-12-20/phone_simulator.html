@@ -64,6 +64,8 @@
     All other sectors are 1 and neutral recovery is enabled. Examples are invented, not real readings.</p>
     <button id="load-example" class="secondary" type="button">Load example</button>
     <button id="compare-examples" class="secondary" type="button">Compare all examples</button>
+    <button id="save-example-comparison" class="secondary" type="button" disabled>Save comparison (.txt)</button>
+    <p id="comparison-status" class="muted" role="status">Compare examples to enable saving their summary.</p>
     <div id="example-comparison" aria-live="polite">
       <p class="muted">Compare the three invented examples without changing current inputs.</p>
     </div>
@@ -314,6 +316,7 @@
     return element;
   };
   const format = value => Number(value.toPrecision(8)).toString();
+  let comparisonReport = null;
   const exampleScenario = name => {
     if (!["neutral", "hold", "below"].includes(name)) return null;
     const frame = Object.fromEntries(sectors.map(sector => [sector, 1]));
@@ -361,6 +364,7 @@
       addText(header, "th", title);
     }
     const body = addText(table, "tbody", "");
+    const reportRows = [];
     for (const name of ["neutral", "hold", "below"]) {
       const scenario = exampleScenario(name);
       const timeline = simulate(scenario.sectors, scenario.recover);
@@ -370,13 +374,39 @@
         process.recovery.length + " recovery tick(s); final " +
           (process.recovery.length ? process.recovery[process.recovery.length - 1].state : "no recovery needed") :
         "Not run (5 of 11 imaginary votes)";
-      const row = addText(body, "tr", "");
-      for (const value of [
+      const values = [
         scenario.label + " (" + scenario.votes + " of 11 imaginary votes)",
         timeline[0].state,
         holdTicks + " HOLD tick(s) of " + timeline.length + "; final " + timeline[timeline.length - 1].state,
         recoveryText
-      ]) addText(row, "td", value);
+      ];
+      const row = addText(body, "tr", "");
+      for (const value of values) addText(row, "td", value);
+      reportRows.push(values.join(" | "));
+    }
+    comparisonReport = [
+      "Sol AI Lattice - Offline example comparison",
+      "Hypothetical model scenarios only. Not live readings, safety findings,",
+      "real votes, operator approval, hardware tests, or real-world repairs.",
+      "The ordinary timeline and four-stage recovery are separate simulations.",
+      "",
+      "Example | Supplied tick | Ordinary timeline | Four-stage recovery",
+      ...reportRows,
+      ""
+    ].join("\n");
+    document.getElementById("save-example-comparison").disabled = false;
+    document.getElementById("comparison-status").textContent =
+      "Comparison is ready to save as a text file.";
+  });
+  document.getElementById("save-example-comparison").addEventListener("click", () => {
+    if (comparisonReport === null) return;
+    try {
+      download(comparisonReport, "text/plain;charset=utf-8", "sol-lattice-example-comparison.txt");
+      document.getElementById("comparison-status").textContent =
+        "Your browser was asked to save the comparison. Check downloads or your phone's file app.";
+    } catch (error) {
+      document.getElementById("comparison-status").textContent =
+        "Could not request a comparison save: " + String(error);
     }
   });
   const readScenario = () => {

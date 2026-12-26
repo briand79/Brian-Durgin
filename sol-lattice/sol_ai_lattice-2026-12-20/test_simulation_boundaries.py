@@ -444,11 +444,13 @@ const ids = {};
 for (const name of ["fields", "error", "results", "stages", "votes", "recover",
                     "save", "share", "save-status", "report-preview", "report-text",
                     "run", "neutral", "save-scenario", "load-scenario", "example", "load-example",
-                    "compare-examples", "example-comparison", "scenario-status"]) ids[name] = new Element("div");
+                    "compare-examples", "save-example-comparison", "comparison-status",
+                    "example-comparison", "scenario-status"]) ids[name] = new Element("div");
 ids.votes.value = "0";
 ids.recover.checked = true;
 ids.save.disabled = true;
 ids.share.disabled = true;
+ids["save-example-comparison"].disabled = true;
 ids["report-preview"].hidden = true;
 Object.defineProperty(globalThis, "navigator", {value: {}, configurable: true});
 globalThis.document = {
@@ -641,6 +643,7 @@ vm.runInThisContext(script);
   }
   const currentInputs = [electric.value, military.value, ids.votes.value, ids.recover.checked];
   const priorReport = ids["report-text"].value;
+  assert.equal(ids["save-example-comparison"].disabled, true);
   ids["compare-examples"].click();
   const comparison = ids["example-comparison"].textContent;
   assert.match(comparison, /Side-by-side simulated example outcomes/);
@@ -650,6 +653,20 @@ vm.runInThisContext(script);
   assert.deepEqual([electric.value, military.value, ids.votes.value, ids.recover.checked], currentInputs);
   assert.equal(ids["report-text"].value, priorReport);
   assert.equal(ids.save.disabled, false);
+  assert.equal(ids["save-example-comparison"].disabled, false);
+  ids["save-example-comparison"].click();
+  assert.equal(downloaded.name, "sol-lattice-example-comparison.txt");
+  assert.equal(captured.type, "text/plain;charset=utf-8");
+  const comparisonReport = await captured.text();
+  assert.match(comparisonReport, /Hypothetical model scenarios only/);
+  assert.ok(comparisonReport.includes("Neutral (7 of 11 imaginary votes) | IDLE | 0 HOLD tick(s) of 2; final IDLE"));
+  assert.ok(comparisonReport.includes("HOLD and recovery (7 of 11 imaginary votes) | HOLD | 3 HOLD tick(s) of 4; final IDLE"));
+  assert.ok(comparisonReport.includes("Below vote threshold (5 of 11 imaginary votes) | HOLD | 3 HOLD tick(s) of 4; final IDLE | Not run"));
+  assert.match(ids["comparison-status"].textContent, /browser was asked/i);
+  URL.createObjectURL = () => { throw new Error("downloads blocked"); };
+  ids["save-example-comparison"].click();
+  assert.match(ids["comparison-status"].textContent, /Could not request a comparison save:.*downloads blocked/);
+  URL.createObjectURL = blob => { captured = blob; return "blob:test"; };
   ids["example"].value = "";
   ids["load-example"].click();
   assert.match(ids["scenario-status"].textContent, /Choose an example/);
