@@ -208,6 +208,69 @@ class SimulationBoundaryTests(unittest.TestCase):
             self.assertEqual(invalid.stdout, "")
             self.assertFalse(invalid_path.exists())
 
+    def test_application_custom_frames_support_multiple_sectors(self):
+        report = application_lattice_simulation.build_custom_frames_report(
+            [{"electric": 2, "gas": 2}, {}, {}, {}]
+        )
+        self.assertTrue(report["simulation_only"])
+        self.assertFalse(report["live_status_available"])
+        self.assertFalse(report["control_available"])
+        timeline = report["scenarios"][0]["timeline"]
+        self.assertEqual([frame["simulation_state"] for frame in timeline],
+                         ["HOLD", "HOLD", "HOLD", "IDLE"])
+        self.assertEqual(timeline[0]["input"]["electric"], 2.0)
+        self.assertEqual(timeline[0]["input"]["gas"], 2.0)
+        self.assertEqual(timeline[0]["input"]["water"], 1.0)
+        self.assertGreater(timeline[0]["modeled_cascades"]["electric_to_water"], 0)
+        self.assertGreater(timeline[0]["modeled_cascades"]["gas_to_housing"], 0)
+        page = application_lattice_simulation.render_comparison(report)
+        self.assertIn("electric: 2.0; gas: 2.0", page)
+        self.assertIn("all sectors neutral (1.0)", page)
+        self.assertIn("No extra recovery ticks are added", page)
+        self.assertIn("Final simulated lattice state: IDLE / Green Team label", page)
+
+    def test_application_custom_frames_accept_range_boundaries(self):
+        timeline = application_lattice_simulation.build_custom_frames_report(
+            [{"electric": value} for value in (0, 1, 2, 100000)]
+        )["scenarios"][0]["timeline"]
+        self.assertEqual([frame["input"]["electric"] for frame in timeline],
+                         [0.0, 1.0, 2.0, 100000.0])
+        self.assertEqual(timeline[1]["simulation_state"], "HOLD")
+        self.assertFalse(any(frame["data_quality_fault"] for frame in timeline))
+
+    def test_application_custom_frames_cli_rejects_bad_input_without_output(self):
+        program = str(ROOT / "application_lattice_simulation.py")
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / "frames.json"
+            destination = Path(directory) / "report.html"
+            command = [sys.executable, program, "--frames-json", str(source),
+                       "--html-output", str(destination)]
+            for content in ('[]', '{}', '[1]', '[{"electric": true}]', '[{"unknown": 2}]',
+                            '[{"electric": -1}]', '[{}, {"electric": 100001}]',
+                            '[{"electric": NaN}]', '[{"electric": 1e999}]',
+                            '[{"electric": 1, "electric": 2}]', '[{"electric":'):
+                with self.subTest(content=content):
+                    source.write_text(content, encoding="utf-8")
+                    result = subprocess.run(command, capture_output=True, text=True, timeout=30)
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertEqual(result.stdout, "")
+                    self.assertFalse(destination.exists())
+            source.write_text('[{"electric": 2, "gas": 2}, {}]', encoding="utf-8-sig")
+            result = subprocess.run(command, capture_output=True, text=True, timeout=30)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            report = json.loads(result.stdout)
+            self.assertEqual(report["type"], "application_lattice_custom_frames")
+            self.assertEqual(len(report["scenarios"][0]["timeline"]), 2)
+            self.assertIn("Final simulated lattice state: HOLD", destination.read_text(encoding="utf-8"))
+            original = destination.read_bytes()
+            repeated = subprocess.run(command, capture_output=True, text=True, timeout=30)
+            self.assertNotEqual(repeated.returncode, 0)
+            self.assertEqual(destination.read_bytes(), original)
+            conflicting = subprocess.run(command + ["--scenario", "energy-water"],
+                                         capture_output=True, text=True, timeout=30)
+            self.assertNotEqual(conflicting.returncode, 0)
+            self.assertEqual(conflicting.stdout, "")
+
     def test_application_comparison_matches_independent_simulations(self):
         names = ("energy-water", "it-networks")
         report = application_lattice_simulation.build_comparison(names, [0.0, 1.0, 2.0])

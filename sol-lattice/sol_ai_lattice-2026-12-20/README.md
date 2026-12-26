@@ -95,6 +95,29 @@ ticks, so it may end in HOLD. Omit `--scenario` to run the sequence
 independently for all five scenarios. Output remains hypothetical and offline.
 Use `--output` instead of `--html-output` for a JSON file.
 
+For hypothetical simultaneous changes to several sectors, create a local
+UTF-8 JSON file such as `frames.json`:
+
+```json
+[
+  {"electric": 2, "gas": 2},
+  {},
+  {},
+  {}
+]
+```
+
+Run `python .\sol-lattice\sol_ai_lattice-2026-12-20\application_lattice_simulation.py --frames-json .\frames.json --html-output .\frames-preview.html`.
+Each object is one tick; omitted sectors are assumed neutral (1.0), and no
+extra recovery ticks are added. Sector names must match the model; duplicate
+keys, unknown sectors, non-finite numbers, booleans, and values outside 0 to
+100000 are rejected. The allowed sector names are `electric`, `water`,
+`sewer`, `trash`, `gas`, `hospitals`, `police`, `fire`, `military`,
+`transport_comms`, `housing`, `plants`, `organics`, `rocks`, and `atmosphere`.
+This input is hypothetical, not telemetry; do not use it to assess or control
+real systems. `--frames-json` cannot be combined with a selected scenario,
+`--value`, `--sequence`, `--compare`, or `--team-timeline`.
+
 For each application lattice HOLD, the comparison shows the last simulated
 HOLD triggers, current release blockers, and calm ticks remaining. The trigger
 can persist after the input becomes neutral while the calm counter advances.
