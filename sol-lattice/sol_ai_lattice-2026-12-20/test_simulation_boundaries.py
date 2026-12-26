@@ -238,6 +238,27 @@ class SimulationBoundaryTests(unittest.TestCase):
         self.assertEqual(timeline[1]["simulation_state"], "HOLD")
         self.assertFalse(any(frame["data_quality_fault"] for frame in timeline))
 
+    def test_included_multi_sector_example_runs_offline(self):
+        source = ROOT / "reports" / "example-multi-sector-frames.json"
+        program = ROOT / "application_lattice_simulation.py"
+        with tempfile.TemporaryDirectory() as directory:
+            destination = Path(directory) / "preview.html"
+            result = subprocess.run(
+                [sys.executable, str(program), "--frames-json", str(source),
+                 "--html-output", str(destination)],
+                capture_output=True, text=True, timeout=30,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            report = json.loads(result.stdout)
+            timeline = report["scenarios"][0]["timeline"]
+            self.assertEqual([frame["simulation_state"] for frame in timeline],
+                             ["HOLD", "HOLD", "HOLD", "IDLE"])
+            self.assertEqual(timeline[0]["input"]["electric"], 2.0)
+            self.assertEqual(timeline[0]["input"]["gas"], 2.0)
+            self.assertTrue(report["simulation_only"])
+            page = destination.read_text(encoding="utf-8")
+            self.assertIn("Final simulated lattice state: IDLE / Green Team label", page)
+
     def test_application_custom_frames_cli_rejects_bad_input_without_output(self):
         program = str(ROOT / "application_lattice_simulation.py")
         with tempfile.TemporaryDirectory() as directory:
