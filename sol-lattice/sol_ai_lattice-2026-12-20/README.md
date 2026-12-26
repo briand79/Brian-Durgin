@@ -83,6 +83,18 @@ Omit `--scenario` to compare all five scenarios. Comparison JSON is also printed
 to standard output; use `--output` instead of `--html-output` to save JSON.
 Both output options refuse to overwrite existing files.
 
+To simulate a custom sequence, use one invented value per tick:
+
+```powershell
+python .\sol-lattice\sol_ai_lattice-2026-12-20\application_lattice_simulation.py --scenario energy-water --sequence 2 2 1 1 1 --html-output .\sequence.html
+```
+
+Each value applies to the selected scenario's sector; other sectors remain
+neutral. The sequence runs exactly the supplied ticks, without adding recovery
+ticks, so it may end in HOLD. Omit `--scenario` to run the sequence
+independently for all five scenarios. Output remains hypothetical and offline.
+Use `--output` instead of `--html-output` for a JSON file.
+
 For each application lattice HOLD, the comparison shows the last simulated
 HOLD triggers, current release blockers, and calm ticks remaining. The trigger
 can persist after the input becomes neutral while the calm counter advances.

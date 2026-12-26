@@ -155,6 +155,59 @@ class SimulationBoundaryTests(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertEqual(json.loads(result.stdout)["scenarios"][0]["simulated_value"], 1.0)
 
+    def test_application_sequence_preserves_explicit_ticks_and_latched_hold(self):
+        result = application_lattice_simulation.simulate_sequence(
+            "energy-water", [2, 2, 1, 1, 1]
+        )
+        self.assertEqual(result["simulated_values"], [2.0, 2.0, 1.0, 1.0, 1.0])
+        self.assertEqual([frame["simulation_state"] for frame in result["timeline"]],
+                         ["HOLD", "HOLD", "HOLD", "HOLD", "IDLE"])
+        self.assertEqual([frame["remaining_calm_ticks"] for frame in result["timeline"]],
+                         [3, 3, 2, 1, 0])
+        held = application_lattice_simulation.simulate_sequence("energy-water", [2, 1])
+        self.assertEqual(len(held["timeline"]), 2)
+        self.assertEqual(held["timeline"][-1]["simulation_state"], "HOLD")
+        for values in ([], [1, float("nan")], [True], [-1], [100001]):
+            with self.subTest(values=values):
+                with self.assertRaises(ValueError):
+                    application_lattice_simulation.simulate_sequence("energy-water", values)
+
+    def test_application_sequence_html_cli_is_offline_and_does_not_add_ticks(self):
+        program = str(ROOT / "application_lattice_simulation.py")
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "sequence.html"
+            command = [sys.executable, program, "--scenario", "energy-water",
+                       "--sequence", "2", "1", "--html-output", str(path)]
+            result = subprocess.run(command, capture_output=True, text=True, timeout=30)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            report = json.loads(result.stdout)
+            self.assertEqual(report["type"], "application_lattice_sequence")
+            self.assertEqual(report["simulated_values"], [2.0, 1.0])
+            self.assertFalse(report["live_status_available"])
+            self.assertFalse(report["control_available"])
+            page = path.read_text(encoding="utf-8")
+            self.assertIn("<title>Application lattice simulation sequence</title>", page)
+            self.assertIn("Sequence: 2.0, 1.0", page)
+            self.assertIn("No extra recovery ticks are added", page)
+            self.assertIn("Final simulated lattice state: HOLD / Red Team label", page)
+            self.assertIn("Simulated HOLD ticks: 2 of 2", page)
+            self.assertNotIn("Tick 3:", page)
+            self.assertNotIn("<script", page)
+            self.assertIn("default-src 'none'", page)
+            original = path.read_bytes()
+            repeated = subprocess.run(command, capture_output=True, text=True, timeout=30)
+            self.assertNotEqual(repeated.returncode, 0)
+            self.assertEqual(repeated.stdout, "")
+            self.assertEqual(path.read_bytes(), original)
+            invalid_path = Path(directory) / "invalid.html"
+            invalid = subprocess.run(
+                [sys.executable, program, "--sequence", "1", "nan",
+                 "--html-output", str(invalid_path)], capture_output=True, text=True, timeout=30,
+            )
+            self.assertNotEqual(invalid.returncode, 0)
+            self.assertEqual(invalid.stdout, "")
+            self.assertFalse(invalid_path.exists())
+
     def test_application_comparison_matches_independent_simulations(self):
         names = ("energy-water", "it-networks")
         report = application_lattice_simulation.build_comparison(names, [0.0, 1.0, 2.0])
