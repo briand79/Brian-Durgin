@@ -79,15 +79,20 @@
     <p class="muted">Enter a pretend vote count for the separate four-stage demonstration.
     Seven or more allows its neutral-recovery example to run. These are not real voters,
     operator approval, or the real proposal gate. The ordinary timeline is independent of the vote.</p>
+    <p><label><input id="remember-scenario" type="checkbox" checked>
+      Remember inputs on this device</label></p>
+    <p class="muted">Valid inputs and settings are stored only in this browser on this device.
+    They are not uploaded or synced.</p>
     <div class="actions">
       <button id="run" type="button">Run simulation</button>
       <button id="neutral" class="secondary" type="button">Reset inputs and votes</button>
+      <button id="forget-scenario" class="secondary" type="button">Forget saved scenario</button>
       <button id="save-scenario" class="secondary" type="button">Save scenario (.json)</button>
     </div>
     <p id="error" class="error" role="alert"></p>
     <p><label for="load-scenario">Load a saved scenario (.json)</label>
       <input id="load-scenario" type="file" accept=".json,application/json"></p>
-    <p id="scenario-status" class="muted" role="status">Scenario files contain inputs and settings, not simulation results.</p>
+    <p id="scenario-status" class="muted" role="status">Valid inputs are remembered locally; scenario files contain settings, not simulation results.</p>
   </section>
   <section class="panel" aria-labelledby="result-heading" aria-live="polite">
     <h2 id="result-heading">2. Simulated result</h2>
@@ -283,6 +288,9 @@
   const reportText = document.getElementById("report-text");
   const scenarioStatus = document.getElementById("scenario-status");
   const scenarioFile = document.getElementById("load-scenario");
+  const rememberScenario = document.getElementById("remember-scenario");
+  const forgetScenario = document.getElementById("forget-scenario");
+  const savedScenarioKey = "sol-lattice-offline-scenario-v1";
   let report = null;
   let reportInputs = null;
   let reportVersion = 0;
@@ -305,9 +313,6 @@
     saveStatus.textContent = message;
   };
   const invalidateReport = () => clearReport("Inputs changed. Run the simulation again to save or share results.");
-  for (const name of sectors) inputs[name].addEventListener("input", invalidateReport);
-  votesInput.addEventListener("input", invalidateReport);
-  recoverInput.addEventListener("change", invalidateReport);
   const addText = (parent, tag, text, className) => {
     const element = document.createElement(tag);
     element.textContent = text;
@@ -316,6 +321,106 @@
     return element;
   };
   const format = value => Number(value.toPrecision(8)).toString();
+  const inspectInputs = () => {
+    const frame = {};
+    for (const name of sectors) {
+      const input = inputs[name];
+      const value = input.valueAsNumber;
+      if (input.value === "" || !Number.isFinite(value) || value < 0 || value > 100000) {
+        return {scenario: null, error: pretty(name) + " needs a finite value from 0 to 100000.", input};
+      }
+      frame[name] = value;
+    }
+    const votes = votesInput.valueAsNumber;
+    if (votesInput.value === "" || !Number.isInteger(votes) || votes < 0 || votes > 11) {
+      return {
+        scenario: null,
+        error: "Imaginary quorum votes must be a whole number from 0 to 11.",
+        input: votesInput
+      };
+    }
+    return {
+      scenario: {format: "sol-lattice-scenario", version: 1, sectors: frame,
+        votes, recover: recoverInput.checked}
+    };
+  };
+  const validateScenario = data => {
+    if (!data || typeof data !== "object" || Array.isArray(data) ||
+        data.format !== "sol-lattice-scenario" || data.version !== 1 ||
+        !data.sectors || typeof data.sectors !== "object" || Array.isArray(data.sectors) ||
+        Object.keys(data.sectors).length !== sectors.length ||
+        sectors.some(name => !Object.prototype.hasOwnProperty.call(data.sectors, name) ||
+          typeof data.sectors[name] !== "number" || !Number.isFinite(data.sectors[name]) ||
+          data.sectors[name] < 0 || data.sectors[name] > 100000) ||
+        !Number.isInteger(data.votes) || data.votes < 0 || data.votes > 11 ||
+        typeof data.recover !== "boolean") {
+      throw new Error("Invalid or unsupported scenario file.");
+    }
+    return {
+      format: data.format,
+      version: data.version,
+      sectors: Object.fromEntries(sectors.map(name => [name, data.sectors[name]])),
+      votes: data.votes,
+      recover: data.recover
+    };
+  };
+  const rememberCurrentScenario = () => {
+    if (!rememberScenario.checked) return false;
+    const {scenario} = inspectInputs();
+    if (!scenario) {
+      scenarioStatus.textContent = "Current input is incomplete or invalid; the last valid saved scenario is unchanged.";
+      return false;
+    }
+    try {
+      localStorage.setItem(savedScenarioKey, JSON.stringify(scenario));
+      scenarioStatus.textContent = "Valid inputs are remembered only in this browser on this device.";
+      return true;
+    } catch (error) {
+      scenarioStatus.textContent = "Could not remember this scenario in this browser: " + String(error);
+      return false;
+    }
+  };
+  const onInputChange = () => {
+    invalidateReport();
+    rememberCurrentScenario();
+  };
+  for (const name of sectors) inputs[name].addEventListener("input", onInputChange);
+  votesInput.addEventListener("input", onInputChange);
+  recoverInput.addEventListener("change", onInputChange);
+  rememberScenario.addEventListener("change", () => {
+    if (rememberScenario.checked) {
+      rememberCurrentScenario();
+    } else {
+      scenarioStatus.textContent = "Remembering is off. The saved scenario remains until you choose Forget saved scenario.";
+    }
+  });
+  forgetScenario.addEventListener("click", () => {
+    try {
+      localStorage.removeItem(savedScenarioKey);
+      rememberScenario.checked = false;
+      scenarioStatus.textContent = "Saved scenario forgotten on this device. Current inputs are unchanged.";
+    } catch (error) {
+      scenarioStatus.textContent = "Could not forget the saved scenario in this browser: " + String(error);
+    }
+  });
+  const restoreRememberedScenario = () => {
+    if (!rememberScenario.checked) return;
+    try {
+      const saved = localStorage.getItem(savedScenarioKey);
+      if (saved === null) {
+        scenarioStatus.textContent = "Valid inputs will be remembered only in this browser on this device.";
+        return;
+      }
+      const scenario = validateScenario(JSON.parse(saved));
+      for (const name of sectors) inputs[name].value = String(scenario.sectors[name]);
+      votesInput.value = String(scenario.votes);
+      recoverInput.checked = scenario.recover;
+      scenarioStatus.textContent = "Restored your saved scenario from this browser. Run the simulation to see results.";
+    } catch (error) {
+      scenarioStatus.textContent = "Could not restore the saved scenario: " + String(error) +
+        ". Current inputs were left unchanged.";
+    }
+  };
   let comparisonReport = null;
   const exampleScenario = name => {
     if (!["neutral", "hold", "below"].includes(name)) return null;
@@ -337,9 +442,14 @@
     invalidateReport();
     results.replaceChildren();
     stages.replaceChildren();
+    const remembered = rememberCurrentScenario();
+    const rememberStatus = scenarioStatus.textContent;
     addText(results, "p", label + " loaded. Run the simulation to see its timeline.");
     addText(stages, "p", "Run the simulation to see the four stages.");
-    scenarioStatus.textContent = label + " loaded. Select Run simulation to see new results.";
+    scenarioStatus.textContent = label + " loaded. Select Run simulation to see new results." +
+      (remembered ? " It is remembered in this browser on this device." :
+        rememberScenario.checked ? " " + rememberStatus :
+          " Automatic remembering is off.");
   };
   document.getElementById("load-example").addEventListener("click", () => {
     const example = document.getElementById("example").value;
@@ -411,25 +521,13 @@
   });
   const readScenario = () => {
     error.textContent = "";
-    const frame = {};
-    for (const name of sectors) {
-      const input = inputs[name];
-      const value = input.valueAsNumber;
-      if (input.value === "" || !Number.isFinite(value) || value < 0 || value > 100000) {
-        error.textContent = pretty(name) + " needs a finite value from 0 to 100000.";
-        input.focus();
-        return null;
-      }
-      frame[name] = value;
-    }
-    const votes = votesInput.valueAsNumber;
-    if (votesInput.value === "" || !Number.isInteger(votes) || votes < 0 || votes > 11) {
-      error.textContent = "Imaginary quorum votes must be a whole number from 0 to 11.";
-      votesInput.focus();
+    const result = inspectInputs();
+    if (!result.scenario) {
+      error.textContent = result.error;
+      result.input.focus();
       return null;
     }
-    return {format: "sol-lattice-scenario", version: 1, sectors: frame,
-      votes, recover: recoverInput.checked};
+    return result.scenario;
   };
   const download = (content, type, filename) => {
     let url = null;
@@ -573,18 +671,8 @@
         scenarioStatus.textContent = "Inputs changed while loading. Scenario was not applied.";
         return;
       }
-      if (!data || typeof data !== "object" || Array.isArray(data) ||
-          data.format !== "sol-lattice-scenario" || data.version !== 1 ||
-          !data.sectors || typeof data.sectors !== "object" || Array.isArray(data.sectors) ||
-          Object.keys(data.sectors).length !== sectors.length ||
-          sectors.some(name => !Object.prototype.hasOwnProperty.call(data.sectors, name) ||
-            typeof data.sectors[name] !== "number" || !Number.isFinite(data.sectors[name]) ||
-            data.sectors[name] < 0 || data.sectors[name] > 100000) ||
-          !Number.isInteger(data.votes) || data.votes < 0 || data.votes > 11 ||
-          typeof data.recover !== "boolean") {
-        throw new Error("Invalid or unsupported scenario file.");
-      }
-      applyScenario(data.sectors, data.votes, data.recover, "Scenario");
+      const scenario = validateScenario(data);
+      applyScenario(scenario.sectors, scenario.votes, scenario.recover, "Scenario");
     } catch (error) {
       if (load === loadVersion) {
         scenarioStatus.textContent = "Could not load scenario: " + String(error) + ". Inputs were not changed.";
@@ -628,9 +716,11 @@
     results.replaceChildren();
     stages.replaceChildren();
     invalidateReport();
+    rememberCurrentScenario();
     addText(results, "p", "Inputs reset. Run a new simulation to see its timeline.");
     addText(stages, "p", "Run a simulation to see the four stages.");
   });
+  restoreRememberedScenario();
 })();
 </script>
 </body>
