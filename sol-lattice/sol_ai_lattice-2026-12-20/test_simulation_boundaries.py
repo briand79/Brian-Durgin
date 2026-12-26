@@ -266,6 +266,20 @@ class SimulationBoundaryTests(unittest.TestCase):
         self.assertIn("Calm ticks remaining: 2", page)
         self.assertIn("A rapid increase was detected in electric.", page)
 
+    def test_application_overview_counts_holds_including_after_initial_idle(self):
+        report = application_lattice_simulation.build_comparison(("energy-water",), [0, 1, 2])
+        page = application_lattice_simulation.render_comparison(report)
+        self.assertIn("Simulation overview", page)
+        self.assertIn("Simulated HOLD ticks: 3 of 5", page)
+        self.assertIn("Simulated HOLD ticks: 0 of 2", page)
+        self.assertIn("Simulated HOLD ticks: 3 of 4", page)
+        self.assertIn("Final simulated lattice state: IDLE / Green Team label", page)
+        self.assertIn("does not erase earlier HOLD ticks", page)
+        scenario = report["runs"][0]["scenarios"][0]
+        scenario["timeline"] = scenario["timeline"][:3]
+        held_page = application_lattice_simulation.render_comparison(report)
+        self.assertIn("Final simulated lattice state: HOLD / Red Team label", held_page)
+
     @unittest.skipUnless(shutil.which("iverilog") and shutil.which("vvp"),
                          "Icarus Verilog tools are required for RTL simulation")
     def test_application_comparison_shows_independent_team_timeline(self):
