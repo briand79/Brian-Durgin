@@ -326,13 +326,18 @@ class SimulationBoundaryTests(unittest.TestCase):
 const vm = require("node:vm");
 const input = JSON.parse(require("node:fs").readFileSync(0, "utf8"));
 vm.runInThisContext(input.script);
-const {simulate} = globalThis.solPhoneSimulator;
+const {simulate, fourStage} = globalThis.solPhoneSimulator;
 const results = input.cases.map(item => simulate(item.input, item.recover));
+const stages = input.stageCases.map(item => fourStage(item.input, item.votes));
 const rejected = input.invalid.map(item => {
   try { simulate(item.input, item.recover); return false; }
   catch (error) { return error instanceof Error; }
 });
-process.stdout.write(JSON.stringify({results, rejected}));
+const rejectedVotes = input.invalidVotes.map(votes => {
+  try { fourStage(input.neutral, votes); return false; }
+  catch (error) { return error instanceof Error; }
+});
+process.stdout.write(JSON.stringify({results, stages, rejected, rejectedVotes}));
 """
         invalid = [
             {"input": dict(neutral, electric=value), "recover": True}
@@ -342,14 +347,24 @@ process.stdout.write(JSON.stringify({results, rejected}));
             {"input": dict(neutral, unknown=1), "recover": True},
             {"input": neutral, "recover": "yes"},
         ]
+        stage_cases = [
+            {"input": dict(neutral, electric=value), "votes": votes}
+            for value in (0, 1, 2)
+            for votes in (0, 6, 7, 11)
+        ]
         result = subprocess.run(
             [shutil.which("node"), "-e", runner],
-            input=json.dumps({"script": script, "cases": cases, "invalid": invalid}),
+            input=json.dumps({
+                "script": script, "cases": cases, "invalid": invalid,
+                "neutral": neutral, "stageCases": stage_cases,
+                "invalidVotes": [-1, 12, 2.5, True, None, "7"],
+            }),
             capture_output=True, text=True, timeout=30,
         )
         self.assertEqual(result.returncode, 0, result.stderr)
         output = json.loads(result.stdout)
         self.assertTrue(all(output["rejected"]))
+        self.assertTrue(all(output["rejectedVotes"]))
         for case, actual in zip(cases, output["results"]):
             with self.subTest(case=case):
                 expected = application_lattice_simulation.build_custom_frames_report(
@@ -367,6 +382,23 @@ process.stdout.write(JSON.stringify({results, rejected}));
                     self.assertAlmostEqual(browser_tick["composite"], python_tick["modeled_composite"], delta=1e-10)
                     for name, value in python_tick["modeled_cascades"].items():
                         self.assertAlmostEqual(browser_tick["cascades"][name], value, delta=1e-10)
+        for case, process in zip(stage_cases, output["stages"]):
+            with self.subTest(stage_case=case):
+                supplied = application_lattice_simulation.build_custom_frames_report(
+                    [case["input"]], recover=True
+                )["scenarios"][0]["timeline"]
+                self.assertEqual(process["inspected"]["state"], supplied[0]["simulation_state"])
+                self.assertEqual(process["comparison"]["state"], "IDLE")
+                self.assertEqual(process["comparison"]["peak"], 1)
+                self.assertEqual(process["votes"], case["votes"])
+                self.assertEqual(process["thresholdMet"], case["votes"] >= 7)
+                self.assertEqual(process["changed"],
+                                 [name for name in SECTORS if case["input"][name] != 1])
+                expected_recovery = supplied[1:] if case["votes"] >= 7 else []
+                self.assertEqual([item["state"] for item in process["recovery"]],
+                                 [item["simulation_state"] for item in expected_recovery])
+                self.assertEqual([item["remaining"] for item in process["recovery"]],
+                                 [item["remaining_calm_ticks"] for item in expected_recovery])
 
     def test_custom_frames_optional_recovery_handles_return_to_neutral(self):
         cases = [
