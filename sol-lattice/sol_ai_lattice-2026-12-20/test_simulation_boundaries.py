@@ -401,7 +401,7 @@ process.stdout.write(JSON.stringify({results, stages, rejected, rejectedVotes}))
                                  [item["remaining_calm_ticks"] for item in expected_recovery])
 
     @unittest.skipUnless(shutil.which("node"), "JavaScript runtime not available")
-    def test_phone_simulator_saves_current_results_only(self):
+    def test_phone_simulator_saves_and_shares_current_results_only(self):
         page = (ROOT / "phone_simulator.html").read_text(encoding="utf-8")
         script = page.split("<script>", 1)[1].split("</script>", 1)[0]
         runner = """
@@ -420,11 +420,11 @@ class Element {
   appendChild(child) { this.children.push(child); return child; }
   replaceChildren() { this.children = []; this._text = ""; }
   addEventListener(type, handler) { this.listeners[type] = handler; }
-  dispatch(type) { if (this.listeners[type]) this.listeners[type](); }
+  dispatch(type) { if (this.listeners[type]) return this.listeners[type](); }
   click() {
     if (this.disabled) return;
     if (this.tag === "a") downloaded = {name: this.download, href: this.href};
-    else this.dispatch("click");
+    else return this.dispatch("click");
   }
   remove() {}
   focus() {}
@@ -442,10 +442,14 @@ class Element {
 }
 const ids = {};
 for (const name of ["fields", "error", "results", "stages", "votes", "recover",
-                    "save", "save-status", "run", "neutral"]) ids[name] = new Element("div");
+                    "save", "share", "save-status", "report-preview", "report-text",
+                    "run", "neutral"]) ids[name] = new Element("div");
 ids.votes.value = "0";
 ids.recover.checked = true;
 ids.save.disabled = true;
+ids.share.disabled = true;
+ids["report-preview"].hidden = true;
+Object.defineProperty(globalThis, "navigator", {value: {}, configurable: true});
 globalThis.document = {
   body: new Element("body"),
   getElementById: name => ids[name],
@@ -460,6 +464,8 @@ vm.runInThisContext(script);
 (async () => {
   const electric = ids.fields.children[0].children[0];
   assert.equal(ids.save.disabled, true);
+  assert.equal(ids.share.disabled, true);
+  assert.equal(ids["report-preview"].hidden, true);
   ids.save.click();
   assert.equal(downloaded, undefined);
   electric.value = "0";
@@ -473,18 +479,50 @@ vm.runInThisContext(script);
   assert.equal(captured.type, "text/plain;charset=utf-8");
   const report = await captured.text();
   assert.match(ids["save-status"].textContent, /browser was asked/i);
+  assert.equal(ids["report-text"].value, report);
+  assert.equal(ids["report-preview"].hidden, false);
+  await ids.share.click();
+  assert.equal(ids["report-preview"].open, true);
+  assert.match(ids["save-status"].textContent, /sharing is unavailable/i);
+  let shared;
+  navigator.share = async data => { shared = data; };
+  await ids.share.click();
+  assert.deepEqual(shared, {title: "Sol AI Lattice simulation report", text: report});
+  assert.match(ids["save-status"].textContent, /handed to your device/i);
+  navigator.share = async () => { const error = new Error("cancelled"); error.name = "AbortError"; throw error; };
+  await ids.share.click();
+  assert.match(ids["save-status"].textContent, /cancelled or unavailable/i);
+  navigator.share = async () => { throw new Error("share failed"); };
+  await ids.share.click();
+  assert.match(ids["save-status"].textContent, /Could not open sharing:.*share failed/);
+  let finishShare;
+  navigator.share = () => new Promise(resolve => { finishShare = resolve; });
+  const pendingShare = ids.share.click();
+  assert.equal(ids.share.disabled, true);
   electric.value = "2";
   electric.dispatch("input");
   assert.equal(ids.save.disabled, true);
+  assert.equal(ids.share.disabled, true);
+  assert.equal(ids["report-preview"].hidden, true);
+  assert.equal(ids["report-text"].value, "");
   ids.run.click();
   assert.equal(ids.save.disabled, false);
+  assert.equal(ids.share.disabled, true);
+  const newStatus = ids["save-status"].textContent;
+  finishShare();
+  await pendingShare;
+  assert.equal(ids["save-status"].textContent, newStatus);
+  assert.equal(ids.share.disabled, false);
   ids.votes.value = "6";
-  ids.save.click();
+  await ids.share.click();
   assert.equal(ids.save.disabled, true);
+  assert.equal(ids.share.disabled, true);
+  assert.equal(ids["report-preview"].hidden, true);
   ids.run.click();
   ids.recover.checked = false;
   ids.recover.dispatch("change");
   assert.equal(ids.save.disabled, true);
+  assert.equal(ids.share.disabled, true);
   ids.run.click();
   assert.equal(ids.save.disabled, false);
   ids.save.click();
@@ -500,9 +538,11 @@ vm.runInThisContext(script);
   ids.votes.dispatch("input");
   ids.run.click();
   assert.equal(ids.save.disabled, true);
+  assert.equal(ids.share.disabled, true);
   assert.match(ids.error.textContent, /whole number from 0 to 11/);
   ids.neutral.click();
   assert.equal(ids.save.disabled, true);
+  assert.equal(ids.share.disabled, true);
   assert.equal(electric.value, "1");
   assert.equal(ids.votes.value, "0");
   process.stdout.write(report);
