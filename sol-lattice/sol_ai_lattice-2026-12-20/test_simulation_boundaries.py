@@ -262,6 +262,88 @@ class SimulationBoundaryTests(unittest.TestCase):
         self.assertEqual(timeline[1]["simulation_state"], "HOLD")
         self.assertFalse(any(frame["data_quality_fault"] for frame in timeline))
 
+    def test_custom_frames_optional_recovery_handles_return_to_neutral(self):
+        cases = [
+            (2, ["HOLD", "HOLD", "HOLD", "IDLE"], 3),
+            (0, ["IDLE", "HOLD", "HOLD", "HOLD", "IDLE"], 4),
+            (1, ["IDLE", "IDLE"], 1),
+            (100000, ["HOLD", "HOLD", "HOLD", "IDLE"], 3),
+        ]
+        for value, expected, added in cases:
+            with self.subTest(value=value):
+                report = application_lattice_simulation.build_custom_frames_report(
+                    [{"electric": value}], recover=True
+                )
+                scenario = report["scenarios"][0]
+                timeline = scenario["timeline"]
+                self.assertEqual([item["simulation_state"] for item in timeline], expected)
+                self.assertEqual(scenario["recovery"], {
+                    "supplied_ticks": 1, "added_neutral_ticks": added,
+                    "max_neutral_ticks": 4, "reached_idle": True,
+                })
+                self.assertEqual([item["input_origin"] for item in timeline],
+                                 ["supplied"] + ["neutral_recovery"] * added)
+                self.assertTrue(all(
+                    item["input"] == {sector: 1.0 for sector in SECTORS}
+                    for item in timeline[1:]
+                ))
+                self.assertEqual(scenario["overview"]["simulated_ticks"], len(expected))
+                self.assertFalse(report["live_status_available"])
+                self.assertFalse(report["control_available"])
+        exact = application_lattice_simulation.build_custom_frames_report([{"electric": 0}])
+        self.assertEqual(len(exact["scenarios"][0]["timeline"]), 1)
+        self.assertNotIn("recovery", exact["scenarios"][0])
+
+    def test_custom_frame_recovery_reports_exhausted_limit(self):
+        ticks = iter(range(1, 6))
+        with patch.object(application_lattice_simulation, "_record_tick",
+                          side_effect=lambda lattice, frame: {
+                              "tick": next(ticks), "simulation_state": "HOLD",
+                          }):
+            scenario = application_lattice_simulation.build_custom_frames_report(
+                [{}], recover=True
+            )["scenarios"][0]
+        self.assertEqual(scenario["recovery"]["added_neutral_ticks"], 4)
+        self.assertFalse(scenario["recovery"]["reached_idle"])
+        self.assertEqual(scenario["overview"]["final_simulation_state"], "HOLD")
+
+    def test_custom_frame_recovery_cli_renders_source_and_rejects_bad_options(self):
+        program = str(ROOT / "application_lattice_simulation.py")
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / "frames.json"
+            destination = Path(directory) / "recovery.html"
+            source.write_text('[{"electric": 0}]', encoding="utf-8")
+            command = [sys.executable, program, "--frames-json", str(source),
+                       "--recover", "--html-output", str(destination)]
+            result = subprocess.run(command, capture_output=True, text=True, timeout=30)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            scenario = json.loads(result.stdout)["scenarios"][0]
+            self.assertEqual(scenario["recovery"]["added_neutral_ticks"], 4)
+            page = destination.read_text(encoding="utf-8")
+            self.assertIn("Tick source: supplied frame", page)
+            self.assertEqual(page.count("Tick source: automatic neutral recovery"), 4)
+            self.assertIn("Automatic neutral recovery adds at least one tick", page)
+            self.assertIn("Final simulated lattice state: IDLE / Green Team label", page)
+            self.assertNotIn("No extra recovery ticks are added", page)
+            original = destination.read_bytes()
+            repeated = subprocess.run(command, capture_output=True, text=True, timeout=30)
+            self.assertNotEqual(repeated.returncode, 0)
+            self.assertEqual(destination.read_bytes(), original)
+            bad = Path(directory) / "bad.html"
+            for options in (["--recover"], ["--recover", "--sequence", "2"],
+                            ["--recover", "--compare-frames", str(source), str(source)]):
+                with self.subTest(options=options):
+                    result = subprocess.run([sys.executable, program] + options + [
+                        "--html-output", str(bad)], capture_output=True, text=True, timeout=30)
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertFalse(bad.exists())
+            source.write_text('[{"electric": true}]', encoding="utf-8")
+            invalid = subprocess.run([sys.executable, program, "--frames-json", str(source),
+                                      "--recover", "--html-output", str(bad)],
+                                     capture_output=True, text=True, timeout=30)
+            self.assertNotEqual(invalid.returncode, 0)
+            self.assertFalse(bad.exists())
+
     def test_included_multi_sector_example_runs_offline(self):
         source = ROOT / "reports" / "example-multi-sector-frames.json"
         program = ROOT / "application_lattice_simulation.py"

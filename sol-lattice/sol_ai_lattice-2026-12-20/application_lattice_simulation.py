@@ -78,6 +78,14 @@ def _summarize_timeline(timeline):
     }
 
 
+def _append_neutral_recovery(lattice, timeline):
+    neutral = {sector: 1.0 for sector in SECTORS}
+    for _ in range(lattice.required_calm_ticks + 1):
+        timeline.append(_record_tick(lattice, neutral))
+        if timeline[-1]["simulation_state"] == "IDLE":
+            break
+
+
 def simulate_scenario(name, value=2.0):
     """Run one independent model through an input and neutral recovery ticks."""
     if name not in SCENARIOS:
@@ -89,11 +97,8 @@ def simulate_scenario(name, value=2.0):
     lattice = SolAILattice()
     neutral = {sector: 1.0 for sector in SECTORS}
     initial = dict(neutral, **{scenario["sector"]: value})
-    timeline = []
-    for frame in (initial,) + (neutral,) * (lattice.required_calm_ticks + 1):
-        timeline.append(_record_tick(lattice, frame))
-        if len(timeline) > 1 and timeline[-1]["simulation_state"] == "IDLE":
-            break
+    timeline = [_record_tick(lattice, initial)]
+    _append_neutral_recovery(lattice, timeline)
     return {
         "scenario": name,
         "label": scenario["label"],
@@ -180,10 +185,16 @@ def _validate_custom_frames(frames):
     return clean_frames
 
 
-def _simulate_custom_frames(clean_frames):
+def _simulate_custom_frames(clean_frames, recover=False):
     lattice = SolAILattice()
     timeline = [_record_tick(lattice, frame) for frame in clean_frames]
-    return {
+    if recover:
+        _append_neutral_recovery(lattice, timeline)
+        for item in timeline:
+            item["input_origin"] = (
+                "supplied" if item["tick"] <= len(clean_frames) else "neutral_recovery"
+            )
+    scenario = {
         "scenario": "custom-frames",
         "label": "Custom sector inputs",
         "description": "Explicit simulated frames; omitted sectors are neutral.",
@@ -191,10 +202,18 @@ def _simulate_custom_frames(clean_frames):
         "timeline": timeline,
         "overview": _summarize_timeline(timeline),
     }
+    if recover:
+        scenario["recovery"] = {
+            "supplied_ticks": len(clean_frames),
+            "added_neutral_ticks": len(timeline) - len(clean_frames),
+            "max_neutral_ticks": lattice.required_calm_ticks + 1,
+            "reached_idle": timeline[-1]["simulation_state"] == "IDLE",
+        }
+    return scenario
 
 
-def build_custom_frames_report(frames):
-    """Run explicitly supplied sector frames without inventing recovery ticks."""
+def build_custom_frames_report(frames, recover=False):
+    """Run supplied frames, optionally appending simulated neutral recovery."""
     clean_frames = _validate_custom_frames(frames)
     return {
         "type": "application_lattice_custom_frames",
@@ -202,7 +221,7 @@ def build_custom_frames_report(frames):
         "live_status_available": False,
         "control_available": False,
         "notice": NOTICE,
-        "scenarios": [_simulate_custom_frames(clean_frames)],
+        "scenarios": [_simulate_custom_frames(clean_frames, recover=recover)],
     }
 
 
@@ -280,9 +299,15 @@ def render_comparison(report):
             ]
         explanation = (
             "Each column is an independent simulation. Each supplied frame is one "
-            "simulated tick. Omitted sectors are neutral (1.0). No extra recovery "
-            "ticks are added; the final state may remain HOLD."
+            "simulated tick. Omitted sectors are neutral (1.0). "
         )
+        if report["type"] == "application_lattice_custom_frames" and "recovery" in report["scenarios"][0]:
+            explanation += (
+                "Automatic neutral recovery adds at least one tick and up to four; "
+                "the final state may remain HOLD if the limit is reached."
+            )
+        else:
+            explanation += "No extra recovery ticks are added; the final state may remain HOLD."
     elif report["type"] == "application_lattice_sequence":
         title = "Application lattice simulation sequence"
         runs = [{"header": "Sequence: " + ", ".join(str(value) for value in report["simulated_values"]),
@@ -352,6 +377,11 @@ def render_comparison(report):
                     input_detail = "<br>Simulated inputs: " + (
                         "; ".join(inputs) if inputs else "all sectors neutral (1.0)"
                     )
+                    if "input_origin" in item:
+                        input_detail += "<br>Tick source: " + (
+                            "supplied frame" if item["input_origin"] == "supplied"
+                            else "automatic neutral recovery"
+                        )
                 steps.append(
                     "<li><strong class=\"state-{}\">Tick {}: {} / {} label</strong>{}{}<br>{}</li>"
                     .format(state.lower(), item["tick"], html.escape(state),
@@ -475,6 +505,8 @@ def main(argv=None):
     outputs.add_argument("--html-output", metavar="FILE", help="save an offline simulation page")
     parser.add_argument("--team-timeline", action="store_true",
                         help="include the independent offline Green/Red Team RTL demonstration")
+    parser.add_argument("--recover", action="store_true",
+                        help="append neutral recovery ticks after --frames-json")
     args = parser.parse_args(argv)
     if (args.html_output is not None and args.compare is None
             and args.sequence is None and args.frames_json is None
@@ -486,6 +518,8 @@ def main(argv=None):
         parser.error("custom frame inputs cannot be combined with a selected --scenario")
     if args.compare_frames is not None and len(args.compare_frames) < 2:
         parser.error("--compare-frames requires at least two files")
+    if args.recover and args.frames_json is None:
+        parser.error("--recover requires --frames-json")
     names = tuple(SCENARIOS) if args.scenario == "all" else (args.scenario,)
     try:
         if args.compare is not None:
@@ -496,7 +530,7 @@ def main(argv=None):
             with open(args.frames_json, encoding="utf-8-sig") as handle:
                 frames = json.load(handle, object_pairs_hook=_unique_object,
                                    parse_constant=_reject_nonfinite)
-            report = build_custom_frames_report(frames)
+            report = build_custom_frames_report(frames, recover=args.recover)
         elif args.compare_frames is not None:
             inputs = []
             for index, path in enumerate(args.compare_frames, 1):
