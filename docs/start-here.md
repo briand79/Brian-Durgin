@@ -47,6 +47,11 @@ remembered. **Copy results** copies the last successful run for pasting into
 another app; **Save results (.txt)** is optional. These controls do not
 automatically send or synchronize anything.
 
+Use **Copy scenario** and **Paste scenario** to share the desktop sector and
+value as text without a file. This is a desktop-only format, not a phone
+simulator link. Pasting resets the simulated key and approval, leaves the
+simulated emergency stop unchanged, and does not run the simulation.
+
 The visual simulation starts with the simulated key and approval absent. The
 proposal gate stays locked when IDLE until both simulated checkboxes are
 selected and the other simulated checks pass. These checkboxes do not verify
