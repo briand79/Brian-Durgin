@@ -88,6 +88,10 @@ Each tick lists nonzero, unitless cascade deltas calculated by the model,
 rounded to eight significant digits. A
 tick with no nonzero cascades does not imply a real system is healthy or
 unaffected; these are neither observations nor predictions.
+Each tick also displays its simulated inputs, modeled peak and composite,
+and rapid-increase flag. Peak and composite are unitless and rounded to eight
+significant digits in HTML; JSON retains the model's numeric values. These
+are simulated model results, not live measurements or alerts.
 The overview counts HOLD ticks over each complete simulated timeline and
 displays its final lattice state; a final IDLE does not erase earlier HOLDs.
 Each scenario in the JSON output also includes an `overview` with the number
