@@ -81,6 +81,22 @@ Omit `--scenario` to compare all five scenarios. Comparison JSON is also printed
 to standard output; use `--output` instead of `--html-output` to save JSON.
 Both output options refuse to overwrite existing files.
 
+For each application lattice HOLD, the comparison shows the last simulated
+HOLD triggers, current release blockers, and calm ticks remaining. The trigger
+can persist after the input becomes neutral while the calm counter advances.
+The application display labels HOLD as **Red Team** and IDLE as **Green Team**.
+These are labels for the simulated lattice state, not readings from the
+separate team monitors. IDLE is not operator approval or proof of health.
+
+To include the separate Green Team and Red Team demonstration on the same page,
+install Icarus Verilog as described below and add `--team-timeline` to a
+`--compare` command. The team timeline runs its own fixed offline scenario:
+its ticks do **not** correspond to or cause the application scenario HOLDs.
+Green Team reports checks passed or attention; the simulated Red Team RTL
+monitor reports freeze, all-stop, and alert signals. None of these is a live
+connection, and an application lattice HOLD is not itself a Red Team freeze.
+If the RTL simulator is unavailable or fails, no comparison file is created.
+
 ### Green-team simulation
 
 Run `python .\sol-lattice\sol_ai_lattice-2026-12-20\green_team_simulation.py`
