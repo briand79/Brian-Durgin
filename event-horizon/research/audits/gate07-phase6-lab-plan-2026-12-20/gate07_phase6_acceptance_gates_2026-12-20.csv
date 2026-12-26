@@ -1,0 +1,26 @@
+gate_id,category,criterion,pass_condition,status
+FAB-01,Fabrication,M55J/cyanate-ester CFRP backing thickness,"5.0 mm +/- 0.1 mm, quasi-isotropic layup, void content < 1%",planned
+FAB-02,Fabrication,Fused-silica buffer thickness and polish,"50 um +/- 5 um, AFM R_q <= 0.20 nm RMS (alt CVD SiC <= 0.25 nm)",planned
+FAB-03,Fabrication,NbTiN mirror thickness,t_sc = 1000 nm -7.1/+7.7 nm if the sheet is fixed and tuned for 1000 nm at 6.000 GHz (-20 dB); otherwise 1000 nm +/- 100 nm with C_sq re-trim to the measured thickness; 1369 nm option for eta_CFRP < 1e-4 requires its own sheet tune,planned
+FAB-04,Fabrication,NbTiN witness T_c,T_c >= 14.0 K (design 15.0 K) on co-sputtered witness coupon,planned
+FAB-05,Fabrication,"Front sheet R_sq, Bench A","449.99 Ohm/sq within -7.24% / +7.90% for -30 dB, within -20.98% / +27.74% for -20 dB",planned
+FAB-06,Fabrication,"Front sheet R_sq, Bench B","641.85 Ohm/sq within -10.01% / +11.66% for -30 dB, within -27.46% / +44.88% for -20 dB",planned
+FAB-07,Fabrication,"30 nm gap as assembled, fixed sheet, at design frequency",Bench A |d - 30 nm| <= 0.0013 nm for -20 dB (0.0004 nm for -30 dB); Bench B <= 0.093 nm for -20 dB (0.029 nm for -30 dB); otherwise re-trim C_sq or record dip at shifted frequency,planned
+MET-01,Metrology,Pre-assembly flatness,AFM/WLI R_q <= 0.25 nm RMS on buffer and mirror surfaces,planned
+MET-02,Metrology,Cryogenic bow,"bow < 1.0 nm over the aperture at base temperature (Phase 5: 0.044 nm at L = 1 mm, 0.178 nm at L = 2 mm)",planned
+MET-03,Metrology,Capacitive gap readout,three-pad C_gap = eps0 A / d resolves <= 0.01 nm differential gap change; tilt <= 0.1 nm across aperture,planned
+MET-04,Metrology,Pull-in safety margin,"SF >= 100x for every aperture (Phase 5: 9.86e6x at L = 1 mm, 6.16e5x at L = 2 mm)",planned
+UHV-01,UHV/Cryo,Casimir cavity pressure,P < 1e-9 Torr at cold gauge or inferred from cryopump; residual ballistic conduction < 1e-4 of near-field reference,planned
+UHV-02,UHV/Cryo,Dry N2 purge scope,dry N2 only in outer transfer / load-lock chamber; cavity never backfilled with N2,planned
+UHV-03,UHV/Cryo,Bench A base temperature,mixing-chamber T <= 20 mK stable within +/- 1 mK during sweep,planned
+UHV-04,UHV/Cryo,Bench B base temperature,"4 K stage T = 4.0 K +/- 0.1 K, stage load <= 1.0 W",planned
+BA-01,Bench A,6.0 GHz at 20 mK return loss,dip |S11|^2 <= -20 dB (target <= -30 dB) with dip centre within the recorded tolerance window,planned
+BA-02,Bench A,Loaded Q and -20 dB bandwidth,"Q = 17,286 +/- 10%; -20 dB BW = 34.88 kHz +/- 10%",planned
+BA-03,Bench A,Probe power and SNR,dissipated power < 1 nW; SNR >= 40 dB at -30 dB return loss,planned
+BA-04,Bench A,Input thermal photon occupation,n_th at sample << 1 with 60 dB cold attenuation (computed 4.98e-03),planned
+BA-05,Bench A negative control,6.0 GHz at 4 K,"dip shallower than -10 dB (computed -6.87 dB), confirming over-damped BCS regime",planned
+BB-01,Bench B,413.8 GHz at 4 K return loss,dip |S11|^2 <= -20 dB (target <= -30 dB),planned
+BB-02,Bench B,Loaded Q and -20 dB bandwidth,Q = 250.1 +/- 10%; -20 dB BW = 166.3 MHz +/- 10%,planned
+BB-03,Bench B,Calibration dynamic range,load standard floor <= -40 dB; short repeatability <= 0.2 dB,planned
+BB-04,Bench B,Thermal load,total 4 K stage load <= 1.0 W (computed estimate 2.42e-05 W),planned
+GATE-07,Gate status,GATE_07 transition,GATE_07 stays OPEN_PHYSICAL_SOURCE_REQUIRED (HOLD_SOURCE_OPEN); a lab pass verifies the passive R = 0 mirror only and does not supply the physical negative-energy source,open

@@ -1,0 +1,2275 @@
+{
+  "title": "Event Horizon GATE_07 Phase 6: Lab Fabrication and Cryostat Measurement Plan",
+  "date": "2026-12-20",
+  "credit": "Design by Brian Joseph Durgin. Code by Muse, built with help from @grok.",
+  "gate": {
+    "id": "GATE_07",
+    "status": "OPEN_PHYSICAL_SOURCE_REQUIRED",
+    "substatus": "HOLD_SOURCE_OPEN"
+  },
+  "omega_constants": {
+    "Omega_sr": 12.566370614359172,
+    "Psi0_Hz": 1000.0,
+    "gamma_sync": 0.05,
+    "tau_sync_s": 20.0,
+    "ell0_m": 1.0
+  },
+  "phase5_input_sha256": {
+    "gate07_nbtin_cfrp_results_2026-12-20.json": "97b7cc47abb006cba918599ce4ab6d0bb9b280b2913d5eb04e94b83c92674a8a",
+    "gate07_nbtin_cfrp_stack.py": "4374fcb313b2e3e8c6e605e14840ff1bbbc024336ebc2bddc8161204ad099a8c",
+    "GATE07_PHASE5_NBTIN_CFRP_SPEC.md": "e83defbe43c1ad91b5bb48e6237618b886a4be47aea59edf6afeb4f2354b3a1a"
+  },
+  "phase5_anchors_t_sc_1000nm_fused_silica": {
+    "6GHz_20mK_JPA": {
+      "frequency_Hz": 6000000000.0,
+      "T_K": 0.02,
+      "t_sc_nm": 1000.0,
+      "passive_R0_achieved": true,
+      "R_sq_Ohm_sq": 449.9893673845296,
+      "q_loaded": 17286.124771948915,
+      "bw_20dB_Hz": 34884.781687767936,
+      "eta_front": 0.8371982557086579,
+      "eta_CFRP": 0.004010724931965015,
+      "lambda_L_T_nm": 200.00000000031605,
+      "C_sq_F": 2.4342543624527828e-09
+    },
+    "6GHz_4K_JPA": {
+      "frequency_Hz": 6000000000.0,
+      "T_K": 4.0,
+      "t_sc_nm": 1000.0,
+      "passive_R0_achieved": false,
+      "R_sq_Ohm_sq": null,
+      "q_loaded": 17248.02295404584,
+      "bw_20dB_Hz": 34961.84406388117,
+      "eta_front": -0.8214820554348187,
+      "eta_CFRP": 0.004116210492214372,
+      "lambda_L_T_nm": 200.5076049644835,
+      "C_sq_F": null
+    },
+    "413.8GHz_4K_Wien": {
+      "frequency_Hz": 413824776602.67474,
+      "T_K": 4.0,
+      "t_sc_nm": 1000.0,
+      "passive_R0_achieved": true,
+      "R_sq_Ohm_sq": 641.8523559575181,
+      "q_loaded": 250.07674663415722,
+      "bw_20dB_Hz": 166312431.55763742,
+      "eta_front": 0.5869423239862738,
+      "eta_CFRP": 1.7447248409922163e-05,
+      "lambda_L_T_nm": 200.5076049644835,
+      "C_sq_F": 5.10595075198428e-13
+    }
+  },
+  "phase5_leakage_thresholds": [
+    {
+      "buffer": "Fused_Silica_CMP",
+      "op_label": "6GHz_20mK_JPA",
+      "lambda_L_T_nm": 200.00000000031605,
+      "t_sc_for_london_exp_lt_1e4_nm": 921.0340371990737,
+      "t_sc_for_eta_CFRP_lt_1e4_nm": 1369.1622184571602
+    },
+    {
+      "buffer": "Fused_Silica_CMP",
+      "op_label": "413.8GHz_4K_Wien",
+      "lambda_L_T_nm": 200.5076049644835,
+      "t_sc_for_london_exp_lt_1e4_nm": 923.3716444463174,
+      "t_sc_for_eta_CFRP_lt_1e4_nm": 824.9253495545648
+    },
+    {
+      "buffer": "CVD_SiC_CMP",
+      "op_label": "6GHz_20mK_JPA",
+      "lambda_L_T_nm": 200.00000000031605,
+      "t_sc_for_london_exp_lt_1e4_nm": 921.0340371990737,
+      "t_sc_for_eta_CFRP_lt_1e4_nm": 1369.175058228311
+    },
+    {
+      "buffer": "CVD_SiC_CMP",
+      "op_label": "413.8GHz_4K_Wien",
+      "lambda_L_T_nm": 200.5076049644835,
+      "t_sc_for_london_exp_lt_1e4_nm": 923.3716444463174,
+      "t_sc_for_eta_CFRP_lt_1e4_nm": 869.9082689045425
+    }
+  ],
+  "stack": [
+    {
+      "layer": 5,
+      "material": "M55J/cyanate-ester CFRP",
+      "thickness": "5.0 mm"
+    },
+    {
+      "layer": 4,
+      "material": "CMP fused-silica buffer (alt CVD SiC)",
+      "thickness": "50 um",
+      "R_q_nm": 0.2
+    },
+    {
+      "layer": 3,
+      "material": "sputtered NbTiN mirror",
+      "thickness": "1000 nm",
+      "T_c_K": 15.0,
+      "lambda_L0_nm": 200.0
+    },
+    {
+      "layer": 2,
+      "material": "UHV Casimir gap",
+      "thickness": "30.0 nm",
+      "P_C_Pa": 1605.0,
+      "k_crit_over_A_N_m3": 214000000000.0
+    },
+    {
+      "layer": 1,
+      "material": "passive patterned front resonator sheet (Al/TiN or NbTiN)",
+      "thickness": "patterned sheet"
+    }
+  ],
+  "fabrication_tolerance_sensitivity": [
+    {
+      "bench": "Bench_A",
+      "label": "6.0 GHz at 20 mK",
+      "frequency_Hz": 6000000000.0,
+      "T_K": 0.02,
+      "nominal": {
+        "R_sq_Ohm_sq": 449.9893673845296,
+        "C_sq_F": 2.4342543624527828e-09,
+        "phase5_R_sq_Ohm_sq": 449.9893673845296,
+        "phase5_Q_loaded": 17286.124771948915,
+        "phase5_bw_20dB_Hz": 34884.781687767936,
+        "phase5_eta_front": 0.8371982557086579,
+        "phase5_eta_CFRP": 0.004010724931965015,
+        "S11sq_nominal_dB": -231.44758458514187,
+        "bw_20dB_Hz_check": 34884.782784461975
+      },
+      "sensitivity_rows": [
+        {
+          "parameter": "R_sq",
+          "delta": -5.0,
+          "unit": "%",
+          "S11sq_at_design_f0_dB": -33.32839154438131,
+          "dip_depth_fixed_sheet_dB": -33.32839154481567,
+          "f_dip_Hz": 6000000000.011719,
+          "f_dip_shift_Hz": 0.01171875,
+          "f_dip_shift_ppm": 1.9531043449205754e-06,
+          "bw_3dB_Hz_at_dip": 354581.4493236542,
+          "Q_3dB_at_dip": 16921.35900357001,
+          "passes_minus20dB_at_design_f0": true,
+          "passes_minus30dB_at_design_f0": true,
+          "dip_depth_passes_minus20dB": true,
+          "dip_depth_passes_minus30dB": true,
+          "C_sq_retune_F": 2.4342543624527828e-09,
+          "C_sq_retune_fractional_change": 0.0,
+          "S11sq_at_design_f0_after_C_sq_retune_dB": -33.32839154438131
+        },
+        {
+          "parameter": "R_sq",
+          "delta": -2.0,
+          "unit": "%",
+          "S11sq_at_design_f0_dB": -41.441842222212024,
+          "dip_depth_fixed_sheet_dB": -41.44184222318245,
+          "f_dip_Hz": 6000000000.011719,
+          "f_dip_shift_Hz": 0.01171875,
+          "f_dip_shift_ppm": 1.9531043449205754e-06,
+          "bw_3dB_Hz_at_dip": 350039.3012294769,
+          "Q_3dB_at_dip": 17140.932400839956,
+          "passes_minus20dB_at_design_f0": true,
+          "passes_minus30dB_at_design_f0": true,
+          "dip_depth_passes_minus20dB": true,
+          "dip_depth_passes_minus30dB": true,
+          "C_sq_retune_F": 2.4342543624527828e-09,
+          "C_sq_retune_fractional_change": 0.0,
+          "S11sq_at_design_f0_after_C_sq_retune_dB": -41.441842222212024
+        },
+        {
+          "parameter": "R_sq",
+          "delta": -1.0,
+          "unit": "%",
+          "S11sq_at_design_f0_dB": -47.51338640400037,
+          "dip_depth_fixed_sheet_dB": -47.51338640541236,
+          "f_dip_Hz": 6000000000.011719,
+          "f_dip_shift_Hz": 0.01171875,
+          "f_dip_shift_ppm": 1.9531043449205754e-06,
+          "bw_3dB_Hz_at_dip": 348560.6380634308,
+          "Q_3dB_at_dip": 17213.64762626996,
+          "passes_minus20dB_at_design_f0": true,
+          "passes_minus30dB_at_design_f0": true,
+          "dip_depth_passes_minus20dB": true,
+          "dip_depth_passes_minus30dB": true,
+          "C_sq_retune_F": 2.4342543624527828e-09,
+          "C_sq_retune_fractional_change": 0.0,
+          "S11sq_at_design_f0_after_C_sq_retune_dB": -47.51338640400037
+        },
+        {
+          "parameter": "R_sq",
+          "delta": 1.0,
+          "unit": "%",
+          "S11sq_at_design_f0_dB": -47.61438721826276,
+          "dip_depth_fixed_sheet_dB": -47.61438721826276,
+          "f_dip_Hz": 6000000000.0,
+          "f_dip_shift_Hz": 0.0,
+          "f_dip_shift_ppm": 0.0,
+          "bw_3dB_Hz_at_dip": 345654.63101005554,
+          "Q_3dB_at_dip": 17358.367172651746,
+          "passes_minus20dB_at_design_f0": true,
+          "passes_minus30dB_at_design_f0": true,
+          "dip_depth_passes_minus20dB": true,
+          "dip_depth_passes_minus30dB": true,
+          "C_sq_retune_F": 2.4342543624527828e-09,
+          "C_sq_retune_fractional_change": 0.0,
+          "S11sq_at_design_f0_after_C_sq_retune_dB": -47.61438721826276
+        },
+        {
+          "parameter": "R_sq",
+          "delta": 2.0,
+          "unit": "%",
+          "S11sq_at_design_f0_dB": -41.643850679552074,
+          "dip_depth_fixed_sheet_dB": -41.64385067973556,
+          "f_dip_Hz": 5999999999.988281,
+          "f_dip_shift_Hz": -0.01171875,
+          "f_dip_shift_ppm": -1.9531043449205754e-06,
+          "bw_3dB_Hz_at_dip": 344226.6787490845,
+          "Q_3dB_at_dip": 17430.374722238867,
+          "passes_minus20dB_at_design_f0": true,
+          "passes_minus30dB_at_design_f0": true,
+          "dip_depth_passes_minus20dB": true,
+          "dip_depth_passes_minus30dB": true,
+          "C_sq_retune_F": 2.4342543624527828e-09,
+          "C_sq_retune_fractional_change": 0.0,
+          "S11sq_at_design_f0_after_C_sq_retune_dB": -41.643850679552074
+        },
+        {
+          "parameter": "R_sq",
+          "delta": 5.0,
+          "unit": "%",
+          "S11sq_at_design_f0_dB": -33.833532250208165,
+          "dip_depth_fixed_sheet_dB": -33.83353225035727,
+          "f_dip_Hz": 5999999999.988281,
+          "f_dip_shift_Hz": -0.01171875,
+          "f_dip_shift_ppm": -1.9531043449205754e-06,
+          "bw_3dB_Hz_at_dip": 340039.62720203394,
+          "Q_3dB_at_dip": 17645.00228799331,
+          "passes_minus20dB_at_design_f0": true,
+          "passes_minus30dB_at_design_f0": true,
+          "dip_depth_passes_minus20dB": true,
+          "dip_depth_passes_minus30dB": true,
+          "C_sq_retune_F": 2.4342543624527828e-09,
+          "C_sq_retune_fractional_change": 0.0,
+          "S11sq_at_design_f0_after_C_sq_retune_dB": -33.833532250208165
+        },
+        {
+          "parameter": "gap_d",
+          "delta": -1.0,
+          "unit": "nm",
+          "S11sq_at_design_f0_dB": -0.0007633235888831256,
+          "dip_depth_fixed_sheet_dB": -68.90097067353746,
+          "f_dip_Hz": 6013085135.578125,
+          "f_dip_shift_Hz": 13085135.578125,
+          "f_dip_shift_ppm": 2180.8559296874196,
+          "bw_3dB_Hz_at_dip": 347223.7932767868,
+          "Q_3dB_at_dip": 17317.606834577837,
+          "passes_minus20dB_at_design_f0": false,
+          "passes_minus30dB_at_design_f0": false,
+          "dip_depth_passes_minus20dB": true,
+          "dip_depth_passes_minus30dB": true,
+          "C_sq_retune_F": 2.444883455786034e-09,
+          "C_sq_retune_fractional_change": 0.004366467817496833,
+          "S11sq_at_design_f0_after_C_sq_retune_dB": -62.95145680631581
+        },
+        {
+          "parameter": "gap_d",
+          "delta": -0.5,
+          "unit": "nm",
+          "S11sq_at_design_f0_dB": -0.0030636407393648366,
+          "dip_depth_fixed_sheet_dB": -74.93907624162821,
+          "f_dip_Hz": 6006531878.15625,
+          "f_dip_shift_Hz": 6531878.15625,
+          "f_dip_shift_ppm": 1088.6463593748897,
+          "bw_3dB_Hz_at_dip": 347161.345161438,
+          "Q_3dB_at_dip": 17301.84527129043,
+          "passes_minus20dB_at_design_f0": false,
+          "passes_minus30dB_at_design_f0": false,
+          "dip_depth_passes_minus20dB": true,
+          "dip_depth_passes_minus30dB": true,
+          "C_sq_retune_F": 2.439557331497582e-09,
+          "C_sq_retune_fractional_change": 0.0021784777821887147,
+          "S11sq_at_design_f0_after_C_sq_retune_dB": -68.99738371836595
+        },
+        {
+          "parameter": "gap_d",
+          "delta": 0.5,
+          "unit": "nm",
+          "S11sq_at_design_f0_dB": -0.0030860156740895933,
+          "dip_depth_fixed_sheet_dB": -74.97398245500376,
+          "f_dip_Hz": 5993489385.128906,
+          "f_dip_shift_Hz": -6510614.87109375,
+          "f_dip_shift_ppm": -1085.102478515676,
+          "bw_3dB_Hz_at_dip": 347037.2777643204,
+          "Q_3dB_at_dip": 17270.448361455852,
+          "passes_minus20dB_at_design_f0": false,
+          "passes_minus30dB_at_design_f0": false,
+          "dip_depth_passes_minus20dB": true,
+          "dip_depth_passes_minus30dB": true,
+          "C_sq_retune_F": 2.428974397978559e-09,
+          "C_sq_retune_fractional_change": -0.002169027426083603,
+          "S11sq_at_design_f0_after_C_sq_retune_dB": -69.04787875426298
+        },
+        {
+          "parameter": "gap_d",
+          "delta": 1.0,
+          "unit": "nm",
+          "S11sq_at_design_f0_dB": -0.0007745169978651625,
+          "dip_depth_fixed_sheet_dB": -68.96808828326179,
+          "f_dip_Hz": 5986999918.40625,
+          "f_dip_shift_Hz": -13000081.59375,
+          "f_dip_shift_ppm": -2166.680265625054,
+          "bw_3dB_Hz_at_dip": 346975.616519928,
+          "Q_3dB_at_dip": 17254.81455571503,
+          "passes_minus20dB_at_design_f0": false,
+          "passes_minus30dB_at_design_f0": false,
+          "dip_depth_passes_minus20dB": true,
+          "dip_depth_passes_minus30dB": true,
+          "C_sq_retune_F": 2.423717288706262e-09,
+          "C_sq_retune_fractional_change": -0.004328665857212921,
+          "S11sq_at_design_f0_after_C_sq_retune_dB": -63.05244723965973
+        },
+        {
+          "parameter": "t_sc",
+          "delta": -100.0,
+          "unit": "nm",
+          "S11sq_at_design_f0_dB": -0.7376134997893655,
+          "dip_depth_fixed_sheet_dB": -49.02441827482906,
+          "f_dip_Hz": 5999595194.8125,
+          "f_dip_shift_Hz": -404805.1875,
+          "f_dip_shift_ppm": -67.46753124997618,
+          "bw_3dB_Hz_at_dip": 348327.3269510269,
+          "Q_3dB_at_dip": 17224.01525980766,
+          "passes_minus20dB_at_design_f0": false,
+          "passes_minus30dB_at_design_f0": false,
+          "dip_depth_passes_minus20dB": true,
+          "dip_depth_passes_minus30dB": true,
+          "C_sq_retune_F": 2.433925907303146e-09,
+          "C_sq_retune_fractional_change": -0.0001349304964605169,
+          "S11sq_at_design_f0_after_C_sq_retune_dB": -49.051636724901215
+        },
+        {
+          "parameter": "t_sc",
+          "delta": 100.0,
+          "unit": "nm",
+          "S11sq_at_design_f0_dB": -3.7189217526216627,
+          "dip_depth_fixed_sheet_dB": -57.63741721567414,
+          "f_dip_Hz": 6000148924.300781,
+          "f_dip_shift_Hz": 148924.30078125,
+          "f_dip_shift_ppm": 24.82071679676956,
+          "bw_3dB_Hz_at_dip": 346643.5984582901,
+          "Q_3dB_at_dip": 17309.273706442757,
+          "passes_minus20dB_at_design_f0": false,
+          "passes_minus30dB_at_design_f0": false,
+          "dip_depth_passes_minus20dB": true,
+          "dip_depth_passes_minus30dB": true,
+          "C_sq_retune_F": 2.4343752038272974e-09,
+          "C_sq_retune_fractional_change": 4.964204907209613e-05,
+          "S11sq_at_design_f0_after_C_sq_retune_dB": -57.66396205653645
+        }
+      ],
+      "fixed_sheet_design_frequency_limits": {
+        "minus20_dB": {
+          "R_sq_plus_pct": 27.742403082057454,
+          "R_sq_minus_pct": 20.975828469564522,
+          "gap_plus_nm": 0.0013373614822250882,
+          "gap_minus_nm": 0.001337348462944877,
+          "t_sc_plus_nm": 7.69076294385008,
+          "t_sc_minus_nm": 7.143432880075072
+        },
+        "minus30_dB": {
+          "R_sq_plus_pct": 7.901474408341469,
+          "R_sq_minus_pct": 7.236587712669124,
+          "gap_plus_nm": 0.00042100011592625356,
+          "gap_minus_nm": 0.000420998825762726,
+          "t_sc_plus_nm": 2.358130317433454,
+          "t_sc_minus_nm": 2.3040239280448156
+        }
+      },
+      "dip_depth_limits": {
+        "minus20_dB": {
+          "gap_plus_nm_for_dip_depth": 9.488215074574217,
+          "R_sq_plus_pct_for_dip_depth": 27.742403082284962
+        },
+        "minus30_dB": {
+          "gap_plus_nm_for_dip_depth": 9.48724298204819,
+          "R_sq_plus_pct_for_dip_depth": 7.901474408448806
+        }
+      },
+      "t_sc_thickness_rows": [
+        {
+          "t_sc_nm": 900.0,
+          "london_shield_factor": 0.0001234098040884346,
+          "eta_CFRP": 0.010901030394174945,
+          "eta_front": 0.8301190803785448,
+          "S11sq_at_design_f0_with_nominal_sheet_dB": -0.7376134997893655,
+          "dip_depth_fixed_sheet_dB": -49.02441827482906,
+          "f_dip_shift_ppm": -67.46753124997618
+        },
+        {
+          "t_sc_nm": 1000.0,
+          "london_shield_factor": 4.53999297632022e-05,
+          "eta_CFRP": 0.004010724931965015,
+          "eta_front": 0.8371982557086579,
+          "S11sq_at_design_f0_with_nominal_sheet_dB": -231.44758458514187,
+          "dip_depth_fixed_sheet_dB": -231.44758458514187,
+          "f_dip_shift_ppm": 0.0
+        },
+        {
+          "t_sc_nm": 1100.0,
+          "london_shield_factor": 1.670170079053596e-05,
+          "eta_CFRP": 0.0014755255036509084,
+          "eta_front": 0.8398120051509803,
+          "S11sq_at_design_f0_with_nominal_sheet_dB": -3.7189217526216627,
+          "dip_depth_fixed_sheet_dB": -57.63741721567414,
+          "f_dip_shift_ppm": 24.82071679676956
+        },
+        {
+          "t_sc_nm": 1369.2,
+          "london_shield_factor": 1.1314619504383448e-06,
+          "eta_CFRP": 9.996222557570943e-05,
+          "eta_front": 0.84123700127362,
+          "S11sq_at_design_f0_with_nominal_sheet_dB": -1.9545826255738734,
+          "dip_depth_fixed_sheet_dB": -53.8516234984525,
+          "f_dip_shift_ppm": 38.28738867195369
+        },
+        {
+          "t_sc_nm": 1500.0,
+          "london_shield_factor": 3.059023205090763e-07,
+          "eta_CFRP": 2.7025843539204975e-05,
+          "eta_front": 0.8413131848210254,
+          "S11sq_at_design_f0_with_nominal_sheet_dB": -1.896982678434855,
+          "dip_depth_fixed_sheet_dB": -53.68923190889872,
+          "f_dip_shift_ppm": 39.001416015649326
+        }
+      ]
+    },
+    {
+      "bench": "Bench_B",
+      "label": "413.8 GHz at 4.0 K",
+      "frequency_Hz": 413824776602.67474,
+      "T_K": 4.0,
+      "nominal": {
+        "R_sq_Ohm_sq": 641.8523559575181,
+        "C_sq_F": 5.10595075198428e-13,
+        "phase5_R_sq_Ohm_sq": 641.8523559575181,
+        "phase5_Q_loaded": 250.07674663415722,
+        "phase5_bw_20dB_Hz": 166312431.55763742,
+        "phase5_eta_front": 0.5869423239862738,
+        "phase5_eta_CFRP": 1.7447248409922163e-05,
+        "S11sq_nominal_dB": -3000.0,
+        "bw_20dB_Hz_check": 166312431.5437622
+      },
+      "sensitivity_rows": [
+        {
+          "parameter": "R_sq",
+          "delta": -5.0,
+          "unit": "%",
+          "S11sq_at_design_f0_dB": -36.356898772217114,
+          "dip_depth_fixed_sheet_dB": -36.356898772766414,
+          "f_dip_Hz": 413824776714.2134,
+          "f_dip_shift_Hz": 111.53863525390625,
+          "f_dip_shift_ppm": 0.0002695310641342985,
+          "bw_3dB_Hz_at_dip": 1679958575.7017212,
+          "Q_3dB_at_dip": 246.3303456999576,
+          "passes_minus20dB_at_design_f0": true,
+          "passes_minus30dB_at_design_f0": true,
+          "dip_depth_passes_minus20dB": true,
+          "dip_depth_passes_minus30dB": true,
+          "C_sq_retune_F": 5.10595075198428e-13,
+          "C_sq_retune_fractional_change": 0.0,
+          "S11sq_at_design_f0_after_C_sq_retune_dB": -36.356898772217114
+        },
+        {
+          "parameter": "R_sq",
+          "delta": -2.0,
+          "unit": "%",
+          "S11sq_at_design_f0_dB": -44.5044793973426,
+          "dip_depth_fixed_sheet_dB": -44.50447939966617,
+          "f_dip_Hz": 413824776605.9077,
+          "f_dip_shift_Hz": 3.23297119140625,
+          "f_dip_shift_ppm": 7.812417379682302e-06,
+          "bw_3dB_Hz_at_dip": 1664639661.661255,
+          "Q_3dB_at_dip": 248.59721063772108,
+          "passes_minus20dB_at_design_f0": true,
+          "passes_minus30dB_at_design_f0": true,
+          "dip_depth_passes_minus20dB": true,
+          "dip_depth_passes_minus30dB": true,
+          "C_sq_retune_F": 5.10595075198428e-13,
+          "C_sq_retune_fractional_change": 0.0,
+          "S11sq_at_design_f0_after_C_sq_retune_dB": -44.5044793973426
+        },
+        {
+          "parameter": "R_sq",
+          "delta": -1.0,
+          "unit": "%",
+          "S11sq_at_design_f0_dB": -50.587105233080216,
+          "dip_depth_fixed_sheet_dB": -50.58710523778466,
+          "f_dip_Hz": 413824776605.9077,
+          "f_dip_shift_Hz": 3.23297119140625,
+          "f_dip_shift_ppm": 7.812417379682302e-06,
+          "bw_3dB_Hz_at_dip": 1659678680.6416626,
+          "Q_3dB_at_dip": 249.3402978737519,
+          "passes_minus20dB_at_design_f0": true,
+          "passes_minus30dB_at_design_f0": true,
+          "dip_depth_passes_minus20dB": true,
+          "dip_depth_passes_minus30dB": true,
+          "C_sq_retune_F": 5.10595075198428e-13,
+          "C_sq_retune_fractional_change": 0.0,
+          "S11sq_at_design_f0_after_C_sq_retune_dB": -50.587105233080216
+        },
+        {
+          "parameter": "R_sq",
+          "delta": 1.0,
+          "unit": "%",
+          "S11sq_at_design_f0_dB": -50.70984390567003,
+          "dip_depth_fixed_sheet_dB": -50.7098439272839,
+          "f_dip_Hz": 413824776588.12616,
+          "f_dip_shift_Hz": -14.548583984375,
+          "f_dip_shift_ppm": -3.515643332008267e-05,
+          "bw_3dB_Hz_at_dip": 1649965545.8067017,
+          "Q_3dB_at_dip": 250.80813210908525,
+          "passes_minus20dB_at_design_f0": true,
+          "passes_minus30dB_at_design_f0": true,
+          "dip_depth_passes_minus20dB": true,
+          "dip_depth_passes_minus30dB": true,
+          "C_sq_retune_F": 5.10595075198428e-13,
+          "C_sq_retune_fractional_change": 0.0,
+          "S11sq_at_design_f0_after_C_sq_retune_dB": -50.70984390567003
+        },
+        {
+          "parameter": "R_sq",
+          "delta": 2.0,
+          "unit": "%",
+          "S11sq_at_design_f0_dB": -44.749968997965475,
+          "dip_depth_fixed_sheet_dB": -44.749969008950785,
+          "f_dip_Hz": 413824776588.12616,
+          "f_dip_shift_Hz": -14.548583984375,
+          "f_dip_shift_ppm": -3.515643332008267e-05,
+          "bw_3dB_Hz_at_dip": 1645210482.3532104,
+          "Q_3dB_at_dip": 251.53302937640905,
+          "passes_minus20dB_at_design_f0": true,
+          "passes_minus30dB_at_design_f0": true,
+          "dip_depth_passes_minus20dB": true,
+          "dip_depth_passes_minus30dB": true,
+          "C_sq_retune_F": 5.10595075198428e-13,
+          "C_sq_retune_fractional_change": 0.0,
+          "S11sq_at_design_f0_after_C_sq_retune_dB": -44.749968997965475
+        },
+        {
+          "parameter": "R_sq",
+          "delta": 5.0,
+          "unit": "%",
+          "S11sq_at_design_f0_dB": -36.970837398337785,
+          "dip_depth_fixed_sheet_dB": -36.97083740290883,
+          "f_dip_Hz": 413824776588.12616,
+          "f_dip_shift_Hz": -14.548583984375,
+          "f_dip_shift_ppm": -3.515643332008267e-05,
+          "bw_3dB_Hz_at_dip": 1631334657.312378,
+          "Q_3dB_at_dip": 253.67252190295645,
+          "passes_minus20dB_at_design_f0": true,
+          "passes_minus30dB_at_design_f0": true,
+          "dip_depth_passes_minus20dB": true,
+          "dip_depth_passes_minus30dB": true,
+          "C_sq_retune_F": 5.10595075198428e-13,
+          "C_sq_retune_fractional_change": 0.0,
+          "S11sq_at_design_f0_after_C_sq_retune_dB": -36.970837398337785
+        },
+        {
+          "parameter": "gap_d",
+          "delta": -1.0,
+          "unit": "nm",
+          "S11sq_at_design_f0_dB": -2.6609777746366285,
+          "dip_depth_fixed_sheet_dB": -54.89361018520489,
+          "f_dip_Hz": 414725273621.8058,
+          "f_dip_shift_Hz": 900497019.1310425,
+          "f_dip_shift_ppm": 2176.034568359464,
+          "bw_3dB_Hz_at_dip": 1657766743.2928467,
+          "Q_3dB_at_dip": 250.1710661646106,
+          "passes_minus20dB_at_design_f0": false,
+          "passes_minus30dB_at_design_f0": false,
+          "dip_depth_passes_minus20dB": true,
+          "dip_depth_passes_minus30dB": true,
+          "C_sq_retune_F": 5.128196411328568e-13,
+          "C_sq_retune_fractional_change": 0.004356810401205502,
+          "S11sq_at_design_f0_after_C_sq_retune_dB": -54.89319191585043
+        },
+        {
+          "parameter": "gap_d",
+          "delta": -0.5,
+          "unit": "nm",
+          "S11sq_at_design_f0_dB": -6.4249908680102905,
+          "dip_depth_fixed_sheet_dB": -60.934729034541924,
+          "f_dip_Hz": 414274291069.9323,
+          "f_dip_shift_Hz": 449514467.25756836,
+          "f_dip_shift_ppm": 1086.2434843750268,
+          "bw_3dB_Hz_at_dip": 1656273757.3217163,
+          "Q_3dB_at_dip": 250.1242860599543,
+          "passes_minus20dB_at_design_f0": false,
+          "passes_minus30dB_at_design_f0": false,
+          "dip_depth_passes_minus20dB": true,
+          "dip_depth_passes_minus30dB": true,
+          "C_sq_retune_F": 5.117049404407304e-13,
+          "C_sq_retune_fractional_change": 0.002173670088516211,
+          "S11sq_at_design_f0_after_C_sq_retune_dB": -60.934310820214975
+        },
+        {
+          "parameter": "gap_d",
+          "delta": 0.5,
+          "unit": "nm",
+          "S11sq_at_design_f0_dB": -6.442078646403642,
+          "dip_depth_fixed_sheet_dB": -60.975683355182575,
+          "f_dip_Hz": 413376722163.3819,
+          "f_dip_shift_Hz": -448054439.2928467,
+          "f_dip_shift_ppm": -1082.7153535155621,
+          "bw_3dB_Hz_at_dip": 1653308832.9536743,
+          "Q_3dB_at_dip": 250.02994838228432,
+          "passes_minus20dB_at_design_f0": false,
+          "passes_minus30dB_at_design_f0": false,
+          "dip_depth_passes_minus20dB": true,
+          "dip_depth_passes_minus30dB": true,
+          "C_sq_retune_F": 5.094900140105449e-13,
+          "C_sq_retune_fractional_change": -0.0021642613522147025,
+          "S11sq_at_design_f0_after_C_sq_retune_dB": -60.975265235426185
+        },
+        {
+          "parameter": "gap_d",
+          "delta": 1.0,
+          "unit": "nm",
+          "S11sq_at_design_f0_dB": -2.681296443671872,
+          "dip_depth_fixed_sheet_dB": -54.975518813221846,
+          "f_dip_Hz": 412930120021.12787,
+          "f_dip_shift_Hz": -894656581.546875,
+          "f_dip_shift_ppm": -2161.9212578125603,
+          "bw_3dB_Hz_at_dip": 1651836816.6080322,
+          "Q_3dB_at_dip": 249.98239285467682,
+          "passes_minus20dB_at_design_f0": false,
+          "passes_minus30dB_at_design_f0": false,
+          "dip_depth_passes_minus20dB": true,
+          "dip_depth_passes_minus30dB": true,
+          "C_sq_retune_F": 5.08389725752879e-13,
+          "C_sq_retune_fractional_change": -0.004319174924850011,
+          "S11sq_at_design_f0_after_C_sq_retune_dB": -54.975100779572955
+        },
+        {
+          "parameter": "t_sc",
+          "delta": -100.0,
+          "unit": "nm",
+          "S11sq_at_design_f0_dB": -29.256834129464742,
+          "dip_depth_fixed_sheet_dB": -71.53626451988569,
+          "f_dip_Hz": 413796250297.3033,
+          "f_dip_shift_Hz": -28526305.37145996,
+          "f_dip_shift_ppm": -68.93329492174693,
+          "bw_3dB_Hz_at_dip": 1655225778.3947754,
+          "Q_3dB_at_dip": 249.99384114147833,
+          "passes_minus20dB_at_design_f0": true,
+          "passes_minus30dB_at_design_f0": false,
+          "dip_depth_passes_minus20dB": true,
+          "dip_depth_passes_minus30dB": true,
+          "C_sq_retune_F": 5.105246835021968e-13,
+          "C_sq_retune_fractional_change": -0.0001378620743722747,
+          "S11sq_at_design_f0_after_C_sq_retune_dB": -71.53638233802434
+        },
+        {
+          "parameter": "t_sc",
+          "delta": 100.0,
+          "unit": "nm",
+          "S11sq_at_design_f0_dB": -37.91231913616157,
+          "dip_depth_fixed_sheet_dB": -79.18738397665126,
+          "f_dip_Hz": 413835297718.54987,
+          "f_dip_shift_Hz": 10521115.87512207,
+          "f_dip_shift_ppm": 25.424083984315615,
+          "bw_3dB_Hz_at_dip": 1654606269.4110107,
+          "Q_3dB_at_dip": 250.1110417440051,
+          "passes_minus20dB_at_design_f0": true,
+          "passes_minus30dB_at_design_f0": true,
+          "dip_depth_passes_minus20dB": true,
+          "dip_depth_passes_minus30dB": true,
+          "C_sq_retune_F": 5.106210384067775e-13,
+          "C_sq_retune_fractional_change": 5.084892042761524e-05,
+          "S11sq_at_design_f0_after_C_sq_retune_dB": -79.18745432014119
+        }
+      ],
+      "fixed_sheet_design_frequency_limits": {
+        "minus20_dB": {
+          "R_sq_plus_pct": 44.87962155134731,
+          "R_sq_minus_pct": 27.463168432612306,
+          "gap_plus_nm": 0.09266806263252411,
+          "gap_minus_nm": 0.0926243547363218,
+          "t_sc_plus_nm": 4000.0,
+          "t_sc_minus_nm": 179.5145303399598
+        },
+        "minus30_dB": {
+          "R_sq_plus_pct": 11.663379712984934,
+          "R_sq_minus_pct": 10.013115345947105,
+          "gap_plus_nm": 0.02916719892031439,
+          "gap_minus_nm": 0.02916286750754196,
+          "t_sc_plus_nm": 4000.0,
+          "t_sc_minus_nm": 94.66459363923593
+        }
+      },
+      "dip_depth_limits": {
+        "minus20_dB": {
+          "gap_plus_nm_for_dip_depth": 9.603310792703738,
+          "R_sq_plus_pct_for_dip_depth": 44.879621556540606
+        },
+        "minus30_dB": {
+          "gap_plus_nm_for_dip_depth": 9.533856047010687,
+          "R_sq_plus_pct_for_dip_depth": 11.663379716068444
+        }
+      },
+      "t_sc_thickness_rows": [
+        {
+          "t_sc_nm": 900.0,
+          "london_shield_factor": 0.00012625389939850906,
+          "eta_CFRP": 4.7301029494238364e-05,
+          "eta_front": 0.586412262848032,
+          "S11sq_at_design_f0_with_nominal_sheet_dB": -29.256834129464742,
+          "dip_depth_fixed_sheet_dB": -71.53626451988569,
+          "f_dip_shift_ppm": -68.93329492174693
+        },
+        {
+          "t_sc_nm": 1000.0,
+          "london_shield_factor": 4.6563946133735175e-05,
+          "eta_CFRP": 1.7447248409922163e-05,
+          "eta_front": 0.5869423239862738,
+          "S11sq_at_design_f0_with_nominal_sheet_dB": -3000.0,
+          "dip_depth_fixed_sheet_dB": -3000.0,
+          "f_dip_shift_ppm": 0.0
+        },
+        {
+          "t_sc_nm": 1100.0,
+          "london_shield_factor": 1.717333951565066e-05,
+          "eta_CFRP": 6.435038660206674e-06,
+          "eta_front": 0.5871619124872482,
+          "S11sq_at_design_f0_with_nominal_sheet_dB": -37.91231913616157,
+          "dip_depth_fixed_sheet_dB": -79.18738397665126,
+          "f_dip_shift_ppm": 25.424083984315615
+        },
+        {
+          "t_sc_nm": 1369.2,
+          "london_shield_factor": 1.1713690806781327e-06,
+          "eta_CFRP": 4.389364209702795e-07,
+          "eta_front": 0.5872996523425069,
+          "S11sq_at_design_f0_with_nominal_sheet_dB": -34.13706359472998,
+          "dip_depth_fixed_sheet_dB": -74.95763600025168,
+          "f_dip_shift_ppm": 39.26651953123361
+        },
+        {
+          "t_sc_nm": 1500.0,
+          "london_shield_factor": 3.1774203101739403e-07,
+          "eta_CFRP": 1.1906487356969594e-07,
+          "eta_front": 0.5873086791015427,
+          "S11sq_at_design_f0_with_nominal_sheet_dB": -33.97525766859428,
+          "dip_depth_fixed_sheet_dB": -74.7409018427434,
+          "f_dip_shift_ppm": 40.00491601585665
+        }
+      ]
+    }
+  ],
+  "bench_A_link_budget": {
+    "frequency_Hz": 6000000000.0,
+    "T_sample_K": 0.02,
+    "hf_over_k_K": 0.28795458440197325,
+    "n_th_sample_at_20mK": 5.586578303793493e-07,
+    "n_th_at_4K": 13.397077951302558,
+    "input_chain_60dB": {
+      "stages": [
+        {
+          "stage": "source",
+          "T_K": 300.0,
+          "attenuation_dB": 0.0,
+          "n_th": 1041.3310361537622
+        },
+        {
+          "stage": "attenuator",
+          "T_K": 50.0,
+          "attenuation_dB": 0.0,
+          "n_th": 1041.3310361537622
+        },
+        {
+          "stage": "attenuator",
+          "T_K": 4.0,
+          "attenuation_dB": 20.0,
+          "n_th": 23.676417533327154
+        },
+        {
+          "stage": "attenuator",
+          "T_K": 0.8,
+          "attenuation_dB": 10.0,
+          "n_th": 4.444973677241822
+        },
+        {
+          "stage": "attenuator",
+          "T_K": 0.1,
+          "attenuation_dB": 10.0,
+          "n_th": 0.49804908238640555
+        },
+        {
+          "stage": "attenuator",
+          "T_K": 0.02,
+          "attenuation_dB": 20.0,
+          "n_th": 0.0049810438951161315
+        }
+      ],
+      "n_th_at_sample": 0.0049810438951161315,
+      "n_th_much_less_than_1": true
+    },
+    "input_chain_30dB_comparison": {
+      "stages": [
+        {
+          "stage": "source",
+          "T_K": 300.0,
+          "attenuation_dB": 0.0,
+          "n_th": 1041.3310361537622
+        },
+        {
+          "stage": "attenuator",
+          "T_K": 50.0,
+          "attenuation_dB": 0.0,
+          "n_th": 1041.3310361537622
+        },
+        {
+          "stage": "attenuator",
+          "T_K": 4.0,
+          "attenuation_dB": 10.0,
+          "n_th": 116.19047377154853
+        },
+        {
+          "stage": "attenuator",
+          "T_K": 0.8,
+          "attenuation_dB": 6.0,
+          "n_th": 30.914093827706925
+        },
+        {
+          "stage": "attenuator",
+          "T_K": 0.1,
+          "attenuation_dB": 6.0,
+          "n_th": 7.809824985176233
+        },
+        {
+          "stage": "attenuator",
+          "T_K": 0.02,
+          "attenuation_dB": 8.0,
+          "n_th": 1.237774315448384
+        }
+      ],
+      "n_th_at_sample": 1.237774315448384,
+      "n_th_much_less_than_1": false
+    },
+    "readout_chain": "VNA -> cold attenuator stack (20 dB @ 4 K, 10 dB @ 0.8 K, 10 dB @ 100 mK, 20 dB @ 20 mK) -> directional coupler / circulator -> sample -> circulators -> JPA at 20 mK -> cryo HEMT at 4 K -> room-temperature VNA receiver",
+    "probe_power": [
+      {
+        "P_incident_W": 1e-09,
+        "absorbed_fraction_at_match": 1.0,
+        "P_dissipated_W": 1e-09,
+        "below_1nW": true,
+        "fraction_of_20mK_budget": 1e-05
+      },
+      {
+        "P_incident_W": 1e-10,
+        "absorbed_fraction_at_match": 1.0,
+        "P_dissipated_W": 1e-10,
+        "below_1nW": true,
+        "fraction_of_20mK_budget": 1e-06
+      },
+      {
+        "P_incident_W": 1e-11,
+        "absorbed_fraction_at_match": 1.0,
+        "P_dissipated_W": 1e-11,
+        "below_1nW": true,
+        "fraction_of_20mK_budget": 1e-07
+      },
+      {
+        "P_incident_W": 1e-12,
+        "absorbed_fraction_at_match": 1.0,
+        "P_dissipated_W": 1e-12,
+        "below_1nW": true,
+        "fraction_of_20mK_budget": 9.999999999999999e-09
+      }
+    ],
+    "probe_power_ceiling_rule": "P_incident <= 1 nW keeps dissipated power <= 1 nW; recommended operating probe P_incident = 100 pW (10x margin)",
+    "line_drive_levels": [
+      {
+        "input_attenuation_dB": 60.0,
+        "P_at_sample_W": 1e-10,
+        "P_at_300K_source_port_W": 0.0001,
+        "P_at_300K_source_port_dBm": -10.0
+      }
+    ],
+    "snr_budget": [
+      {
+        "amplifier": "JPA_phase_preserving_quantum_limited",
+        "T_noise_K": 0.14397729220098662,
+        "P_incident_W": 1e-09,
+        "return_loss_dB": -20.0,
+        "P_reflected_W": 1.0000000000000001e-11,
+        "noise_psd_W_per_Hz": 3.9756420899999995e-24,
+        "max_noise_bandwidth_for_40dB_SNR_Hz": 251531696.60702536,
+        "IFBW_Hz": 1000.0,
+        "coherent_averages_required": 1.0,
+        "averaging_time_s": 0.001
+      },
+      {
+        "amplifier": "JPA_phase_preserving_quantum_limited",
+        "T_noise_K": 0.14397729220098662,
+        "P_incident_W": 1e-09,
+        "return_loss_dB": -20.0,
+        "P_reflected_W": 1.0000000000000001e-11,
+        "noise_psd_W_per_Hz": 3.9756420899999995e-24,
+        "max_noise_bandwidth_for_40dB_SNR_Hz": 251531696.60702536,
+        "IFBW_Hz": 100.0,
+        "coherent_averages_required": 1.0,
+        "averaging_time_s": 0.01
+      },
+      {
+        "amplifier": "JPA_phase_preserving_quantum_limited",
+        "T_noise_K": 0.14397729220098662,
+        "P_incident_W": 1e-09,
+        "return_loss_dB": -20.0,
+        "P_reflected_W": 1.0000000000000001e-11,
+        "noise_psd_W_per_Hz": 3.9756420899999995e-24,
+        "max_noise_bandwidth_for_40dB_SNR_Hz": 251531696.60702536,
+        "IFBW_Hz": 10.0,
+        "coherent_averages_required": 1.0,
+        "averaging_time_s": 0.1
+      },
+      {
+        "amplifier": "JPA_phase_preserving_quantum_limited",
+        "T_noise_K": 0.14397729220098662,
+        "P_incident_W": 1e-09,
+        "return_loss_dB": -30.0,
+        "P_reflected_W": 1.0000000000000002e-12,
+        "noise_psd_W_per_Hz": 3.9756420899999995e-24,
+        "max_noise_bandwidth_for_40dB_SNR_Hz": 25153169.660702538,
+        "IFBW_Hz": 1000.0,
+        "coherent_averages_required": 1.0,
+        "averaging_time_s": 0.001
+      },
+      {
+        "amplifier": "JPA_phase_preserving_quantum_limited",
+        "T_noise_K": 0.14397729220098662,
+        "P_incident_W": 1e-09,
+        "return_loss_dB": -30.0,
+        "P_reflected_W": 1.0000000000000002e-12,
+        "noise_psd_W_per_Hz": 3.9756420899999995e-24,
+        "max_noise_bandwidth_for_40dB_SNR_Hz": 25153169.660702538,
+        "IFBW_Hz": 100.0,
+        "coherent_averages_required": 1.0,
+        "averaging_time_s": 0.01
+      },
+      {
+        "amplifier": "JPA_phase_preserving_quantum_limited",
+        "T_noise_K": 0.14397729220098662,
+        "P_incident_W": 1e-09,
+        "return_loss_dB": -30.0,
+        "P_reflected_W": 1.0000000000000002e-12,
+        "noise_psd_W_per_Hz": 3.9756420899999995e-24,
+        "max_noise_bandwidth_for_40dB_SNR_Hz": 25153169.660702538,
+        "IFBW_Hz": 10.0,
+        "coherent_averages_required": 1.0,
+        "averaging_time_s": 0.1
+      },
+      {
+        "amplifier": "JPA_phase_preserving_quantum_limited",
+        "T_noise_K": 0.14397729220098662,
+        "P_incident_W": 1e-10,
+        "return_loss_dB": -20.0,
+        "P_reflected_W": 1e-12,
+        "noise_psd_W_per_Hz": 3.9756420899999995e-24,
+        "max_noise_bandwidth_for_40dB_SNR_Hz": 25153169.660702534,
+        "IFBW_Hz": 1000.0,
+        "coherent_averages_required": 1.0,
+        "averaging_time_s": 0.001
+      },
+      {
+        "amplifier": "JPA_phase_preserving_quantum_limited",
+        "T_noise_K": 0.14397729220098662,
+        "P_incident_W": 1e-10,
+        "return_loss_dB": -20.0,
+        "P_reflected_W": 1e-12,
+        "noise_psd_W_per_Hz": 3.9756420899999995e-24,
+        "max_noise_bandwidth_for_40dB_SNR_Hz": 25153169.660702534,
+        "IFBW_Hz": 100.0,
+        "coherent_averages_required": 1.0,
+        "averaging_time_s": 0.01
+      },
+      {
+        "amplifier": "JPA_phase_preserving_quantum_limited",
+        "T_noise_K": 0.14397729220098662,
+        "P_incident_W": 1e-10,
+        "return_loss_dB": -20.0,
+        "P_reflected_W": 1e-12,
+        "noise_psd_W_per_Hz": 3.9756420899999995e-24,
+        "max_noise_bandwidth_for_40dB_SNR_Hz": 25153169.660702534,
+        "IFBW_Hz": 10.0,
+        "coherent_averages_required": 1.0,
+        "averaging_time_s": 0.1
+      },
+      {
+        "amplifier": "JPA_phase_preserving_quantum_limited",
+        "T_noise_K": 0.14397729220098662,
+        "P_incident_W": 1e-10,
+        "return_loss_dB": -30.0,
+        "P_reflected_W": 1e-13,
+        "noise_psd_W_per_Hz": 3.9756420899999995e-24,
+        "max_noise_bandwidth_for_40dB_SNR_Hz": 2515316.9660702534,
+        "IFBW_Hz": 1000.0,
+        "coherent_averages_required": 1.0,
+        "averaging_time_s": 0.001
+      },
+      {
+        "amplifier": "JPA_phase_preserving_quantum_limited",
+        "T_noise_K": 0.14397729220098662,
+        "P_incident_W": 1e-10,
+        "return_loss_dB": -30.0,
+        "P_reflected_W": 1e-13,
+        "noise_psd_W_per_Hz": 3.9756420899999995e-24,
+        "max_noise_bandwidth_for_40dB_SNR_Hz": 2515316.9660702534,
+        "IFBW_Hz": 100.0,
+        "coherent_averages_required": 1.0,
+        "averaging_time_s": 0.01
+      },
+      {
+        "amplifier": "JPA_phase_preserving_quantum_limited",
+        "T_noise_K": 0.14397729220098662,
+        "P_incident_W": 1e-10,
+        "return_loss_dB": -30.0,
+        "P_reflected_W": 1e-13,
+        "noise_psd_W_per_Hz": 3.9756420899999995e-24,
+        "max_noise_bandwidth_for_40dB_SNR_Hz": 2515316.9660702534,
+        "IFBW_Hz": 10.0,
+        "coherent_averages_required": 1.0,
+        "averaging_time_s": 0.1
+      },
+      {
+        "amplifier": "JPA_phase_preserving_quantum_limited",
+        "T_noise_K": 0.14397729220098662,
+        "P_incident_W": 1e-11,
+        "return_loss_dB": -20.0,
+        "P_reflected_W": 9.999999999999999e-14,
+        "noise_psd_W_per_Hz": 3.9756420899999995e-24,
+        "max_noise_bandwidth_for_40dB_SNR_Hz": 2515316.966070253,
+        "IFBW_Hz": 1000.0,
+        "coherent_averages_required": 1.0,
+        "averaging_time_s": 0.001
+      },
+      {
+        "amplifier": "JPA_phase_preserving_quantum_limited",
+        "T_noise_K": 0.14397729220098662,
+        "P_incident_W": 1e-11,
+        "return_loss_dB": -20.0,
+        "P_reflected_W": 9.999999999999999e-14,
+        "noise_psd_W_per_Hz": 3.9756420899999995e-24,
+        "max_noise_bandwidth_for_40dB_SNR_Hz": 2515316.966070253,
+        "IFBW_Hz": 100.0,
+        "coherent_averages_required": 1.0,
+        "averaging_time_s": 0.01
+      },
+      {
+        "amplifier": "JPA_phase_preserving_quantum_limited",
+        "T_noise_K": 0.14397729220098662,
+        "P_incident_W": 1e-11,
+        "return_loss_dB": -20.0,
+        "P_reflected_W": 9.999999999999999e-14,
+        "noise_psd_W_per_Hz": 3.9756420899999995e-24,
+        "max_noise_bandwidth_for_40dB_SNR_Hz": 2515316.966070253,
+        "IFBW_Hz": 10.0,
+        "coherent_averages_required": 1.0,
+        "averaging_time_s": 0.1
+      },
+      {
+        "amplifier": "JPA_phase_preserving_quantum_limited",
+        "T_noise_K": 0.14397729220098662,
+        "P_incident_W": 1e-11,
+        "return_loss_dB": -30.0,
+        "P_reflected_W": 1e-14,
+        "noise_psd_W_per_Hz": 3.9756420899999995e-24,
+        "max_noise_bandwidth_for_40dB_SNR_Hz": 251531.69660702534,
+        "IFBW_Hz": 1000.0,
+        "coherent_averages_required": 1.0,
+        "averaging_time_s": 0.001
+      },
+      {
+        "amplifier": "JPA_phase_preserving_quantum_limited",
+        "T_noise_K": 0.14397729220098662,
+        "P_incident_W": 1e-11,
+        "return_loss_dB": -30.0,
+        "P_reflected_W": 1e-14,
+        "noise_psd_W_per_Hz": 3.9756420899999995e-24,
+        "max_noise_bandwidth_for_40dB_SNR_Hz": 251531.69660702534,
+        "IFBW_Hz": 100.0,
+        "coherent_averages_required": 1.0,
+        "averaging_time_s": 0.01
+      },
+      {
+        "amplifier": "JPA_phase_preserving_quantum_limited",
+        "T_noise_K": 0.14397729220098662,
+        "P_incident_W": 1e-11,
+        "return_loss_dB": -30.0,
+        "P_reflected_W": 1e-14,
+        "noise_psd_W_per_Hz": 3.9756420899999995e-24,
+        "max_noise_bandwidth_for_40dB_SNR_Hz": 251531.69660702534,
+        "IFBW_Hz": 10.0,
+        "coherent_averages_required": 1.0,
+        "averaging_time_s": 0.1
+      },
+      {
+        "amplifier": "JPA_phase_preserving_quantum_limited",
+        "T_noise_K": 0.14397729220098662,
+        "P_incident_W": 1e-12,
+        "return_loss_dB": -20.0,
+        "P_reflected_W": 1e-14,
+        "noise_psd_W_per_Hz": 3.9756420899999995e-24,
+        "max_noise_bandwidth_for_40dB_SNR_Hz": 251531.69660702534,
+        "IFBW_Hz": 1000.0,
+        "coherent_averages_required": 1.0,
+        "averaging_time_s": 0.001
+      },
+      {
+        "amplifier": "JPA_phase_preserving_quantum_limited",
+        "T_noise_K": 0.14397729220098662,
+        "P_incident_W": 1e-12,
+        "return_loss_dB": -20.0,
+        "P_reflected_W": 1e-14,
+        "noise_psd_W_per_Hz": 3.9756420899999995e-24,
+        "max_noise_bandwidth_for_40dB_SNR_Hz": 251531.69660702534,
+        "IFBW_Hz": 100.0,
+        "coherent_averages_required": 1.0,
+        "averaging_time_s": 0.01
+      },
+      {
+        "amplifier": "JPA_phase_preserving_quantum_limited",
+        "T_noise_K": 0.14397729220098662,
+        "P_incident_W": 1e-12,
+        "return_loss_dB": -20.0,
+        "P_reflected_W": 1e-14,
+        "noise_psd_W_per_Hz": 3.9756420899999995e-24,
+        "max_noise_bandwidth_for_40dB_SNR_Hz": 251531.69660702534,
+        "IFBW_Hz": 10.0,
+        "coherent_averages_required": 1.0,
+        "averaging_time_s": 0.1
+      },
+      {
+        "amplifier": "JPA_phase_preserving_quantum_limited",
+        "T_noise_K": 0.14397729220098662,
+        "P_incident_W": 1e-12,
+        "return_loss_dB": -30.0,
+        "P_reflected_W": 1e-15,
+        "noise_psd_W_per_Hz": 3.9756420899999995e-24,
+        "max_noise_bandwidth_for_40dB_SNR_Hz": 25153.169660702537,
+        "IFBW_Hz": 1000.0,
+        "coherent_averages_required": 1.0,
+        "averaging_time_s": 0.001
+      },
+      {
+        "amplifier": "JPA_phase_preserving_quantum_limited",
+        "T_noise_K": 0.14397729220098662,
+        "P_incident_W": 1e-12,
+        "return_loss_dB": -30.0,
+        "P_reflected_W": 1e-15,
+        "noise_psd_W_per_Hz": 3.9756420899999995e-24,
+        "max_noise_bandwidth_for_40dB_SNR_Hz": 25153.169660702537,
+        "IFBW_Hz": 100.0,
+        "coherent_averages_required": 1.0,
+        "averaging_time_s": 0.01
+      },
+      {
+        "amplifier": "JPA_phase_preserving_quantum_limited",
+        "T_noise_K": 0.14397729220098662,
+        "P_incident_W": 1e-12,
+        "return_loss_dB": -30.0,
+        "P_reflected_W": 1e-15,
+        "noise_psd_W_per_Hz": 3.9756420899999995e-24,
+        "max_noise_bandwidth_for_40dB_SNR_Hz": 25153.169660702537,
+        "IFBW_Hz": 10.0,
+        "coherent_averages_required": 1.0,
+        "averaging_time_s": 0.1
+      },
+      {
+        "amplifier": "cryo_HEMT_typical",
+        "T_noise_K": 2.0,
+        "P_incident_W": 1e-09,
+        "return_loss_dB": -20.0,
+        "P_reflected_W": 1.0000000000000001e-11,
+        "noise_psd_W_per_Hz": 2.9600801045e-23,
+        "max_noise_bandwidth_for_40dB_SNR_Hz": 33782869.54058342,
+        "IFBW_Hz": 1000.0,
+        "coherent_averages_required": 1.0,
+        "averaging_time_s": 0.001
+      },
+      {
+        "amplifier": "cryo_HEMT_typical",
+        "T_noise_K": 2.0,
+        "P_incident_W": 1e-09,
+        "return_loss_dB": -20.0,
+        "P_reflected_W": 1.0000000000000001e-11,
+        "noise_psd_W_per_Hz": 2.9600801045e-23,
+        "max_noise_bandwidth_for_40dB_SNR_Hz": 33782869.54058342,
+        "IFBW_Hz": 100.0,
+        "coherent_averages_required": 1.0,
+        "averaging_time_s": 0.01
+      },
+      {
+        "amplifier": "cryo_HEMT_typical",
+        "T_noise_K": 2.0,
+        "P_incident_W": 1e-09,
+        "return_loss_dB": -20.0,
+        "P_reflected_W": 1.0000000000000001e-11,
+        "noise_psd_W_per_Hz": 2.9600801045e-23,
+        "max_noise_bandwidth_for_40dB_SNR_Hz": 33782869.54058342,
+        "IFBW_Hz": 10.0,
+        "coherent_averages_required": 1.0,
+        "averaging_time_s": 0.1
+      },
+      {
+        "amplifier": "cryo_HEMT_typical",
+        "T_noise_K": 2.0,
+        "P_incident_W": 1e-09,
+        "return_loss_dB": -30.0,
+        "P_reflected_W": 1.0000000000000002e-12,
+        "noise_psd_W_per_Hz": 2.9600801045e-23,
+        "max_noise_bandwidth_for_40dB_SNR_Hz": 3378286.9540583417,
+        "IFBW_Hz": 1000.0,
+        "coherent_averages_required": 1.0,
+        "averaging_time_s": 0.001
+      },
+      {
+        "amplifier": "cryo_HEMT_typical",
+        "T_noise_K": 2.0,
+        "P_incident_W": 1e-09,
+        "return_loss_dB": -30.0,
+        "P_reflected_W": 1.0000000000000002e-12,
+        "noise_psd_W_per_Hz": 2.9600801045e-23,
+        "max_noise_bandwidth_for_40dB_SNR_Hz": 3378286.9540583417,
+        "IFBW_Hz": 100.0,
+        "coherent_averages_required": 1.0,
+        "averaging_time_s": 0.01
+      },
+      {
+        "amplifier": "cryo_HEMT_typical",
+        "T_noise_K": 2.0,
+        "P_incident_W": 1e-09,
+        "return_loss_dB": -30.0,
+        "P_reflected_W": 1.0000000000000002e-12,
+        "noise_psd_W_per_Hz": 2.9600801045e-23,
+        "max_noise_bandwidth_for_40dB_SNR_Hz": 3378286.9540583417,
+        "IFBW_Hz": 10.0,
+        "coherent_averages_required": 1.0,
+        "averaging_time_s": 0.1
+      },
+      {
+        "amplifier": "cryo_HEMT_typical",
+        "T_noise_K": 2.0,
+        "P_incident_W": 1e-10,
+        "return_loss_dB": -20.0,
+        "P_reflected_W": 1e-12,
+        "noise_psd_W_per_Hz": 2.9600801045e-23,
+        "max_noise_bandwidth_for_40dB_SNR_Hz": 3378286.954058341,
+        "IFBW_Hz": 1000.0,
+        "coherent_averages_required": 1.0,
+        "averaging_time_s": 0.001
+      },
+      {
+        "amplifier": "cryo_HEMT_typical",
+        "T_noise_K": 2.0,
+        "P_incident_W": 1e-10,
+        "return_loss_dB": -20.0,
+        "P_reflected_W": 1e-12,
+        "noise_psd_W_per_Hz": 2.9600801045e-23,
+        "max_noise_bandwidth_for_40dB_SNR_Hz": 3378286.954058341,
+        "IFBW_Hz": 100.0,
+        "coherent_averages_required": 1.0,
+        "averaging_time_s": 0.01
+      },
+      {
+        "amplifier": "cryo_HEMT_typical",
+        "T_noise_K": 2.0,
+        "P_incident_W": 1e-10,
+        "return_loss_dB": -20.0,
+        "P_reflected_W": 1e-12,
+        "noise_psd_W_per_Hz": 2.9600801045e-23,
+        "max_noise_bandwidth_for_40dB_SNR_Hz": 3378286.954058341,
+        "IFBW_Hz": 10.0,
+        "coherent_averages_required": 1.0,
+        "averaging_time_s": 0.1
+      },
+      {
+        "amplifier": "cryo_HEMT_typical",
+        "T_noise_K": 2.0,
+        "P_incident_W": 1e-10,
+        "return_loss_dB": -30.0,
+        "P_reflected_W": 1e-13,
+        "noise_psd_W_per_Hz": 2.9600801045e-23,
+        "max_noise_bandwidth_for_40dB_SNR_Hz": 337828.6954058341,
+        "IFBW_Hz": 1000.0,
+        "coherent_averages_required": 1.0,
+        "averaging_time_s": 0.001
+      },
+      {
+        "amplifier": "cryo_HEMT_typical",
+        "T_noise_K": 2.0,
+        "P_incident_W": 1e-10,
+        "return_loss_dB": -30.0,
+        "P_reflected_W": 1e-13,
+        "noise_psd_W_per_Hz": 2.9600801045e-23,
+        "max_noise_bandwidth_for_40dB_SNR_Hz": 337828.6954058341,
+        "IFBW_Hz": 100.0,
+        "coherent_averages_required": 1.0,
+        "averaging_time_s": 0.01
+      },
+      {
+        "amplifier": "cryo_HEMT_typical",
+        "T_noise_K": 2.0,
+        "P_incident_W": 1e-10,
+        "return_loss_dB": -30.0,
+        "P_reflected_W": 1e-13,
+        "noise_psd_W_per_Hz": 2.9600801045e-23,
+        "max_noise_bandwidth_for_40dB_SNR_Hz": 337828.6954058341,
+        "IFBW_Hz": 10.0,
+        "coherent_averages_required": 1.0,
+        "averaging_time_s": 0.1
+      },
+      {
+        "amplifier": "cryo_HEMT_typical",
+        "T_noise_K": 2.0,
+        "P_incident_W": 1e-11,
+        "return_loss_dB": -20.0,
+        "P_reflected_W": 9.999999999999999e-14,
+        "noise_psd_W_per_Hz": 2.9600801045e-23,
+        "max_noise_bandwidth_for_40dB_SNR_Hz": 337828.69540583406,
+        "IFBW_Hz": 1000.0,
+        "coherent_averages_required": 1.0,
+        "averaging_time_s": 0.001
+      },
+      {
+        "amplifier": "cryo_HEMT_typical",
+        "T_noise_K": 2.0,
+        "P_incident_W": 1e-11,
+        "return_loss_dB": -20.0,
+        "P_reflected_W": 9.999999999999999e-14,
+        "noise_psd_W_per_Hz": 2.9600801045e-23,
+        "max_noise_bandwidth_for_40dB_SNR_Hz": 337828.69540583406,
+        "IFBW_Hz": 100.0,
+        "coherent_averages_required": 1.0,
+        "averaging_time_s": 0.01
+      },
+      {
+        "amplifier": "cryo_HEMT_typical",
+        "T_noise_K": 2.0,
+        "P_incident_W": 1e-11,
+        "return_loss_dB": -20.0,
+        "P_reflected_W": 9.999999999999999e-14,
+        "noise_psd_W_per_Hz": 2.9600801045e-23,
+        "max_noise_bandwidth_for_40dB_SNR_Hz": 337828.69540583406,
+        "IFBW_Hz": 10.0,
+        "coherent_averages_required": 1.0,
+        "averaging_time_s": 0.1
+      },
+      {
+        "amplifier": "cryo_HEMT_typical",
+        "T_noise_K": 2.0,
+        "P_incident_W": 1e-11,
+        "return_loss_dB": -30.0,
+        "P_reflected_W": 1e-14,
+        "noise_psd_W_per_Hz": 2.9600801045e-23,
+        "max_noise_bandwidth_for_40dB_SNR_Hz": 33782.86954058341,
+        "IFBW_Hz": 1000.0,
+        "coherent_averages_required": 1.0,
+        "averaging_time_s": 0.001
+      },
+      {
+        "amplifier": "cryo_HEMT_typical",
+        "T_noise_K": 2.0,
+        "P_incident_W": 1e-11,
+        "return_loss_dB": -30.0,
+        "P_reflected_W": 1e-14,
+        "noise_psd_W_per_Hz": 2.9600801045e-23,
+        "max_noise_bandwidth_for_40dB_SNR_Hz": 33782.86954058341,
+        "IFBW_Hz": 100.0,
+        "coherent_averages_required": 1.0,
+        "averaging_time_s": 0.01
+      },
+      {
+        "amplifier": "cryo_HEMT_typical",
+        "T_noise_K": 2.0,
+        "P_incident_W": 1e-11,
+        "return_loss_dB": -30.0,
+        "P_reflected_W": 1e-14,
+        "noise_psd_W_per_Hz": 2.9600801045e-23,
+        "max_noise_bandwidth_for_40dB_SNR_Hz": 33782.86954058341,
+        "IFBW_Hz": 10.0,
+        "coherent_averages_required": 1.0,
+        "averaging_time_s": 0.1
+      },
+      {
+        "amplifier": "cryo_HEMT_typical",
+        "T_noise_K": 2.0,
+        "P_incident_W": 1e-12,
+        "return_loss_dB": -20.0,
+        "P_reflected_W": 1e-14,
+        "noise_psd_W_per_Hz": 2.9600801045e-23,
+        "max_noise_bandwidth_for_40dB_SNR_Hz": 33782.86954058341,
+        "IFBW_Hz": 1000.0,
+        "coherent_averages_required": 1.0,
+        "averaging_time_s": 0.001
+      },
+      {
+        "amplifier": "cryo_HEMT_typical",
+        "T_noise_K": 2.0,
+        "P_incident_W": 1e-12,
+        "return_loss_dB": -20.0,
+        "P_reflected_W": 1e-14,
+        "noise_psd_W_per_Hz": 2.9600801045e-23,
+        "max_noise_bandwidth_for_40dB_SNR_Hz": 33782.86954058341,
+        "IFBW_Hz": 100.0,
+        "coherent_averages_required": 1.0,
+        "averaging_time_s": 0.01
+      },
+      {
+        "amplifier": "cryo_HEMT_typical",
+        "T_noise_K": 2.0,
+        "P_incident_W": 1e-12,
+        "return_loss_dB": -20.0,
+        "P_reflected_W": 1e-14,
+        "noise_psd_W_per_Hz": 2.9600801045e-23,
+        "max_noise_bandwidth_for_40dB_SNR_Hz": 33782.86954058341,
+        "IFBW_Hz": 10.0,
+        "coherent_averages_required": 1.0,
+        "averaging_time_s": 0.1
+      },
+      {
+        "amplifier": "cryo_HEMT_typical",
+        "T_noise_K": 2.0,
+        "P_incident_W": 1e-12,
+        "return_loss_dB": -30.0,
+        "P_reflected_W": 1e-15,
+        "noise_psd_W_per_Hz": 2.9600801045e-23,
+        "max_noise_bandwidth_for_40dB_SNR_Hz": 3378.2869540583415,
+        "IFBW_Hz": 1000.0,
+        "coherent_averages_required": 1.0,
+        "averaging_time_s": 0.001
+      },
+      {
+        "amplifier": "cryo_HEMT_typical",
+        "T_noise_K": 2.0,
+        "P_incident_W": 1e-12,
+        "return_loss_dB": -30.0,
+        "P_reflected_W": 1e-15,
+        "noise_psd_W_per_Hz": 2.9600801045e-23,
+        "max_noise_bandwidth_for_40dB_SNR_Hz": 3378.2869540583415,
+        "IFBW_Hz": 100.0,
+        "coherent_averages_required": 1.0,
+        "averaging_time_s": 0.01
+      },
+      {
+        "amplifier": "cryo_HEMT_typical",
+        "T_noise_K": 2.0,
+        "P_incident_W": 1e-12,
+        "return_loss_dB": -30.0,
+        "P_reflected_W": 1e-15,
+        "noise_psd_W_per_Hz": 2.9600801045e-23,
+        "max_noise_bandwidth_for_40dB_SNR_Hz": 3378.2869540583415,
+        "IFBW_Hz": 10.0,
+        "coherent_averages_required": 1.0,
+        "averaging_time_s": 0.1
+      }
+    ],
+    "self_heating_estimate": [
+      {
+        "P_dissipated_W": 1e-09,
+        "assumed_sample_to_MXC_thermal_conductance_W_per_K": 1e-06,
+        "delta_T_mK": 1.0,
+        "T_sample_K": 0.021,
+        "within_1mK_of_20mK": true
+      },
+      {
+        "P_dissipated_W": 1e-09,
+        "assumed_sample_to_MXC_thermal_conductance_W_per_K": 1e-07,
+        "delta_T_mK": 10.0,
+        "T_sample_K": 0.03,
+        "within_1mK_of_20mK": false
+      },
+      {
+        "P_dissipated_W": 1e-10,
+        "assumed_sample_to_MXC_thermal_conductance_W_per_K": 1e-06,
+        "delta_T_mK": 0.1,
+        "T_sample_K": 0.0201,
+        "within_1mK_of_20mK": true
+      },
+      {
+        "P_dissipated_W": 1e-10,
+        "assumed_sample_to_MXC_thermal_conductance_W_per_K": 1e-07,
+        "delta_T_mK": 1.0,
+        "T_sample_K": 0.021,
+        "within_1mK_of_20mK": true
+      },
+      {
+        "P_dissipated_W": 1e-11,
+        "assumed_sample_to_MXC_thermal_conductance_W_per_K": 1e-06,
+        "delta_T_mK": 0.009999999999999998,
+        "T_sample_K": 0.02001,
+        "within_1mK_of_20mK": true
+      },
+      {
+        "P_dissipated_W": 1e-11,
+        "assumed_sample_to_MXC_thermal_conductance_W_per_K": 1e-07,
+        "delta_T_mK": 0.1,
+        "T_sample_K": 0.0201,
+        "within_1mK_of_20mK": true
+      }
+    ],
+    "negative_control_note": "Same stack and same 6 GHz sheet measured at 4 K must NOT reach -20 dB; Phase 5 shows 6 GHz at 4 K is over-damped."
+  },
+  "bench_B_link_budget": {
+    "frequency_Hz": 413824776602.67474,
+    "wavelength_um": 724.4429887962932,
+    "T_sample_K": 4.0,
+    "hf_over_k_K": 19.860456926977104,
+    "n_th_at_4K": 0.007026176363210904,
+    "n_th_at_300K": 14.610909036112213,
+    "instrument": "VNA-driven VDI sub-THz extender (WR2.2, 325-500 GHz) with quasi-optical off-axis ellipsoidal or parabolic mirrors, HDPE vacuum window, cold Zitex/HDPE IR filters, and cryogenic bolometer or extender receiver",
+    "source_budget": [
+      {
+        "source": "VDI WR2.2AMC-style multiplier chain, conservative 100 uW",
+        "P_source_W": 0.0001,
+        "quasi_optical_plus_window_loss_dB": 10.0,
+        "P_at_sample_W": 1e-05,
+        "P_reflected_at_minus30dB_W": 1e-08,
+        "fraction_of_4K_budget_1W": 1e-05
+      },
+      {
+        "source": "VDI WR2.2AMC-style multiplier chain, conservative 100 uW",
+        "P_source_W": 0.0001,
+        "quasi_optical_plus_window_loss_dB": 20.0,
+        "P_at_sample_W": 1.0000000000000002e-06,
+        "P_reflected_at_minus30dB_W": 1.0000000000000003e-09,
+        "fraction_of_4K_budget_1W": 1.0000000000000002e-06
+      },
+      {
+        "source": "VDI high-power 1 mW class",
+        "P_source_W": 0.001,
+        "quasi_optical_plus_window_loss_dB": 10.0,
+        "P_at_sample_W": 0.0001,
+        "P_reflected_at_minus30dB_W": 1.0000000000000001e-07,
+        "fraction_of_4K_budget_1W": 0.0001
+      },
+      {
+        "source": "VDI high-power 1 mW class",
+        "P_source_W": 0.001,
+        "quasi_optical_plus_window_loss_dB": 20.0,
+        "P_at_sample_W": 1e-05,
+        "P_reflected_at_minus30dB_W": 1e-08,
+        "fraction_of_4K_budget_1W": 1e-05
+      }
+    ],
+    "detector_budget": [
+      {
+        "detector": "cryogenic Si bolometer at 4 K (typical NEP 1e-13 W/rtHz)",
+        "NEP_W_per_rtHz": 1e-13,
+        "P_at_sample_W": 1e-05,
+        "P_reflected_at_minus30dB_W": 1e-08,
+        "max_ENBW_for_40dB_SNR_Hz": 999999.9999999998,
+        "integration_time_for_1Hz_ENBW_s": 0.5,
+        "note": "SNR power ratio = (P_refl / (NEP sqrt(ENBW)))^2; 40 dB means ratio 1e4"
+      },
+      {
+        "detector": "cryogenic Si bolometer at 4 K (typical NEP 1e-13 W/rtHz)",
+        "NEP_W_per_rtHz": 1e-13,
+        "P_at_sample_W": 1e-06,
+        "P_reflected_at_minus30dB_W": 1e-09,
+        "max_ENBW_for_40dB_SNR_Hz": 10000.0,
+        "integration_time_for_1Hz_ENBW_s": 0.5,
+        "note": "SNR power ratio = (P_refl / (NEP sqrt(ENBW)))^2; 40 dB means ratio 1e4"
+      },
+      {
+        "detector": "4 K composite bolometer conservative",
+        "NEP_W_per_rtHz": 1e-12,
+        "P_at_sample_W": 1e-05,
+        "P_reflected_at_minus30dB_W": 1e-08,
+        "max_ENBW_for_40dB_SNR_Hz": 10000.0,
+        "integration_time_for_1Hz_ENBW_s": 0.5,
+        "note": "SNR power ratio = (P_refl / (NEP sqrt(ENBW)))^2; 40 dB means ratio 1e4"
+      },
+      {
+        "detector": "4 K composite bolometer conservative",
+        "NEP_W_per_rtHz": 1e-12,
+        "P_at_sample_W": 1e-06,
+        "P_reflected_at_minus30dB_W": 1e-09,
+        "max_ENBW_for_40dB_SNR_Hz": 100.0,
+        "integration_time_for_1Hz_ENBW_s": 0.5,
+        "note": "SNR power ratio = (P_refl / (NEP sqrt(ENBW)))^2; 40 dB means ratio 1e4"
+      },
+      {
+        "detector": "room-temperature Schottky subharmonic mixer (NEP-equivalent)",
+        "NEP_W_per_rtHz": 3e-12,
+        "P_at_sample_W": 1e-05,
+        "P_reflected_at_minus30dB_W": 1e-08,
+        "max_ENBW_for_40dB_SNR_Hz": 1111.1111111111113,
+        "integration_time_for_1Hz_ENBW_s": 0.5,
+        "note": "SNR power ratio = (P_refl / (NEP sqrt(ENBW)))^2; 40 dB means ratio 1e4"
+      },
+      {
+        "detector": "room-temperature Schottky subharmonic mixer (NEP-equivalent)",
+        "NEP_W_per_rtHz": 3e-12,
+        "P_at_sample_W": 1e-06,
+        "P_reflected_at_minus30dB_W": 1e-09,
+        "max_ENBW_for_40dB_SNR_Hz": 11.111111111111112,
+        "integration_time_for_1Hz_ENBW_s": 0.5,
+        "note": "SNR power ratio = (P_refl / (NEP sqrt(ENBW)))^2; 40 dB means ratio 1e4"
+      }
+    ],
+    "ir_filter_load": [
+      {
+        "window_diameter_mm": 10.0,
+        "window_area_m2": 7.853981633974483e-05,
+        "unfiltered_300K_blackbody_load_W": 0.03607336340111363,
+        "filter": "single Zitex G108 + HDPE",
+        "IR_rejection_dB_assumed": 30.0,
+        "filtered_IR_load_W": 3.6073363401113636e-05
+      },
+      {
+        "window_diameter_mm": 10.0,
+        "window_area_m2": 7.853981633974483e-05,
+        "unfiltered_300K_blackbody_load_W": 0.03607336340111363,
+        "filter": "Zitex G108 + Zitex G104 + HDPE stack, cold",
+        "IR_rejection_dB_assumed": 60.0,
+        "filtered_IR_load_W": 3.607336340111363e-08
+      },
+      {
+        "window_diameter_mm": 25.0,
+        "window_area_m2": 0.0004908738521234052,
+        "unfiltered_300K_blackbody_load_W": 0.2254585212569602,
+        "filter": "single Zitex G108 + HDPE",
+        "IR_rejection_dB_assumed": 30.0,
+        "filtered_IR_load_W": 0.0002254585212569602
+      },
+      {
+        "window_diameter_mm": 25.0,
+        "window_area_m2": 0.0004908738521234052,
+        "unfiltered_300K_blackbody_load_W": 0.2254585212569602,
+        "filter": "Zitex G108 + Zitex G104 + HDPE stack, cold",
+        "IR_rejection_dB_assumed": 60.0,
+        "filtered_IR_load_W": 2.254585212569602e-07
+      }
+    ],
+    "conduction_load": [
+      {
+        "path": "G10_CR_thin_wall_support",
+        "integrated_conductivity_4K_to_50K_W_per_m": 0.05,
+        "cross_section_mm2": 20.0,
+        "length_mm": 100.0,
+        "heat_load_W_approx": 9.999999999999999e-06
+      },
+      {
+        "path": "stainless_steel_coax_or_waveguide_wall",
+        "integrated_conductivity_4K_to_50K_W_per_m": 0.3,
+        "cross_section_mm2": 2.0,
+        "length_mm": 150.0,
+        "heat_load_W_approx": 4e-06
+      }
+    ],
+    "thermal_load_total_estimate_W": 2.422545852125696e-05,
+    "cooling_power_4K_brief_W": 1.0,
+    "cooling_power_4K_phase2_anchor_W": 1.5,
+    "thermal_margin_vs_1W": 41278.888452102416,
+    "calibration_standards": [
+      {
+        "standard": "short",
+        "implementation": "polished gold-coated flat mirror at the sample plane",
+        "expected": "|S11| = 1 (0 dB), reference phase plane"
+      },
+      {
+        "standard": "load",
+        "implementation": "cryogenic absorbing wedge / Eccosorb-equivalent tilted load behind the same optics",
+        "expected": "residual reflection floor sets dynamic-range floor, target <= -40 dB"
+      },
+      {
+        "standard": "offset_short",
+        "implementation": "gold mirror displaced by lambda/8 at 413.8 GHz = 90.6 um using piezo stage",
+        "expected": "phase quadrature check of calibration"
+      },
+      {
+        "standard": "empty_cavity_reference",
+        "implementation": "back mirror + gap without patterned front sheet (bare NbTiN mirror)",
+        "expected": "|S11| near 0 dB across 350-500 GHz; divides out window and filter ripple"
+      },
+      {
+        "standard": "room_temperature_verification",
+        "implementation": "repeat short/load at 300 K before cooldown",
+        "expected": "drift < 0.2 dB"
+      }
+    ],
+    "frequency_sweep": "350-500 GHz, step <= 5 MHz near 413.8 GHz (dip -20 dB bandwidth 166.3 MHz), wider step elsewhere"
+  },
+  "casimir_gap_metrology": {
+    "formula": "C_gap = eps0 * A / d",
+    "gap_nominal_nm": 30.0,
+    "capacitive_sensing": [
+      {
+        "area_label": "1 mm x 1 mm",
+        "area_m2": 1e-06,
+        "C_gap_F": 2.9513959392067967e-10,
+        "C_gap_pF": 295.13959392067966,
+        "sensitivity": [
+          {
+            "delta_d_nm": 0.001,
+            "fractional_dC_over_C": 3.333333333333334e-05,
+            "delta_C_fF": 9.837986464022658
+          },
+          {
+            "delta_d_nm": 0.01,
+            "fractional_dC_over_C": 0.0003333333333333334,
+            "delta_C_fF": 98.37986464022657
+          },
+          {
+            "delta_d_nm": 0.1,
+            "fractional_dC_over_C": 0.003333333333333334,
+            "delta_C_fF": 983.7986464022657
+          },
+          {
+            "delta_d_nm": 0.5,
+            "fractional_dC_over_C": 0.01666666666666667,
+            "delta_C_fF": 4918.9932320113285
+          },
+          {
+            "delta_d_nm": 1.0,
+            "fractional_dC_over_C": 0.03333333333333334,
+            "delta_C_fF": 9837.986464022657
+          }
+        ],
+        "stray_note": "absolute gap needs fringe-field and pad-stray calibration against interferometric reference; differential tracking resolves sub-pm changes"
+      },
+      {
+        "area_label": "2 mm x 2 mm",
+        "area_m2": 4e-06,
+        "C_gap_F": 1.1805583756827187e-09,
+        "C_gap_pF": 1180.5583756827186,
+        "sensitivity": [
+          {
+            "delta_d_nm": 0.001,
+            "fractional_dC_over_C": 3.333333333333334e-05,
+            "delta_C_fF": 39.35194585609063
+          },
+          {
+            "delta_d_nm": 0.01,
+            "fractional_dC_over_C": 0.0003333333333333334,
+            "delta_C_fF": 393.5194585609063
+          },
+          {
+            "delta_d_nm": 0.1,
+            "fractional_dC_over_C": 0.003333333333333334,
+            "delta_C_fF": 3935.194585609063
+          },
+          {
+            "delta_d_nm": 0.5,
+            "fractional_dC_over_C": 0.01666666666666667,
+            "delta_C_fF": 19675.972928045314
+          },
+          {
+            "delta_d_nm": 1.0,
+            "fractional_dC_over_C": 0.03333333333333334,
+            "delta_C_fF": 39351.94585609063
+          }
+        ],
+        "stray_note": "absolute gap needs fringe-field and pad-stray calibration against interferometric reference; differential tracking resolves sub-pm changes"
+      },
+      {
+        "area_label": "5 mm diameter circle",
+        "area_m2": 1.9634954084936207e-05,
+        "C_gap_F": 5.7950523752792625e-09,
+        "C_gap_pF": 5795.052375279262,
+        "sensitivity": [
+          {
+            "delta_d_nm": 0.001,
+            "fractional_dC_over_C": 3.333333333333334e-05,
+            "delta_C_fF": 193.1684125093088
+          },
+          {
+            "delta_d_nm": 0.01,
+            "fractional_dC_over_C": 0.0003333333333333334,
+            "delta_C_fF": 1931.6841250930877
+          },
+          {
+            "delta_d_nm": 0.1,
+            "fractional_dC_over_C": 0.003333333333333334,
+            "delta_C_fF": 19316.84125093088
+          },
+          {
+            "delta_d_nm": 0.5,
+            "fractional_dC_over_C": 0.01666666666666667,
+            "delta_C_fF": 96584.20625465439
+          },
+          {
+            "delta_d_nm": 1.0,
+            "fractional_dC_over_C": 0.03333333333333334,
+            "delta_C_fF": 193168.41250930878
+          }
+        ],
+        "stray_note": "absolute gap needs fringe-field and pad-stray calibration against interferometric reference; differential tracking resolves sub-pm changes"
+      }
+    ],
+    "electrostatic_limit": {
+      "electrostatic_note": "capacitive sensing uses a small AC excitation; keep sensing voltage low so electrostatic pressure eps0 V^2 / (2 d^2) stays below 1 percent of Casimir pressure",
+      "V_max_for_1pct_Pc_V": 0.057121474016907925
+    },
+    "flatness_requirements": {
+      "buffer_Rq_primary_nm": 0.2,
+      "buffer_Rq_alt_SiC_nm": 0.25,
+      "acceptance_Rq_max_nm": 0.25,
+      "cryo_bow_max_nm": 1.0,
+      "method": "AFM (1 um and 10 um scans) plus white-light / phase-shifting interferometry over the full aperture, before and after cooldown witness"
+    },
+    "cryo_bow_5mm_cfrp_fused_silica": [
+      {
+        "aperture_L_mm": 0.5,
+        "bow_clt_nm": 0.011100895116291573,
+        "passes_bow_lt_1nm": true
+      },
+      {
+        "aperture_L_mm": 1.0,
+        "bow_clt_nm": 0.04440358046516629,
+        "passes_bow_lt_1nm": true
+      },
+      {
+        "aperture_L_mm": 2.0,
+        "bow_clt_nm": 0.17761432186066517,
+        "passes_bow_lt_1nm": true
+      },
+      {
+        "aperture_L_mm": 5.0,
+        "bow_clt_nm": 1.1100895116291574,
+        "passes_bow_lt_1nm": false
+      },
+      {
+        "aperture_L_mm": 10.0,
+        "bow_clt_nm": 4.4403580465166295,
+        "passes_bow_lt_1nm": false
+      }
+    ],
+    "gap_uniformity": [
+      {
+        "aperture_L_mm": 0.5,
+        "cryo_bow_nm": 0.011100895116291573,
+        "bow_over_gap_fraction": 0.0003700298372097191
+      },
+      {
+        "aperture_L_mm": 1.0,
+        "cryo_bow_nm": 0.04440358046516629,
+        "bow_over_gap_fraction": 0.0014801193488388764
+      },
+      {
+        "aperture_L_mm": 2.0,
+        "cryo_bow_nm": 0.17761432186066517,
+        "bow_over_gap_fraction": 0.005920477395355506
+      },
+      {
+        "aperture_L_mm": 5.0,
+        "cryo_bow_nm": 1.1100895116291574,
+        "bow_over_gap_fraction": 0.03700298372097191
+      },
+      {
+        "aperture_L_mm": 10.0,
+        "cryo_bow_nm": 4.4403580465166295,
+        "bow_over_gap_fraction": 0.14801193488388764
+      }
+    ],
+    "uhv": {
+      "phase4_rule": "purge ONLY the outer transfer/load-lock chamber with dry N2; keep the 30 nm Casimir cavity under vacuum",
+      "phase4_cavity_threshold_Torr": 1e-05,
+      "phase6_cavity_threshold_Torr": 1e-09,
+      "N2_ballistic_1atm_300K_W_m2K": 80414.0,
+      "Knudsen_number_1atm_300K": 2.3146666666666667,
+      "ballistic_table": [
+        {
+          "T_gas_K": 300.0,
+          "P_Torr": 760.0,
+          "ballistic_conductance_W_m2K": 80414.0,
+          "ratio_to_300K_Au_Au_NFRHT_conductance": 109.5260147098883
+        },
+        {
+          "T_gas_K": 300.0,
+          "P_Torr": 1e-05,
+          "ballistic_conductance_W_m2K": 0.0010580789473684212,
+          "ratio_to_300K_Au_Au_NFRHT_conductance": 1.4411317724985305e-06
+        },
+        {
+          "T_gas_K": 300.0,
+          "P_Torr": 1e-07,
+          "ballistic_conductance_W_m2K": 1.058078947368421e-05,
+          "ratio_to_300K_Au_Au_NFRHT_conductance": 1.4411317724985303e-08
+        },
+        {
+          "T_gas_K": 300.0,
+          "P_Torr": 1e-09,
+          "ballistic_conductance_W_m2K": 1.0580789473684212e-07,
+          "ratio_to_300K_Au_Au_NFRHT_conductance": 1.4411317724985306e-10
+        },
+        {
+          "T_gas_K": 300.0,
+          "P_Torr": 1e-10,
+          "ballistic_conductance_W_m2K": 1.0580789473684211e-08,
+          "ratio_to_300K_Au_Au_NFRHT_conductance": 1.4411317724985305e-11
+        },
+        {
+          "T_gas_K": 77.0,
+          "P_Torr": 760.0,
+          "ballistic_conductance_W_m2K": 158725.5827954846,
+          "ratio_to_300K_Au_Au_NFRHT_conductance": 216.18848106167883
+        },
+        {
+          "T_gas_K": 77.0,
+          "P_Torr": 1e-05,
+          "ballistic_conductance_W_m2K": 0.002088494510466903,
+          "ratio_to_300K_Au_Au_NFRHT_conductance": 2.844585277127353e-06
+        },
+        {
+          "T_gas_K": 77.0,
+          "P_Torr": 1e-07,
+          "ballistic_conductance_W_m2K": 2.0884945104669024e-05,
+          "ratio_to_300K_Au_Au_NFRHT_conductance": 2.8445852771273524e-08
+        },
+        {
+          "T_gas_K": 77.0,
+          "P_Torr": 1e-09,
+          "ballistic_conductance_W_m2K": 2.0884945104669027e-07,
+          "ratio_to_300K_Au_Au_NFRHT_conductance": 2.844585277127353e-10
+        },
+        {
+          "T_gas_K": 77.0,
+          "P_Torr": 1e-10,
+          "ballistic_conductance_W_m2K": 2.088494510466903e-08,
+          "ratio_to_300K_Au_Au_NFRHT_conductance": 2.8445852771273532e-11
+        },
+        {
+          "T_gas_K": 4.0,
+          "P_Torr": 760.0,
+          "ballistic_conductance_W_m2K": 696405.6681992186,
+          "ratio_to_300K_Au_Au_NFRHT_conductance": 948.523111140314
+        },
+        {
+          "T_gas_K": 4.0,
+          "P_Torr": 1e-05,
+          "ballistic_conductance_W_m2K": 0.00916323247630551,
+          "ratio_to_300K_Au_Au_NFRHT_conductance": 1.248056725184624e-05
+        },
+        {
+          "T_gas_K": 4.0,
+          "P_Torr": 1e-07,
+          "ballistic_conductance_W_m2K": 9.163232476305506e-05,
+          "ratio_to_300K_Au_Au_NFRHT_conductance": 1.2480567251846234e-07
+        },
+        {
+          "T_gas_K": 4.0,
+          "P_Torr": 1e-09,
+          "ballistic_conductance_W_m2K": 9.163232476305508e-07,
+          "ratio_to_300K_Au_Au_NFRHT_conductance": 1.2480567251846237e-09
+        },
+        {
+          "T_gas_K": 4.0,
+          "P_Torr": 1e-10,
+          "ballistic_conductance_W_m2K": 9.163232476305508e-08,
+          "ratio_to_300K_Au_Au_NFRHT_conductance": 1.2480567251846237e-10
+        }
+      ],
+      "pressure_thresholds_1e-4_of_NFRHT": [
+        {
+          "T_gas_K": 300.0,
+          "P_Torr_where_ballistic_equals_1e-4_of_NFRHT": 0.0006938990723008433,
+          "margin_factor_at_1e-9_Torr": 693899.0723008432
+        },
+        {
+          "T_gas_K": 77.0,
+          "P_Torr_where_ballistic_equals_1e-4_of_NFRHT": 0.00035154509447854037,
+          "margin_factor_at_1e-9_Torr": 351545.09447854036
+        },
+        {
+          "T_gas_K": 4.0,
+          "P_Torr_where_ballistic_equals_1e-4_of_NFRHT": 8.012456323666469e-05,
+          "margin_factor_at_1e-9_Torr": 80124.56323666468
+        }
+      ]
+    },
+    "pull_in": [
+      {
+        "aperture_L_mm": 0.5,
+        "h_cfrp_mm": 5.0,
+        "k_eff_over_A_N_m3": 3.375824175824176e+19,
+        "phase5_pullin_safety_factor": 157748793.26281196,
+        "phase5_w_max_nm": 4.7543945312500006e-08,
+        "passes_SF_100x": true
+      },
+      {
+        "aperture_L_mm": 1.0,
+        "h_cfrp_mm": 5.0,
+        "k_eff_over_A_N_m3": 2.10989010989011e+18,
+        "phase5_pullin_safety_factor": 9859299.578925747,
+        "phase5_w_max_nm": 7.607031250000001e-07,
+        "passes_SF_100x": true
+      },
+      {
+        "aperture_L_mm": 2.0,
+        "h_cfrp_mm": 5.0,
+        "k_eff_over_A_N_m3": 1.3186813186813187e+17,
+        "phase5_pullin_safety_factor": 616206.2236828592,
+        "phase5_w_max_nm": 1.2171250000000001e-05,
+        "passes_SF_100x": true
+      },
+      {
+        "aperture_L_mm": 5.0,
+        "h_cfrp_mm": 5.0,
+        "k_eff_over_A_N_m3": 3375824175824176.5,
+        "phase5_pullin_safety_factor": 15774.879326281198,
+        "phase5_w_max_nm": 0.00047543945312499995,
+        "passes_SF_100x": true
+      },
+      {
+        "aperture_L_mm": 10.0,
+        "h_cfrp_mm": 5.0,
+        "k_eff_over_A_N_m3": 210989010989011.03,
+        "phase5_pullin_safety_factor": 985.9299578925749,
+        "phase5_w_max_nm": 0.007607031249999999,
+        "passes_SF_100x": true
+      }
+    ],
+    "mechanical_interlocks": [
+      "three-point piezo or differential-screw gap actuators with capacitive feedback on three pads",
+      "hard mechanical stop set at 20 nm minimum gap during approach",
+      "approach rate <= 0.1 nm/s inside 100 nm, stop if any pad gap < 25 nm or tilt-induced gap difference > 1 nm",
+      "passive spacer posts or bonded SU-8/SiO2 pillars outside the optical aperture sized to 30 nm after cryo contraction witness",
+      "cryo contraction compensation: re-trim gap at base temperature using capacitive readout"
+    ]
+  },
+  "negative_control_6GHz_vs_T": {
+    "description": "6.0 GHz sweep versus temperature with the 20 mK sheet held fixed; passive R = 0 must disappear as BCS quasiparticle loss grows toward 4 K",
+    "rows": [
+      {
+        "T_K": 0.02,
+        "dip_depth_dB": -231.44758458514187,
+        "f_dip_shift_ppm": 0.0,
+        "Re_Y_in_S": 0.00043214399923212615,
+        "R_bcs_Ohm": 0.0,
+        "lambda_L_nm": 200.00000000031605
+      },
+      {
+        "T_K": 0.5,
+        "dip_depth_dB": -143.826181984612,
+        "f_dip_shift_ppm": -0.2686289062303615,
+        "Re_Y_in_S": 0.00043214354519132623,
+        "R_bcs_Ohm": 2.0613169763808196e-27,
+        "lambda_L_nm": 200.00012345690445
+      },
+      {
+        "T_K": 1.0,
+        "dip_depth_dB": -126.74181203566573,
+        "f_dip_shift_ppm": -4.298111328071563,
+        "Re_Y_in_S": 0.0004321379171096792,
+        "R_bcs_Ohm": 1.3508297948280464e-15,
+        "lambda_L_nm": 200.0019753379063
+      },
+      {
+        "T_K": 2.0,
+        "dip_depth_dB": -57.54265411536232,
+        "f_dip_shift_ppm": -68.7784707030792,
+        "Re_Y_in_S": 0.0004391392907414936,
+        "R_bcs_Ohm": 8.416677238037461e-10,
+        "lambda_L_nm": 200.03161243178613
+      },
+      {
+        "T_K": 3.0,
+        "dip_depth_dB": -20.78055810510648,
+        "f_dip_shift_ppm": -348.3815585937355,
+        "Re_Y_in_S": 0.0009658699714184058,
+        "R_bcs_Ohm": 6.345987038511784e-08,
+        "lambda_L_nm": 200.1601922563589
+      },
+      {
+        "T_K": 4.0,
+        "dip_depth_dB": -6.868916878861064,
+        "f_dip_shift_ppm": -1102.682794921872,
+        "Re_Y_in_S": 0.00483497608328154,
+        "R_bcs_Ohm": 5.247688139983022e-07,
+        "lambda_L_nm": 200.5076049644835
+      }
+    ],
+    "pass_rule": "dip at 4 K shallower than -10 dB and at least 10 dB shallower than the 20 mK dip"
+  },
+  "acceptance_gates": [
+    {
+      "gate_id": "FAB-01",
+      "category": "Fabrication",
+      "criterion": "M55J/cyanate-ester CFRP backing thickness",
+      "pass_condition": "5.0 mm +/- 0.1 mm, quasi-isotropic layup, void content < 1%",
+      "status": "planned"
+    },
+    {
+      "gate_id": "FAB-02",
+      "category": "Fabrication",
+      "criterion": "Fused-silica buffer thickness and polish",
+      "pass_condition": "50 um +/- 5 um, AFM R_q <= 0.20 nm RMS (alt CVD SiC <= 0.25 nm)",
+      "status": "planned"
+    },
+    {
+      "gate_id": "FAB-03",
+      "category": "Fabrication",
+      "criterion": "NbTiN mirror thickness",
+      "pass_condition": "t_sc = 1000 nm -7.1/+7.7 nm if the sheet is fixed and tuned for 1000 nm at 6.000 GHz (-20 dB); otherwise 1000 nm +/- 100 nm with C_sq re-trim to the measured thickness; 1369 nm option for eta_CFRP < 1e-4 requires its own sheet tune",
+      "status": "planned"
+    },
+    {
+      "gate_id": "FAB-04",
+      "category": "Fabrication",
+      "criterion": "NbTiN witness T_c",
+      "pass_condition": "T_c >= 14.0 K (design 15.0 K) on co-sputtered witness coupon",
+      "status": "planned"
+    },
+    {
+      "gate_id": "FAB-05",
+      "category": "Fabrication",
+      "criterion": "Front sheet R_sq, Bench A",
+      "pass_condition": "449.99 Ohm/sq within -7.24% / +7.90% for -30 dB, within -20.98% / +27.74% for -20 dB",
+      "status": "planned"
+    },
+    {
+      "gate_id": "FAB-06",
+      "category": "Fabrication",
+      "criterion": "Front sheet R_sq, Bench B",
+      "pass_condition": "641.85 Ohm/sq within -10.01% / +11.66% for -30 dB, within -27.46% / +44.88% for -20 dB",
+      "status": "planned"
+    },
+    {
+      "gate_id": "FAB-07",
+      "category": "Fabrication",
+      "criterion": "30 nm gap as assembled, fixed sheet, at design frequency",
+      "pass_condition": "Bench A |d - 30 nm| <= 0.0013 nm for -20 dB (0.0004 nm for -30 dB); Bench B <= 0.093 nm for -20 dB (0.029 nm for -30 dB); otherwise re-trim C_sq or record dip at shifted frequency",
+      "status": "planned"
+    },
+    {
+      "gate_id": "MET-01",
+      "category": "Metrology",
+      "criterion": "Pre-assembly flatness",
+      "pass_condition": "AFM/WLI R_q <= 0.25 nm RMS on buffer and mirror surfaces",
+      "status": "planned"
+    },
+    {
+      "gate_id": "MET-02",
+      "category": "Metrology",
+      "criterion": "Cryogenic bow",
+      "pass_condition": "bow < 1.0 nm over the aperture at base temperature (Phase 5: 0.044 nm at L = 1 mm, 0.178 nm at L = 2 mm)",
+      "status": "planned"
+    },
+    {
+      "gate_id": "MET-03",
+      "category": "Metrology",
+      "criterion": "Capacitive gap readout",
+      "pass_condition": "three-pad C_gap = eps0 A / d resolves <= 0.01 nm differential gap change; tilt <= 0.1 nm across aperture",
+      "status": "planned"
+    },
+    {
+      "gate_id": "MET-04",
+      "category": "Metrology",
+      "criterion": "Pull-in safety margin",
+      "pass_condition": "SF >= 100x for every aperture (Phase 5: 9.86e6x at L = 1 mm, 6.16e5x at L = 2 mm)",
+      "status": "planned"
+    },
+    {
+      "gate_id": "UHV-01",
+      "category": "UHV/Cryo",
+      "criterion": "Casimir cavity pressure",
+      "pass_condition": "P < 1e-9 Torr at cold gauge or inferred from cryopump; residual ballistic conduction < 1e-4 of near-field reference",
+      "status": "planned"
+    },
+    {
+      "gate_id": "UHV-02",
+      "category": "UHV/Cryo",
+      "criterion": "Dry N2 purge scope",
+      "pass_condition": "dry N2 only in outer transfer / load-lock chamber; cavity never backfilled with N2",
+      "status": "planned"
+    },
+    {
+      "gate_id": "UHV-03",
+      "category": "UHV/Cryo",
+      "criterion": "Bench A base temperature",
+      "pass_condition": "mixing-chamber T <= 20 mK stable within +/- 1 mK during sweep",
+      "status": "planned"
+    },
+    {
+      "gate_id": "UHV-04",
+      "category": "UHV/Cryo",
+      "criterion": "Bench B base temperature",
+      "pass_condition": "4 K stage T = 4.0 K +/- 0.1 K, stage load <= 1.0 W",
+      "status": "planned"
+    },
+    {
+      "gate_id": "BA-01",
+      "category": "Bench A",
+      "criterion": "6.0 GHz at 20 mK return loss",
+      "pass_condition": "dip |S11|^2 <= -20 dB (target <= -30 dB) with dip centre within the recorded tolerance window",
+      "status": "planned"
+    },
+    {
+      "gate_id": "BA-02",
+      "category": "Bench A",
+      "criterion": "Loaded Q and -20 dB bandwidth",
+      "pass_condition": "Q = 17,286 +/- 10%; -20 dB BW = 34.88 kHz +/- 10%",
+      "status": "planned"
+    },
+    {
+      "gate_id": "BA-03",
+      "category": "Bench A",
+      "criterion": "Probe power and SNR",
+      "pass_condition": "dissipated power < 1 nW; SNR >= 40 dB at -30 dB return loss",
+      "status": "planned"
+    },
+    {
+      "gate_id": "BA-04",
+      "category": "Bench A",
+      "criterion": "Input thermal photon occupation",
+      "pass_condition": "n_th at sample << 1 with 60 dB cold attenuation (computed 4.98e-03)",
+      "status": "planned"
+    },
+    {
+      "gate_id": "BA-05",
+      "category": "Bench A negative control",
+      "criterion": "6.0 GHz at 4 K",
+      "pass_condition": "dip shallower than -10 dB (computed -6.87 dB), confirming over-damped BCS regime",
+      "status": "planned"
+    },
+    {
+      "gate_id": "BB-01",
+      "category": "Bench B",
+      "criterion": "413.8 GHz at 4 K return loss",
+      "pass_condition": "dip |S11|^2 <= -20 dB (target <= -30 dB)",
+      "status": "planned"
+    },
+    {
+      "gate_id": "BB-02",
+      "category": "Bench B",
+      "criterion": "Loaded Q and -20 dB bandwidth",
+      "pass_condition": "Q = 250.1 +/- 10%; -20 dB BW = 166.3 MHz +/- 10%",
+      "status": "planned"
+    },
+    {
+      "gate_id": "BB-03",
+      "category": "Bench B",
+      "criterion": "Calibration dynamic range",
+      "pass_condition": "load standard floor <= -40 dB; short repeatability <= 0.2 dB",
+      "status": "planned"
+    },
+    {
+      "gate_id": "BB-04",
+      "category": "Bench B",
+      "criterion": "Thermal load",
+      "pass_condition": "total 4 K stage load <= 1.0 W (computed estimate 2.42e-05 W)",
+      "status": "planned"
+    },
+    {
+      "gate_id": "GATE-07",
+      "category": "Gate status",
+      "criterion": "GATE_07 transition",
+      "pass_condition": "GATE_07 stays OPEN_PHYSICAL_SOURCE_REQUIRED (HOLD_SOURCE_OPEN); a lab pass verifies the passive R = 0 mirror only and does not supply the physical negative-energy source",
+      "status": "open"
+    }
+  ]
+}
