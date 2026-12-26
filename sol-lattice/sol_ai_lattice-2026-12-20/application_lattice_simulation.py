@@ -45,6 +45,8 @@ NOTICE = (
     "or replace operator judgment. IDLE is not operator approval."
 )
 
+STATE_TEAM_LABELS = {"HOLD": "Red Team", "IDLE": "Green Team"}
+
 
 def simulate_scenario(name, value=2.0):
     """Run one independent model through an input and neutral recovery ticks."""
@@ -65,7 +67,10 @@ def simulate_scenario(name, value=2.0):
             "tick": record["tick_number"],
             "input": dict(frame),
             "simulation_state": status["state"],
+            "team_display_label": STATE_TEAM_LABELS[status["state"]],
             "data_quality_fault": status["last_frame_data_quality_fault"],
+            "last_hold_triggers": status["last_hold_triggers"],
+            "release_blockers": status["release"]["last_frame_blockers"],
             "remaining_calm_ticks": status["release"]["remaining_calm_ticks"],
             "modeled_cascades": record["cascades"],
         })
@@ -132,11 +137,55 @@ def render_comparison(report):
                     for name, delta in item["modeled_cascades"].items() if delta > 0
                 ]
                 detail = "; ".join(cascades) if cascades else "No nonzero modeled cascades."
-                steps.append("<li><strong>Tick {}: {}</strong><br>{}</li>".format(
-                    item["tick"], html.escape(item["simulation_state"]), detail))
+                hold_detail = ""
+                if item["simulation_state"] == "HOLD":
+                    triggers = "; ".join(html.escape(reason) for reason in item["last_hold_triggers"])
+                    blockers = "; ".join(html.escape(reason) for reason in item["release_blockers"])
+                    hold_detail = (
+                        "<br>Last HOLD triggers: {}"
+                        "<br>Current release blockers: {}"
+                        "<br>Calm ticks remaining: {}"
+                    ).format(triggers or "None reported", blockers or "None", item["remaining_calm_ticks"])
+                state = item["simulation_state"]
+                label = STATE_TEAM_LABELS[state]
+                steps.append(
+                    "<li><strong class=\"state-{}\">Tick {}: {} / {} label</strong>{}<br>{}</li>"
+                    .format(state.lower(), item["tick"], html.escape(state),
+                            html.escape(label), hold_detail, detail)
+                )
             cells.append("<td><ol>{}</ol></td>".format("".join(steps)))
         rows.append("<tr><th scope=\"row\">{}</th>{}</tr>".format(
             html.escape(scenario["label"]), "".join(cells)))
+    teams = ""
+    if "team_timeline" in report:
+        team_rows = []
+        for step in report["team_timeline"]["timeline"]:
+            red = step["red_team"]
+            event = ("code {}, severity {}".format(red["alert_code"], red["alert_severity"])
+                     if red["alert_valid"] else "No event")
+            reasons = "; ".join(html.escape(reason) for reason in step["reasons"]) or "None"
+            team_rows.append(
+                "<tr><th scope=\"row\">{}</th><td>{}</td><td>{}<br>{}</td>"
+                "<td>{}</td><td>Frozen: {}; all-stop: {}; zeroized: {}<br>{}</td></tr>".format(
+                    step["lattice"]["tick"], html.escape(step["scenario"]),
+                    html.escape(step["simulation_checks"]), reasons,
+                    html.escape(step["lattice"]["state"]),
+                    "yes" if red["frozen"] else "no", "yes" if red["all_stop"] else "no",
+                    "yes" if red["zeroized"] else "no", html.escape(event),
+                )
+            )
+        teams = (
+            "<h2>Independent Green Team and Red Team demonstration</h2>"
+            "<p>This separate offline test uses a fixed scenario and a simulated Red Team RTL "
+            "monitor. Its ticks do not correspond to the application comparison above. "
+            "Green Team reports checks passed or attention; Red Team reports freeze and "
+            "all-stop signals. Neither is the application lattice HOLD.</p>"
+            "<div class=\"table-wrap\"><table><thead><tr>"
+            "<th scope=\"col\">Tick</th><th scope=\"col\">Scenario</th>"
+            "<th scope=\"col\">Green Team checks</th><th scope=\"col\">Demo lattice state</th>"
+            "<th scope=\"col\">Red Team simulated monitor</th></tr></thead><tbody>"
+            + "".join(team_rows) + "</tbody></table></div>"
+        )
     template = """<!doctype html>
 <html lang="en">
 <head>
@@ -153,6 +202,8 @@ table { border-collapse: collapse; background: white; }
 th, td { padding: .8rem; border: 1px solid #b9c9d8; text-align: left; vertical-align: top; min-width: 9rem; }
 ol { list-style: none; margin: 0; padding: 0; }
 li + li { margin-top: .65rem; }
+.state-hold { color: #a32015; }
+.state-idle { color: #165c30; }
 </style>
 </head>
 <body>
@@ -160,6 +211,9 @@ li + li { margin-top: .65rem; }
 <h1>Application lattice simulation comparison</h1>
 <div class="notice"><strong>Offline, hypothetical simulation only</strong>
 <p>$notice</p></div>
+<p>Display labels: lattice HOLD = Red Team; lattice IDLE = Green Team.
+These labels do not report the separate team monitor or establish approval,
+health, or a live connection.</p>
 <p>Each column is an independent simulation. After the first input tick,
 neutral ticks continue until IDLE or the recovery limit. Scroll horizontally
 to see more values.</p>
@@ -170,12 +224,13 @@ cascade does not mean a real system is healthy or unaffected.</p>
 <table><thead><tr><th scope="col">Scenario</th>$headers</tr></thead>
 <tbody>$rows</tbody></table>
 </div>
+$teams
 </main>
 </body>
 </html>
 """
     return Template(template).substitute(
-        notice=html.escape(report["notice"]), headers=headers, rows="".join(rows)
+        notice=html.escape(report["notice"]), headers=headers, rows="".join(rows), teams=teams
     )
 
 
@@ -190,17 +245,26 @@ def main(argv=None):
     outputs = parser.add_mutually_exclusive_group()
     outputs.add_argument("--output", metavar="FILE", help="save JSON to a new file")
     outputs.add_argument("--html-output", metavar="FILE", help="save an offline comparison page")
+    parser.add_argument("--team-timeline", action="store_true",
+                        help="include the independent offline Green/Red Team RTL demonstration")
     args = parser.parse_args(argv)
     if args.html_output is not None and args.compare is None:
         parser.error("--html-output requires --compare")
+    if args.team_timeline and args.compare is None:
+        parser.error("--team-timeline requires --compare")
     names = tuple(SCENARIOS) if args.scenario == "all" else (args.scenario,)
     try:
         if args.compare is not None:
             report = build_comparison(names, args.compare)
         else:
             report = build_report(names, args.value if args.value is not None else 2.0)
+        if args.team_timeline:
+            from green_team_simulation import run_timeline
+            report["team_timeline"] = run_timeline()
     except ValueError as error:
         parser.error(str(error))
+    except (RuntimeError, OSError) as error:
+        parser.exit(2, "Simulation error: " + str(error) + "\n")
     content = json.dumps(report, indent=2, allow_nan=False) + "\n"
     destination = args.output if args.output is not None else args.html_output
     if destination is not None:

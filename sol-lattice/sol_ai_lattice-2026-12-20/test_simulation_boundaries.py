@@ -242,6 +242,77 @@ class SimulationBoundaryTests(unittest.TestCase):
         self.assertNotIn("electric to water: +0.0;", page)
         self.assertIn("not observations or predictions", page)
 
+    def test_application_hold_explains_trigger_blockers_and_calm_ticks(self):
+        report = application_lattice_simulation.build_comparison(("energy-water",), [0.0, 2.0])
+        first = report["runs"][1]["scenarios"][0]["timeline"][0]
+        self.assertEqual(first["team_display_label"], "Red Team")
+        self.assertIn("Peak exceeded the trip limit.", first["last_hold_triggers"])
+        self.assertIn("Peak is above the reset limit.", first["release_blockers"])
+        self.assertEqual(first["remaining_calm_ticks"], 3)
+        recovery = report["runs"][1]["scenarios"][0]["timeline"][1]
+        self.assertEqual(recovery["last_hold_triggers"], first["last_hold_triggers"])
+        self.assertEqual(recovery["release_blockers"], [])
+        self.assertEqual(recovery["remaining_calm_ticks"], 2)
+        later_hold = report["runs"][0]["scenarios"][0]["timeline"][1]
+        self.assertIn("A rapid increase was detected in electric.", later_hold["last_hold_triggers"])
+        self.assertEqual(report["runs"][0]["scenarios"][0]["timeline"][0]["team_display_label"],
+                         "Green Team")
+        page = application_lattice_simulation.render_comparison(report)
+        self.assertIn("HOLD / Red Team label", page)
+        self.assertIn("IDLE / Green Team label", page)
+        self.assertIn("These labels do not report the separate team monitor", page)
+        self.assertIn("Last HOLD triggers: Peak exceeded the trip limit.", page)
+        self.assertIn("Current release blockers: None", page)
+        self.assertIn("Calm ticks remaining: 2", page)
+        self.assertIn("A rapid increase was detected in electric.", page)
+
+    @unittest.skipUnless(shutil.which("iverilog") and shutil.which("vvp"),
+                         "Icarus Verilog tools are required for RTL simulation")
+    def test_application_comparison_shows_independent_team_timeline(self):
+        program = str(ROOT / "application_lattice_simulation.py")
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "comparison.html"
+            result = subprocess.run(
+                [sys.executable, program, "--scenario", "energy-water",
+                 "--compare", "1", "2", "--team-timeline", "--html-output", str(path)],
+                capture_output=True, text=True, timeout=30,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            report = json.loads(result.stdout)
+            timeline = report["team_timeline"]["timeline"]
+            self.assertEqual(len(timeline), 8)
+            self.assertEqual(timeline[1]["simulation_checks"], "attention")
+            self.assertTrue(timeline[1]["red_team"]["frozen"])
+            self.assertTrue(timeline[-1]["red_team"]["all_stop"])
+            self.assertEqual(report["runs"][0]["scenarios"][0]["timeline"][0]["simulation_state"],
+                             "IDLE")
+            page = path.read_text(encoding="utf-8")
+            for text in ("Independent Green Team and Red Team demonstration",
+                         "ticks do not correspond to the application comparison",
+                         "Green Team checks", "Red Team simulated monitor",
+                         "Frozen: yes; all-stop: yes; zeroized: yes", "code 4, severity 3",
+                         "No event"):
+                self.assertIn(text, page)
+
+    def test_application_team_timeline_missing_tools_does_not_create_output(self):
+        from contextlib import redirect_stderr, redirect_stdout
+        from io import StringIO
+
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "comparison.html"
+            error, output = StringIO(), StringIO()
+            with patch.object(green_team_simulation, "run_timeline",
+                              side_effect=RuntimeError("RTL simulator unavailable")):
+                with redirect_stderr(error), redirect_stdout(output):
+                    with self.assertRaises(SystemExit) as result:
+                        application_lattice_simulation.main(
+                            ["--compare", "1", "--team-timeline", "--html-output", str(path)]
+                        )
+            self.assertEqual(result.exception.code, 2)
+            self.assertIn("RTL simulator unavailable", error.getvalue())
+            self.assertEqual(output.getvalue(), "")
+            self.assertFalse(path.exists())
+
     def test_green_team_simulation_does_not_claim_live_operation(self):
         result = green_team_simulation.run_simulation()
         self.assertEqual(result["simulation_checks"], "passed")
