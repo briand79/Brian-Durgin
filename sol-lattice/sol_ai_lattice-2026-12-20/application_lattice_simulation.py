@@ -4,6 +4,7 @@ import argparse
 import html
 import json
 import sys
+from pathlib import Path
 from string import Template
 
 from phone_read_only_status import _reject_nonfinite, _unique_object
@@ -140,8 +141,7 @@ def build_sequence_report(names, values):
     }
 
 
-def build_custom_frames_report(frames):
-    """Run explicitly supplied sector frames without inventing recovery ticks."""
+def _validate_custom_frames(frames):
     if not isinstance(frames, list) or not frames:
         raise ValueError("custom frames must be a nonempty JSON array")
     clean_frames = []
@@ -163,20 +163,54 @@ def build_custom_frames_report(frames):
                 )
             clean[sector] = number
         clean_frames.append(clean)
+    return clean_frames
+
+
+def _simulate_custom_frames(clean_frames):
     lattice = SolAILattice()
+    return {
+        "scenario": "custom-frames",
+        "label": "Custom sector inputs",
+        "description": "Explicit simulated frames; omitted sectors are neutral.",
+        "simulation_only": True,
+        "timeline": [_record_tick(lattice, frame) for frame in clean_frames],
+    }
+
+
+def build_custom_frames_report(frames):
+    """Run explicitly supplied sector frames without inventing recovery ticks."""
+    clean_frames = _validate_custom_frames(frames)
     return {
         "type": "application_lattice_custom_frames",
         "simulation_only": True,
         "live_status_available": False,
         "control_available": False,
         "notice": NOTICE,
-        "scenarios": [{
-            "scenario": "custom-frames",
-            "label": "Custom sector inputs",
-            "description": "Explicit simulated frames; omitted sectors are neutral.",
-            "simulation_only": True,
-            "timeline": [_record_tick(lattice, frame) for frame in clean_frames],
-        }],
+        "scenarios": [_simulate_custom_frames(clean_frames)],
+    }
+
+
+def build_custom_frames_comparison(named_frames):
+    """Compare independently simulated frame sequences after validating all inputs."""
+    if len(named_frames) < 2:
+        raise ValueError("at least two frame sequences are required")
+    validated = []
+    for index, (name, frames) in enumerate(named_frames, 1):
+        try:
+            clean_frames = _validate_custom_frames(frames)
+        except ValueError as error:
+            raise ValueError("input {}: {}".format(index, error)) from error
+        validated.append((name, clean_frames))
+    return {
+        "type": "application_lattice_custom_frames_comparison",
+        "simulation_only": True,
+        "live_status_available": False,
+        "control_available": False,
+        "notice": NOTICE,
+        "runs": [
+            {"source_name": name, "scenarios": [_simulate_custom_frames(frames)]}
+            for name, frames in validated
+        ],
     }
 
 
@@ -212,14 +246,26 @@ def build_comparison(names, values):
 
 def render_comparison(report):
     """Render a static, offline table from a generated comparison."""
-    if report["type"] == "application_lattice_custom_frames":
-        title = "Application lattice custom frame simulation"
-        count = len(report["scenarios"][0]["timeline"])
-        runs = [{"header": "Custom frames: {} ticks".format(count),
-                 "scenarios": report["scenarios"]}]
+    if report["type"] in ("application_lattice_custom_frames",
+                          "application_lattice_custom_frames_comparison"):
+        if report["type"] == "application_lattice_custom_frames":
+            title = "Application lattice custom frame simulation"
+            count = len(report["scenarios"][0]["timeline"])
+            runs = [{"header": "Custom frames: {} ticks".format(count),
+                     "scenarios": report["scenarios"]}]
+        else:
+            title = "Application lattice custom frame comparison"
+            runs = [
+                {"header": "Input {}: {} ({} {})".format(
+                    index, run["source_name"], len(run["scenarios"][0]["timeline"]),
+                    "tick" if len(run["scenarios"][0]["timeline"]) == 1 else "ticks"),
+                 "scenarios": run["scenarios"]}
+                for index, run in enumerate(report["runs"], 1)
+            ]
         explanation = (
-            "Each supplied frame is one simulated tick. Omitted sectors are neutral "
-            "(1.0). No extra recovery ticks are added; the final state may remain HOLD."
+            "Each column is an independent simulation. Each supplied frame is one "
+            "simulated tick. Omitted sectors are neutral (1.0). No extra recovery "
+            "ticks are added; the final state may remain HOLD."
         )
     elif report["type"] == "application_lattice_sequence":
         title = "Application lattice simulation sequence"
@@ -277,7 +323,8 @@ def render_comparison(report):
                 state = item["simulation_state"]
                 label = STATE_TEAM_LABELS[state]
                 input_detail = ""
-                if report["type"] == "application_lattice_custom_frames":
+                if report["type"] in ("application_lattice_custom_frames",
+                                       "application_lattice_custom_frames_comparison"):
                     inputs = [
                         "{}: {}".format(html.escape(name.replace("_", " ")),
                                         html.escape(str(value)))
@@ -394,6 +441,8 @@ def main(argv=None):
                         help="simulate the supplied values in order, one per tick")
     values.add_argument("--frames-json", metavar="FILE",
                         help="simulate hypothetical sector frames from a local JSON file")
+    values.add_argument("--compare-frames", nargs="+", metavar="FILE",
+                        help="compare two or more local JSON frame sequences")
     outputs = parser.add_mutually_exclusive_group()
     outputs.add_argument("--output", metavar="FILE", help="save JSON to a new file")
     outputs.add_argument("--html-output", metavar="FILE", help="save an offline simulation page")
@@ -401,12 +450,15 @@ def main(argv=None):
                         help="include the independent offline Green/Red Team RTL demonstration")
     args = parser.parse_args(argv)
     if (args.html_output is not None and args.compare is None
-            and args.sequence is None and args.frames_json is None):
-        parser.error("--html-output requires --compare, --sequence, or --frames-json")
+            and args.sequence is None and args.frames_json is None
+            and args.compare_frames is None):
+        parser.error("--html-output requires --compare, --sequence, --frames-json, or --compare-frames")
     if args.team_timeline and args.compare is None:
         parser.error("--team-timeline requires --compare")
-    if args.frames_json is not None and args.scenario != "all":
-        parser.error("--frames-json cannot be combined with a selected --scenario")
+    if (args.frames_json is not None or args.compare_frames is not None) and args.scenario != "all":
+        parser.error("custom frame inputs cannot be combined with a selected --scenario")
+    if args.compare_frames is not None and len(args.compare_frames) < 2:
+        parser.error("--compare-frames requires at least two files")
     names = tuple(SCENARIOS) if args.scenario == "all" else (args.scenario,)
     try:
         if args.compare is not None:
@@ -418,6 +470,17 @@ def main(argv=None):
                 frames = json.load(handle, object_pairs_hook=_unique_object,
                                    parse_constant=_reject_nonfinite)
             report = build_custom_frames_report(frames)
+        elif args.compare_frames is not None:
+            inputs = []
+            for index, path in enumerate(args.compare_frames, 1):
+                try:
+                    with open(path, encoding="utf-8-sig") as handle:
+                        frames = json.load(handle, object_pairs_hook=_unique_object,
+                                           parse_constant=_reject_nonfinite)
+                except (ValueError, RecursionError, OSError) as error:
+                    raise ValueError("input {}: {}".format(index, error)) from error
+                inputs.append((Path(path).name, frames))
+            report = build_custom_frames_comparison(inputs)
         else:
             report = build_report(names, args.value if args.value is not None else 2.0)
         if args.team_timeline:
