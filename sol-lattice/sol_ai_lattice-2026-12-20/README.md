@@ -74,6 +74,14 @@ not saved automatically and disappear when the page is refreshed or closed,
 inputs are reset, or a new run starts. Changing an input, recovery setting, or
 vote requires a new run before saving or sharing, so the report matches the
 displayed results.
+
+To reuse inputs later, select **Save scenario (.json)**. To restore them, use
+**Load a saved scenario (.json)** and select that file, then choose **Run
+simulation**. The scenario file contains the 15 inputs, imaginary votes, and
+recovery setting, not the results; the text report is a separate file and
+cannot be loaded as a scenario. Loading happens locally and replaces the
+current inputs only after validation. Downloads and file selection depend on
+the browser, and no files are sent by the simulator.
 This browser implementation is checked against the Python model but does not
 include the separate team monitor, Q9 grid, record seals, or operator gate. Inputs are hypothetical,
 not telemetry; the page cannot control equipment or establish safety.

@@ -443,7 +443,8 @@ class Element {
 const ids = {};
 for (const name of ["fields", "error", "results", "stages", "votes", "recover",
                     "save", "share", "save-status", "report-preview", "report-text",
-                    "run", "neutral"]) ids[name] = new Element("div");
+                    "run", "neutral", "save-scenario", "load-scenario",
+                    "scenario-status"]) ids[name] = new Element("div");
 ids.votes.value = "0";
 ids.recover.checked = true;
 ids.save.disabled = true;
@@ -545,6 +546,72 @@ vm.runInThisContext(script);
   assert.equal(ids.share.disabled, true);
   assert.equal(electric.value, "1");
   assert.equal(ids.votes.value, "0");
+
+  URL.createObjectURL = blob => { captured = blob; return "blob:test"; };
+  electric.value = "2";
+  ids.votes.value = "7";
+  ids.recover.checked = false;
+  ids["save-scenario"].click();
+  assert.equal(downloaded.name, "sol-lattice-scenario.json");
+  assert.equal(captured.type, "application/json;charset=utf-8");
+  const saved = await captured.text();
+  const scenario = JSON.parse(saved);
+  assert.equal(scenario.format, "sol-lattice-scenario");
+  assert.equal(scenario.version, 1);
+  assert.equal(scenario.sectors.electric, 2);
+  assert.equal(scenario.votes, 7);
+  assert.equal(scenario.recover, false);
+  assert.equal(Object.keys(scenario.sectors).length, 15);
+  ids.run.click();
+  ids.neutral.click();
+  async function load(text, size = 100) {
+    ids["load-scenario"].files = [{size, text: async () => text}];
+    await ids["load-scenario"].dispatch("change");
+  }
+  await load(saved);
+  assert.equal(electric.value, "2");
+  assert.equal(ids.votes.value, "7");
+  assert.equal(ids.recover.checked, false);
+  assert.equal(ids.save.disabled, true);
+  assert.equal(ids.share.disabled, true);
+  assert.match(ids.results.textContent, /Scenario loaded/);
+  assert.match(ids["scenario-status"].textContent, /Run simulation/);
+  ids.run.click();
+  assert.match(ids.results.textContent, /Tick 1: HOLD/);
+  assert.match(ids.stages.textContent, /Imaginary votes: 7 of 11/);
+  assert.doesNotMatch(ids.results.textContent, /neutral recovery/);
+  const invalidScenarios = [
+    "not json", JSON.stringify({...scenario, version: 2}),
+    JSON.stringify({...scenario, votes: 12}),
+    JSON.stringify({...scenario, votes: true}),
+    JSON.stringify({...scenario, recover: "false"}),
+    JSON.stringify({...scenario, sectors: {...scenario.sectors, electric: -1}}),
+    JSON.stringify({...scenario, sectors: {...scenario.sectors, electric: null}}),
+    JSON.stringify({...scenario, sectors: {...scenario.sectors, extra: 1}}),
+    JSON.stringify({...scenario, sectors: {electric: 1}})
+  ];
+  for (const bad of invalidScenarios) {
+    await load(bad);
+    assert.match(ids["scenario-status"].textContent, /Could not load scenario/);
+    assert.equal(electric.value, "2");
+    assert.equal(ids.votes.value, "7");
+    assert.equal(ids.save.disabled, false);
+  }
+  await load(saved, 65537);
+  assert.match(ids["scenario-status"].textContent, /too large/);
+  let finishLoad;
+  ids["load-scenario"].files = [{size: 100, text: () => new Promise(resolve => { finishLoad = resolve; })}];
+  const pendingLoad = ids["load-scenario"].dispatch("change");
+  electric.value = "3";
+  electric.dispatch("input");
+  finishLoad(saved);
+  await pendingLoad;
+  assert.equal(electric.value, "3");
+  assert.match(ids["scenario-status"].textContent, /not applied/);
+  electric.value = "-1";
+  ids["save-scenario"].click();
+  assert.match(ids["scenario-status"].textContent, /invalid input/);
+  assert.match(ids.error.textContent, /Electric needs/);
   process.stdout.write(report);
 })().catch(error => { console.error(error); process.exitCode = 1; });
 """
