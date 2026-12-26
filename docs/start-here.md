@@ -40,6 +40,13 @@ The window shows the last run's simulated HOLD and IDLE timeline and gate
 result alongside a conceptual illustration. It requires Python's Tkinter
 component.
 
+The visual simulator remembers its last valid sector and value on the laptop.
+Use **Forget saved inputs** to remove them and turn remembering off for the
+current session. Simulated key, approval, and emergency-stop settings are not
+remembered. **Copy results** copies the last successful run for pasting into
+another app; **Save results (.txt)** is optional. These controls do not
+automatically send or synchronize anything.
+
 The visual simulation starts with the simulated key and approval absent. The
 proposal gate stays locked when IDLE until both simulated checkboxes are
 selected and the other simulated checks pass. These checkboxes do not verify

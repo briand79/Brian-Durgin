@@ -91,6 +91,14 @@ class VisualSimulationTests(unittest.TestCase):
             cls.visual = importlib.util.module_from_spec(spec)
             spec.loader.exec_module(cls.visual)
 
+    def setUp(self):
+        self.settings_directory = tempfile.TemporaryDirectory()
+        self.addCleanup(self.settings_directory.cleanup)
+        patcher = mock.patch.object(
+            self.visual, "SETTINGS_PATH", Path(self.settings_directory.name) / "visual-inputs.json")
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
     def test_selected_inputs_produce_different_simulated_states(self):
         for value, expected in (("2", "HOLD"), ("1", "IDLE")):
             with self.subTest(value=value):
@@ -130,6 +138,71 @@ class VisualSimulationTests(unittest.TestCase):
         self.assertTrue(self.visual.ARTWORK.is_relative_to(SUBSYSTEM))
         with self.visual.ARTWORK.open("rb") as artwork:
             self.assertEqual(artwork.read(8), b"\x89PNG\r\n\x1a\n")
+
+    @unittest.skipUnless(os.name == "nt", "Windows visual interface")
+    def test_remember_copy_save_and_forget(self):
+        root = self.visual.tk.Tk()
+        root.withdraw()
+        try:
+            app = self.visual.SimulationWindow(root)
+            self.assertEqual(str(app.copy_button["state"]), "disabled")
+            app.sector.set("water")
+            app.value.delete(0, "end")
+            app.value.insert(0, "2")
+            saved = json.loads(self.visual.SETTINGS_PATH.read_text(encoding="utf-8"))
+            self.assertEqual(saved, {"sector": "water", "value": "2"})
+            app.value.delete(0, "end")
+            self.assertEqual(json.loads(self.visual.SETTINGS_PATH.read_text(encoding="utf-8")), saved)
+            app.value.insert(0, "2")
+            app.run()
+            self.assertEqual(str(app.copy_button["state"]), "normal")
+            with mock.patch.object(root, "clipboard_clear") as clear, \
+                    mock.patch.object(root, "clipboard_append") as append:
+                app.copy_results()
+                clear.assert_called_once()
+                append.assert_called_once_with(app.report)
+            with mock.patch.object(root, "clipboard_clear",
+                                   side_effect=self.visual.tk.TclError("clipboard unavailable")):
+                app.copy_results()
+            self.assertIn("clipboard unavailable", app.action_status.cget("text"))
+            output = Path(self.settings_directory.name) / "report.txt"
+            with mock.patch.object(self.visual.filedialog, "asksaveasfilename", return_value=str(output)):
+                app.save_results()
+            self.assertEqual(output.read_text(encoding="utf-8"), app.report)
+            with mock.patch.object(self.visual.filedialog, "asksaveasfilename",
+                                   return_value=str(self.settings_directory.name)):
+                app.save_results()
+            self.assertIn("Could not save results", app.action_status.cget("text"))
+            app.forget_inputs()
+            self.assertFalse(self.visual.SETTINGS_PATH.exists())
+            self.assertFalse(app.remember.get())
+            self.assertEqual(app.value.get(), "2")
+            app.value.delete(0, "end")
+            app.value.insert(0, "3")
+            self.assertFalse(self.visual.SETTINGS_PATH.exists())
+            app.remember.set(True)
+            app.remember_inputs()
+            app2 = self.visual.SimulationWindow(self.visual.tk.Toplevel(root))
+            self.assertEqual((app2.sector.get(), app2.value.get()), ("water", "3"))
+            self.assertFalse(app2.simulated_key.get())
+            self.assertFalse(app2.simulated_approval.get())
+            self.assertFalse(app2.simulated_stop.get())
+            app2.root.destroy()
+        finally:
+            root.destroy()
+
+    @unittest.skipUnless(os.name == "nt", "Windows visual interface")
+    def test_bad_remembered_inputs_are_not_applied_or_overwritten(self):
+        self.visual.SETTINGS_PATH.write_text('{"sector":"water","value":"nan"}', encoding="utf-8")
+        root = self.visual.tk.Tk()
+        root.withdraw()
+        try:
+            app = self.visual.SimulationWindow(root)
+            self.assertEqual((app.sector.get(), app.value.get()), ("electric", "2"))
+            self.assertIn("Could not restore", app.settings_status.cget("text"))
+            self.assertEqual(json.loads(self.visual.SETTINGS_PATH.read_text(encoding="utf-8"))["value"], "nan")
+        finally:
+            root.destroy()
 
     @unittest.skipUnless(os.name == "nt", "Windows visual interface")
     def test_window_runs_and_displays_errors(self):

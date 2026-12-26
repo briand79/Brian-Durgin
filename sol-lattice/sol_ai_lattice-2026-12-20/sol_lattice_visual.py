@@ -1,20 +1,21 @@
 """A small visual interface for the simulation-only lattice demo."""
 
 import json
+import os
 import subprocess
 import sys
 import tempfile
 import tkinter as tk
 from pathlib import Path
-from tkinter import ttk
+from tkinter import filedialog, ttk
 
 from sol_ai_lattice import SECTORS, validate_ratio
 
 ARTWORK = Path(__file__).resolve().parent / "images" / "sol-ai-lattice-progress.png"
+SETTINGS_PATH = Path(os.environ.get("LOCALAPPDATA") or Path.home() / ".local" / "share") / "sol-ai-lattice" / "visual-inputs.json"
 
 
-def run_simulation(sector, value_text, simulated_key=False, simulated_approval=False,
-                   simulated_stop=False):
+def valid_inputs(sector, value_text):
     if sector not in SECTORS:
         raise ValueError("Choose a sector from the list.")
     try:
@@ -24,6 +25,12 @@ def run_simulation(sector, value_text, simulated_key=False, simulated_approval=F
     _, fault = validate_ratio(value)
     if fault:
         raise ValueError("Enter a finite number from 0 to 100000.")
+    return value
+
+
+def run_simulation(sector, value_text, simulated_key=False, simulated_approval=False,
+                   simulated_stop=False):
+    value = valid_inputs(sector, value_text)
 
     demo = Path(__file__).with_name("sol_lattice_demo.py")
     command = [sys.executable, str(demo), "--interactive"]
@@ -105,14 +112,35 @@ class SimulationWindow:
         inputs = ttk.Frame(frame)
         inputs.pack(fill="x")
         ttk.Label(inputs, text="Sector").pack(side="left")
-        self.sector = ttk.Combobox(inputs, values=SECTORS, state="readonly", width=20)
+        self.sector_var = tk.StringVar()
+        self.sector = ttk.Combobox(inputs, values=SECTORS, state="readonly", width=20,
+                                   textvariable=self.sector_var)
         self.sector.set("electric")
         self.sector.pack(side="left", padx=(6, 14))
         ttk.Label(inputs, text="Value (1 is neutral)").pack(side="left")
-        self.value = ttk.Entry(inputs, width=12)
+        self.value_var = tk.StringVar()
+        self.value = ttk.Entry(inputs, width=12, textvariable=self.value_var)
         self.value.insert(0, "2")
         self.value.pack(side="left", padx=6)
         ttk.Button(inputs, text="Run simulation", command=self.run).pack(side="left", padx=6)
+
+        preferences = ttk.Frame(frame)
+        preferences.pack(fill="x", pady=(6, 0))
+        self.remember = tk.BooleanVar(value=True)
+        ttk.Checkbutton(preferences, text="Remember sector and value on this laptop",
+                        variable=self.remember, command=self.remember_inputs).pack(side="left")
+        ttk.Button(preferences, text="Forget saved inputs", command=self.forget_inputs).pack(side="left", padx=6)
+        self.settings_status = ttk.Label(frame, text="")
+        self.settings_status.pack(anchor="w")
+        actions = ttk.Frame(frame)
+        actions.pack(fill="x", pady=(4, 0))
+        self.copy_button = ttk.Button(actions, text="Copy results", command=self.copy_results, state="disabled")
+        self.copy_button.pack(side="left")
+        self.save_button = ttk.Button(actions, text="Save results (.txt)", command=self.save_results, state="disabled")
+        self.save_button.pack(side="left", padx=6)
+        self.action_status = ttk.Label(frame, text="Run a simulation to copy or save results.")
+        self.action_status.pack(anchor="w")
+        self.report = None
 
         ttk.Label(frame, text="Last run: simulated timeline (controls apply on next run)",
                   font=("TkDefaultFont", 10, "bold")).pack(anchor="w", pady=(10, 4))
@@ -128,6 +156,89 @@ class SimulationWindow:
         self.output.configure(yscrollcommand=scrollbar.set)
         scrollbar.pack(side="right", fill="y")
         self.output.pack(side="left", fill="both", expand=True)
+        self.restore_inputs()
+        self.sector_var.trace_add("write", self.inputs_changed)
+        self.value_var.trace_add("write", self.inputs_changed)
+
+    def restore_inputs(self):
+        try:
+            data = json.loads(SETTINGS_PATH.read_text(encoding="utf-8"))
+            if not isinstance(data, dict) or data.keys() != {"sector", "value"}:
+                raise ValueError("Invalid saved inputs.")
+            if not isinstance(data["sector"], str) or not isinstance(data["value"], str):
+                raise ValueError("Invalid saved inputs.")
+            valid_inputs(data["sector"], data["value"])
+            self.sector.set(data["sector"])
+            self.value.delete(0, "end")
+            self.value.insert(0, data["value"])
+            self.settings_status.configure(text="Restored sector and value on this laptop.")
+        except FileNotFoundError:
+            self.settings_status.configure(text="Valid sector and value will be remembered on this laptop.")
+        except (OSError, ValueError, UnicodeError) as error:
+            self.settings_status.configure(text=f"Could not restore saved inputs: {error}")
+
+    def inputs_changed(self, *args):
+        self.remember_inputs()
+
+    def remember_inputs(self):
+        if not self.remember.get():
+            self.settings_status.configure(text="Remembering is off; saved inputs remain until forgotten.")
+            return
+        sector, value = self.sector.get(), self.value.get().strip()
+        try:
+            valid_inputs(sector, value)
+        except ValueError:
+            self.settings_status.configure(text="Invalid or incomplete input; saved inputs are unchanged.")
+            return
+        temporary = None
+        try:
+            SETTINGS_PATH.parent.mkdir(parents=True, exist_ok=True)
+            with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=SETTINGS_PATH.parent,
+                                             delete=False) as handle:
+                temporary = Path(handle.name)
+                json.dump({"sector": sector, "value": value}, handle)
+            temporary.replace(SETTINGS_PATH)
+            self.settings_status.configure(text="Sector and value remembered on this laptop.")
+        except OSError as error:
+            self.settings_status.configure(text=f"Could not remember inputs: {error}")
+        finally:
+            if temporary is not None:
+                try:
+                    temporary.unlink(missing_ok=True)
+                except OSError as error:
+                    self.settings_status.configure(text=f"Could not clean up temporary settings: {error}")
+
+    def forget_inputs(self):
+        try:
+            SETTINGS_PATH.unlink(missing_ok=True)
+            self.remember.set(False)
+            self.settings_status.configure(text="Saved inputs forgotten. Current inputs are unchanged.")
+        except OSError as error:
+            self.settings_status.configure(text=f"Could not forget saved inputs: {error}")
+
+    def copy_results(self):
+        if self.report is None:
+            return
+        try:
+            self.root.clipboard_clear()
+            self.root.clipboard_append(self.report)
+            self.action_status.configure(text="Results copied. Paste them into an app to share; no file was saved.")
+        except tk.TclError as error:
+            self.action_status.configure(text=f"Could not copy results: {error}. Select the text below to copy manually.")
+
+    def save_results(self):
+        if self.report is None:
+            return
+        path = filedialog.asksaveasfilename(
+            parent=self.root, title="Save simulation results", defaultextension=".txt",
+            filetypes=[("Text files", "*.txt"), ("All files", "*.*")])
+        if not path:
+            return
+        try:
+            Path(path).write_text(self.report, encoding="utf-8")
+            self.action_status.configure(text=f"Results saved to {path}")
+        except OSError as error:
+            self.action_status.configure(text=f"Could not save results: {error}")
 
     def show_timeline(self, timeline):
         for child in self.timeline_frame.winfo_children():
@@ -146,6 +257,7 @@ class SimulationWindow:
             self.gate_summary.configure(text="No simulation results to display.")
 
     def run(self):
+        self.remember_inputs()
         try:
             text, timeline = run_simulation(self.sector.get(), self.value.get().strip(),
                                             self.simulated_key.get(), self.simulated_approval.get(),
@@ -154,6 +266,14 @@ class SimulationWindow:
         except (ValueError, RuntimeError) as error:
             self.show_timeline([])
             text = f"Could not run simulation:\n{error}"
+            self.report = None
+        else:
+            self.report = text
+        state = "normal" if self.report is not None else "disabled"
+        self.copy_button.configure(state=state)
+        self.save_button.configure(state=state)
+        self.action_status.configure(text="Results are ready to copy or save." if self.report is not None
+                                     else "Run a valid simulation to copy or save results.")
         self.output.configure(state="normal")
         self.output.delete("1.0", "end")
         self.output.insert("1.0", text)
