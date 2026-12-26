@@ -78,7 +78,7 @@ class SimulationWindow:
     def __init__(self, root):
         self.root = root
         root.title("Sol AI Lattice simulation")
-        root.geometry("850x680")
+        root.geometry("850x740")
 
         frame = ttk.Frame(root, padding=12)
         frame.pack(fill="both", expand=True)
@@ -125,6 +125,14 @@ class SimulationWindow:
         self.value.pack(side="left", padx=6)
         ttk.Button(inputs, text="Run simulation", command=self.run).pack(side="left", padx=6)
 
+        adjuster = ttk.Frame(frame)
+        adjuster.pack(fill="x", pady=(6, 0))
+        ttk.Label(adjuster, text="Simulated value slider: 0 to 10 (type larger values above)").pack(side="left")
+        self.updating_slider = False
+        self.value_scale = ttk.Scale(adjuster, from_=0, to=10, command=self.slider_changed)
+        self.value_scale.pack(side="left", fill="x", expand=True, padx=8)
+        self.sync_slider()
+
         preferences = ttk.Frame(frame)
         preferences.pack(fill="x", pady=(6, 0))
         self.remember = tk.BooleanVar(value=True)
@@ -164,6 +172,7 @@ class SimulationWindow:
         scrollbar.pack(side="right", fill="y")
         self.output.pack(side="left", fill="both", expand=True)
         self.restore_inputs()
+        self.sync_slider()
         self.sector_var.trace_add("write", self.inputs_changed)
         self.value_var.trace_add("write", self.inputs_changed)
 
@@ -185,13 +194,29 @@ class SimulationWindow:
             self.settings_status.configure(text=f"Could not restore saved inputs: {error}")
 
     def inputs_changed(self, *args):
+        self.sync_slider()
         self.remember_inputs()
+
+    def sync_slider(self):
+        try:
+            value = valid_inputs(self.sector_var.get(), self.value_var.get().strip())
+        except ValueError:
+            return
+        self.updating_slider = True
+        try:
+            self.value_scale.set(min(value, 10))
+        finally:
+            self.updating_slider = False
+
+    def slider_changed(self, value):
+        if not self.updating_slider:
+            self.value_var.set(format(round(float(value), 2), "g"))
 
     def remember_inputs(self):
         if not self.remember.get():
             self.settings_status.configure(text="Remembering is off; saved inputs remain until forgotten.")
             return
-        sector, value = self.sector.get(), self.value.get().strip()
+        sector, value = self.sector_var.get(), self.value_var.get().strip()
         try:
             valid_inputs(sector, value)
         except ValueError:
