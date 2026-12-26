@@ -292,6 +292,95 @@ class SimulationBoundaryTests(unittest.TestCase):
             self.assertNotEqual(conflicting.returncode, 0)
             self.assertEqual(conflicting.stdout, "")
 
+    def test_custom_frame_comparison_validates_before_running(self):
+        examples = [("held.json", [{"electric": 2}]),
+                    ("recovered.json", [{"gas": 2}, {}, {}, {}])]
+        report = application_lattice_simulation.build_custom_frames_comparison(examples)
+        self.assertTrue(report["simulation_only"])
+        self.assertFalse(report["live_status_available"])
+        self.assertFalse(report["control_available"])
+        for run, (_, frames) in zip(report["runs"], examples):
+            independent = application_lattice_simulation.build_custom_frames_report(frames)
+            self.assertEqual(run["scenarios"], independent["scenarios"])
+        self.assertEqual(
+            [run["scenarios"][0]["timeline"][-1]["simulation_state"] for run in report["runs"]],
+            ["HOLD", "IDLE"],
+        )
+        report["runs"][0]["source_name"] = "<script>alert(1)</script>"
+        page = application_lattice_simulation.render_comparison(report)
+        self.assertIn("&lt;script&gt;alert(1)&lt;/script&gt;", page)
+        self.assertNotIn("<script>", page)
+        self.assertIn("electric: 2.0", page)
+        self.assertIn("gas: 2.0", page)
+        self.assertIn("Final simulated lattice state: HOLD / Red Team label", page)
+        self.assertIn("Final simulated lattice state: IDLE / Green Team label", page)
+        with patch.object(application_lattice_simulation, "_simulate_custom_frames") as simulate:
+            with self.assertRaisesRegex(ValueError, "input 2"):
+                application_lattice_simulation.build_custom_frames_comparison(
+                    [("good", [{}]), ("bad", [{"gas": True}])]
+                )
+            simulate.assert_not_called()
+        with self.assertRaises(ValueError):
+            application_lattice_simulation.build_custom_frames_comparison([examples[0]])
+
+    def test_custom_frame_comparison_cli_and_failures(self):
+        program = str(ROOT / "application_lattice_simulation.py")
+        with tempfile.TemporaryDirectory() as directory:
+            first = Path(directory) / "held.json"
+            second = Path(directory) / "recovered.json"
+            page_path = Path(directory) / "comparison.html"
+            first.write_text('[{"electric": 2}]', encoding="utf-8")
+            second.write_text('[{"gas": 2}, {}, {}, {}]', encoding="utf-8")
+            command = [sys.executable, program, "--compare-frames", str(first),
+                       str(second), "--html-output", str(page_path)]
+            result = subprocess.run(command, capture_output=True, text=True, timeout=30)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            report = json.loads(result.stdout)
+            self.assertEqual(report["type"], "application_lattice_custom_frames_comparison")
+            self.assertEqual([run["source_name"] for run in report["runs"]],
+                             ["held.json", "recovered.json"])
+            page = page_path.read_text(encoding="utf-8")
+            self.assertIn("Input 1: held.json (1 tick)", page)
+            self.assertIn("Input 2: recovered.json (4 ticks)", page)
+            self.assertIn("Each column is an independent simulation.", page)
+            self.assertIn("No extra recovery ticks are added", page)
+            self.assertIn("default-src 'none'", page)
+            self.assertNotIn("<script", page)
+            original = page_path.read_bytes()
+            repeated = subprocess.run(command, capture_output=True, text=True, timeout=30)
+            self.assertNotEqual(repeated.returncode, 0)
+            self.assertEqual(repeated.stdout, "")
+            self.assertEqual(page_path.read_bytes(), original)
+            json_path = Path(directory) / "comparison.json"
+            json_result = subprocess.run(
+                [sys.executable, program, "--compare-frames", str(first), str(second),
+                 "--output", str(json_path)], capture_output=True, text=True, timeout=30,
+            )
+            self.assertEqual(json_result.returncode, 0, json_result.stderr)
+            self.assertEqual(json.loads(json_result.stdout),
+                             json.loads(json_path.read_text(encoding="utf-8")))
+            invalid_path = Path(directory) / "invalid.html"
+            for content in ('[{"gas": true}]', '[{"gas": NaN}]', '[{"gas": 1, "gas": 2}]'):
+                with self.subTest(content=content):
+                    second.write_text(content, encoding="utf-8")
+                    invalid = subprocess.run(
+                        [sys.executable, program, "--compare-frames", str(first), str(second),
+                         "--html-output", str(invalid_path)], capture_output=True, text=True, timeout=30,
+                    )
+                    self.assertNotEqual(invalid.returncode, 0)
+                    self.assertIn("input 2", invalid.stderr)
+                    self.assertEqual(invalid.stdout, "")
+                    self.assertFalse(invalid_path.exists())
+            for options in (["--compare-frames", str(first)],
+                            ["--compare-frames", str(first), str(second),
+                             "--scenario", "energy-water"],
+                            ["--compare-frames", str(first), str(second), "--team-timeline"]):
+                with self.subTest(options=options):
+                    invalid = subprocess.run([sys.executable, program] + options,
+                                             capture_output=True, text=True, timeout=30)
+                    self.assertNotEqual(invalid.returncode, 0)
+                    self.assertEqual(invalid.stdout, "")
+
     def test_application_comparison_matches_independent_simulations(self):
         names = ("energy-water", "it-networks")
         report = application_lattice_simulation.build_comparison(names, [0.0, 1.0, 2.0])

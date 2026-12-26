@@ -113,7 +113,21 @@ keys, unknown sectors, non-finite numbers, booleans, and values outside 0 to
 `transport_comms`, `housing`, `plants`, `organics`, `rocks`, and `atmosphere`.
 This input is hypothetical, not telemetry; do not use it to assess or control
 real systems. `--frames-json` cannot be combined with a selected scenario,
-`--value`, `--sequence`, `--compare`, or `--team-timeline`.
+`--value`, `--sequence`, `--compare`, `--compare-frames`, or `--team-timeline`.
+
+To compare two or more local frame files side by side, use:
+
+```powershell
+python .\sol-lattice\sol_ai_lattice-2026-12-20\application_lattice_simulation.py --compare-frames .\first.json .\second.json --html-output .\frames-comparison.html
+```
+
+Create these files using the format above. Each file is validated before any
+simulation and runs independently for exactly its supplied ticks; sequences may
+have different lengths or finish in HOLD. The report identifies inputs by
+file name and order, not full paths. `--output` saves JSON instead of HTML;
+both options require a new output file. This is hypothetical, offline, and
+not a team-monitor reading. `--compare-frames` cannot be combined with a
+selected scenario, other input modes, or `--team-timeline`.
 
 For each application lattice HOLD, the comparison shows the last simulated
 HOLD triggers, current release blockers, and calm ticks remaining. The trigger
