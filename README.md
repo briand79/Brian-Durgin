@@ -1,6 +1,8 @@
 # Brian-Durgin
 
 [Start here](docs/start-here.md) for subsystem setup, shortcuts, and tests.
+Open the [Sol AI Lattice simulator in your browser](https://briand79.github.io/Brian-Durgin/)
+to use it without downloading a simulator file to your phone.
 On Windows, the launchers are under `tools/launchers/`: `RUN_SOL_LATTICE.cmd`
 runs the default simulation, `TRY_SOL_LATTICE.cmd` chooses simulated inputs,
 and `VISUAL_SOL_LATTICE.cmd` opens the visual demo. Use
