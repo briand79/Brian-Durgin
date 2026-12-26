@@ -1,8 +1,10 @@
 """Explore hypothetical application scenarios using the Sol Lattice model."""
 
 import argparse
+import html
 import json
 import sys
+from string import Template
 
 from sol_ai_lattice import SECTORS, SolAILattice, validate_ratio
 
@@ -92,24 +94,106 @@ def build_report(names, value=2.0):
     }
 
 
+def build_comparison(names, values):
+    """Run each value independently against each selected scenario."""
+    names = tuple(names)
+    if not values:
+        raise ValueError("at least one comparison value is required")
+    return {
+        "type": "application_lattice_comparison",
+        "simulation_only": True,
+        "live_status_available": False,
+        "control_available": False,
+        "notice": NOTICE,
+        "runs": [
+            {"simulated_value": value, "scenarios": build_report(names, value)["scenarios"]}
+            for value in values
+        ],
+    }
+
+
+def render_comparison(report):
+    """Render a static, offline table from a generated comparison."""
+    runs = report["runs"]
+    headers = "".join("<th scope=\"col\">Input {}</th>".format(
+        html.escape(str(run["simulated_value"]))) for run in runs)
+    rows = []
+    for index, scenario in enumerate(runs[0]["scenarios"]):
+        cells = []
+        for run in runs:
+            timeline = run["scenarios"][index]["timeline"]
+            steps = "".join("<li>Tick {}: {}</li>".format(
+                item["tick"], html.escape(item["simulation_state"])) for item in timeline)
+            cells.append("<td><ol>{}</ol></td>".format(steps))
+        rows.append("<tr><th scope=\"row\">{}</th>{}</tr>".format(
+            html.escape(scenario["label"]), "".join(cells)))
+    template = """<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Application lattice simulation comparison</title>
+<style>
+body { margin: 0; background: #edf2f7; color: #172334; font: 16px/1.5 system-ui, sans-serif; }
+main { max-width: 90rem; margin: auto; padding: 1.25rem; }
+.notice { background: white; border-left: .35rem solid #a25409; padding: 1rem; }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; background: white; }
+th, td { padding: .8rem; border: 1px solid #b9c9d8; text-align: left; vertical-align: top; min-width: 9rem; }
+ol { list-style: none; margin: 0; padding: 0; }
+</style>
+</head>
+<body>
+<main>
+<h1>Application lattice simulation comparison</h1>
+<div class="notice"><strong>Offline, hypothetical simulation only</strong>
+<p>$notice</p></div>
+<p>Each column is an independent simulation. After the first input tick,
+neutral ticks continue until IDLE or the recovery limit. Scroll horizontally
+to see more values.</p>
+<div class="table-wrap">
+<table><thead><tr><th scope="col">Scenario</th>$headers</tr></thead>
+<tbody>$rows</tbody></table>
+</div>
+</main>
+</body>
+</html>
+"""
+    return Template(template).substitute(
+        notice=html.escape(report["notice"]), headers=headers, rows="".join(rows)
+    )
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--scenario", choices=tuple(SCENARIOS) + ("all",), default="all",
                         help="application scenario to simulate (default: all)")
-    parser.add_argument("--value", type=float, default=2.0,
-                        help="invented first-tick sector value from 0 to 100000 (default: 2)")
-    parser.add_argument("--output", metavar="FILE", help="save JSON to a new file")
+    values = parser.add_mutually_exclusive_group()
+    values.add_argument("--value", type=float, help="first-tick value (default: 2)")
+    values.add_argument("--compare", type=float, nargs="+", metavar="VALUE",
+                        help="compare invented first-tick values side by side")
+    outputs = parser.add_mutually_exclusive_group()
+    outputs.add_argument("--output", metavar="FILE", help="save JSON to a new file")
+    outputs.add_argument("--html-output", metavar="FILE", help="save an offline comparison page")
     args = parser.parse_args(argv)
+    if args.html_output is not None and args.compare is None:
+        parser.error("--html-output requires --compare")
     names = tuple(SCENARIOS) if args.scenario == "all" else (args.scenario,)
     try:
-        report = build_report(names, args.value)
+        if args.compare is not None:
+            report = build_comparison(names, args.compare)
+        else:
+            report = build_report(names, args.value if args.value is not None else 2.0)
     except ValueError as error:
         parser.error(str(error))
     content = json.dumps(report, indent=2, allow_nan=False) + "\n"
-    if args.output is not None:
+    destination = args.output if args.output is not None else args.html_output
+    if destination is not None:
+        file_content = render_comparison(report) if args.html_output is not None else content
         try:
-            with open(args.output, "x", encoding="utf-8", newline="\n") as output:
-                output.write(content)
+            with open(destination, "x", encoding="utf-8", newline="\n") as output:
+                output.write(file_content)
         except (OSError, UnicodeError) as error:
             print("Could not save simulation report: " + str(error), file=sys.stderr)
             return 2

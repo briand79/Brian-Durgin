@@ -65,6 +65,18 @@ scenario uses the existing transport/comms sector as a proxy, not a network
 integration. They do not monitor or control real systems, verify safety, or
 replace human judgment. IDLE is not operator approval.
 
+To compare independent simulations side by side in an offline browser page:
+
+```powershell
+python .\sol-lattice\sol_ai_lattice-2026-12-20\application_lattice_simulation.py --scenario energy-water --compare 0 1 2 --html-output .\comparison.html
+```
+
+Open the new HTML file in a browser; on a phone, transfer it using your own
+preferred method. The page has no scripts, external resources, or controls.
+Omit `--scenario` to compare all five scenarios. Comparison JSON is also printed
+to standard output; use `--output` instead of `--html-output` to save JSON.
+Both output options refuse to overwrite existing files.
+
 ### Green-team simulation
 
 Run `python .\sol-lattice\sol_ai_lattice-2026-12-20\green_team_simulation.py`
