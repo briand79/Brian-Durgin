@@ -42,6 +42,25 @@ gate. It does not control utilities or SCADA and never requests all-stop.
 
 ## Simulation status
 
+### Application lattice scenarios
+
+Explore five independent, hypothetical scenarios built on the existing lattice:
+energy and water, emergency planning, IT networks, research and training, and
+agriculture and environment. From the repository root, run:
+
+```powershell
+python .\sol-lattice\sol_ai_lattice-2026-12-20\application_lattice_simulation.py
+```
+
+The JSON output shows a simulated stress tick and three recovery ticks for each
+scenario. Use `--scenario it-networks` (or `energy-water`, `emergency-planning`,
+`research-training`, `agriculture-environment`) to select one. Add
+`--output .\application-report.json` to save a new file without overwriting an
+existing one. These examples use invented, uncalibrated model inputs: the IT
+scenario uses the existing transport/comms sector as a proxy, not a network
+integration. They do not monitor or control real systems, verify safety, or
+replace human judgment. IDLE is not operator approval.
+
 ### Green-team simulation
 
 Run `python .\sol-lattice\sol_ai_lattice-2026-12-20\green_team_simulation.py`
@@ -166,7 +185,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 14 tracked files and 7 tracked subfolders.
+This folder contains 15 tracked files and 7 tracked subfolders.
 
 ## Index
 
@@ -182,6 +201,7 @@ This folder contains 14 tracked files and 7 tracked subfolders.
 ## Manifest
 
 - [.gitignore](.gitignore)
+- [application_lattice_simulation.py](application_lattice_simulation.py)
 - [green_team_simulation.py](green_team_simulation.py)
 - [MUSE_VIDEO_SCRIPTS_BY_FOLDER.md](MUSE_VIDEO_SCRIPTS_BY_FOLDER.md)
 - [phone_read_only_status.py](phone_read_only_status.py)
