@@ -13,6 +13,11 @@ newer must already be installed. The window stays open so you can read the
 result or any error. It runs the default simulation only and does not save a
 report or control hardware.
 
+For an offline, phone-readable application simulation, see the
+[multi-sector example](run-examples.md#offline-multi-sector-simulation).
+It creates a static HTML file that can be transferred to a phone; it is not
+a live phone connection.
+
 To choose a different simulated input, double-click
 `tools/launchers/TRY_SOL_LATTICE.cmd`. Type a sector from the displayed list
 and press Enter, then type a value and press Enter. Pressing Enter without

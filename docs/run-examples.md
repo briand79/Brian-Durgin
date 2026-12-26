@@ -19,6 +19,22 @@ Choose a listed sector and a finite value between 0 and 100000; `1` is
 neutral. Both output paths must be new. The input and outputs are simulated,
 IDLE is not operator approval, and no hardware is controlled.
 
+## Offline multi-sector simulation
+
+From the repository root, generate a static HTML preview from the included
+hypothetical electric and gas inputs:
+
+```powershell
+python .\sol-lattice\sol_ai_lattice-2026-12-20\application_lattice_simulation.py --frames-json .\sol-lattice\sol_ai_lattice-2026-12-20\reports\example-multi-sector-frames.json --html-output .\frames-preview.html
+```
+
+The output path must be new. Open the file locally or transfer it to a phone
+using your own preferred method. It contains no live telemetry, network
+connection, or controls. HOLD and IDLE are labeled Red Team and Green Team
+only as simulated lattice states; they do not report the separate team
+monitors. See the [application simulation guide](../sol-lattice/sol_ai_lattice-2026-12-20/README.md#application-lattice-scenarios)
+for input format, validation, and other examples.
+
 ## Quantum Nine and Plane Omega Prime
 
 ```powershell
