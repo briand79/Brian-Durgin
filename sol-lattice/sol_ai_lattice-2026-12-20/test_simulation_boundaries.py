@@ -479,6 +479,24 @@ class SimulationBoundaryTests(unittest.TestCase):
         self.assertIn("&lt;script&gt;", page)
         self.assertNotIn("<script>", page)
 
+    def test_application_comparison_has_labeled_stacked_phone_layout(self):
+        report = application_lattice_simulation.build_custom_frames_comparison([
+            ('first "test".json', [{"electric": 2}]),
+            ("second.json", [{}]),
+        ])
+        page = application_lattice_simulation.render_comparison(report)
+        self.assertIn("@media (max-width: 40rem)", page)
+        self.assertIn("On narrow screens, results are stacked", page)
+        for label in ('Input 1: first &quot;test&quot;.json (1 tick)',
+                      "Input 2: second.json (1 tick)"):
+            self.assertEqual(page.count(
+                '<span class="mobile-label" aria-hidden="true">{}</span>'.format(label)), 2)
+        self.assertEqual(page.count('<table class="comparison" role="table">'), 2)
+        self.assertIn('scope="col" role="columnheader"', page)
+        self.assertIn('scope="row" role="rowheader"', page)
+        self.assertIn('<td role="cell">', page)
+        self.assertNotIn("<script", page)
+
     def test_application_comparison_displays_model_cascades_per_tick(self):
         report = application_lattice_simulation.build_comparison(
             ("energy-water", "research-training"), [1.0, 2.0]
