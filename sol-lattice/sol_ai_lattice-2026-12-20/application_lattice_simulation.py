@@ -122,9 +122,19 @@ def render_comparison(report):
         cells = []
         for run in runs:
             timeline = run["scenarios"][index]["timeline"]
-            steps = "".join("<li>Tick {}: {}</li>".format(
-                item["tick"], html.escape(item["simulation_state"])) for item in timeline)
-            cells.append("<td><ol>{}</ol></td>".format(steps))
+            steps = []
+            for item in timeline:
+                cascades = [
+                    "{}: +{}".format(
+                        html.escape(name.replace("_to_", " to ").replace("_", " ")),
+                        html.escape(format(delta, ".8g")),
+                    )
+                    for name, delta in item["modeled_cascades"].items() if delta > 0
+                ]
+                detail = "; ".join(cascades) if cascades else "No nonzero modeled cascades."
+                steps.append("<li><strong>Tick {}: {}</strong><br>{}</li>".format(
+                    item["tick"], html.escape(item["simulation_state"]), detail))
+            cells.append("<td><ol>{}</ol></td>".format("".join(steps)))
         rows.append("<tr><th scope=\"row\">{}</th>{}</tr>".format(
             html.escape(scenario["label"]), "".join(cells)))
     template = """<!doctype html>
@@ -142,6 +152,7 @@ main { max-width: 90rem; margin: auto; padding: 1.25rem; }
 table { border-collapse: collapse; background: white; }
 th, td { padding: .8rem; border: 1px solid #b9c9d8; text-align: left; vertical-align: top; min-width: 9rem; }
 ol { list-style: none; margin: 0; padding: 0; }
+li + li { margin-top: .65rem; }
 </style>
 </head>
 <body>
@@ -152,6 +163,9 @@ ol { list-style: none; margin: 0; padding: 0; }
 <p>Each column is an independent simulation. After the first input tick,
 neutral ticks continue until IDLE or the recovery limit. Scroll horizontally
 to see more values.</p>
+<p>Tick details show nonzero, unitless cascade deltas from the model, rounded
+to eight significant digits, not observations or predictions. No nonzero
+cascade does not mean a real system is healthy or unaffected.</p>
 <div class="table-wrap">
 <table><thead><tr><th scope="col">Scenario</th>$headers</tr></thead>
 <tbody>$rows</tbody></table>

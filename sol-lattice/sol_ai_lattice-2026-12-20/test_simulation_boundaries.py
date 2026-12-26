@@ -221,9 +221,26 @@ class SimulationBoundaryTests(unittest.TestCase):
     def test_application_comparison_escapes_dynamic_text(self):
         report = application_lattice_simulation.build_comparison(("energy-water",), [1.0])
         report["runs"][0]["scenarios"][0]["label"] = '<script>alert("x")</script>'
+        report["runs"][0]["scenarios"][0]["timeline"][0]["modeled_cascades"][
+            "<script>_to_water"
+        ] = 0.5
         page = application_lattice_simulation.render_comparison(report)
         self.assertIn("&lt;script&gt;", page)
         self.assertNotIn("<script>", page)
+
+    def test_application_comparison_displays_model_cascades_per_tick(self):
+        report = application_lattice_simulation.build_comparison(
+            ("energy-water", "research-training"), [1.0, 2.0]
+        )
+        page = application_lattice_simulation.render_comparison(report)
+        self.assertIn("Tick details show nonzero, unitless cascade deltas", page)
+        self.assertIn("No nonzero modeled cascades.", page)
+        self.assertIn("electric to water: +0.04", page)
+        self.assertIn("electric to hospitals: +0.04", page)
+        self.assertIn("rocks to organics: +0.05", page)
+        self.assertIn("organics to plants: +0.0025", page)
+        self.assertNotIn("electric to water: +0.0;", page)
+        self.assertIn("not observations or predictions", page)
 
     def test_green_team_simulation_does_not_claim_live_operation(self):
         result = green_team_simulation.run_simulation()

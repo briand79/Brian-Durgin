@@ -73,6 +73,10 @@ python .\sol-lattice\sol_ai_lattice-2026-12-20\application_lattice_simulation.py
 
 Open the new HTML file in a browser; on a phone, transfer it using your own
 preferred method. The page has no scripts, external resources, or controls.
+Each tick lists nonzero, unitless cascade deltas calculated by the model,
+rounded to eight significant digits. A
+tick with no nonzero cascades does not imply a real system is healthy or
+unaffected; these are neither observations nor predictions.
 Omit `--scenario` to compare all five scenarios. Comparison JSON is also printed
 to standard output; use `--output` instead of `--html-output` to save JSON.
 Both output options refuse to overwrite existing files.
