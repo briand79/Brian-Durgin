@@ -409,6 +409,7 @@ const assert = require("node:assert/strict");
 const vm = require("node:vm");
 const script = require("node:fs").readFileSync(0, "utf8");
 let captured, downloaded;
+const storedScenarios = new Map();
 class Element {
   constructor(tag) {
     this.tag = tag; this.children = []; this.listeners = {}; this._text = "";
@@ -445,9 +446,11 @@ for (const name of ["fields", "error", "results", "stages", "votes", "recover",
                     "save", "share", "save-status", "report-preview", "report-text",
                     "run", "neutral", "save-scenario", "load-scenario", "example", "load-example",
                     "compare-examples", "save-example-comparison", "comparison-status",
-                    "example-comparison", "scenario-status"]) ids[name] = new Element("div");
+                    "example-comparison", "scenario-status", "remember-scenario",
+                    "forget-scenario"]) ids[name] = new Element("div");
 ids.votes.value = "0";
 ids.recover.checked = true;
+ids["remember-scenario"].checked = true;
 ids.save.disabled = true;
 ids.share.disabled = true;
 ids["save-example-comparison"].disabled = true;
@@ -462,6 +465,11 @@ globalThis.URL = {
   createObjectURL(blob) { captured = blob; return "blob:test"; },
   revokeObjectURL() {}
 };
+globalThis.localStorage = {
+  getItem(key) { return storedScenarios.get(key) || null; },
+  setItem(key, value) { storedScenarios.set(key, value); },
+  removeItem(key) { storedScenarios.delete(key); }
+};
 globalThis.setTimeout = () => 1;
 vm.runInThisContext(script);
 (async () => {
@@ -475,6 +483,10 @@ vm.runInThisContext(script);
   electric.dispatch("input");
   ids.votes.value = "7";
   ids.votes.dispatch("input");
+  let remembered = JSON.parse(localStorage.getItem("sol-lattice-offline-scenario-v1"));
+  assert.equal(remembered.sectors.electric, 0);
+  assert.equal(remembered.votes, 7);
+  assert.equal(remembered.recover, true);
   ids.run.click();
   assert.equal(ids.save.disabled, false);
   ids.save.click();
@@ -676,6 +688,9 @@ vm.runInThisContext(script);
   assert.equal(exampleFile.sectors.military, 2);
   assert.equal(exampleFile.votes, 5);
   assert.equal(exampleFile.recover, true);
+  remembered = JSON.parse(localStorage.getItem("sol-lattice-offline-scenario-v1"));
+  assert.equal(remembered.sectors.military, 2);
+  assert.equal(remembered.votes, 5);
   let finishExampleLoad;
   ids["load-scenario"].files = [{size: 100, text: () => new Promise(resolve => { finishExampleLoad = resolve; })}];
   const loadingBeforeExample = ids["load-scenario"].dispatch("change");
@@ -686,6 +701,29 @@ vm.runInThisContext(script);
   assert.equal(military.value, "1");
   assert.equal(ids.votes.value, "7");
   assert.match(ids["scenario-status"].textContent, /not applied/);
+  const savedBeforeDisable = localStorage.getItem("sol-lattice-offline-scenario-v1");
+  ids["remember-scenario"].checked = false;
+  ids["remember-scenario"].dispatch("change");
+  electric.value = "3";
+  electric.dispatch("input");
+  assert.equal(localStorage.getItem("sol-lattice-offline-scenario-v1"), savedBeforeDisable);
+  ids["remember-scenario"].checked = true;
+  ids["remember-scenario"].dispatch("change");
+  remembered = JSON.parse(localStorage.getItem("sol-lattice-offline-scenario-v1"));
+  assert.equal(remembered.sectors.electric, 3);
+  const savedBeforeFailure = localStorage.getItem("sol-lattice-offline-scenario-v1");
+  localStorage.setItem = () => { throw new Error("storage blocked"); };
+  electric.value = "4";
+  electric.dispatch("input");
+  assert.equal(localStorage.getItem("sol-lattice-offline-scenario-v1"), savedBeforeFailure);
+  assert.match(ids["scenario-status"].textContent, /Could not remember.*storage blocked/);
+  localStorage.setItem = (key, value) => { storedScenarios.set(key, value); };
+  ids["forget-scenario"].click();
+  assert.equal(localStorage.getItem("sol-lattice-offline-scenario-v1"), null);
+  assert.equal(ids["remember-scenario"].checked, false);
+  assert.equal(electric.value, "4");
+  ids["forget-scenario"].click();
+  assert.match(ids["scenario-status"].textContent, /forgotten/);
   process.stdout.write(report);
 })().catch(error => { console.error(error); process.exitCode = 1; });
 """
