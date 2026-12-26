@@ -380,7 +380,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 17 tracked files and 7 tracked subfolders.
+This folder contains 19 tracked files and 7 tracked subfolders.
 
 ## Index
 
@@ -398,12 +398,14 @@ This folder contains 17 tracked files and 7 tracked subfolders.
 - [.gitignore](.gitignore)
 - [application_lattice_simulation.py](application_lattice_simulation.py)
 - [green_team_simulation.py](green_team_simulation.py)
+- [laptop_scenario.html](laptop_scenario.html)
 - [MUSE_VIDEO_SCRIPTS_BY_FOLDER.md](MUSE_VIDEO_SCRIPTS_BY_FOLDER.md)
 - [phone_read_only_status.py](phone_read_only_status.py)
 - [phone_simulator.html](phone_simulator.html)
 - [README.md](README.md)
 - [red_team_monitor_tb.v](red_team_monitor_tb.v)
 - [REPOSITORY_OVERVIEW.md](REPOSITORY_OVERVIEW.md)
+- [scenario_sharing.py](scenario_sharing.py)
 - [simulation_workbench.py](simulation_workbench.py)
 - [sol_ai_lattice.py](sol_ai_lattice.py)
 - [sol_lattice_demo.py](sol_lattice_demo.py)

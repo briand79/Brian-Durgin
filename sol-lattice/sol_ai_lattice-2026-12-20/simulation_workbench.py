@@ -12,6 +12,7 @@ from tkinter import filedialog, simpledialog, ttk
 
 import application_lattice_simulation as application
 import green_team_simulation as green_team
+import scenario_sharing
 
 
 ROOT = Path(__file__).resolve().parent
@@ -98,6 +99,7 @@ def run_model(profile, inputs):
 
 
 def parse_scenario(text):
+    text = scenario_sharing.scenario_text(text)
     if len(text) > 8192:
         raise ValueError("Scenario is too long.")
     data = json.loads(text)
@@ -137,8 +139,12 @@ class Workbench:
         self.copy_button.pack(side="left")
         self.save_button = ttk.Button(actions, text="Save results (.txt)", command=self.save_results, state="disabled")
         self.save_button.pack(side="left", padx=4)
-        ttk.Button(actions, text="Copy scenario", command=self.copy_scenario).pack(side="left", padx=4)
-        ttk.Button(actions, text="Paste scenario", command=self.paste_scenario).pack(side="left")
+        scenario_actions = ttk.Frame(frame)
+        scenario_actions.pack(fill="x", pady=4)
+        ttk.Button(scenario_actions, text="Copy scenario", command=self.copy_scenario).pack(side="left")
+        ttk.Button(scenario_actions, text="Copy scenario link",
+                   command=lambda: self.copy_scenario(as_link=True)).pack(side="left", padx=4)
+        ttk.Button(scenario_actions, text="Paste scenario or link", command=self.paste_scenario).pack(side="left")
         self.status = ttk.Label(frame, text="")
         self.status.pack(anchor="w")
         ttk.Label(frame, text="Last run (changes apply on the next run)").pack(anchor="w")
@@ -285,19 +291,22 @@ class Workbench:
             except OSError as error:
                 self.status.configure(text=f"Could not save results: {error}")
 
-    def copy_scenario(self):
+    def copy_scenario(self, as_link=False):
         try:
             profile, inputs = self.profile.get(), self.current_inputs()
             validate_inputs(profile, inputs)
             text = json.dumps({"type": "sol-lattice-workbench-scenario", "version": 1,
                                "simulator": profile, "inputs": inputs})
+            if as_link:
+                text = scenario_sharing.create_link(text)
             self.copy_text(text)
-            self.status.configure(text="Scenario copied as text; no file saved.")
+            self.status.configure(text="Scenario link copied; share it only with people you trust." if as_link
+                                  else "Scenario copied as text; no file saved.")
         except (ValueError, tk.TclError) as error:
             self.status.configure(text=f"Could not copy scenario: {error}")
 
     def paste_scenario(self):
-        text = simpledialog.askstring("Paste scenario", "Paste a workbench scenario:", parent=self.root)
+        text = simpledialog.askstring("Paste scenario", "Paste a workbench scenario or link:", parent=self.root)
         if text is None:
             return
         try:

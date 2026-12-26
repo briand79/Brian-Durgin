@@ -48,8 +48,8 @@ another app; **Save results (.txt)** is optional. These controls do not
 automatically send or synchronize anything.
 
 Use **Copy scenario** and **Paste scenario** to share the desktop sector and
-value as text without a file. This is a desktop-only format, not a phone
-simulator link. Pasting resets the simulated key and approval, leaves the
+value as text without a file. **Copy scenario link** creates a browser link
+to the same inputs; it is not a phone simulator scenario. Pasting resets the simulated key and approval, leaves the
 simulated emergency stop unchanged, and does not run the simulation.
 
 The visual simulation starts with the simulated key and approval absent. The
@@ -74,8 +74,11 @@ provides **Copy results**, optional **Save results**, **Copy scenario**, and
 **Paste scenario**. It remembers valid inputs per model on the laptop;
 **Forget saved inputs** removes them and turns remembering off. Sharing is
 manual by pasting text; nothing is automatically sent or synchronized.
-Workbench scenarios are not interchangeable with phone links or the separate
-desktop visual simulator. Plane Omega uses its fixed built-in scenarios;
+**Copy scenario link** provides a browser link that can be shared using the
+device's share sheet when available. Anyone with the link can read its inputs.
+Opening the link shows scenario text; it does not run the laptop simulation.
+Workbench scenarios are not interchangeable with phone scenarios or the
+separate desktop visual simulator. Plane Omega uses its fixed built-in scenarios;
 the Green team choices are offline scenarios, not a live monitor. The
 workbench does not cover every archived simulation or add phone browser access.
 
