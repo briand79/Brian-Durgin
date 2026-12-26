@@ -123,10 +123,21 @@ def render_comparison(report):
     headers = "".join("<th scope=\"col\">Input {}</th>".format(
         html.escape(str(run["simulated_value"]))) for run in runs)
     rows = []
+    summary_rows = []
     for index, scenario in enumerate(runs[0]["scenarios"]):
         cells = []
+        summary_cells = []
         for run in runs:
             timeline = run["scenarios"][index]["timeline"]
+            holds = sum(item["simulation_state"] == "HOLD" for item in timeline)
+            final = timeline[-1]["simulation_state"]
+            summary_cells.append(
+                "<td>Simulated HOLD ticks: {} of {}<br>"
+                "Final simulated lattice state: {} / {} label</td>".format(
+                    holds, len(timeline), html.escape(final),
+                    html.escape(STATE_TEAM_LABELS[final]),
+                )
+            )
             steps = []
             for item in timeline:
                 cascades = [
@@ -156,6 +167,8 @@ def render_comparison(report):
             cells.append("<td><ol>{}</ol></td>".format("".join(steps)))
         rows.append("<tr><th scope=\"row\">{}</th>{}</tr>".format(
             html.escape(scenario["label"]), "".join(cells)))
+        summary_rows.append("<tr><th scope=\"row\">{}</th>{}</tr>".format(
+            html.escape(scenario["label"]), "".join(summary_cells)))
     teams = ""
     if "team_timeline" in report:
         team_rows = []
@@ -220,6 +233,14 @@ to see more values.</p>
 <p>Tick details show nonzero, unitless cascade deltas from the model, rounded
 to eight significant digits, not observations or predictions. No nonzero
 cascade does not mean a real system is healthy or unaffected.</p>
+<h2>Simulation overview</h2>
+<p>HOLD ticks are counted over the entire simulated timeline. A final IDLE
+does not erase earlier HOLD ticks or imply real-world health.</p>
+<div class="table-wrap">
+<table><thead><tr><th scope="col">Scenario</th>$headers</tr></thead>
+<tbody>$summary_rows</tbody></table>
+</div>
+<h2>Tick details</h2>
 <div class="table-wrap">
 <table><thead><tr><th scope="col">Scenario</th>$headers</tr></thead>
 <tbody>$rows</tbody></table>
@@ -230,7 +251,8 @@ $teams
 </html>
 """
     return Template(template).substitute(
-        notice=html.escape(report["notice"]), headers=headers, rows="".join(rows), teams=teams
+        notice=html.escape(report["notice"]), headers=headers, rows="".join(rows),
+        summary_rows="".join(summary_rows), teams=teams,
     )
 
 
