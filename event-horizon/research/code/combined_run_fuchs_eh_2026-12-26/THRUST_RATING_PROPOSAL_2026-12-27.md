@@ -1,10 +1,9 @@
 # Thrust Rating Proposal — 2026-12-27
 
-**PROPOSAL — NOT OF RECORD.** This document proposes a thrust rating for the
-stern plasma drive, worked out on paper from Brian's record figures at his
-order (voice call, 2026-12-27). Nothing here is adopted into the record. The
-master file is not edited by this proposal. The rating takes effect only if
-Brian rules it in.
+**ADOPTED — OF RECORD 2026-12-27 (Brian Durgin).** This document sets out the
+thrust rating for the stern plasma drive, worked out on paper from Brian's
+record figures at his order (voice call, 2026-12-27) and adopted into the
+record by his ruling the same day.
 
 ---
 
@@ -66,4 +65,4 @@ Total Δv (rocket equation, either η — η sets the burn time, not the total):
   labelled NOT of record in the master file; if Brian rules this rating in,
   that estimate is what he is ruling in with it.
 
-**PROPOSAL — NOT OF RECORD until Brian rules.**
+**ADOPTED — OF RECORD 2026-12-27 (Brian Durgin).**
