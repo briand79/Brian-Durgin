@@ -5,3 +5,5 @@
 - `COMBINED_RUN_FUCHS_PLUS_EH_2026-12-26.md` — The combined run: Brian's Event Horizon numbers placed inside the Fuchs et al. 2024 positive-energy shell framework and checked line by line; the ledger closes.
 
 Paper only. Combined run: Brian Durgin's Event Horizon numbers inside Fuchs et al. 2024 positive-energy shell; ledger closes; Negative Balance unchanged for the superluminal design.
+
+Ruling 2026-12-27 (Brian Durgin): The record does not change for the sublight design. The combined run with Fuchs et al. 2024 is an add-on study only; the Negative Balance stands for the superluminal design. Source: OPEN (HOLD_SOURCE_OPEN).
