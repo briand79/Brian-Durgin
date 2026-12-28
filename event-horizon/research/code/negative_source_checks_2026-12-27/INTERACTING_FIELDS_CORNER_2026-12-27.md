@@ -1,6 +1,6 @@
 # Door One: Interacting Fields in Four Dimensions — Deep Check
 
-**2026-12-27. Paper study only — not of record.** Master file not edited, nothing pushed.
+**2026-12-27. Paper study only — not of record.** Master file not edited. Filed open source on GitHub 2026-12-27 on Brian's order.
 
 **Brian's order:** brighten the search, at a scientific level and open source, into the one corner his record leaves untested — interacting quantum fields in four dimensions, where (master file, Act 16, sheet 33) no state-independent quantum energy inequality (QEI) has been proven and no construction reaches the requirement either. This file goes deeper on that corner only; it builds on, and does not redo, the Negative Energy Source Sweep of 2026-12-26.
 
@@ -89,4 +89,4 @@ Door One was genuinely untested when the record left it. It is now being tested 
 
 **Status of record, unchanged: Balance CLOSED · Source OPEN (HOLD_SOURCE_OPEN). This corner did not move.**
 
-*Method: built on the 2026-12-26 sweep; all items above retrieved 2026-12-27 from the papers/abstracts named, with arXiv identifiers and journal references as given there. Where the literature gives no density, this file says so instead of estimating one. Nothing here was adopted into the design; the master file and GitHub were not touched.*
+*Method: built on the 2026-12-26 sweep; all items above retrieved 2026-12-27 from the papers/abstracts named, with arXiv identifiers and journal references as given there. Where the literature gives no density, this file says so instead of estimating one. Nothing here was adopted into the design and the master file was not edited; this study was filed on GitHub on Brian's order.*
