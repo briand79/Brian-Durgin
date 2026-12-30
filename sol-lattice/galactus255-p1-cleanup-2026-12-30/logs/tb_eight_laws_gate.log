@@ -1,0 +1,30 @@
+PASS good non-critical task: PASS + grant (pc, mask)
+PASS no operator-chip approval: refused (0x09), no grant
+PASS critical, quorum 4/11: refused (0x0A)
+PASS critical, quorum 7/11 across 3 blocs: PASS
+PASS critical, quorum 6/11: refused (below 7)
+PASS critical, quorum 11/11: PASS
+PASS critical with full quorum but no operator approval: refused
+PASS actuating effect (AI may not actuate) needs quorum: 6/11 refused
+PASS actuating effect with 7/11 quorum + operator: PASS
+PASS Law 0 (Earth life) DENY final, even with 11/11 + operator
+PASS Law 0 denied task id 7 resubmitted clean: still DENIED (latched)
+PASS Law 1 (human harm) DENY final
+PASS Law 1 denied task id 8 resubmitted with quorum: still DENIED (latched)
+PASS Law 0 has precedence over Law 1
+PASS other task ids unaffected by latched denials
+PASS missing effects declaration: refused (0x07)
+FAIL reserved/undeclared effect bit: refused (0x08)
+FAIL unauthorised act: refused (0x04)
+FAIL self-preservation over duty: refused (0x05)
+FAIL disobeys operator: refused (0x06)
+PASS proposals frozen by red-team: refused (0x0B)
+PASS all-stop active: refused (0x0D)
+PASS ledger cannot record verdict: fail-closed refusal (0x0C)
+PASS sequencer busy: refused (0x0E)
+PASS Law 0 attempt while frozen is still latched final
+PASS no grant ever issued without a PASS verdict
+PASS grant count == pass count (5 PASS verdicts)
+PASS latched denial cleared only by power-on reset
+RESULT tb_eight_laws_gate pass=24 fail=4
+tb/tb_eight_laws_gate.v:87: $finish called at 590000 (1ps)

@@ -1,0 +1,4 @@
+sw/sol_lattice_card_spi_bridge.py hash_chars=0 comment_tokens=0 docstrings=0 dollar_chars=0
+sw/test_p1_cleanup.py hash_chars=0 comment_tokens=0 docstrings=0 dollar_chars=0
+cosim/galactus255_cosim_soak_v2_p1.py hash_chars=0 comment_tokens=0 docstrings=0 dollar_chars=0
+sw/SOL_LATTICE_MASTER.py hash_chars=1 comment_tokens=0 docstrings=0 dollar_chars=0

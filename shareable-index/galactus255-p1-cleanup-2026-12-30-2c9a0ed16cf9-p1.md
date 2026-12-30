@@ -1,0 +1,41 @@
+<!-- generated-shareable-index -->
+# galactus255-p1-cleanup-2026-12-30/
+
+[All areas](../SHAREABLE_FILES.md) | [sol-lattice/](sol-lattice-6c52cc79cca0-areas.md)
+
+Names are relative to `sol-lattice/galactus255-p1-cleanup-2026-12-30`.
+Links open files in the branch you are viewing.
+
+- [board_sim_trace_v2_p1_2026-12-30.json](../sol-lattice/galactus255-p1-cleanup-2026-12-30/board_sim_trace_v2_p1_2026-12-30.json)
+- [eight_laws_gate.v](../sol-lattice/galactus255-p1-cleanup-2026-12-30/eight_laws_gate.v)
+- [eight_laws_p1.diff](../sol-lattice/galactus255-p1-cleanup-2026-12-30/eight_laws_p1.diff)
+- [galactus255_cosim_soak_v2_p1.py](../sol-lattice/galactus255-p1-cleanup-2026-12-30/galactus255_cosim_soak_v2_p1.py)
+- [galactus255_virtual_board_v2_p1.html](../sol-lattice/galactus255-p1-cleanup-2026-12-30/galactus255_virtual_board_v2_p1.html)
+- [logs/cosim_soak_v2_p1_log_2026-12-30.txt](../sol-lattice/galactus255-p1-cleanup-2026-12-30/logs/cosim_soak_v2_p1_log_2026-12-30.txt)
+- [logs/cosim_soak_v2_p1_results_2026-12-30.json](../sol-lattice/galactus255-p1-cleanup-2026-12-30/logs/cosim_soak_v2_p1_results_2026-12-30.json)
+- [logs/master_fixed_test.log](../sol-lattice/galactus255-p1-cleanup-2026-12-30/logs/master_fixed_test.log)
+- [logs/master_orig_test.log](../sol-lattice/galactus255-p1-cleanup-2026-12-30/logs/master_orig_test.log)
+- [logs/omega_audit.txt](../sol-lattice/galactus255-p1-cleanup-2026-12-30/logs/omega_audit.txt)
+- [logs/pytest_cosim_soak_v2_p1.log](../sol-lattice/galactus255-p1-cleanup-2026-12-30/logs/pytest_cosim_soak_v2_p1.log)
+- [logs/pytest_p1_cleanup.log](../sol-lattice/galactus255-p1-cleanup-2026-12-30/logs/pytest_p1_cleanup.log)
+- [logs/README.md](../sol-lattice/galactus255-p1-cleanup-2026-12-30/logs/README.md)
+- [logs/tb_eight_laws_gate.log](../sol-lattice/galactus255-p1-cleanup-2026-12-30/logs/tb_eight_laws_gate.log)
+- [logs/tb_eight_laws_p1.log](../sol-lattice/galactus255-p1-cleanup-2026-12-30/logs/tb_eight_laws_p1.log)
+- [logs/tb_hardening_v2.log](../sol-lattice/galactus255-p1-cleanup-2026-12-30/logs/tb_hardening_v2.log)
+- [logs/tb_sol_lattice_envelope.log](../sol-lattice/galactus255-p1-cleanup-2026-12-30/logs/tb_sol_lattice_envelope.log)
+- [logs/tb_virtual_board_trace_p1.log](../sol-lattice/galactus255-p1-cleanup-2026-12-30/logs/tb_virtual_board_trace_p1.log)
+- [p1_cleanup_summary_2026-12-30.json](../sol-lattice/galactus255-p1-cleanup-2026-12-30/p1_cleanup_summary_2026-12-30.json)
+- [README.md](../sol-lattice/galactus255-p1-cleanup-2026-12-30/README.md)
+- [REGISTER_MAP.md](../sol-lattice/galactus255-p1-cleanup-2026-12-30/REGISTER_MAP.md)
+- [register_map_p1.diff](../sol-lattice/galactus255-p1-cleanup-2026-12-30/register_map_p1.diff)
+- [SHA256SUMS.txt](../sol-lattice/galactus255-p1-cleanup-2026-12-30/SHA256SUMS.txt)
+- [sol_lattice_card_spi_bridge.py](../sol-lattice/galactus255-p1-cleanup-2026-12-30/sol_lattice_card_spi_bridge.py)
+- [sol_lattice_envelope.v](../sol-lattice/galactus255-p1-cleanup-2026-12-30/sol_lattice_envelope.v)
+- [SOL_LATTICE_MASTER.py](../sol-lattice/galactus255-p1-cleanup-2026-12-30/SOL_LATTICE_MASTER.py)
+- [sol_lattice_master_ip_fix.diff](../sol-lattice/galactus255-p1-cleanup-2026-12-30/sol_lattice_master_ip_fix.diff)
+- [sol_lattice_udp_gateway.py](../sol-lattice/galactus255-p1-cleanup-2026-12-30/sol_lattice_udp_gateway.py)
+- [tb_eight_laws_p1.v](../sol-lattice/galactus255-p1-cleanup-2026-12-30/tb_eight_laws_p1.v)
+- [tb_galactus255_cosim_bridge.v](../sol-lattice/galactus255-p1-cleanup-2026-12-30/tb_galactus255_cosim_bridge.v)
+- [tb_virtual_board_trace.v](../sol-lattice/galactus255-p1-cleanup-2026-12-30/tb_virtual_board_trace.v)
+- [test_galactus255_cosim_soak_v2_p1.py](../sol-lattice/galactus255-p1-cleanup-2026-12-30/test_galactus255_cosim_soak_v2_p1.py)
+- [test_p1_cleanup.py](../sol-lattice/galactus255-p1-cleanup-2026-12-30/test_p1_cleanup.py)
