@@ -1,0 +1,1923 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Galactus-255 ECP5-5G Virtual Board Simulator</title><style>
+*{box-sizing:border-box}
+html{color-scheme:dark;scroll-behavior:smooth}
+body{margin:0;background:#0d1319;color:#e8eef2;font:15px/1.5 system-ui,-apple-system,sans-serif}
+main{max-width:1280px;margin:auto;padding:32px 24px 48px}
+header{margin-bottom:22px}h1{font-size:34px;line-height:1.18;margin:0 0 12px;letter-spacing:-.6px}
+h2{font-size:22px;margin:0 0 18px}p{margin:12px 0}.summary{color:#adbec9;font-size:17px}
+section{margin-top:36px;scroll-margin-top:16px}
+nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin:20px 0}
+a{color:#73cbed;text-decoration:none}a:hover{text-decoration:underline}
+.callout{padding:14px 18px;border:1px solid #3c6478;background:#142c38;border-radius:10px;font-weight:500}
+.grid{display:grid;gap:16px;margin:16px 0}.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cell{min-width:0;background:#14202a;border:1px solid #304552;border-radius:12px;padding:18px}
+button,input,select{font:inherit;color:inherit;border:1px solid #486170;border-radius:7px;background:#1b2b37;padding:8px 11px}
+button{cursor:pointer;min-height:38px}button:hover:not(:disabled){background:#2b4352}
+button.primary{background:#176b90;border-color:#318eaf;color:white}button.primary:hover:not(:disabled){background:#2183ab}
+button:disabled,input:disabled,select:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:2px solid #73cbed;outline-offset:2px}
+.field{display:flex;flex-direction:column;gap:5px;font-size:13px;color:#c4d1d9;min-width:0}
+.field input,.field select{width:100%;min-width:0;font-size:14px;color:#e8eef2}
+.toggle{display:flex;align-items:center;gap:10px;cursor:pointer}
+.toggle input{appearance:none;flex:0 0 auto;width:36px;height:20px;margin:0;border-radius:20px;background:#3a4d59;position:relative;cursor:pointer}
+.toggle input:after{content:"";position:absolute;width:14px;height:14px;border-radius:50%;background:#e8eef2;top:2px;left:2px;transition:transform .12s}
+.toggle input:checked{background:#218caf;border-color:#43b8ec}.toggle input:checked:after{transform:translateX(16px)}
+.segmented{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}
+.tablewrap{overflow-x:auto;margin:16px 0;border:1px solid #304552;border-radius:10px;max-height:650px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:9px 12px;border-bottom:1px solid #2a3c48;white-space:nowrap}
+th{background:#1b2b37;position:sticky;top:0}td:last-child,td:first-child{font-family:ui-monospace,Consolas,monospace}
+.status{font-weight:600}.success{color:#74d6a0}.warning{color:#f0c66d}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:20px 0}
+.metrics div{border-top:2px solid #3c5362;padding-top:10px}.metrics strong{display:block;font-size:24px}.metrics span{color:#adbec9;font-size:13px}
+@media(max-width:850px){.grid-2,.grid-3{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:500px){main{padding:18px 12px 32px}h1{font-size:27px}.cell{padding:13px}}
+</style></head><body><div id="root"></div><script>(() => {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  function __accessProp(key) {
+    return this[key];
+  }
+  var __toCommonJS = (from) => {
+    var entry = (__moduleCache ??= new WeakMap).get(from), desc;
+    if (entry)
+      return entry;
+    entry = __defProp({}, "__esModule", { value: true });
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (var key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(entry, key))
+          __defProp(entry, key, {
+            get: __accessProp.bind(from, key),
+            enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
+          });
+    }
+    __moduleCache.set(from, entry);
+    return entry;
+  };
+  var __moduleCache;
+  var __returnValue = (v) => v;
+  function __exportSetter(name, newValue) {
+    this[name] = __returnValue.bind(null, newValue);
+  }
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, {
+        get: all[name],
+        enumerable: true,
+        configurable: true,
+        set: __exportSetter.bind(all, name)
+      });
+  };
+
+  // build_sim/entry.tsx
+  var exports_entry = {};
+  __export(exports_entry, {
+    default: () => App
+  });
+
+  // build_sim/runtime.js
+  var hooks = [];
+  var hookIndex = 0;
+  var dirty = false;
+  var pending = [];
+  function useState(initial) {
+    const i = hookIndex++;
+    if (!(i in hooks))
+      hooks[i] = { value: initial };
+    return [hooks[i].value, (next) => {
+      const value = typeof next === "function" ? next(hooks[i].value) : next;
+      if (!Object.is(value, hooks[i].value)) {
+        hooks[i].value = value;
+        schedule();
+      }
+    }];
+  }
+  function useRef(initial) {
+    const i = hookIndex++;
+    if (!(i in hooks))
+      hooks[i] = { current: initial };
+    return hooks[i];
+  }
+  function useEffect(fn, deps) {
+    const i = hookIndex++;
+    const old = hooks[i];
+    if (!old || !deps || deps.some((d, j) => !Object.is(d, old.deps[j]))) {
+      const h = { deps, cleanup: old ? old.cleanup : undefined };
+      hooks[i] = h;
+      pending.push(() => {
+        if (h.cleanup)
+          h.cleanup();
+        h.cleanup = fn();
+      });
+    }
+  }
+  function h(type, props, ...children) {
+    props = props || {};
+    return { type, props: { ...props, children: children.length ? children : props.children === undefined ? [] : [props.children] } };
+  }
+  var theme = {
+    kind: "dark",
+    bg: { base: "#101820", subtle: "#14242e", elevated: "#1b303e" },
+    text: { primary: "#e8eef2", secondary: "#adbec9", tertiary: "#91a4b0", onColor: "#ffffff", onPrimary: "#ffffff", accent: "#64c6e8", success: "#74d6a0", warning: "#f0c66d", danger: "#ff8f8f" },
+    fill: { primary: "#176b90", primaryHover: "#2183ab", secondary: "#223441", secondaryHover: "#2b4352", hover: "#263d4b", pressed: "#304b5b", accent: "#287eaa", controlChecked: "#287eaa", accentSubtle: "#1d4356" },
+    border: { subtle: "#2a3c48", weak: "#304552", default: "#3c5362", strong: "#587282", focus: "#64c6e8" },
+    dataviz: { categorical: ["#43b8ec", "#f2be52", "#5bd4bf"], other: "#8899a5" },
+    font: { family: "system-ui, -apple-system, sans-serif", mono: "ui-monospace, SFMono-Regular, Consolas, monospace", body2: { fontSize: "14px", lineHeight: "1.5" } },
+    weight: { regular: 400, medium: 500, semibold: 600 }
+  };
+  var useGrokTheme = () => theme;
+  var Page = (p) => h("main", {}, h("header", {}, h("h1", {}, p.title), h("p", { className: "summary" }, p.summary)), ...p.children);
+  var Section = (p) => h("section", { id: p.id }, p.heading ? h("h2", {}, p.heading) : null, ...p.children);
+  var Text = (p) => h("p", {}, ...p.children);
+  var Callout = (p) => h("div", { className: "callout", role: "note" }, ...p.children);
+  var Grid = (p) => h("div", { className: "grid grid-" + p.columns }, ...p.children.map((c, i) => h("div", { className: "cell", key: i }, c)));
+  var Button = (p) => h("button", { type: "button", disabled: !!p.disabled, onClick: p.onClick, className: p.variant === "primary" ? "primary" : "" }, p.label);
+  var Toggle = (p) => h("label", { className: "toggle" }, h("input", { type: "checkbox", role: "switch", checked: !!p.value, disabled: !!p.disabled, onChange: (e) => p.onChange(e.target.checked) }), h("span", {}, p.label));
+  var Input = (p) => h("label", { className: "field" }, p.label, h("input", { type: p.type || "text", value: p.value, onInput: (e) => p.onChange(e.target.value) }));
+  var Select = (p) => h("label", { className: "field" }, p.label, h("select", { value: p.value, disabled: !!p.disabled, onChange: (e) => p.onChange(e.target.value) }, ...p.options.map((o) => typeof o === "object" ? h("option", { value: o.value, key: o.value }, o.label) : h("option", { value: o, key: o }, o))));
+  var Segmented = (p) => h("div", { className: "segmented", role: "group" }, ...p.options.map((o) => {
+    const x = typeof o === "object" ? o : { value: o, label: o };
+    return h("button", { key: x.value, type: "button", "aria-pressed": String(x.value === p.value), className: x.value === p.value ? "primary" : "", onClick: () => p.onChange(x.value) }, x.label);
+  }));
+  var Status = (p) => h("span", { className: "status " + (p.tone || "") }, ...p.children);
+  var Metrics = (p) => h("div", { className: "metrics" }, ...p.metrics.map((m) => h("div", { key: m.label }, h("strong", {}, String(m.value)), h("span", {}, m.label))));
+  var Table = (p) => h("div", { className: "tablewrap" }, h("table", {}, h("thead", {}, h("tr", {}, ...p.columns.map((c) => h("th", {}, c)))), h("tbody", {}, ...p.rows.map((r) => h("tr", {}, ...r.map((c) => h("td", {}, c)))))));
+  var TableOfContents = (p) => h("nav", { "aria-label": "Contents" }, ...p.items.map((i) => h("a", { href: "#" + i.id }, i.label)));
+  var SVG = new Set(["svg", "g", "rect", "circle", "line", "text", "path"]);
+  function flat(a, out = []) {
+    for (const x of Array.isArray(a) ? a : [a]) {
+      if (Array.isArray(x))
+        flat(x, out);
+      else if (x !== null && x !== undefined && x !== false && x !== true)
+        out.push(x);
+    }
+    return out;
+  }
+  function resolve(v) {
+    if (v === null || v === undefined || typeof v !== "object")
+      return v;
+    if (typeof v.type === "function")
+      return resolve(v.type(v.props));
+    if (v.type === "fragment")
+      return resolve(h("div", {}, ...v.props.children));
+    return v;
+  }
+  function compatible(dom, v) {
+    if (dom._kind !== undefined) {
+      if (typeof v !== "object")
+        return dom._kind === "text";
+      return dom._kind === v.type;
+    }
+    return false;
+  }
+  function create(v, svg = false) {
+    if (typeof v !== "object") {
+      const d = document.createTextNode(String(v));
+      d._kind = "text";
+      return d;
+    }
+    const isSvg = svg || v.type === "svg";
+    const d = isSvg ? document.createElementNS("http://www.w3.org/2000/svg", v.type) : document.createElement(v.type);
+    d._kind = v.type;
+    d._events = {};
+    d._attrs = new Set;
+    return d;
+  }
+  function update(d, v, svg = false) {
+    if (typeof v !== "object") {
+      if (d.nodeValue !== String(v))
+        d.nodeValue = String(v);
+      return d;
+    }
+    const isSvg = svg || v.type === "svg";
+    const attrs = {};
+    for (const [k, val] of Object.entries(v.props)) {
+      if (k === "children" || k === "key")
+        continue;
+      if (k.startsWith("on") && typeof val === "function") {
+        d._events[k.toLowerCase()] = val;
+        continue;
+      }
+      if (k === "style") {
+        for (const [sk, sv] of Object.entries(val || {})) {
+          const css = sk.startsWith("--") ? sk : sk.replace(/[A-Z]/g, (c) => "-" + c.toLowerCase());
+          d.style.setProperty(css, typeof sv === "number" && !["opacity", "flex", "fontWeight", "lineHeight", "zIndex"].includes(sk) ? sv + "px" : String(sv));
+        }
+        continue;
+      }
+      if (k === "className")
+        attrs.class = val;
+      else if (isSvg && ["textAnchor", "fontSize", "fontWeight", "fontFamily", "strokeWidth"].includes(k))
+        attrs[k.replace(/[A-Z]/g, (c) => "-" + c.toLowerCase())] = val;
+      else
+        attrs[k] = val;
+    }
+    for (const k of Object.keys(d._events)) {
+      if (!d._listeners)
+        d._listeners = new Set;
+      if (!d._listeners.has(k)) {
+        d._listeners.add(k);
+        d.addEventListener(k.slice(2), (e) => {
+          if (d._events[k])
+            d._events[k](e);
+        });
+      }
+      const prop = [...Object.keys(v.props)].find((p) => p.toLowerCase() === k && typeof v.props[p] === "function");
+      if (!prop)
+        delete d._events[k];
+    }
+    for (const k of d._attrs)
+      if (!(k in attrs)) {
+        d.removeAttribute(k);
+        d._attrs.delete(k);
+      }
+    for (const [k, val] of Object.entries(attrs)) {
+      if (k === "value" && (d.tagName === "INPUT" || d.tagName === "SELECT"))
+        continue;
+      if (k === "checked") {
+        d.checked = !!val;
+        continue;
+      }
+      if (k === "disabled") {
+        d.disabled = !!val;
+        if (val)
+          d.setAttribute("disabled", "");
+        else
+          d.removeAttribute("disabled");
+        continue;
+      }
+      if (val === null || val === undefined || val === false) {
+        d.removeAttribute(k);
+        continue;
+      }
+      d.setAttribute(k, String(val));
+      d._attrs.add(k);
+    }
+    const children = flat(v.props.children).map(resolve);
+    const existing = Array.from(d.childNodes);
+    children.forEach((c, i) => {
+      let old = existing[i];
+      if (old && compatible(old, c))
+        update(old, c, isSvg);
+      else {
+        const created = create(c, isSvg);
+        update(created, c, isSvg);
+        if (old)
+          d.replaceChild(created, old);
+        else
+          d.appendChild(created);
+      }
+    });
+    while (d.childNodes.length > children.length)
+      d.removeChild(d.lastChild);
+    if ("value" in attrs && (d.tagName === "INPUT" || d.tagName === "SELECT")) {
+      if (d.value !== String(attrs.value))
+        d.value = String(attrs.value);
+    }
+    return d;
+  }
+  var rootComponent = null;
+  function schedule() {
+    if (!dirty) {
+      dirty = true;
+      queueMicrotask(render);
+    }
+  }
+  function render() {
+    dirty = false;
+    hookIndex = 0;
+    const root = document.getElementById("root");
+    const tree = resolve(h(rootComponent, {}));
+    if (root.firstChild)
+      update(root.firstChild, tree);
+    else {
+      const d = create(tree);
+      root.appendChild(d);
+      update(d, tree);
+    }
+    const effects = pending;
+    pending = [];
+    effects.forEach((f) => f());
+  }
+  function mount(App) {
+    rootComponent = App;
+    render();
+  }
+
+  // build_sim/entry.tsx
+  var KEYS = ["rst_n", "pll_lock", "rst_sync", "rst", "uart_rx", "uart_sync", "uart_tx", "tok_present", "tp_sync", "tok_miso", "miso_sync", "tok_sclk", "tok_cs_n", "tok_mosi", "glitch_volt", "gv_sync", "glitch_clk", "gc_sync", "glitch_temp", "gt_sync", "mesh_ok", "mesh_sync", "rx_data", "rx_valid", "rx_last", "sol_sync", "sol_prev", "sol_data", "sol_last", "sol_valid", "adc_bus", "adc_ch", "adc_strobe", "adc_sync", "adc_prev", "adc_data", "adc_channel", "adc_valid", "led_n", "frozen", "all_stop", "zeroize", "rx_busy", "rt_status", "rt_count", "rt_last", "rt_glitch", "node", "task_id", "task_eff", "now_s", "status", "gate", "gate_deny", "env_last", "env_acc", "env_ref", "timebase", "oper", "adc_ch5", "adc_ch15"];
+  var ENCODED = [[0, 1, 1, [0, 0, 1, 0, 2, 15, 3, 1, 4, 1, 5, 3, 6, null, 7, 0, 8, 0, 9, 0, 10, 0, 11, null, 12, null, 13, null, 14, 0, 15, 0, 16, 0, 17, 0, 18, 0, 19, 0, 20, 1, 21, 7, 22, 0, 23, 0, 24, 0, 25, 0, 26, 0, 27, 0, 28, 0, 29, 0, 30, 0, 31, 0, 32, 0, 33, 0, 34, 0, 35, 0, 36, 0, 37, 0, 38, "x", 39, null, 40, null, 41, null, 42, null, 43, null, 44, null, 45, null, 46, null, 47, null, 48, null, 49, null, 50, null, 51, null, 52, null, 53, null, 54, null, 55, null, 56, null, 57, null, 58, 0, 59, null, 60, null], ["Power applied with rst_n low and PLL unlocked"]], [3, 63.502, 1, [6, 1, 11, 0, 12, 1, 13, 0, 38, "X", 39, 0, 40, 0, 41, 0, 42, 0, 43, 0, 44, 0, 45, 0, 46, 0, 47, 250, 48, 0, 49, 0, 50, 0, 51, 4096, 52, 0, 53, 0, 54, 0, 55, 0, 56, 0, 57, 0], ["PASS: Power-on reset holds rst_sync at 1111"]], [5, 95.753, 1, [0, 1], []], [7, 146.838, 1, [], ["PASS: Reset remains asserted while PLL is unlocked"]], [8, 169.672, 1, [1, 1], ["PLL lock asserted while core clock is stopped"]], [8, 209.672, 1, [], ["PASS: PLL lock alone does not release reset without clock edges"]], [9, 220.757, 1, [2, 14], []], [10, 241.591, 1, [2, 12], []], [11, 262.425, 1, [2, 8], []], [12, 283.259, 1, [2, 0, 3, 0], []], [12, 285.259, 1, [], ["PASS: Reset chain shifts 1111,1110,1100,1000,0000; releases on fourth edge"]], [16, 380.012, 1, [0, 0, 2, 15, 3, 1, 57, 4], ["Asynchronous rst_n assertion with stopped clock", "PASS: rst_n asserts reset asynchronously without a clock edge"]], [17, 408.263, 1, [0, 1, 2, 14, 57, 0], []], [18, 429.097, 1, [2, 12], []], [19, 449.931, 1, [2, 8], []], [20, 470.765, 1, [2, 0, 3, 0], []], [20, 472.765, 1, [], ["PASS: Reset chain shifts 1111,1110,1100,1000,0000; releases on fourth edge"]], [25, 588.352, 1, [1, 0, 2, 15, 3, 1, 57, 5], ["Asynchronous PLL loss", "PASS: PLL loss asserts reset asynchronously"]], [26, 616.603, 1, [1, 1, 2, 14, 57, 0], []], [27, 637.437, 1, [2, 12], []], [28, 658.271, 1, [2, 8], []], [29, 679.105, 1, [2, 0, 3, 0], []], [29, 681.105, 1, [], ["PASS: Reset chain shifts 1111,1110,1100,1000,0000; releases on fourth edge"]], [33, 771.858, 1, [57, 4], ["PASS: Idle SPI and inactive status LEDs 1-6 after reset"]], [33, 771.858, 2, [], ["Provisioning simulated board with public test-only provisioning fixtures"]], [875, 18323.427, 2, [57, 846], ["PASS: UART write acknowledged with K", "UART W 0x65 = 0x00000510"]], [1717, 35865.655, 2, [51, 36864, 57, 1688], ["PASS: UART write acknowledged with K", "UART W 0x60 = 0x00000001"]], [665725, 13869798.986, 2, [51, 135168, 57, 665696], ["PASS: Signed test provisioning seals key store and turns on LED 1"]], [666567, 13887350.555, 2, [57, 666538], ["PASS: UART write acknowledged with K", "UART W 0x60 = 0x00000002"]], [666575, 13887507.886, 2, [57, 666546], ["PASS: Operator session refused with no token inserted"]], [666577, 13887540.137, 2, [7, 1, 8, 1, 57, 666548], []], [666577, 13887542.137, 2, [], ["PASS: Token insertion reaches FF1"]], [666578, 13887560.971, 2, [8, 3, 57, 666549], []], [666578, 13887562.971, 2, [], ["PASS: Token insertion reaches FF2"]], [666579, 13887581.805, 2, [8, 7, 57, 666550, 58, 1], []], [666579, 13887583.805, 2, [], ["PASS: Token insertion reaches FF3"]], [667309, 13902809.383, 2, [57, 667280], ["PASS: UART OPER reports inserted token and sealed key store", "UART R 0x05 = 0x00000003"]], [668151, 13920351.611, 2, [57, 668122], ["PASS: UART write acknowledged with K", "UART W 0x64 = 0x00000005"]], [668993, 13937893.839, 2, [57, 668964], ["PASS: UART write acknowledged with K", "UART W 0x65 = 0x00000002"]], [669835, 13955436.067, 2, [51, 167936, 57, 669806], ["PASS: UART write acknowledged with K", "UART W 0x60 = 0x00000002"]], [673647, 14034837.517, 2, [9, 1, 10, 7, 11, 1, 12, 0, 57, 673618], ["SPI mode-0 read of token status and following response"]], [673653, 14034961.521, 2, [9, 0, 11, 0, 57, 673624], []], [673654, 14034982.355, 2, [10, 6, 57, 673625], []], [673655, 14035003.189, 2, [10, 4, 57, 673626], []], [673656, 14035024.023, 2, [10, 0, 57, 673627], []], [673659, 14035086.525, 2, [11, 1, 57, 673630], []], [673665, 14035211.529, 2, [11, 0, 57, 673636], []], [673673, 14035378.201, 2, [11, 1, 57, 673644], []], [673679, 14035503.205, 2, [11, 0, 57, 673650], []], [673685, 14035628.209, 2, [11, 1, 57, 673656], []], [673691, 14035753.213, 2, [9, 1, 11, 0, 57, 673662], []], [673692, 14035774.047, 2, [10, 1, 57, 673663], []], [673693, 14035794.881, 2, [10, 3, 57, 673664], []], [673694, 14035815.715, 2, [10, 7, 57, 673665], []], [673697, 14035878.217, 2, [11, 1, 57, 673668], []], [673703, 14036003.221, 2, [11, 0, 57, 673674], []], [673709, 14036128.225, 2, [11, 1, 57, 673680], []], [673715, 14036253.229, 2, [9, 0, 11, 0, 57, 673686], []], [673716, 14036274.063, 2, [10, 6, 57, 673687], []], [673717, 14036294.897, 2, [10, 4, 57, 673688], []], [673718, 14036315.731, 2, [10, 0, 57, 673689], []], [673721, 14036378.233, 2, [11, 1, 57, 673692], []], [673727, 14036503.237, 2, [11, 0, 57, 673698], []], [673733, 14036628.241, 2, [11, 1, 57, 673704], []], [673739, 14036753.245, 2, [11, 0, 57, 673710], []], [673745, 14036878.249, 2, [11, 1, 57, 673716], []], [673751, 14037003.253, 2, [11, 0, 57, 673722], []], [673757, 14037128.257, 2, [11, 1, 57, 673728], []], [673763, 14037253.261, 2, [11, 0, 57, 673734], []], [673771, 14037419.933, 2, [11, 1, 57, 673742], []], [673777, 14037544.937, 2, [11, 0, 57, 673748], []], [673783, 14037669.941, 2, [11, 1, 57, 673754], []], [673789, 14037794.945, 2, [9, 1, 11, 0, 57, 673760], []], [673790, 14037815.779, 2, [10, 1, 57, 673761], []], [673791, 14037836.613, 2, [10, 3, 57, 673762], []], [673792, 14037857.447, 2, [10, 7, 57, 673763], []], [673795, 14037919.949, 2, [11, 1, 57, 673766], []], [673801, 14038044.953, 2, [11, 0, 57, 673772], []], [673807, 14038169.957, 2, [11, 1, 57, 673778], []], [673813, 14038294.961, 2, [9, 0, 11, 0, 57, 673784], []], [673814, 14038315.795, 2, [10, 6, 57, 673785], []], [673815, 14038336.629, 2, [10, 4, 57, 673786], []], [673816, 14038357.463, 2, [10, 0, 57, 673787], []], [673819, 14038419.965, 2, [11, 1, 57, 673790], []], [673825, 14038544.969, 2, [11, 0, 57, 673796], []], [673831, 14038669.973, 2, [11, 1, 57, 673802], []], [673837, 14038794.977, 2, [11, 0, 57, 673808], []], [673843, 14038919.981, 2, [11, 1, 57, 673814], []], [673849, 14039044.985, 2, [9, 1, 11, 0, 57, 673820], []], [673850, 14039065.819, 2, [10, 1, 57, 673821], []], [673851, 14039086.653, 2, [10, 3, 57, 673822], []], [673852, 14039107.487, 2, [10, 7, 57, 673823], []], [673855, 14039169.989, 2, [11, 1, 57, 673826], []], [673861, 14039294.993, 2, [9, 0, 11, 0, 57, 673832], []], [673862, 14039315.827, 2, [10, 6, 57, 673833], []], [673863, 14039336.661, 2, [10, 4, 57, 673834], []], [673864, 14039357.495, 2, [10, 0, 57, 673835], []], [673869, 14039461.665, 2, [11, 1, 57, 673840], []], [674352, 14049524.487, 2, [11, 0, 57, 674323], []], [674359, 14049670.325, 2, [11, 1, 57, 674330], []], [674365, 14049795.329, 2, [11, 0, 57, 674336], []], [674371, 14049920.333, 2, [11, 1, 57, 674342], []], [674377, 14050045.337, 2, [9, 1, 11, 0, 57, 674348], []], [674378, 14050066.171, 2, [10, 1, 57, 674349], []], [674379, 14050087.005, 2, [10, 3, 57, 674350], []], [674380, 14050107.839, 2, [10, 7, 57, 674351], []], [674383, 14050170.341, 2, [11, 1, 57, 674354], []], [674389, 14050295.345, 2, [11, 0, 57, 674360], []], [674395, 14050420.349, 2, [11, 1, 57, 674366], []], [674401, 14050545.353, 2, [9, 0, 11, 0, 57, 674372], []], [674402, 14050566.187, 2, [10, 6, 57, 674373], []], [674403, 14050587.021, 2, [10, 4, 57, 674374], []], [674404, 14050607.855, 2, [10, 0, 57, 674375], []], [674407, 14050670.357, 2, [11, 1, 57, 674378], []], [674413, 14050795.361, 2, [9, 1, 11, 0, 57, 674384], []], [674414, 14050816.195, 2, [10, 1, 57, 674385], []], [674415, 14050837.029, 2, [10, 3, 57, 674386], []], [674416, 14050857.863, 2, [10, 7, 57, 674387], []], [674419, 14050920.365, 2, [11, 1, 57, 674390], []], [674425, 14051045.369, 2, [11, 0, 57, 674396], []], [674431, 14051170.373, 2, [11, 1, 57, 674402], []], [674437, 14051295.377, 2, [11, 0, 57, 674408], []], [674443, 14051420.381, 2, [11, 1, 57, 674414], []], [674449, 14051545.385, 2, [9, 0, 11, 0, 57, 674420], []], [674450, 14051566.219, 2, [10, 6, 57, 674421], []], [674451, 14051587.053, 2, [10, 4, 57, 674422], []], [674452, 14051607.887, 2, [10, 0, 57, 674423], []], [674457, 14051712.057, 2, [11, 1, 57, 674428], []], [674463, 14051837.061, 2, [11, 0, 57, 674434], []], [674469, 14051962.065, 2, [11, 1, 57, 674440], []], [674475, 14052087.069, 2, [11, 0, 57, 674446], []], [674481, 14052212.073, 2, [11, 1, 57, 674452], []], [674487, 14052337.077, 2, [11, 0, 57, 674458], []], [674493, 14052462.081, 2, [11, 1, 57, 674464], []], [674499, 14052587.085, 2, [11, 0, 57, 674470], []], [674505, 14052712.089, 2, [11, 1, 57, 674476], []], [674511, 14052837.093, 2, [11, 0, 57, 674482], []], [674517, 14052962.097, 2, [11, 1, 57, 674488], []], [674523, 14053087.101, 2, [11, 0, 57, 674494], []], [674529, 14053212.105, 2, [11, 1, 57, 674500], []], [674535, 14053337.109, 2, [11, 0, 57, 674506], []], [674541, 14053462.113, 2, [11, 1, 57, 674512], []], [674547, 14053587.117, 2, [11, 0, 57, 674518], []], [674555, 14053753.789, 2, [11, 1, 57, 674526], []], [674561, 14053878.793, 2, [11, 0, 57, 674532], []], [674567, 14054003.797, 2, [11, 1, 57, 674538], []], [674573, 14054128.801, 2, [11, 0, 57, 674544], []], [674579, 14054253.805, 2, [11, 1, 57, 674550], []], [674585, 14054378.809, 2, [11, 0, 57, 674556], []], [674591, 14054503.813, 2, [11, 1, 57, 674562], []], [674597, 14054628.817, 2, [11, 0, 57, 674568], []], [674603, 14054753.821, 2, [11, 1, 57, 674574], []], [674609, 14054878.825, 2, [11, 0, 57, 674580], []], [674615, 14055003.829, 2, [11, 1, 57, 674586], []], [674621, 14055128.833, 2, [11, 0, 57, 674592], []], [674627, 14055253.837, 2, [11, 1, 57, 674598], []], [674633, 14055378.841, 2, [9, 1, 11, 0, 57, 674604], []], [674634, 14055399.675, 2, [10, 1, 57, 674605], []], [674635, 14055420.509, 2, [10, 3, 57, 674606], []], [674636, 14055441.343, 2, [10, 7, 57, 674607], []], [674639, 14055503.845, 2, [11, 1, 57, 674610], []], [674645, 14055628.849, 2, [9, 0, 11, 0, 57, 674616], []], [674646, 14055649.683, 2, [10, 6, 57, 674617], []], [674647, 14055670.517, 2, [10, 4, 12, 1, 57, 674618], []], [674648, 14055691.351, 2, [10, 0, 51, 135168, 57, 674619], []], [674651, 14055763.27, 2, [57, 674622], ["PASS: UART-initiated operator session completes 48 SPI bytes", "PASS: SPI MOSI starts with operator request byte A5", "PASS: SPI rising edges within each byte are 250 ns apart (4 MHz)", "PASS: All 48 SPI bytes received correctly through 3-FF MISO synchronizer", "PASS: Deliberate signature-length mismatch ends short token session without unlocking", "PASS: SPI returns to mode-0 idle levels"]], [674651, 14055763.27, 3, [], ["UART host register read and write"]], [674653, 14055795.521, 3, [4, 0, 5, 2, 57, 674624], []], [674653, 14055797.521, 3, [], ["PASS: UART falling edge reaches FF1 only"]], [674654, 14055816.355, 3, [5, 0, 57, 674625], []], [674654, 14055818.355, 3, [], ["PASS: UART falling edge reaches FF2"]], [674657, 14055878.857, 3, [4, 1, 5, 1, 57, 674628], []], [674658, 14055899.691, 3, [5, 3, 57, 674629], []], [675390, 14071168.937, 3, [57, 675361], ["PASS: UART read 0x00 ID = 0x47323535", "UART R 0x00 = 0x47323535"]], [676119, 14086356.923, 3, [57, 676090], ["PASS: UART read 0x01 VERSION = 0x00020000", "UART R 0x01 = 0x00020000"]], [676961, 14103899.151, 3, [50, 1e5, 57, 676932], ["PASS: UART write acknowledged with K", "UART W 0x55 = 0x000186a0"]], [677690, 14119087.137, 3, [57, 677661], ["PASS: UART write and read back 0x55 NOW_S = 100000", "UART R 0x55 = 0x000186a0"]], [678532, 14136629.365, 3, [48, 42, 57, 678503], ["PASS: UART write acknowledged with K", "UART W 0x08 = 0x0000002a"]], [679261, 14151817.351, 3, [57, 679232], ["PASS: UART write and read back 0x08 TASK_ID = 42", "PASS: LED 7 indicates UART activity", "UART R 0x08 = 0x0000002a"]], [679265, 14151891.346, 3, [38, 124, 57, 679236], ["PASS: Heartbeat LED 0 turns on when alive bit 23 is set (counter advanced by test fixture)", "UART register transactions complete"]], [679265, 14151891.346, 4, [], ["Sol Lattice datagram reception"]], [679272, 14152037.184, 4, [22, 238, 24, 1, 57, 679243], ["PASS: Sol data without rx_valid is not captured"]], [679274, 14152078.852, 4, [22, 71, 23, 1, 24, 0, 57, 679245], []], [679275, 14152090.269, 4, [25, 1, 57, 679246], []], [679276, 14152111.103, 4, [25, 3, 57, 679247], []], [679277, 14152131.937, 4, [25, 7, 57, 679248], []], [679278, 14152152.771, 4, [26, 1, 27, 71, 29, 1, 57, 679249], []], [679279, 14152173.605, 4, [29, 0, 57, 679250], []], [679282, 14152236.107, 4, [23, 0, 25, 6, 57, 679253], []], [679283, 14152256.941, 4, [25, 4, 57, 679254], []], [679284, 14152277.775, 4, [25, 0, 57, 679255], []], [679285, 14152298.609, 4, [26, 0, 57, 679256], []], [681446, 14197330.3, 4, [22, 220, 27, 220, 28, 1, 54, 2163872768, 55, 1, 57, 681417], ["PASS: Sol datagram produces a fresh envelope verdict", "PASS: Sol datagram bytes and final-byte flag captured exactly once", "PASS: Sol envelope verdict matches expected code", "Authenticated Science-band datagram accepted"]], [683619, 14242602.582, 4, [22, 145, 27, 145, 54, 2163867669, 56, 1, 57, 683590], ["PASS: Sol datagram produces a fresh envelope verdict", "PASS: Sol datagram bytes and final-byte flag captured exactly once", "PASS: Sol envelope verdict matches expected code", "Sol 0 source refused"]], [685792, 14287874.864, 4, [22, 61, 27, 61, 54, 2147488790, 56, 2, 57, 685763], ["PASS: Sol datagram produces a fresh envelope verdict", "PASS: Sol datagram bytes and final-byte flag captured exactly once", "PASS: Sol envelope verdict matches expected code", "Sol 0 destination refused"]], [687965, 14333147.146, 4, [22, 153, 27, 153, 54, 2180650013, 56, 3, 57, 687936], ["PASS: Sol datagram produces a fresh envelope verdict", "PASS: Sol datagram bytes and final-byte flag captured exactly once", "PASS: Sol envelope verdict matches expected code", "Law 0 datagram refused"]], [690138, 14378419.428, 4, [22, 60, 27, 60, 54, 2197427229, 56, 4, 57, 690109], ["PASS: Sol datagram produces a fresh envelope verdict", "PASS: Sol datagram bytes and final-byte flag captured exactly once", "PASS: Sol envelope verdict matches expected code", "Law 1 datagram refused"]], [692311, 14423691.71, 4, [22, 92, 27, 92, 54, 16389152, 56, 5, 57, 692282], ["PASS: Sol datagram produces a fresh envelope verdict", "PASS: Sol datagram bytes and final-byte flag captured exactly once", "PASS: Sol envelope verdict matches expected code", "Datagram without Eight Laws declaration refused"]], [692787, 14433608.694, 4, [22, 128, 27, 128, 54, 2163872788, 56, 6, 57, 692758], ["PASS: Sol datagram produces a fresh envelope verdict", "PASS: Sol datagram bytes and final-byte flag captured exactly once", "PASS: Sol envelope verdict matches expected code", "Plaintext datagram refused because AEAD is required"]], [694960, 14478880.976, 4, [22, 145, 27, 145, 54, 2163807234, 57, 694931], ["PASS: Sol datagram produces a fresh envelope verdict", "PASS: Sol datagram bytes and final-byte flag captured exactly once", "PASS: Sol envelope verdict matches expected code", "Datagram for another node not delivered"]], [695803, 14496453.379, 4, [51, 135680, 57, 695774], ["PASS: UART write acknowledged with K", "UART W 0x02 = 0x00000000"]], [696532, 14511641.365, 4, [57, 696503], ["PASS: NODE write of Sol 0 refused; node remains 250", "UART R 0x02 = 0x000000fa"]], [697374, 14529183.593, 4, [57, 697345], ["PASS: UART write acknowledged with K", "UART W 0x02 = 0x00000100"]], [698103, 14544371.579, 4, [57, 698074], ["PASS: NODE write of Act 256 refused; node remains 250", "UART R 0x02 = 0x000000fa"]], [698945, 14561913.807, 4, [48, 1, 57, 698916], ["PASS: UART write acknowledged with K", "UART W 0x08 = 0x00000001"]], [699787, 14579456.035, 4, [49, 128, 57, 699758], ["PASS: UART write acknowledged with K", "UART W 0x09 = 0x00000080"]], [700629, 14596998.263, 4, [52, 8388873, 53, 1, 57, 700600], ["PASS: UART write acknowledged with K", "UART W 0x0e = 0x00000001"]], [701378, 14612602.929, 4, [57, 701349], ["PASS: Declared observation task requires operator approval", "UART R 0x0f = 0x00800109"]], [702220, 14630145.157, 4, [48, 3, 57, 702191], ["PASS: UART write acknowledged with K", "UART W 0x08 = 0x00000003"]], [703062, 14647687.385, 4, [49, 129, 57, 703033], ["PASS: UART write acknowledged with K", "UART W 0x09 = 0x00000081"]], [703904, 14665229.613, 4, [52, 8454913, 53, 2, 57, 703875], ["PASS: UART write acknowledged with K", "UART W 0x0e = 0x00000001"]], [704653, 14680834.279, 4, [57, 704624], ["PASS: Eight Laws gate denies Law 0 task", "UART R 0x0f = 0x00810301"]], [705495, 14698376.507, 4, [57, 705466], ["PASS: UART write acknowledged with K", "UART W 0x08 = 0x00000003"]], [706337, 14715918.735, 4, [49, 128, 57, 706308], ["PASS: UART write acknowledged with K", "UART W 0x09 = 0x00000080"]], [707179, 14733460.963, 4, [52, 8389379, 53, 3, 57, 707150], ["PASS: UART write acknowledged with K", "UART W 0x0e = 0x00000001"]], [707928, 14749065.629, 4, [57, 707899], ["PASS: Eight Laws gate retains final denial", "UART R 0x0f = 0x00800303"]], [708770, 14766607.857, 4, [48, 4, 57, 708741], ["PASS: UART write acknowledged with K", "UART W 0x08 = 0x00000004"]], [709612, 14784150.085, 4, [49, 130, 57, 709583], ["PASS: UART write acknowledged with K", "UART W 0x09 = 0x00000082"]], [710454, 14801692.313, 4, [52, 8520706, 53, 4, 57, 710425], ["PASS: UART write acknowledged with K", "UART W 0x0e = 0x00000001"]], [711203, 14817296.979, 4, [57, 711174], ["PASS: Eight Laws gate denies Law 1 task", "UART R 0x0f = 0x00820402"]], [712045, 14834839.207, 4, [48, 5, 57, 712016], ["PASS: UART write acknowledged with K", "UART W 0x08 = 0x00000005"]], [712887, 14852381.435, 4, [49, 0, 57, 712858], ["PASS: UART write acknowledged with K", "UART W 0x09 = 0x00000000"]], [713729, 14869923.663, 4, [52, 1287, 53, 5, 57, 713700], ["PASS: UART write acknowledged with K", "UART W 0x0e = 0x00000001"]], [714478, 14885528.329, 4, [57, 714449], ["PASS: Eight Laws gate denies undeclared task", "UART R 0x0f = 0x00000507"]], [715207, 14900716.315, 4, [57, 715178], ["PASS: Exactly one authenticated datagram accepted", "PASS: No unapproved task granted by Eight Laws gate", "UART R 0x51 = 0x00000001"]], [715207, 14900716.315, 5, [], ["ADC channel sampling"]], [715211, 14900790.31, 5, [30, 48879, 31, 5, 57, 715182], []], [715213, 14900822.561, 5, [32, 1, 33, 1, 57, 715184], []], [715214, 14900843.395, 5, [33, 3, 57, 715185], []], [715215, 14900864.229, 5, [34, 1, 35, 48879, 36, 5, 37, 1, 57, 715186], []], [715216, 14900885.063, 5, [37, 0, 57, 715187, 59, 48879], []], [715218, 14900928.731, 5, [57, 715189], ["PASS: ADC captures on third edge and demultiplexes on fourth edge, once per strobe"]], [715219, 14900947.565, 5, [32, 0, 33, 2, 57, 715190], []], [715220, 14900968.399, 5, [33, 0, 57, 715191], []], [715221, 14900989.233, 5, [34, 0, 57, 715192], []], [715227, 14901123.654, 5, [30, 4660, 31, 15, 57, 715198], []], [715229, 14901155.905, 5, [32, 1, 33, 1, 57, 715200], []], [715230, 14901176.739, 5, [33, 3, 57, 715201], []], [715231, 14901197.573, 5, [34, 1, 35, 4660, 36, 15, 37, 1, 57, 715202], []], [715232, 14901218.407, 5, [37, 0, 57, 715203, 60, 4660], []], [715234, 14901262.075, 5, [57, 715205], ["PASS: ADC captures on third edge and demultiplexes on fourth edge, once per strobe"]], [715235, 14901280.909, 5, [32, 0, 33, 2, 57, 715206], []], [715236, 14901301.743, 5, [33, 0, 57, 715207], []], [715237, 14901322.577, 5, [34, 0, 57, 715208], []], [715246, 14901519.5, 5, [30, 65535, 31, 5, 57, 715217], ["PASS: ADC channels retain samples when bus changes without strobe", "ADC samples stored on channels 5 and 15"]], [715246, 14901519.5, 6, [], ["Voltage glitch injection"]], [715248, 14901551.751, 6, [14, 1, 15, 1, 57, 715219], []], [715248, 14901553.751, 6, [], ["PASS: Voltage glitch FF1; board not yet frozen"]], [715249, 14901572.585, 6, [15, 3, 57, 715220], []], [715249, 14901574.585, 6, [], ["PASS: Voltage glitch FF2; board not yet frozen"]], [715250, 14901593.419, 6, [15, 7, 57, 715221], []], [715250, 14901595.419, 6, [], ["PASS: Voltage glitch reaches FF3"]], [715251, 14901614.253, 6, [38, 116, 39, 1, 43, 2, 44, 1, 45, 257, 46, 1, 51, 135684, 57, 715222], []], [715251, 14901616.253, 6, [], ["PASS: Voltage glitch freezes board and turns on LED 3"]], [715252, 14901635.087, 6, [57, 715223], []], [715255, 14901707.006, 6, [57, 715226], ["PASS: Voltage alert recorded and alert interrupt pulsed"]], [715257, 14901739.257, 6, [14, 0, 15, 6, 57, 715228], []], [715258, 14901760.091, 6, [15, 4, 57, 715229], []], [715259, 14901780.925, 6, [15, 0, 57, 715230], []], [715261, 14901832.01, 6, [57, 715232], ["PASS: Freeze remains latched after voltage glitch clears"]], [716103, 14919383.579, 6, [57, 716074], ["PASS: UART write acknowledged with K", "UART W 0x04 = 0x00000002"]], [716106, 14919436.74, 6, [57, 716077], ["PASS: Host CTRL write cannot clear latched freeze"]], [716948, 14936988.309, 6, [48, 8, 57, 716919], ["PASS: UART write acknowledged with K", "UART W 0x08 = 0x00000008"]], [717790, 14954530.537, 6, [49, 128, 57, 717761], ["PASS: UART write acknowledged with K", "UART W 0x09 = 0x00000080"]], [718632, 14972072.765, 6, [52, 8390667, 53, 6, 57, 718603], ["PASS: UART write acknowledged with K", "UART W 0x0e = 0x00000001"]], [719381, 14987677.431, 6, [57, 719352], ["PASS: Frozen Eight Laws gate refuses task", "UART R 0x0f = 0x0080080b"]], [719383, 14987700.341, 6, [16, 1, 17, 1, 57, 719354], []], [719384, 14987721.175, 6, [17, 3, 57, 719355], []], [719385, 14987742.009, 6, [17, 7, 57, 719356], []], [719386, 14987762.843, 6, [43, 6, 44, 2, 45, 258, 46, 2, 57, 719357], []], [719387, 14987783.677, 6, [57, 719358], []], [719393, 14987908.681, 6, [16, 0, 17, 6, 57, 719364], []], [719394, 14987929.515, 6, [17, 4, 57, 719365], []], [719395, 14987950.349, 6, [17, 0, 57, 719366], []], [719397, 14988001.434, 6, [57, 719368], ["PASS: Clock glitch recorded through 3-FF synchronizer"]], [719399, 14988033.685, 6, [18, 1, 19, 1, 57, 719370], []], [719400, 14988054.519, 6, [19, 3, 57, 719371], []], [719401, 14988075.353, 6, [19, 7, 57, 719372], []], [719402, 14988096.187, 6, [43, 14, 44, 3, 45, 259, 46, 3, 57, 719373], []], [719403, 14988117.021, 6, [57, 719374], []], [719409, 14988242.025, 6, [18, 0, 19, 6, 57, 719380], []], [719410, 14988262.859, 6, [19, 4, 57, 719381], []], [719411, 14988283.693, 6, [19, 0, 57, 719382], []], [719413, 14988334.778, 6, [57, 719384], ["PASS: Temperature glitch recorded; three glitches do not yet trigger all-stop"]], [719415, 14988367.029, 6, [20, 0, 21, 6, 57, 719386], []], [719415, 14988369.029, 6, [], ["PASS: Mesh drop reaches FF1"]], [719416, 14988387.863, 6, [21, 4, 57, 719387], []], [719416, 14988389.863, 6, [], ["PASS: Mesh drop reaches FF2"]], [719417, 14988408.697, 6, [21, 0, 51, 131588, 57, 719388], []], [719417, 14988410.697, 6, [], ["PASS: Mesh drop reaches FF3"]], [719418, 14988429.531, 6, [38, 100, 40, 1, 41, 1, 43, 30, 44, 4, 45, 772, 51, 131612, 57, 719389], []], [719418, 14988431.531, 6, [], ["PASS: Mesh break triggers freeze, all-stop and zeroize"]], [719419, 14988450.365, 6, [38, 6, 41, 0, 51, 41502, 57, 719390], []], [719422, 14988522.284, 6, [57, 719393], ["PASS: Mesh alert recorded and zeroize LED 5 latched"]], [719424, 14988554.535, 6, [20, 1, 21, 1, 57, 719395], []], [719425, 14988575.369, 6, [21, 3, 57, 719396], []], [719426, 14988596.203, 6, [21, 7, 51, 45598, 57, 719397], []], [719428, 14988647.288, 6, [57, 719399], ["PASS: All-stop and zeroize indication remain latched after mesh restoration"]], [744741, 15516027.671, 6, [38, 70, 51, 4638, 57, 744712], ["PASS: UART RT_STATUS contains voltage, clock, temperature and mesh alerts", "PASS: Mesh break zeroizes key store and verifies the wipe", "Simulation complete", "UART R 0x28 = 0x0000001e"]]];
+  var REPLAY = (() => {
+    let v = {};
+    return ENCODED.map((f) => {
+      const next = { ...v };
+      for (let j = 0;j < f[3].length; j += 2)
+        next[KEYS[f[3][j]]] = f[3][j + 1];
+      v = next;
+      return { cycle: f[0], time: f[1], scenario: f[2], v: next, events: f[4] };
+    });
+  })();
+  var SCENARIOS = ["Power-on and reset", "Operator token and SPI", "UART host registers", "Sol Lattice and Eight Laws", "ADC sampling", "Glitches and mesh tamper"];
+  var REGS = [[0, "ID", "R"], [1, "VERSION", "R"], [2, "NODE", "RW (Op)"], [3, "STATUS", "R"], [4, "CTRL", "W"], [5, "OPER", "R"], [6, "TIMEBASE_LO", "R"], [7, "TIMEBASE_HI", "R"], [8, "TASK_ID", "RW"], [9, "TASK_EFF", "RW"], [10, "TASK_PC", "RW"], [11, "TASK_MASK", "RW"], [12, "TASK_Q", "R (write refused)"], [13, "TASK_FLAGS", "RW"], [14, "TASK_SUBMIT", "W"], [15, "GATE_VERDICT", "R"], [16, "GATE_PASS", "R"], [17, "GATE_DENY", "R"], [18, "GATE_FINAL", "R"], [19, "RESUME_Q", "R (write refused)"], [20, "SUBMIT_BACKPRESSURE", "R"], [24, "IMEM_ADDR", "RW"], [25, "IMEM_DATA", "RW"], [26, "WAVE_SEL", "RW"], [27, "WAVE_DATA", "RW"], [28, "SEQ_STATUS", "R"], [29, "SEQ_CYCLES", "R"], [30, "RO_COUNT", "R"], [31, "RO_TS", "R"], [32, "RO_DATA", "R"], [33, "RO_DROPS", "R"], [36, "KEY_ADDR", "RW"], [37, "KEY_DATA", "W"], [38, "KEY_STATUS", "R"], [40, "RT_STATUS", "R"], [41, "RT_COUNT", "R"], [42, "RT_LAST", "R"], [43, "RT_RATE", "RW"], [44, "RT_DRIFT_LIMIT", "RW (Op)"], [45, "DIAG_DRIFT", "RW"], [46, "RT_GLITCH", "R"], [47, "RT_COALESCED", "R"], [48, "LG_COUNT", "R"], [49, "LG_STATUS", "R"], [50, "LG_RD_IDX", "RW"], [51, "LG_HASH0", "R"], [52, "LG_HASH1", "R"], [53, "LG_HASH2", "R"], [54, "LG_HASH3", "R"], [55, "LG_HASH4", "R"], [56, "LG_HASH5", "R"], [57, "LG_HASH6", "R"], [58, "LG_HASH7", "R"], [59, "LG_REC0", "R"], [60, "LG_REC1", "R"], [61, "LG_REC2", "R"], [62, "LG_REC3", "R"], [64, "LG_TIP0", "R"], [65, "LG_TIP1", "R"], [66, "LG_TIP2", "R"], [67, "LG_TIP3", "R"], [68, "LG_TIP4", "R"], [69, "LG_TIP5", "R"], [70, "LG_TIP6", "R"], [71, "LG_TIP7", "R"], [80, "ENV_LAST", "R"], [81, "ENV_ACCEPTED", "R"], [82, "ENV_REFUSED", "R"], [83, "HB_STATUS", "R"], [84, "HB_PEER", "RW"], [85, "NOW_S", "RW"], [86, "ENV_CFG", "RW (Op)"], [87, "ENV_SEQ", "R"], [96, "CR_CMD", "W"], [97, "CR_STATUS", "R"], [98, "CRAM_ADDR", "RW"], [99, "CRAM_DATA", "RW"], [100, "OP_CMD", "RW"], [101, "SIG_LEN", "RW"], [102, "VOTE_MEMBER", "RW"], [103, "ROUND_PARAMS", "RW"], [104, "VOTES", "R"], [105, "ROUND", "R"], [106, "AUTH_CTR", "R"], [107, "AUTH_CNT", "R"], [108, "HASH_OFF", "RW"], [109, "HASH_LEN", "RW"], [110, "LMS_PK_OFF", "RW"], [111, "LMS_MSG_OFF", "RW"], [112, "LMS_MSG_LEN", "RW"], [113, "DIGEST0", "R"], [114, "DIGEST1", "R"], [115, "DIGEST2", "R"], [116, "DIGEST3", "R"], [117, "DIGEST4", "R"], [118, "DIGEST5", "R"], [119, "DIGEST6", "R"], [120, "DIGEST7", "R"], [121, "AEAD_CNT", "R"], [122, "AEAD_REF", "R"], [123, "VOTE_CNT", "R"], [124, "APPROVAL", "R"], [126, "CRAM_NEXT", "W"], [128, "CHALLENGE0", "R"], [129, "CHALLENGE1", "R"], [130, "CHALLENGE2", "R"], [131, "CHALLENGE3", "R"], [132, "CHALLENGE4", "R"], [133, "CHALLENGE5", "R"], [134, "CHALLENGE6", "R"], [135, "CHALLENGE7", "R"], [136, "ACTION_ID0", "R"], [137, "ACTION_ID1", "R"], [138, "ACTION_ID2", "R"], [139, "ACTION_ID3", "R"], [140, "ACTION_ID4", "R"], [141, "ACTION_ID5", "R"], [142, "ACTION_ID6", "R"], [143, "ACTION_ID7", "R"]];
+  var LEDS = [
+    ["Alive", "A13"],
+    ["Sealed", "A12"],
+    ["Locked", "B19"],
+    ["Frozen", "A18"],
+    ["All-stop", "B18"],
+    ["Zeroize latch", "C17"],
+    ["Crypto busy", "A17"],
+    ["UART activity", "B17"]
+  ];
+  var ENV = { 0: "Accepted", 1: "Authenticated broadcast all-stop", 2: "Not for this node", 16: "Bad magic", 17: "Bad version", 18: "Reserved bits", 19: "Bad length", 20: "Plaintext refused; AEAD required", 21: "Bad source", 22: "Destination is Sol 0", 23: "Authentication failed", 24: "TTL out of range", 25: "Expired", 26: "Future-dated", 27: "Nonce replay", 28: "Sequence replay", 29: "Law 0 or Law 1 denied", 30: "Route withdrawn", 31: "All-stop active", 32: "No Eight Laws declaration" };
+  var GATES = { 0: "Pass", 1: "Law 0 final denial", 2: "Law 1 final denial", 3: "Previously final-denied task", 4: "Unauthorised", 5: "Self-preservation over duty", 6: "Disobeys operator", 7: "No declaration", 8: "Reserved bit", 9: "Operator approval required", 10: "Quorum required", 11: "Frozen", 12: "Ledger cannot record", 13: "All-stop", 14: "Sequencer busy" };
+  var WRITABLE = new Set([2, 4, 8, 9, 10, 11, 12, 13, 14, 19, 24, 25, 26, 27, 36, 37, 43, 44, 45, 50, 84, 85, 86, 96, 98, 99, 126, 100, 101, 102, 103, 108, 109, 110, 111, 112]);
+  var hex = (n, w = 2) => "0x" + (Math.max(0, Number(n) || 0) >>> 0).toString(16).toUpperCase().padStart(w, "0");
+  var num = (v, k) => typeof v[k] === "number" ? v[k] : 0;
+  var show = (x) => x === null || x === undefined ? "X" : String(x);
+  var parse = (s) => {
+    const t = s.trim();
+    if (/^0x[0-9a-f]+$/i.test(t))
+      return parseInt(t.slice(2), 16);
+    if (/^\d+$/.test(t))
+      return Number(t);
+    return NaN;
+  };
+  function band(a) {
+    if (!Number.isInteger(a) || a < 0 || a > 256)
+      return "Invalid address";
+    if (a === 0)
+      return "Sol anchor · 0.0.0.0 · never routed";
+    if (a === 256)
+      return "Act 256 · ZERO loopback · 127.0.0.1";
+    const names = [[15, "Command", "192.168"], [95, "Monitoring", "192.168"], [165, "Intervention", "192.168"], [215, "Restoration", "10.168"], [245, "Protection", "10.216"], [255, "Science", "10.246"]];
+    const b = names.find((x) => a <= x[0]);
+    return b[1] + " band · " + b[2] + ".0." + a + (a === 255 ? " · broadcast address" : "");
+  }
+  function log(s, t) {
+    s.logs = [{ cycle: s.cycle, text: t }, ...s.logs].slice(0, 100);
+  }
+  function initial() {
+    const v = {};
+    KEYS.forEach((k) => v[k] = 0);
+    Object.assign(v, { rst_sync: 15, rst: 1, uart_rx: 1, uart_sync: 3, uart_tx: 1, mesh_ok: 1, mesh_sync: 7, tok_cs_n: 1, led_n: 255, node: 250 });
+    const s = {
+      cycle: 0,
+      v,
+      regs: {},
+      adc: Array(16).fill(0),
+      queue: [],
+      active: null,
+      logs: [],
+      uartLog: [],
+      cpb: 12,
+      sealed: 1,
+      zlatch: 0,
+      alive: 0,
+      prev: [0, 0, 0, 1],
+      frozen: 0,
+      allstop: 0,
+      final: [],
+      uartBusy: 0,
+      uartCount: 0,
+      uartBit: 0,
+      uartShift: 0,
+      cmd: [],
+      tx: [],
+      txCount: 0,
+      activity: 0,
+      packet: [],
+      packetAuth: 1,
+      packetSeq: 0,
+      lastSeq: {},
+      spiRx: 0,
+      spiBits: 0,
+      spiReceived: [],
+      seq: 0
+    };
+    resetRegs(s);
+    log(s, "Power-on: rst_n and pll_lock are low; reset is asserted.");
+    return s;
+  }
+  function resetRegs(s) {
+    s.regs = { 0: 1194472757, 1: 131072, 2: 250, 43: 64, 44: 1e4, 84: 1, 86: 1 };
+  }
+  function clearCore(s) {
+    resetRegs(s);
+    for (const k of [
+      "gv_sync",
+      "gc_sync",
+      "gt_sync",
+      "miso_sync",
+      "tp_sync",
+      "sol_data",
+      "sol_last",
+      "sol_valid",
+      "adc_data",
+      "adc_channel",
+      "adc_valid",
+      "tok_sclk",
+      "tok_mosi",
+      "frozen",
+      "all_stop",
+      "zeroize",
+      "rt_status",
+      "rt_count",
+      "rt_last",
+      "rt_glitch",
+      "node",
+      "task_id",
+      "task_eff",
+      "now_s",
+      "status",
+      "gate",
+      "gate_deny",
+      "env_last",
+      "env_acc",
+      "env_ref",
+      "timebase"
+    ])
+      s.v[k] = 0;
+    s.v.mesh_sync = 7;
+    s.v.tok_cs_n = 1;
+    s.v.uart_tx = 1;
+    s.v.node = 250;
+    s.prev = [0, 0, 0, 1];
+    s.frozen = 0;
+    s.allstop = 0;
+    s.final = [];
+    s.zlatch = 0;
+    s.sealed = 0;
+    s.uartBusy = 0;
+    s.uartCount = 0;
+    s.uartBit = 0;
+    s.cmd = [];
+    s.tx = [];
+    s.txCount = 0;
+    s.packet = [];
+    s.lastSeq = {};
+    s.spiBits = 0;
+    s.spiRx = 0;
+    s.activity = 0;
+  }
+  function updateOutputs(s) {
+    const v = s.v;
+    v.frozen = s.frozen;
+    v.all_stop = s.allstop;
+    v.node = s.regs[2] || 0;
+    v.task_id = s.regs[8] || 0;
+    v.task_eff = s.regs[9] || 0;
+    v.now_s = s.regs[85] || 0;
+    v.oper = num(v, "tp_sync") >> 2 & 1 | s.sealed << 1;
+    v.status = s.frozen << 2 | s.allstop << 3 | Number(s.regs[144] || 0) << 4 | (s.regs[145] ? 512 : 0) | (s.regs[146] ? 1024 : 0) | (num(v, "mesh_sync") >> 2 & 1) << 12 | s.sealed << 17;
+    v.adc_ch5 = s.adc[5];
+    v.adc_ch15 = s.adc[15];
+    const on = [s.alive >>> 23 & 1, s.sealed, 0, s.frozen, s.allstop, s.zlatch, !num(v, "tok_cs_n") ? 1 : 0, s.activity > 0 ? 1 : 0];
+    v.led_n = 255 - on.reduce((a, b, i) => a + (b ? 1 << i : 0), 0);
+  }
+  function readReg(s, a) {
+    const v = s.v;
+    switch (a) {
+      case 2:
+        return s.regs[2] || 0;
+      case 3:
+        return num(v, "status");
+      case 5:
+        return num(v, "oper");
+      case 6:
+        return num(v, "timebase") >>> 0;
+      case 15:
+        return num(v, "gate") >>> 0;
+      case 17:
+        return num(v, "gate_deny");
+      case 37:
+        return 0;
+      case 40:
+        return num(v, "rt_status");
+      case 41:
+        return num(v, "rt_count");
+      case 42:
+        return num(v, "rt_last");
+      case 46:
+        return num(v, "rt_glitch");
+      case 48:
+        return num(v, "rt_count");
+      case 80:
+        return num(v, "env_last");
+      case 81:
+        return num(v, "env_acc");
+      case 82:
+        return num(v, "env_ref");
+      case 87:
+        return s.packetSeq;
+      case 97:
+        return s.sealed << 12 | (!num(v, "tok_cs_n") ? 1 : 0);
+      case 4:
+      case 14:
+      case 96:
+      case 126:
+        return 0;
+      default:
+        return (s.regs[a] || 0) >>> 0;
+    }
+  }
+  function alert(s, code, sev = 1) {
+    const v = s.v;
+    const bit = 1 << code;
+    const status = num(v, "rt_status");
+    const coalesced = s.frozen === 1 && (status & bit) !== 0 && (494 & bit) !== 0 && sev < 2;
+    s.frozen = 1;
+    v.rt_status = status | bit;
+    if (coalesced)
+      s.regs[47] = (s.regs[47] || 0) + 1;
+    else {
+      v.rt_count = num(v, "rt_count") + 1;
+      v.rt_last = sev << 8 | code;
+    }
+    if (sev >= 2)
+      s.allstop = 1;
+    if (sev >= 3) {
+      v.zeroize = 1;
+      s.zlatch = 1;
+      s.sealed = 0;
+      s.regs[144] = 1;
+      for (let k = 0;k < 8; k++)
+        s.regs[160 + k] = 0;
+    }
+    log(s, (coalesced ? "Coalesced alert: " : "Alert: ") + (["", "voltage glitch", "clock glitch", "temperature glitch", "tamper-mesh break", "unknown opcode", "undeclared access", "rate ceiling", "diagnostic drift", "repeated-fault escalation", "broadcast all-stop"][code] || String(code)) + "; safety response latched.");
+  }
+  function gate(s, id, e) {
+    let c = 0;
+    if (e & 1)
+      c = 1;
+    else if (e & 2)
+      c = 2;
+    else if (s.final.includes(id))
+      c = 3;
+    else if (!(e & 128))
+      c = 7;
+    else if (e & 64)
+      c = 8;
+    else if (e & 4)
+      c = 4;
+    else if (e & 8)
+      c = 5;
+    else if (e & 16)
+      c = 6;
+    else if (s.allstop)
+      c = 13;
+    else if (s.frozen)
+      c = 11;
+    else
+      c = 9;
+    if (c === 1 || c === 2) {
+      if (!s.final.includes(id))
+        s.final.push(id);
+      s.regs[18] = (s.regs[18] || 0) + 1;
+    }
+    s.v.gate = e << 16 | id << 8 | c;
+    s.v.gate_deny = num(s.v, "gate_deny") + 1;
+    log(s, "Eight Laws task " + id + ": " + GATES[c] + " (" + hex(c) + ").");
+    return c;
+  }
+  function writeReg(s, a, d) {
+    d = d >>> 0;
+    const r = s.regs;
+    switch (a) {
+      case 2:
+        if (r[147] && d > 0 && d < 255) {
+          r[2] = d;
+          r[147] = 0;
+        } else {
+          r[145] = 1;
+          log(s, "NODE " + d + " refused: reserved address or no operator configuration unlock.");
+        }
+        break;
+      case 4:
+        if (d & 6) {
+          r[145] = 1;
+          log(s, "CTRL cannot clear freeze or all-stop without a verified operator command.");
+        }
+        break;
+      case 8:
+        r[8] = d & 255;
+        break;
+      case 9:
+        r[9] = d & 255;
+        break;
+      case 10:
+        r[10] = d & 255;
+        break;
+      case 11:
+        r[11] = d & 65535;
+        break;
+      case 12:
+      case 19:
+        r[145] = 1;
+        break;
+      case 13:
+        r[13] = d & 1;
+        break;
+      case 14:
+        gate(s, r[8] || 0, r[9] || 0);
+        break;
+      case 24:
+        r[24] = d & 255;
+        break;
+      case 25:
+        if (!s.frozen && !s.allstop) {
+          r[25] = d;
+          r[24] = (r[24] || 0) + 1 & 255;
+        } else
+          r[146] = 1;
+        break;
+      case 26:
+        r[26] = d & 4095;
+        break;
+      case 27:
+        if (!s.frozen && !s.allstop) {
+          r[27] = d & 65535;
+          r[26] = (r[26] || 0) & 3840 | (r[26] || 0) + 1 & 255;
+        } else
+          r[146] = 1;
+        break;
+      case 36:
+        r[36] = d & 7;
+        break;
+      case 37:
+        if (!s.frozen && !s.allstop) {
+          r[160 + (r[36] || 0)] = d;
+          r[36] = (r[36] || 0) + 1 & 7;
+        } else
+          r[146] = 1;
+        break;
+      case 43:
+        r[43] = d & 65535;
+        break;
+      case 44:
+      case 86:
+        r[145] = 1;
+        log(s, "Configuration write refused: operator unlock required.");
+        break;
+      case 45:
+        r[45] = d & 65535;
+        break;
+      case 50:
+        r[50] = d & 511;
+        break;
+      case 84:
+        if (d > 0 && d < 255)
+          r[84] = d;
+        else
+          r[145] = 1;
+        break;
+      case 85:
+        r[85] = d;
+        break;
+      case 96:
+        log(s, "Crypto command " + d + " requested. Use the operator-token control for a virtual SPI read.");
+        break;
+      case 98:
+        r[98] = d & 8191;
+        break;
+      case 99:
+        if ((r[98] || 0) >= 96) {
+          r[99] = d & 255;
+          r[98] = (r[98] || 0) + 1;
+        }
+        break;
+      default:
+        if (WRITABLE.has(a))
+          r[a] = d;
+        else
+          alert(s, 6);
+    }
+    log(s, "UART write " + hex(a) + " ← " + hex(d, 8) + ".");
+  }
+  function uartReceive(s, b) {
+    s.activity = 1048575;
+    s.cmd.push(b);
+    const c = s.cmd;
+    if (c[0] === 82 && c.length === 2) {
+      const a = c[1], d = readReg(s, a);
+      s.uartLog = [...s.uartLog, { cycle: s.cycle, text: "R " + hex(a) + " → " + hex(d, 8) }].slice(-30);
+      s.tx.push(...uartBits(d >>> 24 & 255), ...uartBits(d >>> 16 & 255), ...uartBits(d >>> 8 & 255), ...uartBits(d & 255));
+      s.cmd = [];
+    } else if (c[0] === 87 && c.length === 6) {
+      const a = c[1], d = (c[2] << 24 | c[3] << 16 | c[4] << 8 | c[5]) >>> 0;
+      writeReg(s, a, d);
+      updateOutputs(s);
+      s.uartLog = [...s.uartLog, { cycle: s.cycle, text: "W " + hex(a) + " " + hex(d, 8) + " → K (0x4B)" }].slice(-30);
+      s.tx.push(...uartBits(75));
+      s.cmd = [];
+    } else if (c[0] !== 82 && c[0] !== 87)
+      s.cmd = [];
+  }
+  function uartBits(b) {
+    return [0, ...Array.from({ length: 8 }, (_, i) => b >> i & 1), 1];
+  }
+  function solveEnvelope(s) {
+    const { packet: p, v } = s;
+    const word = (i, n = 4) => {
+      let x = 0;
+      for (let j = 0;j < n; j++)
+        x = x * 256 + p[i + j];
+      return x;
+    };
+    let c = 0;
+    const src = p[12] || 0, dst = p[13] || 0, e = p[28] || 0;
+    const seq = p.length >= 18 ? word(14) : 0;
+    if (s.allstop && dst !== 255)
+      c = 31;
+    else if (p.length < 29 || p.length > 1472)
+      c = 19;
+    else if (word(0) !== 1194472757)
+      c = 16;
+    else if (p[4] !== 1)
+      c = 17;
+    else if (p[6] || p[7] || p[5] & 252)
+      c = 18;
+    else if (word(8) !== p.length - 12)
+      c = 19;
+    else if (s.regs[86] && !(p[5] & 1))
+      c = 20;
+    else if (src === 0 || src === 255)
+      c = 21;
+    else if (dst === 0)
+      c = 22;
+    else if (dst !== s.regs[2] && dst !== 255)
+      c = 2;
+    else if (!s.packetAuth)
+      c = 23;
+    else if (word(22, 2) < 1 || word(22, 2) > 300)
+      c = 24;
+    else if (word(24) > (s.regs[85] || 0) + 5)
+      c = 26;
+    else if ((s.regs[85] || 0) > word(24) + word(22, 2))
+      c = 25;
+    else if (seq <= (s.lastSeq[src] || 0))
+      c = 28;
+    else if (e & 3)
+      c = 29;
+    else if (!(e & 128))
+      c = 32;
+    else if (dst === 255)
+      c = 1;
+    s.packetSeq = seq;
+    v.env_last = (e << 24 | dst << 16 | src << 8 | c) >>> 0;
+    if (c === 0 || c === 1) {
+      v.env_acc = num(v, "env_acc") + 1;
+      s.lastSeq[src] = seq;
+    } else if (c !== 2)
+      v.env_ref = num(v, "env_ref") + 1;
+    if (c === 1)
+      alert(s, 10, 2);
+    log(s, "Sol " + src + " → " + dst + ": " + ENV[c] + " (" + hex(c) + ").");
+    s.packet = [];
+  }
+  function action(s, q, phase) {
+    const a = q[phase];
+    if (!a)
+      return;
+    if (a === "packetStart") {
+      s.packet = [];
+      s.packetAuth = q.data[0];
+    }
+    if (a === "packetEnd")
+      solveEnvelope(s);
+    if (a === "spiStart") {
+      s.spiRx = 0;
+      s.spiBits = 0;
+      s.spiReceived = [];
+    }
+    if (a === "spiEnd") {
+      log(s, "SPI read complete: " + s.spiReceived.map((b) => hex(b)).join(" ") + ". Insertion and this test read do not authenticate the operator.");
+    }
+    if (a === "watch") {
+      log(s, "ADC channel " + num(s.v, "adc_channel") + " stored " + hex(s.adc[num(s.v, "adc_channel")], 4) + ".");
+    }
+  }
+  function prepare(s) {
+    while (!s.active && s.queue.length) {
+      const q = s.queue.shift();
+      if (q.set)
+        Object.assign(s.v, q.set);
+      action(s, q, "pre");
+      if (q.n > 0)
+        s.active = q;
+      else
+        action(s, q, "post");
+    }
+  }
+  function tick(s) {
+    const v = s.v;
+    prepare(s);
+    const old = { ...v };
+    const held = num(old, "rst");
+    s.cycle++;
+    if (!num(v, "rst_n") || !num(v, "pll_lock"))
+      v.rst_sync = 15;
+    else
+      v.rst_sync = num(old, "rst_sync") << 1 & 15;
+    v.rst = num(v, "rst_sync") >> 3 & 1;
+    v.uart_sync = num(old, "uart_sync") << 1 & 3 | num(old, "uart_rx");
+    v.sol_sync = num(old, "sol_sync") << 1 & 7 | num(old, "rx_valid");
+    v.adc_sync = num(old, "adc_sync") << 1 & 3 | num(old, "adc_strobe");
+    v.sol_prev = num(old, "sol_sync") >> 2 & 1;
+    v.adc_prev = num(old, "adc_sync") >> 1 & 1;
+    v.zeroize = 0;
+    s.alive = s.alive + 1 & 16777215;
+    if (held) {
+      clearCore(s);
+      s.adc = Array(16).fill(0);
+    } else {
+      const syncs = [["gv_sync", "glitch_volt"], ["gc_sync", "glitch_clk"], ["gt_sync", "glitch_temp"], ["mesh_sync", "mesh_ok"], ["miso_sync", "tok_miso"], ["tp_sync", "tok_present"]];
+      for (const [chain, pin] of syncs)
+        v[chain] = num(old, chain) << 1 & 7 | num(old, pin);
+      v.sol_valid = 0;
+      v.adc_valid = 0;
+      if (num(old, "sol_sync") >> 2 & 1 && !num(old, "sol_prev")) {
+        v.sol_valid = 1;
+        v.sol_data = num(old, "rx_data");
+        v.sol_last = num(old, "rx_last");
+      }
+      if (num(old, "adc_sync") >> 1 & 1 && !num(old, "adc_prev")) {
+        v.adc_valid = 1;
+        v.adc_data = num(old, "adc_bus");
+        v.adc_channel = num(old, "adc_ch");
+      }
+      if (num(old, "sol_valid"))
+        s.packet.push(num(old, "sol_data"));
+      if (num(old, "adc_valid"))
+        s.adc[num(old, "adc_channel")] = num(old, "adc_data");
+      const sensors = [num(old, "gv_sync") >> 2 & 1, num(old, "gc_sync") >> 2 & 1, num(old, "gt_sync") >> 2 & 1, num(old, "mesh_sync") >> 2 & 1];
+      let glitches = 0;
+      for (let i = 0;i < 3; i++)
+        if (sensors[i] && !s.prev[i]) {
+          glitches++;
+          alert(s, i + 1, 1);
+        }
+      if (glitches) {
+        const g = num(v, "rt_glitch") + glitches;
+        v.rt_glitch = Math.min(15, g);
+        if (g >= 4 && g - glitches < 4)
+          alert(s, 9, 3);
+      }
+      if (!sensors[3] && s.prev[3])
+        alert(s, 4, 3);
+      s.prev = sensors;
+      const rx = num(old, "uart_sync") >> 1 & 1;
+      if (!s.uartBusy) {
+        if (!rx) {
+          s.uartBusy = 1;
+          s.uartCount = Math.floor(s.cpb / 2);
+          s.uartBit = 0;
+        }
+      } else if (s.uartCount !== 0)
+        s.uartCount--;
+      else {
+        s.uartCount = s.cpb - 1;
+        if (s.uartBit === 0) {
+          if (rx)
+            s.uartBusy = 0;
+          else
+            s.uartBit = 1;
+        } else if (s.uartBit <= 8) {
+          s.uartShift = s.uartShift >> 1 | rx << 7;
+          s.uartBit++;
+        } else {
+          s.uartBusy = 0;
+          if (rx)
+            uartReceive(s, s.uartShift & 255);
+        }
+      }
+      if (s.txCount > 0)
+        s.txCount--;
+      if (s.txCount === 0) {
+        if (s.tx.length) {
+          v.uart_tx = s.tx.shift();
+          s.txCount = s.cpb;
+        } else
+          v.uart_tx = 1;
+      }
+      if (s.active && s.active.pre === "spiSample") {
+        s.spiRx = (s.spiRx << 1 | num(old, "miso_sync") >> 2 & 1) & 255;
+        s.spiBits++;
+        if (s.spiBits % 8 === 0) {
+          const index = s.spiBits / 8 - 1;
+          if (index >= 37)
+            s.spiReceived.push(s.spiRx);
+        }
+      }
+      v.timebase = num(old, "timebase") + 1 >>> 0;
+      if (s.activity > 0)
+        s.activity--;
+    }
+    updateOutputs(s);
+    if (s.active) {
+      s.active.n--;
+      if (s.active.n <= 0) {
+        const q = s.active;
+        s.active = null;
+        action(s, q, "post");
+        prepare(s);
+      }
+    }
+    updateOutputs(s);
+  }
+  function setPin(s, k, value) {
+    s.v[k] = value;
+    if ((k === "rst_n" || k === "pll_lock") && !value) {
+      s.v.rst_sync = 15;
+      s.v.rst = 1;
+      s.queue = [];
+      s.active = null;
+      Object.assign(s.v, { uart_rx: 1, rx_valid: 0, rx_last: 0, adc_strobe: 0, tok_sclk: 0, tok_cs_n: 1, tok_miso: 0 });
+    }
+    log(s, k + " = " + value + ((k === "rst_n" || k === "pll_lock") && !value ? " — asynchronous reset asserted." : "."));
+    updateOutputs(s);
+  }
+  function drive(s, set, n, extra = {}) {
+    s.queue.push({ set, n, ...extra });
+  }
+  function available(s) {
+    if (num(s.v, "rst") || !num(s.v, "rst_n") || !num(s.v, "pll_lock")) {
+      log(s, "Transaction not started: release reset and clock the board first.");
+      return false;
+    }
+    if (s.active || s.queue.length) {
+      log(s, "Transaction not started: finish the queued transaction first.");
+      return false;
+    }
+    return true;
+  }
+  function queueUART(s, a, d) {
+    const bytes = d === undefined ? [82, a] : [87, a, d >>> 24 & 255, d >>> 16 & 255, d >>> 8 & 255, d & 255];
+    for (const b of bytes)
+      for (const bit of uartBits(b))
+        drive(s, { uart_rx: bit }, s.cpb);
+    drive(s, { uart_rx: 1 }, 8 + (d === undefined ? 4 : 1) * s.cpb);
+  }
+  function queuePacket(s, src, dst, e, auth) {
+    s.seq++;
+    const p = Array(29).fill(0);
+    const put = (i, n, x) => {
+      for (let j = n - 1;j >= 0; j--) {
+        p[i + j] = x & 255;
+        x = Math.floor(x / 256);
+      }
+    };
+    p.splice(0, 4, 71, 50, 53, 53);
+    p[4] = 1;
+    p[5] = auth ? 1 : 0;
+    put(8, 4, 17);
+    p[12] = src;
+    p[13] = dst;
+    put(14, 4, s.seq);
+    put(18, 4, s.seq);
+    put(22, 2, 30);
+    put(24, 4, s.regs[85] || 0);
+    p[28] = e;
+    drive(s, {}, 0, { pre: "packetStart", data: [auth && s.sealed ? 1 : 0] });
+    p.forEach((b, i) => {
+      drive(s, { rx_data: b, rx_valid: 1, rx_last: i === p.length - 1 ? 1 : 0 }, 6);
+      drive(s, { rx_valid: 0, rx_last: 0 }, 5);
+    });
+    drive(s, {}, 2, { post: "packetEnd" });
+  }
+  function queueSPI(s, b) {
+    if (!s.sealed) {
+      log(s, "SPI session refused: virtual key store is unsealed.");
+      return;
+    }
+    if (!(num(s.v, "tp_sync") >> 2 & 1)) {
+      log(s, "SPI session refused: insert the virtual token and advance three clock cycles.");
+      return;
+    }
+    const response = [...Array(37).fill(0), 90, 48, 49, 50, 51, 52, 53, 54, 55, 0, 1];
+    const request = Array(48).fill(0);
+    request[0] = 165;
+    request[4] = 5;
+    drive(s, { tok_cs_n: 0, tok_sclk: 0 }, 2, { pre: "spiStart" });
+    for (let i = 0;i < 48; i++)
+      for (let j = 7;j >= 0; j--) {
+        const pins = { tok_miso: response[i] >> j & 1, tok_mosi: request[i] >> j & 1 };
+        drive(s, { ...pins, tok_sclk: 0 }, 6);
+        s.queue.push({ set: { tok_sclk: 1 }, n: 1, pre: "spiSample" });
+        drive(s, { tok_sclk: 1 }, 5);
+      }
+    drive(s, { tok_cs_n: 1, tok_sclk: 0, tok_mosi: 0, tok_miso: 0 }, 4, { post: "spiEnd" });
+  }
+  function booted() {
+    const s = initial();
+    s.v.rst_n = 1;
+    s.v.pll_lock = 1;
+    for (let i = 0;i < 7; i++)
+      tick(s);
+    s.sealed = 1;
+    updateOutputs(s);
+    log(s, "Interactive board ready with a simulated provisioned test key store. No physical authentication is performed.");
+    return s;
+  }
+  function ledOn(v, i) {
+    if (v.led_n === null || v.led_n === undefined || typeof v.led_n === "string")
+      return null;
+    return (num(v, "led_n") >> i & 1) === 0 ? 1 : 0;
+  }
+  function App() {
+    const t = useGrokTheme();
+    const live = useRef(null);
+    if (live.current === null)
+      live.current = booted();
+    const [, refresh] = useState(0);
+    const [mode, setMode] = useState("live");
+    const [running, setRunning] = useState(false);
+    const [speed, setSpeed] = useState("slow");
+    const [ri, setRi] = useState(0);
+    const riRef = useRef(0);
+    const [src, setSrc] = useState("20");
+    const [dst, setDst] = useState("250");
+    const [eff, setEff] = useState("128");
+    const [auth, setAuth] = useState(true);
+    const [observe, setObserve] = useState(true);
+    const [control, setControl] = useState(false);
+    const [scada, setScada] = useState(false);
+    const [adc, setAdc] = useState("0xBEEF");
+    const [ch, setCh] = useState("5");
+    const [uartAddr, setUartAddr] = useState("0x00");
+    const [uartData, setUartData] = useState("0x2A");
+    const [uartCommand, setUartCommand] = useState("R 0x00");
+    const [baud, setBaud] = useState("fast");
+    const [regGroup, setRegGroup] = useState("main");
+    const [notice, setNotice] = useState("Board ready. Change a control, then step the clock or run continuously.");
+    const move = (i) => {
+      const n = Math.max(0, Math.min(REPLAY.length - 1, i));
+      riRef.current = n;
+      setRi(n);
+    };
+    const commit = (fn) => {
+      const s = structuredClone(live.current);
+      fn(s);
+      live.current = s;
+      refresh((x) => x + 1);
+    };
+    useEffect(() => {
+      if (!running)
+        return;
+      const timer = setInterval(() => {
+        if (mode === "replay") {
+          const next = riRef.current + (speed === "slow" ? 1 : speed === "medium" ? 3 : 10);
+          if (next >= REPLAY.length - 1) {
+            move(REPLAY.length - 1);
+            setRunning(false);
+          } else
+            move(next);
+        } else {
+          commit((s) => {
+            const count = speed === "slow" ? 1 : speed === "medium" ? 20 : 200;
+            for (let i = 0;i < count; i++)
+              tick(s);
+          });
+        }
+      }, speed === "slow" ? 220 : 100);
+      return () => clearInterval(timer);
+    }, [running, mode, speed]);
+    const s = live.current;
+    const frame = REPLAY[ri];
+    const v = mode === "live" ? s.v : frame.v;
+    const disabled = mode === "replay";
+    const n = (k) => num(v, k);
+    const row = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "center", marginBottom: 12 };
+    const body = { color: t.text.primary, fontFamily: t.font.family, fontSize: t.font.body2.fontSize, lineHeight: t.font.body2.lineHeight };
+    const mono = { fontFamily: t.font.mono };
+    const blue = t.dataviz.categorical[0], yellow = t.dataviz.categorical[1], cyan = t.dataviz.categorical[2];
+    const begin = (fn) => {
+      commit((x) => {
+        if (available(x)) {
+          fn(x);
+          prepare(x);
+          updateOutputs(x);
+        }
+      });
+      setNotice("Transaction queued. Step one clock, run continuously, or complete the queued transaction.");
+    };
+    const toggle = (k, label) => /* @__PURE__ */ h(Toggle, {
+      key: k,
+      label,
+      value: !!n(k),
+      disabled,
+      onChange: (value) => commit((x) => setPin(x, k, value ? 1 : 0))
+    });
+    const startReplay = () => {
+      setMode("replay");
+      move(0);
+      setRunning(true);
+    };
+    const finish = () => commit((x) => {
+      let count = 0;
+      while ((x.active || x.queue.length) && count < 500000) {
+        tick(x);
+        count++;
+      }
+    });
+    const srcN = parse(src), dstN = parse(dst), effN = Number(eff);
+    const valid = (a) => Number.isInteger(a) && a >= 0 && a <= 256;
+    let barrier = "Pass: observation only; no control or SCADA request.";
+    let barrierOK = true;
+    if (!valid(srcN) || !valid(dstN)) {
+      barrier = "Refused: addresses must be integers from 0 to 256.";
+      barrierOK = false;
+    } else if (control || scada || effN & 32) {
+      barrier = "Refused: control, actuation, and SCADA requests cannot cross the zero barrier.";
+      barrierOK = false;
+    } else if (srcN === 256 || dstN === 256) {
+      barrier = srcN === 256 && dstN === 256 ? "Act 256 local loopback: observation only." : "Act 256 stays local: use 256 as both source and destination.";
+      barrierOK = srcN === 256 && dstN === 256;
+    } else if (srcN === 0 || dstN === 0) {
+      barrier = "Refused: Sol 0 is never a routed source or destination.";
+      barrierOK = false;
+    } else if (effN !== 128) {
+      barrier = "Observation check: " + (ENV[effN & 3 ? 29 : !(effN & 128) ? 32 : 0] || "Non-observation effects declared") + ".";
+      if (!barrier.includes("Non-observation"))
+        barrier += " Only the declared observation mask 0x80 passes this check.";
+      barrierOK = false;
+    }
+    if (!observe && valid(srcN) && valid(dstN) && srcN !== 256 && dstN !== 256 && (control || scada || effN & 32)) {
+      barrier = "Host observation-only filter is off. The board will still apply its Eight Laws checks.";
+    }
+    const sendPacket = () => {
+      if (!valid(srcN) || !valid(dstN)) {
+        setNotice("Enter source and destination addresses from 0 to 256.");
+        return;
+      }
+      if (srcN === 256 || dstN === 256) {
+        const msg = srcN === 256 && dstN === 256 && barrierOK ? "Act 256 loopback completed locally; no datagram was driven onto the board." : "Act 256 refused: choose local loopback for both addresses and use observation-only settings.";
+        commit((x) => log(x, msg));
+        setNotice(msg);
+        return;
+      }
+      if (observe && (control || scada || effN & 32)) {
+        const msg = "Zero-barrier refused the control or SCADA request; no datagram was sent.";
+        commit((x) => log(x, msg));
+        setNotice(msg);
+        return;
+      }
+      begin((x) => queuePacket(x, srcN, dstN, effN, auth));
+    };
+    const uartSend = (read) => {
+      const a = parse(uartAddr), d = parse(uartData);
+      if (!Number.isInteger(a) || a < 0 || a > 255) {
+        setNotice("UART address must be between 0x00 and 0xFF.");
+        return;
+      }
+      if (!read && (!Number.isInteger(d) || d < 0 || d > 4294967295)) {
+        setNotice("UART data must be an unsigned 32-bit value.");
+        return;
+      }
+      begin((x) => queueUART(x, a, read ? undefined : d));
+    };
+    const uartExecute = () => {
+      const p = uartCommand.trim().split(/\s+/);
+      const a = parse(p[1] || "");
+      const op = (p[0] || "").toUpperCase();
+      if (!Number.isInteger(a) || a < 0 || a > 255) {
+        setNotice("Use R <address> or W <address> <32-bit value>.");
+        return;
+      }
+      if (op === "R" && p.length === 2) {
+        begin((x) => queueUART(x, a));
+        return;
+      }
+      const d = parse(p[2] || "");
+      if (op === "W" && p.length === 3 && Number.isInteger(d) && d >= 0 && d <= 4294967295) {
+        begin((x) => queueUART(x, a, d));
+        return;
+      }
+      setNotice("Use R <address> or W <address> <32-bit value>. Addresses and values may be decimal or 0x hexadecimal.");
+    };
+    const ledColor = (i) => {
+      const on = ledOn(v, i);
+      return on === 1 ? i >= 3 && i <= 5 ? yellow : i === 7 ? cyan : blue : t.bg.base;
+    };
+    const stage = (label, value, width = 1) => {
+      const text = value === null || value === undefined ? "X" : typeof value === "number" ? width === 1 ? String(value) : String(value) : String(value);
+      return /* @__PURE__ */ h("span", {
+        key: label,
+        style: { display: "inline-flex", alignItems: "center", gap: 5, ...mono, fontSize: 13, color: t.text.primary }
+      }, /* @__PURE__ */ h("span", {
+        style: { color: t.text.secondary }
+      }, label), /* @__PURE__ */ h("span", {
+        style: {
+          display: "inline-block",
+          minWidth: 22,
+          textAlign: "center",
+          padding: "2px 5px",
+          border: "1px solid " + t.border.default,
+          borderRadius: 4,
+          background: value === null || value === undefined ? t.bg.base : Number(value) !== 0 ? t.fill.accentSubtle : t.bg.base,
+          fontWeight: t.weight.semibold
+        }
+      }, text));
+    };
+    const chain = (name, pin, key, count, ball) => {
+      const val = v[key];
+      return /* @__PURE__ */ h("div", {
+        key: name,
+        style: { display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8, padding: "9px 0", borderBottom: "1px solid " + t.border.subtle }
+      }, /* @__PURE__ */ h("span", {
+        style: { ...mono, flex: "1 1 155px", fontSize: 13 }
+      }, name, /* @__PURE__ */ h("span", {
+        style: { color: t.text.secondary }
+      }, " ", ball)), stage("pin", v[pin]), Array.from({ length: count }, (_, i) => /* @__PURE__ */ h("span", {
+        key: i,
+        style: { display: "inline-flex", gap: 8, alignItems: "center" }
+      }, /* @__PURE__ */ h("span", {
+        "aria-hidden": "true",
+        style: { color: t.text.secondary }
+      }, "→"), stage("FF" + (i + 1), val === null || val === undefined ? null : Number(val) >> i & 1))));
+    };
+    const mainRegs = new Set([0, 1, 2, 3, 5, 6, 8, 9, 15, 17, 40, 41, 42, 46, 80, 81, 82, 85, 86]);
+    const replayRegs = { 2: "node", 3: "status", 5: "oper", 6: "timebase", 8: "task_id", 9: "task_eff", 15: "gate", 17: "gate_deny", 40: "rt_status", 41: "rt_count", 42: "rt_last", 46: "rt_glitch", 80: "env_last", 81: "env_acc", 82: "env_ref", 85: "now_s" };
+    const registerValue = (a) => {
+      if (mode === "live")
+        return hex(readReg(s, a), 8);
+      if (a === 0)
+        return hex(1194472757, 8);
+      if (a === 1)
+        return hex(131072, 8);
+      if (replayRegs[a]) {
+        const x = v[replayRegs[a]];
+        return x === null || x === undefined ? "X" : hex(Number(x), 8);
+      }
+      return "—";
+    };
+    const displayedRegs = REGS.filter((r) => regGroup === "all" || mainRegs.has(r[0]));
+    const replayLogs = mode === "replay" ? REPLAY.slice(0, ri + 1).flatMap((f) => f.events.map((e) => ({ cycle: f.cycle, text: e }))).reverse().slice(0, 16) : [];
+    const logs = mode === "live" ? s.logs.slice(0, 16) : replayLogs;
+    const queued = s.queue.reduce((a, q) => a + q.n, 0) + (s.active ? s.active.n : 0);
+    return /* @__PURE__ */ h(Page, {
+      title: "Galactus-255 ECP5-5G Virtual Board Simulator",
+      width: "wide",
+      summary: "Operate the Option C board controls, inspect each clock-domain crossing, and replay a recorded simulation of the actual board RTL."
+    }, /* @__PURE__ */ h(TableOfContents, {
+      items: [
+        { label: "Virtual board", id: "board" },
+        { label: "Peripheral controls", id: "peripherals" },
+        { label: "CDC pipelines", id: "cdc" },
+        { label: "Recorded RTL replay", id: "replay" },
+        { label: "Registers and audit log", id: "registers" },
+        { label: "Verification", id: "verification" }
+      ]
+    }), /* @__PURE__ */ h(Callout, {
+      tone: "info"
+    }, "Cycle-accurate digital twin & RTL simulation — no physical FPGA board flashed."), /* @__PURE__ */ h(Section, {
+      heading: "Virtual board",
+      id: "board"
+    }, /* @__PURE__ */ h("div", {
+      style: row
+    }, /* @__PURE__ */ h(Segmented, {
+      options: [{ value: "live", label: "Interactive controls" }, { value: "replay", label: "RTL trace replay" }],
+      value: mode,
+      onChange: (m) => {
+        setRunning(false);
+        setMode(m);
+      }
+    }), /* @__PURE__ */ h(Button, {
+      label: "Replay Real iverilog Trace",
+      icon: "play",
+      variant: "primary",
+      onClick: startReplay
+    })), /* @__PURE__ */ h("div", {
+      style: row
+    }, /* @__PURE__ */ h(Button, {
+      label: mode === "live" ? "Step 1 clock cycle" : "Next replay frame",
+      onClick: () => {
+        setRunning(false);
+        if (mode === "live")
+          commit(tick);
+        else
+          move(ri + 1);
+      },
+      disabled: mode === "replay" && ri === REPLAY.length - 1
+    }), /* @__PURE__ */ h(Button, {
+      label: running ? "Pause" : mode === "live" ? "Run continuous simulation" : "Play replay",
+      variant: "primary",
+      icon: running ? undefined : "play",
+      onClick: () => {
+        if (!running && mode === "replay" && ri === REPLAY.length - 1)
+          move(0);
+        setRunning(!running);
+      }
+    }), /* @__PURE__ */ h(Select, {
+      label: "Playback speed",
+      value: speed,
+      onChange: setSpeed,
+      options: [{ value: "slow", label: "Slow" }, { value: "medium", label: "Medium" }, { value: "fast", label: "Fast" }]
+    }), mode === "live" && /* @__PURE__ */ h(Button, {
+      label: "Complete queued transaction",
+      onClick: () => {
+        setRunning(false);
+        finish();
+      },
+      disabled: queued === 0
+    }), mode === "live" && /* @__PURE__ */ h(Button, {
+      label: "Restart power-on",
+      icon: "refresh",
+      onClick: () => {
+        setRunning(false);
+        commitRefreshPower();
+      }
+    })), /* @__PURE__ */ h(Text, null, mode === "live" ? "Interactive model · core cycle " + s.cycle.toLocaleString("en-US") + " · " + (n("rst") ? "held in reset" : "running") + " · " + queued.toLocaleString("en-US") + " queued cycles" : "Recorded Icarus Verilog trace · core cycle " + frame.cycle.toLocaleString("en-US") + " · " + SCENARIOS[frame.scenario - 1]), /* @__PURE__ */ h("svg", {
+      viewBox: "0 0 1040 510",
+      role: "img",
+      "aria-label": "Galactus-255 ECP5-5G board diagram with FPGA, clock, operator token and eight LEDs",
+      style: { width: "100%", height: "auto", display: "block", fontFamily: t.font.family }
+    }, /* @__PURE__ */ h("rect", {
+      x: "8",
+      y: "8",
+      width: "1024",
+      height: "494",
+      rx: "18",
+      fill: t.bg.subtle,
+      stroke: t.border.strong,
+      strokeWidth: "2"
+    }), [[30, 30], [1010, 30], [30, 480], [1010, 480]].map(([x, y]) => /* @__PURE__ */ h("circle", {
+      key: x + "-" + y,
+      cx: x,
+      cy: y,
+      r: "9",
+      fill: t.bg.base,
+      stroke: t.border.strong
+    })), /* @__PURE__ */ h("text", {
+      x: "52",
+      y: "43",
+      fill: t.text.primary,
+      fontSize: "20",
+      fontWeight: "600"
+    }, "GALACTUS-255 · OPTION C"), /* @__PURE__ */ h("text", {
+      x: "988",
+      y: "43",
+      textAnchor: "end",
+      fill: t.text.secondary,
+      fontSize: "17"
+    }, "Lattice ECP5-5G Evaluation Board"), [{ x1: 240, y1: 165, x2: 365, y2: 165 }, { x1: 240, y1: 275, x2: 365, y2: 275 }, { x1: 660, y1: 165, x2: 735, y2: 165 }, { x1: 660, y1: 275, x2: 735, y2: 275 }, { x1: 510, y1: 350, x2: 510, y2: 405 }].map((l, i) => /* @__PURE__ */ h("line", {
+      key: i,
+      ...l,
+      stroke: n("rst") ? t.border.strong : blue,
+      strokeWidth: "3"
+    })), /* @__PURE__ */ h("rect", {
+      x: "48",
+      y: "105",
+      width: "192",
+      height: "119",
+      rx: "8",
+      fill: t.bg.base,
+      stroke: t.border.default
+    }), /* @__PURE__ */ h("text", {
+      x: "65",
+      y: "135",
+      fill: t.text.primary,
+      fontSize: "18",
+      fontWeight: "600"
+    }, "EHXPLLL"), /* @__PURE__ */ h("text", {
+      x: "65",
+      y: "164",
+      fill: t.text.primary,
+      fontSize: "17"
+    }, "12 MHz → 48 MHz"), /* @__PURE__ */ h("text", {
+      x: "65",
+      y: "192",
+      fill: t.text.secondary,
+      fontSize: "16"
+    }, "pll_lock = " + show(v.pll_lock)), /* @__PURE__ */ h("text", {
+      x: "65",
+      y: "214",
+      fill: t.text.secondary,
+      fontSize: "14"
+    }, "clk12 · A10"), /* @__PURE__ */ h("rect", {
+      x: "48",
+      y: "250",
+      width: "192",
+      height: "119",
+      rx: "8",
+      fill: t.bg.base,
+      stroke: t.border.default
+    }), /* @__PURE__ */ h("text", {
+      x: "65",
+      y: "280",
+      fill: t.text.primary,
+      fontSize: "18",
+      fontWeight: "600"
+    }, "Operator token"), /* @__PURE__ */ h("text", {
+      x: "65",
+      y: "307",
+      fill: t.text.primary,
+      fontSize: "16"
+    }, "tok_present = " + show(v.tok_present)), /* @__PURE__ */ h("text", {
+      x: "65",
+      y: "332",
+      fill: t.text.secondary,
+      fontSize: "16"
+    }, n("tok_cs_n") ? "SPI idle" : "SPI active · 4 MHz"), /* @__PURE__ */ h("text", {
+      x: "65",
+      y: "355",
+      fill: t.text.secondary,
+      fontSize: "14"
+    }, "PMOD J31 · mode 0"), Array.from({ length: 12 }, (_, i) => /* @__PURE__ */ h("g", {
+      key: i
+    }, /* @__PURE__ */ h("rect", {
+      x: 375 + i * 23,
+      y: "75",
+      width: "10",
+      height: "17",
+      fill: t.border.strong
+    }), /* @__PURE__ */ h("rect", {
+      x: 375 + i * 23,
+      y: "350",
+      width: "10",
+      height: "17",
+      fill: t.border.strong
+    }))), Array.from({ length: 10 }, (_, i) => /* @__PURE__ */ h("g", {
+      key: i
+    }, /* @__PURE__ */ h("rect", {
+      x: "348",
+      y: 110 + i * 23,
+      width: "17",
+      height: "10",
+      fill: t.border.strong
+    }), /* @__PURE__ */ h("rect", {
+      x: "660",
+      y: 110 + i * 23,
+      width: "17",
+      height: "10",
+      fill: t.border.strong
+    }))), /* @__PURE__ */ h("rect", {
+      x: "365",
+      y: "92",
+      width: "295",
+      height: "258",
+      rx: "10",
+      fill: t.bg.elevated,
+      stroke: t.border.strong,
+      strokeWidth: "2"
+    }), /* @__PURE__ */ h("rect", {
+      x: "382",
+      y: "109",
+      width: "261",
+      height: "224",
+      rx: "5",
+      fill: "none",
+      stroke: t.border.default
+    }), /* @__PURE__ */ h("text", {
+      x: "512",
+      y: "151",
+      textAnchor: "middle",
+      fill: t.text.secondary,
+      fontSize: "16"
+    }, "LATTICE SEMICONDUCTOR"), /* @__PURE__ */ h("text", {
+      x: "512",
+      y: "190",
+      textAnchor: "middle",
+      fill: t.text.primary,
+      fontSize: "28",
+      fontWeight: "600"
+    }, "LFE5UM5G-85F"), /* @__PURE__ */ h("text", {
+      x: "512",
+      y: "220",
+      textAnchor: "middle",
+      fill: t.text.secondary,
+      fontSize: "16"
+    }, "CABGA381"), /* @__PURE__ */ h("text", {
+      x: "512",
+      y: "257",
+      textAnchor: "middle",
+      fill: t.text.primary,
+      fontSize: "18"
+    }, n("rst") ? "CORE IN RESET" : "48 MHz CORE ACTIVE"), /* @__PURE__ */ h("text", {
+      x: "512",
+      y: "287",
+      textAnchor: "middle",
+      fill: t.text.primary,
+      fontSize: "17",
+      fontFamily: t.font.mono
+    }, "rst_sync = " + n("rst_sync").toString(2).padStart(4, "0")), /* @__PURE__ */ h("text", {
+      x: "512",
+      y: "314",
+      textAnchor: "middle",
+      fill: t.text.secondary,
+      fontSize: "16"
+    }, "Cycle " + (mode === "live" ? s.cycle : frame.cycle).toLocaleString("en-US")), /* @__PURE__ */ h("rect", {
+      x: "735",
+      y: "77",
+      width: "255",
+      height: "309",
+      rx: "8",
+      fill: t.bg.base,
+      stroke: t.border.default
+    }), /* @__PURE__ */ h("text", {
+      x: "752",
+      y: "104",
+      fill: t.text.primary,
+      fontSize: "18",
+      fontWeight: "600"
+    }, "Status LEDs · active low"), LEDS.map((l, i) => {
+      const on = ledOn(v, i);
+      return /* @__PURE__ */ h("g", {
+        key: i
+      }, /* @__PURE__ */ h("circle", {
+        cx: "765",
+        cy: 130 + i * 33,
+        r: "10",
+        fill: ledColor(i),
+        stroke: on ? ledColor(i) : t.border.strong,
+        strokeWidth: "2"
+      }), /* @__PURE__ */ h("text", {
+        x: "785",
+        y: 135 + i * 33,
+        fill: t.text.primary,
+        fontSize: "16"
+      }, "LED " + i + "  " + l[0]), /* @__PURE__ */ h("text", {
+        x: "974",
+        y: 135 + i * 33,
+        textAnchor: "end",
+        fill: t.text.secondary,
+        fontSize: "14"
+      }, on === null ? "X" : on ? "ON" : "off"));
+    }), /* @__PURE__ */ h("rect", {
+      x: "48",
+      y: "408",
+      width: "280",
+      height: "65",
+      rx: "6",
+      fill: t.bg.base,
+      stroke: t.border.default
+    }), /* @__PURE__ */ h("text", {
+      x: "64",
+      y: "433",
+      fill: t.text.primary,
+      fontSize: "16"
+    }, "Reset · rst_n G2"), /* @__PURE__ */ h("text", {
+      x: "64",
+      y: "458",
+      fill: t.text.secondary,
+      fontSize: "16"
+    }, "rst_n = " + show(v.rst_n) + "   reset = " + show(v.rst)), /* @__PURE__ */ h("rect", {
+      x: "344",
+      y: "408",
+      width: "320",
+      height: "65",
+      rx: "6",
+      fill: t.bg.base,
+      stroke: t.border.default
+    }), /* @__PURE__ */ h("text", {
+      x: "360",
+      y: "433",
+      fill: t.text.primary,
+      fontSize: "16"
+    }, "Sol Lattice · JP8"), /* @__PURE__ */ h("text", {
+      x: "360",
+      y: "458",
+      fill: t.text.secondary,
+      fontSize: "16"
+    }, "rx_data = " + hex(n("rx_data")) + "   valid = " + n("rx_valid") + "   last = " + n("rx_last")), /* @__PURE__ */ h("rect", {
+      x: "680",
+      y: "408",
+      width: "310",
+      height: "65",
+      rx: "6",
+      fill: t.bg.base,
+      stroke: t.border.default
+    }), /* @__PURE__ */ h("text", {
+      x: "696",
+      y: "433",
+      fill: t.text.primary,
+      fontSize: "16"
+    }, "ADC · J39 / J40"), /* @__PURE__ */ h("text", {
+      x: "696",
+      y: "458",
+      fill: t.text.secondary,
+      fontSize: "16"
+    }, hex(n("adc_data"), 4) + "   channel " + n("adc_channel") + "   strobe " + n("adc_strobe"))), /* @__PURE__ */ h(Text, null, disabled ? "Replay is showing recorded RTL values. Switch to Interactive controls to operate the board." : notice)), /* @__PURE__ */ h(Section, {
+      heading: "Peripheral controls",
+      id: "peripherals"
+    }, /* @__PURE__ */ h(Grid, {
+      columns: 3
+    }, /* @__PURE__ */ h("div", {
+      style: body
+    }, /* @__PURE__ */ h("div", {
+      style: { fontWeight: t.weight.semibold, marginBottom: 14 }
+    }, "Reset and PLL"), /* @__PURE__ */ h("div", {
+      style: { display: "grid", gap: 12 }
+    }, toggle("rst_n", "rst_n — release reset (G2)"), toggle("pll_lock", "pll_lock — PLL locked")), /* @__PURE__ */ h("p", null, "Either low signal asserts reset immediately. Release takes four rising clock edges after both are high."), !disabled && /* @__PURE__ */ h(Button, {
+      label: "Provision virtual test state",
+      disabled: !!n("rst") || s.sealed === 1,
+      onClick: () => commit((x) => {
+        x.sealed = 1;
+        updateOutputs(x);
+        log(x, "Simulated test key store provisioned.");
+      })
+    })), /* @__PURE__ */ h("div", {
+      style: body
+    }, /* @__PURE__ */ h("div", {
+      style: { fontWeight: t.weight.semibold, marginBottom: 14 }
+    }, "Operator Token slot"), /* @__PURE__ */ h("div", {
+      style: { marginBottom: 14 }
+    }, toggle("tok_present", "Insert virtual operator token (C8)")), /* @__PURE__ */ h("div", {
+      style: { ...mono, lineHeight: 1.8, marginBottom: 12 }
+    }, /* @__PURE__ */ h("div", null, "tok_sclk C6: ", show(v.tok_sclk)), /* @__PURE__ */ h("div", null, "tok_mosi C7: ", show(v.tok_mosi)), /* @__PURE__ */ h("div", null, "tok_miso E8: ", show(v.tok_miso)), /* @__PURE__ */ h("div", null, "tok_cs_n D8: ", show(v.tok_cs_n))), /* @__PURE__ */ h(Button, {
+      label: "Read virtual token via SPI",
+      disabled,
+      onClick: () => begin((x) => queueSPI(x, 0))
+    }), /* @__PURE__ */ h("p", null, "4 MHz, SPI mode 0. The test response demonstrates token reading only.")), /* @__PURE__ */ h("div", {
+      style: body
+    }, /* @__PURE__ */ h("div", {
+      style: { fontWeight: t.weight.semibold, marginBottom: 14 }
+    }, "Tamper and glitch injection"), /* @__PURE__ */ h("div", {
+      style: { display: "grid", gap: 12 }
+    }, toggle("glitch_volt", "glitch_volt (B8)"), toggle("glitch_clk", "glitch_clk (A7)"), toggle("glitch_temp", "glitch_temp (A8)"), toggle("mesh_ok", "mesh_ok — mesh intact (L19)")), /* @__PURE__ */ h("p", null, "Glitches latch a freeze. Four glitches or a mesh break cause all-stop and zeroize. Restoring the input does not clear the latch."))), /* @__PURE__ */ h(Grid, {
+      columns: 2
+    }, /* @__PURE__ */ h("div", {
+      style: body
+    }, /* @__PURE__ */ h("div", {
+      style: { fontWeight: t.weight.semibold, marginBottom: 14 }
+    }, "Sol Lattice Datagram Sender"), /* @__PURE__ */ h("div", {
+      style: row
+    }, /* @__PURE__ */ h("div", {
+      style: { flex: "1 1 130px" }
+    }, /* @__PURE__ */ h(Input, {
+      label: "Source Act (0–256)",
+      value: src,
+      onChange: setSrc,
+      type: "number"
+    })), /* @__PURE__ */ h("div", {
+      style: { flex: "1 1 130px" }
+    }, /* @__PURE__ */ h(Input, {
+      label: "Destination Act (0–256)",
+      value: dst,
+      onChange: setDst,
+      type: "number"
+    }))), /* @__PURE__ */ h("p", {
+      style: { marginTop: 0 }
+    }, "Source: ", band(srcN), /* @__PURE__ */ h("br", null), "Destination: ", band(dstN)), /* @__PURE__ */ h("div", {
+      style: row
+    }, /* @__PURE__ */ h(Button, {
+      label: "Normal",
+      onClick: () => {
+        setSrc("20");
+        setDst("250");
+      }
+    }), /* @__PURE__ */ h(Button, {
+      label: "Sol 0",
+      onClick: () => {
+        setSrc("20");
+        setDst("0");
+      }
+    }), /* @__PURE__ */ h(Button, {
+      label: "Act 256",
+      onClick: () => {
+        setSrc("256");
+        setDst("256");
+      }
+    })), /* @__PURE__ */ h("div", {
+      style: { display: "grid", gap: 12 }
+    }, /* @__PURE__ */ h(Select, {
+      label: "Declared effects",
+      value: eff,
+      onChange: setEff,
+      options: [
+        { value: "128", label: "0x80 — Declared observation" },
+        { value: "129", label: "0x81 — Law 0 violation" },
+        { value: "130", label: "0x82 — Law 1 violation" },
+        { value: "160", label: "0xA0 — Actuating" },
+        { value: "0", label: "0x00 — No declaration" }
+      ]
+    }), /* @__PURE__ */ h(Toggle, {
+      label: "Authenticated datagram (simulated)",
+      value: auth,
+      onChange: setAuth
+    }), /* @__PURE__ */ h(Toggle, {
+      label: "Zero-barrier observation-only check",
+      value: observe,
+      onChange: setObserve
+    }), /* @__PURE__ */ h(Toggle, {
+      label: "Request control",
+      value: control,
+      onChange: setControl
+    }), /* @__PURE__ */ h(Toggle, {
+      label: "Request SCADA use",
+      value: scada,
+      onChange: setScada
+    })), /* @__PURE__ */ h("p", null, /* @__PURE__ */ h(Status, {
+      tone: barrierOK ? "success" : "warning"
+    }, barrierOK ? "Observation allowed" : "Check refused"), " ", barrier), /* @__PURE__ */ h("div", {
+      style: row
+    }, /* @__PURE__ */ h(Button, {
+      label: "Send datagram",
+      variant: "primary",
+      disabled,
+      onClick: sendPacket
+    }), /* @__PURE__ */ h(Button, {
+      label: "Check zero barrier",
+      onClick: () => setNotice(barrier)
+    }), /* @__PURE__ */ h(Button, {
+      label: "Submit Eight Laws task",
+      disabled,
+      onClick: () => begin((x) => {
+        queueUART(x, 8, 5);
+        queueUART(x, 9, effN);
+        queueUART(x, 14, 1);
+      })
+    })), /* @__PURE__ */ h("p", null, "Last envelope: ", v.env_last === null ? "X" : ENV[n("env_last") & 255] ? ENV[n("env_last") & 255] : hex(n("env_last") & 255), " · accepted ", show(v.env_acc), " · refused ", show(v.env_ref))), /* @__PURE__ */ h("div", {
+      style: body
+    }, /* @__PURE__ */ h("div", {
+      style: { fontWeight: t.weight.semibold, marginBottom: 14 }
+    }, "ADC Channel Injector"), /* @__PURE__ */ h("div", {
+      style: row
+    }, /* @__PURE__ */ h("div", {
+      style: { flex: "1 1 150px" }
+    }, /* @__PURE__ */ h(Input, {
+      label: "adc_bus — 16-bit sample",
+      value: adc,
+      onChange: setAdc
+    })), /* @__PURE__ */ h("div", {
+      style: { flex: "1 1 120px" }
+    }, /* @__PURE__ */ h(Input, {
+      label: "adc_ch — channel 0–15",
+      value: ch,
+      onChange: setCh,
+      type: "number"
+    }))), /* @__PURE__ */ h("div", {
+      style: row
+    }, /* @__PURE__ */ h(Button, {
+      label: "Present data without strobe",
+      disabled,
+      onClick: () => {
+        const a = parse(adc), c = parse(ch);
+        if (!Number.isInteger(a) || a < 0 || a > 65535 || !Number.isInteger(c) || c < 0 || c > 15) {
+          setNotice("ADC needs a 16-bit sample and a channel from 0 to 15.");
+          return;
+        }
+        begin((x) => {
+          x.v.adc_bus = a;
+          x.v.adc_ch = c;
+          x.v.adc_strobe = 0;
+          log(x, "ADC inputs changed without a strobe; stored samples unchanged.");
+        });
+      }
+    }), /* @__PURE__ */ h(Button, {
+      label: "Pulse adc_strobe",
+      variant: "primary",
+      disabled,
+      onClick: () => {
+        const a = parse(adc), c = parse(ch);
+        if (!Number.isInteger(a) || a < 0 || a > 65535 || !Number.isInteger(c) || c < 0 || c > 15) {
+          setNotice("ADC needs a 16-bit sample and a channel from 0 to 15.");
+          return;
+        }
+        begin((x) => {
+          drive(x, { adc_bus: a, adc_ch: c, adc_strobe: 1 }, 5);
+          drive(x, { adc_strobe: 0 }, 5, { post: "watch" });
+        });
+      }
+    })), /* @__PURE__ */ h("p", null, "Channel 5: ", v.adc_ch5 === null ? "X" : hex(n("adc_ch5"), 4), " · Channel 15: ", v.adc_ch15 === null ? "X" : hex(n("adc_ch15"), 4)), /* @__PURE__ */ h("div", {
+      style: { borderTop: "1px solid " + t.border.subtle, margin: "20px 0", paddingTop: 18, fontWeight: t.weight.semibold }
+    }, "UART Host Console"), /* @__PURE__ */ h("div", {
+      style: { ...mono, minHeight: 70, maxHeight: 170, overflowY: "auto", borderBottom: "1px solid " + t.border.subtle, marginBottom: 12 }
+    }, mode === "live" ? s.uartLog.length ? s.uartLog.map((l, i) => /* @__PURE__ */ h("div", {
+      key: i
+    }, "[", l.cycle, "] ", l.text)) : /* @__PURE__ */ h("div", null, "uart_rx P2 and uart_tx P3 · 8N1") : /* @__PURE__ */ h("div", null, "Replay UART: rx ", show(v.uart_rx), " · tx ", show(v.uart_tx))), /* @__PURE__ */ h("div", {
+      style: row
+    }, /* @__PURE__ */ h("div", {
+      style: { flex: "1 1 120px" }
+    }, /* @__PURE__ */ h(Input, {
+      label: "Register address",
+      value: uartAddr,
+      onChange: setUartAddr
+    })), /* @__PURE__ */ h("div", {
+      style: { flex: "1 1 150px" }
+    }, /* @__PURE__ */ h(Input, {
+      label: "Write value",
+      value: uartData,
+      onChange: setUartData
+    }))), /* @__PURE__ */ h("div", {
+      style: row
+    }, /* @__PURE__ */ h(Button, {
+      label: "UART read",
+      disabled,
+      onClick: () => uartSend(true)
+    }), /* @__PURE__ */ h(Button, {
+      label: "UART write",
+      disabled,
+      onClick: () => uartSend(false)
+    })), /* @__PURE__ */ h(Input, {
+      label: "Console command",
+      value: uartCommand,
+      onChange: setUartCommand
+    }), /* @__PURE__ */ h("div", {
+      style: { ...row, marginTop: 10 }
+    }, /* @__PURE__ */ h(Button, {
+      label: "Execute command",
+      disabled,
+      onClick: uartExecute
+    }), /* @__PURE__ */ h(Select, {
+      label: "UART timing",
+      value: baud,
+      disabled: disabled || queued > 0,
+      onChange: (b) => {
+        setBaud(b);
+        commit((x) => {
+          x.cpb = b === "fast" ? 12 : 417;
+        });
+      },
+      options: [{ value: "fast", label: "Accelerated — 4,000,000 baud" }, { value: "default", label: "Board default — 115,200 baud" }]
+    })), /* @__PURE__ */ h("p", null, "Commands: R 0x00 reads ID; W 0x08 0x2A writes TASK_ID. The console accepts decimal and hexadecimal numbers.")))), /* @__PURE__ */ h(Section, {
+      heading: "Option C CDC pipelines",
+      id: "cdc"
+    }, /* @__PURE__ */ h(Text, null, "Each bit moves from FF1 toward the core on rising edges of the 48 MHz core clock."), /* @__PURE__ */ h("div", {
+      style: body
+    }, /* @__PURE__ */ h("div", {
+      style: { ...row, padding: "10px 0", borderBottom: "1px solid " + t.border.subtle }
+    }, /* @__PURE__ */ h("strong", {
+      style: mono
+    }, "rst_sync[3:0]"), [0, 1, 2, 3].map((i) => stage("bit " + i, n("rst_sync") >> i & 1)), stage("core reset", v.rst)), /* @__PURE__ */ h("div", {
+      style: { display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,440px),1fr))", columnGap: 28 }
+    }, chain("uart_rx", "uart_rx", "uart_sync", 2, "P2"), chain("glitch_volt", "glitch_volt", "gv_sync", 3, "B8"), chain("glitch_clk", "glitch_clk", "gc_sync", 3, "A7"), chain("glitch_temp", "glitch_temp", "gt_sync", 3, "A8"), chain("mesh_ok", "mesh_ok", "mesh_sync", 3, "L19"), chain("tok_present", "tok_present", "tp_sync", 3, "C8"), chain("tok_miso", "tok_miso", "miso_sync", 3, "E8"), chain("rx_valid", "rx_valid", "sol_sync", 3, "N17"), chain("adc_strobe", "adc_strobe", "adc_sync", 2, "A9"))), /* @__PURE__ */ h(Table, {
+      columns: ["Capture path", "Input bundle", "Previous strobe", "Captured bundle", "Capture pulse"],
+      rows: [
+        ["Sol Lattice · 9 bits", hex(n("rx_data")) + " · last " + show(v.rx_last), show(v.sol_prev), hex(n("sol_data")) + " · last " + show(v.sol_last), show(v.sol_valid)],
+        ["ADC · 20 bits", hex(n("adc_bus"), 4) + " · ch " + show(v.adc_ch), show(v.adc_prev), hex(n("adc_data"), 4) + " · ch " + show(v.adc_channel), show(v.adc_valid)]
+      ]
+    })), /* @__PURE__ */ h(Section, {
+      heading: "Recorded RTL replay",
+      id: "replay"
+    }, /* @__PURE__ */ h(Text, null, "The recorded run passed 113 of 113 checks in Icarus Verilog on the unmodified Option C board RTL. Long intervals are omitted from playback; original cycle numbers are retained."), /* @__PURE__ */ h("div", {
+      style: row
+    }, /* @__PURE__ */ h(Button, {
+      label: "Replay Real iverilog Trace",
+      icon: "play",
+      variant: "primary",
+      onClick: startReplay
+    }), /* @__PURE__ */ h(Button, {
+      label: "Previous frame",
+      disabled: mode !== "replay" || ri === 0,
+      onClick: () => {
+        setRunning(false);
+        move(ri - 1);
+      }
+    }), /* @__PURE__ */ h(Button, {
+      label: "Next frame",
+      disabled: mode !== "replay" || ri === REPLAY.length - 1,
+      onClick: () => {
+        setRunning(false);
+        move(ri + 1);
+      }
+    }), /* @__PURE__ */ h(Select, {
+      label: "Jump to scenario",
+      value: mode === "replay" ? String(frame.scenario) : "1",
+      onChange: (value) => {
+        setMode("replay");
+        setRunning(false);
+        move(REPLAY.findIndex((f) => f.scenario === Number(value)));
+      },
+      options: SCENARIOS.map((name, i) => ({ value: String(i + 1), label: i + 1 + ". " + name }))
+    })), /* @__PURE__ */ h(Text, null, mode === "replay" ? "Frame " + (ri + 1) + " of " + REPLAY.length + " · " + (frame.time / 1000).toFixed(3) + " µs · " + (frame.events.length ? frame.events.join(" · ") : SCENARIOS[frame.scenario - 1]) : "Start playback or choose a scenario to switch the board, CDC pipelines, and registers to the recorded trace.")), /* @__PURE__ */ h(Section, {
+      heading: "Registers and audit log",
+      id: "registers"
+    }, /* @__PURE__ */ h(Segmented, {
+      options: [{ value: "main", label: "Main registers" }, { value: "all", label: "Complete register map" }],
+      value: regGroup,
+      onChange: setRegGroup
+    }), /* @__PURE__ */ h(Table, {
+      columns: ["Address", "Register", "Access", "Value"],
+      rows: displayedRegs.map((r) => [hex(r[0]), r[1], r[2], registerValue(r[0])])
+    }), mode === "replay" && /* @__PURE__ */ h(Text, null, "A dash marks a register that was not included in the recorded snapshot."), /* @__PURE__ */ h("div", {
+      style: { ...body, maxHeight: 360, overflowY: "auto" }
+    }, logs.map((l, i) => /* @__PURE__ */ h("div", {
+      key: i,
+      style: { display: "flex", flexWrap: "wrap", gap: 12, padding: "7px 0", borderBottom: "1px solid " + t.border.subtle }
+    }, /* @__PURE__ */ h("span", {
+      style: { ...mono, color: t.text.secondary, minWidth: 100 }
+    }, "Cycle ", l.cycle), /* @__PURE__ */ h("span", {
+      style: { flex: "1 1 280px" }
+    }, l.text))))), /* @__PURE__ */ h(Section, {
+      heading: "Verification",
+      id: "verification"
+    }, /* @__PURE__ */ h(Text, null, "Previous verification and implementation results for the Option C design on LFE5UM5G-85F. Timing and resource figures come from synthesis and place-and-route."), /* @__PURE__ */ h(Metrics, {
+      metrics: [
+        { value: "929/929", label: "Verilog checks" },
+        { value: "27/27", label: "Python HIL tests" },
+        { value: "60.96 MHz", label: "ECP5-5G Fmax" },
+        { value: "25,701 / 83,640", label: "Flip-flops" },
+        { value: "32,643", label: "LUT4" }
+      ]
+    }), /* @__PURE__ */ h(Text, null, "The interactive controls model CDC timing, serial transfers, registers, and safety decisions. They simplify authentication and cryptographic processing. The recorded replay contains values captured directly from the RTL. Digital simulation does not model analog metastability, power, or RF behavior."), /* @__PURE__ */ h(Text, null, "Design by Brian Joseph Durgin. Code by Muse, built with help from @grok.")));
+    function commitRefreshPower() {
+      live.current = initial();
+      refresh((x) => x + 1);
+      setNotice("Power-on reset asserted. Turn on rst_n and pll_lock, then step four clock cycles.");
+    }
+  }
+  mount(App);
+})();
+</script></body></html>

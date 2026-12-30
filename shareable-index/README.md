@@ -29,7 +29,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 165 tracked files and 0 tracked subfolders.
+This folder contains 166 tracked files and 0 tracked subfolders.
 
 ## Index
 
@@ -102,6 +102,7 @@ There are no tracked subfolders.
 - [galactus255-fuzz-fault-suite-2026-12-30-9629f13fc731-p1.md](galactus255-fuzz-fault-suite-2026-12-30-9629f13fc731-p1.md)
 - [galactus255-option-c-cdc-2026-12-30-5e4c32967cb3-p1.md](galactus255-option-c-cdc-2026-12-30-5e4c32967cb3-p1.md)
 - [galactus255-python-rtl-cosim-2026-12-30-6fca870c42d7-p1.md](galactus255-python-rtl-cosim-2026-12-30-6fca870c42d7-p1.md)
+- [galactus255-virtual-board-2026-12-30-9f6aa1a72221-p1.md](galactus255-virtual-board-2026-12-30-9f6aa1a72221-p1.md)
 - [galactus_board_pinconstrained_pnr_2026-1-889849b15e4e-p1.md](galactus_board_pinconstrained_pnr_2026-1-889849b15e4e-p1.md)
 - [gateway-board-2026-12-19-e5d931fb2011-p1.md](gateway-board-2026-12-19-e5d931fb2011-p1.md)
 - [gateway_board_fixes_2026-12-19-2a0429ecba19-p1.md](gateway_board_fixes_2026-12-19-2a0429ecba19-p1.md)
