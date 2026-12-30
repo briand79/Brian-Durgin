@@ -14,7 +14,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 4 tracked files and 0 tracked subfolders.
+This folder contains 6 tracked files and 0 tracked subfolders.
 
 ## Index
 
