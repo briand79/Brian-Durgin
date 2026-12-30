@@ -1,0 +1,3 @@
+make_app_icons_and_bundle.py: comments=0 docstrings=0 dollar_signs=0
+test_mobile_scaffold.py: comments=0 docstrings=0 dollar_signs=0
+OMEGA AUDIT: PASS (2 Python files)
