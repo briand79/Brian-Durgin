@@ -1,0 +1,65 @@
+{
+  "package": "Sol Lattice IPv4/UDP-50255 Host Gateway Daemon and ECP5-5G RMII Ethernet MAC + IPv4/UDP Core (Galactus-255)",
+  "date": "2026-12-30",
+  "credit": "Design by Brian Joseph Durgin. Code by Muse, built with help from @grok.",
+  "tb_eth_udp_bridge": {
+    "checks": 547,
+    "passed": 547,
+    "failed": 0,
+    "counters": {
+      "ok": 266,
+      "bad_crc": 2,
+      "bad_ip": 4,
+      "bad_port": 2,
+      "sol0": 4,
+      "other": 0,
+      "overflow": 0
+    }
+  },
+  "tb_board_eth_wrapper": {
+    "checks": 5,
+    "passed": 5,
+    "failed": 0
+  },
+  "pytest_udp_gateway": {
+    "passed": 293,
+    "failed": 0
+  },
+  "omega_audit": {
+    "sol_lattice_udp_gateway.py": {
+      "hash": 0,
+      "dollar": 0,
+      "docstrings": 0
+    },
+    "test_udp_gateway.py": {
+      "hash": 0,
+      "dollar": 0,
+      "docstrings": 0
+    }
+  },
+  "yosys_ecp5_sol_lattice_eth_udp_rx": {
+    "cells": 1372,
+    "CCU2C": 291,
+    "DP16KD": 2,
+    "L6MUX21": 7,
+    "LUT4": 473,
+    "PFUMX": 55,
+    "TRELLIS_FF": 544
+  },
+  "yosys_ecp5_galactus255_board_eth": {
+    "cells": 65874,
+    "$scopeinfo": 42,
+    "CCU2C": 3440,
+    "DP16KD": 41,
+    "EHXPLLL": 1,
+    "L6MUX21": 33,
+    "LUT4": 32645,
+    "MULT18X18D": 2,
+    "PFUMX": 3226,
+    "TRELLIS_DPR16X4": 172,
+    "TRELLIS_FF": 26272
+  },
+  "hardware_status": "RMII Ethernet verified in RTL simulation and Yosys ECP5-5G synthesis only; no place-and-route, bitstream, or physical Ethernet PHY board flash.",
+  "addressing_note": "Uses declared /24 bands (192.168.8.N, 192.168.16.N, 192.168.96.N, 10.168.0.N, 10.216.0.N, 10.246.0.N). SOL_LATTICE_MASTER.py lattice_ip() emits 192.168.0.N for nodes 1..165, which this gateway and RTL reject.",
+  "github_status": "staged for PR, not merged"
+}

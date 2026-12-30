@@ -7,6 +7,7 @@ Choose a section to see its file links.
 
 - [Files in this area](sol-lattice-6c52cc79cca0-p1.md) - 1 files
 - [galactus255-bitstream-gatecheck-2026-12-30/](galactus255-bitstream-gatecheck-2026-12--3b4871595e6e-p1.md) - 20 files
+- [galactus255-eth-udp-gateway-2026-12-30/](galactus255-eth-udp-gateway-2026-12-30-1617bfebac0d-p1.md) - 36 files
 - [galactus255-formal-verification-2026-12-30/](galactus255-formal-verification-2026-12--4d988c0cc4ee-p1.md) - 3 files
 - [galactus255-fuzz-fault-suite-2026-12-30/](galactus255-fuzz-fault-suite-2026-12-30-9629f13fc731-p1.md) - 4 files
 - [galactus255-hardened-v2-2026-12-30/](galactus255-hardened-v2-2026-12-30-60a0deb82841-p1.md) - 22 files
