@@ -1,6 +1,6 @@
-bb21504b251b444ee9d0cbf40fdd5ad67d8dbcb9c007b498d0d6c02cadcbd036  ./README.md
+498dcda336dc9bd0d9d8515038bcc3e5b0973271bf84b621752938970ca1d258  ./README.md
 630267a8f0f5d2228ee9e2c116c9405bd3d5a9389ee62db151031050933163fc  ./android/.gitignore
-5ec870d177f74b68bcc1291326c8e62f2adb8547940ac28c2f6d0bff0942de66  ./android/app/build.gradle
+93b5590028586e8c089a0ce877c693ab526ad793e62ad4fabb53db99f9130c09  ./android/app/build.gradle
 da55c072d6ce3aa579964949b1d6e2b67309262417983bfab4a426ae7b5d389e  ./android/app/src/main/AndroidManifest.xml
 60a5616df67c586f3289cc4a5db9d5f141c4e1c359fc25caf979a8be50f30d7e  ./android/app/src/main/assets/www/icons/apple-touch-icon.png
 54350b752a073cd9fe3b01428082e2ccc71e8920ee823d6c0119c17cf326709d  ./android/app/src/main/assets/www/icons/icon-192.png

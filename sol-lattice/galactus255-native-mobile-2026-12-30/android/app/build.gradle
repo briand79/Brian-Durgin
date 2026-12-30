@@ -2,6 +2,65 @@ plugins {
     id "com.android.application"
 }
 
+def stashedNavReadmes = []
+
+def stashAndroidNavReadmes = {
+    if (!stashedNavReadmes.isEmpty()) {
+        return
+    }
+    def resDir = file("src/main/res")
+    if (!resDir.exists()) {
+        return
+    }
+    resDir.eachFileRecurse { candidate ->
+        if (candidate.isFile() && candidate.name == "README.md") {
+            def backupRoot = new File(projectDir, ".gradle/stashed-nav-readmes")
+            def relative = resDir.toPath().relativize(candidate.toPath()).toString()
+            def backup = new File(backupRoot, relative)
+            backup.parentFile.mkdirs()
+            java.nio.file.Files.move(
+                candidate.toPath(),
+                backup.toPath(),
+                java.nio.file.StandardCopyOption.REPLACE_EXISTING
+            )
+            stashedNavReadmes << [candidate, backup]
+        }
+    }
+}
+
+def restoreAndroidNavReadmes = {
+    stashedNavReadmes.each { pair ->
+        def original = pair[0]
+        def backup = pair[1]
+        if (backup.exists()) {
+            original.parentFile.mkdirs()
+            java.nio.file.Files.move(
+                backup.toPath(),
+                original.toPath(),
+                java.nio.file.StandardCopyOption.REPLACE_EXISTING
+            )
+        }
+    }
+    stashedNavReadmes.clear()
+}
+
+gradle.taskGraph.whenReady { graph ->
+    def needsStash = graph.allTasks.any { task ->
+        task.project == project && task.name.toLowerCase().contains("resource")
+    }
+    if (needsStash) {
+        stashAndroidNavReadmes()
+    }
+}
+
+gradle.buildFinished {
+    restoreAndroidNavReadmes()
+}
+
+Runtime.runtime.addShutdownHook {
+    restoreAndroidNavReadmes()
+}
+
 android {
     namespace "com.sollattice.omegaprime"
     compileSdk 34
