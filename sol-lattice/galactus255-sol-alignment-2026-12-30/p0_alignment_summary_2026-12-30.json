@@ -1,0 +1,63 @@
+{
+  "title": "Sol Lattice and Galactus-255 P0 Alignment Pass (PR 90)",
+  "date": "2026-12-30",
+  "credit": "Design by Brian Joseph Durgin. Code by Muse, built with help from @grok.",
+  "fixes": {
+    "P0-1": "sol_lattice_host_driver.py aligned to uart_bus_bridge.v and REGISTER_MAP.md: big-endian frames, ACK K (0x4B), REG_ID 0x00, REG_NODE 0x02, REG_STATUS 0x03, CR_CMD 0x60, CR_STATUS 0x61, CRAM 0x62/0x63, OP_CMD 0x64, SIG_LEN 0x65, signature buffer 0x800; run_op_auth writes OP_CMD to 0x64 then CR_CMD 2 to 0x60, polls CR_STATUS bit 0, reads result bits [7:4], reports result 6",
+    "P0-2": "sol_lattice_wire_codec.py encodes and decodes the 12-byte G255 header plus fixed 17-byte body, plaintext and ChaCha20-Poly1305 (header AAD, 12-byte nonce, ciphertext, 16-byte tag), flag bit 2 ALL_STOP, Node 255 allowed, Sol 0 and Act 256 refused, 29..1472 byte envelope bounds, SOL_LATTICE_MASTER-style dict bridge",
+    "P0-3": "rtl/sol_lattice_envelope.v restored to A101: 0xFF is Node 255 Science as src and dst, ALL_STOP is flag bit 2 (0x04), Sol 0 refused as src and dst",
+    "P0-4": "galactus255_host_driver.py PIN hash is SHA256(b\"G255/PIN/v1\\x00\" + salt + pin) and result 6 is reported as aborted"
+  },
+  "verification": {
+    "regression_15_testbenches": {
+      "pass": 931,
+      "fail": 0,
+      "redteam_defended": "56/56",
+      "note": "tb_sol_lattice_envelope now has 39 checks (was 37) after the A101 assertion update"
+    },
+    "tb_hardening_v2": {
+      "pass": 147,
+      "fail": 0
+    },
+    "tb_p0_alignment": {
+      "pass": 17,
+      "fail": 0
+    },
+    "pytest_test_p0_alignment_e2e": {
+      "passed": 11,
+      "failed": 0
+    }
+  },
+  "omega_audit": {
+    "sol_lattice_host_driver.py": {
+      "hash_chars": 0,
+      "dollar_chars": 0,
+      "docstrings": 0,
+      "clean": true
+    },
+    "galactus255_host_driver.py": {
+      "hash_chars": 0,
+      "dollar_chars": 0,
+      "docstrings": 0,
+      "clean": true
+    },
+    "sol_lattice_wire_codec.py": {
+      "hash_chars": 0,
+      "dollar_chars": 0,
+      "docstrings": 0,
+      "clean": true
+    },
+    "test_p0_alignment_e2e.py": {
+      "hash_chars": 0,
+      "dollar_chars": 0,
+      "docstrings": 0,
+      "clean": true
+    }
+  },
+  "notes": [
+    "Plaintext codec datagrams are checked on sol_lattice_envelope.v directly with auth_ok=1 because sol_lattice_aead_rx forwards plaintext with auth=0 and the envelope requires authentication.",
+    "ChaCha20-Poly1305 codec datagrams are checked through sol_lattice_aead_rx + sol_lattice_envelope in tb_p0_alignment and on the live compiled galactus255_board in pytest.",
+    "Crypto completion polling timeouts in both drivers were raised to 120 s wall-clock so lockstep co-simulation (about 10 s per LMS verify) does not time out.",
+    "Simulation only; nothing flashed to hardware."
+  ]
+}
