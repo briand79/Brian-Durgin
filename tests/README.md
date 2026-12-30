@@ -19,7 +19,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 7 tracked files and 0 tracked subfolders.
+This folder contains 8 tracked files and 0 tracked subfolders.
 
 ## Index
 
@@ -34,6 +34,7 @@ There are no tracked subfolders.
 - [test_cheat_sheet_launchers.py](test_cheat_sheet_launchers.py)
 - [test_generate_directory_navigation.py](test_generate_directory_navigation.py)
 - [test_generate_shareable_file_index.py](test_generate_shareable_file_index.py)
+- [test_omega_prime_launcher.py](test_omega_prime_launcher.py)
 - [test_setup_lattice.py](test_setup_lattice.py)
 - [test_start_page_links.py](test_start_page_links.py)
 
