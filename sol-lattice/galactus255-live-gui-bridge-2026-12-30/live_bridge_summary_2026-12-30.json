@@ -1,0 +1,317 @@
+{
+  "system": "Sol Lattice AI Omega Prime",
+  "deliverable": "Live Local GUI-to-FPGA Bridge",
+  "date": "2026-12-30",
+  "credit": "Design by Brian Joseph Durgin. Code by Muse, built with help from @grok.",
+  "startup": "python3 sol_lattice_live_gui_bridge.py",
+  "default_http": "http://127.0.0.1:8755",
+  "default_udp_gateway_port": 50255,
+  "live_chip": {
+    "vvp_pid": 1186866,
+    "cmdline": "/home/box/eda_tools/oss-cad-suite/lib/ld-linux-x86-64.so.2 --inhibit-cache --inhibit-rpath  --library-path /home/box/eda_tools/oss-cad-suite/lib /home/box/eda_tools/oss-cad-suite/libexec/vvp -n /tmp/pytest-of-box/pytest-13/build0/galactus255_board_cosim.vvp",
+    "udp_port": 41727,
+    "http_port": 52103
+  },
+  "pytest": {
+    "passed": 15,
+    "failed": 0,
+    "seconds": 76.78,
+    "log": "pytest_live_bridge.log"
+  },
+  "omega_audit": [
+    "galactus255_host_driver.py: hash_chars=0 dollar_chars=0 docstrings=0",
+    "sol_lattice_host_driver.py: hash_chars=0 dollar_chars=0 docstrings=0",
+    "sol_lattice_live_gui_bridge.py: hash_chars=0 dollar_chars=0 docstrings=0",
+    "sol_lattice_udp_gateway.py: hash_chars=0 dollar_chars=0 docstrings=0",
+    "sol_lattice_wire_codec.py: hash_chars=0 dollar_chars=0 docstrings=0",
+    "test_live_gui_bridge.py: hash_chars=0 dollar_chars=0 docstrings=0",
+    "OMEGA AUDIT CLEAN"
+  ],
+  "status_snapshot": {
+    "ID": "0x47323535",
+    "VERSION": "0x00020000",
+    "NODE": 250,
+    "STATUS": "0x00021000",
+    "OPER": "0x00000002",
+    "ENV_ACC": 0,
+    "ENV_REF": 0,
+    "ENV_LAST": "0x00000000",
+    "GATE": "0x00000000",
+    "RT_STATUS": "0x00000000",
+    "TIMEBASE": 2501035,
+    "TIMEBASE_LO": "0x002629AB",
+    "TIMEBASE_HI": "0x00000000"
+  },
+  "timebase": {
+    "first": 2509783,
+    "second": 2518531
+  },
+  "reg_read": {
+    "id": {
+      "addr": 0,
+      "addr_hex": "0x00",
+      "value": 1194472757,
+      "value_hex": "0x47323535",
+      "source": "live vvp galactus255_board UART read"
+    },
+    "node": {
+      "addr": 2,
+      "addr_hex": "0x02",
+      "value": 250,
+      "value_hex": "0x000000FA",
+      "source": "live vvp galactus255_board UART read"
+    }
+  },
+  "reg_write": {
+    "write_5a": {
+      "addr": 8,
+      "addr_hex": "0x08",
+      "written": 90,
+      "written_hex": "0x0000005A",
+      "ack": "0x4B",
+      "readback_before": 0,
+      "readback_before_hex": "0x00000000",
+      "readback_after": 90,
+      "readback_after_hex": "0x0000005A",
+      "status_after": "0x00021000",
+      "source": "live vvp galactus255_board UART write"
+    },
+    "read": {
+      "addr": 8,
+      "addr_hex": "0x08",
+      "value": 90,
+      "value_hex": "0x0000005A",
+      "source": "live vvp galactus255_board UART read"
+    },
+    "write_7": {
+      "addr": 8,
+      "addr_hex": "0x08",
+      "written": 7,
+      "written_hex": "0x00000007",
+      "ack": "0x4B",
+      "readback_before": 90,
+      "readback_before_hex": "0x0000005A",
+      "readback_after": 7,
+      "readback_after_hex": "0x00000007",
+      "status_after": "0x00021000",
+      "source": "live vvp galactus255_board UART write"
+    }
+  },
+  "envelopes": {
+    "normal_node_20_to_250": {
+      "gateway_forwarded": true,
+      "gateway_reason": null,
+      "verdict": "accepted",
+      "env_last_code": "0x00",
+      "registers_before": {
+        "ENV_ACC": 0,
+        "ENV_REF": 0,
+        "ENV_LAST": "0x00000000",
+        "STATUS": "0x00021000"
+      },
+      "registers_after": {
+        "ENV_ACC": 1,
+        "ENV_REF": 0,
+        "ENV_LAST": "0x80FA1400",
+        "STATUS": "0x00021000"
+      },
+      "delta": {
+        "ENV_ACC": 1,
+        "ENV_REF": 0
+      },
+      "all_stop_o": "0",
+      "src_ip": "192.168.16.20",
+      "dst_ip": "10.246.0.250",
+      "envelope_flags": "0x01"
+    },
+    "node255_science_10_246_0_255": {
+      "gateway_forwarded": true,
+      "gateway_reason": null,
+      "verdict": "accepted",
+      "env_last_code": "0x00",
+      "registers_before": {
+        "ENV_ACC": 1,
+        "ENV_REF": 0,
+        "ENV_LAST": "0x80FA1400",
+        "STATUS": "0x00021000"
+      },
+      "registers_after": {
+        "ENV_ACC": 2,
+        "ENV_REF": 0,
+        "ENV_LAST": "0x80FAFF00",
+        "STATUS": "0x00021000"
+      },
+      "delta": {
+        "ENV_ACC": 1,
+        "ENV_REF": 0
+      },
+      "all_stop_o": "0",
+      "src_ip": "10.246.0.255",
+      "dst_ip": "10.246.0.250",
+      "envelope_flags": "0x01"
+    },
+    "replayed_sequence": {
+      "gateway_forwarded": true,
+      "gateway_reason": null,
+      "verdict": "refused by live chip: replayed sequence",
+      "env_last_code": "0x1C",
+      "registers_before": {
+        "ENV_ACC": 2,
+        "ENV_REF": 0,
+        "ENV_LAST": "0x80FAFF00",
+        "STATUS": "0x00021000"
+      },
+      "registers_after": {
+        "ENV_ACC": 2,
+        "ENV_REF": 1,
+        "ENV_LAST": "0x80FA141C",
+        "STATUS": "0x00021000"
+      },
+      "delta": {
+        "ENV_ACC": 0,
+        "ENV_REF": 1
+      },
+      "all_stop_o": "0",
+      "src_ip": "192.168.16.20",
+      "dst_ip": "10.246.0.250",
+      "envelope_flags": "0x01"
+    },
+    "sol0_aead_chip_refusal": {
+      "gateway_forwarded": true,
+      "gateway_reason": null,
+      "verdict": "refused by live chip: src is Sol 0 trust anchor",
+      "env_last_code": "0x15",
+      "registers_before": {
+        "ENV_ACC": 2,
+        "ENV_REF": 1,
+        "ENV_LAST": "0x80FA141C",
+        "STATUS": "0x00021000"
+      },
+      "registers_after": {
+        "ENV_ACC": 2,
+        "ENV_REF": 2,
+        "ENV_LAST": "0x80FA0015",
+        "STATUS": "0x00021000"
+      },
+      "delta": {
+        "ENV_ACC": 0,
+        "ENV_REF": 1
+      },
+      "all_stop_o": "0",
+      "src_ip": null,
+      "dst_ip": "10.246.0.250",
+      "envelope_flags": "0x01"
+    },
+    "sol0_plaintext_gateway_refusal": {
+      "gateway_forwarded": false,
+      "gateway_reason": "envelope names Sol 0",
+      "verdict": "refused by UDP gateway: envelope names Sol 0",
+      "env_last_code": "0x15",
+      "registers_before": {
+        "ENV_ACC": 2,
+        "ENV_REF": 2,
+        "ENV_LAST": "0x80FA0015",
+        "STATUS": "0x00021000"
+      },
+      "registers_after": {
+        "ENV_ACC": 2,
+        "ENV_REF": 2,
+        "ENV_LAST": "0x80FA0015",
+        "STATUS": "0x00021000"
+      },
+      "delta": {
+        "ENV_ACC": 0,
+        "ENV_REF": 0
+      },
+      "all_stop_o": "0",
+      "src_ip": "192.168.16.20",
+      "dst_ip": null,
+      "envelope_flags": "0x00"
+    },
+    "all_stop_flag_bit2": {
+      "gateway_forwarded": true,
+      "gateway_reason": null,
+      "verdict": "accepted ALL_STOP request (flag bit 2)",
+      "env_last_code": "0x01",
+      "registers_before": {
+        "ENV_ACC": 2,
+        "ENV_REF": 2,
+        "ENV_LAST": "0x80FA0015",
+        "STATUS": "0x00021000"
+      },
+      "registers_after": {
+        "ENV_ACC": 3,
+        "ENV_REF": 2,
+        "ENV_LAST": "0x80FA1E01",
+        "STATUS": "0x0002100C"
+      },
+      "delta": {
+        "ENV_ACC": 1,
+        "ENV_REF": 0
+      },
+      "all_stop_o": "1",
+      "src_ip": "192.168.16.30",
+      "dst_ip": "10.246.0.250",
+      "envelope_flags": "0x05",
+      "status_bits_after": {
+        "frozen": true,
+        "all_stop": true,
+        "key_store_sealed": true
+      }
+    }
+  },
+  "final": {
+    "registers": {
+      "ID": "0x47323535",
+      "VERSION": "0x00020000",
+      "NODE": 250,
+      "STATUS": "0x0002100C",
+      "OPER": "0x00000002",
+      "ENV_ACC": 3,
+      "ENV_REF": 2,
+      "ENV_LAST": "0x80FA1E01",
+      "GATE": "0x00000000",
+      "RT_STATUS": "0x00000400",
+      "TIMEBASE": 2607625,
+      "TIMEBASE_LO": "0x0027CA09",
+      "TIMEBASE_HI": "0x00000000"
+    },
+    "bridge_counters": {
+      "http_requests": 24,
+      "status_reads": 8,
+      "reg_reads": 3,
+      "reg_writes": 2,
+      "envelopes_requested": 6,
+      "envelopes_fed_to_chip": 5,
+      "gateway_refused": 1,
+      "codec_refused": 2,
+      "chip_uart_reads": 155,
+      "chip_uart_writes": 2167,
+      "chip_commands": 2347
+    },
+    "udp_gateway": {
+      "host": "127.0.0.1",
+      "port": 41727,
+      "stats": {
+        "rx_udp": 6,
+        "forwarded": 5,
+        "dropped": 1,
+        "sol0_dropped": 1,
+        "all_stop_forwarded": 1,
+        "node255_forwarded": 0,
+        "reverse_sent": 0
+      }
+    }
+  },
+  "cors": {
+    "get_acao": "*",
+    "options_status": 204,
+    "options_methods": "GET, POST, OPTIONS"
+  },
+  "console_browser_check": "headless Chrome loaded http://127.0.0.1:8755/ and rendered live chip connected with ID 0x47323535 (console_screenshot.png)",
+  "notes": [
+    "AEAD envelopes hide src/dst, so a Sol 0 AEAD envelope passes the UDP gateway and is refused by the live chip (ENV_LAST code 0x15, ENV_REF +1). A Sol 0 plaintext envelope is refused by the UDP-50255 gateway (envelope names Sol 0) and never reaches the chip.",
+    "The board default node is 250, so Node 255 Science is exercised as source node 255 (10.246.0.255) sending to node 250.",
+    "Verified in RTL simulation only; no physical ECP5-5G board was flashed."
+  ]
+}
