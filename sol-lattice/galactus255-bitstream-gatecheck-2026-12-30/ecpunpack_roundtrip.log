@@ -1,0 +1,11 @@
+bitstream size: 8268216 bits
+bitstream: reset crc
+bitstream: device ID: 0x81113043
+bitstream: set control reg 0 to 0x40000000
+bitstream: init address
+bitstream: write compression dictionary: 0x06 0x60 0x18 0x05 0x50 0x44 0xa0 0x14
+bitstream: Compressed bitstream found
+bitstream: settings: 91 33 ee
+bitstream: reading 13294 config frames (with 1 dummy bytes)
+bitstream: set USERCODE to 0x00000000
+bitstream: program DONE

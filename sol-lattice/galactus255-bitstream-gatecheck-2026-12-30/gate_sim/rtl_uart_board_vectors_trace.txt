@@ -1,0 +1,28 @@
+SAMPLE after_reset_release t=1041666 uart_tx=1 led_n=x111111x cs_n=1 sclk=0 alert=0 frozen=0 all_stop=0 zeroize=0 rx_busy=0
+PASS reset release: uart_tx idle high
+PASS reset release: rst_n high
+PASS reset release: no all-stop, not frozen
+SAMPLE after_read_id t=521889059 uart_tx=1 led_n=0111111x cs_n=1 sclk=0 alert=0 frozen=0 all_stop=0 zeroize=0 rx_busy=0
+VALUE id=47323535
+PASS UART bridge: read ID register = 'G255'
+VALUE version=00020000
+PASS UART bridge: read VERSION = 2.0
+VALUE write_ack=4b
+PASS UART bridge: write acknowledged ('K')
+VALUE now_s=000186a0
+PASS UART bridge: NOW_S write read back
+VALUE node_default=000000fa
+PASS node address default 250
+VALUE node_after_sol0=000000fa
+PASS Sol 0 refusal: node address 0 write refused, stays 250
+VALUE status_after_sol0=00001200
+PASS Sol 0 refusal: cfg_refused sticky flag set
+PASS LEDs: not sealed, not frozen, no all-stop (active-low)
+PASS operator-token SPI idle (cs_n high, sclk low)
+SAMPLE after_adc t=4412037014 uart_tx=1 led_n=0111111x cs_n=1 sclk=0 alert=0 frozen=0 all_stop=0 zeroize=0 rx_busy=0
+SAMPLE after_tamper_mesh_break t=4412880791 uart_tx=1 led_n=0000011x cs_n=1 sclk=0 alert=0 frozen=1 all_stop=1 zeroize=0 rx_busy=0
+PASS tamper mesh pin: all-stop and frozen latched
+PASS tamper mesh pin: all-stop LED on (active-low)
+SAMPLE after_mesh_restored t=4413714151 uart_tx=1 led_n=0000011x cs_n=1 sclk=0 alert=0 frozen=1 all_stop=1 zeroize=0 rx_busy=0
+PASS tamper latch holds all-stop after mesh restored
+RESULT tb_gate_board_vectors pass=15 fail=0

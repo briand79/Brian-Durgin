@@ -1,0 +1,86 @@
+{
+  "suite": "tb_galactus255_fuzz_fault",
+  "date": "2026-12-30",
+  "credit": "Design by Brian Joseph Durgin. Code by Muse, built with help from @grok.",
+  "simulator": "Icarus Verilog 12.0",
+  "dut": "galactus255_board (Option C, unchanged RTL)",
+  "execution": "five parallel vvp runs, +CAMP=1..5, BAUD=4000000 (12 clocks per bit at 48 MHz)",
+  "campaign_checks_pass": 706,
+  "campaign_checks_fail": 0,
+  "setup_and_final_checks_per_run": {
+    "pass": 7,
+    "fail": 0,
+    "note": "power-on reset, release, provisioning, baseline UART, and 3 end-of-run monitors; repeated identically in each of the 5 runs"
+  },
+  "total_pass_counting_setup_once": 713,
+  "total_fail": 0,
+  "sum_of_run_results_pass": 741,
+  "total_simulated_cycles_sum_of_runs": 13876468,
+  "faults_injected_total": 1074,
+  "hang_events": 0,
+  "uart_tx_framing_errors": 0,
+  "reset_release_errors": 0,
+  "campaigns": [
+    {
+      "id": "A",
+      "name": "randomized corrupted UART frames",
+      "seed": "5eed0a01",
+      "pass": 39,
+      "fail": 0,
+      "faults": 588,
+      "run_cycles": 902878,
+      "run_pass_including_setup_and_final": 46
+    },
+    {
+      "id": "B",
+      "name": "operator token hot-pull during 4 MHz SPI",
+      "seed": "5eed0b02",
+      "pass": 97,
+      "fail": 0,
+      "faults": 61,
+      "run_cycles": 8092627,
+      "run_pass_including_setup_and_final": 104
+    },
+    {
+      "id": "C",
+      "name": "PLL dropout and async reset mid-operation",
+      "seed": "5eed0c03",
+      "pass": 196,
+      "fail": 0,
+      "faults": 76,
+      "run_cycles": 2944834,
+      "run_pass_including_setup_and_final": 203
+    },
+    {
+      "id": "D",
+      "name": "adversarial Sol Lattice datagram storm",
+      "seed": "5eed0d04",
+      "pass": 227,
+      "fail": 0,
+      "faults": 220,
+      "run_cycles": 1210551,
+      "run_pass_including_setup_and_final": 234
+    },
+    {
+      "id": "E",
+      "name": "multi-pin glitch, mesh tamper and ADC fault storms",
+      "seed": "5eed0e05",
+      "pass": 147,
+      "fail": 0,
+      "faults": 129,
+      "run_cycles": 725578,
+      "run_pass_including_setup_and_final": 154
+    }
+  ],
+  "observations": {
+    "A_truncated_uart_frames_after_which_immediate_clean_id_read_failed_before_reset": "12 of 12",
+    "A_random_junk_bursts_after_which_immediate_clean_id_read_failed_before_reset": "0 of 12",
+    "B_hot_pull_trials_ending_with_result_0_and_cfg_unlock_granted": [
+      5,
+      8
+    ],
+    "E_one_clock_voltage_glitch_latched": true,
+    "E_false_clears": 0,
+    "uart_tx_x_cycles_in_campaign_A_from_reading_uninitialized_waveform_ram": 672
+  }
+}

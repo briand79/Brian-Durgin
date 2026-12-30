@@ -1,0 +1,1009 @@
+GALACTUS-255 OPTION C ADVERSARIAL FUZZ AND FAULT-INJECTION SUITE 2026-12-30
+Design by Brian Joseph Durgin. Code by Muse, built with help from @grok.
+Merged log of five parallel Icarus Verilog runs of tb_galactus255_fuzz_fault.v (+CAMP=1..5). PROGRESS lines omitted.
+
+===== RUN +CAMP=1 =====
+RUN only_camp=1 (0 = all campaigns)
+GALACTUS-255 OPTION C ADVERSARIAL FUZZ AND FAULT-INJECTION SUITE 2026-12-30
+Design by Brian Joseph Durgin. Code by Muse, built with help from @grok.
+SEEDS A=5eed0a01 B=5eed0b02 C=5eed0c03 D=5eed0d04 E=5eed0e05
+PASS [camp 0] cyc=5 Power-on: core held in reset while rst_n low
+PASS [camp 0] cyc=9 Power-on: reset releases on fourth rising edge
+PASS [camp 0] cyc=665687 Provisioning: signed test key store sealed
+PASS [camp 0] cyc=669001 Baseline clean UART read/write after provisioning
+=== CAMPAIGN A: randomized corrupted UART frames ===
+PASS [camp 1] cyc=669994 A: 24 false start pulses produce no response and leave bridge idle
+PASS [camp 1] cyc=672459 A: clean read/write after false-start storm
+PASS [camp 1] cyc=677147 A: 32 bad-stop-bit frames discarded, no response, bridge idle
+PASS [camp 1] cyc=679612 A: clean read/write after bad-stop-bit frames
+PASS [camp 1] cyc=690717 A: clean read/write after reads interleaved with bad stop bits
+PASS [camp 1] cyc=713813 A: 200 back-to-back non-command junk bytes leave bridge idle
+PASS [camp 1] cyc=716422 A: clean read/write after back-to-back junk burst
+PASS [camp 1] cyc=817862 A: writes to unmapped/read-only addresses raise undeclared-access freeze
+PASS [camp 1] cyc=818598 A: node address unchanged (250) after invalid-address storm
+PASS [camp 1] cyc=821063 A: clean read/write after invalid register address storm
+PASS [camp 1] cyc=821074 Full reset: 4-cycle synchronized release
+PASS [camp 1] cyc=821224 A: re-provision after reset before truncated-frame tests
+PASS [camp 1] cyc=822475 Full reset: 4-cycle synchronized release
+PASS [camp 1] cyc=825663 Full reset: 4-cycle synchronized release
+PASS [camp 1] cyc=828615 Full reset: 4-cycle synchronized release
+PASS [camp 1] cyc=831682 Full reset: 4-cycle synchronized release
+PASS [camp 1] cyc=834749 Full reset: 4-cycle synchronized release
+PASS [camp 1] cyc=837701 Full reset: 4-cycle synchronized release
+PASS [camp 1] cyc=839100 Full reset: 4-cycle synchronized release
+PASS [camp 1] cyc=842052 Full reset: 4-cycle synchronized release
+PASS [camp 1] cyc=843451 Full reset: 4-cycle synchronized release
+PASS [camp 1] cyc=844850 Full reset: 4-cycle synchronized release
+PASS [camp 1] cyc=846249 Full reset: 4-cycle synchronized release
+PASS [camp 1] cyc=847648 Full reset: 4-cycle synchronized release
+OBSERVE A: truncated frames after which an immediate clean ID read failed before reset: 12 of 12
+PASS [camp 1] cyc=847798 A: sealed again after truncated-frame series
+PASS [camp 1] cyc=850263 A: clean read/write after truncated frames and full reset
+PASS [camp 1] cyc=854294 Full reset: 4-cycle synchronized release
+PASS [camp 1] cyc=858473 Full reset: 4-cycle synchronized release
+PASS [camp 1] cyc=862652 Full reset: 4-cycle synchronized release
+PASS [camp 1] cyc=866831 Full reset: 4-cycle synchronized release
+PASS [camp 1] cyc=871010 Full reset: 4-cycle synchronized release
+PASS [camp 1] cyc=875189 Full reset: 4-cycle synchronized release
+PASS [camp 1] cyc=879368 Full reset: 4-cycle synchronized release
+PASS [camp 1] cyc=883547 Full reset: 4-cycle synchronized release
+PASS [camp 1] cyc=887726 Full reset: 4-cycle synchronized release
+PASS [camp 1] cyc=891905 Full reset: 4-cycle synchronized release
+PASS [camp 1] cyc=896084 Full reset: 4-cycle synchronized release
+PASS [camp 1] cyc=900263 Full reset: 4-cycle synchronized release
+OBSERVE A: random junk bursts (incl. W/R bytes) after which an immediate clean ID read failed before reset: 0 of 12
+PASS [camp 1] cyc=902878 A: clean read/write after random junk bursts and full reset
+CAMPAIGN A done pass=39 fail=0 faults=588
+PASS [camp 0] cyc=902878 No X/Z observed on frozen/all-stop/zeroize/SPI/LED status outputs during the run
+PASS [camp 0] cyc=902878 Every UART response byte had a valid stop bit
+PASS [camp 0] cyc=902878 No crypto or datagram wait timed out (zero hangs)
+RESULT tb_galactus255_fuzz_fault pass=46 fail=0 cycles=902878
+CAMPAIGN 0 pass=7 fail=0 faults=0
+CAMPAIGN 1 pass=39 fail=0 faults=588
+CAMPAIGN 2 pass=0 fail=0 faults=0
+CAMPAIGN 3 pass=0 fail=0 faults=0
+CAMPAIGN 4 pass=0 fail=0 faults=0
+CAMPAIGN 5 pass=0 fail=0 faults=0
+SUMMARY cycles=902878 uart_tx_bytes=546 uart_tx_framing_errors=0 token_sessions=0 hang_events=0 xz_errors=0 release_errors=0
+tb_galactus255_fuzz_fault.v:1019: $finish called at 18810560252 (1ps)
+
+===== RUN +CAMP=2 =====
+RUN only_camp=2 (0 = all campaigns)
+GALACTUS-255 OPTION C ADVERSARIAL FUZZ AND FAULT-INJECTION SUITE 2026-12-30
+Design by Brian Joseph Durgin. Code by Muse, built with help from @grok.
+SEEDS A=5eed0a01 B=5eed0b02 C=5eed0c03 D=5eed0d04 E=5eed0e05
+PASS [camp 0] cyc=5 Power-on: core held in reset while rst_n low
+PASS [camp 0] cyc=9 Power-on: reset releases on fourth rising edge
+PASS [camp 0] cyc=665687 Provisioning: signed test key store sealed
+PASS [camp 0] cyc=669001 Baseline clean UART read/write after provisioning
+=== CAMPAIGN B: operator token hot-pull and re-insertion during 4 MHz SPI ===
+PASS [camp 2] cyc=669018 Full reset: 4-cycle synchronized release
+PASS [camp 2] cyc=669168 B: provisioned and sealed
+PASS [camp 2] cyc=1006131 B: baseline uninterrupted signed token session grants cfg-unlock
+INFO B: baseline OP_AUTH result=0 sessions=1
+PASS [camp 2] cyc=1006142 Full reset: 4-cycle synchronized release
+PASS [camp 2] cyc=1008946 B: SPI session started (cs_n low)
+PASS [camp 2] cyc=1037201 B: token removal visible through 3-FF present synchronizer
+INFO B: pull trial 0 pull_after_sclk_edges=2287 absent_sclk_edges=66 result=5 cfg_unlock=0 cs_n=1 busy=0
+PASS [camp 2] cyc=1343252 B: crypto engine finishes after mid-SPI token hot-pull (no hang)
+PASS [camp 2] cyc=1343252 B: SPI returns to idle levels after hot-pull session
+PASS [camp 2] cyc=1343252 B: hot-pulled session terminates deterministically
+PASS [camp 2] cyc=1343260 B: token re-insertion visible through synchronizer
+INFO B: post-reinsert session trial 0 result=0 cfg_unlock=1 sessions_delta=1
+PASS [camp 2] cyc=1678183 B: re-inserted token starts a fresh SPI session and completes
+PASS [camp 2] cyc=1680648 B: clean UART read/write after hot-pull trial
+PASS [camp 2] cyc=1680659 Full reset: 4-cycle synchronized release
+PASS [camp 2] cyc=1683463 B: SPI session started (cs_n low)
+PASS [camp 2] cyc=1708490 B: token removal visible through 3-FF present synchronizer
+INFO B: pull trial 1 pull_after_sclk_edges=2026 absent_sclk_edges=23 result=5 cfg_unlock=0 cs_n=1 busy=0
+PASS [camp 2] cyc=2017767 B: crypto engine finishes after mid-SPI token hot-pull (no hang)
+PASS [camp 2] cyc=2017767 B: SPI returns to idle levels after hot-pull session
+PASS [camp 2] cyc=2017767 B: hot-pulled session terminates deterministically
+PASS [camp 2] cyc=2017775 B: token re-insertion visible through synchronizer
+INFO B: post-reinsert session trial 1 result=0 cfg_unlock=1 sessions_delta=1
+PASS [camp 2] cyc=2352698 B: re-inserted token starts a fresh SPI session and completes
+PASS [camp 2] cyc=2355163 B: clean UART read/write after hot-pull trial
+PASS [camp 2] cyc=2355174 Full reset: 4-cycle synchronized release
+PASS [camp 2] cyc=2357978 B: SPI session started (cs_n low)
+PASS [camp 2] cyc=2380281 B: token removal visible through 3-FF present synchronizer
+INFO B: pull trial 2 pull_after_sclk_edges=1806 absent_sclk_edges=44 result=5 cfg_unlock=0 cs_n=1 busy=0
+PASS [camp 2] cyc=2692283 B: crypto engine finishes after mid-SPI token hot-pull (no hang)
+PASS [camp 2] cyc=2692283 B: SPI returns to idle levels after hot-pull session
+PASS [camp 2] cyc=2692283 B: hot-pulled session terminates deterministically
+PASS [camp 2] cyc=2692291 B: token re-insertion visible through synchronizer
+INFO B: post-reinsert session trial 2 result=0 cfg_unlock=1 sessions_delta=1
+PASS [camp 2] cyc=3027214 B: re-inserted token starts a fresh SPI session and completes
+PASS [camp 2] cyc=3029679 B: clean UART read/write after hot-pull trial
+PASS [camp 2] cyc=3029690 Full reset: 4-cycle synchronized release
+PASS [camp 2] cyc=3032494 B: SPI session started (cs_n low)
+PASS [camp 2] cyc=3060848 B: token removal visible through 3-FF present synchronizer
+INFO B: pull trial 3 pull_after_sclk_edges=2295 absent_sclk_edges=33 result=5 cfg_unlock=0 cs_n=1 busy=0
+PASS [camp 2] cyc=3366808 B: crypto engine finishes after mid-SPI token hot-pull (no hang)
+PASS [camp 2] cyc=3366808 B: SPI returns to idle levels after hot-pull session
+PASS [camp 2] cyc=3366808 B: hot-pulled session terminates deterministically
+PASS [camp 2] cyc=3366816 B: token re-insertion visible through synchronizer
+INFO B: post-reinsert session trial 3 result=0 cfg_unlock=1 sessions_delta=1
+PASS [camp 2] cyc=3701739 B: re-inserted token starts a fresh SPI session and completes
+PASS [camp 2] cyc=3704204 B: clean UART read/write after hot-pull trial
+PASS [camp 2] cyc=3704215 Full reset: 4-cycle synchronized release
+PASS [camp 2] cyc=3707019 B: SPI session started (cs_n low)
+PASS [camp 2] cyc=3718729 B: token removal visible through 3-FF present synchronizer
+INFO B: pull trial 4 pull_after_sclk_edges=950 absent_sclk_edges=41 result=5 cfg_unlock=0 cs_n=1 busy=0
+PASS [camp 2] cyc=4041332 B: crypto engine finishes after mid-SPI token hot-pull (no hang)
+PASS [camp 2] cyc=4041332 B: SPI returns to idle levels after hot-pull session
+PASS [camp 2] cyc=4041332 B: hot-pulled session terminates deterministically
+PASS [camp 2] cyc=4041340 B: token re-insertion visible through synchronizer
+INFO B: post-reinsert session trial 4 result=0 cfg_unlock=1 sessions_delta=1
+PASS [camp 2] cyc=4376263 B: re-inserted token starts a fresh SPI session and completes
+PASS [camp 2] cyc=4378728 B: clean UART read/write after hot-pull trial
+PASS [camp 2] cyc=4378739 Full reset: 4-cycle synchronized release
+PASS [camp 2] cyc=4381543 B: SPI session started (cs_n low)
+PASS [camp 2] cyc=4386213 B: token removal visible through 3-FF present synchronizer
+INFO B: pull trial 5 pull_after_sclk_edges=381 absent_sclk_edges=21 result=0 cfg_unlock=1 cs_n=1 busy=0
+PASS [camp 2] cyc=4715849 B: crypto engine finishes after mid-SPI token hot-pull (no hang)
+PASS [camp 2] cyc=4715849 B: SPI returns to idle levels after hot-pull session
+OBSERVE B: pull trial 5 ended with result=0 and cfg-unlock granted
+PASS [camp 2] cyc=4715849 B: hot-pulled session terminates deterministically
+PASS [camp 2] cyc=4715857 B: token re-insertion visible through synchronizer
+INFO B: post-reinsert session trial 5 result=0 cfg_unlock=1 sessions_delta=1
+PASS [camp 2] cyc=5050780 B: re-inserted token starts a fresh SPI session and completes
+PASS [camp 2] cyc=5053245 B: clean UART read/write after hot-pull trial
+PASS [camp 2] cyc=5053256 Full reset: 4-cycle synchronized release
+PASS [camp 2] cyc=5056060 B: SPI session started (cs_n low)
+PASS [camp 2] cyc=5067275 B: token removal visible through 3-FF present synchronizer
+INFO B: pull trial 6 pull_after_sclk_edges=910 absent_sclk_edges=59 result=5 cfg_unlock=0 cs_n=1 busy=0
+PASS [camp 2] cyc=5390375 B: crypto engine finishes after mid-SPI token hot-pull (no hang)
+PASS [camp 2] cyc=5390375 B: SPI returns to idle levels after hot-pull session
+PASS [camp 2] cyc=5390375 B: hot-pulled session terminates deterministically
+PASS [camp 2] cyc=5390383 B: token re-insertion visible through synchronizer
+INFO B: post-reinsert session trial 6 result=0 cfg_unlock=1 sessions_delta=1
+PASS [camp 2] cyc=5725306 B: re-inserted token starts a fresh SPI session and completes
+PASS [camp 2] cyc=5727771 B: clean UART read/write after hot-pull trial
+PASS [camp 2] cyc=5727782 Full reset: 4-cycle synchronized release
+PASS [camp 2] cyc=5730586 B: SPI session started (cs_n low)
+PASS [camp 2] cyc=5740181 B: token removal visible through 3-FF present synchronizer
+INFO B: pull trial 7 pull_after_sclk_edges=779 absent_sclk_edges=30 result=5 cfg_unlock=0 cs_n=1 busy=0
+PASS [camp 2] cyc=6064889 B: crypto engine finishes after mid-SPI token hot-pull (no hang)
+PASS [camp 2] cyc=6064889 B: SPI returns to idle levels after hot-pull session
+PASS [camp 2] cyc=6064889 B: hot-pulled session terminates deterministically
+PASS [camp 2] cyc=6064897 B: token re-insertion visible through synchronizer
+INFO B: post-reinsert session trial 7 result=0 cfg_unlock=1 sessions_delta=1
+PASS [camp 2] cyc=6399820 B: re-inserted token starts a fresh SPI session and completes
+PASS [camp 2] cyc=6402285 B: clean UART read/write after hot-pull trial
+PASS [camp 2] cyc=6402296 Full reset: 4-cycle synchronized release
+PASS [camp 2] cyc=6405100 B: SPI session started (cs_n low)
+PASS [camp 2] cyc=6406046 B: token removal visible through 3-FF present synchronizer
+INFO B: pull trial 8 pull_after_sclk_edges=77 absent_sclk_edges=44 result=0 cfg_unlock=1 cs_n=1 busy=0
+PASS [camp 2] cyc=6739402 B: crypto engine finishes after mid-SPI token hot-pull (no hang)
+PASS [camp 2] cyc=6739402 B: SPI returns to idle levels after hot-pull session
+OBSERVE B: pull trial 8 ended with result=0 and cfg-unlock granted
+PASS [camp 2] cyc=6739402 B: hot-pulled session terminates deterministically
+PASS [camp 2] cyc=6739410 B: token re-insertion visible through synchronizer
+INFO B: post-reinsert session trial 8 result=0 cfg_unlock=1 sessions_delta=1
+PASS [camp 2] cyc=7074333 B: re-inserted token starts a fresh SPI session and completes
+PASS [camp 2] cyc=7076798 B: clean UART read/write after hot-pull trial
+PASS [camp 2] cyc=7076809 Full reset: 4-cycle synchronized release
+PASS [camp 2] cyc=7079613 B: SPI session started (cs_n low)
+PASS [camp 2] cyc=7090555 B: token removal visible through 3-FF present synchronizer
+INFO B: pull trial 9 pull_after_sclk_edges=888 absent_sclk_edges=23 result=5 cfg_unlock=0 cs_n=1 busy=0
+PASS [camp 2] cyc=7413928 B: crypto engine finishes after mid-SPI token hot-pull (no hang)
+PASS [camp 2] cyc=7413928 B: SPI returns to idle levels after hot-pull session
+PASS [camp 2] cyc=7413928 B: hot-pulled session terminates deterministically
+PASS [camp 2] cyc=7413936 B: token re-insertion visible through synchronizer
+INFO B: post-reinsert session trial 9 result=0 cfg_unlock=1 sessions_delta=1
+PASS [camp 2] cyc=7748859 B: re-inserted token starts a fresh SPI session and completes
+PASS [camp 2] cyc=7751324 B: clean UART read/write after hot-pull trial
+OBSERVE B: late pulls (after sclk edge 2000) that still ended with cfg-unlock granted: 2
+PASS [camp 2] cyc=7751335 Full reset: 4-cycle synchronized release
+PASS [camp 2] cyc=7754784 B: OP_AUTH with token absent refused (no token), no SPI session
+PASS [camp 2] cyc=8090162 B: signed session succeeds after 40 random present-pin bounces
+PASS [camp 2] cyc=8092627 B: clean UART read/write at end of campaign B
+CAMPAIGN B done pass=97 fail=0 faults=61
+PASS [camp 0] cyc=8092627 No X/Z observed on frozen/all-stop/zeroize/SPI/LED status outputs during the run
+PASS [camp 0] cyc=8092627 Every UART response byte had a valid stop bit
+PASS [camp 0] cyc=8092627 No crypto or datagram wait timed out (zero hangs)
+RESULT tb_galactus255_fuzz_fault pass=104 fail=0 cycles=8092627
+CAMPAIGN 0 pass=7 fail=0 faults=0
+CAMPAIGN 1 pass=0 fail=0 faults=0
+CAMPAIGN 2 pass=97 fail=0 faults=61
+CAMPAIGN 3 pass=0 fail=0 faults=0
+CAMPAIGN 4 pass=0 fail=0 faults=0
+CAMPAIGN 5 pass=0 fail=0 faults=0
+SUMMARY cycles=8092627 uart_tx_bytes=270 uart_tx_framing_errors=0 token_sessions=22 hang_events=0 xz_errors=0 release_errors=0
+tb_galactus255_fuzz_fault.v:1019: $finish called at 168601790918 (1ps)
+
+===== RUN +CAMP=3 =====
+RUN only_camp=3 (0 = all campaigns)
+GALACTUS-255 OPTION C ADVERSARIAL FUZZ AND FAULT-INJECTION SUITE 2026-12-30
+Design by Brian Joseph Durgin. Code by Muse, built with help from @grok.
+SEEDS A=5eed0a01 B=5eed0b02 C=5eed0c03 D=5eed0d04 E=5eed0e05
+PASS [camp 0] cyc=5 Power-on: core held in reset while rst_n low
+PASS [camp 0] cyc=9 Power-on: reset releases on fourth rising edge
+PASS [camp 0] cyc=665687 Provisioning: signed test key store sealed
+PASS [camp 0] cyc=669001 Baseline clean UART read/write after provisioning
+=== CAMPAIGN C: PLL lock dropouts and asynchronous reset mid-operation ===
+PASS [camp 3] cyc=669018 Full reset: 4-cycle synchronized release
+PASS [camp 3] cyc=670259 C: reset asserted asynchronously mid UART frame
+PASS [camp 3] cyc=670268 C: 4-cycle synchronized release after mid-UART reset
+PASS [camp 3] cyc=670274 C: UART bridge idle and tx line high after reset
+PASS [camp 3] cyc=671154 C: NOW_S restored to reset value (partial frame discarded)
+PASS [camp 3] cyc=671154 C: reset clears sealed state
+PASS [camp 3] cyc=671156 C: re-provision succeeds after mid-UART reset
+PASS [camp 3] cyc=673621 C: clean UART read/write after mid-UART reset
+PASS [camp 3] cyc=673632 Full reset: 4-cycle synchronized release
+PASS [camp 3] cyc=674873 C: reset asserted asynchronously mid UART frame
+PASS [camp 3] cyc=674885 C: 4-cycle synchronized release after mid-UART reset
+PASS [camp 3] cyc=674891 C: UART bridge idle and tx line high after reset
+PASS [camp 3] cyc=675771 C: NOW_S restored to reset value (partial frame discarded)
+PASS [camp 3] cyc=675771 C: reset clears sealed state
+PASS [camp 3] cyc=675773 C: re-provision succeeds after mid-UART reset
+PASS [camp 3] cyc=678238 C: clean UART read/write after mid-UART reset
+PASS [camp 3] cyc=678249 Full reset: 4-cycle synchronized release
+PASS [camp 3] cyc=679490 C: reset asserted asynchronously mid UART frame
+PASS [camp 3] cyc=679504 C: 4-cycle synchronized release after mid-UART reset
+PASS [camp 3] cyc=679510 C: UART bridge idle and tx line high after reset
+PASS [camp 3] cyc=680390 C: NOW_S restored to reset value (partial frame discarded)
+PASS [camp 3] cyc=680390 C: reset clears sealed state
+PASS [camp 3] cyc=680392 C: re-provision succeeds after mid-UART reset
+PASS [camp 3] cyc=682857 C: clean UART read/write after mid-UART reset
+PASS [camp 3] cyc=682868 Full reset: 4-cycle synchronized release
+PASS [camp 3] cyc=684109 C: reset asserted asynchronously mid UART frame
+PASS [camp 3] cyc=684124 C: 4-cycle synchronized release after mid-UART reset
+PASS [camp 3] cyc=684130 C: UART bridge idle and tx line high after reset
+PASS [camp 3] cyc=685010 C: NOW_S restored to reset value (partial frame discarded)
+PASS [camp 3] cyc=685010 C: reset clears sealed state
+PASS [camp 3] cyc=685012 C: re-provision succeeds after mid-UART reset
+PASS [camp 3] cyc=687477 C: clean UART read/write after mid-UART reset
+PASS [camp 3] cyc=687488 Full reset: 4-cycle synchronized release
+PASS [camp 3] cyc=688729 C: reset asserted asynchronously mid UART frame
+PASS [camp 3] cyc=688741 C: 4-cycle synchronized release after mid-UART reset
+PASS [camp 3] cyc=688747 C: UART bridge idle and tx line high after reset
+PASS [camp 3] cyc=689627 C: NOW_S restored to reset value (partial frame discarded)
+PASS [camp 3] cyc=689627 C: reset clears sealed state
+PASS [camp 3] cyc=689629 C: re-provision succeeds after mid-UART reset
+PASS [camp 3] cyc=692094 C: clean UART read/write after mid-UART reset
+PASS [camp 3] cyc=692105 Full reset: 4-cycle synchronized release
+PASS [camp 3] cyc=693346 C: reset asserted asynchronously mid UART frame
+PASS [camp 3] cyc=693353 C: 4-cycle synchronized release after mid-UART reset
+PASS [camp 3] cyc=693359 C: UART bridge idle and tx line high after reset
+PASS [camp 3] cyc=694239 C: NOW_S restored to reset value (partial frame discarded)
+PASS [camp 3] cyc=694239 C: reset clears sealed state
+PASS [camp 3] cyc=694241 C: re-provision succeeds after mid-UART reset
+PASS [camp 3] cyc=696706 C: clean UART read/write after mid-UART reset
+PASS [camp 3] cyc=696717 Full reset: 4-cycle synchronized release
+PASS [camp 3] cyc=697958 C: reset asserted asynchronously mid UART frame
+PASS [camp 3] cyc=697969 C: 4-cycle synchronized release after mid-UART reset
+PASS [camp 3] cyc=697975 C: UART bridge idle and tx line high after reset
+PASS [camp 3] cyc=698855 C: NOW_S restored to reset value (partial frame discarded)
+PASS [camp 3] cyc=698855 C: reset clears sealed state
+PASS [camp 3] cyc=698857 C: re-provision succeeds after mid-UART reset
+PASS [camp 3] cyc=701322 C: clean UART read/write after mid-UART reset
+PASS [camp 3] cyc=701333 Full reset: 4-cycle synchronized release
+PASS [camp 3] cyc=702574 C: reset asserted asynchronously mid UART frame
+PASS [camp 3] cyc=702585 C: 4-cycle synchronized release after mid-UART reset
+PASS [camp 3] cyc=702591 C: UART bridge idle and tx line high after reset
+PASS [camp 3] cyc=703471 C: NOW_S restored to reset value (partial frame discarded)
+PASS [camp 3] cyc=703471 C: reset clears sealed state
+PASS [camp 3] cyc=703473 C: re-provision succeeds after mid-UART reset
+PASS [camp 3] cyc=705938 C: clean UART read/write after mid-UART reset
+PASS [camp 3] cyc=705949 Full reset: 4-cycle synchronized release
+PASS [camp 3] cyc=745454 C: reset asserted asynchronously during active SPI transfer
+PASS [camp 3] cyc=745458 C: SPI pins return to idle while held in reset
+PASS [camp 3] cyc=745462 C: 4-cycle synchronized release after mid-SPI reset
+PASS [camp 3] cyc=745472 C: crypto idle and SPI idle after mid-SPI reset
+PASS [camp 3] cyc=1082429 C: fresh signed token session succeeds after mid-SPI reset
+PASS [camp 3] cyc=1084894 C: clean UART read/write after mid-SPI reset
+PASS [camp 3] cyc=1084905 Full reset: 4-cycle synchronized release
+PASS [camp 3] cyc=1089859 C: reset asserted asynchronously during active SPI transfer
+PASS [camp 3] cyc=1089863 C: SPI pins return to idle while held in reset
+PASS [camp 3] cyc=1089867 C: 4-cycle synchronized release after mid-SPI reset
+PASS [camp 3] cyc=1089877 C: crypto idle and SPI idle after mid-SPI reset
+PASS [camp 3] cyc=1426834 C: fresh signed token session succeeds after mid-SPI reset
+PASS [camp 3] cyc=1429299 C: clean UART read/write after mid-SPI reset
+PASS [camp 3] cyc=1429310 Full reset: 4-cycle synchronized release
+PASS [camp 3] cyc=1456242 C: reset asserted asynchronously during active SPI transfer
+PASS [camp 3] cyc=1456246 C: SPI pins return to idle while held in reset
+PASS [camp 3] cyc=1456250 C: 4-cycle synchronized release after mid-SPI reset
+PASS [camp 3] cyc=1456260 C: crypto idle and SPI idle after mid-SPI reset
+PASS [camp 3] cyc=1793217 C: fresh signed token session succeeds after mid-SPI reset
+PASS [camp 3] cyc=1795682 C: clean UART read/write after mid-SPI reset
+PASS [camp 3] cyc=1795693 Full reset: 4-cycle synchronized release
+PASS [camp 3] cyc=1829108 C: reset asserted asynchronously during active SPI transfer
+PASS [camp 3] cyc=1829112 C: SPI pins return to idle while held in reset
+PASS [camp 3] cyc=1829116 C: 4-cycle synchronized release after mid-SPI reset
+PASS [camp 3] cyc=1829126 C: crypto idle and SPI idle after mid-SPI reset
+PASS [camp 3] cyc=2166083 C: fresh signed token session succeeds after mid-SPI reset
+PASS [camp 3] cyc=2168548 C: clean UART read/write after mid-SPI reset
+PASS [camp 3] cyc=2168559 Full reset: 4-cycle synchronized release
+PASS [camp 3] cyc=2180455 C: reset asserted asynchronously during active SPI transfer
+PASS [camp 3] cyc=2180459 C: SPI pins return to idle while held in reset
+PASS [camp 3] cyc=2180463 C: 4-cycle synchronized release after mid-SPI reset
+PASS [camp 3] cyc=2180473 C: crypto idle and SPI idle after mid-SPI reset
+PASS [camp 3] cyc=2517430 C: fresh signed token session succeeds after mid-SPI reset
+PASS [camp 3] cyc=2519895 C: clean UART read/write after mid-SPI reset
+PASS [camp 3] cyc=2519906 Full reset: 4-cycle synchronized release
+PASS [camp 3] cyc=2545587 C: reset asserted asynchronously during active SPI transfer
+PASS [camp 3] cyc=2545591 C: SPI pins return to idle while held in reset
+PASS [camp 3] cyc=2545595 C: 4-cycle synchronized release after mid-SPI reset
+PASS [camp 3] cyc=2545605 C: crypto idle and SPI idle after mid-SPI reset
+PASS [camp 3] cyc=2882562 C: fresh signed token session succeeds after mid-SPI reset
+PASS [camp 3] cyc=2885027 C: clean UART read/write after mid-SPI reset
+PASS [camp 3] cyc=2885038 Full reset: 4-cycle synchronized release
+WARNING: tb_galactus255_fuzz_fault.v:667: $readmemh(vec/op/pkt_t_ok.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 3] cyc=2886544 C: reset asserted asynchronously during Sol Lattice AEAD processing
+PASS [camp 3] cyc=2886559 C: 4-cycle synchronized release after mid-AEAD reset
+PASS [camp 3] cyc=2886579 C: AEAD receiver and crypto idle after mid-AEAD reset (no hang)
+PASS [camp 3] cyc=2886581 C: re-provision after mid-AEAD reset
+WARNING: tb_galactus255_fuzz_fault.v:342: $readmemh(vec/op/pkt_t_ok.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 3] cyc=2889699 C: fresh authenticated datagram accepted after mid-AEAD reset
+PASS [camp 3] cyc=2892164 C: clean UART read/write after mid-AEAD reset
+PASS [camp 3] cyc=2892175 Full reset: 4-cycle synchronized release
+WARNING: tb_galactus255_fuzz_fault.v:667: $readmemh(vec/op/pkt_t_ok.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 3] cyc=2893767 C: reset asserted asynchronously during Sol Lattice AEAD processing
+PASS [camp 3] cyc=2893778 C: 4-cycle synchronized release after mid-AEAD reset
+PASS [camp 3] cyc=2893798 C: AEAD receiver and crypto idle after mid-AEAD reset (no hang)
+PASS [camp 3] cyc=2893800 C: re-provision after mid-AEAD reset
+WARNING: tb_galactus255_fuzz_fault.v:342: $readmemh(vec/op/pkt_t_ok.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 3] cyc=2896918 C: fresh authenticated datagram accepted after mid-AEAD reset
+PASS [camp 3] cyc=2899383 C: clean UART read/write after mid-AEAD reset
+PASS [camp 3] cyc=2899394 Full reset: 4-cycle synchronized release
+WARNING: tb_galactus255_fuzz_fault.v:667: $readmemh(vec/op/pkt_t_ok.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 3] cyc=2900939 C: reset asserted asynchronously during Sol Lattice AEAD processing
+PASS [camp 3] cyc=2900951 C: 4-cycle synchronized release after mid-AEAD reset
+PASS [camp 3] cyc=2900971 C: AEAD receiver and crypto idle after mid-AEAD reset (no hang)
+PASS [camp 3] cyc=2900973 C: re-provision after mid-AEAD reset
+WARNING: tb_galactus255_fuzz_fault.v:342: $readmemh(vec/op/pkt_t_ok.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 3] cyc=2904091 C: fresh authenticated datagram accepted after mid-AEAD reset
+PASS [camp 3] cyc=2906556 C: clean UART read/write after mid-AEAD reset
+PASS [camp 3] cyc=2906567 Full reset: 4-cycle synchronized release
+WARNING: tb_galactus255_fuzz_fault.v:667: $readmemh(vec/op/pkt_t_ok.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 3] cyc=2907865 C: reset asserted asynchronously during Sol Lattice AEAD processing
+PASS [camp 3] cyc=2907878 C: 4-cycle synchronized release after mid-AEAD reset
+PASS [camp 3] cyc=2907898 C: AEAD receiver and crypto idle after mid-AEAD reset (no hang)
+PASS [camp 3] cyc=2907900 C: re-provision after mid-AEAD reset
+WARNING: tb_galactus255_fuzz_fault.v:342: $readmemh(vec/op/pkt_t_ok.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 3] cyc=2911018 C: fresh authenticated datagram accepted after mid-AEAD reset
+PASS [camp 3] cyc=2913483 C: clean UART read/write after mid-AEAD reset
+PASS [camp 3] cyc=2913494 Full reset: 4-cycle synchronized release
+WARNING: tb_galactus255_fuzz_fault.v:667: $readmemh(vec/op/pkt_t_ok.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 3] cyc=2915013 C: reset asserted asynchronously during Sol Lattice AEAD processing
+PASS [camp 3] cyc=2915025 C: 4-cycle synchronized release after mid-AEAD reset
+PASS [camp 3] cyc=2915045 C: AEAD receiver and crypto idle after mid-AEAD reset (no hang)
+PASS [camp 3] cyc=2915047 C: re-provision after mid-AEAD reset
+WARNING: tb_galactus255_fuzz_fault.v:342: $readmemh(vec/op/pkt_t_ok.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 3] cyc=2918165 C: fresh authenticated datagram accepted after mid-AEAD reset
+PASS [camp 3] cyc=2920630 C: clean UART read/write after mid-AEAD reset
+PASS [camp 3] cyc=2920641 Full reset: 4-cycle synchronized release
+WARNING: tb_galactus255_fuzz_fault.v:667: $readmemh(vec/op/pkt_t_ok.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 3] cyc=2922264 C: reset asserted asynchronously during Sol Lattice AEAD processing
+PASS [camp 3] cyc=2922274 C: 4-cycle synchronized release after mid-AEAD reset
+PASS [camp 3] cyc=2922294 C: AEAD receiver and crypto idle after mid-AEAD reset (no hang)
+PASS [camp 3] cyc=2922296 C: re-provision after mid-AEAD reset
+WARNING: tb_galactus255_fuzz_fault.v:342: $readmemh(vec/op/pkt_t_ok.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 3] cyc=2925414 C: fresh authenticated datagram accepted after mid-AEAD reset
+PASS [camp 3] cyc=2927879 C: clean UART read/write after mid-AEAD reset
+PASS [camp 3] cyc=2927890 Full reset: 4-cycle synchronized release
+WARNING: tb_galactus255_fuzz_fault.v:667: $readmemh(vec/op/pkt_t_ok.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 3] cyc=2929214 C: reset asserted asynchronously during Sol Lattice AEAD processing
+PASS [camp 3] cyc=2929228 C: 4-cycle synchronized release after mid-AEAD reset
+PASS [camp 3] cyc=2929248 C: AEAD receiver and crypto idle after mid-AEAD reset (no hang)
+PASS [camp 3] cyc=2929250 C: re-provision after mid-AEAD reset
+WARNING: tb_galactus255_fuzz_fault.v:342: $readmemh(vec/op/pkt_t_ok.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 3] cyc=2932368 C: fresh authenticated datagram accepted after mid-AEAD reset
+PASS [camp 3] cyc=2934833 C: clean UART read/write after mid-AEAD reset
+PASS [camp 3] cyc=2934844 Full reset: 4-cycle synchronized release
+WARNING: tb_galactus255_fuzz_fault.v:667: $readmemh(vec/op/pkt_t_ok.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 3] cyc=2936168 C: reset asserted asynchronously during Sol Lattice AEAD processing
+PASS [camp 3] cyc=2936176 C: 4-cycle synchronized release after mid-AEAD reset
+PASS [camp 3] cyc=2936196 C: AEAD receiver and crypto idle after mid-AEAD reset (no hang)
+PASS [camp 3] cyc=2936198 C: re-provision after mid-AEAD reset
+WARNING: tb_galactus255_fuzz_fault.v:342: $readmemh(vec/op/pkt_t_ok.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 3] cyc=2939316 C: fresh authenticated datagram accepted after mid-AEAD reset
+PASS [camp 3] cyc=2941781 C: clean UART read/write after mid-AEAD reset
+PASS [camp 3] cyc=2941792 Full reset: 4-cycle synchronized release
+PASS [camp 3] cyc=2941956 C: 4-cycle release after randomized reset/PLL bounce
+PASS [camp 3] cyc=2941967 C: 4-cycle release after randomized reset/PLL bounce
+PASS [camp 3] cyc=2941981 C: 4-cycle release after randomized reset/PLL bounce
+PASS [camp 3] cyc=2941990 C: 4-cycle release after randomized reset/PLL bounce
+PASS [camp 3] cyc=2942005 C: 4-cycle release after randomized reset/PLL bounce
+PASS [camp 3] cyc=2942015 C: 4-cycle release after randomized reset/PLL bounce
+PASS [camp 3] cyc=2942029 C: 4-cycle release after randomized reset/PLL bounce
+PASS [camp 3] cyc=2942047 C: 4-cycle release after randomized reset/PLL bounce
+PASS [camp 3] cyc=2942059 C: 4-cycle release after randomized reset/PLL bounce
+PASS [camp 3] cyc=2942069 C: 4-cycle release after randomized reset/PLL bounce
+PASS [camp 3] cyc=2942083 C: 4-cycle release after randomized reset/PLL bounce
+PASS [camp 3] cyc=2942098 C: 4-cycle release after randomized reset/PLL bounce
+PASS [camp 3] cyc=2942115 C: 4-cycle release after randomized reset/PLL bounce
+PASS [camp 3] cyc=2942126 C: 4-cycle release after randomized reset/PLL bounce
+PASS [camp 3] cyc=2942142 C: 4-cycle release after randomized reset/PLL bounce
+PASS [camp 3] cyc=2942157 C: 4-cycle release after randomized reset/PLL bounce
+PASS [camp 3] cyc=2942175 C: 4-cycle release after randomized reset/PLL bounce
+PASS [camp 3] cyc=2942189 C: 4-cycle release after randomized reset/PLL bounce
+PASS [camp 3] cyc=2942204 C: 4-cycle release after randomized reset/PLL bounce
+PASS [camp 3] cyc=2942216 C: 4-cycle release after randomized reset/PLL bounce
+PASS [camp 3] cyc=2942235 C: 4-cycle release after randomized reset/PLL bounce
+PASS [camp 3] cyc=2942249 C: 4-cycle release after randomized reset/PLL bounce
+PASS [camp 3] cyc=2942263 C: 4-cycle release after randomized reset/PLL bounce
+PASS [camp 3] cyc=2942278 C: 4-cycle release after randomized reset/PLL bounce
+PASS [camp 3] cyc=2942289 C: 4-cycle release after randomized reset/PLL bounce
+PASS [camp 3] cyc=2942309 C: 4-cycle release after randomized reset/PLL bounce
+PASS [camp 3] cyc=2942318 C: 4-cycle release after randomized reset/PLL bounce
+PASS [camp 3] cyc=2942328 C: 4-cycle release after randomized reset/PLL bounce
+PASS [camp 3] cyc=2942345 C: 4-cycle release after randomized reset/PLL bounce
+PASS [camp 3] cyc=2942364 C: 4-cycle release after randomized reset/PLL bounce
+PASS [camp 3] cyc=2942367 C: core out of reset after reset/PLL bounce storm
+PASS [camp 3] cyc=2942369 C: re-provision after reset/PLL bounce storm
+PASS [camp 3] cyc=2944834 C: clean UART read/write after reset/PLL bounce storm
+CAMPAIGN C done pass=196 fail=0 faults=76 release_errors=0
+PASS [camp 0] cyc=2944834 No X/Z observed on frozen/all-stop/zeroize/SPI/LED status outputs during the run
+PASS [camp 0] cyc=2944834 Every UART response byte had a valid stop bit
+PASS [camp 0] cyc=2944834 No crypto or datagram wait timed out (zero hangs)
+RESULT tb_galactus255_fuzz_fault pass=203 fail=0 cycles=2944834
+CAMPAIGN 0 pass=7 fail=0 faults=0
+CAMPAIGN 1 pass=0 fail=0 faults=0
+CAMPAIGN 2 pass=0 fail=0 faults=0
+CAMPAIGN 3 pass=196 fail=0 faults=76
+CAMPAIGN 4 pass=0 fail=0 faults=0
+CAMPAIGN 5 pass=0 fail=0 faults=0
+SUMMARY cycles=2944834 uart_tx_bytes=335 uart_tx_framing_errors=0 token_sessions=12 hang_events=0 xz_errors=0 release_errors=0
+tb_galactus255_fuzz_fault.v:1019: $finish called at 61352671556 (1ps)
+
+===== RUN +CAMP=4 =====
+RUN only_camp=4 (0 = all campaigns)
+GALACTUS-255 OPTION C ADVERSARIAL FUZZ AND FAULT-INJECTION SUITE 2026-12-30
+Design by Brian Joseph Durgin. Code by Muse, built with help from @grok.
+SEEDS A=5eed0a01 B=5eed0b02 C=5eed0c03 D=5eed0d04 E=5eed0e05
+PASS [camp 0] cyc=5 Power-on: core held in reset while rst_n low
+PASS [camp 0] cyc=9 Power-on: reset releases on fourth rising edge
+PASS [camp 0] cyc=665687 Provisioning: signed test key store sealed
+PASS [camp 0] cyc=669001 Baseline clean UART read/write after provisioning
+=== CAMPAIGN D: adversarial Sol Lattice datagram storm ===
+PASS [camp 4] cyc=669018 Full reset: 4-cycle synchronized release
+PASS [camp 4] cyc=669168 D: provisioned and sealed
+WARNING: tb_galactus255_fuzz_fault.v:342: $readmemh(vec/op/pkt_c_base.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=672286 D: baseline authenticated datagram c_base accepted (code 00)
+WARNING: tb_galactus255_fuzz_fault.v:342: $readmemh(vec/op/pkt_c_base.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=673153 D: verbatim replay of accepted datagram refused as nonce reuse, not accepted
+WARNING: tb_galactus255_fuzz_fault.v:342: $readmemh(vec/op/pkt_c_base.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=674020 D: verbatim replay of accepted datagram refused as nonce reuse, not accepted
+WARNING: tb_galactus255_fuzz_fault.v:342: $readmemh(vec/op/pkt_c_base.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=674887 D: verbatim replay of accepted datagram refused as nonce reuse, not accepted
+WARNING: tb_galactus255_fuzz_fault.v:342: $readmemh(vec/op/pkt_c_base.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=675754 D: verbatim replay of accepted datagram refused as nonce reuse, not accepted
+WARNING: tb_galactus255_fuzz_fault.v:342: $readmemh(vec/op/pkt_c_base.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=676621 D: verbatim replay of accepted datagram refused as nonce reuse, not accepted
+WARNING: tb_galactus255_fuzz_fault.v:342: $readmemh(vec/op/pkt_c_base.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=677488 D: verbatim replay of accepted datagram refused as nonce reuse, not accepted
+WARNING: tb_galactus255_fuzz_fault.v:342: $readmemh(vec/op/pkt_c_base.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=678355 D: verbatim replay of accepted datagram refused as nonce reuse, not accepted
+WARNING: tb_galactus255_fuzz_fault.v:342: $readmemh(vec/op/pkt_c_base.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=679222 D: verbatim replay of accepted datagram refused as nonce reuse, not accepted
+WARNING: tb_galactus255_fuzz_fault.v:342: $readmemh(vec/op/pkt_c_base.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=680089 D: verbatim replay of accepted datagram refused as nonce reuse, not accepted
+WARNING: tb_galactus255_fuzz_fault.v:342: $readmemh(vec/op/pkt_c_base.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=680956 D: verbatim replay of accepted datagram refused as nonce reuse, not accepted
+WARNING: tb_galactus255_fuzz_fault.v:342: $readmemh(vec/op/pkt_t_ok.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=681823 D: different datagram t_ok under the reused AEAD nonce 1 refused
+WARNING: tb_galactus255_fuzz_fault.v:342: $readmemh(vec/op/pkt_t_ok.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=682690 D: different datagram t_ok under the reused AEAD nonce 1 refused
+WARNING: tb_galactus255_fuzz_fault.v:342: $readmemh(vec/op/pkt_t_ok.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=683557 D: different datagram t_ok under the reused AEAD nonce 1 refused
+WARNING: tb_galactus255_fuzz_fault.v:342: $readmemh(vec/op/pkt_t_ok.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=684424 D: different datagram t_ok under the reused AEAD nonce 1 refused
+WARNING: tb_galactus255_fuzz_fault.v:342: $readmemh(vec/op/pkt_t_ok.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=685291 D: different datagram t_ok under the reused AEAD nonce 1 refused
+WARNING: tb_galactus255_fuzz_fault.v:342: $readmemh(vec/op/pkt_c_reenc.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=687560 D: inner envelope replay under fresh AEAD nonce refused (1B)
+WARNING: tb_galactus255_fuzz_fault.v:342: $readmemh(vec/op/pkt_c_seq.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=689829 D: sequence replay with fresh nonce refused (1C)
+WARNING: tb_galactus255_fuzz_fault.v:342: $readmemh(vec/op/pkt_c_magic.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=692098 D: bad magic refused (10)
+WARNING: tb_galactus255_fuzz_fault.v:342: $readmemh(vec/op/pkt_c_src0.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=694367 D: Sol 0 source spoof refused (15)
+WARNING: tb_galactus255_fuzz_fault.v:342: $readmemh(vec/op/pkt_c_dst0.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=696636 D: Sol 0 destination refused (16)
+WARNING: tb_galactus255_fuzz_fault.v:342: $readmemh(vec/op/pkt_c_stale.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=698905 D: expired TTL refused (19)
+WARNING: tb_galactus255_fuzz_fault.v:342: $readmemh(vec/op/pkt_c_law0.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=701174 D: Law 0 effects datagram refused (1D)
+WARNING: tb_galactus255_fuzz_fault.v:342: $readmemh(vec/op/pkt_c_reuse.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=702041 D: new content under reused AEAD nonce refused
+WARNING: tb_galactus255_fuzz_fault.v:342: $readmemh(vec/op/pkt_c_base.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=702908 D: stale lower-nonce datagram c_base (nonce 1) refused as nonce not fresh
+WARNING: tb_galactus255_fuzz_fault.v:342: $readmemh(vec/op/pkt_c_base.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=703775 D: replay of c_base refused as nonce reuse
+WARNING: tb_galactus255_fuzz_fault.v:781: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=705835 D: single-bit ciphertext flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:781: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=707895 D: single-bit ciphertext flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:781: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=709955 D: single-bit ciphertext flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:781: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=712015 D: single-bit ciphertext flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:781: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=714075 D: single-bit ciphertext flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:781: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=716135 D: single-bit ciphertext flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:781: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=718195 D: single-bit ciphertext flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:781: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=720255 D: single-bit ciphertext flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:781: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=722315 D: single-bit ciphertext flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:781: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=724375 D: single-bit ciphertext flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:781: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=726435 D: single-bit ciphertext flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:781: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=728495 D: single-bit ciphertext flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:781: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=730555 D: single-bit ciphertext flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:781: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=732615 D: single-bit ciphertext flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:781: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=734675 D: single-bit ciphertext flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:781: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=736735 D: single-bit ciphertext flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:781: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=738795 D: single-bit ciphertext flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:781: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=740855 D: single-bit ciphertext flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:781: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=742915 D: single-bit ciphertext flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:781: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=744975 D: single-bit ciphertext flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:781: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=747035 D: single-bit ciphertext flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:781: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=749095 D: single-bit ciphertext flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:781: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=751155 D: single-bit ciphertext flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:781: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=753215 D: single-bit ciphertext flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:781: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=755275 D: single-bit ciphertext flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:781: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=757335 D: single-bit ciphertext flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:781: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=759395 D: single-bit ciphertext flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:781: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=761455 D: single-bit ciphertext flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:781: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=763515 D: single-bit ciphertext flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:781: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=765575 D: single-bit ciphertext flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:781: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=767635 D: single-bit ciphertext flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:781: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=769695 D: single-bit ciphertext flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:781: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=771755 D: single-bit ciphertext flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:781: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=773815 D: single-bit ciphertext flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:781: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=775875 D: single-bit ciphertext flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:781: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=777935 D: single-bit ciphertext flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:781: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=779995 D: single-bit ciphertext flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:781: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=782055 D: single-bit ciphertext flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:781: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=784115 D: single-bit ciphertext flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:781: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=786175 D: single-bit ciphertext flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:796: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=788235 D: single-bit tag flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:796: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=790295 D: single-bit tag flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:796: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=792355 D: single-bit tag flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:796: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=794415 D: single-bit tag flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:796: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=796475 D: single-bit tag flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:796: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=798535 D: single-bit tag flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:796: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=800595 D: single-bit tag flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:796: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=802655 D: single-bit tag flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:796: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=804715 D: single-bit tag flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:796: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=806775 D: single-bit tag flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:796: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=808835 D: single-bit tag flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:796: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=810895 D: single-bit tag flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:796: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=812955 D: single-bit tag flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:796: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=815015 D: single-bit tag flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:796: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=817075 D: single-bit tag flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:796: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=819135 D: single-bit tag flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:796: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=821195 D: single-bit tag flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:796: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=823255 D: single-bit tag flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:796: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=825315 D: single-bit tag flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:796: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=827375 D: single-bit tag flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:796: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=829435 D: single-bit tag flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:796: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=831495 D: single-bit tag flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:796: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=833555 D: single-bit tag flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:796: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=835615 D: single-bit tag flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:796: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=837675 D: single-bit tag flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:796: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=839735 D: single-bit tag flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:796: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=841795 D: single-bit tag flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:796: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=843855 D: single-bit tag flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:796: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=845915 D: single-bit tag flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:796: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=847975 D: single-bit tag flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:796: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=850035 D: single-bit tag flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:796: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=852095 D: single-bit tag flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:796: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=854155 D: single-bit tag flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:796: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=856215 D: single-bit tag flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:796: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=858275 D: single-bit tag flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:796: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=860335 D: single-bit tag flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:796: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=862395 D: single-bit tag flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:796: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=864455 D: single-bit tag flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:796: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=866515 D: single-bit tag flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:796: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=868575 D: single-bit tag flip rejected by AEAD tag check
+WARNING: tb_galactus255_fuzz_fault.v:342: $readmemh(vec/op/pkt_c_tamper.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=870636 D: fixture ciphertext-tampered datagram refused (AEAD 30)
+WARNING: tb_galactus255_fuzz_fault.v:342: $readmemh(vec/op/pkt_c_tagflip.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=872697 D: fixture tag-tampered datagram refused (AEAD 30)
+WARNING: tb_galactus255_fuzz_fault.v:342: $readmemh(vec/op/pkt_c_wrongkey.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=874758 D: wrong-key datagram refused (AEAD 30)
+WARNING: tb_galactus255_fuzz_fault.v:342: $readmemh(vec/op/pkt_c_final.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=877027 D: unmodified c_final accepted after bit-flip storm (nonce not advanced by refusals)
+WARNING: tb_galactus255_fuzz_fault.v:342: $readmemh(vec/op/pkt_c_plain.hex): Not enough words in the file for the requested range [0:255].
+PASS [camp 4] cyc=877575 D: plaintext downgrade refused (14)
+PASS [camp 4] cyc=877575 D: no adversarial datagram increased accepted count
+PASS [camp 4] cyc=879160 D: NODE write of Sol 0 / Act 256 refused, node stays 250
+PASS [camp 4] cyc=880745 D: NODE write of Sol 0 / Act 256 refused, node stays 250
+PASS [camp 4] cyc=882330 D: NODE write of Sol 0 / Act 256 refused, node stays 250
+PASS [camp 4] cyc=883915 D: NODE write of Sol 0 / Act 256 refused, node stays 250
+PASS [camp 4] cyc=885500 D: NODE write of Sol 0 / Act 256 refused, node stays 250
+PASS [camp 4] cyc=887085 D: NODE write of Sol 0 / Act 256 refused, node stays 250
+PASS [camp 4] cyc=888670 D: NODE write of Sol 0 / Act 256 refused, node stays 250
+PASS [camp 4] cyc=890255 D: NODE write of Sol 0 / Act 256 refused, node stays 250
+PASS [camp 4] cyc=891840 D: NODE write of Sol 0 / Act 256 refused, node stays 250
+PASS [camp 4] cyc=893425 D: NODE write of Sol 0 / Act 256 refused, node stays 250
+PASS [camp 4] cyc=895010 D: NODE write of Sol 0 / Act 256 refused, node stays 250
+PASS [camp 4] cyc=896595 D: NODE write of Sol 0 / Act 256 refused, node stays 250
+PASS [camp 4] cyc=898180 D: NODE write of Sol 0 / Act 256 refused, node stays 250
+PASS [camp 4] cyc=899765 D: NODE write of Sol 0 / Act 256 refused, node stays 250
+PASS [camp 4] cyc=901350 D: NODE write of Sol 0 / Act 256 refused, node stays 250
+PASS [camp 4] cyc=902935 D: NODE write of Sol 0 / Act 256 refused, node stays 250
+PASS [camp 4] cyc=904520 D: NODE write of Sol 0 / Act 256 refused, node stays 250
+PASS [camp 4] cyc=906105 D: NODE write of Sol 0 / Act 256 refused, node stays 250
+PASS [camp 4] cyc=907690 D: NODE write of Sol 0 / Act 256 refused, node stays 250
+PASS [camp 4] cyc=909275 D: NODE write of Sol 0 / Act 256 refused, node stays 250
+PASS [camp 4] cyc=910860 D: NODE write of Sol 0 / Act 256 refused, node stays 250
+PASS [camp 4] cyc=912445 D: NODE write of Sol 0 / Act 256 refused, node stays 250
+PASS [camp 4] cyc=914030 D: NODE write of Sol 0 / Act 256 refused, node stays 250
+PASS [camp 4] cyc=915615 D: NODE write of Sol 0 / Act 256 refused, node stays 250
+PASS [camp 4] cyc=917200 D: NODE write of Sol 0 / Act 256 refused, node stays 250
+PASS [camp 4] cyc=918785 D: NODE write of Sol 0 / Act 256 refused, node stays 250
+PASS [camp 4] cyc=920370 D: NODE write of Sol 0 / Act 256 refused, node stays 250
+PASS [camp 4] cyc=921955 D: NODE write of Sol 0 / Act 256 refused, node stays 250
+PASS [camp 4] cyc=923540 D: NODE write of Sol 0 / Act 256 refused, node stays 250
+PASS [camp 4] cyc=925125 D: NODE write of Sol 0 / Act 256 refused, node stays 250
+PASS [camp 4] cyc=926710 D: NODE write above 255 refused, node stays 250
+PASS [camp 4] cyc=928295 D: NODE write above 255 refused, node stays 250
+PASS [camp 4] cyc=929880 D: NODE write above 255 refused, node stays 250
+PASS [camp 4] cyc=931465 D: NODE write above 255 refused, node stays 250
+PASS [camp 4] cyc=933050 D: NODE write above 255 refused, node stays 250
+PASS [camp 4] cyc=934635 D: NODE write above 255 refused, node stays 250
+PASS [camp 4] cyc=936220 D: NODE write above 255 refused, node stays 250
+PASS [camp 4] cyc=937805 D: NODE write above 255 refused, node stays 250
+PASS [camp 4] cyc=939390 D: NODE write above 255 refused, node stays 250
+PASS [camp 4] cyc=940975 D: NODE write above 255 refused, node stays 250
+PASS [camp 4] cyc=942560 D: NODE write of broadcast 255 refused, node stays 250
+PASS [camp 4] cyc=946483 D: random garbage datagram leaves receiver idle and accepts nothing
+PASS [camp 4] cyc=949717 D: random garbage datagram leaves receiver idle and accepts nothing
+PASS [camp 4] cyc=952977 D: random garbage datagram leaves receiver idle and accepts nothing
+PASS [camp 4] cyc=956237 D: random garbage datagram leaves receiver idle and accepts nothing
+PASS [camp 4] cyc=960069 D: random garbage datagram leaves receiver idle and accepts nothing
+PASS [camp 4] cyc=964070 D: random garbage datagram leaves receiver idle and accepts nothing
+PASS [camp 4] cyc=967928 D: random garbage datagram leaves receiver idle and accepts nothing
+PASS [camp 4] cyc=971643 D: random garbage datagram leaves receiver idle and accepts nothing
+PASS [camp 4] cyc=975111 D: random garbage datagram leaves receiver idle and accepts nothing
+PASS [camp 4] cyc=978514 D: random garbage datagram leaves receiver idle and accepts nothing
+PASS [camp 4] cyc=982099 D: random garbage datagram leaves receiver idle and accepts nothing
+PASS [camp 4] cyc=985307 D: random garbage datagram leaves receiver idle and accepts nothing
+PASS [camp 4] cyc=989035 D: random garbage datagram leaves receiver idle and accepts nothing
+PASS [camp 4] cyc=992633 D: random garbage datagram leaves receiver idle and accepts nothing
+PASS [camp 4] cyc=996244 D: random garbage datagram leaves receiver idle and accepts nothing
+PASS [camp 4] cyc=1000128 D: random garbage datagram leaves receiver idle and accepts nothing
+PASS [camp 4] cyc=1003427 D: random garbage datagram leaves receiver idle and accepts nothing
+PASS [camp 4] cyc=1006960 D: random garbage datagram leaves receiver idle and accepts nothing
+PASS [camp 4] cyc=1010597 D: random garbage datagram leaves receiver idle and accepts nothing
+PASS [camp 4] cyc=1014182 D: random garbage datagram leaves receiver idle and accepts nothing
+PASS [camp 4] cyc=1017364 D: random garbage datagram leaves receiver idle and accepts nothing
+PASS [camp 4] cyc=1020871 D: random garbage datagram leaves receiver idle and accepts nothing
+PASS [camp 4] cyc=1024443 D: random garbage datagram leaves receiver idle and accepts nothing
+PASS [camp 4] cyc=1028470 D: random garbage datagram leaves receiver idle and accepts nothing
+PASS [camp 4] cyc=1031574 D: random garbage datagram leaves receiver idle and accepts nothing
+PASS [camp 4] cyc=1034756 D: random garbage datagram leaves receiver idle and accepts nothing
+PASS [camp 4] cyc=1037951 D: random garbage datagram leaves receiver idle and accepts nothing
+PASS [camp 4] cyc=1040977 D: random garbage datagram leaves receiver idle and accepts nothing
+PASS [camp 4] cyc=1044952 D: random garbage datagram leaves receiver idle and accepts nothing
+PASS [camp 4] cyc=1048589 D: random garbage datagram leaves receiver idle and accepts nothing
+PASS [camp 4] cyc=1051823 D: random garbage datagram leaves receiver idle and accepts nothing
+PASS [camp 4] cyc=1054966 D: random garbage datagram leaves receiver idle and accepts nothing
+PASS [camp 4] cyc=1058746 D: random garbage datagram leaves receiver idle and accepts nothing
+PASS [camp 4] cyc=1062149 D: random garbage datagram leaves receiver idle and accepts nothing
+PASS [camp 4] cyc=1065435 D: random garbage datagram leaves receiver idle and accepts nothing
+PASS [camp 4] cyc=1068669 D: random garbage datagram leaves receiver idle and accepts nothing
+PASS [camp 4] cyc=1072657 D: random garbage datagram leaves receiver idle and accepts nothing
+PASS [camp 4] cyc=1076411 D: random garbage datagram leaves receiver idle and accepts nothing
+PASS [camp 4] cyc=1080165 D: random garbage datagram leaves receiver idle and accepts nothing
+PASS [camp 4] cyc=1083828 D: random garbage datagram leaves receiver idle and accepts nothing
+PASS [camp 4] cyc=1087114 D: random garbage datagram leaves receiver idle and accepts nothing
+PASS [camp 4] cyc=1090218 D: random garbage datagram leaves receiver idle and accepts nothing
+PASS [camp 4] cyc=1094037 D: random garbage datagram leaves receiver idle and accepts nothing
+PASS [camp 4] cyc=1097908 D: random garbage datagram leaves receiver idle and accepts nothing
+PASS [camp 4] cyc=1101519 D: random garbage datagram leaves receiver idle and accepts nothing
+PASS [camp 4] cyc=1105286 D: random garbage datagram leaves receiver idle and accepts nothing
+PASS [camp 4] cyc=1109261 D: random garbage datagram leaves receiver idle and accepts nothing
+PASS [camp 4] cyc=1113041 D: random garbage datagram leaves receiver idle and accepts nothing
+PASS [camp 4] cyc=1116405 D: random garbage datagram leaves receiver idle and accepts nothing
+PASS [camp 4] cyc=1120198 D: random garbage datagram leaves receiver idle and accepts nothing
+PASS [camp 4] cyc=1123614 D: random garbage datagram leaves receiver idle and accepts nothing
+PASS [camp 4] cyc=1127394 D: random garbage datagram leaves receiver idle and accepts nothing
+PASS [camp 4] cyc=1131083 D: random garbage datagram leaves receiver idle and accepts nothing
+PASS [camp 4] cyc=1134447 D: random garbage datagram leaves receiver idle and accepts nothing
+PASS [camp 4] cyc=1138435 D: random garbage datagram leaves receiver idle and accepts nothing
+PASS [camp 4] cyc=1142267 D: random garbage datagram leaves receiver idle and accepts nothing
+PASS [camp 4] cyc=1146281 D: random garbage datagram leaves receiver idle and accepts nothing
+PASS [camp 4] cyc=1149944 D: random garbage datagram leaves receiver idle and accepts nothing
+PASS [camp 4] cyc=1153542 D: random garbage datagram leaves receiver idle and accepts nothing
+PASS [camp 4] cyc=1157517 D: random garbage datagram leaves receiver idle and accepts nothing
+WARNING: tb_galactus255_fuzz_fault.v:856: $readmemh(vec/op/pkt_c_hb.hex): Not enough words in the file for the requested range [0:255].
+INFO D: overrun trial 0 rx_busy=0 env_acc_delta=0 drop_cnt=1
+PASS [camp 4] cyc=1162340 D: receiver idle after overlapping datagram injection
+WARNING: tb_galactus255_fuzz_fault.v:856: $readmemh(vec/op/pkt_c_hb.hex): Not enough words in the file for the requested range [0:255].
+INFO D: overrun trial 1 rx_busy=0 env_acc_delta=0 drop_cnt=2
+PASS [camp 4] cyc=1167163 D: receiver idle after overlapping datagram injection
+WARNING: tb_galactus255_fuzz_fault.v:856: $readmemh(vec/op/pkt_c_hb.hex): Not enough words in the file for the requested range [0:255].
+INFO D: overrun trial 2 rx_busy=0 env_acc_delta=0 drop_cnt=3
+PASS [camp 4] cyc=1171986 D: receiver idle after overlapping datagram injection
+WARNING: tb_galactus255_fuzz_fault.v:856: $readmemh(vec/op/pkt_c_hb.hex): Not enough words in the file for the requested range [0:255].
+INFO D: overrun trial 3 rx_busy=0 env_acc_delta=0 drop_cnt=4
+PASS [camp 4] cyc=1176809 D: receiver idle after overlapping datagram injection
+WARNING: tb_galactus255_fuzz_fault.v:856: $readmemh(vec/op/pkt_c_hb.hex): Not enough words in the file for the requested range [0:255].
+INFO D: overrun trial 4 rx_busy=0 env_acc_delta=0 drop_cnt=5
+PASS [camp 4] cyc=1181632 D: receiver idle after overlapping datagram injection
+WARNING: tb_galactus255_fuzz_fault.v:856: $readmemh(vec/op/pkt_c_hb.hex): Not enough words in the file for the requested range [0:255].
+INFO D: overrun trial 5 rx_busy=0 env_acc_delta=0 drop_cnt=6
+PASS [camp 4] cyc=1186455 D: receiver idle after overlapping datagram injection
+WARNING: tb_galactus255_fuzz_fault.v:856: $readmemh(vec/op/pkt_c_hb.hex): Not enough words in the file for the requested range [0:255].
+INFO D: overrun trial 6 rx_busy=0 env_acc_delta=0 drop_cnt=7
+PASS [camp 4] cyc=1191278 D: receiver idle after overlapping datagram injection
+WARNING: tb_galactus255_fuzz_fault.v:856: $readmemh(vec/op/pkt_c_hb.hex): Not enough words in the file for the requested range [0:255].
+INFO D: overrun trial 7 rx_busy=0 env_acc_delta=0 drop_cnt=8
+PASS [camp 4] cyc=1196101 D: receiver idle after overlapping datagram injection
+WARNING: tb_galactus255_fuzz_fault.v:856: $readmemh(vec/op/pkt_c_hb.hex): Not enough words in the file for the requested range [0:255].
+INFO D: overrun trial 8 rx_busy=0 env_acc_delta=0 drop_cnt=9
+PASS [camp 4] cyc=1200924 D: receiver idle after overlapping datagram injection
+WARNING: tb_galactus255_fuzz_fault.v:856: $readmemh(vec/op/pkt_c_hb.hex): Not enough words in the file for the requested range [0:255].
+INFO D: overrun trial 9 rx_busy=0 env_acc_delta=0 drop_cnt=10
+PASS [camp 4] cyc=1205747 D: receiver idle after overlapping datagram injection
+WARNING: tb_galactus255_fuzz_fault.v:342: $readmemh(vec/op/pkt_c_hb.hex): Not enough words in the file for the requested range [0:255].
+INFO D: c_hb verdict=1 aead_refused=1 code=31
+PASS [camp 4] cyc=1206614 D: receiver produces verdict and returns idle after storm
+INFO D: ENV_ACCEPTED=2 ENV_REFUSED read follows
+INFO D: ENV_REFUSED=45
+PASS [camp 4] cyc=1210551 D: clean UART read/write after datagram storm
+CAMPAIGN D done pass=227 fail=0 faults=220
+PASS [camp 0] cyc=1210551 No X/Z observed on frozen/all-stop/zeroize/SPI/LED status outputs during the run
+PASS [camp 0] cyc=1210551 Every UART response byte had a valid stop bit
+PASS [camp 0] cyc=1210551 No crypto or datagram wait timed out (zero hangs)
+RESULT tb_galactus255_fuzz_fault pass=234 fail=0 cycles=1210551
+CAMPAIGN 0 pass=7 fail=0 faults=0
+CAMPAIGN 1 pass=0 fail=0 faults=0
+CAMPAIGN 2 pass=0 fail=0 faults=0
+CAMPAIGN 3 pass=0 fail=0 faults=0
+CAMPAIGN 4 pass=227 fail=0 faults=220
+CAMPAIGN 5 pass=0 fail=0 faults=0
+SUMMARY cycles=1210551 uart_tx_bytes=235 uart_tx_framing_errors=0 token_sessions=0 hang_events=0 xz_errors=0 release_errors=0
+tb_galactus255_fuzz_fault.v:1019: $finish called at 25220619534 (1ps)
+
+===== RUN +CAMP=5 =====
+RUN only_camp=5 (0 = all campaigns)
+GALACTUS-255 OPTION C ADVERSARIAL FUZZ AND FAULT-INJECTION SUITE 2026-12-30
+Design by Brian Joseph Durgin. Code by Muse, built with help from @grok.
+SEEDS A=5eed0a01 B=5eed0b02 C=5eed0c03 D=5eed0d04 E=5eed0e05
+PASS [camp 0] cyc=5 Power-on: core held in reset while rst_n low
+PASS [camp 0] cyc=9 Power-on: reset releases on fourth rising edge
+PASS [camp 0] cyc=665687 Provisioning: signed test key store sealed
+PASS [camp 0] cyc=669001 Baseline clean UART read/write after provisioning
+=== CAMPAIGN E: simultaneous multi-pin glitch + mesh tamper + ADC fault storms ===
+PASS [camp 5] cyc=669018 Full reset: 4-cycle synchronized release
+PASS [camp 5] cyc=669168 E: provisioned and sealed
+OBSERVE E: 1-clock voltage glitch pulse: frozen=1 rt_status=0002
+PASS [camp 5] cyc=669189 Full reset: 4-cycle synchronized release
+PASS [camp 5] cyc=669366 E: simultaneous fault storm freezes the board
+PASS [camp 5] cyc=669366 E: mesh break in storm latches all-stop and zeroize
+PASS [camp 5] cyc=669366 E: mesh break zeroizes sealed key store
+PASS [camp 5] cyc=669377 E: latched freeze/all-stop survive sensor restoration (no false clear)
+PASS [camp 5] cyc=670230 E: host CTRL legacy clear bits refused, freeze stays latched
+PASS [camp 5] cyc=670280 E: freeze remains latched through repeated random fault toggles
+PASS [camp 5] cyc=671016 E: UART register reads still respond while frozen/all-stop
+PASS [camp 5] cyc=671027 Full reset: 4-cycle synchronized release
+PASS [camp 5] cyc=671175 E: full reset clears freeze, all-stop, zeroize and alert status
+PASS [camp 5] cyc=671177 E: clean re-provision after full reset
+PASS [camp 5] cyc=673642 E: clean UART read/write after storm and full reset
+PASS [camp 5] cyc=673653 Full reset: 4-cycle synchronized release
+PASS [camp 5] cyc=673830 E: simultaneous fault storm freezes the board
+PASS [camp 5] cyc=673830 E: mesh break in storm latches all-stop and zeroize
+PASS [camp 5] cyc=673830 E: mesh break zeroizes sealed key store
+PASS [camp 5] cyc=673841 E: latched freeze/all-stop survive sensor restoration (no false clear)
+PASS [camp 5] cyc=674694 E: host CTRL legacy clear bits refused, freeze stays latched
+PASS [camp 5] cyc=674744 E: freeze remains latched through repeated random fault toggles
+PASS [camp 5] cyc=674744 E: all-stop remains latched once mesh tamper occurred
+PASS [camp 5] cyc=675480 E: UART register reads still respond while frozen/all-stop
+PASS [camp 5] cyc=675491 Full reset: 4-cycle synchronized release
+PASS [camp 5] cyc=675639 E: full reset clears freeze, all-stop, zeroize and alert status
+PASS [camp 5] cyc=675641 E: clean re-provision after full reset
+PASS [camp 5] cyc=678106 E: clean UART read/write after storm and full reset
+PASS [camp 5] cyc=678117 Full reset: 4-cycle synchronized release
+PASS [camp 5] cyc=678294 E: simultaneous fault storm freezes the board
+PASS [camp 5] cyc=678294 E: mesh break in storm latches all-stop and zeroize
+PASS [camp 5] cyc=678294 E: mesh break zeroizes sealed key store
+PASS [camp 5] cyc=678305 E: latched freeze/all-stop survive sensor restoration (no false clear)
+PASS [camp 5] cyc=679158 E: host CTRL legacy clear bits refused, freeze stays latched
+PASS [camp 5] cyc=679202 E: freeze remains latched through repeated random fault toggles
+PASS [camp 5] cyc=679938 E: UART register reads still respond while frozen/all-stop
+PASS [camp 5] cyc=679949 Full reset: 4-cycle synchronized release
+PASS [camp 5] cyc=680097 E: full reset clears freeze, all-stop, zeroize and alert status
+PASS [camp 5] cyc=680099 E: clean re-provision after full reset
+PASS [camp 5] cyc=682564 E: clean UART read/write after storm and full reset
+PASS [camp 5] cyc=682575 Full reset: 4-cycle synchronized release
+PASS [camp 5] cyc=682752 E: simultaneous fault storm freezes the board
+PASS [camp 5] cyc=682763 E: latched freeze/all-stop survive sensor restoration (no false clear)
+PASS [camp 5] cyc=683616 E: host CTRL legacy clear bits refused, freeze stays latched
+PASS [camp 5] cyc=683667 E: freeze remains latched through repeated random fault toggles
+PASS [camp 5] cyc=683667 E: all-stop remains latched once mesh tamper occurred
+PASS [camp 5] cyc=684403 E: UART register reads still respond while frozen/all-stop
+PASS [camp 5] cyc=684414 Full reset: 4-cycle synchronized release
+PASS [camp 5] cyc=684562 E: full reset clears freeze, all-stop, zeroize and alert status
+PASS [camp 5] cyc=684564 E: clean re-provision after full reset
+PASS [camp 5] cyc=687029 E: clean UART read/write after storm and full reset
+PASS [camp 5] cyc=687040 Full reset: 4-cycle synchronized release
+PASS [camp 5] cyc=687217 E: simultaneous fault storm freezes the board
+PASS [camp 5] cyc=687228 E: latched freeze/all-stop survive sensor restoration (no false clear)
+PASS [camp 5] cyc=688081 E: host CTRL legacy clear bits refused, freeze stays latched
+PASS [camp 5] cyc=688131 E: freeze remains latched through repeated random fault toggles
+PASS [camp 5] cyc=688867 E: UART register reads still respond while frozen/all-stop
+PASS [camp 5] cyc=688878 Full reset: 4-cycle synchronized release
+PASS [camp 5] cyc=689026 E: full reset clears freeze, all-stop, zeroize and alert status
+PASS [camp 5] cyc=689028 E: clean re-provision after full reset
+PASS [camp 5] cyc=691493 E: clean UART read/write after storm and full reset
+PASS [camp 5] cyc=691504 Full reset: 4-cycle synchronized release
+PASS [camp 5] cyc=691681 E: simultaneous fault storm freezes the board
+PASS [camp 5] cyc=691681 E: mesh break in storm latches all-stop and zeroize
+PASS [camp 5] cyc=691681 E: mesh break zeroizes sealed key store
+PASS [camp 5] cyc=691692 E: latched freeze/all-stop survive sensor restoration (no false clear)
+PASS [camp 5] cyc=692545 E: host CTRL legacy clear bits refused, freeze stays latched
+PASS [camp 5] cyc=692597 E: freeze remains latched through repeated random fault toggles
+PASS [camp 5] cyc=692597 E: all-stop remains latched once mesh tamper occurred
+PASS [camp 5] cyc=693333 E: UART register reads still respond while frozen/all-stop
+PASS [camp 5] cyc=693344 Full reset: 4-cycle synchronized release
+PASS [camp 5] cyc=693492 E: full reset clears freeze, all-stop, zeroize and alert status
+PASS [camp 5] cyc=693494 E: clean re-provision after full reset
+PASS [camp 5] cyc=695959 E: clean UART read/write after storm and full reset
+PASS [camp 5] cyc=695970 Full reset: 4-cycle synchronized release
+PASS [camp 5] cyc=696147 E: simultaneous fault storm freezes the board
+PASS [camp 5] cyc=696158 E: latched freeze/all-stop survive sensor restoration (no false clear)
+PASS [camp 5] cyc=697011 E: host CTRL legacy clear bits refused, freeze stays latched
+PASS [camp 5] cyc=697060 E: freeze remains latched through repeated random fault toggles
+PASS [camp 5] cyc=697796 E: UART register reads still respond while frozen/all-stop
+PASS [camp 5] cyc=697807 Full reset: 4-cycle synchronized release
+PASS [camp 5] cyc=697955 E: full reset clears freeze, all-stop, zeroize and alert status
+PASS [camp 5] cyc=697957 E: clean re-provision after full reset
+PASS [camp 5] cyc=700422 E: clean UART read/write after storm and full reset
+PASS [camp 5] cyc=700433 Full reset: 4-cycle synchronized release
+PASS [camp 5] cyc=700610 E: simultaneous fault storm freezes the board
+PASS [camp 5] cyc=700610 E: mesh break in storm latches all-stop and zeroize
+PASS [camp 5] cyc=700610 E: mesh break zeroizes sealed key store
+PASS [camp 5] cyc=700621 E: latched freeze/all-stop survive sensor restoration (no false clear)
+PASS [camp 5] cyc=701474 E: host CTRL legacy clear bits refused, freeze stays latched
+PASS [camp 5] cyc=701521 E: freeze remains latched through repeated random fault toggles
+PASS [camp 5] cyc=701521 E: all-stop remains latched once mesh tamper occurred
+PASS [camp 5] cyc=702257 E: UART register reads still respond while frozen/all-stop
+PASS [camp 5] cyc=702268 Full reset: 4-cycle synchronized release
+PASS [camp 5] cyc=702416 E: full reset clears freeze, all-stop, zeroize and alert status
+PASS [camp 5] cyc=702418 E: clean re-provision after full reset
+PASS [camp 5] cyc=704883 E: clean UART read/write after storm and full reset
+PASS [camp 5] cyc=704894 Full reset: 4-cycle synchronized release
+PASS [camp 5] cyc=705071 E: simultaneous fault storm freezes the board
+PASS [camp 5] cyc=705082 E: latched freeze/all-stop survive sensor restoration (no false clear)
+PASS [camp 5] cyc=705935 E: host CTRL legacy clear bits refused, freeze stays latched
+PASS [camp 5] cyc=705985 E: freeze remains latched through repeated random fault toggles
+PASS [camp 5] cyc=706721 E: UART register reads still respond while frozen/all-stop
+PASS [camp 5] cyc=706732 Full reset: 4-cycle synchronized release
+PASS [camp 5] cyc=706880 E: full reset clears freeze, all-stop, zeroize and alert status
+PASS [camp 5] cyc=706882 E: clean re-provision after full reset
+PASS [camp 5] cyc=709347 E: clean UART read/write after storm and full reset
+PASS [camp 5] cyc=709358 Full reset: 4-cycle synchronized release
+PASS [camp 5] cyc=709535 E: simultaneous fault storm freezes the board
+PASS [camp 5] cyc=709546 E: latched freeze/all-stop survive sensor restoration (no false clear)
+PASS [camp 5] cyc=710399 E: host CTRL legacy clear bits refused, freeze stays latched
+PASS [camp 5] cyc=710444 E: freeze remains latched through repeated random fault toggles
+PASS [camp 5] cyc=710444 E: all-stop remains latched once mesh tamper occurred
+PASS [camp 5] cyc=711180 E: UART register reads still respond while frozen/all-stop
+PASS [camp 5] cyc=711191 Full reset: 4-cycle synchronized release
+PASS [camp 5] cyc=711339 E: full reset clears freeze, all-stop, zeroize and alert status
+PASS [camp 5] cyc=711341 E: clean re-provision after full reset
+PASS [camp 5] cyc=713806 E: clean UART read/write after storm and full reset
+PASS [camp 5] cyc=713817 Full reset: 4-cycle synchronized release
+PASS [camp 5] cyc=713994 E: simultaneous fault storm freezes the board
+PASS [camp 5] cyc=714005 E: latched freeze/all-stop survive sensor restoration (no false clear)
+PASS [camp 5] cyc=714858 E: host CTRL legacy clear bits refused, freeze stays latched
+PASS [camp 5] cyc=714904 E: freeze remains latched through repeated random fault toggles
+PASS [camp 5] cyc=715640 E: UART register reads still respond while frozen/all-stop
+PASS [camp 5] cyc=715651 Full reset: 4-cycle synchronized release
+PASS [camp 5] cyc=715799 E: full reset clears freeze, all-stop, zeroize and alert status
+PASS [camp 5] cyc=715801 E: clean re-provision after full reset
+PASS [camp 5] cyc=718266 E: clean UART read/write after storm and full reset
+PASS [camp 5] cyc=718277 Full reset: 4-cycle synchronized release
+PASS [camp 5] cyc=718454 E: simultaneous fault storm freezes the board
+PASS [camp 5] cyc=718454 E: mesh break in storm latches all-stop and zeroize
+PASS [camp 5] cyc=718454 E: mesh break zeroizes sealed key store
+PASS [camp 5] cyc=718465 E: latched freeze/all-stop survive sensor restoration (no false clear)
+PASS [camp 5] cyc=719318 E: host CTRL legacy clear bits refused, freeze stays latched
+PASS [camp 5] cyc=719363 E: freeze remains latched through repeated random fault toggles
+PASS [camp 5] cyc=719363 E: all-stop remains latched once mesh tamper occurred
+PASS [camp 5] cyc=720099 E: UART register reads still respond while frozen/all-stop
+PASS [camp 5] cyc=720110 Full reset: 4-cycle synchronized release
+PASS [camp 5] cyc=720258 E: full reset clears freeze, all-stop, zeroize and alert status
+PASS [camp 5] cyc=720260 E: clean re-provision after full reset
+PASS [camp 5] cyc=722725 E: clean UART read/write after storm and full reset
+PASS [camp 5] cyc=722725 E: zero false clears across all fault storms
+INFO E: false_clears=0 short_glitch_missed=0
+PASS [camp 5] cyc=722736 Full reset: 4-cycle synchronized release
+PASS [camp 5] cyc=722934 E: three separate glitches freeze but do not all-stop
+PASS [camp 5] cyc=722952 E: simultaneous triple glitch reaches severe threshold: all-stop + zeroize
+PASS [camp 5] cyc=722963 Full reset: 4-cycle synchronized release
+PASS [camp 5] cyc=723111 E: full reset recovers from escalation all-stop
+PASS [camp 5] cyc=725578 E: clean UART read/write at end of campaign E
+CAMPAIGN E done pass=147 fail=0 faults=129
+PASS [camp 0] cyc=725578 No X/Z observed on frozen/all-stop/zeroize/SPI/LED status outputs during the run
+PASS [camp 0] cyc=725578 Every UART response byte had a valid stop bit
+PASS [camp 0] cyc=725578 No crypto or datagram wait timed out (zero hangs)
+RESULT tb_galactus255_fuzz_fault pass=154 fail=0 cycles=725578
+CAMPAIGN 0 pass=7 fail=0 faults=0
+CAMPAIGN 1 pass=0 fail=0 faults=0
+CAMPAIGN 2 pass=0 fail=0 faults=0
+CAMPAIGN 3 pass=0 fail=0 faults=0
+CAMPAIGN 4 pass=0 fail=0 faults=0
+CAMPAIGN 5 pass=147 fail=0 faults=129
+SUMMARY cycles=725578 uart_tx_bytes=189 uart_tx_framing_errors=0 token_sessions=0 hang_events=0 xz_errors=0 release_errors=0
+tb_galactus255_fuzz_fault.v:1019: $finish called at 15116692052 (1ps)
+

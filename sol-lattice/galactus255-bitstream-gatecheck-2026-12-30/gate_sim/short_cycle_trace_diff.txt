@@ -1,0 +1,18 @@
+1c1
+< SAMPLE in_reset cycle=10 t=197923 uart_tx=1 led_n=x111111x cs_n=1 sclk=0 alert=0 frozen=0 all_stop=0 zeroize=0 rx_busy=0
+---
+> SAMPLE in_reset cycle=10 t=197923 uart_tx=1 led_n=01111111 cs_n=1 sclk=0 alert=0 frozen=0 all_stop=0 zeroize=0 rx_busy=0
+3c3
+< SAMPLE after_reset_release cycle=50 t=1031283 uart_tx=1 led_n=x111111x cs_n=1 sclk=0 alert=0 frozen=0 all_stop=0 zeroize=0 rx_busy=0
+---
+> SAMPLE after_reset_release cycle=50 t=1031283 uart_tx=1 led_n=01111111 cs_n=1 sclk=0 alert=0 frozen=0 all_stop=0 zeroize=0 rx_busy=0
+7,8c7,8
+< SAMPLE after_adc_strobe cycle=59 t=1229206 uart_tx=1 led_n=x111111x cs_n=1 sclk=0 alert=0 frozen=0 all_stop=0 zeroize=0 rx_busy=0
+< SAMPLE after_tamper_mesh_break cycle=100 t=2072983 uart_tx=1 led_n=x000011x cs_n=1 sclk=0 alert=0 frozen=1 all_stop=1 zeroize=0 rx_busy=0
+---
+> SAMPLE after_adc_strobe cycle=59 t=1229206 uart_tx=1 led_n=01111111 cs_n=1 sclk=0 alert=0 frozen=0 all_stop=0 zeroize=0 rx_busy=0
+> SAMPLE after_tamper_mesh_break cycle=100 t=2072983 uart_tx=1 led_n=00000111 cs_n=1 sclk=0 alert=0 frozen=1 all_stop=1 zeroize=0 rx_busy=0
+11c11
+< SAMPLE after_mesh_restored cycle=140 t=2906343 uart_tx=1 led_n=x000011x cs_n=1 sclk=0 alert=0 frozen=1 all_stop=1 zeroize=0 rx_busy=0
+---
+> SAMPLE after_mesh_restored cycle=140 t=2906343 uart_tx=1 led_n=00000111 cs_n=1 sclk=0 alert=0 frozen=1 all_stop=1 zeroize=0 rx_busy=0
