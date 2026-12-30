@@ -1,0 +1,69 @@
+{
+  "title": "Galactus-255 Hardened v2 RTL pass",
+  "date": "2026-12-30",
+  "credit": "Design by Brian Joseph Durgin. Code by Muse, built with help from @grok.",
+  "working_directory": "/workspace/galactus_fpga_hardened_v2_2026-12-30",
+  "changes": {
+    "rtl/uart_bus_bridge.v": "Added parameter FRAME_TIMEOUT_BITS = 32 and an inter-byte idle counter (TIMEOUT_CYCLES = CLKS_PER_BIT * FRAME_TIMEOUT_BITS). While the parser waits in C_ADDR or C_DATA and no byte completes, the counter runs; on expiry the parser returns to C_IDLE so the next clean frame succeeds without a board reset.",
+    "rtl/galactus_crypto.v": "Continuous monitoring of the Option C 3-FF synchronized tok_present during every active OP_AUTH state (cmd == 2, state not IDLE or FIN). If tok_present is low, the session aborts in that cycle: spi_cs_n high, spi_sclk and spi_mosi low, PIN cleared, result 6 (aborted), auth_pulse suppressed so cfg_unlock is not granted.",
+    "rtl/galactus255_top.v": "Not modified; tok_present already arrives 3-FF synchronized from galactus255_board.",
+    "test_cdc_option_c_hil.py": "Only the protected-hash entry for galactus_crypto.v was updated to the hardened v2 file hash, because that file is intentionally modified."
+  },
+  "regression_15_existing_testbenches": {
+    "pass": 929,
+    "fail": 0,
+    "lines": [
+      "RESULT tb_sha256_core pass=5 fail=0",
+      "RESULT tb_ledger_hash_chain pass=17 fail=0",
+      "RESULT tb_eight_laws_gate pass=28 fail=0",
+      "RESULT tb_redteam_monitor pass=31 fail=0",
+      "RESULT tb_sol_lattice_envelope pass=37 fail=0",
+      "RESULT tb_qubit_pulse_sequencer pass=28 fail=0",
+      "RESULT tb_sha256_stream pass=19 fail=0",
+      "RESULT tb_chacha20_poly1305 pass=23 fail=0",
+      "RESULT tb_lms_verify pass=22 fail=0",
+      "RESULT tb_sol_lattice_aead_rx pass=12 fail=0",
+      "RESULT tb_galactus_crypto pass=41 fail=0",
+      "RESULT tb_galactus255_board pass=8 fail=0",
+      "RESULT tb_galactus255_top pass=53 fail=0",
+      "RESULT tb_redteam_campaign pass=12 fail=0",
+      "RESULT tb_cdc_option_c pass=593 fail=0",
+      "REDTEAM_CAMPAIGN defended=56/56"
+    ]
+  },
+  "tb_hardening_v2": {
+    "pass": 147,
+    "fail": 0,
+    "truncated_uart_4mbaud_recovered_without_reset": "12/12",
+    "truncated_uart_115200_recovered_without_reset": "12/12",
+    "hot_pull_trials_aborted_result6_no_unlock": "10/10",
+    "hot_pull_cfg_unlock_grants": "0/10",
+    "fresh_auth_after_reinsertion": "10/10",
+    "hot_pull_points": "SCLK edges 2, 40, 150, 296, 600, 2000, 8000, 16000, 20000 after cs_n low, plus one pull after SPI ended while PIN/signature verification was still active"
+  },
+  "python_hil": {
+    "passed": 26,
+    "skipped": 1,
+    "failed": 0,
+    "skip_reason": "test_a149_reference_when_available: original A149 hil_rig.py not present (same skip on the Option C baseline)"
+  },
+  "synthesis": {
+    "device": "LFE5UM5G-85F-8BG381C",
+    "trellis_comb_used": 41138,
+    "trellis_comb_available": 83640,
+    "trellis_ff_used": 25733,
+    "trellis_ff_available": 83640,
+    "fmax_mhz": 62.67,
+    "fmax_constraint_mhz": 48.0
+  },
+  "post_synth_audit_summary_line": "SUMMARY sync FF 29/29, safety 36/36, overall PASS",
+  "bitstream": {
+    "file": "galactus255_hardened_v2_ecp5_85f.bit",
+    "bytes": 1039508,
+    "sha256": "2b8cb2b1f1105ad80770d590807400f9917db6f920273f776bd16396ea228f35",
+    "svf_bytes": 2198528,
+    "svf_sha256": "8a7bc0b29661867e063e170059980abc89f28918bafc8ed022b469ae9ebc91a8",
+    "roundtrip_byte_identical": true
+  },
+  "hardware_status": "Simulation, synthesis, place-and-route, audit and bitstream packing only; no physical board flashed."
+}

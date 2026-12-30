@@ -1,0 +1,51 @@
+Post-synthesis netlist audit: ../synth/galactus255_ecp5.json
+SHA-256 c17e26ea1031a2e212c16bfe46f584ec0048f5e945a9d21f489f164c72ee2e2d
+PASS u_uart.u_rx_sync.chain (2 stages): PASS 2 distinct TRELLIS_FF stages in series, attributes kept
+PASS u_adc_capture.g_sync2.u_sync.chain (2 stages): PASS 2 distinct TRELLIS_FF stages in series, attributes kept
+PASS u_gv.chain (3 stages): PASS 3 distinct TRELLIS_FF stages in series, attributes kept
+PASS u_gc.chain (3 stages): PASS 3 distinct TRELLIS_FF stages in series, attributes kept
+PASS u_gt.chain (3 stages): PASS 3 distinct TRELLIS_FF stages in series, attributes kept
+PASS u_mesh.chain (3 stages): PASS 3 distinct TRELLIS_FF stages in series, attributes kept
+PASS u_miso.chain (3 stages): PASS 3 distinct TRELLIS_FF stages in series, attributes kept
+PASS u_tp.chain (3 stages): PASS 3 distinct TRELLIS_FF stages in series, attributes kept
+PASS u_sol_capture.g_sync3.u_sync.chain (3 stages): PASS 3 distinct TRELLIS_FF stages in series, attributes kept
+PASS cdc_reset_sync: PASS async clear asserted exactly when rst_n is low or PLL lock is low; PASS final stage drives the core reset net feeding 8972 loads; PASS 4 async-set stages, constant 0 shifts in, released synchronously
+PASS u_adc_capture: PASS 20 data registers, strobe_prev and valid_out flip-flops present, edge detect fed by synchronizer
+PASS u_sol_capture: PASS 9 data registers, strobe_prev and valid_out flip-flops present, edge detect fed by synchronizer
+PASS safety u_top.u_rt.frozen: 1 flip-flop bits, 0 constant bits, 0 combinational bits
+PASS safety u_top.u_rt.all_stop: 1 flip-flop bits, 0 constant bits, 0 combinational bits
+PASS safety u_top.u_rt.zeroize: 1 flip-flop bits, 0 constant bits, 0 combinational bits
+PASS safety u_top.u_rt.zeroized: 1 flip-flop bits, 0 constant bits, 0 combinational bits
+PASS safety u_top.u_rt.alert_valid: 1 flip-flop bits, 0 constant bits, 0 combinational bits
+PASS safety u_top.u_rt.alert_status: 13 flip-flop bits, 3 constant bits, 0 combinational bits
+PASS safety u_top.u_rt.alert_count: 32 flip-flop bits, 0 constant bits, 0 combinational bits
+PASS safety u_top.u_rt.glitch_count: 4 flip-flop bits, 0 constant bits, 0 combinational bits
+PASS safety u_top.u_rt.mesh_intact: 1 flip-flop bits, 0 constant bits, 0 combinational bits
+PASS safety u_top.u_rt.pv: 1 flip-flop bits, 0 constant bits, 0 combinational bits
+PASS safety u_top.u_rt.pc: 1 flip-flop bits, 0 constant bits, 0 combinational bits
+PASS safety u_top.u_rt.pt: 1 flip-flop bits, 0 constant bits, 0 combinational bits
+PASS safety u_top.u_rt.pm: 1 flip-flop bits, 0 constant bits, 0 combinational bits
+PASS safety u_top.u_rt.pd: 1 flip-flop bits, 0 constant bits, 0 combinational bits
+PASS safety u_top.u_rt.rate_tripped: 1 flip-flop bits, 0 constant bits, 0 combinational bits
+PASS safety u_top.u_rt.coalesced: 16 flip-flop bits, 0 constant bits, 0 combinational bits
+PASS safety u_top.u_gate.frozen: 1 flip-flop bits, 0 constant bits, 0 combinational bits
+PASS safety u_top.u_gate.grant: 1 flip-flop bits, 0 constant bits, 0 combinational bits
+PASS safety u_top.u_gate.final_denied: 256 flip-flop bits, 0 constant bits, 0 combinational bits
+PASS safety u_top.u_gate.deny_count: 32 flip-flop bits, 0 constant bits, 0 combinational bits
+PASS safety u_top.u_gate.final_count: 32 flip-flop bits, 0 constant bits, 0 combinational bits
+PASS safety u_top.u_gate.pass_count: 32 flip-flop bits, 0 constant bits, 0 combinational bits
+PASS safety u_top.u_gate.verdict_valid: 1 flip-flop bits, 0 constant bits, 0 combinational bits
+PASS safety u_top.u_gate.verdict_pass: 1 flip-flop bits, 0 constant bits, 0 combinational bits
+PASS safety u_top.u_gate.task_id: 8 flip-flop bits, 0 constant bits, 0 combinational bits
+PASS safety u_top.u_gate.critical: 1 flip-flop bits, 0 constant bits, 0 combinational bits
+PASS safety u_top.cfg_refused: 1 flip-flop bits, 0 constant bits, 0 combinational bits
+PASS safety u_top.cfg_unlock: 1 flip-flop bits, 0 constant bits, 0 combinational bits
+PASS safety u_top.appr_valid: 1 flip-flop bits, 0 constant bits, 0 combinational bits
+PASS safety u_top.appr_task: 8 flip-flop bits, 0 constant bits, 0 combinational bits
+PASS safety u_top.u_crypto.sealed: 1 flip-flop bits, 0 constant bits, 0 combinational bits
+PASS safety u_top.u_env.my_addr: 8 flip-flop bits, 0 constant bits, 0 combinational bits
+PASS safety frozen_o: 1 flip-flop bits, 0 constant bits, 0 combinational bits
+PASS safety all_stop_o: 1 flip-flop bits, 0 constant bits, 0 combinational bits
+PASS safety zeroize_o: 1 flip-flop bits, 0 constant bits, 0 combinational bits
+PASS safety node_addr (declared rtl/galactus255_top.v:91.16-91.25, kept as u_top.u_env.my_addr): flip-flops 8, reset-set 6
+SUMMARY sync FF 29/29, safety 36/36, overall PASS

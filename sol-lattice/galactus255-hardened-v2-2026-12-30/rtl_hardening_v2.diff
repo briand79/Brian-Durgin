@@ -1,0 +1,67 @@
+--- ../galactus_fpga_option_c_2026-12-30/rtl/uart_bus_bridge.v	2026-12-30 05:24:57.997268543 -0600
++++ rtl/uart_bus_bridge.v	2026-12-30 13:30:00.159537711 -0600
+@@ -7,7 +7,8 @@
+ // Unknown command bytes are ignored. No authentication here by design: the bus can only
+ // request operations; approvals require operator-token / quorum signatures.
+ `default_nettype none
+-module uart_bus_bridge #(parameter integer CLKS_PER_BIT = 417) (   // 48 MHz / 115200
++module uart_bus_bridge #(parameter integer CLKS_PER_BIT = 417,     // 48 MHz / 115200
++                        parameter integer FRAME_TIMEOUT_BITS = 32) (
+     input  wire        clk,
+     input  wire        rst,
+     input  wire        uart_rx,
+@@ -53,10 +54,23 @@
+     // ---- command FSM ----
+     localparam C_IDLE=3'd0, C_ADDR=3'd1, C_DATA=3'd2, C_EXEC=3'd3, C_TX=3'd4, C_TXW=3'd5, C_W1=3'd6, C_W2=3'd7;
+     reg [2:0] cs; reg isw; reg [2:0] n; reg [31:0] rdat;
++    // hardened v2: inter-byte frame timeout. While the parser waits for the next byte of a
++    // frame (C_ADDR / C_DATA) and no byte completes, count core clocks; after
++    // FRAME_TIMEOUT_BITS bit periods the partial frame is dropped and the parser returns to
++    // C_IDLE, so a truncated write or a lone 'R' can no longer wedge the bridge until reset.
++    localparam integer TIMEOUT_CYCLES = CLKS_PER_BIT * FRAME_TIMEOUT_BITS;
++    localparam integer TO_W = 32;
++    reg [TO_W-1:0] gap_cnt;
++    wire waiting_byte = (cs == C_ADDR) || (cs == C_DATA);
+     always @(posedge clk) begin
+         bus_we <= 1'b0; tstart <= 1'b0; rx_activity <= rdone;
+-        if (rst) begin cs <= C_IDLE; isw <= 0; n <= 0; rdat <= 0; bus_addr <= 0; bus_wdata <= 0; tbyte <= 0; end
+-        else case (cs)
++        if (rst) begin cs <= C_IDLE; isw <= 0; n <= 0; rdat <= 0; bus_addr <= 0; bus_wdata <= 0; tbyte <= 0; gap_cnt <= 0; end
++        else if (waiting_byte && !rdone && gap_cnt == TIMEOUT_CYCLES - 1) begin
++            cs <= C_IDLE; n <= 3'd0; gap_cnt <= 0;
++        end
++        else begin
++        if (waiting_byte && !rdone) gap_cnt <= gap_cnt + 1'b1; else gap_cnt <= 0;
++        case (cs)
+             C_IDLE: if (rdone) begin
+                 if (rbyte == 8'h57) begin isw <= 1'b1; cs <= C_ADDR; end
+                 else if (rbyte == 8'h52) begin isw <= 1'b0; cs <= C_ADDR; end
+@@ -77,6 +91,7 @@
+             end
+             default: cs <= C_IDLE;
+         endcase
++        end
+     end
+ endmodule
+ `default_nettype wire
+--- ../galactus_fpga_option_c_2026-12-30/rtl/galactus_crypto.v	2026-12-17 09:18:42.762012434 -0600
++++ rtl/galactus_crypto.v	2026-12-30 13:26:02.105343537 -0600
+@@ -377,6 +377,18 @@
+             LR_0: finish(lms_ok_r ? 4'd0 : 4'd5);
+             default: st <= ST_IDLE;
+             endcase
++            // hardened v2: continuous operator-token presence monitoring. tok_present is the
++            // Option C 3-FF synchronized input. If it is low on any cycle while an OP_AUTH
++            // session is active (challenge build, SPI exchange, PIN hash or signature check),
++            // the session is aborted at once: SPI released (cs_n high, sclk/mosi idle), the
++            // received PIN cleared, result 6 (aborted) recorded, and auth_pulse never issued,
++            // so cfg_unlock cannot be granted even if the token is re-inserted before the end.
++            if (cmd == 4'd2 && !tok_present && st != ST_IDLE && st != ST_FIN &&
++                !(zeroize_req && !zeroizing)) begin
++                spi_cs_n <= 1'b1; spi_sclk <= 1'b0; spi_mosi <= 1'b0;
++                pin <= 64'd0; pin_ok_r <= 1'b0; aborted <= 1'b1; auth_pulse <= 1'b0;
++                finish(4'd6);
++            end
+         end
+     end
+ endmodule

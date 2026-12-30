@@ -1,0 +1,18 @@
+RESULT tb_sha256_core pass=5 fail=0
+RESULT tb_ledger_hash_chain pass=17 fail=0
+RESULT tb_eight_laws_gate pass=28 fail=0
+RESULT tb_redteam_monitor pass=31 fail=0
+RESULT tb_sol_lattice_envelope pass=37 fail=0
+RESULT tb_qubit_pulse_sequencer pass=28 fail=0
+RESULT tb_sha256_stream pass=19 fail=0
+RESULT tb_chacha20_poly1305 pass=23 fail=0
+RESULT tb_lms_verify pass=22 fail=0
+RESULT tb_sol_lattice_aead_rx pass=12 fail=0
+RESULT tb_galactus_crypto pass=41 fail=0
+RESULT tb_galactus255_board pass=8 fail=0
+RESULT tb_galactus255_top pass=53 fail=0
+RESULT tb_redteam_campaign pass=12 fail=0
+RESULT tb_cdc_option_c pass=593 fail=0
+REDTEAM_CAMPAIGN defended=56/56
+TOTAL pass=929 fail=0
+exit=0

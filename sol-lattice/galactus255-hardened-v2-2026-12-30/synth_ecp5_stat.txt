@@ -1,0 +1,25 @@
+
+20. Printing statistics.
+
+=== galactus255_board ===
+
+        +----------Local Count, excluding submodules.
+        | 
+    40055 wires
+    98912 wire bits
+    40055 public wires
+    98912 public wire bits
+       30 ports
+       83 port bits
+    64831 cells
+       39   $scopeinfo
+     3124   CCU2C
+       37   DP16KD
+        1   EHXPLLL
+       34   L6MUX21
+    32554   LUT4
+        2   MULT18X18D
+     3135   PFUMX
+      172   TRELLIS_DPR16X4
+    25733   TRELLIS_FF
+
