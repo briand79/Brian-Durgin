@@ -1,0 +1,3 @@
+Sealed at cycle 665725
+RESULT tb_virtual_board_trace pass=113 fail=0 cycles=744741
+tb/tb_virtual_board_trace.v:958: $finish called at 15516027671 (1ps)
