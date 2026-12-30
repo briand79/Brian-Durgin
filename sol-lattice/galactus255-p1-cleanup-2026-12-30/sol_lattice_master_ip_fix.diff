@@ -1,0 +1,100 @@
+--- src/SOL_LATTICE_MASTER.orig.py	2026-12-30 15:48:40.632238720 -0600
++++ sw/SOL_LATTICE_MASTER.py	2026-12-30 16:25:38.611816601 -0600
+@@ -49,7 +49,7 @@
+     if address==SOL_ANCHOR: return "0.0.0.0"
+     if address==ZERO_LOOPBACK_ACT: return "127.0.0.1"
+     subnet=BAND_SUBNETS[band_of(address)]
+-    return subnet.rsplit(".",2)[0]+f".0.{address}"
++    return subnet.rsplit(".",1)[0]+f".{address}"
+ @dataclass
+ class DeclaredEffects:
+     harms_earth_life:bool=False
+@@ -1874,7 +1874,7 @@
+ MASTER_NAME="SOL_LATTICE_MASTER"
+ MASTER_VERSION="1.0 (2026-12-13)"
+ SIM_BANNER=("SIMULATION / DESIGN ONLY — nodes only, no ships, no deployed nodes, no real keys, "
+-            "no real utility control or SCADA. Design/laws/rulings: Brian Joseph Durgin. Code: Moradib under his orders.")
++            "no real utility control or SCADA. Design by Brian Joseph Durgin. Code by Muse, built with help from @grok.")
+ def hex_of(a:int)->str: return f"0x{a:02X}"
+ BAND_USES={
+  "command":"Command band. quorum_members=1..11 are the 7-of-11 quorum seats (blocs 3/3/3/2); 12-15 are command nodes without a seat.",
+@@ -1909,11 +1909,12 @@
+     bc=str(ipaddress.ip_network(BAND_SUBNETS["science"]).broadcast_address)
+     corrected_n1=declared_subnet_ip(1)
+     return [
+-     {"id":"F1","title":"192.168 bands emit 192.168.0.<addr>, not their declared /24",
+-      "detail":f"command 1-15, monitoring 16-95, intervention 96-165 resolve to 192.168.0.<addr> instead of 192.168.8.0/24, 192.168.16.0/24, 192.168.96.0/24; the 10.x bands match.",
+-      "nodes_outside_declared_subnet":len(outside),"first":outside[0],"last":outside[-1],
+-      "decision":"change the rule to use the subnet's own third octet, or declare 192.168.0.0 for these bands"},
+-     {"id":"F2","title":"Node 1 lands on 192.168.0.1 (the conventional gateway .1 of 192.168.0.0)",
++     {"id":"F1","title":"RESOLVED: every band emits inside its declared /24",
++      "detail":f"lattice_ip uses the declared subnet's own third octet, so command 1-15 -> 192.168.8.<addr>, monitoring 16-95 -> 192.168.16.<addr>, intervention 96-165 -> 192.168.96.<addr>; the 10.x bands are unchanged.",
++      "nodes_outside_declared_subnet":len(outside),"first":outside[0] if outside else None,"last":outside[-1] if outside else None,
++      "decision":"fixed: the rule uses the subnet's own third octet"},
++     {"id":"F2","title":"Node 1 lands on 192.168.8.1, the .1 address of the declared command /24",
++
+       "detail":f"lattice_ip(1)={n1}. The gateway .1 is declared but never instantiated in code.",
+       "node_1_ip":n1,"gateway_instantiated_in_code":False,
+       "note":f"computed: even under the declared-subnet rule node 1 would be {corrected_n1}, which is the command gateway {declared_gateway('command')}"},
+@@ -2063,7 +2064,7 @@
+      "addressing":{"sol_anchor":{"address":SOL_ANCHOR,"ip":"0.0.0.0","routable":False,"role":"sole trust anchor"},
+         "act_256":{"address":ZERO_LOOPBACK_ACT,"ip":"127.0.0.1","role":"ZERO loopback (outside 1..255)"},
+         "all_stop_signal":{"value":ALL_STOP_SIGNAL,"role":"separate failsafe signal, zeroizes keys; not Node 255"},
+-        "bands":band_table(),"ip_rule":"IP = <declared subnet's first two octets>.0.<address>; gateway .1 of the declared /24",
++        "bands":band_table(),"ip_rule":"IP = <declared subnet's first three octets>.<address>; gateway .1 of the declared /24",
+         "ring_rules":list(RING_RULES),"band_heads":list(BAND_HEADS),"audit_findings":audit_findings(),
+         "transport":{"g255_framing":G255_FRAMING,"envelope_fields_diagram":list(ENVELOPE_FIELDS_DIAGRAM),
+            "envelope_fields_hardened":list(ENVELOPE_FIELDS_HARDENED),
+@@ -2134,15 +2135,15 @@
+       ("protection",216,245,"0xD8","0xF5",30,"10.216.0.0/24","10.216.0.1"),("science",246,255,"0xF6","0xFF",10,"10.246.0.0/24","10.246.0.1")]
+     got=[(b["band"],b["lo"],b["hi"],b["hex_lo"],b["hex_hi"],b["nodes"],b["declared_subnet"],b["gateway"]) for b in band_table()]
+     guarded("BP04_six_bands_ranges_hex_counts_subnets_gateways_match_diagram",lambda:(got==exp_bands and sum(b[5] for b in got)==255,got))
+-    ex={0:"0.0.0.0",1:"192.168.0.1",15:"192.168.0.15",16:"192.168.0.16",95:"192.168.0.95",96:"192.168.0.96",165:"192.168.0.165",166:"10.168.0.166",
++    ex={0:"0.0.0.0",1:"192.168.8.1",15:"192.168.8.15",16:"192.168.16.16",95:"192.168.16.95",96:"192.168.96.96",165:"192.168.96.165",166:"10.168.0.166",
+         167:"10.168.0.167",168:"10.168.0.168",215:"10.168.0.215",216:"10.216.0.216",245:"10.216.0.245",246:"10.246.0.246",250:"10.246.0.250",255:"10.246.0.255",256:"127.0.0.1"}
+     guarded("BP05_ip_lattice_rule_samples",lambda:(all(lattice_ip(a)==ip for a,ip in ex.items()),len(ex)))
+     def _find():
+         f={x["id"]:x for x in audit_findings()}
+-        ok=(f["F1"]["nodes_outside_declared_subnet"]==165 and f["F1"]["first"]==1 and f["F1"]["last"]==165
+-            and f["F2"]["node_1_ip"]=="192.168.0.1" and f["F2"]["gateway_instantiated_in_code"] is False
++        ok=(f["F1"]["nodes_outside_declared_subnet"]==0 and f["F1"]["first"] is None and f["F1"]["last"] is None
++            and f["F2"]["node_1_ip"]=="192.168.8.1" and f["F2"]["gateway_instantiated_in_code"] is False
+             and f["F3"]["node_255_ip"]=="10.246.0.255" and not f["F3"]["same_value_as_all_stop"] and f["F3"]["all_stop_signal"]=="ALL_STOP")
+-        ok=ok and [b["emitted_inside_declared_subnet"] for b in band_table()]==[False,False,False,True,True,True]
++        ok=ok and [b["emitted_inside_declared_subnet"] for b in band_table()]==[True,True,True,True,True,True]
+         return ok,{k:v.get("title") for k,v in f.items()}
+     guarded("BP06_audit_findings_node255_science_all_stop_separate",_find)
+     guarded("BP07_act256_loopback_node255_science_all_stop_separate",lambda:(ZERO_LOOPBACK_ACT==256 and lattice_ip(256)=="127.0.0.1" and ALL_STOP_SIGNAL=="ALL_STOP" and band_of(255)=="science" and not (1<=ZERO_LOOPBACK_ACT<=255),""))
+@@ -2441,7 +2442,7 @@
+     DBANDS=[(b["band"],b["lo"],b["hi"],b["declared_subnet"],b["gateway"]) for b in band_table()]
+     def diagram1():
+         c=Canvas()
+-        header(c,"SOL LATTICE - IP ADDRESSING MAP","Sol anchor 0  |  255 nodes in 6 contiguous bands  |  IP-LATTICE host rule  <subnet prefix>.0.<address>  |  gateway .1  |  UDP 50255")
++        header(c,"SOL LATTICE - IP ADDRESSING MAP","Sol anchor 0  |  255 nodes in 6 contiguous bands  |  IP-LATTICE host rule  <declared subnet prefix>.<address>  |  gateway .1  |  UDP 50255")
+         cx,cy=660,790
+         rin=[100+i*76 for i in range(6)]; thick=66
+         c.dashed_circle(cx,cy,614,RED,w=3,seg=7,gap=5)
+@@ -2480,12 +2481,12 @@
+             c.text(X1-24,y+10,f"{lo}\u2013{hi}  \u00b7  {hi-lo+1} nodes",F("m","Bold",28),WHITE,anchor="ra")
+             c.text(X0+28,y+54,f"subnet {sub}    gateway {gw}    hex 0x{lo:02X}\u20130x{hi:02X}",F("m","Regular",20),TXT)
+             if i<3:
+-                t3=f"as coded {sub.split('.')[0]}.{sub.split('.')[1]}.0.<addr>  ({lo} -> 192.168.0.{lo})  [!] outside declared /24"
++                t3=f"{sub.rsplit('.',1)[0]}.<addr>  ({lo} -> {lattice_ip(lo)})  inside declared /24"
+                 c.text(X0+28,y+84,"IP-LATTICE "+t3,F("m","Regular",19),mix(col,0.55,(255,255,255)))
+             else:
+                 pre=sub.split(".")[0]+"."+sub.split(".")[1]
+                 extra="  \u00b7  166\u2013167 non-Tron" if name=="restoration" else ""
+-                c.text(X0+28,y+84,f"IP-LATTICE {pre}.0.<addr>  ({hi} -> {pre}.0.{hi}){extra}",F("m","Regular",19),mix(col,0.55,(255,255,255)))
++                c.text(X0+28,y+84,f"IP-LATTICE {sub.rsplit('.',1)[0]}.<addr>  ({hi} -> {lattice_ip(hi)}){extra}",F("m","Regular",19),mix(col,0.55,(255,255,255)))
+             rm=rin[i]+thick/2; ccy=y+cardH/2; dy=max(-0.85*rm,min(0.85*rm,ccy-cy))
+             ax=cx+math.sqrt(rm*rm-dy*dy); ay=cy+dy
+             c.circle(ax,ay,5,fill=col,outline=BG,w=1)
+@@ -2510,7 +2511,7 @@
+             c.text(x+fw/2,ty+75,f,F("m","SemiBold",22),WHITE,anchor="mm")
+         c.text(X0+24,ty+112,"checks in order: all-stop > dst not Sol > source state > signature > TTL > nonce > sequence > route",F("c","Regular",21),TXT)
+         c.text(X0+24,ty+140,"ring per band  \u00b7  band heads 1,16,96,166,216,246 linked as a 6-cycle  \u00b7  BFS route  \u00b7  heartbeat T-11 = 20 misses",F("c","Regular",21),TXT)
+-        c.text(60,H-34,"Design/laws/rulings: Brian Joseph Durgin. Code: Moradib under his orders. Open source. Nodes only, no ships. No real keys, no real utility control or SCADA.",F("c","Regular",18),DIM)
++        c.text(60,H-34,"Design by Brian Joseph Durgin. Code by Muse, built with help from @grok. Open source. Nodes only, no ships. No real keys, no real utility control or SCADA.",F("c","Regular",18),DIM)
+         c.save("THE_PLANE_ADDRESSING_DIAGRAM.png"); return c
+     def diagram2():
+         c=Canvas()

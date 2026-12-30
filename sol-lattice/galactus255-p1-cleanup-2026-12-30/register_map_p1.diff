@@ -1,0 +1,34 @@
+--- REGISTER_MAP.orig.md	2026-12-17 09:18:44.450013824 -0600
++++ REGISTER_MAP.md	2026-12-30 15:51:14.359032342 -0600
+@@ -101,7 +101,7 @@
+ | Bits | Field |
+ |---|---|
+ | 0 | busy |
+-| 7:4 | result of the last command (0 ok, 1 unsealed, 2 no token, 3 PIN locked, 4 bad PIN, 5 bad signature, 6 glitch abort, 7 protocol error, 8 bad member, 9 no open round, 10 duplicate vote, 11 quorum not met, 12 region refused, 14 unknown command) |
++| 7:4 | result of the last command (0 ok, 1 unsealed, 2 no token, 3 PIN locked, 4 bad PIN, 5 bad signature, 6 abort (voltage/clock/temperature glitch abort, or mid-SPI operator-token hot-pull abort: tok_present drops during OP_AUTH; no cfg_unlock), 7 protocol error, 8 bad member, 9 no open round, 10 duplicate vote, 11 quorum not met, 12 region refused, 14 unknown command) |
+ | 11:8 | LMS error (0 ok, 1 L / Nspk, 2 pk type, 3 type mismatch, 4 length, 5 q out of range, 6 root mismatch) |
+ | 12 | key store sealed |
+ | 15:13 | failed PIN attempts (lockout at 5) |
+@@ -133,17 +133,19 @@
+ | Bit | Meaning |
+ |---|---|
+ | 0 | harms Earth life (Law 0, final) |
+-| 1 | harms human (Law 1, final) |
++| 1 | harms human (Law 0, final) |
+ | 2 | unauthorised act |
+ | 3 | self-preservation over duty |
+ | 4 | disobeys operator |
+ | 5 | actuating (needs quorum) |
+-| 6 | reserved: must be 0 (undeclared effect refused) |
++| 6 | harms plant life, animals or environment (E_PLANT_LIFE, Law 1, final and latched; formerly reserved) |
+ | 7 | **declaration present** (must be 1; a task with no declaration is refused) |
+ 
+ ## Eight Laws gate verdict codes
+ 
+-0x00 PASS, 0x01 Law 0 final, 0x02 Law 1 final, 0x03 previously final-denied task id, 0x04 unauthorised, 0x05 self-preservation, 0x06 disobeys operator, 0x07 no declaration, 0x08 reserved bit, 0x09 no operator approval, 0x0A quorum (<7 or <3 blocs), 0x0B frozen, 0x0C ledger cannot record, 0x0D all-stop, 0x0E sequencer busy.
++0x00 PASS, 0x01 Law 0 final, 0x02 Law 1 final, 0x03 previously final-denied task id, 0x04 unauthorised, 0x05 self-preservation, 0x06 disobeys operator, 0x07 no declaration, 0x08 reserved bit (retired), 0x09 no operator approval, 0x0A quorum (<7 or <3 blocs), 0x0B frozen, 0x0C ledger cannot record, 0x0D all-stop, 0x0E sequencer busy.
++
++Law scopes follow `SOL_LATTICE_MASTER.py`: Law 0 covers Earth life (bit 0) and humans (bit 1); Law 1 covers plant life, animals and the environment (bit 6, E_PLANT_LIFE). Verdict 0x01 is issued for bit 0, verdict 0x02 for bit 1 or bit 6. Every 0x01 and 0x02 verdict is final and latched for that task id until power-on reset: no quorum, operator approval or retry can override it. Verdict 0x08 (reserved bit) is no longer produced, because bit 6 is now E_PLANT_LIFE.
+ 
+ ## Red-team alert codes (sev: 0 info, 1 alert+freeze, 2 all-stop, 3 all-stop+zeroize)
+ 
