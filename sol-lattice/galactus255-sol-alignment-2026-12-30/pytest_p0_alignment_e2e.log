@@ -1,0 +1,19 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /workspace/galactus_sol_alignment_pr90_2026-12-30
+collecting ... collected 11 items
+
+test_p0_alignment_e2e.py::test_pin_hash_domain_prefix_matches_keystore_and_rtl PASSED [  9%]
+test_p0_alignment_e2e.py::test_sol_lattice_driver_protocol_constants PASSED [ 18%]
+test_p0_alignment_e2e.py::test_sol_lattice_driver_op_auth_success_and_cfg_unlock PASSED [ 27%]
+test_p0_alignment_e2e.py::test_galactus_driver_op_auth_with_domain_pin_hash_success PASSED [ 36%]
+test_p0_alignment_e2e.py::test_sol_lattice_driver_reads_result_6_after_hot_pull PASSED [ 45%]
+test_p0_alignment_e2e.py::test_galactus_driver_reports_result_6_after_hot_pull PASSED [ 54%]
+test_p0_alignment_e2e.py::test_codec_layout_matches_rtl_reference_vector PASSED [ 63%]
+test_p0_alignment_e2e.py::test_codec_refuses_sol0_act256_and_bounds PASSED [ 72%]
+test_p0_alignment_e2e.py::test_codec_wire_bytes_on_live_board PASSED     [ 81%]
+test_p0_alignment_e2e.py::test_codec_sol0_refused_on_live_board PASSED   [ 90%]
+test_p0_alignment_e2e.py::test_plaintext_codec_bytes_accepted_by_envelope_rtl PASSED [100%]
+
+======================== 11 passed in 486.26s (0:08:06) ========================

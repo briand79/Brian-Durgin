@@ -1,0 +1,27 @@
+--- a/tb/tb_sol_lattice_envelope.v
++++ b/tb/tb_sol_lattice_envelope.v
+@@ -68,7 +68,7 @@
+         build_pkt(MG,1,AEAD,0,8'd0,250,4,32'hBA,30,now,DECL,8,0); send(1);
+         check(last_code==8'h15, "src 0 (Sol trust anchor, never routable): refused");
+         build_pkt(MG,1,AEAD,0,8'hFF,250,4,32'hBB,30,now,DECL,8,0); send(1);
+-        check(last_code==8'h15, "src 0xFF (broadcast cannot be a source): refused");
++        check(last_code==8'h00 && last_deliver && !last_astop, "src 0xFF (node 255 Science, A101) to node 250: ACCEPT + deliver, no all-stop");
+         build_pkt(MG,1,AEAD,0,20,8'd0,4,32'hBC,30,now,DECL,8,0); send(1);
+         check(last_code==8'h16, "dst 0 (Sol trust anchor): refused");
+         ref0 = nref;
+@@ -91,9 +91,13 @@
+         build_pkt(MG,1,AEAD,0,20,250,5,32'hC5,30,now,8'h00,8,0); send(1);
+         check(last_code==8'h20, "missing Eight Laws declaration: refused");
+         build_pkt(MG,1,AEAD,0,30,8'hFF,1,32'hC6,30,now,DECL,0,0); send(0);
+-        check(last_code==8'h17 && !last_astop, "unauthenticated 0xFF all-stop broadcast: refused (no spurious stop)");
++        check(last_code==8'h02 && !last_astop && !last_deliver, "unauthenticated dst 0xFF (node 255 Science, A101) at node 250: not for us, no all-stop");
+         build_pkt(MG,1,AEAD,0,30,8'hFF,1,32'hC7,30,now,DECL,0,0); send(1);
+-        check(last_code==8'h01 && last_astop && !last_deliver, "authenticated 0xFF broadcast: ALL-STOP request raised");
++        check(last_code==8'h02 && !last_astop && !last_deliver, "authenticated dst 0xFF (node 255 Science, A101) at node 250: not for us, no all-stop");
++        build_pkt(MG,1,AEAD|8'h04,0,30,250,1,32'hD6,30,now,DECL,0,0); send(0);
++        check(last_code==8'h17 && !last_astop, "unauthenticated flag bit 2 ALL_STOP: refused (no spurious stop)");
++        build_pkt(MG,1,AEAD|8'h04,0,30,250,1,32'hD7,30,now,DECL,0,0); send(1);
++        check(last_code==8'h01 && last_astop && !last_deliver, "authenticated flag bit 2 ALL_STOP: ALL-STOP request raised");
+         allstop=1;
+         good(8'd20, 8'd250, 6, 32'hC8);
+         check(last_code==8'h1F, "while all-stop active: deliveries refused");

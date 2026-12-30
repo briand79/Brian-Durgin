@@ -1,0 +1,4 @@
+sol_lattice_host_driver.py hash=0 dollar=0 docstrings=0 clean=True
+galactus255_host_driver.py hash=0 dollar=0 docstrings=0 clean=True
+sol_lattice_wire_codec.py hash=0 dollar=0 docstrings=0 clean=True
+test_p0_alignment_e2e.py hash=0 dollar=0 docstrings=0 clean=True

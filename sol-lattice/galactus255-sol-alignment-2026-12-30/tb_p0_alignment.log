@@ -1,0 +1,19 @@
+PASS codec plaintext src=255 (Node 255 Science) -> node 250: ACCEPT + deliver, no all-stop
+PASS codec plaintext dst=255 at Node 255 Science: ACCEPT + deliver, no all-stop
+PASS codec plaintext src=255 dst=255 at Node 255: ACCEPT + deliver
+PASS codec plaintext dst=255 at node 250: not for us, NOT an all-stop
+PASS codec plaintext flag bit 2 (0x04) authenticated: ALL-STOP request
+PASS plaintext flag bit 2 unauthenticated: refused, no all-stop
+PASS flag bit 3 still reserved: refused
+PASS plaintext src=0 (Sol 0): refused V_SRC
+PASS plaintext dst=0 (Sol 0): refused V_DSTANCHOR
+PASS plaintext flag bit 2 with dst=0 (Sol 0): refused, no all-stop
+PASS codec ChaCha20-Poly1305 AEAD src=20 dst=250 through aead_rx + envelope: ACCEPT + deliver
+PASS codec AEAD src=255 (Node 255 Science): ACCEPT + deliver, no all-stop
+PASS codec AEAD dst=255 at Node 255 Science: ACCEPT + deliver, no all-stop
+PASS codec AEAD flag bit 2 (0x04): ALL-STOP request
+PASS codec AEAD src=0 (Sol 0): refused V_SRC
+PASS codec AEAD dst=0 (Sol 0): refused V_DSTANCHOR
+PASS codec AEAD with flipped ciphertext byte: tag fail 0x30, not delivered
+RESULT tb_p0_alignment pass=17 fail=0
+tb/tb_p0_alignment.v:152: $finish called at 2095710000 (1ps)
