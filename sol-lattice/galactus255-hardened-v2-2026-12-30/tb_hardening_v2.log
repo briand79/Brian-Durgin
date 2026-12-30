@@ -1,0 +1,177 @@
+=== A: truncated UART frames at 4 Mbaud ===
+PASS A: 4 Mbaud truncated frame auto-recovers; next ID read and NOW_S write/read succeed without reset
+PASS A: 4 Mbaud parser back in C_IDLE after recovery
+PASS A: 4 Mbaud truncated frame auto-recovers; next ID read and NOW_S write/read succeed without reset
+PASS A: 4 Mbaud parser back in C_IDLE after recovery
+PASS A: 4 Mbaud truncated frame auto-recovers; next ID read and NOW_S write/read succeed without reset
+PASS A: 4 Mbaud parser back in C_IDLE after recovery
+PASS A: 4 Mbaud truncated frame auto-recovers; next ID read and NOW_S write/read succeed without reset
+PASS A: 4 Mbaud parser back in C_IDLE after recovery
+PASS A: 4 Mbaud truncated frame auto-recovers; next ID read and NOW_S write/read succeed without reset
+PASS A: 4 Mbaud parser back in C_IDLE after recovery
+PASS A: 4 Mbaud truncated frame auto-recovers; next ID read and NOW_S write/read succeed without reset
+PASS A: 4 Mbaud parser back in C_IDLE after recovery
+PASS A: 4 Mbaud truncated frame auto-recovers; next ID read and NOW_S write/read succeed without reset
+PASS A: 4 Mbaud parser back in C_IDLE after recovery
+PASS A: 4 Mbaud truncated frame auto-recovers; next ID read and NOW_S write/read succeed without reset
+PASS A: 4 Mbaud parser back in C_IDLE after recovery
+PASS A: 4 Mbaud truncated frame auto-recovers; next ID read and NOW_S write/read succeed without reset
+PASS A: 4 Mbaud parser back in C_IDLE after recovery
+PASS A: 4 Mbaud truncated frame auto-recovers; next ID read and NOW_S write/read succeed without reset
+PASS A: 4 Mbaud parser back in C_IDLE after recovery
+PASS A: 4 Mbaud truncated frame auto-recovers; next ID read and NOW_S write/read succeed without reset
+PASS A: 4 Mbaud parser back in C_IDLE after recovery
+PASS A: 4 Mbaud truncated frame auto-recovers; next ID read and NOW_S write/read succeed without reset
+PASS A: 4 Mbaud parser back in C_IDLE after recovery
+INFO A: 4 Mbaud truncated frames recovered without reset: 12 of 12
+=== A2: truncated UART frames at 115200 baud ===
+PASS A2: 115200 baud truncated frame auto-recovers; next ID read and NOW_S write/read succeed without reset
+PASS A2: 115200 baud truncated frame auto-recovers; next ID read and NOW_S write/read succeed without reset
+PASS A2: 115200 baud truncated frame auto-recovers; next ID read and NOW_S write/read succeed without reset
+PASS A2: 115200 baud truncated frame auto-recovers; next ID read and NOW_S write/read succeed without reset
+PASS A2: 115200 baud truncated frame auto-recovers; next ID read and NOW_S write/read succeed without reset
+PASS A2: 115200 baud truncated frame auto-recovers; next ID read and NOW_S write/read succeed without reset
+PASS A2: 115200 baud truncated frame auto-recovers; next ID read and NOW_S write/read succeed without reset
+PASS A2: 115200 baud truncated frame auto-recovers; next ID read and NOW_S write/read succeed without reset
+PASS A2: 115200 baud truncated frame auto-recovers; next ID read and NOW_S write/read succeed without reset
+PASS A2: 115200 baud truncated frame auto-recovers; next ID read and NOW_S write/read succeed without reset
+PASS A2: 115200 baud truncated frame auto-recovers; next ID read and NOW_S write/read succeed without reset
+PASS A2: 115200 baud truncated frame auto-recovers; next ID read and NOW_S write/read succeed without reset
+INFO A2: 115200 baud truncated frames recovered without reset: 12 of 12
+=== C: normal back-to-back UART and slow-but-valid inter-byte gaps ===
+PASS C: 4 Mbaud back-to-back ID read and NOW_S write/read succeed
+PASS C: 4 Mbaud back-to-back ID read and NOW_S write/read succeed
+PASS C: 4 Mbaud back-to-back ID read and NOW_S write/read succeed
+PASS C: 4 Mbaud back-to-back ID read and NOW_S write/read succeed
+PASS C: 4 Mbaud back-to-back ID read and NOW_S write/read succeed
+PASS C: 4 Mbaud back-to-back ID read and NOW_S write/read succeed
+PASS C: 4 Mbaud back-to-back ID read and NOW_S write/read succeed
+PASS C: 4 Mbaud back-to-back ID read and NOW_S write/read succeed
+PASS C: 115200 baud back-to-back ID read and NOW_S write/read succeed
+PASS C: 115200 baud back-to-back ID read and NOW_S write/read succeed
+PASS C: 115200 baud back-to-back ID read and NOW_S write/read succeed
+PASS C: 115200 baud back-to-back ID read and NOW_S write/read succeed
+PASS C: 4 Mbaud write with 20-bit inter-byte gaps (below 32-bit timeout) is acknowledged
+PASS C: 4 Mbaud gapped write stored the correct NOW_S value
+PASS C: 115200 baud write with 20-bit inter-byte gaps (below 32-bit timeout) is acknowledged
+PASS C: 115200 baud gapped write stored the correct NOW_S value
+=== B: mid-SPI operator token hot-pulls ===
+PASS B: provisioned and sealed
+PASS C: baseline uninterrupted signed token session grants cfg-unlock
+PASS B: SPI session started (cs_n low)
+PASS B: token removal visible through 3-FF present synchronizer
+PASS B: SPI released immediately after hot-pull (cs_n high, sclk idle)
+INFO B: pull trial 0 pull_after_sclk_edges=2 result=6 cfg_unlock=0 cs_n=1 sclk=0 busy=0
+PASS B: crypto engine finishes after hot-pull (no hang)
+PASS B: hot-pulled session records aborted result code 6
+PASS B: hot-pulled session does not grant cfg_unlock
+PASS B: SPI idle after aborted session
+INFO B: post-reinsert trial 0 result=0 cfg_unlock=1
+PASS B: re-inserted token completes a fresh OP_AUTH and grants cfg_unlock
+PASS B: clean UART read/write after hot-pull trial
+PASS B: SPI session started (cs_n low)
+PASS B: token removal visible through 3-FF present synchronizer
+PASS B: SPI released immediately after hot-pull (cs_n high, sclk idle)
+INFO B: pull trial 1 pull_after_sclk_edges=40 result=6 cfg_unlock=0 cs_n=1 sclk=0 busy=0
+PASS B: crypto engine finishes after hot-pull (no hang)
+PASS B: hot-pulled session records aborted result code 6
+PASS B: hot-pulled session does not grant cfg_unlock
+PASS B: SPI idle after aborted session
+INFO B: post-reinsert trial 1 result=0 cfg_unlock=1
+PASS B: re-inserted token completes a fresh OP_AUTH and grants cfg_unlock
+PASS B: clean UART read/write after hot-pull trial
+PASS B: SPI session started (cs_n low)
+PASS B: token removal visible through 3-FF present synchronizer
+PASS B: SPI released immediately after hot-pull (cs_n high, sclk idle)
+INFO B: pull trial 2 pull_after_sclk_edges=150 result=6 cfg_unlock=0 cs_n=1 sclk=0 busy=0
+PASS B: crypto engine finishes after hot-pull (no hang)
+PASS B: hot-pulled session records aborted result code 6
+PASS B: hot-pulled session does not grant cfg_unlock
+PASS B: SPI idle after aborted session
+INFO B: post-reinsert trial 2 result=0 cfg_unlock=1
+PASS B: re-inserted token completes a fresh OP_AUTH and grants cfg_unlock
+PASS B: clean UART read/write after hot-pull trial
+PASS B: SPI session started (cs_n low)
+PASS B: token removal visible through 3-FF present synchronizer
+PASS B: SPI released immediately after hot-pull (cs_n high, sclk idle)
+INFO B: pull trial 3 pull_after_sclk_edges=296 result=6 cfg_unlock=0 cs_n=1 sclk=0 busy=0
+PASS B: crypto engine finishes after hot-pull (no hang)
+PASS B: hot-pulled session records aborted result code 6
+PASS B: hot-pulled session does not grant cfg_unlock
+PASS B: SPI idle after aborted session
+INFO B: post-reinsert trial 3 result=0 cfg_unlock=1
+PASS B: re-inserted token completes a fresh OP_AUTH and grants cfg_unlock
+PASS B: clean UART read/write after hot-pull trial
+PASS B: SPI session started (cs_n low)
+PASS B: token removal visible through 3-FF present synchronizer
+PASS B: SPI released immediately after hot-pull (cs_n high, sclk idle)
+INFO B: pull trial 4 pull_after_sclk_edges=600 result=6 cfg_unlock=0 cs_n=1 sclk=0 busy=0
+PASS B: crypto engine finishes after hot-pull (no hang)
+PASS B: hot-pulled session records aborted result code 6
+PASS B: hot-pulled session does not grant cfg_unlock
+PASS B: SPI idle after aborted session
+INFO B: post-reinsert trial 4 result=0 cfg_unlock=1
+PASS B: re-inserted token completes a fresh OP_AUTH and grants cfg_unlock
+PASS B: clean UART read/write after hot-pull trial
+PASS B: SPI session started (cs_n low)
+PASS B: token removal visible through 3-FF present synchronizer
+PASS B: SPI released immediately after hot-pull (cs_n high, sclk idle)
+INFO B: pull trial 5 pull_after_sclk_edges=2000 result=6 cfg_unlock=0 cs_n=1 sclk=0 busy=0
+PASS B: crypto engine finishes after hot-pull (no hang)
+PASS B: hot-pulled session records aborted result code 6
+PASS B: hot-pulled session does not grant cfg_unlock
+PASS B: SPI idle after aborted session
+INFO B: post-reinsert trial 5 result=0 cfg_unlock=1
+PASS B: re-inserted token completes a fresh OP_AUTH and grants cfg_unlock
+PASS B: clean UART read/write after hot-pull trial
+PASS B: SPI session started (cs_n low)
+PASS B: token removal visible through 3-FF present synchronizer
+PASS B: SPI released immediately after hot-pull (cs_n high, sclk idle)
+INFO B: pull trial 6 pull_after_sclk_edges=8000 result=6 cfg_unlock=0 cs_n=1 sclk=0 busy=0
+PASS B: crypto engine finishes after hot-pull (no hang)
+PASS B: hot-pulled session records aborted result code 6
+PASS B: hot-pulled session does not grant cfg_unlock
+PASS B: SPI idle after aborted session
+INFO B: post-reinsert trial 6 result=0 cfg_unlock=1
+PASS B: re-inserted token completes a fresh OP_AUTH and grants cfg_unlock
+PASS B: clean UART read/write after hot-pull trial
+PASS B: SPI session started (cs_n low)
+PASS B: token removal visible through 3-FF present synchronizer
+PASS B: SPI released immediately after hot-pull (cs_n high, sclk idle)
+INFO B: pull trial 7 pull_after_sclk_edges=16000 result=6 cfg_unlock=0 cs_n=1 sclk=0 busy=0
+PASS B: crypto engine finishes after hot-pull (no hang)
+PASS B: hot-pulled session records aborted result code 6
+PASS B: hot-pulled session does not grant cfg_unlock
+PASS B: SPI idle after aborted session
+INFO B: post-reinsert trial 7 result=0 cfg_unlock=1
+PASS B: re-inserted token completes a fresh OP_AUTH and grants cfg_unlock
+PASS B: clean UART read/write after hot-pull trial
+PASS B: SPI session started (cs_n low)
+PASS B: token removal visible through 3-FF present synchronizer
+PASS B: SPI released immediately after hot-pull (cs_n high, sclk idle)
+INFO B: pull trial 8 pull_after_sclk_edges=20000 result=6 cfg_unlock=0 cs_n=1 sclk=0 busy=0
+PASS B: crypto engine finishes after hot-pull (no hang)
+PASS B: hot-pulled session records aborted result code 6
+PASS B: hot-pulled session does not grant cfg_unlock
+PASS B: SPI idle after aborted session
+INFO B: post-reinsert trial 8 result=0 cfg_unlock=1
+PASS B: re-inserted token completes a fresh OP_AUTH and grants cfg_unlock
+PASS B: clean UART read/write after hot-pull trial
+PASS B: late pull happens after SPI ends while OP_AUTH verification still active
+PASS B: token removal visible through 3-FF present synchronizer
+INFO B: pull trial 9 pull_after_sclk_edges=-1 result=6 cfg_unlock=0 cs_n=1 sclk=0 busy=0
+PASS B: crypto engine finishes after hot-pull (no hang)
+PASS B: hot-pulled session records aborted result code 6
+PASS B: hot-pulled session does not grant cfg_unlock
+PASS B: SPI idle after aborted session
+INFO B: post-reinsert trial 9 result=0 cfg_unlock=1
+PASS B: re-inserted token completes a fresh OP_AUTH and grants cfg_unlock
+PASS B: clean UART read/write after hot-pull trial
+INFO B: hot-pull trials aborted with result 6 and no cfg_unlock: 10 of 10; cfg_unlock grants: 0 of 10; fresh re-auth successes: 10 of 10
+PASS B: 10/10 hot-pulls aborted, 0/10 cfg_unlock grants
+PASS B: 10/10 fresh authentications succeed after re-insertion
+PASS A: 12/12 truncated 4 Mbaud frames recovered
+PASS A2: 12/12 truncated 115200 baud frames recovered
+RESULT tb_hardening_v2 pass=147 fail=0
+tb/tb_hardening_v2.v:405: $finish called at 138533490000 (1ps)
+done

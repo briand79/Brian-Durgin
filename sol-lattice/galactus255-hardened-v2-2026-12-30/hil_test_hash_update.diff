@@ -1,0 +1,11 @@
+--- ../galactus_fpga_option_c_2026-12-30/test_cdc_option_c_hil.py	2026-12-30 05:28:44.116135071 -0600
++++ test_cdc_option_c_hil.py	2026-12-30 13:30:03.979486194 -0600
+@@ -33,7 +33,7 @@
+     'aead_chacha20_poly1305.v': 'e48f92d729dfefad9a90d266666d9e388c4e9f302ed434608ac295286614c7f9',
+     'chacha20_core.v': '96057560777641076f053f4c3ddb5f206103b1a5c742f17d250e7cd1470b2db3',
+     'eight_laws_gate.v': '87aae71ba80eff61271a8c1ea7086aebbb9473707a15cddae2c8ddebd9160d8e',
+-    'galactus_crypto.v': '058f99275cbedcf515abe0aa06fc7701132d7a2041a2409f17f61d2f35897ec6',
++    'galactus_crypto.v': '5b429e06f8de478550e632f6133a7109bc27fdb235678ed068e1d5609fafa36c',
+     'ledger_hash_chain.v': 'd3121558dd04e25e0b2ec94ee942e6ce991c8f78d9f532a14506a27c12e8d8c3',
+     'lms_verify.v': '60ca7588dc354ecb04bfa5cb00d588b1e98b3894a8c2a60d6e1efeaff5692947',
+     'poly1305_core.v': '7e1390fe2972619605c67fbfb324f9d98ddfa92d6ead6b15f6d7c481fa89f873',

@@ -1,0 +1,35 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /workspace/galactus_fpga_hardened_v2_2026-12-30
+collecting ... collected 27 items
+
+test_cdc_option_c_hil.py::test_a149_original_66_checks PASSED            [  3%]
+test_cdc_option_c_hil.py::test_a149_reference_when_available SKIPPED     [  7%]
+test_cdc_option_c_hil.py::test_a149_refuses_invalid_fifo_depth[0] PASSED [ 11%]
+test_cdc_option_c_hil.py::test_a149_refuses_invalid_fifo_depth[1] PASSED [ 14%]
+test_cdc_option_c_hil.py::test_a149_refuses_invalid_fifo_depth[3] PASSED [ 18%]
+test_cdc_option_c_hil.py::test_a149_refuses_invalid_fifo_depth[12] PASSED [ 22%]
+test_cdc_option_c_hil.py::test_a149_refuses_invalid_fifo_depth[15] PASSED [ 25%]
+test_cdc_option_c_hil.py::test_a149_refuses_invalid_fifo_depth[31] PASSED [ 29%]
+test_cdc_option_c_hil.py::test_single_bit_latency[0-2] PASSED            [ 33%]
+test_cdc_option_c_hil.py::test_single_bit_latency[0-3] PASSED            [ 37%]
+test_cdc_option_c_hil.py::test_single_bit_latency[1-2] PASSED            [ 40%]
+test_cdc_option_c_hil.py::test_single_bit_latency[1-3] PASSED            [ 44%]
+test_cdc_option_c_hil.py::test_strobe_capture[9-3] PASSED                [ 48%]
+test_cdc_option_c_hil.py::test_strobe_capture[20-2] PASSED               [ 51%]
+test_cdc_option_c_hil.py::test_capture_reset[9-3] PASSED                 [ 55%]
+test_cdc_option_c_hil.py::test_capture_reset[20-2] PASSED                [ 59%]
+test_cdc_option_c_hil.py::test_asynchronous_reset_model PASSED           [ 62%]
+test_cdc_option_c_hil.py::test_rtl_hierarchy PASSED                      [ 66%]
+test_cdc_option_c_hil.py::test_constraints PASSED                        [ 70%]
+test_cdc_option_c_hil.py::test_new_code_omega_hygiene[cdc_sync.v] PASSED [ 74%]
+test_cdc_option_c_hil.py::test_new_code_omega_hygiene[tb_cdc_option_c.v] PASSED [ 77%]
+test_cdc_option_c_hil.py::test_new_code_omega_hygiene[test_cdc_option_c_hil.py] PASSED [ 81%]
+test_cdc_option_c_hil.py::test_modified_rtl_has_no_dollar_signs PASSED   [ 85%]
+test_cdc_option_c_hil.py::test_omega_constants PASSED                    [ 88%]
+test_cdc_option_c_hil.py::test_credit_and_no_obsolete_coder_reference PASSED [ 92%]
+test_cdc_option_c_hil.py::test_protected_logic_unchanged_in_full_project PASSED [ 96%]
+test_cdc_option_c_hil.py::test_dedicated_rtl_simulation PASSED           [100%]
+
+======================== 26 passed, 1 skipped in 0.27s =========================

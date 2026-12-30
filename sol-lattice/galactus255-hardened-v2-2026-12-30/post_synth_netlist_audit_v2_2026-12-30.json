@@ -1,0 +1,944 @@
+{
+  "netlist": "../synth/galactus255_ecp5.json",
+  "netlist_sha256": "c17e26ea1031a2e212c16bfe46f584ec0048f5e945a9d21f489f164c72ee2e2d",
+  "netlist_bytes": 74757017,
+  "creator": "Yosys 0.72+157 (git sha1 fab4e8ecc, Release, Clang /usr/bin/clang++ 21.1.8)",
+  "top": "galactus255_board",
+  "cell_counts": {
+    "$scopeinfo": 39,
+    "CCU2C": 3124,
+    "DP16KD": 37,
+    "EHXPLLL": 1,
+    "L6MUX21": 34,
+    "LUT4": 32554,
+    "MULT18X18D": 2,
+    "PFUMX": 3135,
+    "TRELLIS_DPR16X4": 172,
+    "TRELLIS_FF": 25733
+  },
+  "synchronizer_chains": [
+    {
+      "chain": "u_uart.u_rx_sync.chain",
+      "expected_stages": 2,
+      "checks": [
+        "PASS 2 distinct TRELLIS_FF stages in series, attributes kept"
+      ],
+      "bits": [
+        72821,
+        20161
+      ],
+      "async_reg": "TRUE",
+      "syn_keep": "00000000000000000000000000000001",
+      "src": "rtl/cdc_sync.v:11.54-11.59",
+      "flip_flops": [
+        {
+          "cell": "u_uart.u_rx_sync.chain_TRELLIS_FF_Q",
+          "di": 4,
+          "clk": 82,
+          "lsr": "0",
+          "regset": "SET",
+          "srmode": "LSR_OVER_CE",
+          "q": 72821
+        },
+        {
+          "cell": "u_uart.rxd_TRELLIS_FF_Q",
+          "di": 72821,
+          "clk": 82,
+          "lsr": "0",
+          "regset": "SET",
+          "srmode": "LSR_OVER_CE",
+          "q": 20161
+        }
+      ],
+      "pass": true,
+      "kind": "cdc_sync_2ff",
+      "expected_input_port": "uart_rx"
+    },
+    {
+      "chain": "u_adc_capture.g_sync2.u_sync.chain",
+      "expected_stages": 2,
+      "checks": [
+        "PASS 2 distinct TRELLIS_FF stages in series, attributes kept"
+      ],
+      "bits": [
+        940,
+        941
+      ],
+      "async_reg": "TRUE",
+      "syn_keep": "00000000000000000000000000000001",
+      "src": "rtl/cdc_sync.v:11.54-11.59",
+      "flip_flops": [
+        {
+          "cell": "u_adc_capture.g_sync2.u_sync.chain_TRELLIS_FF_Q",
+          "di": 79,
+          "clk": 82,
+          "lsr": "0",
+          "regset": "RESET",
+          "srmode": "LSR_OVER_CE",
+          "q": 940
+        },
+        {
+          "cell": "u_adc_capture.g_sync2.u_sync.dout_TRELLIS_FF_Q",
+          "di": 940,
+          "clk": 82,
+          "lsr": "0",
+          "regset": "RESET",
+          "srmode": "LSR_OVER_CE",
+          "q": 941
+        }
+      ],
+      "pass": true,
+      "kind": "cdc_sync_2ff",
+      "expected_input_port": "adc_strobe"
+    },
+    {
+      "chain": "u_gv.chain",
+      "expected_stages": 3,
+      "checks": [
+        "PASS 3 distinct TRELLIS_FF stages in series, attributes kept"
+      ],
+      "bits": [
+        947,
+        709,
+        563
+      ],
+      "async_reg": "TRUE",
+      "syn_keep": "00000000000000000000000000000001",
+      "src": "rtl/cdc_sync.v:27.54-27.59",
+      "flip_flops": [
+        {
+          "cell": "u_gv.chain_TRELLIS_FF_Q_1",
+          "di": 19,
+          "clk": 82,
+          "lsr": 197,
+          "regset": "RESET",
+          "srmode": "LSR_OVER_CE",
+          "q": 947
+        },
+        {
+          "cell": "u_gv.chain_TRELLIS_FF_Q",
+          "di": 947,
+          "clk": 82,
+          "lsr": 197,
+          "regset": "RESET",
+          "srmode": "LSR_OVER_CE",
+          "q": 709
+        },
+        {
+          "cell": "s_gv_TRELLIS_FF_Q",
+          "di": 709,
+          "clk": 82,
+          "lsr": 197,
+          "regset": "RESET",
+          "srmode": "LSR_OVER_CE",
+          "q": 563
+        }
+      ],
+      "pass": true,
+      "kind": "cdc_sync_3ff",
+      "expected_input_port": "glitch_volt"
+    },
+    {
+      "chain": "u_gc.chain",
+      "expected_stages": 3,
+      "checks": [
+        "PASS 3 distinct TRELLIS_FF stages in series, attributes kept"
+      ],
+      "bits": [
+        945,
+        558,
+        559
+      ],
+      "async_reg": "TRUE",
+      "syn_keep": "00000000000000000000000000000001",
+      "src": "rtl/cdc_sync.v:27.54-27.59",
+      "flip_flops": [
+        {
+          "cell": "u_gc.chain_TRELLIS_FF_Q_1",
+          "di": 20,
+          "clk": 82,
+          "lsr": 197,
+          "regset": "RESET",
+          "srmode": "LSR_OVER_CE",
+          "q": 945
+        },
+        {
+          "cell": "u_gc.chain_TRELLIS_FF_Q",
+          "di": 945,
+          "clk": 82,
+          "lsr": 197,
+          "regset": "RESET",
+          "srmode": "LSR_OVER_CE",
+          "q": 558
+        },
+        {
+          "cell": "s_gc_TRELLIS_FF_Q",
+          "di": 558,
+          "clk": 82,
+          "lsr": 197,
+          "regset": "RESET",
+          "srmode": "LSR_OVER_CE",
+          "q": 559
+        }
+      ],
+      "pass": true,
+      "kind": "cdc_sync_3ff",
+      "expected_input_port": "glitch_clk"
+    },
+    {
+      "chain": "u_gt.chain",
+      "expected_stages": 3,
+      "checks": [
+        "PASS 3 distinct TRELLIS_FF stages in series, attributes kept"
+      ],
+      "bits": [
+        946,
+        560,
+        561
+      ],
+      "async_reg": "TRUE",
+      "syn_keep": "00000000000000000000000000000001",
+      "src": "rtl/cdc_sync.v:27.54-27.59",
+      "flip_flops": [
+        {
+          "cell": "u_gt.chain_TRELLIS_FF_Q_1",
+          "di": 21,
+          "clk": 82,
+          "lsr": 197,
+          "regset": "RESET",
+          "srmode": "LSR_OVER_CE",
+          "q": 946
+        },
+        {
+          "cell": "u_gt.chain_TRELLIS_FF_Q",
+          "di": 946,
+          "clk": 82,
+          "lsr": 197,
+          "regset": "RESET",
+          "srmode": "LSR_OVER_CE",
+          "q": 560
+        },
+        {
+          "cell": "s_gt_TRELLIS_FF_Q",
+          "di": 560,
+          "clk": 82,
+          "lsr": 197,
+          "regset": "RESET",
+          "srmode": "LSR_OVER_CE",
+          "q": 561
+        }
+      ],
+      "pass": true,
+      "kind": "cdc_sync_3ff",
+      "expected_input_port": "glitch_temp"
+    },
+    {
+      "chain": "u_mesh.chain",
+      "expected_stages": 3,
+      "checks": [
+        "PASS 3 distinct TRELLIS_FF stages in series, attributes kept"
+      ],
+      "bits": [
+        948,
+        710,
+        562
+      ],
+      "async_reg": "TRUE",
+      "syn_keep": "00000000000000000000000000000001",
+      "src": "rtl/cdc_sync.v:27.54-27.59",
+      "flip_flops": [
+        {
+          "cell": "u_mesh.chain_TRELLIS_FF_Q_1",
+          "di": 22,
+          "clk": 82,
+          "lsr": 197,
+          "regset": "SET",
+          "srmode": "LSR_OVER_CE",
+          "q": 948
+        },
+        {
+          "cell": "u_mesh.chain_TRELLIS_FF_Q",
+          "di": 948,
+          "clk": 82,
+          "lsr": 197,
+          "regset": "SET",
+          "srmode": "LSR_OVER_CE",
+          "q": 710
+        },
+        {
+          "cell": "s_mesh_TRELLIS_FF_Q",
+          "di": 710,
+          "clk": 82,
+          "lsr": 197,
+          "regset": "SET",
+          "srmode": "LSR_OVER_CE",
+          "q": 562
+        }
+      ],
+      "pass": true,
+      "kind": "cdc_sync_3ff",
+      "expected_input_port": "mesh_ok"
+    },
+    {
+      "chain": "u_miso.chain",
+      "expected_stages": 3,
+      "checks": [
+        "PASS 3 distinct TRELLIS_FF stages in series, attributes kept"
+      ],
+      "bits": [
+        949,
+        711,
+        712
+      ],
+      "async_reg": "TRUE",
+      "syn_keep": "00000000000000000000000000000001",
+      "src": "rtl/cdc_sync.v:27.54-27.59",
+      "flip_flops": [
+        {
+          "cell": "u_miso.chain_TRELLIS_FF_Q_1",
+          "di": 16,
+          "clk": 82,
+          "lsr": 197,
+          "regset": "RESET",
+          "srmode": "LSR_OVER_CE",
+          "q": 949
+        },
+        {
+          "cell": "u_miso.chain_TRELLIS_FF_Q",
+          "di": 949,
+          "clk": 82,
+          "lsr": 197,
+          "regset": "RESET",
+          "srmode": "LSR_OVER_CE",
+          "q": 711
+        },
+        {
+          "cell": "s_miso_TRELLIS_FF_Q",
+          "di": 711,
+          "clk": 82,
+          "lsr": 197,
+          "regset": "RESET",
+          "srmode": "LSR_OVER_CE",
+          "q": 712
+        }
+      ],
+      "pass": true,
+      "kind": "cdc_sync_3ff",
+      "expected_input_port": "tok_miso"
+    },
+    {
+      "chain": "u_tp.chain",
+      "expected_stages": 3,
+      "checks": [
+        "PASS 3 distinct TRELLIS_FF stages in series, attributes kept"
+      ],
+      "bits": [
+        71893,
+        830,
+        702
+      ],
+      "async_reg": "TRUE",
+      "syn_keep": "00000000000000000000000000000001",
+      "src": "rtl/cdc_sync.v:27.54-27.59",
+      "flip_flops": [
+        {
+          "cell": "u_tp.chain_TRELLIS_FF_Q_1",
+          "di": 18,
+          "clk": 82,
+          "lsr": 197,
+          "regset": "RESET",
+          "srmode": "LSR_OVER_CE",
+          "q": 71893
+        },
+        {
+          "cell": "u_tp.chain_TRELLIS_FF_Q",
+          "di": 71893,
+          "clk": 82,
+          "lsr": 197,
+          "regset": "RESET",
+          "srmode": "LSR_OVER_CE",
+          "q": 830
+        },
+        {
+          "cell": "s_tp_TRELLIS_FF_Q",
+          "di": 830,
+          "clk": 82,
+          "lsr": 197,
+          "regset": "RESET",
+          "srmode": "LSR_OVER_CE",
+          "q": 702
+        }
+      ],
+      "pass": true,
+      "kind": "cdc_sync_3ff",
+      "expected_input_port": "tok_present"
+    },
+    {
+      "chain": "u_sol_capture.g_sync3.u_sync.chain",
+      "expected_stages": 3,
+      "checks": [
+        "PASS 3 distinct TRELLIS_FF stages in series, attributes kept"
+      ],
+      "bits": [
+        950,
+        951,
+        952
+      ],
+      "async_reg": "TRUE",
+      "syn_keep": "00000000000000000000000000000001",
+      "src": "rtl/cdc_sync.v:27.54-27.59",
+      "flip_flops": [
+        {
+          "cell": "u_sol_capture.g_sync3.u_sync.chain_TRELLIS_FF_Q_1",
+          "di": 31,
+          "clk": 82,
+          "lsr": "0",
+          "regset": "RESET",
+          "srmode": "LSR_OVER_CE",
+          "q": 950
+        },
+        {
+          "cell": "u_sol_capture.g_sync3.u_sync.chain_TRELLIS_FF_Q",
+          "di": 950,
+          "clk": 82,
+          "lsr": "0",
+          "regset": "RESET",
+          "srmode": "LSR_OVER_CE",
+          "q": 951
+        },
+        {
+          "cell": "u_sol_capture.g_sync3.u_sync.dout_TRELLIS_FF_Q",
+          "di": 951,
+          "clk": 82,
+          "lsr": "0",
+          "regset": "RESET",
+          "srmode": "LSR_OVER_CE",
+          "q": 952
+        }
+      ],
+      "pass": true,
+      "kind": "cdc_sync_3ff",
+      "expected_input_port": "rx_valid"
+    }
+  ],
+  "reset_synchronizer": {
+    "kind": "cdc_reset_sync",
+    "expected_stages": 4,
+    "checks": [
+      "PASS async clear asserted exactly when rst_n is low or PLL lock is low",
+      "PASS final stage drives the core reset net feeding 8972 loads",
+      "PASS 4 async-set stages, constant 0 shifts in, released synchronously"
+    ],
+    "flip_flops": [
+      {
+        "cell": "rst_n_LUT4_D_Z_TRELLIS_FF_LSR",
+        "di": "0",
+        "q": 524,
+        "lsr": 523,
+        "clk": 82,
+        "regset": "SET",
+        "srmode": "ASYNC"
+      },
+      {
+        "cell": "rst_n_LUT4_D_Z_TRELLIS_FF_LSR_Q_TRELLIS_FF_DI",
+        "di": 524,
+        "q": 525,
+        "lsr": 523,
+        "clk": 82,
+        "regset": "SET",
+        "srmode": "ASYNC"
+      },
+      {
+        "cell": "rst_n_LUT4_D_Z_TRELLIS_FF_LSR_Q_TRELLIS_FF_DI_Q_TRELLIS_FF_DI",
+        "di": 525,
+        "q": 526,
+        "lsr": 523,
+        "clk": 82,
+        "regset": "SET",
+        "srmode": "ASYNC"
+      },
+      {
+        "cell": "rst_n_LUT4_D_Z_TRELLIS_FF_LSR_Q_TRELLIS_FF_DI_Q_TRELLIS_FF_DI_Q_TRELLIS_FF_DI",
+        "di": 526,
+        "q": 197,
+        "lsr": 523,
+        "clk": 82,
+        "regset": "SET",
+        "srmode": "ASYNC"
+      }
+    ],
+    "cells_from_reset_sync_source": [
+      "rst_n_LUT4_D_Z_TRELLIS_FF_LSR",
+      "rst_n_LUT4_D_Z_TRELLIS_FF_LSR_Q_TRELLIS_FF_DI",
+      "rst_n_LUT4_D_Z_TRELLIS_FF_LSR_Q_TRELLIS_FF_DI_Q_TRELLIS_FF_DI",
+      "rst_n_LUT4_D_Z_TRELLIS_FF_LSR_Q_TRELLIS_FF_DI_Q_TRELLIS_FF_DI_Q_TRELLIS_FF_DI"
+    ],
+    "async_clear_lut": {
+      "cell": "rst_n_LUT4_D",
+      "init": "0000111111111111",
+      "inputs": {
+        "A": "const0",
+        "B": "const0",
+        "C": "pll_lock",
+        "D": "rst_n"
+      }
+    },
+    "reset_output_bit": 197,
+    "reset_output_loads": 8972,
+    "series_order": [
+      "rst_n_LUT4_D_Z_TRELLIS_FF_LSR",
+      "rst_n_LUT4_D_Z_TRELLIS_FF_LSR_Q_TRELLIS_FF_DI",
+      "rst_n_LUT4_D_Z_TRELLIS_FF_LSR_Q_TRELLIS_FF_DI_Q_TRELLIS_FF_DI",
+      "rst_n_LUT4_D_Z_TRELLIS_FF_LSR_Q_TRELLIS_FF_DI_Q_TRELLIS_FF_DI_Q_TRELLIS_FF_DI"
+    ],
+    "pass": true
+  },
+  "strobe_captures": [
+    {
+      "capture": "u_adc_capture",
+      "width": 20,
+      "strobe_stages": 2,
+      "checks": [
+        "PASS 20 data registers, strobe_prev and valid_out flip-flops present, edge detect fed by synchronizer"
+      ],
+      "data_out": [
+        "ff",
+        "ff",
+        "ff",
+        "ff",
+        "ff",
+        "ff",
+        "ff",
+        "ff",
+        "ff",
+        "ff",
+        "ff",
+        "ff",
+        "ff",
+        "ff",
+        "ff",
+        "ff",
+        "ff",
+        "ff",
+        "ff",
+        "ff"
+      ],
+      "strobe_prev": [
+        "ff"
+      ],
+      "valid_out": [
+        "ff"
+      ],
+      "data_out_net": "u_adc_capture.data_out",
+      "data_out_bits_fed_directly_from_data_in": 20,
+      "pass": true
+    },
+    {
+      "capture": "u_sol_capture",
+      "width": 9,
+      "strobe_stages": 3,
+      "checks": [
+        "PASS 9 data registers, strobe_prev and valid_out flip-flops present, edge detect fed by synchronizer"
+      ],
+      "data_out": "net renamed by synthesis, checked by source attribution below",
+      "strobe_prev": [
+        "ff"
+      ],
+      "valid_out": [
+        "ff"
+      ],
+      "data_out_net": "renamed by synthesis; recovered from flip-flops whose source is rtl/cdc_sync.v:43",
+      "data_out_cells": [
+        "rxl_q_TRELLIS_FF_Q",
+        "u_top.u_aead_rx.rx_data_TRELLIS_FF_Q",
+        "u_top.u_aead_rx.rx_data_TRELLIS_FF_Q_1",
+        "u_top.u_aead_rx.rx_data_TRELLIS_FF_Q_2",
+        "u_top.u_aead_rx.rx_data_TRELLIS_FF_Q_3",
+        "u_top.u_aead_rx.rx_data_TRELLIS_FF_Q_4",
+        "u_top.u_aead_rx.rx_data_TRELLIS_FF_Q_5",
+        "u_top.u_aead_rx.rx_data_TRELLIS_FF_Q_6",
+        "u_top.u_aead_rx.rx_data_TRELLIS_FF_Q_7"
+      ],
+      "data_out_bits_fed_directly_from_data_in": 9,
+      "pass": true
+    }
+  ],
+  "safety_interlocks": [
+    {
+      "net": "u_top.u_rt.frozen",
+      "expected_width": 1,
+      "width": 1,
+      "flip_flop_bits": 1,
+      "constant_bits": 0,
+      "other_bits": 0,
+      "pass": true,
+      "detail": "1 flip-flop bits, 0 constant bits, 0 combinational bits"
+    },
+    {
+      "net": "u_top.u_rt.all_stop",
+      "expected_width": 1,
+      "width": 1,
+      "flip_flop_bits": 1,
+      "constant_bits": 0,
+      "other_bits": 0,
+      "pass": true,
+      "detail": "1 flip-flop bits, 0 constant bits, 0 combinational bits"
+    },
+    {
+      "net": "u_top.u_rt.zeroize",
+      "expected_width": 1,
+      "width": 1,
+      "flip_flop_bits": 1,
+      "constant_bits": 0,
+      "other_bits": 0,
+      "pass": true,
+      "detail": "1 flip-flop bits, 0 constant bits, 0 combinational bits"
+    },
+    {
+      "net": "u_top.u_rt.zeroized",
+      "expected_width": 1,
+      "width": 1,
+      "flip_flop_bits": 1,
+      "constant_bits": 0,
+      "other_bits": 0,
+      "pass": true,
+      "detail": "1 flip-flop bits, 0 constant bits, 0 combinational bits"
+    },
+    {
+      "net": "u_top.u_rt.alert_valid",
+      "expected_width": 1,
+      "width": 1,
+      "flip_flop_bits": 1,
+      "constant_bits": 0,
+      "other_bits": 0,
+      "pass": true,
+      "detail": "1 flip-flop bits, 0 constant bits, 0 combinational bits"
+    },
+    {
+      "net": "u_top.u_rt.alert_status",
+      "expected_width": 16,
+      "width": 16,
+      "flip_flop_bits": 13,
+      "constant_bits": 3,
+      "other_bits": 0,
+      "pass": true,
+      "detail": "13 flip-flop bits, 3 constant bits, 0 combinational bits"
+    },
+    {
+      "net": "u_top.u_rt.alert_count",
+      "expected_width": 32,
+      "width": 32,
+      "flip_flop_bits": 32,
+      "constant_bits": 0,
+      "other_bits": 0,
+      "pass": true,
+      "detail": "32 flip-flop bits, 0 constant bits, 0 combinational bits"
+    },
+    {
+      "net": "u_top.u_rt.glitch_count",
+      "expected_width": 4,
+      "width": 4,
+      "flip_flop_bits": 4,
+      "constant_bits": 0,
+      "other_bits": 0,
+      "pass": true,
+      "detail": "4 flip-flop bits, 0 constant bits, 0 combinational bits"
+    },
+    {
+      "net": "u_top.u_rt.mesh_intact",
+      "expected_width": 1,
+      "width": 1,
+      "flip_flop_bits": 1,
+      "constant_bits": 0,
+      "other_bits": 0,
+      "pass": true,
+      "detail": "1 flip-flop bits, 0 constant bits, 0 combinational bits"
+    },
+    {
+      "net": "u_top.u_rt.pv",
+      "expected_width": 1,
+      "width": 1,
+      "flip_flop_bits": 1,
+      "constant_bits": 0,
+      "other_bits": 0,
+      "pass": true,
+      "detail": "1 flip-flop bits, 0 constant bits, 0 combinational bits"
+    },
+    {
+      "net": "u_top.u_rt.pc",
+      "expected_width": 1,
+      "width": 1,
+      "flip_flop_bits": 1,
+      "constant_bits": 0,
+      "other_bits": 0,
+      "pass": true,
+      "detail": "1 flip-flop bits, 0 constant bits, 0 combinational bits"
+    },
+    {
+      "net": "u_top.u_rt.pt",
+      "expected_width": 1,
+      "width": 1,
+      "flip_flop_bits": 1,
+      "constant_bits": 0,
+      "other_bits": 0,
+      "pass": true,
+      "detail": "1 flip-flop bits, 0 constant bits, 0 combinational bits"
+    },
+    {
+      "net": "u_top.u_rt.pm",
+      "expected_width": 1,
+      "width": 1,
+      "flip_flop_bits": 1,
+      "constant_bits": 0,
+      "other_bits": 0,
+      "pass": true,
+      "detail": "1 flip-flop bits, 0 constant bits, 0 combinational bits"
+    },
+    {
+      "net": "u_top.u_rt.pd",
+      "expected_width": 1,
+      "width": 1,
+      "flip_flop_bits": 1,
+      "constant_bits": 0,
+      "other_bits": 0,
+      "pass": true,
+      "detail": "1 flip-flop bits, 0 constant bits, 0 combinational bits"
+    },
+    {
+      "net": "u_top.u_rt.rate_tripped",
+      "expected_width": 1,
+      "width": 1,
+      "flip_flop_bits": 1,
+      "constant_bits": 0,
+      "other_bits": 0,
+      "pass": true,
+      "detail": "1 flip-flop bits, 0 constant bits, 0 combinational bits"
+    },
+    {
+      "net": "u_top.u_rt.coalesced",
+      "expected_width": 16,
+      "width": 16,
+      "flip_flop_bits": 16,
+      "constant_bits": 0,
+      "other_bits": 0,
+      "pass": true,
+      "detail": "16 flip-flop bits, 0 constant bits, 0 combinational bits"
+    },
+    {
+      "net": "u_top.u_gate.frozen",
+      "expected_width": 1,
+      "width": 1,
+      "flip_flop_bits": 1,
+      "constant_bits": 0,
+      "other_bits": 0,
+      "pass": true,
+      "detail": "1 flip-flop bits, 0 constant bits, 0 combinational bits"
+    },
+    {
+      "net": "u_top.u_gate.grant",
+      "expected_width": 1,
+      "width": 1,
+      "flip_flop_bits": 1,
+      "constant_bits": 0,
+      "other_bits": 0,
+      "pass": true,
+      "detail": "1 flip-flop bits, 0 constant bits, 0 combinational bits"
+    },
+    {
+      "net": "u_top.u_gate.final_denied",
+      "expected_width": 256,
+      "width": 256,
+      "flip_flop_bits": 256,
+      "constant_bits": 0,
+      "other_bits": 0,
+      "pass": true,
+      "detail": "256 flip-flop bits, 0 constant bits, 0 combinational bits"
+    },
+    {
+      "net": "u_top.u_gate.deny_count",
+      "expected_width": 32,
+      "width": 32,
+      "flip_flop_bits": 32,
+      "constant_bits": 0,
+      "other_bits": 0,
+      "pass": true,
+      "detail": "32 flip-flop bits, 0 constant bits, 0 combinational bits"
+    },
+    {
+      "net": "u_top.u_gate.final_count",
+      "expected_width": 32,
+      "width": 32,
+      "flip_flop_bits": 32,
+      "constant_bits": 0,
+      "other_bits": 0,
+      "pass": true,
+      "detail": "32 flip-flop bits, 0 constant bits, 0 combinational bits"
+    },
+    {
+      "net": "u_top.u_gate.pass_count",
+      "expected_width": 32,
+      "width": 32,
+      "flip_flop_bits": 32,
+      "constant_bits": 0,
+      "other_bits": 0,
+      "pass": true,
+      "detail": "32 flip-flop bits, 0 constant bits, 0 combinational bits"
+    },
+    {
+      "net": "u_top.u_gate.verdict_valid",
+      "expected_width": 1,
+      "width": 1,
+      "flip_flop_bits": 1,
+      "constant_bits": 0,
+      "other_bits": 0,
+      "pass": true,
+      "detail": "1 flip-flop bits, 0 constant bits, 0 combinational bits"
+    },
+    {
+      "net": "u_top.u_gate.verdict_pass",
+      "expected_width": 1,
+      "width": 1,
+      "flip_flop_bits": 1,
+      "constant_bits": 0,
+      "other_bits": 0,
+      "pass": true,
+      "detail": "1 flip-flop bits, 0 constant bits, 0 combinational bits"
+    },
+    {
+      "net": "u_top.u_gate.task_id",
+      "expected_width": 8,
+      "width": 8,
+      "flip_flop_bits": 8,
+      "constant_bits": 0,
+      "other_bits": 0,
+      "pass": true,
+      "detail": "8 flip-flop bits, 0 constant bits, 0 combinational bits"
+    },
+    {
+      "net": "u_top.u_gate.critical",
+      "expected_width": 1,
+      "width": 1,
+      "flip_flop_bits": 1,
+      "constant_bits": 0,
+      "other_bits": 0,
+      "pass": true,
+      "detail": "1 flip-flop bits, 0 constant bits, 0 combinational bits"
+    },
+    {
+      "net": "u_top.cfg_refused",
+      "expected_width": 1,
+      "width": 1,
+      "flip_flop_bits": 1,
+      "constant_bits": 0,
+      "other_bits": 0,
+      "pass": true,
+      "detail": "1 flip-flop bits, 0 constant bits, 0 combinational bits"
+    },
+    {
+      "net": "u_top.cfg_unlock",
+      "expected_width": 1,
+      "width": 1,
+      "flip_flop_bits": 1,
+      "constant_bits": 0,
+      "other_bits": 0,
+      "pass": true,
+      "detail": "1 flip-flop bits, 0 constant bits, 0 combinational bits"
+    },
+    {
+      "net": "u_top.appr_valid",
+      "expected_width": 1,
+      "width": 1,
+      "flip_flop_bits": 1,
+      "constant_bits": 0,
+      "other_bits": 0,
+      "pass": true,
+      "detail": "1 flip-flop bits, 0 constant bits, 0 combinational bits"
+    },
+    {
+      "net": "u_top.appr_task",
+      "expected_width": 8,
+      "width": 8,
+      "flip_flop_bits": 8,
+      "constant_bits": 0,
+      "other_bits": 0,
+      "pass": true,
+      "detail": "8 flip-flop bits, 0 constant bits, 0 combinational bits"
+    },
+    {
+      "net": "u_top.u_crypto.sealed",
+      "expected_width": 1,
+      "width": 1,
+      "flip_flop_bits": 1,
+      "constant_bits": 0,
+      "other_bits": 0,
+      "pass": true,
+      "detail": "1 flip-flop bits, 0 constant bits, 0 combinational bits"
+    },
+    {
+      "net": "u_top.u_env.my_addr",
+      "expected_width": 8,
+      "width": 8,
+      "flip_flop_bits": 8,
+      "constant_bits": 0,
+      "other_bits": 0,
+      "pass": true,
+      "detail": "8 flip-flop bits, 0 constant bits, 0 combinational bits"
+    },
+    {
+      "net": "frozen_o",
+      "expected_width": 1,
+      "width": 1,
+      "flip_flop_bits": 1,
+      "constant_bits": 0,
+      "other_bits": 0,
+      "pass": true,
+      "detail": "1 flip-flop bits, 0 constant bits, 0 combinational bits"
+    },
+    {
+      "net": "all_stop_o",
+      "expected_width": 1,
+      "width": 1,
+      "flip_flop_bits": 1,
+      "constant_bits": 0,
+      "other_bits": 0,
+      "pass": true,
+      "detail": "1 flip-flop bits, 0 constant bits, 0 combinational bits"
+    },
+    {
+      "net": "zeroize_o",
+      "expected_width": 1,
+      "width": 1,
+      "flip_flop_bits": 1,
+      "constant_bits": 0,
+      "other_bits": 0,
+      "pass": true,
+      "detail": "1 flip-flop bits, 0 constant bits, 0 combinational bits"
+    },
+    {
+      "net": "node_addr (declared rtl/galactus255_top.v:91.16-91.25, kept as u_top.u_env.my_addr)",
+      "flip_flops": 8,
+      "reset_set_bits": 6,
+      "expected": "8 flip-flops, 6 reset-to-1 (default 250 = 0b11111010)",
+      "pass": true
+    }
+  ],
+  "redteam_internal_synchronizers": {
+    "nets_found": [],
+    "note": "board instantiates galactus255_top with SENSORS_SYNCED=1, so redteam_monitor uses the board-level 3FF outputs and has no synchronizers of its own"
+  },
+  "summary": {
+    "cdc_sync_2ff_instances_expected": 2,
+    "cdc_sync_2ff_instances_pass": 2,
+    "cdc_sync_3ff_instances_expected": 7,
+    "cdc_sync_3ff_instances_pass": 7,
+    "cdc_reset_sync_instances_expected": 1,
+    "cdc_reset_sync_pass": true,
+    "cdc_strobe_capture_instances_expected": 2,
+    "cdc_strobe_capture_pass": 2,
+    "synchronizer_flip_flops_expected": 29,
+    "synchronizer_flip_flops_found": 29,
+    "safety_checks": 36,
+    "safety_checks_pass": 36,
+    "overall_pass": true
+  }
+}

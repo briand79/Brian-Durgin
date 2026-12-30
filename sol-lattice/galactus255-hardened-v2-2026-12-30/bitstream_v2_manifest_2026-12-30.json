@@ -1,0 +1,44 @@
+{
+  "title": "Galactus-255 Hardened v2 ECP5-5G bitstream manifest",
+  "date": "2026-12-30",
+  "credit": "Design by Brian Joseph Durgin. Code by Muse, built with help from @grok.",
+  "target_device": "LFE5UM5G-85F-8BG381C",
+  "source_netlist": {
+    "file": "synth/galactus255_ecp5.json",
+    "sha256": "c17e26ea1031a2e212c16bfe46f584ec0048f5e945a9d21f489f164c72ee2e2d"
+  },
+  "source_config": {
+    "file": "synth/galactus255_ecp5.config",
+    "bytes": 22581937,
+    "sha256": "bd7cd88946d2fb7732836165ccb0cc86f8e893056d9589b84a4f625c707517e8"
+  },
+  "tools": {
+    "yosys": "Yosys 0.72+157 (git sha1 fab4e8ecc)",
+    "ecppack": "Project Trellis 1.4-94-g8e1feb3",
+    "iverilog": "Icarus Verilog 14.0 (devel)"
+  },
+  "pack_command": "ecppack --compress galactus255_ecp5.config galactus255_hardened_v2_ecp5_85f.bit --svf galactus255_hardened_v2_ecp5_85f.svf",
+  "roundtrip": {
+    "method": "ecpunpack bit -> config; ecppack --compress config -> bit; cmp",
+    "byte_identical": true,
+    "repacked_sha256": "2b8cb2b1f1105ad80770d590807400f9917db6f920273f776bd16396ea228f35"
+  },
+  "bitstream": {
+    "file": "galactus255_hardened_v2_ecp5_85f.bit",
+    "bytes": 1039508,
+    "sha256": "2b8cb2b1f1105ad80770d590807400f9917db6f920273f776bd16396ea228f35",
+    "svf_bytes": 2198528,
+    "svf_sha256": "8a7bc0b29661867e063e170059980abc89f28918bafc8ed022b469ae9ebc91a8",
+    "roundtrip_byte_identical": true
+  },
+  "timing_and_utilization": {
+    "device": "LFE5UM5G-85F-8BG381C",
+    "trellis_comb_used": 41138,
+    "trellis_comb_available": 83640,
+    "trellis_ff_used": 25733,
+    "trellis_ff_available": 83640,
+    "fmax_mhz": 62.67,
+    "fmax_constraint_mhz": 48.0
+  },
+  "post_synth_audit": "SUMMARY sync FF 29/29, safety 36/36, overall PASS"
+}
