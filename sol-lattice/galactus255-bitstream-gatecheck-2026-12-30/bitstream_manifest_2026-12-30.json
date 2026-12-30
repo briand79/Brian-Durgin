@@ -1,0 +1,177 @@
+{
+  "title": "Galactus-255 Option C ECP5-5G bitstream and post-synthesis gate check",
+  "date": "2026-12-30",
+  "credit": "Design by Brian Joseph Durgin. Code by Muse, built with help from @grok.",
+  "target_device": "LFE5UM5G-85F-8BG381C",
+  "target_board": "Lattice ECP5-5G Evaluation Board (LFE5UM5G-85F-EVN)",
+  "bitstream_header_part_string": "LFE5UM5G-85F-8CABGA381",
+  "bitstream_device_id": "0x81113043",
+  "source_config": {
+    "file": "/workspace/galactus_fpga_option_c_2026-12-30/synth/galactus255_ecp5.config",
+    "bytes": 22475106,
+    "sha256": "4213c529c5dfcd00507363ff43f2349960538350ef0564a6acdf5cc63ad7f186"
+  },
+  "source_netlist": {
+    "file": "/workspace/galactus_fpga_option_c_2026-12-30/synth/galactus255_ecp5.json",
+    "sha256": "b0908f8045e72bd0d993cabbbf0aca280d16f5a76a7e913207c4f7615e451553"
+  },
+  "tools": {
+    "yosys": "Yosys 0.72+157 (git sha1 fab4e8ecc, Release, Clang /usr/bin/clang++ 21.1.8)",
+    "ecppack": "Project Trellis 1.4-94-g8e1feb3",
+    "ecpunpack": "Project Trellis 1.4-94-g8e1feb3",
+    "iverilog": "oss-cad-suite iverilog/vvp"
+  },
+  "pack_command": "ecppack --compress galactus255_ecp5.config galactus255_option_c_ecp5_85f.bit --svf galactus255_option_c_ecp5_85f.svf",
+  "roundtrip": {
+    "method": "ecpunpack galactus255_option_c_ecp5_85f.bit -> roundtrip_unpacked.config; ecppack --compress roundtrip_unpacked.config -> roundtrip_repacked.bit; cmp against original .bit",
+    "ecpunpack_reported": "Compressed bitstream found; device ID 0x81113043; 13294 config frames",
+    "repacked_bit_sha256": "93c7d47a93b1639e92b5ea50d2c5a793f59552d4b4f2b8ed05b33d1d9ab9f5c4",
+    "byte_identical": true,
+    "note": "The unpacked text config is not text-identical to the nextpnr text config because ecpunpack omits default arcs and enums and writes canonical names; the binary round trip is identical."
+  },
+  "uncompressed_bit_bytes_for_reference": 2013494,
+  "timing_and_utilization_from_nextpnr_ecp5": {
+    "source": "/workspace/galactus_fpga_option_c_2026-12-30/results/nextpnr_ecp5.log and nextpnr_ecp5_report.json (seed 1, speed 8, 48 MHz constraint)",
+    "fmax_mhz": 60.96,
+    "fmax_constraint_mhz": 48.0,
+    "timing": "PASS",
+    "trellis_comb": {
+      "used": 41223,
+      "available": 83640
+    },
+    "trellis_ff": {
+      "used": 25701,
+      "available": 83640
+    },
+    "dp16kd": {
+      "used": 37,
+      "available": 208
+    },
+    "mult18x18d": {
+      "used": 2,
+      "available": 156
+    },
+    "ehxplll": {
+      "used": 1,
+      "available": 4
+    },
+    "trellis_io": {
+      "used": 83,
+      "available": 205
+    },
+    "yosys_lut4": 32643
+  },
+  "post_synthesis_audit": {
+    "cdc_sync_2ff_instances_expected": 2,
+    "cdc_sync_2ff_instances_pass": 2,
+    "cdc_sync_3ff_instances_expected": 7,
+    "cdc_sync_3ff_instances_pass": 7,
+    "cdc_reset_sync_instances_expected": 1,
+    "cdc_reset_sync_pass": true,
+    "cdc_strobe_capture_instances_expected": 2,
+    "cdc_strobe_capture_pass": 2,
+    "synchronizer_flip_flops_expected": 29,
+    "synchronizer_flip_flops_found": 29,
+    "safety_checks": 36,
+    "safety_checks_pass": 36,
+    "overall_pass": true
+  },
+  "gate_level_simulation": {
+    "short_cycle_check": "tb_gate_short_cycle: reset hold, reset release, ADC strobe, tamper mesh break, mesh restored; 140 core cycles",
+    "gate_level_result": "RESULT tb_gate_short_cycle pass=7 fail=0",
+    "rtl_reference_result": "RESULT tb_gate_short_cycle pass=7 fail=0",
+    "trace_comparison": "All sampled uart_tx, cs_n, sclk, alert, frozen, all_stop, zeroize, rx_busy values and cycle numbers identical. Only difference: led_n[7] (activity) and led_n[0] (heartbeat counter bit) are X in RTL simulation and 0/1 in the gate netlist, where flip-flops start at their REGSET power-up value.",
+    "uart_vectors": "tb_gate_board_vectors (UART ID/VERSION read, NOW_S write/readback, Sol 0 refusal, tamper latch) passed 15/15 on RTL. The same testbench on the flattened gate netlist ran about 30 minutes of CPU without finishing and was stopped; full-chip flattened gate-level UART simulation at 115200 baud exceeds practical vvp runtime. UART register R/W and Sol 0 refusal were therefore not checked at gate level.",
+    "gate_sim_models": "Yosys share/yosys/ecp5/cells_sim.v supplies LUT4, PFUMX, L6MUX21, CCU2C, TRELLIS_FF and TRELLIS_DPR16X4 but leaves DP16KD as a black box and has no EHXPLLL or MULT18X18D model, so ecp5_gate_sim_models.v adds behavioral DP16KD, EHXPLLL and MULT18X18D. The gate testbench drives the core clock directly and holds PLL lock high, matching the RTL simulation where the PLL is bypassed."
+  },
+  "flash_instructions": {
+    "sram_load_volatile": "openFPGALoader -b ecp5_evn galactus255_option_c_ecp5_85f.bit",
+    "spi_flash_persistent": "openFPGALoader -b ecp5_evn -f galactus255_option_c_ecp5_85f.bit",
+    "ecpprog_sram": "ecpprog -S galactus255_option_c_ecp5_85f.bit",
+    "ecpprog_flash": "ecpprog galactus255_option_c_ecp5_85f.bit",
+    "svf": "galactus255_option_c_ecp5_85f.svf can be played over JTAG by an SVF player such as openFPGALoader",
+    "status": "No physical board was flashed or tested. Simulation, synthesis, place-and-route and bitstream packing only."
+  },
+  "files": [
+    {
+      "file": "audit_post_synth_netlist.py",
+      "bytes": 18628,
+      "sha256": "88f09dca790200f0e868bba3d7aed13f489b8f576ab40a0e1773d630170dc325"
+    },
+    {
+      "file": "ecpunpack_roundtrip.log",
+      "bytes": 421,
+      "sha256": "af0bf7f7644ea1ede3c02de18a1d24fe143e1d4930d512d5df1bcd0526ad62a9"
+    },
+    {
+      "file": "galactus255_option_c_ecp5_85f.bit",
+      "bytes": 1033527,
+      "sha256": "93c7d47a93b1639e92b5ea50d2c5a793f59552d4b4f2b8ed05b33d1d9ab9f5c4"
+    },
+    {
+      "file": "galactus255_option_c_ecp5_85f.svf",
+      "bytes": 2185886,
+      "sha256": "9c87ad0cbf2586d5a56e3d33c59a8900d7c34c6957a0fbaed1b2df047dbd856a"
+    },
+    {
+      "file": "gate_sim/ecp5_gate_sim_models.v",
+      "bytes": 14089,
+      "sha256": "c2833abe106123bbd77a45c62f51979275840046932f218061d83e103e379dca"
+    },
+    {
+      "file": "gate_sim/gate_short_cycle_gate_level.log",
+      "bytes": 428,
+      "sha256": "f8dbdc3bd70d79c007203c0083caa5beae269bf3dab0406083e013524c6dad72"
+    },
+    {
+      "file": "gate_sim/gate_short_cycle_gate_level_trace.txt",
+      "bytes": 1025,
+      "sha256": "40704d06f4413d82dc91b130d4de73ff928b7c2c14251c5fd78e378fc7c38e04"
+    },
+    {
+      "file": "gate_sim/gate_short_cycle_rtl_reference.log",
+      "bytes": 428,
+      "sha256": "f8dbdc3bd70d79c007203c0083caa5beae269bf3dab0406083e013524c6dad72"
+    },
+    {
+      "file": "gate_sim/gate_short_cycle_rtl_reference_trace.txt",
+      "bytes": 1025,
+      "sha256": "38940e9f4e8e16bb206308d5502b935319d476efbe889a611ac41163399b40d5"
+    },
+    {
+      "file": "gate_sim/rtl_uart_board_vectors.log",
+      "bytes": 788,
+      "sha256": "bc93790dd374e4f2459931a1f54218ae43fcdd4df8820032cc3f90609987eea8"
+    },
+    {
+      "file": "gate_sim/rtl_uart_board_vectors_trace.txt",
+      "bytes": 1516,
+      "sha256": "4e4775811eba7cd09d9fb0c06141d50acea43f8a19c3c39a9bee752c9f4f404b"
+    },
+    {
+      "file": "gate_sim/short_cycle_trace_diff.txt",
+      "bytes": 1370,
+      "sha256": "fc0db2f0cf2b1ffe22e0434842b44c0bd3ca22128f7bb5d21ebc95289f9b7938"
+    },
+    {
+      "file": "gate_sim/tb_gate_board_vectors.v",
+      "bytes": 6585,
+      "sha256": "aa5c5584f25a84f947f7b2e68fd048617ad47cf4b52f97832c316b959b2190e4"
+    },
+    {
+      "file": "gate_sim/tb_gate_short_cycle.v",
+      "bytes": 4043,
+      "sha256": "948dca936614f88187665c5c38abe888908e281e1e4d1881605ef11e25849b51"
+    },
+    {
+      "file": "post_synth_netlist_audit_2026-12-30.json",
+      "bytes": 24474,
+      "sha256": "3d994ada05672c814e13afa8a8b299f6d0e8e82fa6cf8b9e33e4d408fd9a719f"
+    },
+    {
+      "file": "post_synth_netlist_audit_2026-12-30.log",
+      "bytes": 4789,
+      "sha256": "df2c0982306e1386ca4bed0dd2d7838019f81fd93af4e9c36b06078672d0782f"
+    }
+  ]
+}

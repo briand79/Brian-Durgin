@@ -1,0 +1,213 @@
+{
+  "title": "Galactus-255 Option C formal verification",
+  "date": "2026-12-30",
+  "credit": "Design by Brian Joseph Durgin. Code by Muse, built with help from @grok.",
+  "tools": {
+    "symbiyosys": "SBY v0.72",
+    "yosys": "Yosys 0.72+157 (git fab4e8ecc)",
+    "solver": "Z3 4.15.5 via yosys-smtbmc",
+    "engine": "smtbmc z3"
+  },
+  "source_integrity": {
+    "option_c_rtl_files_checked": 19,
+    "option_c_rtl_unchanged": true,
+    "cdc_sync.v": "d28d6f78b5ef0c80deef93b51a55cf8f71c11bc3c97e9326357904211409b908",
+    "eight_laws_gate.v": "87aae71ba80eff61271a8c1ea7086aebbb9473707a15cddae2c8ddebd9160d8e",
+    "redteam_monitor.v": "d3c777f565ea04a5f93453ba04561041254a41f9da7030bab7e72149e7f3a86d"
+  },
+  "runs": [
+    {
+      "name": "eight_laws_gate",
+      "log": "logs/eight_laws_gate_sby.log",
+      "log_sha256": "2979f399d0352ed2986a742518a67f98418b7a83dfc10367bd19d82c0eaa10dd",
+      "status": "proven",
+      "detail": "BMC depth 30 PASS; k-induction PASS; cover PASS"
+    },
+    {
+      "name": "redteam_monitor SENSORS_SYNCED=0",
+      "log": "logs/redteam_monitor_sync0_sby.log",
+      "log_sha256": "d0bae2f1bcb71e22fab9225d34f693627cc3f7c1881e01e1c9d20b98f22653e5",
+      "status": "proven",
+      "detail": "BMC depth 30 PASS; k-induction PASS; cover PASS"
+    },
+    {
+      "name": "redteam_monitor SENSORS_SYNCED=1",
+      "log": "logs/redteam_monitor_sync1_sby.log",
+      "log_sha256": "5cea6b24bd051c2b08775b2e3f6fa39ed191f4202e7536fc57c1bdb90b9bbb75",
+      "status": "proven",
+      "detail": "BMC depth 30 PASS; k-induction PASS; cover PASS"
+    },
+    {
+      "name": "cdc_sync_2ff INIT=0",
+      "log": "logs/cdc_sync_2ff_sby.log",
+      "log_sha256": "5f064b28668d359ec5e8c9f0695bf1cc485c3b7e56c0788392324cc7f1770cb8",
+      "status": "proven",
+      "detail": "BMC depth 30 PASS; k-induction PASS; cover PASS"
+    },
+    {
+      "name": "cdc_sync_2ff INIT=1",
+      "log": "logs/cdc_sync_2ff_init1_sby.log",
+      "log_sha256": "39208c071bb856d9089f7886db47d65cefcf155d4a5c62f9fca7f97ec26e0d36",
+      "status": "proven",
+      "detail": "BMC depth 30 PASS; k-induction PASS; cover PASS"
+    },
+    {
+      "name": "cdc_sync_3ff INIT=0",
+      "log": "logs/cdc_sync_3ff_sby.log",
+      "log_sha256": "ce499679312e279d82e2830d79cb7ea9f237b4f0f4f0116a79bc12cd974e2b35",
+      "status": "proven",
+      "detail": "BMC depth 30 PASS; k-induction PASS; cover PASS"
+    },
+    {
+      "name": "cdc_sync_3ff INIT=1",
+      "log": "logs/cdc_sync_3ff_init1_sby.log",
+      "log_sha256": "46064bcd0828a7a5f8b9839013bdf69eeac36325f672afb2747503de4438ad4f",
+      "status": "proven",
+      "detail": "BMC depth 30 PASS; k-induction PASS; cover PASS"
+    },
+    {
+      "name": "cdc_reset_sync",
+      "log": "logs/cdc_reset_sync_sby.log",
+      "log_sha256": "0c2309d81b5f8dd0477616d410c64a1839173b165ef1dd97f0203af075362493",
+      "status": "proven",
+      "detail": "BMC depth 30 PASS; k-induction PASS; cover PASS"
+    },
+    {
+      "name": "cdc_strobe_capture STAGES=2",
+      "log": "logs/cdc_strobe_capture_s2_sby.log",
+      "log_sha256": "04fd6dcc223300faf19c7b613e7ff102c9fb251a36bb3fefed85cff6cdb26b0d",
+      "status": "proven",
+      "detail": "BMC depth 30 PASS; k-induction PASS; cover PASS"
+    },
+    {
+      "name": "cdc_strobe_capture STAGES=3",
+      "log": "logs/cdc_strobe_capture_s3_sby.log",
+      "log_sha256": "484feb8d31f5f7b6b9db51b4184f25d18caf4929cb759702123ec6ee14981cf9",
+      "status": "proven",
+      "detail": "BMC depth 30 PASS; k-induction PASS; cover PASS"
+    },
+    {
+      "name": "sol_lattice_envelope BMC depth 34",
+      "log": "logs/sol_lattice_envelope_bmc34_sby.log",
+      "log_sha256": "c9af05278e437f1d1ce05fbedac47c9ddca3a46d67cc934c705233e5370db9b3",
+      "status": "bounded_pass",
+      "detail": "BMC depth 34 PASS; not an unbounded proof"
+    },
+    {
+      "name": "sol_lattice_envelope depth 40",
+      "log": "logs/sol_lattice_envelope_sby.log",
+      "log_sha256": "99c8085353f9b1f4ab9ce9d4beef34fc5996f83775c1b018d72f876afa44e68c",
+      "status": "incomplete",
+      "detail": "cover PASS; induction step passed; BMC and prove basecase terminated at step 34 before completion"
+    },
+    {
+      "name": "galactus255_top node full",
+      "log": "logs/galactus255_top_node_sby.log",
+      "log_sha256": "4025fa38848bdb98b166e9df61f42c3c5c963d836139a3c957b5d2eec7fb1bcd",
+      "status": "incomplete",
+      "detail": "depth 12 full-chip run did not discharge assertions; cover reached Sol 0 and Act 256 writes, legal node change unreached within depth 12"
+    },
+    {
+      "name": "galactus255_top node blackbox attempt",
+      "log": "logs/galactus255_top_node_bb_sby.log",
+      "log_sha256": "0fcb51029ae2ace78344ea0e38911081e06daebe114bbbca025f6bf1881fea15",
+      "status": "incomplete",
+      "detail": "blackbox did not remove crypto; run terminated without DONE"
+    },
+    {
+      "name": "galactus255_top node reduced",
+      "log": "logs/galactus255_top_node_reduced_sby.log",
+      "log_sha256": "fe52ccf1b7e0d1aba5fa7fc2e7e221f9376eaab4ee5ddb90094b338c3ac79e85",
+      "status": "incomplete",
+      "detail": "cfg_unlock cut-point reduction: cover PASS including legal node change; temporal induction successful; BMC and prove basecase terminated by 900 s timeout while checking step 4, after steps 0 through 3 completed with no assertion failure"
+    }
+  ],
+  "properties": {
+    "eight_laws_gate": [
+      "a_grant_needs_pass",
+      "a_pass_iff_code",
+      "a_verdict_needs_submit",
+      "a_grant_needs_submit",
+      "a_verdict_issued",
+      "a_verdict_records_task",
+      "a_law0_never_granted",
+      "a_law1_never_granted",
+      "a_prior_final_denial_blocks",
+      "a_violation_blocks",
+      "a_grant_only_when_clean",
+      "a_pass_transfers_pc_mask",
+      "a_no_declaration_blocks",
+      "a_allstop_blocks",
+      "a_frozen_blocks",
+      "a_no_operator_blocks",
+      "a_quorum_required",
+      "a_reset_clears_outputs",
+      "a_reset_clears_counters",
+      "a_reset_clears_final_latch",
+      "a_final_latch_matches_history",
+      "a_final_latch_sticky_until_reset",
+      "a_counters_only_change_on_submit_or_reset"
+    ],
+    "redteam_monitor_common": [
+      "a_reset_clears_latches",
+      "a_frozen_never_self_clears",
+      "a_all_stop_never_self_clears",
+      "a_all_stop_implies_frozen",
+      "a_alert_status_sticky_until_reset",
+      "a_zeroized_sticky_until_reset_or_authorized_resume",
+      "a_alert_count_steps_by_zero_or_one_mod32",
+      "a_glitch_count_never_decreases_without_resume",
+      "a_freeze_clear_without_operator_refused",
+      "a_stop_clear_without_quorum_refused",
+      "a_clear_while_sensor_active_refused",
+      "a_zeroize_only_on_severe"
+    ],
+    "redteam_monitor_sync0": [
+      "a_volt_held_4_cycles_latches_frozen",
+      "a_clk_held_4_cycles_latches_frozen",
+      "a_temp_held_4_cycles_latches_frozen",
+      "a_mesh_break_held_4_cycles_latches_all_stop"
+    ],
+    "redteam_monitor_sync1": [
+      "a_presynced_volt_held_2_cycles_latches_frozen",
+      "a_presynced_mesh_break_held_2_cycles_latches_all_stop"
+    ],
+    "cdc_sync_2ff": [
+      "a_reset_loads_init",
+      "a_exact_latency_1_sampled_edge_2_edges_after_change"
+    ],
+    "cdc_sync_3ff": [
+      "a_reset_loads_init",
+      "a_exact_latency_2_sampled_edges_3_edges_after_change"
+    ],
+    "cdc_reset_sync": [
+      "a_async_assert_whenever_release_low",
+      "a_release_only_after_4_clean_edges",
+      "a_released_after_4_clean_edges",
+      "a_stays_released_while_release_high"
+    ],
+    "cdc_strobe_capture": [
+      "a_reset_clears_capture",
+      "a_capture_exactly_at_latency",
+      "a_capture_data_is_word_at_strobe_rise",
+      "a_no_duplicate_capture"
+    ],
+    "sol_lattice_envelope_bmc34": [
+      "a_sol0_source_never_delivered",
+      "a_sol0_destination_never_delivered",
+      "a_deliver_only_for_routable_addresses",
+      "a_reset_clears_delivery"
+    ]
+  },
+  "scope_notes": [
+    "eight_laws_gate does not inspect Sol 0 or Act 256 addresses. task_id is 8 bits, and cover c_grant_task_id_zero was reached, so task id 0 can be granted by this gate.",
+    "Sol 0 source and destination refusal is checked on sol_lattice_envelope, bounded BMC depth 34, which includes the step-33 refusal covers.",
+    "Act 256 is the 0x100 loopback value. node_addr is 8 bits and cannot store 256. The top-level NODE write refuses 0 and 0xFF and values with nonzero upper bits, including 256.",
+    "The reduced top-node model cuts cfg_unlock into a free input and deletes crypto, sequencer, ledger, envelope, AEAD receive, eight-laws gate, red-team monitor, and queue FIFOs. That over-approximates cfg_unlock. It is not a proof of the unmodified full chip, and its BMC/basecase did not finish.",
+    "Zero combinational feedthrough for cdc_sync_2ff and cdc_sync_3ff is a Yosys RTLIL inspection: dout is driven by the last chain flop, and din feeds only the D input of the chain register.",
+    "cdc_strobe_capture properties are under the clean handshake: high and low phases held at least 2 core cycles, and data stable from strobe rise through capture.",
+    "alert_count is a 32-bit counter and wraps. The proven invariant is that it steps by 0 or 1 modulo 2^32, not that it is monotonic forever.",
+    "No RTL safety counterexample was confirmed. Earlier assertion failures were harness observation or clock-sampling artifacts, later restated against history registers."
+  ],
+  "counterexamples": []
+}

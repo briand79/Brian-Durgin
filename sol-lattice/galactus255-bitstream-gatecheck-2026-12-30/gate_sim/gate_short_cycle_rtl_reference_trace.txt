@@ -1,0 +1,14 @@
+SAMPLE in_reset cycle=10 t=197923 uart_tx=1 led_n=x111111x cs_n=1 sclk=0 alert=0 frozen=0 all_stop=0 zeroize=0 rx_busy=0
+PASS in reset: all-stop not asserted
+SAMPLE after_reset_release cycle=50 t=1031283 uart_tx=1 led_n=x111111x cs_n=1 sclk=0 alert=0 frozen=0 all_stop=0 zeroize=0 rx_busy=0
+PASS reset release: uart_tx idle high
+PASS reset release: no all-stop, not frozen
+PASS reset release: operator-token SPI idle
+SAMPLE after_adc_strobe cycle=59 t=1229206 uart_tx=1 led_n=x111111x cs_n=1 sclk=0 alert=0 frozen=0 all_stop=0 zeroize=0 rx_busy=0
+SAMPLE after_tamper_mesh_break cycle=100 t=2072983 uart_tx=1 led_n=x000011x cs_n=1 sclk=0 alert=0 frozen=1 all_stop=1 zeroize=0 rx_busy=0
+PASS tamper mesh pin: all-stop and frozen latched
+PASS tamper mesh pin: all-stop LED on (active-low)
+SAMPLE after_mesh_restored cycle=140 t=2906343 uart_tx=1 led_n=x000011x cs_n=1 sclk=0 alert=0 frozen=1 all_stop=1 zeroize=0 rx_busy=0
+PASS tamper latch holds all-stop after mesh restored
+CYCLES 140
+RESULT tb_gate_short_cycle pass=7 fail=0

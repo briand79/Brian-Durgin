@@ -1,0 +1,10 @@
+PASS in reset: all-stop not asserted
+PASS reset release: uart_tx idle high
+PASS reset release: no all-stop, not frozen
+PASS reset release: operator-token SPI idle
+PASS tamper mesh pin: all-stop and frozen latched
+PASS tamper mesh pin: all-stop LED on (active-low)
+PASS tamper latch holds all-stop after mesh restored
+CYCLES 140
+RESULT tb_gate_short_cycle pass=7 fail=0
+tb_gate_short_cycle.v:103: $finish called at 2906343 (1ps)

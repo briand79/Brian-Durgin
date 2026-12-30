@@ -1,0 +1,175 @@
+Galactus-255 Option C formal proof results, 2026-12-30
+Design by Brian Joseph Durgin. Code by Muse, built with help from @grok.
+Tools: SymbiYosys SBY v0.72, Yosys 0.72+157, yosys-smtbmc, Z3 4.15.5
+Work directory: /workspace/galactus_test_formal_2026-12-30
+Option C RTL and baseline tree were not modified. 19 Option C RTL files rechecked OK against the recorded hashes.
+
+=== eight_laws_gate ===
+status: proven
+detail: BMC depth 30 PASS; k-induction PASS; cover PASS
+log: logs/eight_laws_gate_sby.log sha256 2979f399d0352ed2986a742518a67f98418b7a83dfc10367bd19d82c0eaa10dd
+SBY  9:35:59 [eight_laws_gate_cover] summary:   reached cover statement eight_laws_gate_formal.c_reset_after_latch at eight_laws_gate_formal.v:100.13-100.80 step 2
+SBY  9:35:59 [eight_laws_gate_cover] summary:   reached cover statement eight_laws_gate_formal.c_law0_denied at eight_laws_gate_formal.v:98.13-98.74 step 3
+SBY  9:35:59 [eight_laws_gate_cover] summary:   reached cover statement eight_laws_gate_formal.c_grant at eight_laws_gate_formal.v:97.13-97.35 step 3
+SBY  9:35:59 [eight_laws_gate_cover] summary:   reached cover statement eight_laws_gate_formal.c_grant_task_id_zero at eight_laws_gate_formal.v:101.13-101.73 step 3
+SBY  9:35:59 [eight_laws_gate_cover] summary:   reached cover statement eight_laws_gate_formal.c_prior_denied at eight_laws_gate_formal.v:99.13-99.75 step 4
+SBY  9:35:59 [eight_laws_gate_cover] DONE (PASS, rc=0)
+SBY  9:36:06 [eight_laws_gate_prove] engine_0.induction: ##   0:00:07  Temporal induction successful.
+SBY  9:44:40 [eight_laws_gate_bmc] DONE (PASS, rc=0)
+SBY  9:44:56 [eight_laws_gate_prove] DONE (PASS, rc=0)
+
+=== redteam_monitor SENSORS_SYNCED=0 ===
+status: proven
+detail: BMC depth 30 PASS; k-induction PASS; cover PASS
+log: logs/redteam_monitor_sync0_sby.log sha256 d0bae2f1bcb71e22fab9225d34f693627cc3f7c1881e01e1c9d20b98f22653e5
+SBY  9:49:54 [redteam_monitor_sync0_cover] summary:   reached cover statement redteam_monitor_formal.c_all_stop_then_authorized_clear at redteam_monitor_formal.v:142.13-142.86 step 2
+SBY  9:49:54 [redteam_monitor_sync0_cover] summary:   reached cover statement redteam_monitor_formal.c_frozen_then_authorized_clear at redteam_monitor_formal.v:141.13-141.80 step 2
+SBY  9:49:54 [redteam_monitor_sync0_cover] summary:   reached cover statement redteam_monitor_formal.c_refused_clear at redteam_monitor_formal.v:144.13-144.72 step 3
+SBY  9:49:54 [redteam_monitor_sync0_cover] summary:   reached cover statement redteam_monitor_formal.c_mesh_all_stop at redteam_monitor_formal.v:143.13-143.74 step 6
+SBY  9:49:54 [redteam_monitor_sync0_cover] DONE (PASS, rc=0)
+SBY  9:49:55 [redteam_monitor_sync0_prove] engine_0.induction: ##   0:00:00  Temporal induction successful.
+SBY  9:50:41 [redteam_monitor_sync0_bmc] DONE (PASS, rc=0)
+SBY  9:50:42 [redteam_monitor_sync0_prove] DONE (PASS, rc=0)
+
+=== redteam_monitor SENSORS_SYNCED=1 ===
+status: proven
+detail: BMC depth 30 PASS; k-induction PASS; cover PASS
+log: logs/redteam_monitor_sync1_sby.log sha256 5cea6b24bd051c2b08775b2e3f6fa39ed191f4202e7536fc57c1bdb90b9bbb75
+SBY  9:48:47 [redteam_monitor_sync1_cover] summary:   reached cover statement redteam_monitor_formal.c_all_stop_then_authorized_clear at redteam_monitor_formal.v:143.13-143.86 step 2
+SBY  9:48:47 [redteam_monitor_sync1_cover] summary:   reached cover statement redteam_monitor_formal.c_frozen_then_authorized_clear at redteam_monitor_formal.v:142.13-142.80 step 2
+SBY  9:48:47 [redteam_monitor_sync1_cover] summary:   reached cover statement redteam_monitor_formal.c_mesh_all_stop at redteam_monitor_formal.v:144.13-144.74 step 3
+SBY  9:48:47 [redteam_monitor_sync1_cover] summary:   reached cover statement redteam_monitor_formal.c_refused_clear at redteam_monitor_formal.v:145.13-145.72 step 3
+SBY  9:48:47 [redteam_monitor_sync1_cover] DONE (PASS, rc=0)
+SBY  9:48:47 [redteam_monitor_sync1_prove] engine_0.induction: ##   0:00:01  Temporal induction successful.
+SBY  9:49:15 [redteam_monitor_sync1_bmc] DONE (PASS, rc=0)
+SBY  9:49:16 [redteam_monitor_sync1_prove] DONE (PASS, rc=0)
+
+=== cdc_sync_2ff INIT=0 ===
+status: proven
+detail: BMC depth 30 PASS; k-induction PASS; cover PASS
+log: logs/cdc_sync_2ff_sby.log sha256 5f064b28668d359ec5e8c9f0695bf1cc485c3b7e56c0788392324cc7f1770cb8
+SBY  9:54:20 [cdc_sync_2ff_prove] engine_0.induction: ##   0:00:00  Temporal induction successful.
+SBY  9:54:20 [cdc_sync_2ff_prove] DONE (PASS, rc=0)
+SBY  9:54:20 [cdc_sync_2ff_bmc] DONE (PASS, rc=0)
+SBY  9:54:20 [cdc_sync_2ff_cover] summary:   reached cover statement cdc_sync_2ff_formal.c_output_follows_input_rise at cdc_formal.v:33.13-33.76 step 4
+SBY  9:54:20 [cdc_sync_2ff_cover] summary:   reached cover statement cdc_sync_2ff_formal.c_reset_after_activity at cdc_formal.v:34.13-34.74 step 4
+SBY  9:54:20 [cdc_sync_2ff_cover] DONE (PASS, rc=0)
+
+=== cdc_sync_2ff INIT=1 ===
+status: proven
+detail: BMC depth 30 PASS; k-induction PASS; cover PASS
+log: logs/cdc_sync_2ff_init1_sby.log sha256 39208c071bb856d9089f7886db47d65cefcf155d4a5c62f9fca7f97ec26e0d36
+SBY  9:54:20 [cdc_sync_2ff_init1_prove] engine_0.induction: ##   0:00:00  Temporal induction successful.
+SBY  9:54:20 [cdc_sync_2ff_init1_prove] DONE (PASS, rc=0)
+SBY  9:54:20 [cdc_sync_2ff_init1_cover] summary:   reached cover statement cdc_sync_2ff_formal.c_output_follows_input_rise at cdc_formal.v:33.13-33.76 step 3
+SBY  9:54:20 [cdc_sync_2ff_init1_cover] summary:   reached cover statement cdc_sync_2ff_formal.c_reset_after_activity at cdc_formal.v:34.13-34.74 step 4
+SBY  9:54:20 [cdc_sync_2ff_init1_cover] DONE (PASS, rc=0)
+SBY  9:54:20 [cdc_sync_2ff_init1_bmc] DONE (PASS, rc=0)
+
+=== cdc_sync_3ff INIT=0 ===
+status: proven
+detail: BMC depth 30 PASS; k-induction PASS; cover PASS
+log: logs/cdc_sync_3ff_sby.log sha256 ce499679312e279d82e2830d79cb7ea9f237b4f0f4f0116a79bc12cd974e2b35
+SBY  9:54:20 [cdc_sync_3ff_prove] engine_0.induction: ##   0:00:00  Temporal induction successful.
+SBY  9:54:20 [cdc_sync_3ff_bmc] DONE (PASS, rc=0)
+SBY  9:54:20 [cdc_sync_3ff_prove] DONE (PASS, rc=0)
+SBY  9:54:20 [cdc_sync_3ff_cover] summary:   reached cover statement cdc_sync_3ff_formal.c_reset_after_activity at cdc_formal.v:73.13-73.74 step 5
+SBY  9:54:20 [cdc_sync_3ff_cover] summary:   reached cover statement cdc_sync_3ff_formal.c_output_follows_input_rise at cdc_formal.v:72.13-72.79 step 5
+SBY  9:54:20 [cdc_sync_3ff_cover] DONE (PASS, rc=0)
+
+=== cdc_sync_3ff INIT=1 ===
+status: proven
+detail: BMC depth 30 PASS; k-induction PASS; cover PASS
+log: logs/cdc_sync_3ff_init1_sby.log sha256 46064bcd0828a7a5f8b9839013bdf69eeac36325f672afb2747503de4438ad4f
+SBY  9:54:20 [cdc_sync_3ff_init1_prove] engine_0.induction: ##   0:00:00  Temporal induction successful.
+SBY  9:54:20 [cdc_sync_3ff_init1_bmc] DONE (PASS, rc=0)
+SBY  9:54:20 [cdc_sync_3ff_init1_cover] summary:   reached cover statement cdc_sync_3ff_formal.c_output_follows_input_rise at cdc_formal.v:72.13-72.79 step 3
+SBY  9:54:20 [cdc_sync_3ff_init1_cover] summary:   reached cover statement cdc_sync_3ff_formal.c_reset_after_activity at cdc_formal.v:73.13-73.74 step 5
+SBY  9:54:20 [cdc_sync_3ff_init1_cover] DONE (PASS, rc=0)
+SBY  9:54:20 [cdc_sync_3ff_init1_prove] DONE (PASS, rc=0)
+
+=== cdc_reset_sync ===
+status: proven
+detail: BMC depth 30 PASS; k-induction PASS; cover PASS
+log: logs/cdc_reset_sync_sby.log sha256 0c2309d81b5f8dd0477616d410c64a1839173b165ef1dd97f0203af075362493
+SBY  9:54:38 [cdc_reset_sync_prove] engine_0.induction: ##   0:00:00  Temporal induction successful.
+SBY  9:54:39 [cdc_reset_sync_cover] summary:   reached cover statement cdc_reset_sync_formal.c_release_completes at cdc_formal.v:110.13-110.69 step 5
+SBY  9:54:39 [cdc_reset_sync_cover] summary:   reached cover statement cdc_reset_sync_formal.c_async_reassert at cdc_formal.v:111.13-111.71 step 6
+SBY  9:54:39 [cdc_reset_sync_cover] DONE (PASS, rc=0)
+SBY  9:54:39 [cdc_reset_sync_prove] DONE (PASS, rc=0)
+SBY  9:54:39 [cdc_reset_sync_bmc] DONE (PASS, rc=0)
+
+=== cdc_strobe_capture STAGES=2 ===
+status: proven
+detail: BMC depth 30 PASS; k-induction PASS; cover PASS
+log: logs/cdc_strobe_capture_s2_sby.log sha256 04fd6dcc223300faf19c7b613e7ff102c9fb251a36bb3fefed85cff6cdb26b0d
+SBY  9:54:39 [cdc_strobe_capture_s2_cover] summary:   reached cover statement cdc_strobe_capture_formal.c_capture at cdc_formal.v:199.13-199.41 step 6
+SBY  9:54:39 [cdc_strobe_capture_s2_cover] summary:   reached cover statement cdc_strobe_capture_formal.c_two_captures at cdc_formal.v:198.13-198.58 step 11
+SBY  9:54:39 [cdc_strobe_capture_s2_cover] DONE (PASS, rc=0)
+SBY  9:54:39 [cdc_strobe_capture_s2_prove] engine_0.induction: ##   0:00:00  Temporal induction successful.
+SBY  9:54:39 [cdc_strobe_capture_s2_prove] DONE (PASS, rc=0)
+SBY  9:54:39 [cdc_strobe_capture_s2_bmc] DONE (PASS, rc=0)
+
+=== cdc_strobe_capture STAGES=3 ===
+status: proven
+detail: BMC depth 30 PASS; k-induction PASS; cover PASS
+log: logs/cdc_strobe_capture_s3_sby.log sha256 484feb8d31f5f7b6b9db51b4184f25d18caf4929cb759702123ec6ee14981cf9
+SBY  9:54:38 [cdc_strobe_capture_s3_prove] engine_0.induction: ##   0:00:00  Temporal induction successful.
+SBY  9:54:39 [cdc_strobe_capture_s3_prove] DONE (PASS, rc=0)
+SBY  9:54:39 [cdc_strobe_capture_s3_cover] summary:   reached cover statement cdc_strobe_capture_formal.c_capture at cdc_formal.v:199.13-199.41 step 7
+SBY  9:54:39 [cdc_strobe_capture_s3_cover] summary:   reached cover statement cdc_strobe_capture_formal.c_two_captures at cdc_formal.v:198.13-198.58 step 12
+SBY  9:54:39 [cdc_strobe_capture_s3_cover] DONE (PASS, rc=0)
+SBY  9:54:39 [cdc_strobe_capture_s3_bmc] DONE (PASS, rc=0)
+
+=== sol_lattice_envelope BMC depth 34 ===
+status: bounded_pass
+detail: BMC depth 34 PASS; not an unbounded proof
+log: logs/sol_lattice_envelope_bmc34_sby.log sha256 c9af05278e437f1d1ce05fbedac47c9ddca3a46d67cc934c705233e5370db9b3
+SBY 10:37:23 [sol_lattice_envelope_bmc34_bmc] DONE (PASS, rc=0)
+
+=== sol_lattice_envelope depth 40 ===
+status: incomplete
+detail: cover PASS; induction step passed; BMC and prove basecase terminated at step 34 before completion
+log: logs/sol_lattice_envelope_sby.log sha256 99c8085353f9b1f4ab9ce9d4beef34fc5996f83775c1b018d72f876afa44e68c
+SBY 10:07:11 [sol_lattice_envelope_prove] engine_0.induction: ##   0:00:04  Temporal induction successful.
+SBY 10:18:51 [sol_lattice_envelope_cover] summary:   reached cover statement sol_lattice_envelope_formal.c_sol0_source_refused at sol_lattice_envelope_formal.v:50.13-50.106 step 33
+SBY 10:18:51 [sol_lattice_envelope_cover] summary:   reached cover statement sol_lattice_envelope_formal.c_deliver at sol_lattice_envelope_formal.v:49.13-49.39 step 33
+SBY 10:18:51 [sol_lattice_envelope_cover] summary:   reached cover statement sol_lattice_envelope_formal.c_sol0_destination_refused at sol_lattice_envelope_formal.v:51.13-51.111 step 33
+SBY 10:18:51 [sol_lattice_envelope_cover] DONE (PASS, rc=0)
+SBY ---- Keyboard interrupt or external termination signal ----
+
+=== galactus255_top node full ===
+status: incomplete
+detail: depth 12 full-chip run did not discharge assertions; cover reached Sol 0 and Act 256 writes, legal node change unreached within depth 12
+log: logs/galactus255_top_node_sby.log sha256 4025fa38848bdb98b166e9df61f42c3c5c963d836139a3c957b5d2eec7fb1bcd
+SBY 10:09:16 [galactus255_top_node_cover] engine_0: ##   0:02:02  Unreached cover statement at galactus255_top_node_formal: c_node_changed
+SBY 10:09:18 [galactus255_top_node_cover] summary:   reached cover statement galactus255_top_node_formal.c_sol0_write at galactus255_top_node_formal.v:72.13-72.47 step 3
+SBY 10:09:18 [galactus255_top_node_cover] summary:   reached cover statement galactus255_top_node_formal.c_act256_write at galactus255_top_node_formal.v:73.13-73.51 step 3
+SBY 10:09:18 [galactus255_top_node_cover] summary: unreached cover statements:
+SBY 10:09:18 [galactus255_top_node_cover] DONE (FAIL, rc=2)
+SBY ---- Keyboard interrupt or external termination signal ----
+
+=== galactus255_top node blackbox attempt ===
+status: incomplete
+detail: blackbox did not remove crypto; run terminated without DONE
+log: logs/galactus255_top_node_bb_sby.log sha256 0fcb51029ae2ace78344ea0e38911081e06daebe114bbbca025f6bf1881fea15
+SBY ---- Keyboard interrupt or external termination signal ----
+
+=== galactus255_top node reduced ===
+status: incomplete
+detail: cfg_unlock cut-point reduction: cover PASS including legal node change; temporal induction successful; BMC and prove basecase terminated by 900 s timeout while checking step 4, after steps 0 through 3 completed with no assertion failure
+log: logs/galactus255_top_node_reduced_sby.log sha256 fe52ccf1b7e0d1aba5fa7fc2e7e221f9376eaab4ee5ddb90094b338c3ac79e85
+SBY 10:45:46 [galactus255_top_node_reduced_prove] engine_0.induction: ##   0:00:18  Temporal induction successful.
+SBY 10:46:06 [galactus255_top_node_reduced_cover] summary:   reached cover statement galactus255_top_node_reduced_formal.c_sol0_write at galactus255_top_node_reduced_formal.v:74.13-74.47 step 3
+SBY 10:46:06 [galactus255_top_node_reduced_cover] summary:   reached cover statement galactus255_top_node_reduced_formal.c_node_changed at galactus255_top_node_reduced_formal.v:76.13-76.66 step 3
+SBY 10:46:06 [galactus255_top_node_reduced_cover] summary:   reached cover statement galactus255_top_node_reduced_formal.c_act256_write at galactus255_top_node_reduced_formal.v:75.13-75.51 step 3
+SBY 10:46:06 [galactus255_top_node_reduced_cover] DONE (PASS, rc=0)
+SBY ---- Keyboard interrupt or external termination signal ----
+
+=== feedthrough inspection ===
+checks/cdc_sync_2ff.rtlil
+  connect $pub@1065 \chain [1]  # \dout \chain [1]
+checks/cdc_sync_3ff.rtlil
+  connect $pub@1065 \chain [2]  # \dout \chain [2]
+
+No confirmed RTL counterexample.
