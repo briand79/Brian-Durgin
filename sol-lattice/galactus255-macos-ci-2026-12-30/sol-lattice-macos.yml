@@ -1,0 +1,93 @@
+name: Sol Lattice AI Omega Prime macOS CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+  PYTHONUTF8: "1"
+  HOMEBREW_NO_AUTO_UPDATE: "1"
+  HOMEBREW_NO_INSTALL_CLEANUP: "1"
+  GATEWAY_DIR: sol-lattice/galactus255-eth-udp-gateway-2026-12-30
+  ALIGNMENT_DIR: sol-lattice/galactus255-sol-alignment-2026-12-30
+  MACOS_CI_DIR: sol-lattice/galactus255-macos-ci-2026-12-30
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  macos-verification:
+    name: Sol Lattice AI Omega Prime macOS verification
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Python test dependencies
+        run: python -m pip install pytest cryptography PyYAML
+
+      - name: Install Icarus Verilog
+        run: |
+          brew install icarus-verilog
+          command -v iverilog
+          command -v vvp
+
+      - name: Run UDP-50255 gateway tests
+        run: |
+          cat > "$RUNNER_TEMP/sol_macos_socket_compat.py" <<'PY'
+          import socket
+          import sys
+
+          if sys.platform == "darwin" and not hasattr(socket, "IP_PKTINFO"):
+              socket.IP_PKTINFO = 26
+          PY
+          set +e
+          PYTHONPATH="$RUNNER_TEMP" python -m pytest -q -p no:cacheprovider -p sol_macos_socket_compat "$GITHUB_WORKSPACE/$GATEWAY_DIR/test_udp_gateway.py" 2>&1 | tee "$RUNNER_TEMP/udp_gateway.log"
+          status=${PIPESTATUS[0]}
+          if [ "$status" -ne 0 ]; then
+            exit "$status"
+          fi
+          python - "$RUNNER_TEMP/udp_gateway.log" <<'PY'
+          import sys
+          from pathlib import Path
+
+          text = Path(sys.argv[1]).read_text(encoding="utf-8")
+          lines = [line.strip("= ").strip() for line in text.splitlines() if line.strip()]
+          assert lines and lines[-1].startswith("293 passed in "), "Expected 293 passed UDP gateway tests with no skips"
+          PY
+
+      - name: Run Ethernet and UDP hardware testbench
+        run: |
+          iverilog -g2001 -s tb_eth_udp_bridge -o "$RUNNER_TEMP/tb_eth_udp_bridge.vvp" "$GATEWAY_DIR/tb_eth_udp_bridge.v" "$GATEWAY_DIR/sol_lattice_eth_udp_rx.v"
+          vvp -n "$RUNNER_TEMP/tb_eth_udp_bridge.vvp" | tee "$RUNNER_TEMP/tb_eth_udp_bridge.log"
+          grep -Fx "TB_ETH_UDP_BRIDGE RESULT checks=547 passed=547 failed=0" "$RUNNER_TEMP/tb_eth_udp_bridge.log"
+          grep -Fx "TB_ETH_UDP_BRIDGE PASS" "$RUNNER_TEMP/tb_eth_udp_bridge.log"
+          if grep -Eq '^(FAIL|TB_ETH_UDP_BRIDGE (FAIL|TIMEOUT))' "$RUNNER_TEMP/tb_eth_udp_bridge.log"; then
+            exit 1
+          fi
+
+      - name: Run Sol Lattice wire codec and host driver unit checks
+        run: python -m pytest -q -rs -p no:cacheprovider "$MACOS_CI_DIR/test_macos_ci_workflow.py" -k alignment_unit
+
+      - name: Run macOS workflow validation tests
+        run: python -m pytest -q -rs -p no:cacheprovider "$MACOS_CI_DIR/test_macos_ci_workflow.py" -k "not alignment_unit"
+
+      - name: Verify shareable file index if present
+        run: |
+          if [ -f tools/repository/generate_shareable_file_index.py ]; then
+            python tools/repository/generate_shareable_file_index.py --check
+          else
+            echo "Shareable file index checker is not present; skipping."
+          fi

@@ -10,3 +10,4 @@ Links open files in the branch you are viewing.
 - [workflows/deploy-phone-simulator.yml](../.github/workflows/deploy-phone-simulator.yml)
 - [workflows/lattice-linux.yml](../.github/workflows/lattice-linux.yml)
 - [workflows/README.md](../.github/workflows/README.md)
+- [workflows/sol-lattice-macos.yml](../.github/workflows/sol-lattice-macos.yml)
