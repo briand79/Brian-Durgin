@@ -45,14 +45,14 @@ Each part contains at most 1048576 bytes of uncompressed source content.
 
 | Archive | Files | Source size | ZIP size | SHA-256 |
 |---|---:|---:|---:|---|
-| [event-horizon-part-01.zip](event-horizon-part-01.zip) | 46 | 957920 bytes | 346968 bytes | `d7802721673c410ca13095bebf374acbf15d466e421ad8c346559c81061f943d` |
+| [event-horizon-part-01.zip](event-horizon-part-01.zip) | 46 | 958047 bytes | 347018 bytes | `4b02775f053a10c4d059b7f1835ebefd13faecd9f26649657f437506192e0210` |
 | [event-horizon-part-02.zip](event-horizon-part-02.zip) | 29 | 1031482 bytes | 310840 bytes | `47b1587a9033cd7c079f2200a480376b7c53ea85dba577b8741e63f4b461c039` |
-| [event-horizon-part-03.zip](event-horizon-part-03.zip) | 70 | 1025815 bytes | 380949 bytes | `8956a6d8f4738d74959350bb67f6247b47622fef1be1084eb3c8e9ec02a89ae5` |
-| [event-horizon-part-04.zip](event-horizon-part-04.zip) | 216 | 969929 bytes | 377740 bytes | `62a25142f475cf8af51b6d44584e0c2ff1259eb8530ec531ae7bd3f805390ce4` |
+| [event-horizon-part-03.zip](event-horizon-part-03.zip) | 64 | 1017990 bytes | 375375 bytes | `d6bae5353348b4981236fbc9bd9bd026f35eb544edef5749388864908032ee99` |
+| [event-horizon-part-04.zip](event-horizon-part-04.zip) | 228 | 1024114 bytes | 405063 bytes | `9770dd7959ac8b954181f21c362c98cfef8007db24f7dc15d8dee7315f44e994` |
 | [event-horizon-part-05.zip](event-horizon-part-05.zip) | 53 | 1031996 bytes | 270347 bytes | `27ad105abf1f92c0adb048c9db6d87f7da41bda6331eff0a21e9fa92d5d213de` |
-| [event-horizon-part-06.zip](event-horizon-part-06.zip) | 208 | 895265 bytes | 356705 bytes | `af5142ec6fea1c0926bcdd1f45a2f8febd2c5dc386c973ef941bd95c09322f44` |
+| [event-horizon-part-06.zip](event-horizon-part-06.zip) | 238 | 1030951 bytes | 417260 bytes | `d5bc035b6c3418695d3ca446db7fd584dadd0851e188f24bd2060bb09321cc60` |
 
-Total: 622 tracked files, 5912407 uncompressed bytes.
+Total: 658 tracked files, 6094580 uncompressed bytes.
 `MANIFEST.csv` maps every source file to its part and records its
 size and SHA-256. `SHA256SUMS` verifies the ZIPs and package metadata.
 

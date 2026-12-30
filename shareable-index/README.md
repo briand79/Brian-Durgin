@@ -29,7 +29,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 155 tracked files and 0 tracked subfolders.
+This folder contains 160 tracked files and 0 tracked subfolders.
 
 ## Index
 
@@ -72,6 +72,7 @@ There are no tracked subfolders.
 - [chip_lattice_plane_q9_audit_2026-12-19-a3485a0f9c70-p1.md](chip_lattice_plane_q9_audit_2026-12-19-a3485a0f9c70-p1.md)
 - [code-48fc22399b87-p1.md](code-48fc22399b87-p1.md)
 - [code-e7867b3e6580-p1.md](code-e7867b3e6580-p1.md)
+- [combined_run_fuchs_eh_2026-12-26-fa9754821138-p1.md](combined_run_fuchs_eh_2026-12-26-fa9754821138-p1.md)
 - [compatibility-6870a4b506ba-p1.md](compatibility-6870a4b506ba-p1.md)
 - [concept-art-3ad0556168d9-p1.md](concept-art-3ad0556168d9-p1.md)
 - [crypto_complete_2026-12-19-6d39810ce723-p1.md](crypto_complete_2026-12-19-6d39810ce723-p1.md)
@@ -96,6 +97,7 @@ There are no tracked subfolders.
 - [fork_tuning_rerun_2026-12-19-d5dd864b969a-p1.md](fork_tuning_rerun_2026-12-19-d5dd864b969a-p1.md)
 - [fork_tuning_tiein_2026-12-19-d127c9ccb0cf-p1.md](fork_tuning_tiein_2026-12-19-d127c9ccb0cf-p1.md)
 - [full_cad_2026-12-20-4d1cc52018c7-p1.md](full_cad_2026-12-20-4d1cc52018c7-p1.md)
+- [galactus255-option-c-cdc-2026-12-30-5e4c32967cb3-p1.md](galactus255-option-c-cdc-2026-12-30-5e4c32967cb3-p1.md)
 - [galactus_board_pinconstrained_pnr_2026-1-889849b15e4e-p1.md](galactus_board_pinconstrained_pnr_2026-1-889849b15e4e-p1.md)
 - [gateway-board-2026-12-19-e5d931fb2011-p1.md](gateway-board-2026-12-19-e5d931fb2011-p1.md)
 - [gateway_board_fixes_2026-12-19-2a0429ecba19-p1.md](gateway_board_fixes_2026-12-19-2a0429ecba19-p1.md)
@@ -117,6 +119,7 @@ There are no tracked subfolders.
 - [kerr_greybody_overtone_fit_2026-12-19-6d27402740b6-p1.md](kerr_greybody_overtone_fit_2026-12-19-6d27402740b6-p1.md)
 - [kerr_hawking_em_grav_2026-12-19-4a730d170120-p1.md](kerr_hawking_em_grav_2026-12-19-4a730d170120-p1.md)
 - [kerr_hawking_totals_2026-12-19-13f69c452e3d-p1.md](kerr_hawking_totals_2026-12-19-13f69c452e3d-p1.md)
+- [kerr_loose_ends_2026-12-26-e0ea6f20ec8b-p1.md](kerr_loose_ends_2026-12-26-e0ea6f20ec8b-p1.md)
 - [kerr_respa_qnm_2026-12-19-9f26de393e67-p1.md](kerr_respa_qnm_2026-12-19-9f26de393e67-p1.md)
 - [kerr_ringdown_2026-12-19-7d978c13af5f-p1.md](kerr_ringdown_2026-12-19-7d978c13af5f-p1.md)
 - [kerr_superradiance_tails_bus_2026-12-19-b64b95262aaa-p1.md](kerr_superradiance_tails_bus_2026-12-19-b64b95262aaa-p1.md)
@@ -130,6 +133,7 @@ There are no tracked subfolders.
 - [master_foldin_2026-12-19-0812bba8ef3e-p1.md](master_foldin_2026-12-19-0812bba8ef3e-p1.md)
 - [master_foldins_2026-12-20-3ecb06312e50-p1.md](master_foldins_2026-12-20-3ecb06312e50-p1.md)
 - [master_merge_2026-12-19-3a2a9a210f83-p1.md](master_merge_2026-12-19-3a2a9a210f83-p1.md)
+- [negative_source_checks_2026-12-27-85da6dc4c8bc-p1.md](negative_source_checks_2026-12-27-85da6dc4c8bc-p1.md)
 - [networking_complete_2026_12_19-c8779ecd5bf7-p1.md](networking_complete_2026_12_19-c8779ecd5bf7-p1.md)
 - [neutron_transport_tbr_2026-12-20-18063958090d-p1.md](neutron_transport_tbr_2026-12-20-18063958090d-p1.md)
 - [NEXT_SOFTWARE_A150_2026-12-16-fffc16604e89-p1.md](NEXT_SOFTWARE_A150_2026-12-16-fffc16604e89-p1.md)
@@ -150,6 +154,7 @@ There are no tracked subfolders.
 - [plane-omega-prime-b336cbdf34b7-p1.md](plane-omega-prime-b336cbdf34b7-p1.md)
 - [PLANE_BASE_OMEGA_C_REST_2026-12-15-bd914bd4ebc2-p1.md](PLANE_BASE_OMEGA_C_REST_2026-12-15-bd914bd4ebc2-p1.md)
 - [plane_base_omega_os_ops_2026_12_19-4ea8ed0131fb-p1.md](plane_base_omega_os_ops_2026_12_19-4ea8ed0131fb-p1.md)
+- [positron_study_2026-12-27-a981bb6b9997-p1.md](positron_study_2026-12-27-a981bb6b9997-p1.md)
 - [proofs-620ceb592ff6-p1.md](proofs-620ceb592ff6-p1.md)
 - [q9-02eea3c5a62c-areas.md](q9-02eea3c5a62c-areas.md)
 - [q9-02eea3c5a62c-p1.md](q9-02eea3c5a62c-p1.md)

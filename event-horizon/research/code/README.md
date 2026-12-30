@@ -62,13 +62,14 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 4 tracked files and 46 tracked subfolders.
+This folder contains 4 tracked files and 50 tracked subfolders.
 
 ## Index
 
 - [Parent folder](../README.md)
 - [breeding_blanket_2026-12-19/](breeding_blanket_2026-12-19/README.md)
 - [cad_solids_2026-12-20/](cad_solids_2026-12-20/README.md)
+- [combined_run_fuchs_eh_2026-12-26/](combined_run_fuchs_eh_2026-12-26/README.md)
 - [delegated_rulings_2026-12-19/](delegated_rulings_2026-12-19/README.md)
 - [dt_fuel_addendum_2026-12-19/](dt_fuel_addendum_2026-12-19/README.md)
 - [evening_foldin_2026-12-19/](evening_foldin_2026-12-19/README.md)
@@ -88,6 +89,7 @@ This folder contains 4 tracked files and 46 tracked subfolders.
 - [kerr_greybody_overtone_fit_2026-12-19/](kerr_greybody_overtone_fit_2026-12-19/README.md)
 - [kerr_hawking_em_grav_2026-12-19/](kerr_hawking_em_grav_2026-12-19/README.md)
 - [kerr_hawking_totals_2026-12-19/](kerr_hawking_totals_2026-12-19/README.md)
+- [kerr_loose_ends_2026-12-26/](kerr_loose_ends_2026-12-26/README.md)
 - [kerr_respa_qnm_2026-12-19/](kerr_respa_qnm_2026-12-19/README.md)
 - [kerr_ringdown_2026-12-19/](kerr_ringdown_2026-12-19/README.md)
 - [kerr_superradiance_tails_bus_2026-12-19/](kerr_superradiance_tails_bus_2026-12-19/README.md)
@@ -97,9 +99,11 @@ This folder contains 4 tracked files and 46 tracked subfolders.
 - [master_foldin_2026-12-19/](master_foldin_2026-12-19/README.md)
 - [master_foldins_2026-12-20/](master_foldins_2026-12-20/README.md)
 - [master_merge_2026-12-19/](master_merge_2026-12-19/README.md)
+- [negative_source_checks_2026-12-27/](negative_source_checks_2026-12-27/README.md)
 - [neutron_transport_tbr_2026-12-20/](neutron_transport_tbr_2026-12-20/README.md)
 - [overtone_excitation_2026-12-19/](overtone_excitation_2026-12-19/README.md)
 - [overtones_2026-12-19/](overtones_2026-12-19/README.md)
+- [positron_study_2026-12-27/](positron_study_2026-12-27/README.md)
 - [qnm_pseudospectrum_2026-12-19/](qnm_pseudospectrum_2026-12-19/README.md)
 - [ringdown_2026-12-19/](ringdown_2026-12-19/README.md)
 - [scalar_wave_solver_2026-12-19/](scalar_wave_solver_2026-12-19/README.md)
