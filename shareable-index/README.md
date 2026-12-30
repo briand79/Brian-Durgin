@@ -29,7 +29,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 167 tracked files and 0 tracked subfolders.
+This folder contains 187 tracked files and 0 tracked subfolders.
 
 ## Index
 
@@ -104,6 +104,7 @@ There are no tracked subfolders.
 - [galactus255-hardened-v2-2026-12-30-60a0deb82841-p1.md](galactus255-hardened-v2-2026-12-30-60a0deb82841-p1.md)
 - [galactus255-option-c-cdc-2026-12-30-5e4c32967cb3-p1.md](galactus255-option-c-cdc-2026-12-30-5e4c32967cb3-p1.md)
 - [galactus255-python-rtl-cosim-2026-12-30-6fca870c42d7-p1.md](galactus255-python-rtl-cosim-2026-12-30-6fca870c42d7-p1.md)
+- [galactus255-selfcontained-ci-2026-12-30-89069b259d5a-p1.md](galactus255-selfcontained-ci-2026-12-30-89069b259d5a-p1.md)
 - [galactus255-sol-alignment-2026-12-30-50d18c967753-p1.md](galactus255-sol-alignment-2026-12-30-50d18c967753-p1.md)
 - [galactus255-virtual-board-2026-12-30-9f6aa1a72221-p1.md](galactus255-virtual-board-2026-12-30-9f6aa1a72221-p1.md)
 - [galactus_board_pinconstrained_pnr_2026-1-889849b15e4e-p1.md](galactus_board_pinconstrained_pnr_2026-1-889849b15e4e-p1.md)
@@ -135,6 +136,7 @@ There are no tracked subfolders.
 - [lattice-f82463714524-p1.md](lattice-f82463714524-p1.md)
 - [lattice_reset_split_2026-12-19-fdb05673e8ea-p1.md](lattice_reset_split_2026-12-19-fdb05673e8ea-p1.md)
 - [leaver_qnm_2026-12-19-b42961aba66f-p1.md](leaver_qnm_2026-12-19-b42961aba66f-p1.md)
+- [logs-ad81a366dbda-p1.md](logs-ad81a366dbda-p1.md)
 - [lpf_pin_fix_nitrokey_2026-12-19-f3bbbec5eb54-p1.md](lpf_pin_fix_nitrokey_2026-12-19-f3bbbec5eb54-p1.md)
 - [master_computer_solver_2026-12-19-6f31492e1d85-p1.md](master_computer_solver_2026-12-19-6f31492e1d85-p1.md)
 - [master_consolidation_2026-12-19-7e5ab6e0bc66-p1.md](master_consolidation_2026-12-19-7e5ab6e0bc66-p1.md)
@@ -153,6 +155,20 @@ There are no tracked subfolders.
 - [omega_non_ship_bundle-9d41b27cc7ac-p1.md](omega_non_ship_bundle-9d41b27cc7ac-p1.md)
 - [omega_sequence_2026_12_19-5ed6b7594c7b-p1.md](omega_sequence_2026_12_19-5ed6b7594c7b-p1.md)
 - [omega_udp_nonce_fix_2026-12-19-18b7580757f2-p1.md](omega_udp_nonce_fix_2026-12-19-18b7580757f2-p1.md)
+- [op-451bba71e777-p1.md](op-451bba71e777-p1.md)
+- [op-451bba71e777-p10.md](op-451bba71e777-p10.md)
+- [op-451bba71e777-p11.md](op-451bba71e777-p11.md)
+- [op-451bba71e777-p12.md](op-451bba71e777-p12.md)
+- [op-451bba71e777-p13.md](op-451bba71e777-p13.md)
+- [op-451bba71e777-p14.md](op-451bba71e777-p14.md)
+- [op-451bba71e777-p2.md](op-451bba71e777-p2.md)
+- [op-451bba71e777-p3.md](op-451bba71e777-p3.md)
+- [op-451bba71e777-p4.md](op-451bba71e777-p4.md)
+- [op-451bba71e777-p5.md](op-451bba71e777-p5.md)
+- [op-451bba71e777-p6.md](op-451bba71e777-p6.md)
+- [op-451bba71e777-p7.md](op-451bba71e777-p7.md)
+- [op-451bba71e777-p8.md](op-451bba71e777-p8.md)
+- [op-451bba71e777-p9.md](op-451bba71e777-p9.md)
 - [overtone_excitation_2026-12-19-8f0c9efb3f09-p1.md](overtone_excitation_2026-12-19-8f0c9efb3f09-p1.md)
 - [overtones_2026-12-19-832a914b894f-p1.md](overtones_2026-12-19-832a914b894f-p1.md)
 - [paper_build_package_2026-12-19-b8bc4f3486fb-p1.md](paper_build_package_2026-12-19-b8bc4f3486fb-p1.md)
@@ -179,6 +195,7 @@ There are no tracked subfolders.
 - [repository-root-e3b0c44298fc-p1.md](repository-root-e3b0c44298fc-p1.md)
 - [research-9c02652551bd-p1.md](research-9c02652551bd-p1.md)
 - [ringdown_2026-12-19-02d3d4a8bfd3-p1.md](ringdown_2026-12-19-02d3d4a8bfd3-p1.md)
+- [rtl-1f8faa905ce7-p1.md](rtl-1f8faa905ce7-p1.md)
 - [rulings_wireguard_10_255_2026-12-19-92f9c254f7ea-p1.md](rulings_wireguard_10_255_2026-12-19-92f9c254f7ea-p1.md)
 - [scalar_wave_solver_2026-12-19-e0aec2a96e80-p1.md](scalar_wave_solver_2026-12-19-e0aec2a96e80-p1.md)
 - [security_ops_integration_2026-12-19-fac3882658c0-p1.md](security_ops_integration_2026-12-19-fac3882658c0-p1.md)
@@ -194,6 +211,7 @@ There are no tracked subfolders.
 - [sol_ai_lattice-2026-12-20-a8e73a56a1cb-areas.md](sol_ai_lattice-2026-12-20-a8e73a56a1cb-areas.md)
 - [sol_ai_lattice-2026-12-20-a8e73a56a1cb-p1.md](sol_ai_lattice-2026-12-20-a8e73a56a1cb-p1.md)
 - [tails_superradiance_2026-12-19-767986ed3af5-p1.md](tails_superradiance_2026-12-19-767986ed3af5-p1.md)
+- [tb-e3efdd0f35e9-p1.md](tb-e3efdd0f35e9-p1.md)
 - [tests-59830ebc3a41-areas.md](tests-59830ebc3a41-areas.md)
 - [tests-59830ebc3a41-p1.md](tests-59830ebc3a41-p1.md)
 - [teukolsky_em_2026-12-19-4a59c8cf3946-p1.md](teukolsky_em_2026-12-19-4a59c8cf3946-p1.md)
@@ -202,6 +220,7 @@ There are no tracked subfolders.
 - [tools-f9d35d43770d-areas.md](tools-f9d35d43770d-areas.md)
 - [tools-f9d35d43770d-p1.md](tools-f9d35d43770d-p1.md)
 - [u9_bridge_cdc_2026-12-19-0f43d9bb2364-p1.md](u9_bridge_cdc_2026-12-19-0f43d9bb2364-p1.md)
+- [vec-1823b62448ce-p1.md](vec-1823b62448ce-p1.md)
 - [verified-fixes-2026-12-19-e50125311af2-p1.md](verified-fixes-2026-12-19-e50125311af2-p1.md)
 - [verified-fixes-2026-12-19-fb5ddc525c86-p1.md](verified-fixes-2026-12-19-fb5ddc525c86-p1.md)
 - [vlan_mapping_2026_12_19-9e640e609d59-p1.md](vlan_mapping_2026_12_19-9e640e609d59-p1.md)
