@@ -17,6 +17,7 @@ Choose a section to see its file links.
 - [research/code/](code-e7867b3e6580-p1.md) - 4 files
 - [research/code/breeding_blanket_2026-12-19/](breeding_blanket_2026-12-19-282c43a0e039-p1.md) - 10 files
 - [research/code/cad_solids_2026-12-20/](cad_solids_2026-12-20-c0a15afbd76c-p1.md) - 32 files
+- [research/code/combined_run_fuchs_eh_2026-12-26/](combined_run_fuchs_eh_2026-12-26-fa9754821138-p1.md) - 6 files
 - [research/code/delegated_rulings_2026-12-19/](delegated_rulings_2026-12-19-7e2efd034252-p1.md) - 6 files
 - [research/code/dt_fuel_addendum_2026-12-19/](dt_fuel_addendum_2026-12-19-1b2785a5df13-p1.md) - 11 files
 - [research/code/evening_foldin_2026-12-19/](evening_foldin_2026-12-19-6863eacaa624-p1.md) - 3 files
@@ -44,6 +45,7 @@ Choose a section to see its file links.
 - [research/code/kerr_greybody_overtone_fit_2026-12-19/](kerr_greybody_overtone_fit_2026-12-19-6d27402740b6-p1.md) - 6 files
 - [research/code/kerr_hawking_em_grav_2026-12-19/](kerr_hawking_em_grav_2026-12-19-4a730d170120-p1.md) - 6 files
 - [research/code/kerr_hawking_totals_2026-12-19/](kerr_hawking_totals_2026-12-19-13f69c452e3d-p1.md) - 8 files
+- [research/code/kerr_loose_ends_2026-12-26/](kerr_loose_ends_2026-12-26-e0ea6f20ec8b-p1.md) - 21 files
 - [research/code/kerr_respa_qnm_2026-12-19/](kerr_respa_qnm_2026-12-19-9f26de393e67-p1.md) - 4 files
 - [research/code/kerr_ringdown_2026-12-19/](kerr_ringdown_2026-12-19-7d978c13af5f-p1.md) - 6 files
 - [research/code/kerr_superradiance_tails_bus_2026-12-19/](kerr_superradiance_tails_bus_2026-12-19-b64b95262aaa-p1.md) - 9 files
@@ -53,9 +55,11 @@ Choose a section to see its file links.
 - [research/code/master_foldin_2026-12-19/](master_foldin_2026-12-19-0812bba8ef3e-p1.md) - 6 files
 - [research/code/master_foldins_2026-12-20/](master_foldins_2026-12-20-3ecb06312e50-p1.md) - 6 files
 - [research/code/master_merge_2026-12-19/](master_merge_2026-12-19-3a2a9a210f83-p1.md) - 3 files
+- [research/code/negative_source_checks_2026-12-27/](negative_source_checks_2026-12-27-85da6dc4c8bc-p1.md) - 5 files
 - [research/code/neutron_transport_tbr_2026-12-20/](neutron_transport_tbr_2026-12-20-18063958090d-p1.md) - 11 files
 - [research/code/overtone_excitation_2026-12-19/](overtone_excitation_2026-12-19-8f0c9efb3f09-p1.md) - 6 files
 - [research/code/overtones_2026-12-19/](overtones_2026-12-19-832a914b894f-p1.md) - 6 files
+- [research/code/positron_study_2026-12-27/](positron_study_2026-12-27-a981bb6b9997-p1.md) - 4 files
 - [research/code/qnm_pseudospectrum_2026-12-19/](qnm_pseudospectrum_2026-12-19-079ae55a93ad-p1.md) - 6 files
 - [research/code/ringdown_2026-12-19/](ringdown_2026-12-19-02d3d4a8bfd3-p1.md) - 6 files
 - [research/code/scalar_wave_solver_2026-12-19/](scalar_wave_solver_2026-12-19-e0aec2a96e80-p1.md) - 4 files
