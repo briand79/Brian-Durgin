@@ -29,7 +29,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 166 tracked files and 0 tracked subfolders.
+This folder contains 165 tracked files and 0 tracked subfolders.
 
 ## Index
 
@@ -138,7 +138,6 @@ There are no tracked subfolders.
 - [master_foldin_2026-12-19-0812bba8ef3e-p1.md](master_foldin_2026-12-19-0812bba8ef3e-p1.md)
 - [master_foldins_2026-12-20-3ecb06312e50-p1.md](master_foldins_2026-12-20-3ecb06312e50-p1.md)
 - [master_merge_2026-12-19-3a2a9a210f83-p1.md](master_merge_2026-12-19-3a2a9a210f83-p1.md)
-- [memos-c64ae41d2546-p1.md](memos-c64ae41d2546-p1.md)
 - [negative_source_checks_2026-12-27-85da6dc4c8bc-p1.md](negative_source_checks_2026-12-27-85da6dc4c8bc-p1.md)
 - [networking_complete_2026_12_19-c8779ecd5bf7-p1.md](networking_complete_2026_12_19-c8779ecd5bf7-p1.md)
 - [neutron_transport_tbr_2026-12-20-18063958090d-p1.md](neutron_transport_tbr_2026-12-20-18063958090d-p1.md)

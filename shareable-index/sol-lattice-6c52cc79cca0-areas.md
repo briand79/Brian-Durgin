@@ -12,4 +12,3 @@ Choose a section to see its file links.
 - [galactus255-option-c-cdc-2026-12-30/](galactus255-option-c-cdc-2026-12-30-5e4c32967cb3-p1.md) - 14 files
 - [galactus255-python-rtl-cosim-2026-12-30/](galactus255-python-rtl-cosim-2026-12-30-6fca870c42d7-p1.md) - 7 files
 - [galactus255-virtual-board-2026-12-30/](galactus255-virtual-board-2026-12-30-9f6aa1a72221-p1.md) - 4 files
-- [memos/](memos-c64ae41d2546-p1.md) - 4 files
