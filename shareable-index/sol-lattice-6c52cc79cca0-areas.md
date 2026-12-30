@@ -13,6 +13,26 @@ Choose a section to see its file links.
 - [galactus255-hardened-v2-2026-12-30/](galactus255-hardened-v2-2026-12-30-60a0deb82841-p1.md) - 22 files
 - [galactus255-macos-ci-2026-12-30/](galactus255-macos-ci-2026-12-30-709810e36cae-p1.md) - 5 files
 - [galactus255-option-c-cdc-2026-12-30/](galactus255-option-c-cdc-2026-12-30-5e4c32967cb3-p1.md) - 14 files
+- [galactus255-p1-cleanup-2026-12-30/](galactus255-p1-cleanup-2026-12-30-2c9a0ed16cf9-p1.md) - 33 files
 - [galactus255-python-rtl-cosim-2026-12-30/](galactus255-python-rtl-cosim-2026-12-30-6fca870c42d7-p1.md) - 7 files
+- [galactus255-selfcontained-ci-2026-12-30/](galactus255-selfcontained-ci-2026-12-30-89069b259d5a-p1.md) - 4 files
+- [galactus255-selfcontained-ci-2026-12-30/logs/](logs-ad81a366dbda-p1.md) - 3 files
+- [galactus255-selfcontained-ci-2026-12-30/rtl/](rtl-1f8faa905ce7-p1.md) - 20 files
+- [galactus255-selfcontained-ci-2026-12-30/tb/](tb-e3efdd0f35e9-p1.md) - 30 files
+- [galactus255-selfcontained-ci-2026-12-30/tb/vec/](vec-1823b62448ce-p1.md) - 23 files
+- [galactus255-selfcontained-ci-2026-12-30/tb/vec/op/ (part 1)](op-451bba71e777-p1.md) - 80 files
+- [galactus255-selfcontained-ci-2026-12-30/tb/vec/op/ (part 2)](op-451bba71e777-p2.md) - 80 files
+- [galactus255-selfcontained-ci-2026-12-30/tb/vec/op/ (part 3)](op-451bba71e777-p3.md) - 80 files
+- [galactus255-selfcontained-ci-2026-12-30/tb/vec/op/ (part 4)](op-451bba71e777-p4.md) - 80 files
+- [galactus255-selfcontained-ci-2026-12-30/tb/vec/op/ (part 5)](op-451bba71e777-p5.md) - 80 files
+- [galactus255-selfcontained-ci-2026-12-30/tb/vec/op/ (part 6)](op-451bba71e777-p6.md) - 80 files
+- [galactus255-selfcontained-ci-2026-12-30/tb/vec/op/ (part 7)](op-451bba71e777-p7.md) - 80 files
+- [galactus255-selfcontained-ci-2026-12-30/tb/vec/op/ (part 8)](op-451bba71e777-p8.md) - 80 files
+- [galactus255-selfcontained-ci-2026-12-30/tb/vec/op/ (part 9)](op-451bba71e777-p9.md) - 80 files
+- [galactus255-selfcontained-ci-2026-12-30/tb/vec/op/ (part 10)](op-451bba71e777-p10.md) - 80 files
+- [galactus255-selfcontained-ci-2026-12-30/tb/vec/op/ (part 11)](op-451bba71e777-p11.md) - 80 files
+- [galactus255-selfcontained-ci-2026-12-30/tb/vec/op/ (part 12)](op-451bba71e777-p12.md) - 80 files
+- [galactus255-selfcontained-ci-2026-12-30/tb/vec/op/ (part 13)](op-451bba71e777-p13.md) - 80 files
+- [galactus255-selfcontained-ci-2026-12-30/tb/vec/op/ (part 14)](op-451bba71e777-p14.md) - 16 files
 - [galactus255-sol-alignment-2026-12-30/](galactus255-sol-alignment-2026-12-30-50d18c967753-p1.md) - 36 files
 - [galactus255-virtual-board-2026-12-30/](galactus255-virtual-board-2026-12-30-9f6aa1a72221-p1.md) - 4 files

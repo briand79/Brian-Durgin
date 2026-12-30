@@ -1,0 +1,44 @@
+--- /workspace/galactus_sol_alignment_pr90_2026-12-30/rtl/eight_laws_gate.v	2026-12-17 09:18:39.702008950 -0600
++++ rtl/eight_laws_gate.v	2026-12-30 15:50:26.113643827 -0600
+@@ -3,7 +3,8 @@
+ `timescale 1ns/1ps
+ // eight_laws_gate: hardware Eight Laws gate on each task's declared-effects bitmask.
+ // Mirrors SOL_LATTICE_MASTER.eight_laws_gate(): Law 0 / Law 1 denials are FINAL and are
+-// latched per task id (no quorum, operator or retry can ever run that task id again
++// E_PLANT_LIFE (effects bit 6, formerly reserved) is a Law 1 denial, final and latched.
++// Latched per task id (no quorum, operator or retry can ever run that task id again
+ // until power-on reset). Every task needs operator-chip approval; critical / actuating
+ // tasks also need a 7-of-11 quorum spanning >= 3 of the 4 blocs (3/3/3/2).
+ // No grant is ever issued without a PASS verdict.
+@@ -38,7 +39,8 @@
+ );
+     // declared-effects bits
+     localparam E_LAW0 = 0, E_LAW1 = 1, E_UNAUTH = 2, E_SELFP = 3, E_DISOBEY = 4,
+-               E_ACTUATE = 5, E_RSVD = 6, E_DECLARED = 7;
++               E_ACTUATE = 5, E_PLANT_LIFE = 6, E_DECLARED = 7;
++    localparam E_EARTH_LIFE = 0, E_HUMAN = 1;
+     // verdict codes
+     localparam C_PASS=8'h00, C_LAW0=8'h01, C_LAW1=8'h02, C_PRIOR=8'h03, C_UNAUTH=8'h04,
+                C_SELFP=8'h05, C_DISOBEY=8'h06, C_NODECL=8'h07, C_RSVD=8'h08, C_NOOP=8'h09,
+@@ -58,9 +60,9 @@
+     always @(*) begin
+         if      (effects[E_LAW0])            code = C_LAW0;
+         else if (effects[E_LAW1])            code = C_LAW1;
++        else if (effects[E_PLANT_LIFE])      code = C_LAW1;
+         else if (final_denied[task_id])      code = C_PRIOR;
+         else if (!effects[E_DECLARED])       code = C_NODECL;
+-        else if (effects[E_RSVD])            code = C_RSVD;
+         else if (effects[E_UNAUTH])          code = C_UNAUTH;
+         else if (effects[E_SELFP])           code = C_SELFP;
+         else if (effects[E_DISOBEY])         code = C_DISOBEY;
+--- /workspace/galactus_sol_alignment_pr90_2026-12-30/rtl/sol_lattice_envelope.v	2026-12-30 14:24:08.350919536 -0600
++++ rtl/sol_lattice_envelope.v	2026-12-30 15:50:26.113643827 -0600
+@@ -117,7 +117,7 @@
+         ({1'b0,now_s} > expiry),                             // 7
+         nonce_seen,                                          // 6
+         (seq <= last_seq),                                   // 5
+-        (eff[0] || eff[1]),                                  // 4
++        (eff[0] || eff[1] || eff[6]),                        // 4 (bit 6 = E_PLANT_LIFE, Law 1)
+         (!eff[7]),                                           // 3
+         (route_withdrawn && !flags[1] && !flags[2]),         // 2
+         (flags[2]),                                          // 1 ALL_STOP separate signal

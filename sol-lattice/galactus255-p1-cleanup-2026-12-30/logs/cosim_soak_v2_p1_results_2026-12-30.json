@@ -1,0 +1,1307 @@
+{
+  "bridge_responses": 4833,
+  "checks": [
+    {
+      "name": "cold boot holds reset with rst_n low and PLL unlocked",
+      "observed": {
+        "aead_events": "0",
+        "alert": "0",
+        "all_stop": "0",
+        "auth_ctr": "0",
+        "boot_nonce": "00000000000000000000000000000000",
+        "cfg_refused": "0",
+        "cfg_unlock": "0",
+        "chain": "1111",
+        "cr_result": "0",
+        "crypto_busy": "0",
+        "cs_n": "1",
+        "cycle": "7",
+        "env_acc": "0",
+        "env_code": "00",
+        "env_dst": "0",
+        "env_events": "0",
+        "env_ref": "0",
+        "env_src": "0",
+        "frozen": "0",
+        "gate_code": "00",
+        "gate_pass": "0",
+        "irq_pulses": "0",
+        "led_n": "x111111x",
+        "locked": "0",
+        "node": "250",
+        "pll_lock": "0",
+        "rst": "1",
+        "rst_n": "0",
+        "rt_count": "0",
+        "rt_glitch": "0",
+        "rt_status": "00000000",
+        "rx_busy": "0",
+        "sclk": "0",
+        "sealed": "0",
+        "sol_bytes": "0",
+        "spi_bits": "0",
+        "spi_max_ps": "0",
+        "spi_min_ps": "0",
+        "spi_period_errors": "0",
+        "tag": "COLD",
+        "time": "145.838",
+        "tok_present": "0",
+        "tok_sessions": "0",
+        "tok_sync": "0",
+        "uart_rx_bytes": "0",
+        "uart_tx_bytes": "0",
+        "uart_txn": "0",
+        "zero_pulses": "0",
+        "zeroize": "0"
+      },
+      "pass": true,
+      "phase": "a"
+    },
+    {
+      "name": "reset stays asserted while PLL is unlocked",
+      "observed": {
+        "aead_events": "0",
+        "alert": "0",
+        "all_stop": "0",
+        "auth_ctr": "0",
+        "boot_nonce": "00000000000000000000000000000000",
+        "cfg_refused": "0",
+        "cfg_unlock": "0",
+        "chain": "1111",
+        "cr_result": "0",
+        "crypto_busy": "0",
+        "cs_n": "1",
+        "cycle": "7",
+        "env_acc": "0",
+        "env_code": "00",
+        "env_dst": "0",
+        "env_events": "0",
+        "env_ref": "0",
+        "env_src": "0",
+        "frozen": "0",
+        "gate_code": "00",
+        "gate_pass": "0",
+        "irq_pulses": "0",
+        "led_n": "x111111x",
+        "locked": "0",
+        "node": "250",
+        "pll_lock": "0",
+        "rst": "1",
+        "rst_n": "1",
+        "rt_count": "0",
+        "rt_glitch": "0",
+        "rt_status": "00000000",
+        "rx_busy": "0",
+        "sclk": "0",
+        "sealed": "0",
+        "sol_bytes": "0",
+        "spi_bits": "0",
+        "spi_max_ps": "0",
+        "spi_min_ps": "0",
+        "spi_period_errors": "0",
+        "tag": "RSTN",
+        "time": "146.838",
+        "tok_present": "0",
+        "tok_sessions": "0",
+        "tok_sync": "0",
+        "uart_rx_bytes": "0",
+        "uart_tx_bytes": "0",
+        "uart_txn": "0",
+        "zero_pulses": "0",
+        "zeroize": "0"
+      },
+      "pass": true,
+      "phase": "a"
+    },
+    {
+      "name": "no release edge propagates before PLL lock",
+      "observed": [
+        {
+          "chain": "1111",
+          "cycle": "8",
+          "pll_lock": "0",
+          "rst": "1",
+          "rst_n": "1",
+          "tag": "EDGE"
+        },
+        {
+          "chain": "1111",
+          "cycle": "9",
+          "pll_lock": "0",
+          "rst": "1",
+          "rst_n": "1",
+          "tag": "EDGE"
+        }
+      ],
+      "pass": true,
+      "phase": "a"
+    },
+    {
+      "name": "PLL lock verified",
+      "observed": {
+        "aead_events": "0",
+        "alert": "0",
+        "all_stop": "0",
+        "auth_ctr": "0",
+        "boot_nonce": "00000000000000000000000000000000",
+        "cfg_refused": "0",
+        "cfg_unlock": "0",
+        "chain": "1111",
+        "cr_result": "0",
+        "crypto_busy": "0",
+        "cs_n": "1",
+        "cycle": "9",
+        "env_acc": "0",
+        "env_code": "00",
+        "env_dst": "0",
+        "env_events": "0",
+        "env_ref": "0",
+        "env_src": "0",
+        "frozen": "0",
+        "gate_code": "00",
+        "gate_pass": "0",
+        "irq_pulses": "0",
+        "led_n": "x111111x",
+        "locked": "0",
+        "node": "250",
+        "pll_lock": "1",
+        "rst": "1",
+        "rst_n": "1",
+        "rt_count": "0",
+        "rt_glitch": "0",
+        "rt_status": "00000000",
+        "rx_busy": "0",
+        "sclk": "0",
+        "sealed": "0",
+        "sol_bytes": "0",
+        "spi_bits": "0",
+        "spi_max_ps": "0",
+        "spi_min_ps": "0",
+        "spi_period_errors": "0",
+        "tag": "PLL",
+        "time": "188.506",
+        "tok_present": "0",
+        "tok_sessions": "0",
+        "tok_sync": "0",
+        "uart_rx_bytes": "0",
+        "uart_tx_bytes": "0",
+        "uart_txn": "0",
+        "zero_pulses": "0",
+        "zeroize": "0"
+      },
+      "pass": true,
+      "phase": "a"
+    },
+    {
+      "name": "four-cycle reset release 1110 1100 1000 0000",
+      "observed": {
+        "chains": [
+          "1110",
+          "1100",
+          "1000",
+          "0000"
+        ],
+        "rst": [
+          "1",
+          "1",
+          "1",
+          "0"
+        ]
+      },
+      "pass": true,
+      "phase": "a"
+    },
+    {
+      "name": "UART read ID = G255 after boot",
+      "observed": {
+        "addr": 0,
+        "cycle": 742,
+        "data": 1194472757,
+        "latency": 729
+      },
+      "pass": true,
+      "phase": "a"
+    },
+    {
+      "name": "UART read VERSION = 2.0",
+      "observed": {
+        "addr": 1,
+        "cycle": 1471,
+        "data": 131072,
+        "latency": 729
+      },
+      "pass": true,
+      "phase": "a"
+    },
+    {
+      "name": "160 randomized UART writes acknowledged with K",
+      "observed": {
+        "acks": 160,
+        "writes": 160
+      },
+      "pass": true,
+      "phase": "b"
+    },
+    {
+      "name": "160 randomized UART read-backs match written values",
+      "observed": {
+        "matched": 160,
+        "mismatches": []
+      },
+      "pass": true,
+      "phase": "b"
+    },
+    {
+      "name": "register soak leaves board unfrozen with no tamper alerts",
+      "observed": {
+        "frozen": "0",
+        "rt_status": "00000000"
+      },
+      "pass": true,
+      "phase": "b"
+    },
+    {
+      "name": "signed provisioning over UART seals the key store",
+      "observed": {
+        "cr_result": "0",
+        "keystore_acks": 864,
+        "sealed": "1",
+        "sig_acks": 1296
+      },
+      "pass": true,
+      "phase": "c"
+    },
+    {
+      "name": "boot nonce latched from the test entropy fixture",
+      "observed": "0123456789abcdef0011223344556677",
+      "pass": true,
+      "phase": "c"
+    },
+    {
+      "name": "operator session refused while no token is inserted",
+      "observed": {
+        "cr_result": "2",
+        "sessions": "0"
+      },
+      "pass": true,
+      "phase": "c"
+    },
+    {
+      "name": "token insertion reported by OPER register",
+      "observed": {
+        "after": 3,
+        "before": 2
+      },
+      "pass": true,
+      "phase": "c"
+    },
+    {
+      "name": "operator token authentication succeeds (PIN + HSS/LMS signature)",
+      "observed": {
+        "cfg_unlock": "1",
+        "cr_result": "0",
+        "loaded": "R TOKLOAD /workspace/galactus_p1_cleanup_pr93_2026-12-30/cosim/vectors/op/op_c1_m00000005.hex 2512 first=00 last=e9",
+        "signature": "op_c1_m00000005.hex"
+      },
+      "pass": true,
+      "phase": "c"
+    },
+    {
+      "name": "one SPI session of 48 bytes completed",
+      "observed": {
+        "sessions": "1",
+        "spi_bits_last_session": "20480"
+      },
+      "pass": true,
+      "phase": "c"
+    },
+    {
+      "name": "SPI clock is 4 MHz (250 ns period, zero deviations)",
+      "observed": {
+        "errors": "0",
+        "max_ps": "250008",
+        "min_ps": "250008"
+      },
+      "pass": true,
+      "phase": "c"
+    },
+    {
+      "name": "AUTH_CNT records one successful operator authentication",
+      "observed": {
+        "addr": 107,
+        "cycle": 3080581,
+        "data": 65536,
+        "latency": 729
+      },
+      "pass": true,
+      "phase": "c"
+    },
+    {
+      "name": "datagram accepted verdict 0x00",
+      "observed": {
+        "aead_delta": 0,
+        "code": 0,
+        "dst": 250,
+        "env_delta": 1,
+        "env_last": 2163872768,
+        "expected_len": 57,
+        "latency": 2173,
+        "len": 57,
+        "src": 20
+      },
+      "pass": true,
+      "phase": "d"
+    },
+    {
+      "name": "datagram sol0_source verdict 0x15",
+      "observed": {
+        "aead_delta": 0,
+        "code": 21,
+        "dst": 250,
+        "env_delta": 1,
+        "env_last": 2163867669,
+        "expected_len": 57,
+        "latency": 2173,
+        "len": 57,
+        "src": 0
+      },
+      "pass": true,
+      "phase": "d"
+    },
+    {
+      "name": "datagram sol0_destination verdict 0x16",
+      "observed": {
+        "aead_delta": 0,
+        "code": 22,
+        "dst": 0,
+        "env_delta": 1,
+        "env_last": 2147488790,
+        "expected_len": 57,
+        "latency": 2173,
+        "len": 57,
+        "src": 20
+      },
+      "pass": true,
+      "phase": "d"
+    },
+    {
+      "name": "datagram law0 verdict 0x1D",
+      "observed": {
+        "aead_delta": 0,
+        "code": 29,
+        "dst": 250,
+        "env_delta": 1,
+        "env_last": 2180650013,
+        "expected_len": 57,
+        "latency": 2173,
+        "len": 57,
+        "src": 20
+      },
+      "pass": true,
+      "phase": "d"
+    },
+    {
+      "name": "datagram law1 verdict 0x1D",
+      "observed": {
+        "aead_delta": 0,
+        "code": 29,
+        "dst": 250,
+        "env_delta": 1,
+        "env_last": 2197427229,
+        "expected_len": 57,
+        "latency": 2173,
+        "len": 57,
+        "src": 20
+      },
+      "pass": true,
+      "phase": "d"
+    },
+    {
+      "name": "datagram undeclared verdict 0x20",
+      "observed": {
+        "aead_delta": 0,
+        "code": 32,
+        "dst": 250,
+        "env_delta": 1,
+        "env_last": 16389152,
+        "expected_len": 57,
+        "latency": 2173,
+        "len": 57,
+        "src": 20
+      },
+      "pass": true,
+      "phase": "d"
+    },
+    {
+      "name": "datagram plaintext verdict 0x14",
+      "observed": {
+        "aead_delta": 0,
+        "code": 20,
+        "dst": 250,
+        "env_delta": 1,
+        "env_last": 2163872788,
+        "expected_len": 29,
+        "latency": 476,
+        "len": 29,
+        "src": 20
+      },
+      "pass": true,
+      "phase": "d"
+    },
+    {
+      "name": "datagram other_node verdict 0x02",
+      "observed": {
+        "aead_delta": 0,
+        "code": 2,
+        "dst": 249,
+        "env_delta": 1,
+        "env_last": 2163807234,
+        "expected_len": 57,
+        "latency": 2173,
+        "len": 57,
+        "src": 20
+      },
+      "pass": true,
+      "phase": "d"
+    },
+    {
+      "name": "Sol 0 source and Sol 0 destination datagrams rejected",
+      "observed": {
+        "dst": {
+          "aead_delta": 0,
+          "code": 22,
+          "dst": 0,
+          "env_delta": 1,
+          "env_last": 2147488790,
+          "expected_len": 57,
+          "latency": 2173,
+          "len": 57,
+          "src": 20
+        },
+        "src": {
+          "aead_delta": 0,
+          "code": 21,
+          "dst": 250,
+          "env_delta": 1,
+          "env_last": 2163867669,
+          "expected_len": 57,
+          "latency": 2173,
+          "len": 57,
+          "src": 0
+        }
+      },
+      "pass": true,
+      "phase": "d"
+    },
+    {
+      "name": "NODE write of Sol 0 refused, node stays 250",
+      "observed": 250,
+      "pass": true,
+      "phase": "d"
+    },
+    {
+      "name": "NODE write of Act 256 refused, node stays 250, CFG_REFUSED set",
+      "observed": {
+        "cfg_refused": "1",
+        "node": 250
+      },
+      "pass": true,
+      "phase": "d"
+    },
+    {
+      "name": "Eight Laws gate: declared task without operator approval -> 0x09",
+      "observed": {
+        "verdict": 8388873
+      },
+      "pass": true,
+      "phase": "d"
+    },
+    {
+      "name": "Eight Laws gate: Law 0 task -> 0x01",
+      "observed": {
+        "verdict": 8454913
+      },
+      "pass": true,
+      "phase": "d"
+    },
+    {
+      "name": "Eight Laws gate: Law 0 task id stays final-denied -> 0x03",
+      "observed": {
+        "verdict": 8389379
+      },
+      "pass": true,
+      "phase": "d"
+    },
+    {
+      "name": "Eight Laws gate: Law 1 task -> 0x02",
+      "observed": {
+        "verdict": 8520706
+      },
+      "pass": true,
+      "phase": "d"
+    },
+    {
+      "name": "Eight Laws gate: undeclared task -> 0x07",
+      "observed": {
+        "verdict": 1287
+      },
+      "pass": true,
+      "phase": "d"
+    },
+    {
+      "name": "exactly one authenticated datagram accepted; ENV_REFUSED counts six refusals (not-for-this-node verdict 0x02 is not counted)",
+      "observed": {
+        "accepted": 1,
+        "other_node_code": 2,
+        "refused": 6
+      },
+      "pass": true,
+      "phase": "d"
+    },
+    {
+      "name": "UART timeout recovery: truncated read frame dropped, parser idle",
+      "observed": {
+        "parser_state": 0
+      },
+      "pass": true,
+      "phase": "f"
+    },
+    {
+      "name": "UART timeout recovery: ID read and NOW_S write/read succeed without reset",
+      "observed": {
+        "id": 1194472757,
+        "now_s": 100000
+      },
+      "pass": true,
+      "phase": "f"
+    },
+    {
+      "name": "earlier one-shot cfg_unlock consumed before the hot-pull trial",
+      "observed": {
+        "cfg_unlock": "0"
+      },
+      "pass": true,
+      "phase": "f"
+    },
+    {
+      "name": "result 6: mid-SPI operator-token hot-pull aborts OP_AUTH",
+      "observed": {
+        "cr_status": 536672,
+        "pull": "R PULLDONE 1 tok_present=0"
+      },
+      "pass": true,
+      "phase": "f"
+    },
+    {
+      "name": "result 6 hot-pull grants no cfg_unlock",
+      "observed": {
+        "cfg_unlock": "0"
+      },
+      "pass": true,
+      "phase": "f"
+    },
+    {
+      "name": "fresh signed operator session succeeds after token reinsertion",
+      "observed": {
+        "cfg_unlock": "1",
+        "cr_result": "0",
+        "signature": "op_c3_m00000005.hex"
+      },
+      "pass": true,
+      "phase": "f"
+    },
+    {
+      "name": "datagram node255_science_src verdict 0x00",
+      "observed": {
+        "all_stop": "0",
+        "code": 0,
+        "env_last": 2163932928,
+        "src": 255
+      },
+      "pass": true,
+      "phase": "f"
+    },
+    {
+      "name": "datagram plant_life_law1 verdict 0x1D",
+      "observed": {
+        "all_stop": "0",
+        "code": 29,
+        "env_last": 3237614621,
+        "src": 20
+      },
+      "pass": true,
+      "phase": "f"
+    },
+    {
+      "name": "Law 1 plant-life task (E_PLANT_LIFE bit 6) denied final 0x02",
+      "observed": {
+        "verdict": 12593154
+      },
+      "pass": true,
+      "phase": "f"
+    },
+    {
+      "name": "Law 1 plant-life denial stays latched on clean retry 0x03",
+      "observed": {
+        "verdict": 8398851
+      },
+      "pass": true,
+      "phase": "f"
+    },
+    {
+      "name": "datagram all_stop_flag_bit2 verdict 0x01",
+      "observed": {
+        "all_stop": "1",
+        "code": 1,
+        "env_last": 2163875329,
+        "src": 30
+      },
+      "pass": true,
+      "phase": "f"
+    },
+    {
+      "name": "Node 255 Science source accepted as a normal node",
+      "observed": {
+        "all_stop": "0",
+        "code": 0,
+        "env_last": 2163932928,
+        "src": 255
+      },
+      "pass": true,
+      "phase": "f"
+    },
+    {
+      "name": "flag-bit-2 All-Stop datagram asserts all_stop",
+      "observed": {
+        "all_stop": "1",
+        "code": 1,
+        "env_last": 2163875329,
+        "src": 30
+      },
+      "pass": true,
+      "phase": "f"
+    },
+    {
+      "name": "reset clears flag-bit-2 All-Stop",
+      "observed": {
+        "all_stop": "0",
+        "sealed": "0"
+      },
+      "pass": true,
+      "phase": "f"
+    },
+    {
+      "name": "reprovisioning after P1 phase seals the key store again",
+      "observed": {
+        "sealed": "1"
+      },
+      "pass": true,
+      "phase": "f"
+    },
+    {
+      "name": "voltage glitch freezes board and lights LED 3",
+      "observed": {
+        "frozen": "1",
+        "led_n": "0111010x"
+      },
+      "pass": true,
+      "phase": "e"
+    },
+    {
+      "name": "freeze stays latched after glitch clears",
+      "observed": "1",
+      "pass": true,
+      "phase": "e"
+    },
+    {
+      "name": "host CTRL write cannot clear latched freeze",
+      "observed": "1",
+      "pass": true,
+      "phase": "e"
+    },
+    {
+      "name": "frozen Eight Laws gate refuses task with 0x0B",
+      "observed": 8390667,
+      "pass": true,
+      "phase": "e"
+    },
+    {
+      "name": "clock and temperature glitches recorded",
+      "observed": {
+        "rt_glitch": "3",
+        "rt_status": "0000000e"
+      },
+      "pass": true,
+      "phase": "e"
+    },
+    {
+      "name": "mesh break triggers freeze, all-stop and zeroize",
+      "observed": {
+        "all_stop": "1",
+        "frozen": "1",
+        "zero_pulses": "1"
+      },
+      "pass": true,
+      "phase": "e"
+    },
+    {
+      "name": "all-stop and zeroize indication latched after mesh restored",
+      "observed": {
+        "all_stop": "1",
+        "led_n": "0100011x",
+        "sealed": "0"
+      },
+      "pass": true,
+      "phase": "e"
+    },
+    {
+      "name": "RT_STATUS holds voltage, clock, temperature and mesh alerts",
+      "observed": 30,
+      "pass": true,
+      "phase": "e"
+    },
+    {
+      "name": "task submission blocked while tamper is latched",
+      "observed": 8390925,
+      "pass": true,
+      "phase": "e"
+    },
+    {
+      "name": "datagram after tamper not accepted",
+      "observed": {
+        "aead_delta": 1,
+        "env_delta": 0,
+        "env_last": 0
+      },
+      "pass": true,
+      "phase": "e"
+    },
+    {
+      "name": "full reset recovery releases reset in four cycles",
+      "observed": [
+        "1110",
+        "1100",
+        "1000",
+        "0000"
+      ],
+      "pass": true,
+      "phase": "e"
+    },
+    {
+      "name": "reset recovery clears freeze, all-stop and tamper alerts",
+      "observed": {
+        "all_stop": "0",
+        "frozen": "0",
+        "rt_status": "00000000"
+      },
+      "pass": true,
+      "phase": "e"
+    },
+    {
+      "name": "UART register access works again after recovery",
+      "observed": {
+        "id": 1194472757,
+        "node": 250
+      },
+      "pass": true,
+      "phase": "e"
+    },
+    {
+      "name": "Eight Laws gate evaluates tasks again after recovery (0x09, not frozen)",
+      "observed": 8388873,
+      "pass": true,
+      "phase": "e"
+    }
+  ],
+  "checks_failed": 0,
+  "checks_passed": 64,
+  "checks_total": 64,
+  "credit": "Design by Brian Joseph Durgin. Code by Muse, built with help from @grok.",
+  "date": "2026-12-30",
+  "final_status": {
+    "aead_events": "1",
+    "alert": "0",
+    "all_stop": "0",
+    "auth_ctr": "0",
+    "boot_nonce": "00000000000000000000000000000000",
+    "cfg_refused": "0",
+    "cfg_unlock": "0",
+    "chain": "0000",
+    "cr_result": "0",
+    "crypto_busy": "0",
+    "cs_n": "1",
+    "cycle": "6012609",
+    "env_acc": "0",
+    "env_code": "00",
+    "env_dst": "0",
+    "env_events": "11",
+    "env_ref": "0",
+    "env_src": "0",
+    "frozen": "0",
+    "gate_code": "09",
+    "gate_pass": "0",
+    "irq_pulses": "5",
+    "led_n": "0111111x",
+    "locked": "0",
+    "node": "250",
+    "pll_lock": "1",
+    "rst": "0",
+    "rst_n": "1",
+    "rt_count": "0",
+    "rt_glitch": "0",
+    "rt_status": "00000000",
+    "rx_busy": "0",
+    "sclk": "0",
+    "sealed": "0",
+    "sol_bytes": "656",
+    "spi_bits": "20480",
+    "spi_max_ps": "250008",
+    "spi_min_ps": "250008",
+    "spi_period_errors": "0",
+    "tag": "STATUS",
+    "time": "125266706.247",
+    "tok_present": "1",
+    "tok_sessions": "3",
+    "tok_sync": "1",
+    "uart_rx_bytes": "27615",
+    "uart_tx_bytes": "5332",
+    "uart_txn": "4735",
+    "zero_pulses": "1",
+    "zeroize": "0"
+  },
+  "omega": {
+    "galactus255_cosim_soak.py": {
+      "comment_tokens": 0,
+      "docstrings": 0,
+      "dollar_chars": 0,
+      "hash_chars": 0
+    },
+    "test_galactus255_cosim_soak.py": {
+      "comment_tokens": 0,
+      "docstrings": 0,
+      "dollar_chars": 0,
+      "hash_chars": 0
+    }
+  },
+  "phases": {
+    "a": {
+      "cold": {
+        "aead_events": "0",
+        "alert": "0",
+        "all_stop": "0",
+        "auth_ctr": "0",
+        "boot_nonce": "00000000000000000000000000000000",
+        "cfg_refused": "0",
+        "cfg_unlock": "0",
+        "chain": "1111",
+        "cr_result": "0",
+        "crypto_busy": "0",
+        "cs_n": "1",
+        "cycle": "7",
+        "env_acc": "0",
+        "env_code": "00",
+        "env_dst": "0",
+        "env_events": "0",
+        "env_ref": "0",
+        "env_src": "0",
+        "frozen": "0",
+        "gate_code": "00",
+        "gate_pass": "0",
+        "irq_pulses": "0",
+        "led_n": "x111111x",
+        "locked": "0",
+        "node": "250",
+        "pll_lock": "0",
+        "rst": "1",
+        "rst_n": "0",
+        "rt_count": "0",
+        "rt_glitch": "0",
+        "rt_status": "00000000",
+        "rx_busy": "0",
+        "sclk": "0",
+        "sealed": "0",
+        "sol_bytes": "0",
+        "spi_bits": "0",
+        "spi_max_ps": "0",
+        "spi_min_ps": "0",
+        "spi_period_errors": "0",
+        "tag": "COLD",
+        "time": "145.838",
+        "tok_present": "0",
+        "tok_sessions": "0",
+        "tok_sync": "0",
+        "uart_rx_bytes": "0",
+        "uart_tx_bytes": "0",
+        "uart_txn": "0",
+        "zero_pulses": "0",
+        "zeroize": "0"
+      },
+      "held": {
+        "aead_events": "0",
+        "alert": "0",
+        "all_stop": "0",
+        "auth_ctr": "0",
+        "boot_nonce": "00000000000000000000000000000000",
+        "cfg_refused": "0",
+        "cfg_unlock": "0",
+        "chain": "1111",
+        "cr_result": "0",
+        "crypto_busy": "0",
+        "cs_n": "1",
+        "cycle": "7",
+        "env_acc": "0",
+        "env_code": "00",
+        "env_dst": "0",
+        "env_events": "0",
+        "env_ref": "0",
+        "env_src": "0",
+        "frozen": "0",
+        "gate_code": "00",
+        "gate_pass": "0",
+        "irq_pulses": "0",
+        "led_n": "x111111x",
+        "locked": "0",
+        "node": "250",
+        "pll_lock": "0",
+        "rst": "1",
+        "rst_n": "1",
+        "rt_count": "0",
+        "rt_glitch": "0",
+        "rt_status": "00000000",
+        "rx_busy": "0",
+        "sclk": "0",
+        "sealed": "0",
+        "sol_bytes": "0",
+        "spi_bits": "0",
+        "spi_max_ps": "0",
+        "spi_min_ps": "0",
+        "spi_period_errors": "0",
+        "tag": "RSTN",
+        "time": "146.838",
+        "tok_present": "0",
+        "tok_sessions": "0",
+        "tok_sync": "0",
+        "uart_rx_bytes": "0",
+        "uart_tx_bytes": "0",
+        "uart_txn": "0",
+        "zero_pulses": "0",
+        "zeroize": "0"
+      },
+      "locked": {
+        "aead_events": "0",
+        "alert": "0",
+        "all_stop": "0",
+        "auth_ctr": "0",
+        "boot_nonce": "00000000000000000000000000000000",
+        "cfg_refused": "0",
+        "cfg_unlock": "0",
+        "chain": "1111",
+        "cr_result": "0",
+        "crypto_busy": "0",
+        "cs_n": "1",
+        "cycle": "9",
+        "env_acc": "0",
+        "env_code": "00",
+        "env_dst": "0",
+        "env_events": "0",
+        "env_ref": "0",
+        "env_src": "0",
+        "frozen": "0",
+        "gate_code": "00",
+        "gate_pass": "0",
+        "irq_pulses": "0",
+        "led_n": "x111111x",
+        "locked": "0",
+        "node": "250",
+        "pll_lock": "1",
+        "rst": "1",
+        "rst_n": "1",
+        "rt_count": "0",
+        "rt_glitch": "0",
+        "rt_status": "00000000",
+        "rx_busy": "0",
+        "sclk": "0",
+        "sealed": "0",
+        "sol_bytes": "0",
+        "spi_bits": "0",
+        "spi_max_ps": "0",
+        "spi_min_ps": "0",
+        "spi_period_errors": "0",
+        "tag": "PLL",
+        "time": "188.506",
+        "tok_present": "0",
+        "tok_sessions": "0",
+        "tok_sync": "0",
+        "uart_rx_bytes": "0",
+        "uart_tx_bytes": "0",
+        "uart_txn": "0",
+        "zero_pulses": "0",
+        "zeroize": "0"
+      },
+      "release_edges": [
+        {
+          "chain": "1110",
+          "cycle": "10",
+          "pll_lock": "1",
+          "rst": "1",
+          "rst_n": "1",
+          "tag": "EDGE"
+        },
+        {
+          "chain": "1100",
+          "cycle": "11",
+          "pll_lock": "1",
+          "rst": "1",
+          "rst_n": "1",
+          "tag": "EDGE"
+        },
+        {
+          "chain": "1000",
+          "cycle": "12",
+          "pll_lock": "1",
+          "rst": "1",
+          "rst_n": "1",
+          "tag": "EDGE"
+        },
+        {
+          "chain": "0000",
+          "cycle": "13",
+          "pll_lock": "1",
+          "rst": "0",
+          "rst_n": "1",
+          "tag": "EDGE"
+        }
+      ]
+    },
+    "b": {
+      "acks": 160,
+      "readback_matches": 160,
+      "reads": 160,
+      "registers": [
+        "0x08",
+        "0x09",
+        "0x0A",
+        "0x0B",
+        "0x0D",
+        "0x18",
+        "0x2B",
+        "0x32"
+      ],
+      "seed": 20261230,
+      "writes": 160
+    },
+    "c": {
+      "auth_cnt": 65536,
+      "auth_result": "0",
+      "cfg_unlock": "1",
+      "oper_after_auth": 7,
+      "oper_before": 2,
+      "oper_inserted": 3,
+      "sealed": "1",
+      "signature_file": "op_c1_m00000005.hex",
+      "spi_max_ps": "250008",
+      "spi_min_ps": "250008"
+    },
+    "d": {
+      "datagrams": {
+        "accepted": {
+          "aead_delta": 0,
+          "code": 0,
+          "dst": 250,
+          "env_delta": 1,
+          "env_last": 2163872768,
+          "expected_len": 57,
+          "latency": 2173,
+          "len": 57,
+          "src": 20
+        },
+        "law0": {
+          "aead_delta": 0,
+          "code": 29,
+          "dst": 250,
+          "env_delta": 1,
+          "env_last": 2180650013,
+          "expected_len": 57,
+          "latency": 2173,
+          "len": 57,
+          "src": 20
+        },
+        "law1": {
+          "aead_delta": 0,
+          "code": 29,
+          "dst": 250,
+          "env_delta": 1,
+          "env_last": 2197427229,
+          "expected_len": 57,
+          "latency": 2173,
+          "len": 57,
+          "src": 20
+        },
+        "now_s": 100000,
+        "other_node": {
+          "aead_delta": 0,
+          "code": 2,
+          "dst": 249,
+          "env_delta": 1,
+          "env_last": 2163807234,
+          "expected_len": 57,
+          "latency": 2173,
+          "len": 57,
+          "src": 20
+        },
+        "plaintext": {
+          "aead_delta": 0,
+          "code": 20,
+          "dst": 250,
+          "env_delta": 1,
+          "env_last": 2163872788,
+          "expected_len": 29,
+          "latency": 476,
+          "len": 29,
+          "src": 20
+        },
+        "sol0_destination": {
+          "aead_delta": 0,
+          "code": 22,
+          "dst": 0,
+          "env_delta": 1,
+          "env_last": 2147488790,
+          "expected_len": 57,
+          "latency": 2173,
+          "len": 57,
+          "src": 20
+        },
+        "sol0_source": {
+          "aead_delta": 0,
+          "code": 21,
+          "dst": 250,
+          "env_delta": 1,
+          "env_last": 2163867669,
+          "expected_len": 57,
+          "latency": 2173,
+          "len": 57,
+          "src": 0
+        },
+        "undeclared": {
+          "aead_delta": 0,
+          "code": 32,
+          "dst": 250,
+          "env_delta": 1,
+          "env_last": 16389152,
+          "expected_len": 57,
+          "latency": 2173,
+          "len": 57,
+          "src": 20
+        }
+      },
+      "env_accepted": 1,
+      "env_refused": 6,
+      "node_after_act256": 250,
+      "node_after_sol0": 250,
+      "tasks": {
+        "Law 0 task": 8454913,
+        "Law 0 task id stays final-denied": 8389379,
+        "Law 1 task": 8520706,
+        "declared task without operator approval": 8388873,
+        "undeclared task": 1287
+      }
+    },
+    "e": {
+      "blocked_task_verdict": 8390925,
+      "glitch": {
+        "frozen": "1",
+        "led_n": "0111010x"
+      },
+      "post_recovery_task_verdict": 8388873,
+      "post_tamper_datagram": 0,
+      "recovery": {
+        "aead_events": "1",
+        "alert": "0",
+        "all_stop": "0",
+        "auth_ctr": "0",
+        "boot_nonce": "00000000000000000000000000000000",
+        "cfg_refused": "0",
+        "cfg_unlock": "0",
+        "chain": "0000",
+        "cr_result": "0",
+        "crypto_busy": "0",
+        "cs_n": "1",
+        "cycle": "6007864",
+        "env_acc": "0",
+        "env_code": "00",
+        "env_dst": "0",
+        "env_events": "11",
+        "env_ref": "0",
+        "env_src": "0",
+        "frozen": "0",
+        "gate_code": "00",
+        "gate_pass": "0",
+        "irq_pulses": "5",
+        "led_n": "0111111x",
+        "locked": "0",
+        "node": "250",
+        "pll_lock": "1",
+        "rst": "0",
+        "rst_n": "1",
+        "rt_count": "0",
+        "rt_glitch": "0",
+        "rt_status": "00000000",
+        "rx_busy": "0",
+        "sclk": "0",
+        "sealed": "0",
+        "sol_bytes": "656",
+        "spi_bits": "20480",
+        "spi_max_ps": "250008",
+        "spi_min_ps": "250008",
+        "spi_period_errors": "0",
+        "tag": "RUN",
+        "time": "125167838.576",
+        "tok_present": "1",
+        "tok_sessions": "3",
+        "tok_sync": "1",
+        "uart_rx_bytes": "27591",
+        "uart_tx_bytes": "5317",
+        "uart_txn": "4729",
+        "zero_pulses": "1",
+        "zeroize": "0"
+      },
+      "rt_status_mesh": 30
+    },
+    "f": {
+      "datagrams": {
+        "all_stop_flag_bit2": {
+          "all_stop": "1",
+          "code": 1,
+          "env_last": 2163875329,
+          "src": 30
+        },
+        "node255_science_src": {
+          "all_stop": "0",
+          "code": 0,
+          "env_last": 2163932928,
+          "src": 255
+        },
+        "plant_life_law1": {
+          "all_stop": "0",
+          "code": 29,
+          "env_last": 3237614621,
+          "src": 20
+        }
+      },
+      "hot_pull_cr_status": 536672
+    }
+  },
+  "rtl_core_cycles": 6012609,
+  "sol_datagram_bytes_captured": 656,
+  "tool": "Icarus Verilog vvp co-simulation over stdin/stdout lockstep pipes",
+  "uart_latency_cycles": {
+    "max": 842,
+    "median": 729,
+    "min": 729,
+    "samples": 322
+  },
+  "uart_rx_bytes_to_board": 27615,
+  "uart_transactions": 4735,
+  "uart_tx_bytes_from_board": 5332,
+  "wall_seconds": 173.837
+}
