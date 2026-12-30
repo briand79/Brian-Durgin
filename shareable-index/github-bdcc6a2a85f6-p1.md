@@ -7,6 +7,7 @@ Names are relative to `.github`.
 Links open files in the branch you are viewing.
 
 - [README.md](../.github/README.md)
+- [workflows/build-android-apk.yml](../.github/workflows/build-android-apk.yml)
 - [workflows/deploy-phone-simulator.yml](../.github/workflows/deploy-phone-simulator.yml)
 - [workflows/galactus255-sim.yml](../.github/workflows/galactus255-sim.yml)
 - [workflows/lattice-linux.yml](../.github/workflows/lattice-linux.yml)

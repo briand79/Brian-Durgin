@@ -24,6 +24,7 @@ There are no tracked subfolders.
 
 ## Manifest
 
+- [build-android-apk.yml](build-android-apk.yml)
 - [deploy-phone-simulator.yml](deploy-phone-simulator.yml)
 - [galactus255-sim.yml](galactus255-sim.yml)
 - [lattice-linux.yml](lattice-linux.yml)
