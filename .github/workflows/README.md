@@ -14,7 +14,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 3 tracked files and 0 tracked subfolders.
+This folder contains 4 tracked files and 0 tracked subfolders.
 
 ## Index
 
@@ -26,6 +26,7 @@ There are no tracked subfolders.
 
 - [deploy-phone-simulator.yml](deploy-phone-simulator.yml)
 - [lattice-linux.yml](lattice-linux.yml)
+- [phone-simulator-tests.yml](phone-simulator-tests.yml)
 - [README.md](README.md)
 
 ## Notes

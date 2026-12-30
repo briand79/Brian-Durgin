@@ -29,7 +29,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 167 tracked files and 0 tracked subfolders.
+This folder contains 169 tracked files and 0 tracked subfolders.
 
 ## Index
 
@@ -191,6 +191,7 @@ There are no tracked subfolders.
 - [sol-lattice-3cc2bc6c5ac9-p1.md](sol-lattice-3cc2bc6c5ac9-p1.md)
 - [sol-lattice-6c52cc79cca0-areas.md](sol-lattice-6c52cc79cca0-areas.md)
 - [sol-lattice-6c52cc79cca0-p1.md](sol-lattice-6c52cc79cca0-p1.md)
+- [sol-lattice-phone-simulator-pwa-2026-12--414581239610-p1.md](sol-lattice-phone-simulator-pwa-2026-12--414581239610-p1.md)
 - [sol_ai_lattice-2026-12-20-a8e73a56a1cb-areas.md](sol_ai_lattice-2026-12-20-a8e73a56a1cb-areas.md)
 - [sol_ai_lattice-2026-12-20-a8e73a56a1cb-p1.md](sol_ai_lattice-2026-12-20-a8e73a56a1cb-p1.md)
 - [tails_superradiance_2026-12-19-767986ed3af5-p1.md](tails_superradiance_2026-12-19-767986ed3af5-p1.md)

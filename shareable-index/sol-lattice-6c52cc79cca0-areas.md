@@ -15,3 +15,4 @@ Choose a section to see its file links.
 - [galactus255-python-rtl-cosim-2026-12-30/](galactus255-python-rtl-cosim-2026-12-30-6fca870c42d7-p1.md) - 7 files
 - [galactus255-sol-alignment-2026-12-30/](galactus255-sol-alignment-2026-12-30-50d18c967753-p1.md) - 36 files
 - [galactus255-virtual-board-2026-12-30/](galactus255-virtual-board-2026-12-30-9f6aa1a72221-p1.md) - 4 files
+- [sol-lattice-phone-simulator-pwa-2026-12-30/](sol-lattice-phone-simulator-pwa-2026-12--414581239610-p1.md) - 12 files
