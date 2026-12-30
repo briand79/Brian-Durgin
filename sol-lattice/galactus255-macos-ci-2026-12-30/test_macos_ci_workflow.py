@@ -213,8 +213,10 @@ def test_triggers():
 def test_runner_and_shell():
     data = workflow()
     current = job()
-    assert current["runs-on"] == "macos-latest"
+    assert current["runs-on"] == DOLLAR + "{{ matrix.os }}"
     assert current["timeout-minutes"] == 30
+    assert current["strategy"]["fail-fast"] is False
+    assert current["strategy"]["matrix"]["os"] == ["macos-14", "macos-15"]
     assert data["defaults"]["run"]["shell"] == "bash"
     assert not current.get("continue-on-error", False)
     assert current["steps"][0]["uses"] == "actions/checkout@v4"
