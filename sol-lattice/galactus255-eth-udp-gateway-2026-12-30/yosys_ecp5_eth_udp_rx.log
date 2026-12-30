@@ -1,0 +1,2445 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.72+157 (git sha1 fab4e8ecc, Release, Clang /usr/bin/clang++ 21.1.8)
+
+-- Running command `read_verilog rtl/sol_lattice_eth_udp_rx.v; synth_ecp5 -top sol_lattice_eth_udp_rx; stat' --
+
+1. Executing Verilog-2005 frontend: rtl/sol_lattice_eth_udp_rx.v
+Parsing Verilog input from `rtl/sol_lattice_eth_udp_rx.v' to AST representation.
+Generating RTLIL representation for module `\sol_lattice_eth_udp_rx'.
+Successfully finished Verilog frontend.
+
+2. Executing SYNTH_LATTICE pass.
+
+2.1. Executing Verilog-2005 frontend: /home/box/eda_tools/oss-cad-suite/lib/../share/yosys/lattice/cells_sim_ecp5.v
+Parsing Verilog input from `/home/box/eda_tools/oss-cad-suite/lib/../share/yosys/lattice/cells_sim_ecp5.v' to AST representation.
+Generating RTLIL representation for module `\LUT4'.
+Generating RTLIL representation for module `\$__ABC9_LUT5'.
+Generating RTLIL representation for module `\$__ABC9_LUT6'.
+Generating RTLIL representation for module `\$__ABC9_LUT7'.
+Generating RTLIL representation for module `\L6MUX21'.
+Generating RTLIL representation for module `\TRELLIS_RAM16X2'.
+Generating RTLIL representation for module `\PFUMX'.
+Generating RTLIL representation for module `\TRELLIS_DPR16X4'.
+Generating RTLIL representation for module `\DPR16X4C'.
+Generating RTLIL representation for module `\LUT2'.
+Generating RTLIL representation for module `\TRELLIS_FF'.
+Generating RTLIL representation for module `\TRELLIS_IO'.
+Generating RTLIL representation for module `\INV'.
+Generating RTLIL representation for module `\TRELLIS_COMB'.
+Generating RTLIL representation for module `\VLO'.
+Generating RTLIL representation for module `\VHI'.
+Generating RTLIL representation for module `\FD1P3AX'.
+Generating RTLIL representation for module `\FD1P3AY'.
+Generating RTLIL representation for module `\FD1P3BX'.
+Generating RTLIL representation for module `\FD1P3DX'.
+Generating RTLIL representation for module `\FD1P3IX'.
+Generating RTLIL representation for module `\FD1P3JX'.
+Generating RTLIL representation for module `\FD1S3AX'.
+Generating RTLIL representation for module `\FD1S3AY'.
+Generating RTLIL representation for module `\FD1S3BX'.
+Generating RTLIL representation for module `\FD1S3DX'.
+Generating RTLIL representation for module `\FD1S3IX'.
+Generating RTLIL representation for module `\FD1S3JX'.
+Generating RTLIL representation for module `\IFS1P3BX'.
+Generating RTLIL representation for module `\IFS1P3DX'.
+Generating RTLIL representation for module `\IFS1P3IX'.
+Generating RTLIL representation for module `\IFS1P3JX'.
+Generating RTLIL representation for module `\OFS1P3BX'.
+Generating RTLIL representation for module `\OFS1P3DX'.
+Generating RTLIL representation for module `\OFS1P3IX'.
+Generating RTLIL representation for module `\OFS1P3JX'.
+Generating RTLIL representation for module `\IB'.
+Generating RTLIL representation for module `\IBPU'.
+Generating RTLIL representation for module `\IBPD'.
+Generating RTLIL representation for module `\OB'.
+Generating RTLIL representation for module `\OBZ'.
+Generating RTLIL representation for module `\OBZPU'.
+Generating RTLIL representation for module `\OBZPD'.
+Generating RTLIL representation for module `\OBCO'.
+Generating RTLIL representation for module `\BB'.
+Generating RTLIL representation for module `\BBPU'.
+Generating RTLIL representation for module `\BBPD'.
+Generating RTLIL representation for module `\ILVDS'.
+Generating RTLIL representation for module `\OLVDS'.
+Generating RTLIL representation for module `\CCU2C'.
+Generating RTLIL representation for module `\DP16KD'.
+Successfully finished Verilog frontend.
+
+2.2. Executing Verilog-2005 frontend: /home/box/eda_tools/oss-cad-suite/lib/../share/yosys/lattice/cells_bb_ecp5.v
+Parsing Verilog input from `/home/box/eda_tools/oss-cad-suite/lib/../share/yosys/lattice/cells_bb_ecp5.v' to AST representation.
+Generating RTLIL representation for module `\GSR'.
+Generating RTLIL representation for module `\PUR'.
+Generating RTLIL representation for module `\SGSR'.
+Generating RTLIL representation for module `\PDPW16KD'.
+Generating RTLIL representation for module `\MULT18X18D'.
+Generating RTLIL representation for module `\ALU54B'.
+Generating RTLIL representation for module `\CLKDIVF'.
+Generating RTLIL representation for module `\PCSCLKDIV'.
+Generating RTLIL representation for module `\DCSC'.
+Generating RTLIL representation for module `\DCCA'.
+Generating RTLIL representation for module `\ECLKSYNCB'.
+Generating RTLIL representation for module `\ECLKBRIDGECS'.
+Generating RTLIL representation for module `\DELAYF'.
+Generating RTLIL representation for module `\DELAYG'.
+Generating RTLIL representation for module `\USRMCLK'.
+Generating RTLIL representation for module `\DQSBUFM'.
+Generating RTLIL representation for module `\DDRDLLA'.
+Generating RTLIL representation for module `\DLLDELD'.
+Generating RTLIL representation for module `\IDDRX1F'.
+Generating RTLIL representation for module `\IDDRX2F'.
+Generating RTLIL representation for module `\IDDR71B'.
+Generating RTLIL representation for module `\IDDRX2DQA'.
+Generating RTLIL representation for module `\ODDRX1F'.
+Generating RTLIL representation for module `\ODDRX2F'.
+Generating RTLIL representation for module `\ODDR71B'.
+Generating RTLIL representation for module `\OSHX2A'.
+Generating RTLIL representation for module `\TSHX2DQA'.
+Generating RTLIL representation for module `\TSHX2DQSA'.
+Generating RTLIL representation for module `\ODDRX2DQA'.
+Generating RTLIL representation for module `\ODDRX2DQSB'.
+Generating RTLIL representation for module `\EHXPLLL'.
+Generating RTLIL representation for module `\DTR'.
+Generating RTLIL representation for module `\OSCG'.
+Generating RTLIL representation for module `\EXTREFB'.
+Generating RTLIL representation for module `\JTAGG'.
+Generating RTLIL representation for module `\DCUA'.
+Successfully finished Verilog frontend.
+
+2.3. Executing HIERARCHY pass (managing design hierarchy).
+
+2.3.1. Analyzing design hierarchy..
+Top module:  \sol_lattice_eth_udp_rx
+
+2.3.2. Analyzing design hierarchy..
+Top module:  \sol_lattice_eth_udp_rx
+Removed 0 unused modules.
+
+2.4. Executing PROC pass (convert processes to netlists).
+
+2.4.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.4.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 24 switch rules as full_case in process $rtl/sol_lattice_eth_udp_rx.v:146$proc$103 in module sol_lattice_eth_udp_rx.
+Removed a total of 0 dead cases.
+
+2.4.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 23 assignments to connections.
+
+2.4.4. Executing PROC_INIT pass (extract init attributes).
+
+2.4.5. Executing PROC_ARST pass (detect async resets in processes).
+
+2.4.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~36 debug messages>
+
+2.4.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:132$proc$319'.
+Creating decoders for process `\sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:132$proc$280'.
+Creating decoders for process `\sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:131$proc$275'.
+Creating decoders for process `\sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:131$proc$270'.
+Creating decoders for process `\sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:146$proc$103'.
+<suppressed ~122 debug messages>
+
+2.4.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\sol_lattice_eth_udp_rx.\lattice_ok$func$rtl/sol_lattice_eth_udp_rx.v:132$5.$result' from process `\sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:132$proc$319'.
+No latch inferred for signal `\sol_lattice_eth_udp_rx.\lattice_ok$func$rtl/sol_lattice_eth_udp_rx.v:132$4.$result' from process `\sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:132$proc$280'.
+No latch inferred for signal `\sol_lattice_eth_udp_rx.\is_sol0$func$rtl/sol_lattice_eth_udp_rx.v:131$3.$result' from process `\sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:131$proc$275'.
+No latch inferred for signal `\sol_lattice_eth_udp_rx.\is_sol0$func$rtl/sol_lattice_eth_udp_rx.v:131$2.$result' from process `\sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:131$proc$270'.
+
+2.4.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\sol_lattice_eth_udp_rx.\env_rx_data' using process `\sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:146$proc$103'.
+  created $dff cell `$procdff$2615' with positive edge clock.
+Creating register for signal `\sol_lattice_eth_udp_rx.\env_rx_valid' using process `\sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:146$proc$103'.
+  created $dff cell `$procdff$2616' with positive edge clock.
+Creating register for signal `\sol_lattice_eth_udp_rx.\env_rx_last' using process `\sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:146$proc$103'.
+  created $dff cell `$procdff$2617' with positive edge clock.
+Creating register for signal `\sol_lattice_eth_udp_rx.\rx_frames_ok' using process `\sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:146$proc$103'.
+  created $dff cell `$procdff$2618' with positive edge clock.
+Creating register for signal `\sol_lattice_eth_udp_rx.\rx_frames_bad_crc' using process `\sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:146$proc$103'.
+  created $dff cell `$procdff$2619' with positive edge clock.
+Creating register for signal `\sol_lattice_eth_udp_rx.\rx_frames_bad_ip' using process `\sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:146$proc$103'.
+  created $dff cell `$procdff$2620' with positive edge clock.
+Creating register for signal `\sol_lattice_eth_udp_rx.\rx_frames_bad_port' using process `\sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:146$proc$103'.
+  created $dff cell `$procdff$2621' with positive edge clock.
+Creating register for signal `\sol_lattice_eth_udp_rx.\rx_sol0_dropped' using process `\sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:146$proc$103'.
+  created $dff cell `$procdff$2622' with positive edge clock.
+Creating register for signal `\sol_lattice_eth_udp_rx.\rx_frames_dropped_other' using process `\sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:146$proc$103'.
+  created $dff cell `$procdff$2623' with positive edge clock.
+Creating register for signal `\sol_lattice_eth_udp_rx.\rx_frames_overflow' using process `\sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:146$proc$103'.
+  created $dff cell `$procdff$2624' with positive edge clock.
+Creating register for signal `\sol_lattice_eth_udp_rx.\in_frame' using process `\sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:146$proc$103'.
+  created $dff cell `$procdff$2625' with positive edge clock.
+Creating register for signal `\sol_lattice_eth_udp_rx.\sfd_seen' using process `\sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:146$proc$103'.
+  created $dff cell `$procdff$2626' with positive edge clock.
+Creating register for signal `\sol_lattice_eth_udp_rx.\dibit_cnt' using process `\sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:146$proc$103'.
+  created $dff cell `$procdff$2627' with positive edge clock.
+Creating register for signal `\sol_lattice_eth_udp_rx.\sh' using process `\sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:146$proc$103'.
+  created $dff cell `$procdff$2628' with positive edge clock.
+Creating register for signal `\sol_lattice_eth_udp_rx.\fcnt' using process `\sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:146$proc$103'.
+  created $dff cell `$procdff$2629' with positive edge clock.
+Creating register for signal `\sol_lattice_eth_udp_rx.\too_long' using process `\sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:146$proc$103'.
+  created $dff cell `$procdff$2630' with positive edge clock.
+Creating register for signal `\sol_lattice_eth_udp_rx.\crc' using process `\sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:146$proc$103'.
+  created $dff cell `$procdff$2631' with positive edge clock.
+Creating register for signal `\sol_lattice_eth_udp_rx.\ethertype' using process `\sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:146$proc$103'.
+  created $dff cell `$procdff$2632' with positive edge clock.
+Creating register for signal `\sol_lattice_eth_udp_rx.\ip_vihl' using process `\sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:146$proc$103'.
+  created $dff cell `$procdff$2633' with positive edge clock.
+Creating register for signal `\sol_lattice_eth_udp_rx.\ip_proto' using process `\sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:146$proc$103'.
+  created $dff cell `$procdff$2634' with positive edge clock.
+Creating register for signal `\sol_lattice_eth_udp_rx.\ip_totlen' using process `\sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:146$proc$103'.
+  created $dff cell `$procdff$2635' with positive edge clock.
+Creating register for signal `\sol_lattice_eth_udp_rx.\ip_flags' using process `\sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:146$proc$103'.
+  created $dff cell `$procdff$2636' with positive edge clock.
+Creating register for signal `\sol_lattice_eth_udp_rx.\ip_src' using process `\sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:146$proc$103'.
+  created $dff cell `$procdff$2637' with positive edge clock.
+Creating register for signal `\sol_lattice_eth_udp_rx.\ip_dst' using process `\sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:146$proc$103'.
+  created $dff cell `$procdff$2638' with positive edge clock.
+Creating register for signal `\sol_lattice_eth_udp_rx.\udp_dport' using process `\sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:146$proc$103'.
+  created $dff cell `$procdff$2639' with positive edge clock.
+Creating register for signal `\sol_lattice_eth_udp_rx.\udp_len' using process `\sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:146$proc$103'.
+  created $dff cell `$procdff$2640' with positive edge clock.
+Creating register for signal `\sol_lattice_eth_udp_rx.\csum_acc' using process `\sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:146$proc$103'.
+  created $dff cell `$procdff$2641' with positive edge clock.
+Creating register for signal `\sol_lattice_eth_udp_rx.\csum_hi' using process `\sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:146$proc$103'.
+  created $dff cell `$procdff$2642' with positive edge clock.
+Creating register for signal `\sol_lattice_eth_udp_rx.\pay_cnt' using process `\sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:146$proc$103'.
+  created $dff cell `$procdff$2643' with positive edge clock.
+Creating register for signal `\sol_lattice_eth_udp_rx.\wr_bank' using process `\sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:146$proc$103'.
+  created $dff cell `$procdff$2644' with positive edge clock.
+Creating register for signal `\sol_lattice_eth_udp_rx.\blen0' using process `\sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:146$proc$103'.
+  created $dff cell `$procdff$2645' with positive edge clock.
+Creating register for signal `\sol_lattice_eth_udp_rx.\blen1' using process `\sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:146$proc$103'.
+  created $dff cell `$procdff$2646' with positive edge clock.
+Creating register for signal `\sol_lattice_eth_udp_rx.\bfull0' using process `\sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:146$proc$103'.
+  created $dff cell `$procdff$2647' with positive edge clock.
+Creating register for signal `\sol_lattice_eth_udp_rx.\bfull1' using process `\sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:146$proc$103'.
+  created $dff cell `$procdff$2648' with positive edge clock.
+Creating register for signal `\sol_lattice_eth_udp_rx.\rd_active' using process `\sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:146$proc$103'.
+  created $dff cell `$procdff$2649' with positive edge clock.
+Creating register for signal `\sol_lattice_eth_udp_rx.\rd_bank' using process `\sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:146$proc$103'.
+  created $dff cell `$procdff$2650' with positive edge clock.
+Creating register for signal `\sol_lattice_eth_udp_rx.\rd_idx' using process `\sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:146$proc$103'.
+  created $dff cell `$procdff$2651' with positive edge clock.
+Creating register for signal `\sol_lattice_eth_udp_rx.\rd_len' using process `\sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:146$proc$103'.
+  created $dff cell `$procdff$2652' with positive edge clock.
+Creating register for signal `\sol_lattice_eth_udp_rx.\crc32_byte$func$rtl/sol_lattice_eth_udp_rx.v:189$6.$result' using process `\sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:146$proc$103'.
+  created $dff cell `$procdff$2653' with positive edge clock.
+Creating register for signal `\sol_lattice_eth_udp_rx.\crc32_byte$func$rtl/sol_lattice_eth_udp_rx.v:189$6.c' using process `\sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:146$proc$103'.
+  created $dff cell `$procdff$2654' with positive edge clock.
+Creating register for signal `\sol_lattice_eth_udp_rx.\crc32_byte$func$rtl/sol_lattice_eth_udp_rx.v:189$6.d' using process `\sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:146$proc$103'.
+  created $dff cell `$procdff$2655' with positive edge clock.
+Creating register for signal `\sol_lattice_eth_udp_rx.\crc32_byte$func$rtl/sol_lattice_eth_udp_rx.v:189$6.i' using process `\sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:146$proc$103'.
+  created $dff cell `$procdff$2656' with positive edge clock.
+Creating register for signal `\sol_lattice_eth_udp_rx.\crc32_byte$func$rtl/sol_lattice_eth_udp_rx.v:189$6.x' using process `\sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:146$proc$103'.
+  created $dff cell `$procdff$2657' with positive edge clock.
+Creating register for signal `\sol_lattice_eth_udp_rx.$memwr$\buf1$rtl/sol_lattice_eth_udp_rx.v:220$11_ADDR' using process `\sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:146$proc$103'.
+  created $dff cell `$procdff$2658' with positive edge clock.
+Creating register for signal `\sol_lattice_eth_udp_rx.$memwr$\buf1$rtl/sol_lattice_eth_udp_rx.v:220$11_DATA' using process `\sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:146$proc$103'.
+  created $dff cell `$procdff$2659' with positive edge clock.
+Creating register for signal `\sol_lattice_eth_udp_rx.$memwr$\buf1$rtl/sol_lattice_eth_udp_rx.v:220$11_EN' using process `\sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:146$proc$103'.
+  created $dff cell `$procdff$2660' with positive edge clock.
+Creating register for signal `\sol_lattice_eth_udp_rx.$memwr$\buf0$rtl/sol_lattice_eth_udp_rx.v:220$12_ADDR' using process `\sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:146$proc$103'.
+  created $dff cell `$procdff$2661' with positive edge clock.
+Creating register for signal `\sol_lattice_eth_udp_rx.$memwr$\buf0$rtl/sol_lattice_eth_udp_rx.v:220$12_DATA' using process `\sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:146$proc$103'.
+  created $dff cell `$procdff$2662' with positive edge clock.
+Creating register for signal `\sol_lattice_eth_udp_rx.$memwr$\buf0$rtl/sol_lattice_eth_udp_rx.v:220$12_EN' using process `\sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:146$proc$103'.
+  created $dff cell `$procdff$2663' with positive edge clock.
+
+2.4.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.4.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:132$proc$319'.
+Removing empty process `sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:132$proc$280'.
+Removing empty process `sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:131$proc$275'.
+Removing empty process `sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:131$proc$270'.
+Found and cleaned up 36 empty switches in `\sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:146$proc$103'.
+Removing empty process `sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:146$proc$103'.
+Cleaned up 36 empty switches.
+
+2.4.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sol_lattice_eth_udp_rx.
+<suppressed ~284 debug messages>
+
+2.5. Executing CHECK pass (checking for obvious problems).
+Checking module sol_lattice_eth_udp_rx...
+Found and reported 0 problems.
+
+2.6. Executing FLATTEN pass (flatten design).
+
+2.7. Executing TRIBUF pass.
+
+2.8. Executing DEMINOUT pass (demote inout ports to input or output).
+
+2.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sol_lattice_eth_udp_rx.
+
+2.10. Executing CHECK pass (checking for obvious problems).
+Checking module sol_lattice_eth_udp_rx...
+Found and reported 0 problems.
+
+2.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sol_lattice_eth_udp_rx..
+Removed 110 unused cells and 947 unused wires.
+<suppressed ~117 debug messages>
+
+2.12. Executing OPT pass (performing simple optimizations).
+
+2.12.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sol_lattice_eth_udp_rx.
+
+2.12.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sol_lattice_eth_udp_rx'.
+Computing hashes of 842 cells of `\sol_lattice_eth_udp_rx'.
+Finding duplicate cells in `\sol_lattice_eth_udp_rx'.
+Computing hashes of 831 cells of `\sol_lattice_eth_udp_rx'.
+Finding duplicate cells in `\sol_lattice_eth_udp_rx'.
+<suppressed ~33 debug messages>
+Removed a total of 11 cells.
+
+2.12.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \sol_lattice_eth_udp_rx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port A of cell $procmux$1777: \rd_active -> 1'1
+      Replacing known input bits on port A of cell $procmux$1780: \rd_active -> 1'0
+      Replacing known input bits on port B of cell $procmux$2398: \in_frame -> 1'1
+      Replacing known input bits on port A of cell $procmux$2401: \in_frame -> 1'0
+      Replacing known input bits on port B of cell $procmux$2385: \sfd_seen -> 1'1
+      Replacing known input bits on port A of cell $procmux$2383: \sfd_seen -> 1'0
+      Replacing known input bits on port A of cell $procmux$2381: \sfd_seen -> 1'0
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$2293.
+    dead port 2/2 on $mux $procmux$2290.
+    dead port 2/2 on $mux $procmux$2287.
+    dead port 2/2 on $mux $procmux$2285.
+    dead port 1/2 on $mux $procmux$1660.
+    dead port 1/2 on $mux $procmux$1654.
+    dead port 1/2 on $mux $procmux$1648.
+    dead port 1/2 on $mux $procmux$1642.
+    dead port 1/2 on $mux $procmux$1636.
+    dead port 1/2 on $mux $procmux$1630.
+    dead port 1/2 on $mux $procmux$1579.
+    dead port 2/2 on $mux $procmux$1576.
+    dead port 1/2 on $mux $procmux$1570.
+    dead port 2/2 on $mux $procmux$1567.
+    dead port 1/2 on $mux $procmux$1561.
+    dead port 2/2 on $mux $procmux$1558.
+    dead port 1/2 on $mux $procmux$1552.
+    dead port 2/2 on $mux $procmux$1549.
+    dead port 1/2 on $mux $procmux$1543.
+    dead port 2/2 on $mux $procmux$1540.
+    dead port 1/2 on $mux $procmux$1534.
+    dead port 2/2 on $mux $procmux$1531.
+    dead port 1/2 on $mux $procmux$1465.
+    dead port 2/2 on $mux $procmux$1462.
+    dead port 2/2 on $mux $procmux$1459.
+    dead port 1/2 on $mux $procmux$1453.
+    dead port 2/2 on $mux $procmux$1450.
+    dead port 2/2 on $mux $procmux$1447.
+    dead port 1/2 on $mux $procmux$1441.
+    dead port 2/2 on $mux $procmux$1438.
+    dead port 2/2 on $mux $procmux$1435.
+    dead port 1/2 on $mux $procmux$1429.
+    dead port 2/2 on $mux $procmux$1426.
+    dead port 2/2 on $mux $procmux$1423.
+    dead port 1/2 on $mux $procmux$1417.
+    dead port 2/2 on $mux $procmux$1414.
+    dead port 2/2 on $mux $procmux$1411.
+    dead port 1/2 on $mux $procmux$1405.
+    dead port 2/2 on $mux $procmux$1402.
+    dead port 2/2 on $mux $procmux$1399.
+    dead port 1/2 on $mux $procmux$1318.
+    dead port 2/2 on $mux $procmux$1315.
+    dead port 2/2 on $mux $procmux$1312.
+    dead port 2/2 on $mux $procmux$1310.
+    dead port 1/2 on $mux $procmux$1303.
+    dead port 2/2 on $mux $procmux$1300.
+    dead port 2/2 on $mux $procmux$1297.
+    dead port 2/2 on $mux $procmux$1295.
+    dead port 1/2 on $mux $procmux$1288.
+    dead port 2/2 on $mux $procmux$1285.
+    dead port 2/2 on $mux $procmux$1282.
+    dead port 2/2 on $mux $procmux$1280.
+    dead port 1/2 on $mux $procmux$1273.
+    dead port 2/2 on $mux $procmux$1270.
+    dead port 2/2 on $mux $procmux$1267.
+    dead port 2/2 on $mux $procmux$1265.
+    dead port 1/2 on $mux $procmux$1258.
+    dead port 2/2 on $mux $procmux$1255.
+    dead port 2/2 on $mux $procmux$1252.
+    dead port 2/2 on $mux $procmux$1250.
+    dead port 1/2 on $mux $procmux$959.
+    dead port 2/2 on $mux $procmux$956.
+    dead port 2/2 on $mux $procmux$953.
+    dead port 2/2 on $mux $procmux$951.
+    dead port 2/2 on $mux $procmux$948.
+    dead port 1/2 on $mux $procmux$941.
+    dead port 2/2 on $mux $procmux$938.
+    dead port 2/2 on $mux $procmux$935.
+    dead port 2/2 on $mux $procmux$933.
+    dead port 2/2 on $mux $procmux$930.
+    dead port 1/2 on $mux $procmux$923.
+    dead port 2/2 on $mux $procmux$920.
+    dead port 2/2 on $mux $procmux$917.
+    dead port 2/2 on $mux $procmux$915.
+    dead port 2/2 on $mux $procmux$912.
+    dead port 1/2 on $mux $procmux$905.
+    dead port 2/2 on $mux $procmux$902.
+    dead port 2/2 on $mux $procmux$899.
+    dead port 2/2 on $mux $procmux$897.
+    dead port 2/2 on $mux $procmux$894.
+    dead port 1/2 on $mux $procmux$887.
+    dead port 2/2 on $mux $procmux$884.
+    dead port 2/2 on $mux $procmux$881.
+    dead port 2/2 on $mux $procmux$879.
+    dead port 2/2 on $mux $procmux$876.
+    dead port 1/2 on $mux $procmux$869.
+    dead port 2/2 on $mux $procmux$866.
+    dead port 2/2 on $mux $procmux$863.
+    dead port 2/2 on $mux $procmux$861.
+    dead port 2/2 on $mux $procmux$858.
+    dead port 1/2 on $mux $procmux$851.
+    dead port 2/2 on $mux $procmux$848.
+    dead port 2/2 on $mux $procmux$845.
+    dead port 2/2 on $mux $procmux$843.
+    dead port 2/2 on $mux $procmux$840.
+    dead port 2/2 on $mux $procmux$838.
+    dead port 1/2 on $mux $procmux$830.
+    dead port 2/2 on $mux $procmux$827.
+    dead port 2/2 on $mux $procmux$824.
+    dead port 2/2 on $mux $procmux$822.
+    dead port 2/2 on $mux $procmux$819.
+    dead port 2/2 on $mux $procmux$817.
+    dead port 1/2 on $mux $procmux$809.
+    dead port 2/2 on $mux $procmux$806.
+    dead port 2/2 on $mux $procmux$803.
+    dead port 2/2 on $mux $procmux$801.
+    dead port 2/2 on $mux $procmux$798.
+    dead port 2/2 on $mux $procmux$796.
+    dead port 1/2 on $mux $procmux$788.
+    dead port 2/2 on $mux $procmux$785.
+    dead port 2/2 on $mux $procmux$782.
+    dead port 2/2 on $mux $procmux$780.
+    dead port 2/2 on $mux $procmux$777.
+    dead port 2/2 on $mux $procmux$775.
+    dead port 1/2 on $mux $procmux$767.
+    dead port 2/2 on $mux $procmux$764.
+    dead port 2/2 on $mux $procmux$761.
+    dead port 2/2 on $mux $procmux$759.
+    dead port 2/2 on $mux $procmux$756.
+    dead port 2/2 on $mux $procmux$754.
+    dead port 1/2 on $mux $procmux$746.
+    dead port 2/2 on $mux $procmux$743.
+    dead port 2/2 on $mux $procmux$740.
+    dead port 2/2 on $mux $procmux$738.
+    dead port 2/2 on $mux $procmux$735.
+    dead port 2/2 on $mux $procmux$733.
+    dead port 1/2 on $mux $procmux$725.
+    dead port 2/2 on $mux $procmux$722.
+    dead port 2/2 on $mux $procmux$719.
+    dead port 2/2 on $mux $procmux$717.
+    dead port 2/2 on $mux $procmux$714.
+    dead port 2/2 on $mux $procmux$712.
+    dead port 2/2 on $mux $procmux$710.
+    dead port 1/2 on $mux $procmux$701.
+    dead port 2/2 on $mux $procmux$698.
+    dead port 2/2 on $mux $procmux$695.
+    dead port 2/2 on $mux $procmux$693.
+    dead port 2/2 on $mux $procmux$690.
+    dead port 2/2 on $mux $procmux$688.
+    dead port 2/2 on $mux $procmux$686.
+    dead port 1/2 on $mux $procmux$677.
+    dead port 2/2 on $mux $procmux$674.
+    dead port 2/2 on $mux $procmux$671.
+    dead port 2/2 on $mux $procmux$669.
+    dead port 2/2 on $mux $procmux$666.
+    dead port 2/2 on $mux $procmux$664.
+    dead port 2/2 on $mux $procmux$662.
+    dead port 1/2 on $mux $procmux$653.
+    dead port 2/2 on $mux $procmux$650.
+    dead port 2/2 on $mux $procmux$647.
+    dead port 2/2 on $mux $procmux$645.
+    dead port 2/2 on $mux $procmux$642.
+    dead port 2/2 on $mux $procmux$640.
+    dead port 2/2 on $mux $procmux$638.
+    dead port 1/2 on $mux $procmux$629.
+    dead port 2/2 on $mux $procmux$626.
+    dead port 2/2 on $mux $procmux$623.
+    dead port 2/2 on $mux $procmux$621.
+    dead port 2/2 on $mux $procmux$618.
+    dead port 2/2 on $mux $procmux$616.
+    dead port 2/2 on $mux $procmux$614.
+    dead port 1/2 on $mux $procmux$605.
+    dead port 2/2 on $mux $procmux$602.
+    dead port 2/2 on $mux $procmux$599.
+    dead port 2/2 on $mux $procmux$597.
+    dead port 2/2 on $mux $procmux$594.
+    dead port 2/2 on $mux $procmux$592.
+    dead port 2/2 on $mux $procmux$590.
+Removed 168 multiplexer ports.
+<suppressed ~729 debug messages>
+
+2.12.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \sol_lattice_eth_udp_rx.
+    Consolidated identical input bits for $mux cell $procmux$660:
+      Old ports: A=8'11111111, B=8'00000000, Y=$procmux$660_Y
+      New ports: A=1'1, B=1'0, Y=$procmux$660_Y [0]
+      New connections: $procmux$660_Y [7:1] = { $procmux$660_Y [0] $procmux$660_Y [0] $procmux$660_Y [0] $procmux$660_Y [0] $procmux$660_Y [0] $procmux$660_Y [0] $procmux$660_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$588:
+      Old ports: A=8'00000000, B=8'11111111, Y=$procmux$588_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$588_Y [0]
+      New connections: $procmux$588_Y [7:1] = { $procmux$588_Y [0] $procmux$588_Y [0] $procmux$588_Y [0] $procmux$588_Y [0] $procmux$588_Y [0] $procmux$588_Y [0] $procmux$588_Y [0] }
+  Optimizing cells in module \sol_lattice_eth_udp_rx.
+    Consolidated identical input bits for $mux cell $procmux$794:
+      Old ports: A=8'00000000, B=$8$memwr$\buf1$rtl/sol_lattice_eth_udp_rx.v:220$11_EN[7:0]$241, Y=$procmux$794_Y
+      New ports: A=1'0, B=$procmux$588_Y [0], Y=$procmux$794_Y [0]
+      New connections: $procmux$794_Y [7:1] = { $procmux$794_Y [0] $procmux$794_Y [0] $procmux$794_Y [0] $procmux$794_Y [0] $procmux$794_Y [0] $procmux$794_Y [0] $procmux$794_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$731:
+      Old ports: A=8'00000000, B=$8$memwr$\buf0$rtl/sol_lattice_eth_udp_rx.v:220$12_EN[7:0]$244, Y=$procmux$731_Y
+      New ports: A=1'0, B=$procmux$660_Y [0], Y=$procmux$731_Y [0]
+      New connections: $procmux$731_Y [7:1] = { $procmux$731_Y [0] $procmux$731_Y [0] $procmux$731_Y [0] $procmux$731_Y [0] $procmux$731_Y [0] $procmux$731_Y [0] $procmux$731_Y [0] }
+  Optimizing cells in module \sol_lattice_eth_udp_rx.
+    Consolidated identical input bits for $mux cell $procmux$910:
+      Old ports: A=8'00000000, B=$7$memwr$\buf1$rtl/sol_lattice_eth_udp_rx.v:220$11_EN[7:0]$235, Y=$procmux$910_Y
+      New ports: A=1'0, B=$procmux$794_Y [0], Y=$procmux$910_Y [0]
+      New connections: $procmux$910_Y [7:1] = { $procmux$910_Y [0] $procmux$910_Y [0] $procmux$910_Y [0] $procmux$910_Y [0] $procmux$910_Y [0] $procmux$910_Y [0] $procmux$910_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$856:
+      Old ports: A=8'00000000, B=$7$memwr$\buf0$rtl/sol_lattice_eth_udp_rx.v:220$12_EN[7:0]$238, Y=$procmux$856_Y
+      New ports: A=1'0, B=$procmux$731_Y [0], Y=$procmux$856_Y [0]
+      New connections: $procmux$856_Y [7:1] = { $procmux$856_Y [0] $procmux$856_Y [0] $procmux$856_Y [0] $procmux$856_Y [0] $procmux$856_Y [0] $procmux$856_Y [0] $procmux$856_Y [0] }
+  Optimizing cells in module \sol_lattice_eth_udp_rx.
+    Consolidated identical input bits for $mux cell $procmux$2282:
+      Old ports: A=8'00000000, B=$6$memwr$\buf0$rtl/sol_lattice_eth_udp_rx.v:220$12_EN[7:0]$230, Y=$procmux$2282_Y
+      New ports: A=1'0, B=$procmux$856_Y [0], Y=$procmux$2282_Y [0]
+      New connections: $procmux$2282_Y [7:1] = { $procmux$2282_Y [0] $procmux$2282_Y [0] $procmux$2282_Y [0] $procmux$2282_Y [0] $procmux$2282_Y [0] $procmux$2282_Y [0] $procmux$2282_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$1277:
+      Old ports: A=8'00000000, B=$6$memwr$\buf1$rtl/sol_lattice_eth_udp_rx.v:220$11_EN[7:0]$227, Y=$procmux$1277_Y
+      New ports: A=1'0, B=$procmux$910_Y [0], Y=$procmux$1277_Y [0]
+      New connections: $procmux$1277_Y [7:1] = { $procmux$1277_Y [0] $procmux$1277_Y [0] $procmux$1277_Y [0] $procmux$1277_Y [0] $procmux$1277_Y [0] $procmux$1277_Y [0] $procmux$1277_Y [0] }
+  Optimizing cells in module \sol_lattice_eth_udp_rx.
+    Consolidated identical input bits for $mux cell $procmux$1433:
+      Old ports: A=8'00000000, B=$5$memwr$\buf1$rtl/sol_lattice_eth_udp_rx.v:220$11_EN[7:0]$173, Y=$procmux$1433_Y
+      New ports: A=1'0, B=$procmux$1277_Y [0], Y=$procmux$1433_Y [0]
+      New connections: $procmux$1433_Y [7:1] = { $procmux$1433_Y [0] $procmux$1433_Y [0] $procmux$1433_Y [0] $procmux$1433_Y [0] $procmux$1433_Y [0] $procmux$1433_Y [0] $procmux$1433_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$1397:
+      Old ports: A=8'00000000, B=$5$memwr$\buf0$rtl/sol_lattice_eth_udp_rx.v:220$12_EN[7:0]$176, Y=$procmux$1397_Y
+      New ports: A=1'0, B=$procmux$2282_Y [0], Y=$procmux$1397_Y [0]
+      New connections: $procmux$1397_Y [7:1] = { $procmux$1397_Y [0] $procmux$1397_Y [0] $procmux$1397_Y [0] $procmux$1397_Y [0] $procmux$1397_Y [0] $procmux$1397_Y [0] $procmux$1397_Y [0] }
+  Optimizing cells in module \sol_lattice_eth_udp_rx.
+    Consolidated identical input bits for $mux cell $procmux$1555:
+      Old ports: A=8'00000000, B=$4$memwr$\buf1$rtl/sol_lattice_eth_udp_rx.v:220$11_EN[7:0]$157, Y=$procmux$1555_Y
+      New ports: A=1'0, B=$procmux$1433_Y [0], Y=$procmux$1555_Y [0]
+      New connections: $procmux$1555_Y [7:1] = { $procmux$1555_Y [0] $procmux$1555_Y [0] $procmux$1555_Y [0] $procmux$1555_Y [0] $procmux$1555_Y [0] $procmux$1555_Y [0] $procmux$1555_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$1528:
+      Old ports: A=8'00000000, B=$4$memwr$\buf0$rtl/sol_lattice_eth_udp_rx.v:220$12_EN[7:0]$160, Y=$procmux$1528_Y
+      New ports: A=1'0, B=$procmux$1397_Y [0], Y=$procmux$1528_Y [0]
+      New connections: $procmux$1528_Y [7:1] = { $procmux$1528_Y [0] $procmux$1528_Y [0] $procmux$1528_Y [0] $procmux$1528_Y [0] $procmux$1528_Y [0] $procmux$1528_Y [0] $procmux$1528_Y [0] }
+  Optimizing cells in module \sol_lattice_eth_udp_rx.
+    Consolidated identical input bits for $mux cell $procmux$1645:
+      Old ports: A=8'00000000, B=$3$memwr$\buf1$rtl/sol_lattice_eth_udp_rx.v:220$11_EN[7:0]$145, Y=$procmux$1645_Y
+      New ports: A=1'0, B=$procmux$1555_Y [0], Y=$procmux$1645_Y [0]
+      New connections: $procmux$1645_Y [7:1] = { $procmux$1645_Y [0] $procmux$1645_Y [0] $procmux$1645_Y [0] $procmux$1645_Y [0] $procmux$1645_Y [0] $procmux$1645_Y [0] $procmux$1645_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$1627:
+      Old ports: A=8'00000000, B=$3$memwr$\buf0$rtl/sol_lattice_eth_udp_rx.v:220$12_EN[7:0]$148, Y=$procmux$1627_Y
+      New ports: A=1'0, B=$procmux$1528_Y [0], Y=$procmux$1627_Y [0]
+      New connections: $procmux$1627_Y [7:1] = { $procmux$1627_Y [0] $procmux$1627_Y [0] $procmux$1627_Y [0] $procmux$1627_Y [0] $procmux$1627_Y [0] $procmux$1627_Y [0] $procmux$1627_Y [0] }
+  Optimizing cells in module \sol_lattice_eth_udp_rx.
+    Consolidated identical input bits for $mux cell $procmux$1702:
+      Old ports: A=$2$memwr$\buf1$rtl/sol_lattice_eth_udp_rx.v:220$11_EN[7:0]$134, B=8'00000000, Y=$0$memwr$\buf1$rtl/sol_lattice_eth_udp_rx.v:220$11_EN[7:0]$111
+      New ports: A=$procmux$1645_Y [0], B=1'0, Y=$0$memwr$\buf1$rtl/sol_lattice_eth_udp_rx.v:220$11_EN[7:0]$111 [0]
+      New connections: $0$memwr$\buf1$rtl/sol_lattice_eth_udp_rx.v:220$11_EN[7:0]$111 [7:1] = { $0$memwr$\buf1$rtl/sol_lattice_eth_udp_rx.v:220$11_EN[7:0]$111 [0] $0$memwr$\buf1$rtl/sol_lattice_eth_udp_rx.v:220$11_EN[7:0]$111 [0] $0$memwr$\buf1$rtl/sol_lattice_eth_udp_rx.v:220$11_EN[7:0]$111 [0] $0$memwr$\buf1$rtl/sol_lattice_eth_udp_rx.v:220$11_EN[7:0]$111 [0] $0$memwr$\buf1$rtl/sol_lattice_eth_udp_rx.v:220$11_EN[7:0]$111 [0] $0$memwr$\buf1$rtl/sol_lattice_eth_udp_rx.v:220$11_EN[7:0]$111 [0] $0$memwr$\buf1$rtl/sol_lattice_eth_udp_rx.v:220$11_EN[7:0]$111 [0] }
+    Consolidated identical input bits for $mux cell $procmux$1693:
+      Old ports: A=$2$memwr$\buf0$rtl/sol_lattice_eth_udp_rx.v:220$12_EN[7:0]$137, B=8'00000000, Y=$0$memwr$\buf0$rtl/sol_lattice_eth_udp_rx.v:220$12_EN[7:0]$114
+      New ports: A=$procmux$1627_Y [0], B=1'0, Y=$0$memwr$\buf0$rtl/sol_lattice_eth_udp_rx.v:220$12_EN[7:0]$114 [0]
+      New connections: $0$memwr$\buf0$rtl/sol_lattice_eth_udp_rx.v:220$12_EN[7:0]$114 [7:1] = { $0$memwr$\buf0$rtl/sol_lattice_eth_udp_rx.v:220$12_EN[7:0]$114 [0] $0$memwr$\buf0$rtl/sol_lattice_eth_udp_rx.v:220$12_EN[7:0]$114 [0] $0$memwr$\buf0$rtl/sol_lattice_eth_udp_rx.v:220$12_EN[7:0]$114 [0] $0$memwr$\buf0$rtl/sol_lattice_eth_udp_rx.v:220$12_EN[7:0]$114 [0] $0$memwr$\buf0$rtl/sol_lattice_eth_udp_rx.v:220$12_EN[7:0]$114 [0] $0$memwr$\buf0$rtl/sol_lattice_eth_udp_rx.v:220$12_EN[7:0]$114 [0] $0$memwr$\buf0$rtl/sol_lattice_eth_udp_rx.v:220$12_EN[7:0]$114 [0] }
+  Optimizing cells in module \sol_lattice_eth_udp_rx.
+Performed a total of 16 changes.
+
+2.12.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sol_lattice_eth_udp_rx'.
+Computing hashes of 663 cells of `\sol_lattice_eth_udp_rx'.
+Finding duplicate cells in `\sol_lattice_eth_udp_rx'.
+Computing hashes of 662 cells of `\sol_lattice_eth_udp_rx'.
+Finding duplicate cells in `\sol_lattice_eth_udp_rx'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+2.12.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.12.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sol_lattice_eth_udp_rx..
+Removed 0 unused cells and 180 unused wires.
+<suppressed ~1 debug messages>
+
+2.12.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sol_lattice_eth_udp_rx.
+<suppressed ~1 debug messages>
+
+2.12.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.12.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \sol_lattice_eth_udp_rx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~559 debug messages>
+
+2.12.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \sol_lattice_eth_udp_rx.
+Performed a total of 0 changes.
+
+2.12.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sol_lattice_eth_udp_rx'.
+Computing hashes of 661 cells of `\sol_lattice_eth_udp_rx'.
+Finding duplicate cells in `\sol_lattice_eth_udp_rx'.
+Removed a total of 0 cells.
+
+2.12.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.12.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sol_lattice_eth_udp_rx..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+2.12.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sol_lattice_eth_udp_rx.
+
+2.12.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.12.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \sol_lattice_eth_udp_rx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~559 debug messages>
+
+2.12.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \sol_lattice_eth_udp_rx.
+Performed a total of 0 changes.
+
+2.12.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sol_lattice_eth_udp_rx'.
+Computing hashes of 661 cells of `\sol_lattice_eth_udp_rx'.
+Finding duplicate cells in `\sol_lattice_eth_udp_rx'.
+Removed a total of 0 cells.
+
+2.12.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.12.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sol_lattice_eth_udp_rx..
+
+2.12.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sol_lattice_eth_udp_rx.
+
+2.12.23. Finished fast OPT passes. (There is nothing left to do.)
+
+2.13. Executing FSM pass (extract and optimize FSM).
+
+2.13.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+2.13.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+2.13.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+2.13.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sol_lattice_eth_udp_rx..
+
+2.13.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+2.13.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+2.13.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+2.13.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+2.14. Executing OPT pass (performing simple optimizations).
+
+2.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sol_lattice_eth_udp_rx.
+
+2.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sol_lattice_eth_udp_rx'.
+Computing hashes of 661 cells of `\sol_lattice_eth_udp_rx'.
+Finding duplicate cells in `\sol_lattice_eth_udp_rx'.
+Removed a total of 0 cells.
+
+2.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \sol_lattice_eth_udp_rx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~559 debug messages>
+
+2.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \sol_lattice_eth_udp_rx.
+Performed a total of 0 changes.
+
+2.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sol_lattice_eth_udp_rx'.
+Computing hashes of 661 cells of `\sol_lattice_eth_udp_rx'.
+Finding duplicate cells in `\sol_lattice_eth_udp_rx'.
+Removed a total of 0 cells.
+
+2.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$2649 ($dff) from module sol_lattice_eth_udp_rx (D = $procmux$1785_Y, Q = \rd_active, rval = 1'0).
+Adding SRST signal on $procdff$2648 ($dff) from module sol_lattice_eth_udp_rx (D = $procmux$1833_Y, Q = \bfull1, rval = 1'0).
+Adding SRST signal on $procdff$2647 ($dff) from module sol_lattice_eth_udp_rx (D = $procmux$1881_Y, Q = \bfull0, rval = 1'0).
+Adding SRST signal on $procdff$2646 ($dff) from module sol_lattice_eth_udp_rx (D = $procmux$1920_Y, Q = \blen1, rval = 11'00000000000).
+Adding EN signal on $auto$ff.cc:338:slice$2685 ($sdff) from module sol_lattice_eth_udp_rx (D = \pay_cnt, Q = \blen1).
+Adding SRST signal on $procdff$2645 ($dff) from module sol_lattice_eth_udp_rx (D = $procmux$1959_Y, Q = \blen0, rval = 11'00000000000).
+Adding EN signal on $auto$ff.cc:338:slice$2695 ($sdff) from module sol_lattice_eth_udp_rx (D = \pay_cnt, Q = \blen0).
+Adding SRST signal on $procdff$2644 ($dff) from module sol_lattice_eth_udp_rx (D = $procmux$1995_Y, Q = \wr_bank, rval = 1'0).
+Adding EN signal on $auto$ff.cc:338:slice$2707 ($sdff) from module sol_lattice_eth_udp_rx (D = $rtl/sol_lattice_eth_udp_rx.v:250$not$262_Y, Q = \wr_bank).
+Adding SRST signal on $procdff$2643 ($dff) from module sol_lattice_eth_udp_rx (D = $procmux$2017_Y, Q = \pay_cnt, rval = 11'00000000000).
+Adding EN signal on $auto$ff.cc:338:slice$2717 ($sdff) from module sol_lattice_eth_udp_rx (D = $procmux$2017_Y, Q = \pay_cnt).
+Adding SRST signal on $procdff$2642 ($dff) from module sol_lattice_eth_udp_rx (D = $procmux$2037_Y, Q = \csum_hi, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:338:slice$2731 ($sdff) from module sol_lattice_eth_udp_rx (D = { \rmii_rxd \sh [7:2] }, Q = \csum_hi).
+Adding SRST signal on $procdff$2641 ($dff) from module sol_lattice_eth_udp_rx (D = $procmux$2059_Y, Q = \csum_acc, rval = 20'00000000000000000000).
+Adding EN signal on $auto$ff.cc:338:slice$2737 ($sdff) from module sol_lattice_eth_udp_rx (D = $procmux$2059_Y, Q = \csum_acc).
+Adding SRST signal on $procdff$2640 ($dff) from module sol_lattice_eth_udp_rx (D = { $procmux$975_Y $procmux$994_Y }, Q = \udp_len, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:338:slice$2751 ($sdff) from module sol_lattice_eth_udp_rx (D = $procmux$975_Y, Q = \udp_len [15:8]).
+Adding EN signal on $auto$ff.cc:338:slice$2751 ($sdff) from module sol_lattice_eth_udp_rx (D = $procmux$994_Y, Q = \udp_len [7:0]).
+Adding SRST signal on $procdff$2639 ($dff) from module sol_lattice_eth_udp_rx (D = { $procmux$2078_Y $procmux$1013_Y }, Q = \udp_dport, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:338:slice$2774 ($sdff) from module sol_lattice_eth_udp_rx (D = $procmux$1013_Y, Q = \udp_dport [7:0]).
+Adding EN signal on $auto$ff.cc:338:slice$2774 ($sdff) from module sol_lattice_eth_udp_rx (D = $procmux$2078_Y, Q = \udp_dport [15:8]).
+Adding SRST signal on $procdff$2638 ($dff) from module sol_lattice_eth_udp_rx (D = { $procmux$1075_Y $procmux$1053_Y $procmux$2098_Y $procmux$1032_Y }, Q = \ip_dst, rval = 0).
+Adding EN signal on $auto$ff.cc:338:slice$2797 ($sdff) from module sol_lattice_eth_udp_rx (D = $procmux$1032_Y, Q = \ip_dst [7:0]).
+Adding EN signal on $auto$ff.cc:338:slice$2797 ($sdff) from module sol_lattice_eth_udp_rx (D = $procmux$1053_Y, Q = \ip_dst [23:16]).
+Adding EN signal on $auto$ff.cc:338:slice$2797 ($sdff) from module sol_lattice_eth_udp_rx (D = $procmux$1075_Y, Q = \ip_dst [31:24]).
+Adding EN signal on $auto$ff.cc:338:slice$2797 ($sdff) from module sol_lattice_eth_udp_rx (D = $procmux$2098_Y, Q = \ip_dst [15:8]).
+Adding SRST signal on $procdff$2637 ($dff) from module sol_lattice_eth_udp_rx (D = { $procmux$1149_Y $procmux$1123_Y $procmux$2122_Y $procmux$1098_Y }, Q = \ip_src, rval = 0).
+Adding EN signal on $auto$ff.cc:338:slice$2842 ($sdff) from module sol_lattice_eth_udp_rx (D = $procmux$1098_Y, Q = \ip_src [7:0]).
+Adding EN signal on $auto$ff.cc:338:slice$2842 ($sdff) from module sol_lattice_eth_udp_rx (D = $procmux$1123_Y, Q = \ip_src [23:16]).
+Adding EN signal on $auto$ff.cc:338:slice$2842 ($sdff) from module sol_lattice_eth_udp_rx (D = $procmux$1149_Y, Q = \ip_src [31:24]).
+Adding EN signal on $auto$ff.cc:338:slice$2842 ($sdff) from module sol_lattice_eth_udp_rx (D = $procmux$2122_Y, Q = \ip_src [15:8]).
+Adding SRST signal on $procdff$2636 ($dff) from module sol_lattice_eth_udp_rx (D = { $procmux$2151_Y $procmux$1177_Y }, Q = \ip_flags, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:338:slice$2887 ($sdff) from module sol_lattice_eth_udp_rx (D = $procmux$1177_Y, Q = \ip_flags [7:0]).
+Adding EN signal on $auto$ff.cc:338:slice$2887 ($sdff) from module sol_lattice_eth_udp_rx (D = $procmux$2151_Y, Q = \ip_flags [15:8]).
+Adding SRST signal on $procdff$2635 ($dff) from module sol_lattice_eth_udp_rx (D = { $procmux$2182_Y $procmux$1207_Y }, Q = \ip_totlen, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:338:slice$2910 ($sdff) from module sol_lattice_eth_udp_rx (D = $procmux$1207_Y, Q = \ip_totlen [7:0]).
+Adding EN signal on $auto$ff.cc:338:slice$2910 ($sdff) from module sol_lattice_eth_udp_rx (D = $procmux$2182_Y, Q = \ip_totlen [15:8]).
+Adding SRST signal on $procdff$2652 ($dff) from module sol_lattice_eth_udp_rx (D = $procmux$1746_Y, Q = \rd_len, rval = 11'00000000000).
+Adding EN signal on $auto$ff.cc:338:slice$2933 ($sdff) from module sol_lattice_eth_udp_rx (D = $procmux$1744_Y, Q = \rd_len).
+Adding SRST signal on $procdff$2651 ($dff) from module sol_lattice_eth_udp_rx (D = $procmux$1760_Y, Q = \rd_idx, rval = 11'00000000000).
+Adding EN signal on $auto$ff.cc:338:slice$2941 ($sdff) from module sol_lattice_eth_udp_rx (D = $procmux$1760_Y, Q = \rd_idx).
+Adding SRST signal on $procdff$2650 ($dff) from module sol_lattice_eth_udp_rx (D = $procmux$1771_Y, Q = \rd_bank, rval = 1'0).
+Adding EN signal on $auto$ff.cc:338:slice$2949 ($sdff) from module sol_lattice_eth_udp_rx (D = $procmux$1769_Y, Q = \rd_bank).
+Adding SRST signal on $procdff$2634 ($dff) from module sol_lattice_eth_udp_rx (D = $procmux$2243_Y, Q = \ip_proto, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:338:slice$2957 ($sdff) from module sol_lattice_eth_udp_rx (D = $procmux$2243_Y, Q = \ip_proto).
+Adding SRST signal on $procdff$2633 ($dff) from module sol_lattice_eth_udp_rx (D = $procmux$2275_Y, Q = \ip_vihl, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:338:slice$2969 ($sdff) from module sol_lattice_eth_udp_rx (D = $procmux$2275_Y, Q = \ip_vihl).
+Adding SRST signal on $procdff$2632 ($dff) from module sol_lattice_eth_udp_rx (D = { $procmux$2216_Y $procmux$1240_Y }, Q = \ethertype, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:338:slice$2981 ($sdff) from module sol_lattice_eth_udp_rx (D = $procmux$1240_Y, Q = \ethertype [7:0]).
+Adding EN signal on $auto$ff.cc:338:slice$2981 ($sdff) from module sol_lattice_eth_udp_rx (D = $procmux$2216_Y, Q = \ethertype [15:8]).
+Adding SRST signal on $procdff$2631 ($dff) from module sol_lattice_eth_udp_rx (D = $procmux$2307_Y, Q = \crc, rval = 32'11111111111111111111111111111111).
+Adding EN signal on $auto$ff.cc:338:slice$3004 ($sdff) from module sol_lattice_eth_udp_rx (D = $procmux$2307_Y, Q = \crc).
+Adding SRST signal on $procdff$2630 ($dff) from module sol_lattice_eth_udp_rx (D = $procmux$2326_Y, Q = \too_long, rval = 1'0).
+Adding EN signal on $auto$ff.cc:338:slice$3014 ($sdff) from module sol_lattice_eth_udp_rx (D = $procmux$2326_Y, Q = \too_long).
+Adding SRST signal on $procdff$2629 ($dff) from module sol_lattice_eth_udp_rx (D = $procmux$2345_Y, Q = \fcnt, rval = 11'00000000000).
+Adding EN signal on $auto$ff.cc:338:slice$3026 ($sdff) from module sol_lattice_eth_udp_rx (D = $procmux$2345_Y, Q = \fcnt).
+Adding SRST signal on $procdff$2628 ($dff) from module sol_lattice_eth_udp_rx (D = $procmux$2356_Y, Q = \sh, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:338:slice$3038 ($sdff) from module sol_lattice_eth_udp_rx (D = $procmux$2356_Y, Q = \sh).
+Adding SRST signal on $procdff$2627 ($dff) from module sol_lattice_eth_udp_rx (D = $procmux$2373_Y, Q = \dibit_cnt, rval = 2'00).
+Adding EN signal on $auto$ff.cc:338:slice$3042 ($sdff) from module sol_lattice_eth_udp_rx (D = $procmux$2373_Y, Q = \dibit_cnt).
+Adding SRST signal on $procdff$2626 ($dff) from module sol_lattice_eth_udp_rx (D = $procmux$2392_Y, Q = \sfd_seen, rval = 1'0).
+Adding EN signal on $auto$ff.cc:338:slice$3046 ($sdff) from module sol_lattice_eth_udp_rx (D = $procmux$2392_Y, Q = \sfd_seen).
+Adding SRST signal on $procdff$2625 ($dff) from module sol_lattice_eth_udp_rx (D = $procmux$2398_Y, Q = \in_frame, rval = 1'0).
+Adding SRST signal on $procdff$2624 ($dff) from module sol_lattice_eth_udp_rx (D = $procmux$2439_Y, Q = \rx_frames_overflow, rval = 0).
+Adding EN signal on $auto$ff.cc:338:slice$3051 ($sdff) from module sol_lattice_eth_udp_rx (D = $rtl/sol_lattice_eth_udp_rx.v:245$add$260_Y, Q = \rx_frames_overflow).
+Adding SRST signal on $procdff$2623 ($dff) from module sol_lattice_eth_udp_rx (D = $procmux$2472_Y, Q = \rx_frames_dropped_other, rval = 0).
+Adding EN signal on $auto$ff.cc:338:slice$3059 ($sdff) from module sol_lattice_eth_udp_rx (D = $procmux$2466_Y, Q = \rx_frames_dropped_other).
+Adding SRST signal on $procdff$2622 ($dff) from module sol_lattice_eth_udp_rx (D = $procmux$2496_Y, Q = \rx_sol0_dropped, rval = 0).
+Adding EN signal on $auto$ff.cc:338:slice$3077 ($sdff) from module sol_lattice_eth_udp_rx (D = $rtl/sol_lattice_eth_udp_rx.v:237$add$253_Y, Q = \rx_sol0_dropped).
+Adding SRST signal on $procdff$2621 ($dff) from module sol_lattice_eth_udp_rx (D = $procmux$2526_Y, Q = \rx_frames_bad_port, rval = 0).
+Adding EN signal on $auto$ff.cc:338:slice$3083 ($sdff) from module sol_lattice_eth_udp_rx (D = $rtl/sol_lattice_eth_udp_rx.v:241$add$257_Y, Q = \rx_frames_bad_port).
+Adding SRST signal on $procdff$2620 ($dff) from module sol_lattice_eth_udp_rx (D = $procmux$2553_Y, Q = \rx_frames_bad_ip, rval = 0).
+Adding EN signal on $auto$ff.cc:338:slice$3093 ($sdff) from module sol_lattice_eth_udp_rx (D = $procmux$2538_Y, Q = \rx_frames_bad_ip).
+Adding SRST signal on $procdff$2619 ($dff) from module sol_lattice_eth_udp_rx (D = $procmux$2568_Y, Q = \rx_frames_bad_crc, rval = 0).
+Adding EN signal on $auto$ff.cc:338:slice$3103 ($sdff) from module sol_lattice_eth_udp_rx (D = $rtl/sol_lattice_eth_udp_rx.v:231$add$248_Y, Q = \rx_frames_bad_crc).
+Adding SRST signal on $procdff$2618 ($dff) from module sol_lattice_eth_udp_rx (D = $procmux$2604_Y, Q = \rx_frames_ok, rval = 0).
+Adding EN signal on $auto$ff.cc:338:slice$3111 ($sdff) from module sol_lattice_eth_udp_rx (D = $rtl/sol_lattice_eth_udp_rx.v:247$add$261_Y, Q = \rx_frames_ok).
+Adding SRST signal on $procdff$2617 ($dff) from module sol_lattice_eth_udp_rx (D = $procmux$1726_Y, Q = \env_rx_last, rval = 1'0).
+Adding SRST signal on $procdff$2616 ($dff) from module sol_lattice_eth_udp_rx (D = $procmux$1735_Y, Q = \env_rx_valid, rval = 1'0).
+Adding SRST signal on $procdff$2615 ($dff) from module sol_lattice_eth_udp_rx (D = $procmux$2610_Y, Q = \env_rx_data, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:338:slice$3127 ($sdff) from module sol_lattice_eth_udp_rx (D = $rtl/sol_lattice_eth_udp_rx.v:259$ternary$266_Y, Q = \env_rx_data).
+
+2.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sol_lattice_eth_udp_rx..
+Removed 143 unused cells and 132 unused wires.
+<suppressed ~144 debug messages>
+
+2.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sol_lattice_eth_udp_rx.
+<suppressed ~31 debug messages>
+
+2.14.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.14.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \sol_lattice_eth_udp_rx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~407 debug messages>
+
+2.14.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \sol_lattice_eth_udp_rx.
+Performed a total of 0 changes.
+
+2.14.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sol_lattice_eth_udp_rx'.
+Computing hashes of 684 cells of `\sol_lattice_eth_udp_rx'.
+Finding duplicate cells in `\sol_lattice_eth_udp_rx'.
+Computing hashes of 594 cells of `\sol_lattice_eth_udp_rx'.
+Finding duplicate cells in `\sol_lattice_eth_udp_rx'.
+Computing hashes of 592 cells of `\sol_lattice_eth_udp_rx'.
+Finding duplicate cells in `\sol_lattice_eth_udp_rx'.
+<suppressed ~276 debug messages>
+Removed a total of 92 cells.
+
+2.14.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.14.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sol_lattice_eth_udp_rx..
+Removed 0 unused cells and 120 unused wires.
+<suppressed ~1 debug messages>
+
+2.14.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sol_lattice_eth_udp_rx.
+
+2.14.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.14.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \sol_lattice_eth_udp_rx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~413 debug messages>
+
+2.14.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \sol_lattice_eth_udp_rx.
+Performed a total of 0 changes.
+
+2.14.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sol_lattice_eth_udp_rx'.
+Computing hashes of 592 cells of `\sol_lattice_eth_udp_rx'.
+Finding duplicate cells in `\sol_lattice_eth_udp_rx'.
+Removed a total of 0 cells.
+
+2.14.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.14.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sol_lattice_eth_udp_rx..
+
+2.14.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sol_lattice_eth_udp_rx.
+
+2.14.23. Finished fast OPT passes. (There is nothing left to do.)
+
+2.15. Executing WREDUCE pass (reducing word size of cells).
+Removed top 7 bits (of 11) from port A of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:101$add$20 ($add).
+Removed top 5 bits (of 11) from port B of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:101$add$20 ($add).
+Removed top 4 bits (of 11) from port Y of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:101$add$20 ($add).
+Removed top 4 bits (of 11) from port A of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:102$add$21 ($add).
+Removed top 7 bits (of 11) from port B of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:102$add$21 ($add).
+Removed top 3 bits (of 11) from port Y of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:102$add$21 ($add).
+Removed top 1 bits (of 12) from port A of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:103$sub$22 ($sub).
+Removed top 8 bits (of 12) from port B of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:103$sub$22 ($sub).
+Removed top 4 bits (of 12) from port A of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:104$add$23 ($add).
+Removed top 7 bits (of 11) from port B of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:105$sub$24 ($sub).
+Removed top 7 bits (of 11) from port B of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:106$ge$25 ($ge).
+Removed top 5 bits (of 11) from port B of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:106$lt$27 ($lt).
+Removed top 4 bits (of 20) from port B of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:107$add$30 ($add).
+Removed top 4 bits (of 20) from port A of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:108$add$31 ($add).
+Removed top 16 bits (of 20) from port B of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:108$add$31 ($add).
+Removed top 3 bits (of 20) from port Y of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:108$add$31 ($add).
+Removed top 1 bits (of 17) from port A of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:109$add$32 ($add).
+Removed top 16 bits (of 17) from port B of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:109$add$32 ($add).
+Removed top 6 bits (of 11) from port B of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:124$ge$50 ($ge).
+Removed top 4 bits (of 16) from port B of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:125$eq$52 ($eq).
+Removed top 1 bits (of 4) from port B of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:126$eq$53 ($eq).
+Removed top 1 bits (of 4) from port B of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:126$ge$54 ($ge).
+Removed top 3 bits (of 8) from port B of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:126$eq$56 ($eq).
+Removed top 5 bits (of 11) from port A of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:128$add$61 ($add).
+Removed top 7 bits (of 11) from port B of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:128$add$61 ($add).
+Removed top 14 bits (of 21) from port Y of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:128$add$61 ($add).
+Removed top 5 bits (of 21) from port A of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:128$ge$62 ($ge).
+Removed top 14 bits (of 21) from port B of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:128$ge$62 ($ge).
+Removed top 1 bits (of 17) from port A of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:129$add$64 ($add).
+Removed top 13 bits (of 17) from port B of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:129$add$64 ($add).
+Removed top 14 bits (of 17) from port B of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:129$add$65 ($add).
+Removed top 6 bits (of 17) from port B of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:129$le$66 ($le).
+Removed top 12 bits (of 16) from port B of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:130$ge$68 ($ge).
+Removed top 1 bits (of 17) from port A of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:130$add$70 ($add).
+Removed top 11 bits (of 17) from port B of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:130$add$70 ($add).
+Removed top 1 bits (of 17) from port B of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:130$le$71 ($le).
+Removed top 11 bits (of 16) from port B of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:134$ge$77 ($ge).
+Removed top 12 bits (of 16) from port B of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:134$sub$78 ($sub).
+Removed top 5 bits (of 16) from port B of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:134$le$79 ($le).
+Removed top 1 bits (of 12) from port A of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:135$eq$81 ($eq).
+Removed top 9 bits (of 12) from port B of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:135$add$83 ($add).
+Removed top 1 bits (of 12) from port B of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:135$le$84 ($le).
+Removed top 1 bits (of 2) from port B of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:185$add$164 ($add).
+Removed top 10 bits (of 11) from port B of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:187$add$178 ($add).
+Removed top 24 bits (of 32) from port B of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:69$xor$180 ($xor).
+Removed top 4 bits (of 11) from port A of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:213$add$214 ($add).
+Removed top 9 bits (of 11) from port B of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:213$add$214 ($add).
+Removed top 3 bits (of 11) from port Y of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:213$add$214 ($add).
+Removed top 3 bits (of 11) from port B of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:213$eq$215 ($eq).
+Removed top 4 bits (of 11) from port A of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:214$add$216 ($add).
+Removed top 9 bits (of 11) from port B of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:214$add$216 ($add).
+Removed top 3 bits (of 11) from port Y of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:214$add$216 ($add).
+Removed top 3 bits (of 11) from port B of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:214$eq$217 ($eq).
+Removed top 4 bits (of 11) from port A of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:215$add$218 ($add).
+Removed top 8 bits (of 11) from port B of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:215$add$218 ($add).
+Removed top 3 bits (of 11) from port Y of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:215$add$218 ($add).
+Removed top 3 bits (of 11) from port B of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:215$eq$219 ($eq).
+Removed top 4 bits (of 11) from port A of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:216$add$220 ($add).
+Removed top 8 bits (of 11) from port B of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:216$add$220 ($add).
+Removed top 3 bits (of 11) from port Y of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:216$add$220 ($add).
+Removed top 3 bits (of 11) from port B of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:216$eq$221 ($eq).
+Removed top 3 bits (of 11) from port B of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:217$ge$222 ($ge).
+Removed top 1 bits (of 12) from port A of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:217$lt$223 ($lt).
+Removed top 10 bits (of 11) from port B of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:218$add$232 ($add).
+Removed top 31 bits (of 32) from port B of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:231$add$248 ($add).
+Removed top 31 bits (of 32) from port B of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:237$add$253 ($add).
+Removed top 31 bits (of 32) from port B of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:239$add$255 ($add).
+Removed top 31 bits (of 32) from port B of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:241$add$257 ($add).
+Removed top 31 bits (of 32) from port B of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:243$add$259 ($add).
+Removed top 31 bits (of 32) from port B of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:245$add$260 ($add).
+Removed top 31 bits (of 32) from port B of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:247$add$261 ($add).
+Removed top 10 bits (of 11) from port B of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:261$sub$267 ($sub).
+Removed top 10 bits (of 11) from port B of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:265$add$269 ($add).
+Removed top 7 bits (of 8) from port B of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:47$ge$285 ($ge).
+Removed top 4 bits (of 8) from port B of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:47$le$287 ($le).
+Removed top 3 bits (of 8) from port B of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:48$ge$290 ($ge).
+Removed top 1 bits (of 8) from port B of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:48$le$292 ($le).
+Removed top 1 bits (of 8) from port B of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:49$ge$296 ($ge).
+Removed top 4 bits (of 24) from port B of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:50$eq$301 ($eq).
+Removed top 4 bits (of 24) from port B of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:51$eq$307 ($eq).
+Removed top 4 bits (of 24) from port B of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:52$eq$313 ($eq).
+Removed top 7 bits (of 8) from port B of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:47$ge$324 ($ge).
+Removed top 4 bits (of 8) from port B of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:47$le$326 ($le).
+Removed top 3 bits (of 8) from port B of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:48$ge$329 ($ge).
+Removed top 1 bits (of 8) from port B of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:48$le$331 ($le).
+Removed top 1 bits (of 8) from port B of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:49$ge$335 ($ge).
+Removed top 4 bits (of 24) from port B of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:50$eq$340 ($eq).
+Removed top 4 bits (of 24) from port B of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:51$eq$346 ($eq).
+Removed top 4 bits (of 24) from port B of cell sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:52$eq$352 ($eq).
+Removed top 5 bits (of 11) from port B of cell sol_lattice_eth_udp_rx.$procmux$1021_CMP0 ($eq).
+Removed top 6 bits (of 11) from port B of cell sol_lattice_eth_udp_rx.$procmux$1042_CMP0 ($eq).
+Removed top 6 bits (of 11) from port B of cell sol_lattice_eth_udp_rx.$procmux$1064_CMP0 ($eq).
+Removed top 6 bits (of 11) from port B of cell sol_lattice_eth_udp_rx.$procmux$1087_CMP0 ($eq).
+Removed top 6 bits (of 11) from port B of cell sol_lattice_eth_udp_rx.$procmux$1112_CMP0 ($eq).
+Removed top 6 bits (of 11) from port B of cell sol_lattice_eth_udp_rx.$procmux$1138_CMP0 ($eq).
+Removed top 6 bits (of 11) from port B of cell sol_lattice_eth_udp_rx.$procmux$1166_CMP0 ($eq).
+Removed top 6 bits (of 11) from port B of cell sol_lattice_eth_udp_rx.$procmux$1196_CMP0 ($eq).
+Removed top 7 bits (of 11) from port B of cell sol_lattice_eth_udp_rx.$procmux$1229_CMP0 ($eq).
+Removed top 5 bits (of 11) from port B of cell sol_lattice_eth_udp_rx.$procmux$2087_CMP0 ($eq).
+Removed top 6 bits (of 11) from port B of cell sol_lattice_eth_udp_rx.$procmux$2111_CMP0 ($eq).
+Removed top 6 bits (of 11) from port B of cell sol_lattice_eth_udp_rx.$procmux$2140_CMP0 ($eq).
+Removed top 6 bits (of 11) from port B of cell sol_lattice_eth_udp_rx.$procmux$2171_CMP0 ($eq).
+Removed top 7 bits (of 11) from port B of cell sol_lattice_eth_udp_rx.$procmux$2205_CMP0 ($eq).
+Removed top 6 bits (of 11) from port B of cell sol_lattice_eth_udp_rx.$procmux$2232_CMP0 ($eq).
+Removed top 7 bits (of 11) from port B of cell sol_lattice_eth_udp_rx.$procmux$2264_CMP0 ($eq).
+Removed top 1 bits (of 14) from port A of cell sol_lattice_eth_udp_rx.$auto$opt_expr.cc:728:replace_const_cells$2666 ($not).
+Removed top 1 bits (of 14) from port A of cell sol_lattice_eth_udp_rx.$auto$opt_expr.cc:728:replace_const_cells$2668 ($not).
+Removed top 1 bits (of 14) from port A of cell sol_lattice_eth_udp_rx.$auto$opt_expr.cc:728:replace_const_cells$2670 ($not).
+Removed top 1 bits (of 14) from port A of cell sol_lattice_eth_udp_rx.$auto$opt_expr.cc:728:replace_const_cells$2672 ($not).
+Removed top 1 bits (of 14) from port A of cell sol_lattice_eth_udp_rx.$auto$opt_expr.cc:728:replace_const_cells$2674 ($not).
+Removed top 1 bits (of 14) from port A of cell sol_lattice_eth_udp_rx.$auto$opt_expr.cc:728:replace_const_cells$2676 ($not).
+Removed top 1 bits (of 14) from port A of cell sol_lattice_eth_udp_rx.$auto$opt_expr.cc:728:replace_const_cells$2678 ($not).
+Removed top 1 bits (of 14) from port A of cell sol_lattice_eth_udp_rx.$auto$opt_expr.cc:728:replace_const_cells$2680 ($not).
+Removed top 1 bits (of 2) from port B of cell sol_lattice_eth_udp_rx.$auto$simple.cc:214:make_patterns_logic$2724 ($ne).
+Removed top 1 bits (of 2) from port B of cell sol_lattice_eth_udp_rx.$auto$simple.cc:214:make_patterns_logic$2726 ($ne).
+Removed top 1 bits (of 2) from port B of cell sol_lattice_eth_udp_rx.$auto$simple.cc:214:make_patterns_logic$2728 ($ne).
+Removed top 1 bits (of 2) from port B of cell sol_lattice_eth_udp_rx.$auto$simple.cc:214:make_patterns_logic$2742 ($ne).
+Removed top 1 bits (of 2) from port B of cell sol_lattice_eth_udp_rx.$auto$simple.cc:214:make_patterns_logic$2744 ($ne).
+Removed top 1 bits (of 2) from port B of cell sol_lattice_eth_udp_rx.$auto$simple.cc:214:make_patterns_logic$2746 ($ne).
+Removed top 1 bits (of 2) from port B of cell sol_lattice_eth_udp_rx.$auto$simple.cc:214:make_patterns_logic$2758 ($ne).
+Removed top 1 bits (of 2) from port B of cell sol_lattice_eth_udp_rx.$auto$simple.cc:214:make_patterns_logic$2769 ($ne).
+Removed top 1 bits (of 2) from port B of cell sol_lattice_eth_udp_rx.$auto$simple.cc:214:make_patterns_logic$2781 ($ne).
+Removed top 1 bits (of 2) from port B of cell sol_lattice_eth_udp_rx.$auto$simple.cc:214:make_patterns_logic$2794 ($ne).
+Removed top 1 bits (of 2) from port B of cell sol_lattice_eth_udp_rx.$auto$simple.cc:214:make_patterns_logic$2806 ($ne).
+Removed top 1 bits (of 2) from port B of cell sol_lattice_eth_udp_rx.$auto$simple.cc:214:make_patterns_logic$2817 ($ne).
+Removed top 1 bits (of 2) from port B of cell sol_lattice_eth_udp_rx.$auto$simple.cc:214:make_patterns_logic$2828 ($ne).
+Removed top 1 bits (of 2) from port B of cell sol_lattice_eth_udp_rx.$auto$simple.cc:214:make_patterns_logic$2839 ($ne).
+Removed top 1 bits (of 2) from port B of cell sol_lattice_eth_udp_rx.$auto$simple.cc:214:make_patterns_logic$2851 ($ne).
+Removed top 1 bits (of 2) from port B of cell sol_lattice_eth_udp_rx.$auto$simple.cc:214:make_patterns_logic$2862 ($ne).
+Removed top 1 bits (of 2) from port B of cell sol_lattice_eth_udp_rx.$auto$simple.cc:214:make_patterns_logic$2873 ($ne).
+Removed top 1 bits (of 2) from port B of cell sol_lattice_eth_udp_rx.$auto$simple.cc:214:make_patterns_logic$2884 ($ne).
+Removed top 1 bits (of 2) from port B of cell sol_lattice_eth_udp_rx.$auto$simple.cc:214:make_patterns_logic$2896 ($ne).
+Removed top 2 bits (of 8) from FF cell sol_lattice_eth_udp_rx.$auto$ff.cc:338:slice$2899 ($sdffe).
+Removed top 1 bits (of 2) from port B of cell sol_lattice_eth_udp_rx.$auto$simple.cc:214:make_patterns_logic$2907 ($ne).
+Removed top 1 bits (of 2) from port B of cell sol_lattice_eth_udp_rx.$auto$simple.cc:214:make_patterns_logic$2919 ($ne).
+Removed top 1 bits (of 2) from port B of cell sol_lattice_eth_udp_rx.$auto$simple.cc:214:make_patterns_logic$2930 ($ne).
+Removed top 1 bits (of 2) from port B of cell sol_lattice_eth_udp_rx.$auto$simple.cc:214:make_patterns_logic$2966 ($ne).
+Removed top 1 bits (of 2) from port B of cell sol_lattice_eth_udp_rx.$auto$simple.cc:214:make_patterns_logic$2978 ($ne).
+Removed top 1 bits (of 2) from port B of cell sol_lattice_eth_udp_rx.$auto$simple.cc:214:make_patterns_logic$2990 ($ne).
+Removed top 1 bits (of 2) from port B of cell sol_lattice_eth_udp_rx.$auto$simple.cc:214:make_patterns_logic$3001 ($ne).
+Removed top 1 bits (of 2) from port B of cell sol_lattice_eth_udp_rx.$auto$simple.cc:214:make_patterns_logic$3023 ($ne).
+Removed top 1 bits (of 2) from port B of cell sol_lattice_eth_udp_rx.$auto$simple.cc:214:make_patterns_logic$3035 ($ne).
+Removed top 1 bits (of 3) from port B of cell sol_lattice_eth_udp_rx.$auto$simple.cc:214:make_patterns_logic$3064 ($ne).
+Removed top 1 bits (of 3) from port B of cell sol_lattice_eth_udp_rx.$auto$simple.cc:214:make_patterns_logic$3068 ($ne).
+Removed top 1 bits (of 3) from port B of cell sol_lattice_eth_udp_rx.$auto$simple.cc:214:make_patterns_logic$3070 ($ne).
+Removed top 2 bits (of 8) from mux cell sol_lattice_eth_udp_rx.$procmux$2151 ($mux).
+Removed top 2 bits (of 8) from mux cell sol_lattice_eth_udp_rx.$procmux$2146 ($mux).
+Removed top 2 bits (of 8) from mux cell sol_lattice_eth_udp_rx.$procmux$2144 ($mux).
+Removed top 2 bits (of 8) from mux cell sol_lattice_eth_udp_rx.$procmux$2141 ($mux).
+Removed top 2 bits (of 8) from mux cell sol_lattice_eth_udp_rx.$procmux$2139 ($mux).
+Removed top 2 bits (of 8) from wire sol_lattice_eth_udp_rx.$procmux$2144_Y.
+Removed top 2 bits (of 8) from wire sol_lattice_eth_udp_rx.$procmux$2141_Y.
+Removed top 2 bits (of 8) from wire sol_lattice_eth_udp_rx.$procmux$2139_Y.
+Removed top 3 bits (of 11) from wire sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:216$add$220_Y.
+Removed top 3 bits (of 11) from wire sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:215$add$218_Y.
+Removed top 3 bits (of 11) from wire sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:214$add$216_Y.
+Removed top 3 bits (of 11) from wire sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:213$add$214_Y.
+Removed top 1 bits (of 32) from wire sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:71$shr$209_Y.
+Removed top 1 bits (of 32) from wire sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:71$shr$205_Y.
+Removed top 1 bits (of 32) from wire sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:71$shr$201_Y.
+Removed top 1 bits (of 32) from wire sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:71$shr$197_Y.
+Removed top 1 bits (of 32) from wire sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:71$shr$193_Y.
+Removed top 1 bits (of 32) from wire sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:71$shr$189_Y.
+Removed top 1 bits (of 32) from wire sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:71$shr$185_Y.
+Removed top 2 bits (of 8) from wire sol_lattice_eth_udp_rx.$procmux$2151_Y.
+Removed top 14 bits (of 21) from wire sol_lattice_eth_udp_rx.$rtl/sol_lattice_eth_udp_rx.v:128$add$61_Y.
+Removed top 2 bits (of 8) from wire sol_lattice_eth_udp_rx.$procmux$2146_Y.
+Removed top 3 bits (of 20) from wire sol_lattice_eth_udp_rx.csum_f1.
+Removed top 3 bits (of 11) from wire sol_lattice_eth_udp_rx.pay_off.
+Removed top 4 bits (of 11) from wire sol_lattice_eth_udp_rx.udp_off.
+Removed top 5 bits (of 11) from wire sol_lattice_eth_udp_rx.ip_hlen.
+Removed top 2 bits (of 16) from wire sol_lattice_eth_udp_rx.ip_flags.
+
+2.16. Executing PEEPOPT pass (run peephole optimizers).
+
+2.17. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sol_lattice_eth_udp_rx..
+Removed 0 unused cells and 22 unused wires.
+<suppressed ~1 debug messages>
+
+2.18. Executing SHARE pass (SAT-based resource sharing).
+Found 2 cells in module sol_lattice_eth_udp_rx that may be considered for resource sharing.
+  Analyzing resource sharing options for $rtl/sol_lattice_eth_udp_rx.v:259$memrd$264$\buf1 ($memrd):
+    Found 1 activation_patterns using ctrl signal \rd_bank.
+    No candidates found.
+  Analyzing resource sharing options for $rtl/sol_lattice_eth_udp_rx.v:259$memrd$265$\buf0 ($memrd):
+    Found 1 activation_patterns using ctrl signal \rd_bank.
+    No candidates found.
+
+2.19. Executing TECHMAP pass (map to technology primitives).
+
+2.19.1. Executing Verilog-2005 frontend: /home/box/eda_tools/oss-cad-suite/lib/../share/yosys/cmp2lut.v
+Parsing Verilog input from `/home/box/eda_tools/oss-cad-suite/lib/../share/yosys/cmp2lut.v' to AST representation.
+Generating RTLIL representation for module `\_90_lut_cmp_'.
+Successfully finished Verilog frontend.
+
+2.19.2. Continuing TECHMAP pass.
+Using template $paramod$1040698f0de885a21719b5a2c9c5bd8b59f8c709\_90_lut_cmp_ for cells of type $ge.
+No more expansions possible.
+<suppressed ~687 debug messages>
+
+2.20. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sol_lattice_eth_udp_rx.
+
+2.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sol_lattice_eth_udp_rx..
+Removed 0 unused cells and 3 unused wires.
+<suppressed ~1 debug messages>
+
+2.22. Executing TECHMAP pass (map to technology primitives).
+
+2.22.1. Executing Verilog-2005 frontend: /home/box/eda_tools/oss-cad-suite/lib/../share/yosys/mul2dsp.v
+Parsing Verilog input from `/home/box/eda_tools/oss-cad-suite/lib/../share/yosys/mul2dsp.v' to AST representation.
+Generating RTLIL representation for module `\_80_mul'.
+Generating RTLIL representation for module `\_90_soft_mul'.
+Successfully finished Verilog frontend.
+
+2.22.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~4 debug messages>
+
+2.23. Executing TECHMAP pass (map to technology primitives).
+
+2.23.1. Executing Verilog-2005 frontend: /home/box/eda_tools/oss-cad-suite/lib/../share/yosys/lattice/dsp_map_18x18.v
+Parsing Verilog input from `/home/box/eda_tools/oss-cad-suite/lib/../share/yosys/lattice/dsp_map_18x18.v' to AST representation.
+Generating RTLIL representation for module `$__MUL18X18'.
+Successfully finished Verilog frontend.
+
+2.23.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~3 debug messages>
+
+2.24. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module sol_lattice_eth_udp_rx:
+  creating $macc model for $rtl/sol_lattice_eth_udp_rx.v:265$add$269 ($add).
+  creating $macc model for $rtl/sol_lattice_eth_udp_rx.v:261$sub$267 ($sub).
+  creating $macc model for $rtl/sol_lattice_eth_udp_rx.v:247$add$261 ($add).
+  creating $macc model for $rtl/sol_lattice_eth_udp_rx.v:245$add$260 ($add).
+  creating $macc model for $rtl/sol_lattice_eth_udp_rx.v:243$add$259 ($add).
+  creating $macc model for $rtl/sol_lattice_eth_udp_rx.v:241$add$257 ($add).
+  creating $macc model for $rtl/sol_lattice_eth_udp_rx.v:239$add$255 ($add).
+  creating $macc model for $rtl/sol_lattice_eth_udp_rx.v:237$add$253 ($add).
+  creating $macc model for $rtl/sol_lattice_eth_udp_rx.v:231$add$248 ($add).
+  creating $macc model for $rtl/sol_lattice_eth_udp_rx.v:218$add$232 ($add).
+  creating $macc model for $rtl/sol_lattice_eth_udp_rx.v:216$add$220 ($add).
+  creating $macc model for $rtl/sol_lattice_eth_udp_rx.v:215$add$218 ($add).
+  creating $macc model for $rtl/sol_lattice_eth_udp_rx.v:214$add$216 ($add).
+  creating $macc model for $rtl/sol_lattice_eth_udp_rx.v:213$add$214 ($add).
+  creating $macc model for $rtl/sol_lattice_eth_udp_rx.v:187$add$178 ($add).
+  creating $macc model for $rtl/sol_lattice_eth_udp_rx.v:185$add$164 ($add).
+  creating $macc model for $rtl/sol_lattice_eth_udp_rx.v:135$add$83 ($add).
+  creating $macc model for $rtl/sol_lattice_eth_udp_rx.v:134$sub$78 ($sub).
+  creating $macc model for $rtl/sol_lattice_eth_udp_rx.v:130$add$70 ($add).
+  creating $macc model for $rtl/sol_lattice_eth_udp_rx.v:129$add$65 ($add).
+  creating $macc model for $rtl/sol_lattice_eth_udp_rx.v:129$add$64 ($add).
+  creating $macc model for $rtl/sol_lattice_eth_udp_rx.v:128$add$61 ($add).
+  creating $macc model for $rtl/sol_lattice_eth_udp_rx.v:109$add$32 ($add).
+  creating $macc model for $rtl/sol_lattice_eth_udp_rx.v:108$add$31 ($add).
+  creating $macc model for $rtl/sol_lattice_eth_udp_rx.v:107$add$30 ($add).
+  creating $macc model for $rtl/sol_lattice_eth_udp_rx.v:105$sub$24 ($sub).
+  creating $macc model for $rtl/sol_lattice_eth_udp_rx.v:104$add$23 ($add).
+  creating $macc model for $rtl/sol_lattice_eth_udp_rx.v:103$sub$22 ($sub).
+  creating $macc model for $rtl/sol_lattice_eth_udp_rx.v:102$add$21 ($add).
+  creating $macc model for $rtl/sol_lattice_eth_udp_rx.v:101$add$20 ($add).
+  merging $macc model for $rtl/sol_lattice_eth_udp_rx.v:129$add$64 into $rtl/sol_lattice_eth_udp_rx.v:129$add$65.
+  creating $alu model for $macc $rtl/sol_lattice_eth_udp_rx.v:102$add$21.
+  creating $alu model for $macc $rtl/sol_lattice_eth_udp_rx.v:103$sub$22.
+  creating $alu model for $macc $rtl/sol_lattice_eth_udp_rx.v:104$add$23.
+  creating $alu model for $macc $rtl/sol_lattice_eth_udp_rx.v:105$sub$24.
+  creating $alu model for $macc $rtl/sol_lattice_eth_udp_rx.v:107$add$30.
+  creating $alu model for $macc $rtl/sol_lattice_eth_udp_rx.v:108$add$31.
+  creating $alu model for $macc $rtl/sol_lattice_eth_udp_rx.v:109$add$32.
+  creating $alu model for $macc $rtl/sol_lattice_eth_udp_rx.v:128$add$61.
+  creating $alu model for $macc $rtl/sol_lattice_eth_udp_rx.v:101$add$20.
+  creating $alu model for $macc $rtl/sol_lattice_eth_udp_rx.v:130$add$70.
+  creating $alu model for $macc $rtl/sol_lattice_eth_udp_rx.v:134$sub$78.
+  creating $alu model for $macc $rtl/sol_lattice_eth_udp_rx.v:135$add$83.
+  creating $alu model for $macc $rtl/sol_lattice_eth_udp_rx.v:185$add$164.
+  creating $alu model for $macc $rtl/sol_lattice_eth_udp_rx.v:187$add$178.
+  creating $alu model for $macc $rtl/sol_lattice_eth_udp_rx.v:213$add$214.
+  creating $alu model for $macc $rtl/sol_lattice_eth_udp_rx.v:214$add$216.
+  creating $alu model for $macc $rtl/sol_lattice_eth_udp_rx.v:215$add$218.
+  creating $alu model for $macc $rtl/sol_lattice_eth_udp_rx.v:216$add$220.
+  creating $alu model for $macc $rtl/sol_lattice_eth_udp_rx.v:218$add$232.
+  creating $alu model for $macc $rtl/sol_lattice_eth_udp_rx.v:231$add$248.
+  creating $alu model for $macc $rtl/sol_lattice_eth_udp_rx.v:237$add$253.
+  creating $alu model for $macc $rtl/sol_lattice_eth_udp_rx.v:239$add$255.
+  creating $alu model for $macc $rtl/sol_lattice_eth_udp_rx.v:241$add$257.
+  creating $alu model for $macc $rtl/sol_lattice_eth_udp_rx.v:243$add$259.
+  creating $alu model for $macc $rtl/sol_lattice_eth_udp_rx.v:245$add$260.
+  creating $alu model for $macc $rtl/sol_lattice_eth_udp_rx.v:247$add$261.
+  creating $alu model for $macc $rtl/sol_lattice_eth_udp_rx.v:261$sub$267.
+  creating $alu model for $macc $rtl/sol_lattice_eth_udp_rx.v:265$add$269.
+  creating $macc cell for $rtl/sol_lattice_eth_udp_rx.v:129$add$65: $auto$alumacc.cc:424:replace_macc$3152
+  creating $alu model for $rtl/sol_lattice_eth_udp_rx.v:52$le$355 ($le): new $alu
+  creating $alu model for $rtl/sol_lattice_eth_udp_rx.v:52$ge$353 ($ge): new $alu
+  creating $alu model for $rtl/sol_lattice_eth_udp_rx.v:51$le$349 ($le): new $alu
+  creating $alu model for $rtl/sol_lattice_eth_udp_rx.v:51$ge$347 ($ge): new $alu
+  creating $alu model for $rtl/sol_lattice_eth_udp_rx.v:50$le$343 ($le): new $alu
+  creating $alu model for $rtl/sol_lattice_eth_udp_rx.v:50$ge$341 ($ge): new $alu
+  creating $alu model for $rtl/sol_lattice_eth_udp_rx.v:49$le$337 ($le): new $alu
+  creating $alu model for $rtl/sol_lattice_eth_udp_rx.v:49$ge$335 ($ge): new $alu
+  creating $alu model for $rtl/sol_lattice_eth_udp_rx.v:48$le$331 ($le): new $alu
+  creating $alu model for $rtl/sol_lattice_eth_udp_rx.v:48$ge$329 ($ge): new $alu
+  creating $alu model for $rtl/sol_lattice_eth_udp_rx.v:47$le$326 ($le): new $alu
+  creating $alu model for $rtl/sol_lattice_eth_udp_rx.v:47$ge$324 ($ge): new $alu
+  creating $alu model for $rtl/sol_lattice_eth_udp_rx.v:52$le$316 ($le): new $alu
+  creating $alu model for $rtl/sol_lattice_eth_udp_rx.v:52$ge$314 ($ge): new $alu
+  creating $alu model for $rtl/sol_lattice_eth_udp_rx.v:51$le$310 ($le): new $alu
+  creating $alu model for $rtl/sol_lattice_eth_udp_rx.v:51$ge$308 ($ge): new $alu
+  creating $alu model for $rtl/sol_lattice_eth_udp_rx.v:50$le$304 ($le): new $alu
+  creating $alu model for $rtl/sol_lattice_eth_udp_rx.v:50$ge$302 ($ge): new $alu
+  creating $alu model for $rtl/sol_lattice_eth_udp_rx.v:49$le$298 ($le): new $alu
+  creating $alu model for $rtl/sol_lattice_eth_udp_rx.v:49$ge$296 ($ge): new $alu
+  creating $alu model for $rtl/sol_lattice_eth_udp_rx.v:48$le$292 ($le): new $alu
+  creating $alu model for $rtl/sol_lattice_eth_udp_rx.v:48$ge$290 ($ge): new $alu
+  creating $alu model for $rtl/sol_lattice_eth_udp_rx.v:47$le$287 ($le): new $alu
+  creating $alu model for $rtl/sol_lattice_eth_udp_rx.v:47$ge$285 ($ge): new $alu
+  creating $alu model for $rtl/sol_lattice_eth_udp_rx.v:217$lt$223 ($lt): new $alu
+  creating $alu model for $rtl/sol_lattice_eth_udp_rx.v:217$ge$222 ($ge): new $alu
+  creating $alu model for $rtl/sol_lattice_eth_udp_rx.v:188$ge$179 ($ge): new $alu
+  creating $alu model for $rtl/sol_lattice_eth_udp_rx.v:135$le$84 ($le): new $alu
+  creating $alu model for $rtl/sol_lattice_eth_udp_rx.v:134$le$79 ($le): new $alu
+  creating $alu model for $rtl/sol_lattice_eth_udp_rx.v:134$ge$77 ($ge): new $alu
+  creating $alu model for $rtl/sol_lattice_eth_udp_rx.v:130$le$71 ($le): new $alu
+  creating $alu model for $rtl/sol_lattice_eth_udp_rx.v:130$ge$68 ($ge): merged with $rtl/sol_lattice_eth_udp_rx.v:134$sub$78.
+  creating $alu model for $rtl/sol_lattice_eth_udp_rx.v:129$le$66 ($le): new $alu
+  creating $alu model for $rtl/sol_lattice_eth_udp_rx.v:128$ge$62 ($ge): new $alu
+  creating $alu model for $rtl/sol_lattice_eth_udp_rx.v:124$ge$50 ($ge): new $alu
+  creating $alu model for $rtl/sol_lattice_eth_udp_rx.v:120$lt$41 ($lt): new $alu
+  creating $alu model for $rtl/sol_lattice_eth_udp_rx.v:106$lt$27 ($lt): new $alu
+  creating $alu model for $rtl/sol_lattice_eth_udp_rx.v:106$ge$25 ($ge): merged with $rtl/sol_lattice_eth_udp_rx.v:105$sub$24.
+  creating $alu model for $procmux$2264_CMP0 ($eq): merged with $rtl/sol_lattice_eth_udp_rx.v:105$sub$24.
+  creating $alu cell for $rtl/sol_lattice_eth_udp_rx.v:106$lt$27: $auto$alumacc.cc:577:replace_alu$3189
+  creating $alu cell for $rtl/sol_lattice_eth_udp_rx.v:120$lt$41: $auto$alumacc.cc:577:replace_alu$3194
+  creating $alu cell for $rtl/sol_lattice_eth_udp_rx.v:124$ge$50: $auto$alumacc.cc:577:replace_alu$3199
+  creating $alu cell for $rtl/sol_lattice_eth_udp_rx.v:128$ge$62: $auto$alumacc.cc:577:replace_alu$3212
+  creating $alu cell for $rtl/sol_lattice_eth_udp_rx.v:129$le$66: $auto$alumacc.cc:577:replace_alu$3225
+  creating $alu cell for $rtl/sol_lattice_eth_udp_rx.v:130$le$71: $auto$alumacc.cc:577:replace_alu$3234
+  creating $alu cell for $rtl/sol_lattice_eth_udp_rx.v:134$ge$77: $auto$alumacc.cc:577:replace_alu$3243
+  creating $alu cell for $rtl/sol_lattice_eth_udp_rx.v:134$le$79: $auto$alumacc.cc:577:replace_alu$3256
+  creating $alu cell for $rtl/sol_lattice_eth_udp_rx.v:135$le$84: $auto$alumacc.cc:577:replace_alu$3265
+  creating $alu cell for $rtl/sol_lattice_eth_udp_rx.v:188$ge$179: $auto$alumacc.cc:577:replace_alu$3274
+  creating $alu cell for $rtl/sol_lattice_eth_udp_rx.v:217$ge$222: $auto$alumacc.cc:577:replace_alu$3287
+  creating $alu cell for $rtl/sol_lattice_eth_udp_rx.v:217$lt$223: $auto$alumacc.cc:577:replace_alu$3300
+  creating $alu cell for $rtl/sol_lattice_eth_udp_rx.v:47$ge$285: $auto$alumacc.cc:577:replace_alu$3305
+  creating $alu cell for $rtl/sol_lattice_eth_udp_rx.v:47$le$287: $auto$alumacc.cc:577:replace_alu$3318
+  creating $alu cell for $rtl/sol_lattice_eth_udp_rx.v:48$ge$290: $auto$alumacc.cc:577:replace_alu$3327
+  creating $alu cell for $rtl/sol_lattice_eth_udp_rx.v:48$le$292: $auto$alumacc.cc:577:replace_alu$3340
+  creating $alu cell for $rtl/sol_lattice_eth_udp_rx.v:49$ge$296: $auto$alumacc.cc:577:replace_alu$3349
+  creating $alu cell for $rtl/sol_lattice_eth_udp_rx.v:49$le$298: $auto$alumacc.cc:577:replace_alu$3362
+  creating $alu cell for $rtl/sol_lattice_eth_udp_rx.v:50$ge$302: $auto$alumacc.cc:577:replace_alu$3371
+  creating $alu cell for $rtl/sol_lattice_eth_udp_rx.v:50$le$304: $auto$alumacc.cc:577:replace_alu$3384
+  creating $alu cell for $rtl/sol_lattice_eth_udp_rx.v:51$ge$308: $auto$alumacc.cc:577:replace_alu$3393
+  creating $alu cell for $rtl/sol_lattice_eth_udp_rx.v:51$le$310: $auto$alumacc.cc:577:replace_alu$3406
+  creating $alu cell for $rtl/sol_lattice_eth_udp_rx.v:52$ge$314: $auto$alumacc.cc:577:replace_alu$3415
+  creating $alu cell for $rtl/sol_lattice_eth_udp_rx.v:52$le$316: $auto$alumacc.cc:577:replace_alu$3428
+  creating $alu cell for $rtl/sol_lattice_eth_udp_rx.v:47$ge$324: $auto$alumacc.cc:577:replace_alu$3437
+  creating $alu cell for $rtl/sol_lattice_eth_udp_rx.v:47$le$326: $auto$alumacc.cc:577:replace_alu$3450
+  creating $alu cell for $rtl/sol_lattice_eth_udp_rx.v:48$ge$329: $auto$alumacc.cc:577:replace_alu$3459
+  creating $alu cell for $rtl/sol_lattice_eth_udp_rx.v:48$le$331: $auto$alumacc.cc:577:replace_alu$3472
+  creating $alu cell for $rtl/sol_lattice_eth_udp_rx.v:49$ge$335: $auto$alumacc.cc:577:replace_alu$3481
+  creating $alu cell for $rtl/sol_lattice_eth_udp_rx.v:49$le$337: $auto$alumacc.cc:577:replace_alu$3494
+  creating $alu cell for $rtl/sol_lattice_eth_udp_rx.v:50$ge$341: $auto$alumacc.cc:577:replace_alu$3503
+  creating $alu cell for $rtl/sol_lattice_eth_udp_rx.v:50$le$343: $auto$alumacc.cc:577:replace_alu$3516
+  creating $alu cell for $rtl/sol_lattice_eth_udp_rx.v:51$ge$347: $auto$alumacc.cc:577:replace_alu$3525
+  creating $alu cell for $rtl/sol_lattice_eth_udp_rx.v:51$le$349: $auto$alumacc.cc:577:replace_alu$3538
+  creating $alu cell for $rtl/sol_lattice_eth_udp_rx.v:52$ge$353: $auto$alumacc.cc:577:replace_alu$3547
+  creating $alu cell for $rtl/sol_lattice_eth_udp_rx.v:52$le$355: $auto$alumacc.cc:577:replace_alu$3560
+  creating $alu cell for $rtl/sol_lattice_eth_udp_rx.v:265$add$269: $auto$alumacc.cc:577:replace_alu$3569
+  creating $alu cell for $rtl/sol_lattice_eth_udp_rx.v:261$sub$267: $auto$alumacc.cc:577:replace_alu$3572
+  creating $alu cell for $rtl/sol_lattice_eth_udp_rx.v:247$add$261: $auto$alumacc.cc:577:replace_alu$3575
+  creating $alu cell for $rtl/sol_lattice_eth_udp_rx.v:245$add$260: $auto$alumacc.cc:577:replace_alu$3578
+  creating $alu cell for $rtl/sol_lattice_eth_udp_rx.v:243$add$259: $auto$alumacc.cc:577:replace_alu$3581
+  creating $alu cell for $rtl/sol_lattice_eth_udp_rx.v:241$add$257: $auto$alumacc.cc:577:replace_alu$3584
+  creating $alu cell for $rtl/sol_lattice_eth_udp_rx.v:239$add$255: $auto$alumacc.cc:577:replace_alu$3587
+  creating $alu cell for $rtl/sol_lattice_eth_udp_rx.v:237$add$253: $auto$alumacc.cc:577:replace_alu$3590
+  creating $alu cell for $rtl/sol_lattice_eth_udp_rx.v:231$add$248: $auto$alumacc.cc:577:replace_alu$3593
+  creating $alu cell for $rtl/sol_lattice_eth_udp_rx.v:218$add$232: $auto$alumacc.cc:577:replace_alu$3596
+  creating $alu cell for $rtl/sol_lattice_eth_udp_rx.v:216$add$220: $auto$alumacc.cc:577:replace_alu$3599
+  creating $alu cell for $rtl/sol_lattice_eth_udp_rx.v:215$add$218: $auto$alumacc.cc:577:replace_alu$3602
+  creating $alu cell for $rtl/sol_lattice_eth_udp_rx.v:214$add$216: $auto$alumacc.cc:577:replace_alu$3605
+  creating $alu cell for $rtl/sol_lattice_eth_udp_rx.v:213$add$214: $auto$alumacc.cc:577:replace_alu$3608
+  creating $alu cell for $rtl/sol_lattice_eth_udp_rx.v:187$add$178: $auto$alumacc.cc:577:replace_alu$3611
+  creating $alu cell for $rtl/sol_lattice_eth_udp_rx.v:185$add$164: $auto$alumacc.cc:577:replace_alu$3614
+  creating $alu cell for $rtl/sol_lattice_eth_udp_rx.v:135$add$83: $auto$alumacc.cc:577:replace_alu$3617
+  creating $alu cell for $rtl/sol_lattice_eth_udp_rx.v:134$sub$78, $rtl/sol_lattice_eth_udp_rx.v:130$ge$68: $auto$alumacc.cc:577:replace_alu$3620
+  creating $alu cell for $rtl/sol_lattice_eth_udp_rx.v:130$add$70: $auto$alumacc.cc:577:replace_alu$3633
+  creating $alu cell for $rtl/sol_lattice_eth_udp_rx.v:101$add$20: $auto$alumacc.cc:577:replace_alu$3636
+  creating $alu cell for $rtl/sol_lattice_eth_udp_rx.v:128$add$61: $auto$alumacc.cc:577:replace_alu$3639
+  creating $alu cell for $rtl/sol_lattice_eth_udp_rx.v:109$add$32: $auto$alumacc.cc:577:replace_alu$3642
+  creating $alu cell for $rtl/sol_lattice_eth_udp_rx.v:108$add$31: $auto$alumacc.cc:577:replace_alu$3645
+  creating $alu cell for $rtl/sol_lattice_eth_udp_rx.v:107$add$30: $auto$alumacc.cc:577:replace_alu$3648
+  creating $alu cell for $rtl/sol_lattice_eth_udp_rx.v:105$sub$24, $rtl/sol_lattice_eth_udp_rx.v:106$ge$25, $procmux$2264_CMP0: $auto$alumacc.cc:577:replace_alu$3651
+  creating $alu cell for $rtl/sol_lattice_eth_udp_rx.v:104$add$23: $auto$alumacc.cc:577:replace_alu$3664
+  creating $alu cell for $rtl/sol_lattice_eth_udp_rx.v:103$sub$22: $auto$alumacc.cc:577:replace_alu$3667
+  creating $alu cell for $rtl/sol_lattice_eth_udp_rx.v:102$add$21: $auto$alumacc.cc:577:replace_alu$3670
+  created 64 $alu and 1 $macc cells.
+
+2.25. Executing OPT pass (performing simple optimizations).
+
+2.25.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sol_lattice_eth_udp_rx.
+
+2.25.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sol_lattice_eth_udp_rx'.
+Computing hashes of 735 cells of `\sol_lattice_eth_udp_rx'.
+Finding duplicate cells in `\sol_lattice_eth_udp_rx'.
+Removed a total of 0 cells.
+
+2.25.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \sol_lattice_eth_udp_rx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~413 debug messages>
+
+2.25.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \sol_lattice_eth_udp_rx.
+Performed a total of 0 changes.
+
+2.25.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sol_lattice_eth_udp_rx'.
+Computing hashes of 735 cells of `\sol_lattice_eth_udp_rx'.
+Finding duplicate cells in `\sol_lattice_eth_udp_rx'.
+Removed a total of 0 cells.
+
+2.25.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.25.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sol_lattice_eth_udp_rx..
+Removed 1 unused cells and 40 unused wires.
+<suppressed ~2 debug messages>
+
+2.25.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sol_lattice_eth_udp_rx.
+
+2.25.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.25.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \sol_lattice_eth_udp_rx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~413 debug messages>
+
+2.25.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \sol_lattice_eth_udp_rx.
+Performed a total of 0 changes.
+
+2.25.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sol_lattice_eth_udp_rx'.
+Computing hashes of 734 cells of `\sol_lattice_eth_udp_rx'.
+Finding duplicate cells in `\sol_lattice_eth_udp_rx'.
+Removed a total of 0 cells.
+
+2.25.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.25.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sol_lattice_eth_udp_rx..
+
+2.25.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sol_lattice_eth_udp_rx.
+
+2.25.16. Finished fast OPT passes. (There is nothing left to do.)
+
+2.26. Executing MEMORY pass.
+
+2.26.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+2.26.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+2.26.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+  Analyzing sol_lattice_eth_udp_rx.buf1 write port 0.
+  Analyzing sol_lattice_eth_udp_rx.buf0 write port 0.
+
+2.26.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+2.26.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+Checking read port `\buf1'[0] in module `\sol_lattice_eth_udp_rx':
+    FF found, but with a mux select that doesn't seem to correspond to transparency logic.
+Checking read port `\buf0'[0] in module `\sol_lattice_eth_udp_rx':
+    FF found, but with a mux select that doesn't seem to correspond to transparency logic.
+Checking read port address `\buf1'[0] in module `\sol_lattice_eth_udp_rx':
+    merged address FF to cell.
+Checking read port address `\buf0'[0] in module `\sol_lattice_eth_udp_rx':
+    merged address FF to cell.
+
+2.26.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sol_lattice_eth_udp_rx..
+
+2.26.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+2.26.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+2.26.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sol_lattice_eth_udp_rx..
+
+2.26.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+2.27. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sol_lattice_eth_udp_rx..
+
+2.28. Executing MEMORY_LIBMAP pass (mapping memories to cells).
+mapping memory sol_lattice_eth_udp_rx.buf0 via $__DP16KD_
+mapping memory sol_lattice_eth_udp_rx.buf1 via $__DP16KD_
+<suppressed ~894 debug messages>
+
+2.29. Executing TECHMAP pass (map to technology primitives).
+
+2.29.1. Executing Verilog-2005 frontend: /home/box/eda_tools/oss-cad-suite/lib/../share/yosys/lattice/lutrams_map_trellis.v
+Parsing Verilog input from `/home/box/eda_tools/oss-cad-suite/lib/../share/yosys/lattice/lutrams_map_trellis.v' to AST representation.
+Generating RTLIL representation for module `$__TRELLIS_DPR16X4_'.
+Successfully finished Verilog frontend.
+
+2.29.2. Executing Verilog-2005 frontend: /home/box/eda_tools/oss-cad-suite/lib/../share/yosys/lattice/brams_map_16kd.v
+Parsing Verilog input from `/home/box/eda_tools/oss-cad-suite/lib/../share/yosys/lattice/brams_map_16kd.v' to AST representation.
+Generating RTLIL representation for module `$__DP16KD_'.
+Generating RTLIL representation for module `$__PDPW16KD_'.
+Successfully finished Verilog frontend.
+
+2.29.3. Continuing TECHMAP pass.
+Using template $paramod$eed5c07ccc20b30fea5f07adc53d361b0ef0f8bc$__DP16KD_ for cells of type $__DP16KD_.
+No more expansions possible.
+<suppressed ~34 debug messages>
+
+2.30. Executing OPT pass (performing simple optimizations).
+
+2.30.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sol_lattice_eth_udp_rx.
+<suppressed ~240 debug messages>
+
+2.30.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sol_lattice_eth_udp_rx'.
+Computing hashes of 637 cells of `\sol_lattice_eth_udp_rx'.
+Finding duplicate cells in `\sol_lattice_eth_udp_rx'.
+Computing hashes of 585 cells of `\sol_lattice_eth_udp_rx'.
+Finding duplicate cells in `\sol_lattice_eth_udp_rx'.
+Computing hashes of 584 cells of `\sol_lattice_eth_udp_rx'.
+Finding duplicate cells in `\sol_lattice_eth_udp_rx'.
+Computing hashes of 583 cells of `\sol_lattice_eth_udp_rx'.
+Finding duplicate cells in `\sol_lattice_eth_udp_rx'.
+<suppressed ~168 debug messages>
+Removed a total of 54 cells.
+
+2.30.3. Executing OPT_DFF pass (perform DFF optimizations).
+Removing always-active EN on $auto$mem.cc:1177:emulate_transparency$3686 ($dffe) from module sol_lattice_eth_udp_rx.
+
+2.30.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sol_lattice_eth_udp_rx..
+Removed 7 unused cells and 314 unused wires.
+<suppressed ~8 debug messages>
+
+2.30.5. Rerunning OPT passes. (Removed registers in this run.)
+
+2.30.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sol_lattice_eth_udp_rx.
+<suppressed ~1 debug messages>
+
+2.30.7. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sol_lattice_eth_udp_rx'.
+Computing hashes of 575 cells of `\sol_lattice_eth_udp_rx'.
+Finding duplicate cells in `\sol_lattice_eth_udp_rx'.
+Removed a total of 0 cells.
+
+2.30.8. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.30.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sol_lattice_eth_udp_rx..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+2.30.10. Finished fast OPT passes.
+
+2.31. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+2.32. Executing OPT pass (performing simple optimizations).
+
+2.32.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sol_lattice_eth_udp_rx.
+
+2.32.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sol_lattice_eth_udp_rx'.
+Computing hashes of 575 cells of `\sol_lattice_eth_udp_rx'.
+Finding duplicate cells in `\sol_lattice_eth_udp_rx'.
+Removed a total of 0 cells.
+
+2.32.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \sol_lattice_eth_udp_rx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~179 debug messages>
+
+2.32.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \sol_lattice_eth_udp_rx.
+    Consolidated identical input bits for $mux cell $procmux$2356:
+      Old ports: A={ \rmii_rxd 6'000000 }, B={ \rmii_rxd \sh [7:2] }, Y=$procmux$2356_Y
+      New ports: A=6'000000, B=\sh [7:2], Y=$procmux$2356_Y [5:0]
+      New connections: $procmux$2356_Y [7:6] = \rmii_rxd
+    Consolidated identical input bits for $mux cell $rtl/sol_lattice_eth_udp_rx.v:71$ternary$212:
+      Old ports: A={ 1'0 $auto$wreduce.cc:516:run$3136 [30:0] }, B={ 1'1 $auto$opt_expr.cc:232:group_cell_inputs$3911 [12:11] $auto$wreduce.cc:516:run$3136 [28] $auto$opt_expr.cc:232:group_cell_inputs$3911 [10:9] $auto$wreduce.cc:516:run$3136 [25] $auto$opt_expr.cc:232:group_cell_inputs$3911 [8:7] $auto$wreduce.cc:516:run$3136 [22] $auto$opt_expr.cc:232:group_cell_inputs$3911 [6:4] $auto$wreduce.cc:516:run$3136 [18:16] $auto$opt_expr.cc:232:group_cell_inputs$3911 [3] $auto$wreduce.cc:516:run$3136 [14:10] $auto$opt_expr.cc:232:group_cell_inputs$3911 [2:1] $auto$wreduce.cc:516:run$3136 [7:6] $auto$opt_expr.cc:232:group_cell_inputs$3911 [0] $auto$wreduce.cc:516:run$3136 [4:0] }, Y=$procmux$2297_Y
+      New ports: A={ 1'0 $auto$wreduce.cc:516:run$3136 [30:29] $auto$wreduce.cc:516:run$3136 [27:26] $auto$wreduce.cc:516:run$3136 [24:23] $auto$wreduce.cc:516:run$3136 [21:19] $auto$wreduce.cc:516:run$3136 [15] $auto$wreduce.cc:516:run$3136 [9:8] $auto$wreduce.cc:516:run$3136 [5] }, B={ 1'1 $auto$opt_expr.cc:232:group_cell_inputs$3911 }, Y={ $procmux$2297_Y [31:29] $procmux$2297_Y [27:26] $procmux$2297_Y [24:23] $procmux$2297_Y [21:19] $procmux$2297_Y [15] $procmux$2297_Y [9:8] $procmux$2297_Y [5] }
+      New connections: { $procmux$2297_Y [28] $procmux$2297_Y [25] $procmux$2297_Y [22] $procmux$2297_Y [18:16] $procmux$2297_Y [14:10] $procmux$2297_Y [7:6] $procmux$2297_Y [4:0] } = { $auto$wreduce.cc:516:run$3136 [28] $auto$wreduce.cc:516:run$3136 [25] $auto$wreduce.cc:516:run$3136 [22] $auto$wreduce.cc:516:run$3136 [18:16] $auto$wreduce.cc:516:run$3136 [14:10] $auto$wreduce.cc:516:run$3136 [7:6] $auto$wreduce.cc:516:run$3136 [4:0] }
+    Consolidated identical input bits for $mux cell $rtl/sol_lattice_eth_udp_rx.v:71$ternary$208:
+      Old ports: A={ 1'0 $auto$wreduce.cc:516:run$3137 [30:0] }, B={ 1'1 $auto$opt_expr.cc:232:group_cell_inputs$3907 [12:11] $auto$wreduce.cc:516:run$3137 [28] $auto$opt_expr.cc:232:group_cell_inputs$3907 [10:9] $auto$wreduce.cc:516:run$3137 [25] $auto$opt_expr.cc:232:group_cell_inputs$3907 [8:7] $auto$wreduce.cc:516:run$3137 [22] $auto$opt_expr.cc:232:group_cell_inputs$3907 [6:4] $auto$wreduce.cc:516:run$3137 [18:16] $auto$opt_expr.cc:232:group_cell_inputs$3907 [3] $auto$wreduce.cc:516:run$3137 [14:10] $auto$opt_expr.cc:232:group_cell_inputs$3907 [2:1] $auto$wreduce.cc:516:run$3137 [7:6] $auto$opt_expr.cc:232:group_cell_inputs$3907 [0] $auto$wreduce.cc:516:run$3137 [4:0] }, Y={ $auto$wreduce.cc:516:run$3136 [30:0] $rtl/sol_lattice_eth_udp_rx.v:71$ternary$208_Y [0] }
+      New ports: A={ 1'0 $auto$wreduce.cc:516:run$3137 [30:29] $auto$wreduce.cc:516:run$3137 [27:26] $auto$wreduce.cc:516:run$3137 [24:23] $auto$wreduce.cc:516:run$3137 [21:19] $auto$wreduce.cc:516:run$3137 [15] $auto$wreduce.cc:516:run$3137 [9:8] $auto$wreduce.cc:516:run$3137 [5] }, B={ 1'1 $auto$opt_expr.cc:232:group_cell_inputs$3907 }, Y={ $auto$wreduce.cc:516:run$3136 [30:28] $auto$wreduce.cc:516:run$3136 [26:25] $auto$wreduce.cc:516:run$3136 [23:22] $auto$wreduce.cc:516:run$3136 [20:18] $auto$wreduce.cc:516:run$3136 [14] $auto$wreduce.cc:516:run$3136 [8:7] $auto$wreduce.cc:516:run$3136 [4] }
+      New connections: { $auto$wreduce.cc:516:run$3136 [27] $auto$wreduce.cc:516:run$3136 [24] $auto$wreduce.cc:516:run$3136 [21] $auto$wreduce.cc:516:run$3136 [17:15] $auto$wreduce.cc:516:run$3136 [13:9] $auto$wreduce.cc:516:run$3136 [6:5] $auto$wreduce.cc:516:run$3136 [3:0] $rtl/sol_lattice_eth_udp_rx.v:71$ternary$208_Y [0] } = { $auto$wreduce.cc:516:run$3137 [28] $auto$wreduce.cc:516:run$3137 [25] $auto$wreduce.cc:516:run$3137 [22] $auto$wreduce.cc:516:run$3137 [18:16] $auto$wreduce.cc:516:run$3137 [14:10] $auto$wreduce.cc:516:run$3137 [7:6] $auto$wreduce.cc:516:run$3137 [4:0] }
+    Consolidated identical input bits for $mux cell $rtl/sol_lattice_eth_udp_rx.v:71$ternary$204:
+      Old ports: A={ 1'0 $auto$wreduce.cc:516:run$3138 [30:0] }, B={ 1'1 $auto$opt_expr.cc:232:group_cell_inputs$3903 [12:11] $auto$wreduce.cc:516:run$3138 [28] $auto$opt_expr.cc:232:group_cell_inputs$3903 [10:9] $auto$wreduce.cc:516:run$3138 [25] $auto$opt_expr.cc:232:group_cell_inputs$3903 [8:7] $auto$wreduce.cc:516:run$3138 [22] $auto$opt_expr.cc:232:group_cell_inputs$3903 [6:4] $auto$wreduce.cc:516:run$3138 [18:16] $auto$opt_expr.cc:232:group_cell_inputs$3903 [3] $auto$wreduce.cc:516:run$3138 [14:10] $auto$opt_expr.cc:232:group_cell_inputs$3903 [2:1] $auto$wreduce.cc:516:run$3138 [7:6] $auto$opt_expr.cc:232:group_cell_inputs$3903 [0] $auto$wreduce.cc:516:run$3138 [4:0] }, Y={ $auto$wreduce.cc:516:run$3137 [30:0] $rtl/sol_lattice_eth_udp_rx.v:71$ternary$204_Y [0] }
+      New ports: A={ 1'0 $auto$wreduce.cc:516:run$3138 [30:29] $auto$wreduce.cc:516:run$3138 [27:26] $auto$wreduce.cc:516:run$3138 [24:23] $auto$wreduce.cc:516:run$3138 [21:19] $auto$wreduce.cc:516:run$3138 [15] $auto$wreduce.cc:516:run$3138 [9:8] $auto$wreduce.cc:516:run$3138 [5] }, B={ 1'1 $auto$opt_expr.cc:232:group_cell_inputs$3903 }, Y={ $auto$wreduce.cc:516:run$3137 [30:28] $auto$wreduce.cc:516:run$3137 [26:25] $auto$wreduce.cc:516:run$3137 [23:22] $auto$wreduce.cc:516:run$3137 [20:18] $auto$wreduce.cc:516:run$3137 [14] $auto$wreduce.cc:516:run$3137 [8:7] $auto$wreduce.cc:516:run$3137 [4] }
+      New connections: { $auto$wreduce.cc:516:run$3137 [27] $auto$wreduce.cc:516:run$3137 [24] $auto$wreduce.cc:516:run$3137 [21] $auto$wreduce.cc:516:run$3137 [17:15] $auto$wreduce.cc:516:run$3137 [13:9] $auto$wreduce.cc:516:run$3137 [6:5] $auto$wreduce.cc:516:run$3137 [3:0] $rtl/sol_lattice_eth_udp_rx.v:71$ternary$204_Y [0] } = { $auto$wreduce.cc:516:run$3138 [28] $auto$wreduce.cc:516:run$3138 [25] $auto$wreduce.cc:516:run$3138 [22] $auto$wreduce.cc:516:run$3138 [18:16] $auto$wreduce.cc:516:run$3138 [14:10] $auto$wreduce.cc:516:run$3138 [7:6] $auto$wreduce.cc:516:run$3138 [4:0] }
+    Consolidated identical input bits for $mux cell $rtl/sol_lattice_eth_udp_rx.v:71$ternary$200:
+      Old ports: A={ 1'0 $auto$wreduce.cc:516:run$3139 [30:0] }, B={ 1'1 $auto$opt_expr.cc:232:group_cell_inputs$3899 [12:11] $auto$wreduce.cc:516:run$3139 [28] $auto$opt_expr.cc:232:group_cell_inputs$3899 [10:9] $auto$wreduce.cc:516:run$3139 [25] $auto$opt_expr.cc:232:group_cell_inputs$3899 [8:7] $auto$wreduce.cc:516:run$3139 [22] $auto$opt_expr.cc:232:group_cell_inputs$3899 [6:4] $auto$wreduce.cc:516:run$3139 [18:16] $auto$opt_expr.cc:232:group_cell_inputs$3899 [3] $auto$wreduce.cc:516:run$3139 [14:10] $auto$opt_expr.cc:232:group_cell_inputs$3899 [2:1] $auto$wreduce.cc:516:run$3139 [7:6] $auto$opt_expr.cc:232:group_cell_inputs$3899 [0] $auto$wreduce.cc:516:run$3139 [4:0] }, Y={ $auto$wreduce.cc:516:run$3138 [30:0] $rtl/sol_lattice_eth_udp_rx.v:71$ternary$200_Y [0] }
+      New ports: A={ 1'0 $auto$wreduce.cc:516:run$3139 [30:29] $auto$wreduce.cc:516:run$3139 [27:26] $auto$wreduce.cc:516:run$3139 [24:23] $auto$wreduce.cc:516:run$3139 [21:19] $auto$wreduce.cc:516:run$3139 [15] $auto$wreduce.cc:516:run$3139 [9:8] $auto$wreduce.cc:516:run$3139 [5] }, B={ 1'1 $auto$opt_expr.cc:232:group_cell_inputs$3899 }, Y={ $auto$wreduce.cc:516:run$3138 [30:28] $auto$wreduce.cc:516:run$3138 [26:25] $auto$wreduce.cc:516:run$3138 [23:22] $auto$wreduce.cc:516:run$3138 [20:18] $auto$wreduce.cc:516:run$3138 [14] $auto$wreduce.cc:516:run$3138 [8:7] $auto$wreduce.cc:516:run$3138 [4] }
+      New connections: { $auto$wreduce.cc:516:run$3138 [27] $auto$wreduce.cc:516:run$3138 [24] $auto$wreduce.cc:516:run$3138 [21] $auto$wreduce.cc:516:run$3138 [17:15] $auto$wreduce.cc:516:run$3138 [13:9] $auto$wreduce.cc:516:run$3138 [6:5] $auto$wreduce.cc:516:run$3138 [3:0] $rtl/sol_lattice_eth_udp_rx.v:71$ternary$200_Y [0] } = { $auto$wreduce.cc:516:run$3139 [28] $auto$wreduce.cc:516:run$3139 [25] $auto$wreduce.cc:516:run$3139 [22] $auto$wreduce.cc:516:run$3139 [18:16] $auto$wreduce.cc:516:run$3139 [14:10] $auto$wreduce.cc:516:run$3139 [7:6] $auto$wreduce.cc:516:run$3139 [4:0] }
+    Consolidated identical input bits for $mux cell $rtl/sol_lattice_eth_udp_rx.v:71$ternary$196:
+      Old ports: A={ 1'0 $auto$wreduce.cc:516:run$3140 [30:0] }, B={ 1'1 $auto$opt_expr.cc:232:group_cell_inputs$3895 [12:11] $auto$wreduce.cc:516:run$3140 [28] $auto$opt_expr.cc:232:group_cell_inputs$3895 [10:9] $auto$wreduce.cc:516:run$3140 [25] $auto$opt_expr.cc:232:group_cell_inputs$3895 [8:7] $auto$wreduce.cc:516:run$3140 [22] $auto$opt_expr.cc:232:group_cell_inputs$3895 [6:4] $auto$wreduce.cc:516:run$3140 [18:16] $auto$opt_expr.cc:232:group_cell_inputs$3895 [3] $auto$wreduce.cc:516:run$3140 [14:10] $auto$opt_expr.cc:232:group_cell_inputs$3895 [2:1] $auto$wreduce.cc:516:run$3140 [7:6] $auto$opt_expr.cc:232:group_cell_inputs$3895 [0] $auto$wreduce.cc:516:run$3140 [4:0] }, Y={ $auto$wreduce.cc:516:run$3139 [30:0] $rtl/sol_lattice_eth_udp_rx.v:71$ternary$196_Y [0] }
+      New ports: A={ 1'0 $auto$wreduce.cc:516:run$3140 [30:29] $auto$wreduce.cc:516:run$3140 [27:26] $auto$wreduce.cc:516:run$3140 [24:23] $auto$wreduce.cc:516:run$3140 [21:19] $auto$wreduce.cc:516:run$3140 [15] $auto$wreduce.cc:516:run$3140 [9:8] $auto$wreduce.cc:516:run$3140 [5] }, B={ 1'1 $auto$opt_expr.cc:232:group_cell_inputs$3895 }, Y={ $auto$wreduce.cc:516:run$3139 [30:28] $auto$wreduce.cc:516:run$3139 [26:25] $auto$wreduce.cc:516:run$3139 [23:22] $auto$wreduce.cc:516:run$3139 [20:18] $auto$wreduce.cc:516:run$3139 [14] $auto$wreduce.cc:516:run$3139 [8:7] $auto$wreduce.cc:516:run$3139 [4] }
+      New connections: { $auto$wreduce.cc:516:run$3139 [27] $auto$wreduce.cc:516:run$3139 [24] $auto$wreduce.cc:516:run$3139 [21] $auto$wreduce.cc:516:run$3139 [17:15] $auto$wreduce.cc:516:run$3139 [13:9] $auto$wreduce.cc:516:run$3139 [6:5] $auto$wreduce.cc:516:run$3139 [3:0] $rtl/sol_lattice_eth_udp_rx.v:71$ternary$196_Y [0] } = { $auto$wreduce.cc:516:run$3140 [28] $auto$wreduce.cc:516:run$3140 [25] $auto$wreduce.cc:516:run$3140 [22] $auto$wreduce.cc:516:run$3140 [18:16] $auto$wreduce.cc:516:run$3140 [14:10] $auto$wreduce.cc:516:run$3140 [7:6] $auto$wreduce.cc:516:run$3140 [4:0] }
+    Consolidated identical input bits for $mux cell $rtl/sol_lattice_eth_udp_rx.v:71$ternary$192:
+      Old ports: A={ 1'0 $auto$wreduce.cc:516:run$3141 [30:0] }, B={ 1'1 $auto$opt_expr.cc:232:group_cell_inputs$3891 [12:11] $auto$wreduce.cc:516:run$3141 [28] $auto$opt_expr.cc:232:group_cell_inputs$3891 [10:9] $auto$wreduce.cc:516:run$3141 [25] $auto$opt_expr.cc:232:group_cell_inputs$3891 [8:7] $auto$wreduce.cc:516:run$3141 [22] $auto$opt_expr.cc:232:group_cell_inputs$3891 [6:4] $auto$wreduce.cc:516:run$3141 [18:16] $auto$opt_expr.cc:232:group_cell_inputs$3891 [3] $auto$wreduce.cc:516:run$3141 [14:10] $auto$opt_expr.cc:232:group_cell_inputs$3891 [2:1] $auto$wreduce.cc:516:run$3141 [7:6] $auto$opt_expr.cc:232:group_cell_inputs$3891 [0] $auto$wreduce.cc:516:run$3141 [4:0] }, Y={ $auto$wreduce.cc:516:run$3140 [30:0] $rtl/sol_lattice_eth_udp_rx.v:71$ternary$192_Y [0] }
+      New ports: A={ 1'0 $auto$wreduce.cc:516:run$3141 [30:29] $auto$wreduce.cc:516:run$3141 [27:26] $auto$wreduce.cc:516:run$3141 [24:23] $auto$wreduce.cc:516:run$3141 [21:19] $auto$wreduce.cc:516:run$3141 [15] $auto$wreduce.cc:516:run$3141 [9:8] $auto$wreduce.cc:516:run$3141 [5] }, B={ 1'1 $auto$opt_expr.cc:232:group_cell_inputs$3891 }, Y={ $auto$wreduce.cc:516:run$3140 [30:28] $auto$wreduce.cc:516:run$3140 [26:25] $auto$wreduce.cc:516:run$3140 [23:22] $auto$wreduce.cc:516:run$3140 [20:18] $auto$wreduce.cc:516:run$3140 [14] $auto$wreduce.cc:516:run$3140 [8:7] $auto$wreduce.cc:516:run$3140 [4] }
+      New connections: { $auto$wreduce.cc:516:run$3140 [27] $auto$wreduce.cc:516:run$3140 [24] $auto$wreduce.cc:516:run$3140 [21] $auto$wreduce.cc:516:run$3140 [17:15] $auto$wreduce.cc:516:run$3140 [13:9] $auto$wreduce.cc:516:run$3140 [6:5] $auto$wreduce.cc:516:run$3140 [3:0] $rtl/sol_lattice_eth_udp_rx.v:71$ternary$192_Y [0] } = { $auto$wreduce.cc:516:run$3141 [28] $auto$wreduce.cc:516:run$3141 [25] $auto$wreduce.cc:516:run$3141 [22] $auto$wreduce.cc:516:run$3141 [18:16] $auto$wreduce.cc:516:run$3141 [14:10] $auto$wreduce.cc:516:run$3141 [7:6] $auto$wreduce.cc:516:run$3141 [4:0] }
+    Consolidated identical input bits for $mux cell $rtl/sol_lattice_eth_udp_rx.v:71$ternary$188:
+      Old ports: A={ 1'0 $auto$wreduce.cc:516:run$3142 [30:0] }, B={ 1'1 $auto$opt_expr.cc:232:group_cell_inputs$3887 [12:11] $auto$wreduce.cc:516:run$3142 [28] $auto$opt_expr.cc:232:group_cell_inputs$3887 [10:9] $auto$wreduce.cc:516:run$3142 [25] $auto$opt_expr.cc:232:group_cell_inputs$3887 [8:7] $auto$wreduce.cc:516:run$3142 [22] $auto$opt_expr.cc:232:group_cell_inputs$3887 [6:4] $auto$wreduce.cc:516:run$3142 [18:16] $auto$opt_expr.cc:232:group_cell_inputs$3887 [3] $auto$wreduce.cc:516:run$3142 [14:10] $auto$opt_expr.cc:232:group_cell_inputs$3887 [2:1] $auto$wreduce.cc:516:run$3142 [7:6] $auto$opt_expr.cc:232:group_cell_inputs$3887 [0] $auto$wreduce.cc:516:run$3142 [4:0] }, Y={ $auto$wreduce.cc:516:run$3141 [30:0] $rtl/sol_lattice_eth_udp_rx.v:71$ternary$188_Y [0] }
+      New ports: A={ 1'0 $auto$wreduce.cc:516:run$3142 [30:29] $auto$wreduce.cc:516:run$3142 [27:26] $auto$wreduce.cc:516:run$3142 [24:23] $auto$wreduce.cc:516:run$3142 [21:19] $auto$wreduce.cc:516:run$3142 [15] $auto$wreduce.cc:516:run$3142 [9:8] $auto$wreduce.cc:516:run$3142 [5] }, B={ 1'1 $auto$opt_expr.cc:232:group_cell_inputs$3887 }, Y={ $auto$wreduce.cc:516:run$3141 [30:28] $auto$wreduce.cc:516:run$3141 [26:25] $auto$wreduce.cc:516:run$3141 [23:22] $auto$wreduce.cc:516:run$3141 [20:18] $auto$wreduce.cc:516:run$3141 [14] $auto$wreduce.cc:516:run$3141 [8:7] $auto$wreduce.cc:516:run$3141 [4] }
+      New connections: { $auto$wreduce.cc:516:run$3141 [27] $auto$wreduce.cc:516:run$3141 [24] $auto$wreduce.cc:516:run$3141 [21] $auto$wreduce.cc:516:run$3141 [17:15] $auto$wreduce.cc:516:run$3141 [13:9] $auto$wreduce.cc:516:run$3141 [6:5] $auto$wreduce.cc:516:run$3141 [3:0] $rtl/sol_lattice_eth_udp_rx.v:71$ternary$188_Y [0] } = { $auto$wreduce.cc:516:run$3142 [28] $auto$wreduce.cc:516:run$3142 [25] $auto$wreduce.cc:516:run$3142 [22] $auto$wreduce.cc:516:run$3142 [18:16] $auto$wreduce.cc:516:run$3142 [14:10] $auto$wreduce.cc:516:run$3142 [7:6] $auto$wreduce.cc:516:run$3142 [4:0] }
+    Consolidated identical input bits for $mux cell $rtl/sol_lattice_eth_udp_rx.v:71$ternary$184:
+      Old ports: A={ 1'0 \crc [31:8] $auto$opt_expr.cc:232:group_cell_inputs$3880 [7:1] }, B={ 1'1 $auto$opt_expr.cc:232:group_cell_inputs$3883 [12:11] \crc [29] $auto$opt_expr.cc:232:group_cell_inputs$3883 [10:9] \crc [26] $auto$opt_expr.cc:232:group_cell_inputs$3883 [8:7] \crc [23] $auto$opt_expr.cc:232:group_cell_inputs$3883 [6:4] \crc [19:17] $auto$opt_expr.cc:232:group_cell_inputs$3883 [3] \crc [15:11] $auto$opt_expr.cc:232:group_cell_inputs$3883 [2:1] \crc [8] $auto$opt_expr.cc:232:group_cell_inputs$3880 [7] $auto$opt_expr.cc:232:group_cell_inputs$3883 [0] $auto$opt_expr.cc:232:group_cell_inputs$3880 [5:1] }, Y={ $auto$wreduce.cc:516:run$3142 [30:0] $rtl/sol_lattice_eth_udp_rx.v:71$ternary$184_Y [0] }
+      New ports: A={ 1'0 \crc [31:30] \crc [28:27] \crc [25:24] \crc [22:20] \crc [16] \crc [10:9] $auto$opt_expr.cc:232:group_cell_inputs$3880 [6] }, B={ 1'1 $auto$opt_expr.cc:232:group_cell_inputs$3883 }, Y={ $auto$wreduce.cc:516:run$3142 [30:28] $auto$wreduce.cc:516:run$3142 [26:25] $auto$wreduce.cc:516:run$3142 [23:22] $auto$wreduce.cc:516:run$3142 [20:18] $auto$wreduce.cc:516:run$3142 [14] $auto$wreduce.cc:516:run$3142 [8:7] $auto$wreduce.cc:516:run$3142 [4] }
+      New connections: { $auto$wreduce.cc:516:run$3142 [27] $auto$wreduce.cc:516:run$3142 [24] $auto$wreduce.cc:516:run$3142 [21] $auto$wreduce.cc:516:run$3142 [17:15] $auto$wreduce.cc:516:run$3142 [13:9] $auto$wreduce.cc:516:run$3142 [6:5] $auto$wreduce.cc:516:run$3142 [3:0] $rtl/sol_lattice_eth_udp_rx.v:71$ternary$184_Y [0] } = { \crc [29] \crc [26] \crc [23] \crc [19:17] \crc [15:11] \crc [8] $auto$opt_expr.cc:232:group_cell_inputs$3880 [7] $auto$opt_expr.cc:232:group_cell_inputs$3880 [5:1] }
+  Optimizing cells in module \sol_lattice_eth_udp_rx.
+Performed a total of 9 changes.
+
+2.32.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sol_lattice_eth_udp_rx'.
+Computing hashes of 575 cells of `\sol_lattice_eth_udp_rx'.
+Finding duplicate cells in `\sol_lattice_eth_udp_rx'.
+Computing hashes of 574 cells of `\sol_lattice_eth_udp_rx'.
+Finding duplicate cells in `\sol_lattice_eth_udp_rx'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+2.32.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.32.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sol_lattice_eth_udp_rx..
+Removed 0 unused cells and 8 unused wires.
+<suppressed ~1 debug messages>
+
+2.32.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sol_lattice_eth_udp_rx.
+
+2.32.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.32.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \sol_lattice_eth_udp_rx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~177 debug messages>
+
+2.32.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \sol_lattice_eth_udp_rx.
+Performed a total of 0 changes.
+
+2.32.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sol_lattice_eth_udp_rx'.
+Computing hashes of 574 cells of `\sol_lattice_eth_udp_rx'.
+Finding duplicate cells in `\sol_lattice_eth_udp_rx'.
+Removed a total of 0 cells.
+
+2.32.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.32.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sol_lattice_eth_udp_rx..
+
+2.32.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sol_lattice_eth_udp_rx.
+
+2.32.16. Finished fast OPT passes. (There is nothing left to do.)
+
+2.33. Executing TECHMAP pass (map to technology primitives).
+
+2.33.1. Executing Verilog-2005 frontend: /home/box/eda_tools/oss-cad-suite/lib/../share/yosys/techmap.v
+Parsing Verilog input from `/home/box/eda_tools/oss-cad-suite/lib/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+2.33.2. Executing Verilog-2005 frontend: /home/box/eda_tools/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v
+Parsing Verilog input from `/home/box/eda_tools/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v' to AST representation.
+Generating RTLIL representation for module `\_80_ccu2c_alu'.
+Successfully finished Verilog frontend.
+
+2.33.3. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $lut.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $sdff.
+Using extmapper simplemap for cells of type $sdffe.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper maccmap for cells of type $macc_v2.
+  add \ip_totlen (16 bits, unsigned)
+  add 17'00000000000010010 (17 bits, unsigned)
+Using template $paramod$ddab720faa40d035d913770ad185ecf4a3c6ab08\_80_ccu2c_alu for cells of type $alu.
+Using template $paramod$8f00ca5ffae7aacb4fd127c662dabcdb3ad72531\_80_ccu2c_alu for cells of type $alu.
+Using template $paramod$b18e16801adf491a64caa0542270798e5d4ac6b6\_80_ccu2c_alu for cells of type $alu.
+Using template $paramod$171d7a25a18afa142d7cd9c5440effedeb7df28c\_80_ccu2c_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $or.
+Using template $paramod$bfceb922395790c0ce92e9f9b5b428d4fc72cc30\_90_alu for cells of type $alu.
+Using template $paramod$91ac1c3d230da38959672caa04368801d488af78\_80_ccu2c_alu for cells of type $alu.
+Using template $paramod$c5715a33283edd19eac79a70163472d923eaab89\_80_ccu2c_alu for cells of type $alu.
+Using template $paramod$0f73be73c484d2e8f4b8cd3e72e3f7b292b34620\_80_ccu2c_alu for cells of type $alu.
+Using template $paramod$5e6c8fc6a3c38b75d4f7296fe88fe2272db87204\_80_ccu2c_alu for cells of type $alu.
+Using template $paramod$c15aee48e26a714a5f3d013cd387ce60c26c192c\_80_ccu2c_alu for cells of type $alu.
+Using template $paramod$66ec77ad03fd12c9dabfacff9efd0d4e34f37640\_80_ccu2c_alu for cells of type $alu.
+Using template $paramod$d865e08a1072904410537366de76463bde0f0d04\_80_ccu2c_alu for cells of type $alu.
+Using template $paramod$0ae6dcbc606d0267ec97d3ccf20343286af3366c\_80_ccu2c_alu for cells of type $alu.
+Using template $paramod$19189243523493d505a4933d1bad417c570ea8a6\_80_ccu2c_alu for cells of type $alu.
+Using template $paramod$943564b9366bbc392bf4bbc801aa0a2d7742a4e0\_80_ccu2c_alu for cells of type $alu.
+Using template $paramod$a7c9751983153561a93ce14686d50c76f61be0fb\_80_ccu2c_alu for cells of type $alu.
+Using template $paramod$754650b284649a026620fc6856e5b6886cbfe794\_80_ccu2c_alu for cells of type $alu.
+Using template $paramod$c28ee2be3bc0e7d385fb566edd796bc91d15f849\_80_ccu2c_alu for cells of type $alu.
+Using template $paramod$484d51534650924b7ed4c69e46eed3a56904771f\_80_ccu2c_alu for cells of type $alu.
+Using template $paramod$94b2d39efe5cee36393111e3a7a149e3dba7e8c5\_80_ccu2c_alu for cells of type $alu.
+Using template $paramod$bfd8bd45a9c0c072107dc68434451a8835814ae0\_80_ccu2c_alu for cells of type $alu.
+Using template $paramod$403a3c2fa431a154c52a6a5429d7a6260b5d144f\_80_ccu2c_alu for cells of type $alu.
+Using template $paramod$50421b562f8eb1318d93ca56f0d931d9bef85d75\_80_ccu2c_alu for cells of type $alu.
+Using template $paramod$8742280fdebca84e1c87f2a86ed84f62d558f4cc\_90_alu for cells of type $alu.
+Using template $paramod$befd47b1c77b68561d11d0cb61a0fae29b79f34c\_80_ccu2c_alu for cells of type $alu.
+Using template $paramod$2116a631f856d4d4902c2618dca73dafa3b8c9c0\_90_alu for cells of type $alu.
+Using template $paramod$a1bc51c02ce12ac21eb18988e83292af48ed7d72\_80_ccu2c_alu for cells of type $alu.
+Using template $paramod$dbcdc7e8aa1a4080cea2deda6fdc8772064f4d90\_80_ccu2c_alu for cells of type $alu.
+Using template $paramod$2f5fb04daf2da94d981bf9455fa4454c6ec8b705\_80_ccu2c_alu for cells of type $alu.
+Using template $paramod$d4fbf181fbf74ad2c33c84c81168c20bdbe88f93\_80_ccu2c_alu for cells of type $alu.
+Using template $paramod$6a42b6fefed750f8a1c58eab59479d960557103c\_80_ccu2c_alu for cells of type $alu.
+Using template $paramod$5e23d2e0f07f5403e3d2c5b606bab0c16e4174c1\_80_ccu2c_alu for cells of type $alu.
+Using template $paramod$175e67c02b86e96b1288b9dc100122520d7240d8\_90_alu for cells of type $alu.
+Using template $paramod$34103f50f0bea69466729e889f608a9d0448ef9b\_80_ccu2c_alu for cells of type $alu.
+Using template $paramod$f30f8fc2e30bd83d28cb1ad43b9d9ec083109075\_80_ccu2c_alu for cells of type $alu.
+Using template $paramod$99f84fe1e34117baf970301335fa146f92b93eb7\_80_ccu2c_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $dff.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod$fc972a7a46956c1788f3cb5257b53c8f1df2d0cc\_90_alu for cells of type $alu.
+Using template $paramod$00298f3f8094950cb9a5ff2fda48d0d8bde8806c\_80_ccu2c_alu for cells of type $alu.
+Using template $paramod$3bb72ad0665cdca279bbc49ed6a39f403f16497f\_80_ccu2c_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000100 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000100 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000011 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000011 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000010 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000010 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000001 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000001 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~3732 debug messages>
+
+2.34. Executing OPT pass (performing simple optimizations).
+
+2.34.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sol_lattice_eth_udp_rx.
+<suppressed ~3644 debug messages>
+
+2.34.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sol_lattice_eth_udp_rx'.
+Computing hashes of 4249 cells of `\sol_lattice_eth_udp_rx'.
+Finding duplicate cells in `\sol_lattice_eth_udp_rx'.
+Computing hashes of 3669 cells of `\sol_lattice_eth_udp_rx'.
+Finding duplicate cells in `\sol_lattice_eth_udp_rx'.
+Computing hashes of 3494 cells of `\sol_lattice_eth_udp_rx'.
+Finding duplicate cells in `\sol_lattice_eth_udp_rx'.
+Computing hashes of 3436 cells of `\sol_lattice_eth_udp_rx'.
+Finding duplicate cells in `\sol_lattice_eth_udp_rx'.
+Computing hashes of 3422 cells of `\sol_lattice_eth_udp_rx'.
+Finding duplicate cells in `\sol_lattice_eth_udp_rx'.
+<suppressed ~2481 debug messages>
+Removed a total of 827 cells.
+
+2.34.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.34.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sol_lattice_eth_udp_rx..
+Removed 829 unused cells and 3545 unused wires.
+<suppressed ~830 debug messages>
+
+2.34.5. Finished fast OPT passes.
+
+2.35. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sol_lattice_eth_udp_rx..
+
+2.36. Executing DFFLEGALIZE pass (convert FFs and LATCHes to types supported by the target).
+
+2.37. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sol_lattice_eth_udp_rx'.
+Computing hashes of 2593 cells of `\sol_lattice_eth_udp_rx'.
+Finding duplicate cells in `\sol_lattice_eth_udp_rx'.
+Removed a total of 0 cells.
+
+2.38. Executing TECHMAP pass (map to technology primitives).
+
+2.38.1. Executing Verilog-2005 frontend: /home/box/eda_tools/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v
+Parsing Verilog input from `/home/box/eda_tools/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v' to AST representation.
+Generating RTLIL representation for module `$_DFF_N_'.
+Generating RTLIL representation for module `$_DFF_P_'.
+Generating RTLIL representation for module `$_DFFE_NN_'.
+Generating RTLIL representation for module `$_DFFE_PN_'.
+Generating RTLIL representation for module `$_DFFE_NP_'.
+Generating RTLIL representation for module `$_DFFE_PP_'.
+Generating RTLIL representation for module `$_DFF_NP0_'.
+Generating RTLIL representation for module `$_DFF_NP1_'.
+Generating RTLIL representation for module `$_DFF_PP0_'.
+Generating RTLIL representation for module `$_DFF_PP1_'.
+Generating RTLIL representation for module `$_SDFF_NP0_'.
+Generating RTLIL representation for module `$_SDFF_NP1_'.
+Generating RTLIL representation for module `$_SDFF_PP0_'.
+Generating RTLIL representation for module `$_SDFF_PP1_'.
+Generating RTLIL representation for module `$_DFFE_NP0P_'.
+Generating RTLIL representation for module `$_DFFE_NP1P_'.
+Generating RTLIL representation for module `$_DFFE_PP0P_'.
+Generating RTLIL representation for module `$_DFFE_PP1P_'.
+Generating RTLIL representation for module `$_DFFE_NP0N_'.
+Generating RTLIL representation for module `$_DFFE_NP1N_'.
+Generating RTLIL representation for module `$_DFFE_PP0N_'.
+Generating RTLIL representation for module `$_DFFE_PP1N_'.
+Generating RTLIL representation for module `$_SDFFE_NP0P_'.
+Generating RTLIL representation for module `$_SDFFE_NP1P_'.
+Generating RTLIL representation for module `$_SDFFE_PP0P_'.
+Generating RTLIL representation for module `$_SDFFE_PP1P_'.
+Generating RTLIL representation for module `$_SDFFE_NP0N_'.
+Generating RTLIL representation for module `$_SDFFE_NP1N_'.
+Generating RTLIL representation for module `$_SDFFE_PP0N_'.
+Generating RTLIL representation for module `$_SDFFE_PP1N_'.
+Generating RTLIL representation for module `$_ALDFF_NP_'.
+Generating RTLIL representation for module `$_ALDFF_PP_'.
+Generating RTLIL representation for module `$_ALDFFE_NPN_'.
+Generating RTLIL representation for module `$_ALDFFE_NPP_'.
+Generating RTLIL representation for module `$_ALDFFE_PPN_'.
+Generating RTLIL representation for module `$_ALDFFE_PPP_'.
+Generating RTLIL representation for module `\FD1P3AX'.
+Generating RTLIL representation for module `\FD1P3AY'.
+Generating RTLIL representation for module `\FD1P3BX'.
+Generating RTLIL representation for module `\FD1P3DX'.
+Generating RTLIL representation for module `\FD1P3IX'.
+Generating RTLIL representation for module `\FD1P3JX'.
+Generating RTLIL representation for module `\FD1S3AX'.
+Generating RTLIL representation for module `\FD1S3AY'.
+Generating RTLIL representation for module `\FD1S3BX'.
+Generating RTLIL representation for module `\FD1S3DX'.
+Generating RTLIL representation for module `\FD1S3IX'.
+Generating RTLIL representation for module `\FD1S3JX'.
+Generating RTLIL representation for module `\IFS1P3BX'.
+Generating RTLIL representation for module `\IFS1P3DX'.
+Generating RTLIL representation for module `\IFS1P3IX'.
+Generating RTLIL representation for module `\IFS1P3JX'.
+Generating RTLIL representation for module `\OFS1P3BX'.
+Generating RTLIL representation for module `\OFS1P3DX'.
+Generating RTLIL representation for module `\OFS1P3IX'.
+Generating RTLIL representation for module `\OFS1P3JX'.
+Generating RTLIL representation for module `\IB'.
+Generating RTLIL representation for module `\IBPU'.
+Generating RTLIL representation for module `\IBPD'.
+Generating RTLIL representation for module `\OB'.
+Generating RTLIL representation for module `\OBZ'.
+Generating RTLIL representation for module `\OBZPU'.
+Generating RTLIL representation for module `\OBZPD'.
+Generating RTLIL representation for module `\OBCO'.
+Generating RTLIL representation for module `\BB'.
+Generating RTLIL representation for module `\BBPU'.
+Generating RTLIL representation for module `\BBPD'.
+Generating RTLIL representation for module `\ILVDS'.
+Generating RTLIL representation for module `\OLVDS'.
+Successfully finished Verilog frontend.
+
+2.38.2. Continuing TECHMAP pass.
+Using template $_SDFF_PP0_ for cells of type $_SDFF_PP0_.
+Using template $_SDFFE_PP0P_ for cells of type $_SDFFE_PP0P_.
+Using template $_SDFFE_PP1P_ for cells of type $_SDFFE_PP1P_.
+Using template $paramod$_DFF_P_\_TECHMAP_WIREINIT_Q_=1'x for cells of type $_DFF_P_.
+No more expansions possible.
+<suppressed ~624 debug messages>
+
+2.39. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sol_lattice_eth_udp_rx.
+<suppressed ~2 debug messages>
+
+2.40. Executing SIMPLEMAP pass (map simple cells to gate primitives).
+
+2.41. Executing LATTICE_GSR pass (implement FF init values).
+Handling GSR in sol_lattice_eth_udp_rx.
+
+2.42. Executing ATTRMVCP pass (move or copy attributes).
+
+2.43. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sol_lattice_eth_udp_rx..
+Removed 0 unused cells and 3238 unused wires.
+<suppressed ~1 debug messages>
+
+2.44. Executing CHECK pass (checking for obvious problems).
+Checking module sol_lattice_eth_udp_rx...
+Found and reported 0 problems.
+
+2.45. Executing TECHMAP pass (map to technology primitives).
+
+2.45.1. Executing Verilog-2005 frontend: /home/box/eda_tools/oss-cad-suite/lib/../share/yosys/lattice/latches_map.v
+Parsing Verilog input from `/home/box/eda_tools/oss-cad-suite/lib/../share/yosys/lattice/latches_map.v' to AST representation.
+Generating RTLIL representation for module `$_DLATCH_N_'.
+Generating RTLIL representation for module `$_DLATCH_P_'.
+Successfully finished Verilog frontend.
+
+2.45.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~4 debug messages>
+
+2.46. Executing ABC9 pass.
+
+2.46.1. Executing ABC9_OPS pass (helper functions for ABC9).
+
+2.46.2. Executing ABC9_OPS pass (helper functions for ABC9).
+
+2.46.3. Executing SCC pass (detecting logic loops).
+Found 0 SCCs in module sol_lattice_eth_udp_rx.
+Found 0 SCCs.
+
+2.46.4. Executing ABC9_OPS pass (helper functions for ABC9).
+
+2.46.5. Executing TECHMAP pass (map to technology primitives).
+
+2.46.5.1. Executing Verilog-2005 frontend: /home/box/eda_tools/oss-cad-suite/lib/../share/yosys/techmap.v
+Parsing Verilog input from `/home/box/eda_tools/oss-cad-suite/lib/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+2.46.5.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~166 debug messages>
+
+2.46.6. Executing OPT pass (performing simple optimizations).
+
+2.46.6.1. Executing OPT_EXPR pass (perform const folding).
+
+2.46.6.2. Executing OPT_MERGE pass (detect identical cells).
+Removed a total of 0 cells.
+
+2.46.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Removed 0 multiplexer ports.
+
+2.46.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+Performed a total of 0 changes.
+
+2.46.6.5. Executing OPT_MERGE pass (detect identical cells).
+Removed a total of 0 cells.
+
+2.46.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.46.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+
+2.46.6.8. Executing OPT_EXPR pass (perform const folding).
+
+2.46.6.9. Finished fast OPT passes. (There is nothing left to do.)
+
+2.46.7. Executing TECHMAP pass (map to technology primitives).
+
+2.46.7.1. Executing Verilog-2005 frontend: /home/box/eda_tools/oss-cad-suite/lib/../share/yosys/abc9_map.v
+Parsing Verilog input from `/home/box/eda_tools/oss-cad-suite/lib/../share/yosys/abc9_map.v' to AST representation.
+Lexer warning: The SystemVerilog keyword `bit' (at /home/box/eda_tools/oss-cad-suite/lib/../share/yosys/abc9_map.v:35) is not recognized unless read_verilog is called with -sv!
+Generating RTLIL representation for module `$__ABC9_BARRIER_MAP'.
+Successfully finished Verilog frontend.
+
+2.46.7.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~3 debug messages>
+
+2.46.8. Executing Verilog-2005 frontend: /home/box/eda_tools/oss-cad-suite/lib/../share/yosys/abc9_model.v
+Parsing Verilog input from `/home/box/eda_tools/oss-cad-suite/lib/../share/yosys/abc9_model.v' to AST representation.
+Generating RTLIL representation for module `$__ABC9_DELAY'.
+Generating RTLIL representation for module `$__ABC9_BARRIER'.
+Generating RTLIL representation for module `$__ABC9_SCC_BREAKER'.
+Generating RTLIL representation for module `$__DFF_N__$abc9_flop'.
+Generating RTLIL representation for module `$__DFF_P__$abc9_flop'.
+Successfully finished Verilog frontend.
+
+2.46.9. Executing ABC9_OPS pass (helper functions for ABC9).
+<suppressed ~2 debug messages>
+
+2.46.10. Executing ABC9_OPS pass (helper functions for ABC9).
+
+2.46.11. Executing ABC9_OPS pass (helper functions for ABC9).
+<suppressed ~2 debug messages>
+
+2.46.12. Executing TECHMAP pass (map to technology primitives).
+
+2.46.12.1. Executing Verilog-2005 frontend: /home/box/eda_tools/oss-cad-suite/lib/../share/yosys/techmap.v
+Parsing Verilog input from `/home/box/eda_tools/oss-cad-suite/lib/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+2.46.12.2. Continuing TECHMAP pass.
+Using template $paramod$838872d5a4bab89607f53482b205c0fd50d8b82e\CCU2C for cells of type $paramod$838872d5a4bab89607f53482b205c0fd50d8b82e\CCU2C.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\LUT2\INIT=4'1010 for cells of type LUT2.
+Using template $paramod\LUT4\INIT=16'1001011010101010 for cells of type LUT4.
+Using extmapper simplemap for cells of type $mux.
+No more expansions possible.
+<suppressed ~204 debug messages>
+
+2.46.13. Executing OPT pass (performing simple optimizations).
+
+2.46.13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sol_lattice_eth_udp_rx.
+<suppressed ~18 debug messages>
+
+2.46.13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sol_lattice_eth_udp_rx'.
+Computing hashes of 59 cells of `\sol_lattice_eth_udp_rx'.
+Finding duplicate cells in `\sol_lattice_eth_udp_rx'.
+Computing hashes of 57 cells of `\sol_lattice_eth_udp_rx'.
+Finding duplicate cells in `\sol_lattice_eth_udp_rx'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+2.46.13.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \sol_lattice_eth_udp_rx..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+2.46.13.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \sol_lattice_eth_udp_rx.
+Performed a total of 0 changes.
+
+2.46.13.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sol_lattice_eth_udp_rx'.
+Computing hashes of 57 cells of `\sol_lattice_eth_udp_rx'.
+Finding duplicate cells in `\sol_lattice_eth_udp_rx'.
+Removed a total of 0 cells.
+
+2.46.13.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.46.13.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sol_lattice_eth_udp_rx..
+Removed 0 unused cells and 55 unused wires.
+<suppressed ~1 debug messages>
+
+2.46.13.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sol_lattice_eth_udp_rx.
+
+2.46.13.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.46.13.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \sol_lattice_eth_udp_rx..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+2.46.13.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \sol_lattice_eth_udp_rx.
+Performed a total of 0 changes.
+
+2.46.13.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sol_lattice_eth_udp_rx'.
+Computing hashes of 57 cells of `\sol_lattice_eth_udp_rx'.
+Finding duplicate cells in `\sol_lattice_eth_udp_rx'.
+Removed a total of 0 cells.
+
+2.46.13.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.46.13.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sol_lattice_eth_udp_rx..
+
+2.46.13.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sol_lattice_eth_udp_rx.
+
+2.46.13.16. Finished fast OPT passes. (There is nothing left to do.)
+
+2.46.14. Executing AIGMAP pass (map logic to AIG).
+Module sol_lattice_eth_udp_rx: replaced 904 cells with 4870 new cells, skipped 1689 cells.
+  replaced 3 cell types:
+     313 $_MUX_
+     486 $_OR_
+     105 $_XOR_
+  not replaced 5 cell types:
+     389 $_AND_
+     392 $_NOT_
+     544 TRELLIS_FF
+       2 DP16KD
+     362 $paramod$838872d5a4bab89607f53482b205c0fd50d8b82e\CCU2C
+
+2.46.14.1. Executing ABC9_OPS pass (helper functions for ABC9).
+
+2.46.14.2. Executing ABC9_OPS pass (helper functions for ABC9).
+
+2.46.14.3. Executing XAIGER2 backend.
+<suppressed ~1129 debug messages>
+Extracted 3610 AND gates and 0 wires from module `sol_lattice_eth_udp_rx' to a netlist network with 1707 inputs and 6130 outputs.
+
+2.46.14.4. Executing ABC9_EXE pass (technology mapping using ABC9).
+
+2.46.14.5. Executing ABC9.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_lut <abc-temp-dir>/input.lut 
+ABC: + read_box <abc-temp-dir>/input.box 
+ABC: + &read <abc-temp-dir>/input.xaig 
+ABC: + &ps 
+ABC: <abc-temp-dir>/input : i/o =    621/   2872  and =    1869  lev =   35 (1.18)  mem = 0.14 MB  box = 362  bb = 0
+ABC: Warning: AIG with boxes has internal fanout in 0 complex flops and 1 carries.
+ABC: + &scorr 
+ABC: Warning: The network is combinational.
+ABC: + &sweep 
+ABC: + &dc2 
+ABC: + &dch -f -r 
+ABC: + &ps 
+ABC: <abc-temp-dir>/input : i/o =    621/   2872  and =    2410  lev =   33 (1.01)  mem = 0.14 MB  ch =  223  box = 319  bb = 0
+ABC: cst =       0  cls =    205  lit =     223  unused =    3560  proof =     0
+ABC: Warning: AIG with boxes has internal fanout in 0 complex flops and 1 carries.
+ABC: + &if -W 300 -v 
+ABC: K = 7. Memory (bytes): Truth =    0. Cut =   80. Obj =  160. Set =  816. CutMin = no
+ABC: Node =    2410.  Ch =   205.  Total mem =    1.63 MB. Peak cut mem =    0.08 MB.
+ABC: P:  Del = 4737.00.  Ar =    1663.0.  Edge =     2157.  Cut =    27468.  T =     0.00 sec
+ABC: P:  Del = 4737.00.  Ar =    1669.0.  Edge =     2161.  Cut =    27047.  T =     0.00 sec
+ABC: P:  Del = 4737.00.  Ar =     762.0.  Edge =     1849.  Cut =    43188.  T =     0.01 sec
+ABC: F:  Del = 4737.00.  Ar =     564.0.  Edge =     1589.  Cut =    40021.  T =     0.01 sec
+ABC: A:  Del = 4737.00.  Ar =     527.0.  Edge =     1478.  Cut =    41889.  T =     0.01 sec
+ABC: A:  Del = 4737.00.  Ar =     524.0.  Edge =     1474.  Cut =    41909.  T =     0.01 sec
+ABC: Total time =     0.05 sec
+ABC: + &write -n <abc-temp-dir>/output.aig 
+ABC: + &mfs 
+ABC: + &ps -l 
+ABC: <abc-temp-dir>/input : i/o =    621/   2872  and =    1413  lev =   17 (1.10)  mem = 0.16 MB  box = 291  bb = 0
+ABC: Mapping (K=6)  :  lut =    398  edge =    1351  lev =    8 (0.58)  levB =   17  mem = 0.04 MB
+ABC: LUT = 398 : 2=111 27.9 %  3=74 18.6 %  4=165 41.5 %  5=41 10.3 %  6=7 1.8 %  Ave = 3.39
+ABC: Warning: AIG with boxes has internal fanout in 0 complex flops and 1 carries.
+ABC: + &write -n <abc-temp-dir>/output.aig 
+ABC: + &verify -y 
+ABC: Networks are equivalent.  Time =     0.30 sec
+ABC: + &write -n <abc-temp-dir>/output.aig 
+ABC: + time 
+ABC: elapse: 0.91 seconds, total: 0.91 seconds
+
+2.46.14.6. Executing AIGER frontend.
+<suppressed ~10 debug messages>
+Removed 2103 unused cells and 6614 unused wires.
+
+2.46.14.7. Executing ABC_OPS_REINTEGRATE pass (reintegrate ABC mapped design into module).
+ABC RESULTS:              $lut cells:      411
+ABC RESULTS:   $paramod$838872d5a4bab89607f53482b205c0fd50d8b82e\CCU2C cells:      291
+ABC RESULTS:           input signals:      349
+ABC RESULTS:          output signals:       10
+<suppressed ~3564 debug messages>
+Removing temp directory.
+
+2.46.15. Executing TECHMAP pass (map to technology primitives).
+
+2.46.15.1. Executing Verilog-2005 frontend: /home/box/eda_tools/oss-cad-suite/lib/../share/yosys/abc9_unmap.v
+Parsing Verilog input from `/home/box/eda_tools/oss-cad-suite/lib/../share/yosys/abc9_unmap.v' to AST representation.
+Generating RTLIL representation for module `$__DFF_x__$abc9_flop'.
+Generating RTLIL representation for module `$__ABC9_SCC_BREAKER'.
+Generating RTLIL representation for module `$__ABC9_BARRIER'.
+Successfully finished Verilog frontend.
+
+2.46.15.2. Continuing TECHMAP pass.
+Using template $paramod$838872d5a4bab89607f53482b205c0fd50d8b82e\CCU2C for cells of type $paramod$838872d5a4bab89607f53482b205c0fd50d8b82e\CCU2C.
+No more expansions possible.
+<suppressed ~298 debug messages>
+Removed 36 unused cells and 8266 unused wires.
+
+2.47. Executing TECHMAP pass (map to technology primitives).
+
+2.47.1. Executing Verilog-2005 frontend: /home/box/eda_tools/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v
+Parsing Verilog input from `/home/box/eda_tools/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v' to AST representation.
+Generating RTLIL representation for module `$_DFF_N_'.
+Generating RTLIL representation for module `$_DFF_P_'.
+Generating RTLIL representation for module `$_DFFE_NN_'.
+Generating RTLIL representation for module `$_DFFE_PN_'.
+Generating RTLIL representation for module `$_DFFE_NP_'.
+Generating RTLIL representation for module `$_DFFE_PP_'.
+Generating RTLIL representation for module `$_DFF_NP0_'.
+Generating RTLIL representation for module `$_DFF_NP1_'.
+Generating RTLIL representation for module `$_DFF_PP0_'.
+Generating RTLIL representation for module `$_DFF_PP1_'.
+Generating RTLIL representation for module `$_SDFF_NP0_'.
+Generating RTLIL representation for module `$_SDFF_NP1_'.
+Generating RTLIL representation for module `$_SDFF_PP0_'.
+Generating RTLIL representation for module `$_SDFF_PP1_'.
+Generating RTLIL representation for module `$_DFFE_NP0P_'.
+Generating RTLIL representation for module `$_DFFE_NP1P_'.
+Generating RTLIL representation for module `$_DFFE_PP0P_'.
+Generating RTLIL representation for module `$_DFFE_PP1P_'.
+Generating RTLIL representation for module `$_DFFE_NP0N_'.
+Generating RTLIL representation for module `$_DFFE_NP1N_'.
+Generating RTLIL representation for module `$_DFFE_PP0N_'.
+Generating RTLIL representation for module `$_DFFE_PP1N_'.
+Generating RTLIL representation for module `$_SDFFE_NP0P_'.
+Generating RTLIL representation for module `$_SDFFE_NP1P_'.
+Generating RTLIL representation for module `$_SDFFE_PP0P_'.
+Generating RTLIL representation for module `$_SDFFE_PP1P_'.
+Generating RTLIL representation for module `$_SDFFE_NP0N_'.
+Generating RTLIL representation for module `$_SDFFE_NP1N_'.
+Generating RTLIL representation for module `$_SDFFE_PP0N_'.
+Generating RTLIL representation for module `$_SDFFE_PP1N_'.
+Generating RTLIL representation for module `$_ALDFF_NP_'.
+Generating RTLIL representation for module `$_ALDFF_PP_'.
+Generating RTLIL representation for module `$_ALDFFE_NPN_'.
+Generating RTLIL representation for module `$_ALDFFE_NPP_'.
+Generating RTLIL representation for module `$_ALDFFE_PPN_'.
+Generating RTLIL representation for module `$_ALDFFE_PPP_'.
+Generating RTLIL representation for module `\FD1P3AX'.
+Generating RTLIL representation for module `\FD1P3AY'.
+Generating RTLIL representation for module `\FD1P3BX'.
+Generating RTLIL representation for module `\FD1P3DX'.
+Generating RTLIL representation for module `\FD1P3IX'.
+Generating RTLIL representation for module `\FD1P3JX'.
+Generating RTLIL representation for module `\FD1S3AX'.
+Generating RTLIL representation for module `\FD1S3AY'.
+Generating RTLIL representation for module `\FD1S3BX'.
+Generating RTLIL representation for module `\FD1S3DX'.
+Generating RTLIL representation for module `\FD1S3IX'.
+Generating RTLIL representation for module `\FD1S3JX'.
+Generating RTLIL representation for module `\IFS1P3BX'.
+Generating RTLIL representation for module `\IFS1P3DX'.
+Generating RTLIL representation for module `\IFS1P3IX'.
+Generating RTLIL representation for module `\IFS1P3JX'.
+Generating RTLIL representation for module `\OFS1P3BX'.
+Generating RTLIL representation for module `\OFS1P3DX'.
+Generating RTLIL representation for module `\OFS1P3IX'.
+Generating RTLIL representation for module `\OFS1P3JX'.
+Generating RTLIL representation for module `\IB'.
+Generating RTLIL representation for module `\IBPU'.
+Generating RTLIL representation for module `\IBPD'.
+Generating RTLIL representation for module `\OB'.
+Generating RTLIL representation for module `\OBZ'.
+Generating RTLIL representation for module `\OBZPU'.
+Generating RTLIL representation for module `\OBZPD'.
+Generating RTLIL representation for module `\OBCO'.
+Generating RTLIL representation for module `\BB'.
+Generating RTLIL representation for module `\BBPU'.
+Generating RTLIL representation for module `\BBPD'.
+Generating RTLIL representation for module `\ILVDS'.
+Generating RTLIL representation for module `\OLVDS'.
+Generating RTLIL representation for module `$lut'.
+Successfully finished Verilog frontend.
+
+2.47.2. Continuing TECHMAP pass.
+Using template $paramod$571404c0889eaf57f492cb5e37f8acb5df5852f9$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'1000 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00000001 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00100000 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10000000 for cells of type $lut.
+Using template $paramod$c28567469ea66f93bb992c5b70c6e74beb4a0a83$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0001 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'01000000 for cells of type $lut.
+Using template $paramod$7b733f5b3466ec911060896fccc5c2626cbe3d64$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00001110 for cells of type $lut.
+Using template $paramod$8d7a8d6e3356de09670738ba85f2c6b874f6b06d$lut for cells of type $lut.
+Using template $paramod$8512f4fb47fa9596f76cdbe5b407a5b54df368e7$lut for cells of type $lut.
+Using template $paramod$85b779ce5ab505dbf25e5e046fb43ca2b76b878b$lut for cells of type $lut.
+Using template $paramod$7d61763953eb3e991fa8700dc6ce562941d77665$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0010 for cells of type $lut.
+Using template $paramod$bc43a05ed2b970c7f375bb5185b7c90c71edebac$lut for cells of type $lut.
+Using template $paramod$f5c0092d1991aa1f3da81a7e0c03352a48424662$lut for cells of type $lut.
+Using template $paramod$03a95d09d3ad23cff2cfd1e0252a3e3487142c41$lut for cells of type $lut.
+Using template $paramod$5ac38ca212ec770ed6a58bd59c51a3bf87669e61$lut for cells of type $lut.
+Using template $paramod$4cf5305612d86489c1a6171729557670bf08582e$lut for cells of type $lut.
+Using template $paramod$608dd16dc32d2f2ddc78fc944a6ad2d8f265b97a$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'1001 for cells of type $lut.
+Using template $paramod$ec07f456b8c189d0ea54880bb347ca586cf6befe$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0111 for cells of type $lut.
+Using template $paramod$d6ca727e39f31d51d29072e0f33aa09c65e37336$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00011011 for cells of type $lut.
+Using template $paramod$bba54c1ef87367812b4c15f4aed5ac70773df775$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00001000 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00010000 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0110 for cells of type $lut.
+Using template $paramod$464d286cc302627c2e44b6c4a8450c9bebc28389$lut for cells of type $lut.
+Using template $paramod$b287726797d0722f64e731f1134f7c05af8f1578$lut for cells of type $lut.
+Using template $paramod$df196ed0a1da5c4a58c5e08a1dac304fd3fccaab$lut for cells of type $lut.
+Using template $paramod$272652f6c6fbe9a75eff76e45cc7e2788835518b$lut for cells of type $lut.
+Using template $paramod$4282def8dbd6df3d1248ad282c629bee684502c2$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10010110 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'1101 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10101100 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0100 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10101000 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00000100 for cells of type $lut.
+Using template $paramod$3548f6e93628807ae6cc989ec88fe8ae640cb47a$lut for cells of type $lut.
+Using template $paramod$1f04ae8ac78d3345a00a9268caa45e1ed8f38ca9$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10111000 for cells of type $lut.
+Using template $paramod$c4fe0d52e4fa3d649d75cb9587992cb08e44f263$lut for cells of type $lut.
+Using template $paramod$1546917a271294352d635c5cae87ef91dd8e1f72$lut for cells of type $lut.
+Using template $paramod$857512ea84a5fe5464efcd374b77666399ea78e1$lut for cells of type $lut.
+Using template $paramod$658b9ed803f0d3d335616d3858b53e0a2522f1e8$lut for cells of type $lut.
+Using template $paramod$6e238df02989b317f10820a22773676e71120644$lut for cells of type $lut.
+Using template $paramod$6023c671e114c4eb0467aa8a0b08e183f33ec2fd$lut for cells of type $lut.
+Using template $paramod$251994398653c4cf8de320f1e306e535d5d2d624$lut for cells of type $lut.
+Using template $paramod$a5516fc31d1e552de2435200bb732b4d4ad63a9c$lut for cells of type $lut.
+Using template $paramod$9bdc414229f06e785dc8fd97a243faa9336e164a$lut for cells of type $lut.
+Using template $paramod$f9813472aa48e533b3838c6f2316dc2e78c66111$lut for cells of type $lut.
+Using template $paramod$6d6beead1425af15cf78b27fd9b11b41b5d4bce8$lut for cells of type $lut.
+Using template $paramod$e51a8a571bee774247b38f52d6e85fd62ae52cea$lut for cells of type $lut.
+Using template $paramod$219494344647421fe955d970bc89b050ee0bb66b$lut for cells of type $lut.
+Using template $paramod$ba7c22fadfbf9ee7abcb895a21403114111dd201$lut for cells of type $lut.
+Using template $paramod$66caeb00a39d236782a97659e3bd99621b74681b$lut for cells of type $lut.
+Using template $paramod$5e9374f44a27c3f8a1c38af244ec43ceb4fb8d4f$lut for cells of type $lut.
+Using template $paramod$71d09d8354f5555fb54ab0bd4f3934a22c793990$lut for cells of type $lut.
+Using template $paramod$8adf7fbd410d2cc654c288d5be5f7508ee8809b0$lut for cells of type $lut.
+Using template $paramod$c28a8b7ce0535d090c4cfb52e9c74affd52b110c$lut for cells of type $lut.
+Using template $paramod$e6cfc2a250ad5b0b3da266fa46a057a6eca6e3d9$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00010011 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00101010 for cells of type $lut.
+Using template $paramod$a1fe2c7ab594eb4c718017658025b4c5d2429418$lut for cells of type $lut.
+Using template $paramod$09194da5f2c8e08bed8f609fd0e254d8629b24b3$lut for cells of type $lut.
+Using template $paramod$30305e55a780880b9c824fe3509a4d981acb0f2b$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11001000 for cells of type $lut.
+Using template $paramod$364c9ffbffac467d60dfec81bba4e18476c15602$lut for cells of type $lut.
+Using template $paramod$949912d41b6703327b37a3cbe8a7a7bc923219b7$lut for cells of type $lut.
+Using template $paramod$6b0849254d6c87461fb93e37cc18f089f61eb912$lut for cells of type $lut.
+Using template $paramod$cad45b6c9da81941161a13849773fe2ed4bc1c6f$lut for cells of type $lut.
+Using template $paramod$47d363ae7b1a0e81207e02fe31af85b6bf36a2ac$lut for cells of type $lut.
+Using template $paramod$eba7de026ff587370e320127e266317dae097a89$lut for cells of type $lut.
+Using template $paramod$756861dd4dfe0a5b9de37af2241117b1958e2ffe$lut for cells of type $lut.
+Using template $paramod$2645ed3928f2726e8ccb403cb23252de43b617d7$lut for cells of type $lut.
+Using template $paramod$e57bcb018bfe8170bc04f13a73befe2def28cdf3$lut for cells of type $lut.
+Using template $paramod$413d040dcd860cd74ca61a70644516a95d328ae7$lut for cells of type $lut.
+Using template $paramod$5321e04f7ce32c091123c3570ab562efb1c81402$lut for cells of type $lut.
+Using template $paramod$101238f3d8d49ab12a9b49a2f01cd503b26e9c61$lut for cells of type $lut.
+Using template $paramod$626c926c090c24ceb89df275614206a0a54168a8$lut for cells of type $lut.
+Using template $paramod$1b53a9695a0f80de7517b50863b438fd2b7f56da$lut for cells of type $lut.
+Using template $paramod$2618c14f50de9b2a6aa0ccab0156e07c638c5826$lut for cells of type $lut.
+Using template $paramod$f8f936973763b50abc6184b90d0dd7afe353b9bd$lut for cells of type $lut.
+Using template $paramod$234fd643079033ba0cbc98ff572df9b7b7a0dc86$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10010000 for cells of type $lut.
+Using template $paramod$d315acbf930db7c20b3f4ac2dad3b7982b1f437c$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10001100 for cells of type $lut.
+Using template $paramod$fca001e3e0b52158a872e76e56c01ec10dfbb1de$lut for cells of type $lut.
+Using template $paramod$f39aea115774dc28bc4ecb6a8703546af7469425$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11010000 for cells of type $lut.
+Using template $paramod$0755d453329e4e7bd3760101ee6c644e0a7a5e98$lut for cells of type $lut.
+Using template $paramod$717aa2356b817d19014aa188ddd39acca93d7af0$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'01101001 for cells of type $lut.
+Using template $paramod$00a24eb6998ae4ed92d9c2727b1d82651e3807d6$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11100100 for cells of type $lut.
+Using template $paramod$01b636f2759ab594c2741266b3c22685988e291c$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11000100 for cells of type $lut.
+Using template $paramod$62b538ef8757cc8427a479d3fc2ed28572d76602$lut for cells of type $lut.
+Using template $paramod$47a8214374025465e226fa66bee690ff33268a25$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'01110000 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00000010 for cells of type $lut.
+Using template $paramod$50c95f1c6683a76ee1a25cecdd775ea6a577d48d$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'01100000 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'1110 for cells of type $lut.
+Using template $paramod$3331a91b4e24483a258fc0d47474cffbd93ab577$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000001\LUT=2'01 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'01111101 for cells of type $lut.
+Using template $paramod$bbe4e28161569fdcb4a91ee1a318bd4caf37f441$lut for cells of type $lut.
+Using template $paramod$767cbac90cffa8d3af478664aab6ffe9bb8a8304$lut for cells of type $lut.
+Using template $paramod$95d6665e61d1e1d4567e1afe123e7df0c1574e8c$lut for cells of type $lut.
+Using template $paramod$e1739135f061ca0f76fd7f7d3042488ec0831d83$lut for cells of type $lut.
+Using template $paramod$9850450c7f2ce6ec6d61697515f47872a7c4eee5$lut for cells of type $lut.
+Using template $paramod$325ca8d1e4a6794303a52039fdad2cb5886c965f$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10110111 for cells of type $lut.
+Using template $paramod$b212ed9fff0ef04494d0a2749a793f265dd2e870$lut for cells of type $lut.
+Using template $paramod$f77236ba7a9f6b72be108e67fbe47aeba75cb478$lut for cells of type $lut.
+Using template $paramod$e5154d1ab2df7d17e76f47a16e3c7a052ed7e743$lut for cells of type $lut.
+No more expansions possible.
+<suppressed ~1803 debug messages>
+
+2.48. Executing OPT_LUT_INS pass (discard unused LUT inputs).
+Optimizing LUTs in sol_lattice_eth_udp_rx.
+  Optimizing lut $abc$30754$lut$aiger$o2864.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $abc$30754$lut$aiger$o3510.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut2 (4 -> 2)
+  Optimizing lut $abc$30754$lut$aiger$o2626.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut2 (4 -> 2)
+  Optimizing lut $abc$30754$lut$aiger30753$1906.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut2 (4 -> 0)
+  Optimizing lut $abc$30754$lut$aiger30753$1906.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $abc$30754$lut$aiger30753$1771.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 2)
+  Optimizing lut $abc$30754$lut$aiger30753$2266.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut2 (4 -> 0)
+  Optimizing lut $abc$30754$lut$aiger30753$2266.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $abc$30754$lut$aiger30753$2291.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $abc$30754$lut$aiger30753$2208.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 2)
+  Optimizing lut $abc$30754$lut$aiger30753$2239.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 2)
+  Optimizing lut $abc$30754$lut$aiger30753$2215.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 2)
+  Optimizing lut $abc$30754$lut$aiger$o2899.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 2)
+  Optimizing lut $abc$30754$lut$aiger$o2727.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$30754$lut$aiger$o2631.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 2)
+  Optimizing lut $abc$30754$lut$aiger30753$1957.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$30754$lut$aiger$o2635.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$30754$lut$aiger30753$2291.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$30754$lut$aiger$o2647.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 2)
+  Optimizing lut $abc$30754$lut$aiger30753$2291.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$30754$lut$aiger30753$2266.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$30754$lut$aiger$o2626.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 2)
+  Optimizing lut $abc$30754$lut$aiger$o2626.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 2)
+  Optimizing lut $abc$30754$lut$aiger30753$1892.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$30754$lut$aiger$o2864.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$30754$lut$aiger$o2864.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 2)
+  Optimizing lut $abc$30754$lut$aiger30753$1738.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$30754$lut$aiger30753$1781.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$30754$lut$aiger30753$2232.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 2)
+  Optimizing lut $abc$30754$lut$aiger30753$1684.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$30754$lut$aiger30753$1590.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$30754$lut$aiger30753$1760.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$30754$lut$aiger30753$1906.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$30754$lut$aiger30753$1658.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$30754$lut$aiger30753$1550.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$30754$lut$aiger30753$1771.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $abc$30754$lut$aiger30753$1559.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$30754$lut$aiger30753$2196.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 2)
+  Optimizing lut $abc$30754$lut$aiger$o3510.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 2)
+  Optimizing lut $abc$30754$lut$aiger30753$1928.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$30754$lut$aiger$o3510.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 2)
+  Optimizing lut $abc$30754$lut$aiger30753$1789.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$30754$lut$aiger30753$1941.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+Removed 0 unused cells and 993 unused wires.
+
+2.49. Executing AUTONAME pass.
+Renamed 2689 objects in module sol_lattice_eth_udp_rx.
+<suppressed ~2689 debug messages>
+
+2.50. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `sol_lattice_eth_udp_rx'. Setting top module to sol_lattice_eth_udp_rx.
+
+2.50.1. Analyzing design hierarchy..
+Top module:  \sol_lattice_eth_udp_rx
+
+2.50.2. Analyzing design hierarchy..
+Top module:  \sol_lattice_eth_udp_rx
+Removed 0 unused modules.
+
+2.51. Printing statistics.
+
+=== sol_lattice_eth_udp_rx ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     1365 wires
+     2422 wire bits
+     1365 public wires
+     2422 public wire bits
+       14 ports
+      239 port bits
+        2 cells
+        2   DP16KD
+     1370 submodules
+      291   CCU2C
+        7   L6MUX21
+      473   LUT4
+       55   PFUMX
+      544   TRELLIS_FF
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+        2 sol_lattice_eth_udp_rx
+
+        +----------Count including submodules.
+        | 
+     1365 wires
+     2422 wire bits
+     1365 public wires
+     2422 public wire bits
+       14 ports
+      239 port bits
+        - memories
+        - memory bits
+        - processes
+        2 cells
+        2   DP16KD
+     1370 submodules
+      291   CCU2C
+        7   L6MUX21
+      473   LUT4
+       55   PFUMX
+      544   TRELLIS_FF
+
+2.52. Executing CHECK pass (checking for obvious problems).
+Checking module sol_lattice_eth_udp_rx...
+Found and reported 0 problems.
+
+3. Printing statistics.
+
+=== sol_lattice_eth_udp_rx ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     1365 wires
+     2422 wire bits
+     1365 public wires
+     2422 public wire bits
+       14 ports
+      239 port bits
+     1372 cells
+      291   CCU2C
+        2   DP16KD
+        7   L6MUX21
+      473   LUT4
+       55   PFUMX
+      544   TRELLIS_FF
+
+End of script. Logfile hash: 420f594fc6, time: 2.38s, user: 1.41s, system: 0.08s, MEM: 71.22 MB peak
+Yosys 0.72+157 (git sha1 fab4e8ecc, Release, Clang /usr/bin/clang++ 21.1.8)
+Time spent: 38% 1x abc9_exe (0 sec), 15% 12x techmap (0 sec), ...

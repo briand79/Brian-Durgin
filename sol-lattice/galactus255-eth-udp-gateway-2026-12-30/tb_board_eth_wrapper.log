@@ -1,0 +1,7 @@
+PASS eth_select=0: raw parallel pins reach board rx capture
+PASS eth_select=0: Ethernet frame ignored by board
+PASS eth_select=1: Node 255 ALL-STOP Ethernet envelope reaches board capture
+PASS eth_select=1: raw parallel pins ignored
+PASS eth_select=1: Sol 0 frame dropped before board
+TB_BOARD_ETH_WRAPPER RESULT checks=5 passed=5 failed=0
+tb/tb_board_eth_wrapper.v:135: $finish called at 833965005 (1ps)

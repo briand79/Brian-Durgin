@@ -1,0 +1,2 @@
+sw/sol_lattice_udp_gateway.py: '#'=0 '$'=0 docstrings=0 -> CLEAN
+sw/test_udp_gateway.py: '#'=0 '$'=0 docstrings=0 -> CLEAN
