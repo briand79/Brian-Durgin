@@ -14,12 +14,13 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 1 tracked files and 2 tracked subfolders.
+This folder contains 1 tracked files and 3 tracked subfolders.
 
 ## Index
 
 - [Parent folder](../README.md)
 - [galactus255-option-c-cdc-2026-12-30/](galactus255-option-c-cdc-2026-12-30/README.md)
+- [galactus255-virtual-board-2026-12-30/](galactus255-virtual-board-2026-12-30/README.md)
 - [sol_ai_lattice-2026-12-20/](sol_ai_lattice-2026-12-20/README.md)
 
 ## Manifest
