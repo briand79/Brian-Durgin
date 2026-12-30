@@ -10,4 +10,5 @@ Links open files in the branch you are viewing.
 - [workflows/deploy-phone-simulator.yml](../.github/workflows/deploy-phone-simulator.yml)
 - [workflows/galactus255-sim.yml](../.github/workflows/galactus255-sim.yml)
 - [workflows/lattice-linux.yml](../.github/workflows/lattice-linux.yml)
+- [workflows/phone-simulator-tests.yml](../.github/workflows/phone-simulator-tests.yml)
 - [workflows/README.md](../.github/workflows/README.md)

@@ -1,0 +1,38 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /agent/repos/Brian-Durgin
+collecting ... collected 30 items
+
+sol-lattice/sol-lattice-phone-simulator-pwa-2026-12-30/test_phone_simulator.py::test_node_is_available PASSED [  3%]
+sol-lattice/sol-lattice-phone-simulator-pwa-2026-12-30/test_phone_simulator.py::test_existing_phone_simulator_present_on_main PASSED [  6%]
+sol-lattice/sol-lattice-phone-simulator-pwa-2026-12-30/test_phone_simulator.py::test_existing_pages_integrity[phone_simulator.html-required_ids0] PASSED [ 10%]
+sol-lattice/sol-lattice-phone-simulator-pwa-2026-12-30/test_phone_simulator.py::test_existing_pages_integrity[laptop_scenario.html-required_ids1] PASSED [ 13%]
+sol-lattice/sol-lattice-phone-simulator-pwa-2026-12-30/test_phone_simulator.py::test_existing_pages_have_no_broken_references[phone_simulator.html] PASSED [ 16%]
+sol-lattice/sol-lattice-phone-simulator-pwa-2026-12-30/test_phone_simulator.py::test_existing_pages_have_no_broken_references[laptop_scenario.html] PASSED [ 20%]
+sol-lattice/sol-lattice-phone-simulator-pwa-2026-12-30/test_phone_simulator.py::test_existing_sector_model_matches_new_page PASSED [ 23%]
+sol-lattice/sol-lattice-phone-simulator-pwa-2026-12-30/test_phone_simulator.py::test_new_page_branding_and_credit PASSED [ 26%]
+sol-lattice/sol-lattice-phone-simulator-pwa-2026-12-30/test_phone_simulator.py::test_new_page_required_elements_and_scripts PASSED [ 30%]
+sol-lattice/sol-lattice-phone-simulator-pwa-2026-12-30/test_phone_simulator.py::test_new_page_offline_no_external_or_broken_references PASSED [ 33%]
+sol-lattice/sol-lattice-phone-simulator-pwa-2026-12-30/test_phone_simulator.py::test_pwa_meta_and_manifest_links PASSED [ 36%]
+sol-lattice/sol-lattice-phone-simulator-pwa-2026-12-30/test_phone_simulator.py::test_manifest_json PASSED [ 40%]
+sol-lattice/sol-lattice-phone-simulator-pwa-2026-12-30/test_phone_simulator.py::test_icons_exist_and_dimensions[icons/icon-192.png-192] PASSED [ 43%]
+sol-lattice/sol-lattice-phone-simulator-pwa-2026-12-30/test_phone_simulator.py::test_icons_exist_and_dimensions[icons/icon-512.png-512] PASSED [ 46%]
+sol-lattice/sol-lattice-phone-simulator-pwa-2026-12-30/test_phone_simulator.py::test_icons_exist_and_dimensions[icons/apple-touch-icon.png-180] PASSED [ 50%]
+sol-lattice/sol-lattice-phone-simulator-pwa-2026-12-30/test_phone_simulator.py::test_service_worker_syntax_and_cache_list PASSED [ 53%]
+sol-lattice/sol-lattice-phone-simulator-pwa-2026-12-30/test_phone_simulator.py::test_deploy_workflow_files_for_github_pages PASSED [ 56%]
+sol-lattice/sol-lattice-phone-simulator-pwa-2026-12-30/test_phone_simulator.py::test_exports_present PASSED [ 60%]
+sol-lattice/sol-lattice-phone-simulator-pwa-2026-12-30/test_phone_simulator.py::test_all_255_node_to_ip_mappings PASSED [ 63%]
+sol-lattice/sol-lattice-phone-simulator-pwa-2026-12-30/test_phone_simulator.py::test_node_255_science PASSED [ 66%]
+sol-lattice/sol-lattice-phone-simulator-pwa-2026-12-30/test_phone_simulator.py::test_sol_0_and_invalid_refused PASSED [ 70%]
+sol-lattice/sol-lattice-phone-simulator-pwa-2026-12-30/test_phone_simulator.py::test_mappings_match_udp_gateway PASSED [ 73%]
+sol-lattice/sol-lattice-phone-simulator-pwa-2026-12-30/test_phone_simulator.py::test_envelopes_match_wire_codec PASSED [ 76%]
+sol-lattice/sol-lattice-phone-simulator-pwa-2026-12-30/test_phone_simulator.py::test_seventeen_byte_body_and_inspection PASSED [ 80%]
+sol-lattice/sol-lattice-phone-simulator-pwa-2026-12-30/test_phone_simulator.py::test_all_stop_flag_bit_2 PASSED [ 83%]
+sol-lattice/sol-lattice-phone-simulator-pwa-2026-12-30/test_phone_simulator.py::test_eight_laws_law0_law1_final_denials PASSED [ 86%]
+sol-lattice/sol-lattice-phone-simulator-pwa-2026-12-30/test_phone_simulator.py::test_quorum_7_of_11_blocs PASSED [ 90%]
+sol-lattice/sol-lattice-phone-simulator-pwa-2026-12-30/test_phone_simulator.py::test_operator_token_result_6_hot_pull PASSED [ 93%]
+sol-lattice/sol-lattice-phone-simulator-pwa-2026-12-30/test_phone_simulator.py::test_uart_timeout_recovery PASSED [ 96%]
+sol-lattice/sol-lattice-phone-simulator-pwa-2026-12-30/test_phone_simulator.py::test_omega_clean_python_files PASSED [100%]
+
+============================== 30 passed in 1.95s ==============================

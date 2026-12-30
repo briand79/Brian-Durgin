@@ -27,6 +27,7 @@ There are no tracked subfolders.
 - [deploy-phone-simulator.yml](deploy-phone-simulator.yml)
 - [galactus255-sim.yml](galactus255-sim.yml)
 - [lattice-linux.yml](lattice-linux.yml)
+- [phone-simulator-tests.yml](phone-simulator-tests.yml)
 - [README.md](README.md)
 
 ## Notes

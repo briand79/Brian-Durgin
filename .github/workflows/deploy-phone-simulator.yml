@@ -7,6 +7,7 @@ on:
       - .github/workflows/deploy-phone-simulator.yml
       - sol-lattice/sol_ai_lattice-2026-12-20/phone_simulator.html
       - sol-lattice/sol_ai_lattice-2026-12-20/laptop_scenario.html
+      - sol-lattice/sol-lattice-phone-simulator-pwa-2026-12-30/**
   workflow_dispatch:
 
 permissions:
@@ -28,9 +29,15 @@ jobs:
       - uses: actions/checkout@v4
       - name: Prepare simulator page
         run: |
-          mkdir -p "$RUNNER_TEMP/phone-simulator-site"
+          mkdir -p "$RUNNER_TEMP/phone-simulator-site/icons"
           cp sol-lattice/sol_ai_lattice-2026-12-20/phone_simulator.html "$RUNNER_TEMP/phone-simulator-site/index.html"
           cp sol-lattice/sol_ai_lattice-2026-12-20/laptop_scenario.html "$RUNNER_TEMP/phone-simulator-site/laptop-scenario.html"
+          cp sol-lattice/sol-lattice-phone-simulator-pwa-2026-12-30/phone_simulator_omega_prime.html "$RUNNER_TEMP/phone-simulator-site/phone_simulator_omega_prime.html"
+          cp sol-lattice/sol-lattice-phone-simulator-pwa-2026-12-30/manifest.webmanifest "$RUNNER_TEMP/phone-simulator-site/manifest.webmanifest"
+          cp sol-lattice/sol-lattice-phone-simulator-pwa-2026-12-30/sw.js "$RUNNER_TEMP/phone-simulator-site/sw.js"
+          cp sol-lattice/sol-lattice-phone-simulator-pwa-2026-12-30/icons/icon-192.png "$RUNNER_TEMP/phone-simulator-site/icons/icon-192.png"
+          cp sol-lattice/sol-lattice-phone-simulator-pwa-2026-12-30/icons/icon-512.png "$RUNNER_TEMP/phone-simulator-site/icons/icon-512.png"
+          cp sol-lattice/sol-lattice-phone-simulator-pwa-2026-12-30/icons/apple-touch-icon.png "$RUNNER_TEMP/phone-simulator-site/icons/apple-touch-icon.png"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ${{ runner.temp }}/phone-simulator-site
