@@ -1,0 +1,81 @@
+{
+  "design": "galactus_crypto (Galactus-255 operator-chip block)",
+  "date": "2026-12-31",
+  "tool": "SymbiYosys SBY v0.72, Yosys 0.72+162, yosys-smtbmc with Z3 4.15.5",
+  "runs": {
+    "control_bmc": {
+      "passed": true,
+      "k_induction": false,
+      "seconds": 7.0,
+      "outcome": "pass"
+    },
+    "control_prove": {
+      "passed": true,
+      "k_induction": true,
+      "seconds": 8.0,
+      "outcome": "pass"
+    },
+    "zeroize_bmc": {
+      "passed": true,
+      "k_induction": false,
+      "seconds": 3338.0,
+      "outcome": "pass"
+    },
+    "zeroize_prove": {
+      "passed": false,
+      "k_induction": false,
+      "seconds": 3000.0,
+      "outcome": "timeout"
+    }
+  },
+  "claims": [
+    {
+      "claim": "seal-before-use: key_valid, auth_pulse, round_open and a nonzero vote count each imply sealed",
+      "status": "proven_unbounded"
+    },
+    {
+      "claim": "seal-before-use: sealed and key_valid can only rise in SE_4, the SEAL completion state reached after the anchor LMS check",
+      "status": "proven_unbounded"
+    },
+    {
+      "claim": "seal-before-use: an OP_AUTH dispatch while unsealed is refused with result 1 and neither the attempt counter nor the auth counter moves",
+      "status": "proven_unbounded"
+    },
+    {
+      "claim": "PIN: an accepted OP_AUTH dispatch increments attempts and auth_ctr in the dispatch cycle, before any PIN or signature check, and issues no auth_pulse",
+      "status": "proven_unbounded"
+    },
+    {
+      "claim": "PIN: lockout at exactly 5: attempts never exceeds 5, a dispatch at attempts == 5 is refused with result 3 and the counter does not move, and a dispatch with no token is refused with result 2",
+      "status": "proven_unbounded"
+    },
+    {
+      "claim": "PIN: a successful OP_AUTH check clears attempts to 0 and pulses auth_pulse; a bad PIN leaves attempts unchanged, pulses nothing and finishes with result 4",
+      "status": "proven_unbounded"
+    },
+    {
+      "claim": "quorum: a duplicate voter is refused with result 10 and the vote register does not change",
+      "status": "proven_unbounded"
+    },
+    {
+      "claim": "quorum: a first valid vote sets exactly that member bit and increments vote_ok_cnt; a bad signature changes no vote bit and finishes with result 5",
+      "status": "proven_unbounded"
+    },
+    {
+      "claim": "quorum: round_open can only rise in VV_2 under an open-round command (cmd 3)",
+      "status": "proven_unbounded"
+    },
+    {
+      "claim": "zeroize entry: a zeroize request outside the zeroize sequence moves the block to ST_ZW in one cycle and clears aead_key, salt, pinhash, pin, key_valid, sealed, votes, round_open, challenge, action_id, digest and rsh, and clears zero_done and zero_verified",
+      "status": "bounded_verified_depth_4"
+    },
+    {
+      "claim": "zeroize progress: in ST_ZW every key-store byte below zk is zero; in ST_ZRA and ST_ZRC every key-store byte below zk is zero or zbad is set",
+      "status": "bounded_verified_depth_4"
+    },
+    {
+      "claim": "zeroize completion: zero_done rises only in ST_ZS; at completion zero_verified equals not zbad, the secret registers are still zero, and if zbad is clear all 8192 key-store bytes are zero",
+      "status": "bounded_verified_depth_4"
+    }
+  ]
+}
