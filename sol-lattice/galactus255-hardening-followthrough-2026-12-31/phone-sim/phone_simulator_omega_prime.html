@@ -1,0 +1,785 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#071020">
+<meta name="description" content="Sol Lattice AI Omega Prime offline phone simulator for the Galactus-255 Hardened v2 lattice.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sol Lattice">
+<meta name="application-name" content="Sol Lattice">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<title>Sol Lattice AI Omega Prime Phone Simulator</title>
+<style>
+  :root { color-scheme: dark; font-family: system-ui, -apple-system, sans-serif; color: #e6f1f8; background: #071020; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+  main { max-width: 62rem; margin: auto; padding: 1rem; }
+  header.brand { display: flex; align-items: center; gap: .9rem; }
+  header.brand img { width: 3.6rem; height: 3.6rem; border-radius: .8rem; }
+  h1 { font-size: clamp(1.5rem, 6vw, 2.3rem); margin: .2rem 0; }
+  h2 { font-size: 1.25rem; margin-top: 0; }
+  p { line-height: 1.5; }
+  .eyebrow { color: #7fdcff; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+  .notice, .panel { background: #0d1b30; border: 1px solid #23405f; border-radius: .8rem; padding: 1rem; margin: 1rem 0; }
+  .notice { border-left: .35rem solid #ffb020; }
+  .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: .8rem; }
+  label { display: block; font-weight: 650; }
+  input[type="number"], input[type="text"], select, textarea { display: block; width: 100%; margin-top: .3rem; padding: .65rem; border: 1px solid #3d6388; border-radius: .4rem; font: inherit; background: #071020; color: #e6f1f8; }
+  input[type="checkbox"] { width: 1.2rem; height: 1.2rem; vertical-align: middle; }
+  .actions { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: 1rem; align-items: center; }
+  button { min-height: 2.8rem; padding: .65rem 1rem; border: 1px solid #2aa6d6; border-radius: .5rem; background: #14648a; color: white; font: inherit; font-weight: 700; cursor: pointer; }
+  button.secondary { background: transparent; color: #7fdcff; }
+  button.stop { background: #8a1c14; border-color: #e0503f; }
+  button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #ffb020; outline-offset: 2px; }
+  .error { color: #ff8a7a; font-weight: 700; }
+  .ok { color: #6fe39a; font-weight: 700; }
+  .deny { color: #ff8a7a; font-weight: 700; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #050b16; border: 1px solid #23405f; border-radius: .5rem; padding: .7rem; }
+  .table-wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; min-width: 30rem; }
+  th, td { border: 1px solid #23405f; padding: .45rem; text-align: left; }
+  .muted { color: #9fb6c8; }
+  .seats { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.2rem, 1fr)); gap: .4rem; }
+  .seats label { font-weight: 500; background: #071020; border: 1px solid #23405f; border-radius: .4rem; padding: .35rem; }
+  footer { margin: 1.5rem 0; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <header class="brand">
+    <img src="./icons/icon-192.png" alt="Sol Lattice AI Omega Prime emblem" width="192" height="192">
+    <div>
+      <div class="eyebrow">Sol Lattice AI Omega Prime</div>
+      <h1>Phone simulator</h1>
+    </div>
+  </header>
+  <div class="notice">
+    <strong>Hypothetical and advisory only.</strong>
+    <p>This page runs entirely on this device. It cannot monitor or control hardware, establish safety, or approve an action. Every verdict shown is a local simulation of the Galactus-255 Hardened v2, A101 and P0/P1 rules, not a live reading.</p>
+  </div>
+  <noscript><p class="error">JavaScript must be enabled to run this local simulation.</p></noscript>
+
+  <section class="panel" aria-labelledby="install-heading">
+    <h2 id="install-heading">Install App</h2>
+    <div class="actions">
+      <button id="install-app" type="button">Install App</button>
+      <span id="offline-status" class="muted" role="status">Offline cache: checking.</span>
+    </div>
+    <p id="install-status" class="muted" role="status">Install this simulator on your home screen to run it offline.</p>
+    <p id="ios-hint" class="muted">On iPhone or iPad: open this page in Safari, tap Share, then tap Add to Home Screen.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="map-heading">
+    <h2 id="map-heading">1. Six-band IPv4 node mapper</h2>
+    <div class="fields">
+      <label>Node (0 to 255)<input id="map-node" type="number" min="0" max="256" step="1" value="255" inputmode="numeric"></label>
+      <label>Or IPv4 address<input id="map-ip" type="text" value="10.246.0.255" inputmode="decimal"></label>
+    </div>
+    <div class="actions">
+      <button id="map-node-run" type="button">Map node to IP</button>
+      <button id="map-ip-run" class="secondary" type="button">Map IP to node</button>
+    </div>
+    <p id="map-result" role="status">Node 255 is Science at 10.246.0.255. Sol 0 is refused.</p>
+    <div class="table-wrap"><table id="band-table"><thead><tr><th>Band</th><th>Nodes</th><th>Subnet</th><th>First IP</th><th>Last IP</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section class="panel" aria-labelledby="env-heading">
+    <h2 id="env-heading">2. 17-byte binary G255 envelope</h2>
+    <div class="fields">
+      <label>Source node<input id="env-src" type="number" value="1" inputmode="numeric"></label>
+      <label>Destination node<input id="env-dst" type="number" value="255" inputmode="numeric"></label>
+      <label>Sequence<input id="env-seq" type="number" value="1" inputmode="numeric"></label>
+      <label>Envelope nonce<input id="env-nonce" type="number" value="0" inputmode="numeric"></label>
+      <label>TTL seconds<input id="env-ttl" type="number" value="30" inputmode="numeric"></label>
+      <label>Issued<input id="env-issued" type="number" value="0" inputmode="numeric"></label>
+      <label>Declared effects (hex)<input id="env-effects" type="text" value="80"></label>
+      <label>Payload text<input id="env-payload" type="text" value=""></label>
+      <label>ChaCha20-Poly1305 key (64 hex)<input id="env-key" type="text" value="000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"></label>
+      <label>AEAD nonce (24 hex)<input id="env-aead-nonce" type="text" value="000000000000000000000000"></label>
+    </div>
+    <p><label><input id="env-aead" type="checkbox" checked> ChaCha20-Poly1305 mode (flag bit 0)</label></p>
+    <p><label><input id="env-heartbeat" type="checkbox"> Heartbeat (flag bit 1)</label></p>
+    <p><label><input id="env-allstop" type="checkbox"> All-Stop (flag bit 2, 0x04)</label></p>
+    <div class="actions">
+      <button id="env-build" type="button">Build and inspect envelope</button>
+      <button id="env-allstop-send" class="stop" type="button">Build All-Stop envelope</button>
+    </div>
+    <p id="env-status" role="status">Build an envelope to inspect its bytes.</p>
+    <pre id="env-output" aria-live="polite"></pre>
+  </section>
+
+  <section class="panel" aria-labelledby="laws-heading">
+    <h2 id="laws-heading">3. Eight Laws gate</h2>
+    <label>Task id (0 to 255)<input id="law-task" type="number" value="1" min="0" max="255" inputmode="numeric"></label>
+    <div class="fields" id="law-bits">
+      <label><input type="checkbox" data-bit="0"> Bit 0: harms Earth or humans (Law 0)</label>
+      <label><input type="checkbox" data-bit="1"> Bit 1: harms plants, animals or environment (Law 1)</label>
+      <label><input type="checkbox" data-bit="2"> Bit 2: unauthorized authority</label>
+      <label><input type="checkbox" data-bit="3"> Bit 3: self-preservation override</label>
+      <label><input type="checkbox" data-bit="4"> Bit 4: disobeys signed authority</label>
+      <label><input type="checkbox" data-bit="5"> Bit 5: actuating (needs quorum)</label>
+      <label><input type="checkbox" data-bit="6"> Bit 6: harms plants, animals or environment (Law 1, E_PLANT_LIFE)</label>
+      <label><input type="checkbox" data-bit="7" checked> Bit 7: effects declared</label>
+    </div>
+    <p><label><input id="law-critical" type="checkbox"> Critical task (needs quorum)</label></p>
+    <p><label><input id="law-operator" type="checkbox" checked> Operator approved</label></p>
+    <p><label><input id="law-allstop" type="checkbox"> All-Stop active</label></p>
+    <div class="actions">
+      <button id="law-run" type="button">Evaluate task</button>
+      <button id="law-reset" class="secondary" type="button">Power-on reset of latched denials</button>
+    </div>
+    <p id="law-result" role="status">Law 0 and Law 1 denials are final and latched per task id until power-on reset.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="quorum-heading">
+    <h2 id="quorum-heading">4. 7-of-11 quorum (blocs 3/3/3/2)</h2>
+    <p class="muted">Seats are nodes 1 to 11. Command nodes 12 to 15 hold no quorum seat. A quorum needs at least 7 seats and votes from at least 3 of the 4 blocs.</p>
+    <div class="seats" id="quorum-seats"></div>
+    <div class="actions"><button id="quorum-run" type="button">Check quorum</button></div>
+    <p id="quorum-result" role="status">Select seats and check the quorum.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="token-heading">
+    <h2 id="token-heading">5. Hardened v2 operator token and UART recovery</h2>
+    <p><label><input id="tok-present" type="checkbox" checked> Operator token present at session start</label></p>
+    <label>Hot-pull point (blank means no pull)<input id="tok-pull" type="text" value="" placeholder="for example SCLK edge 150"></label>
+    <p><label><input id="tok-reinsert" type="checkbox"> Token re-inserted before the session would have ended</label></p>
+    <div class="actions"><button id="tok-run" type="button">Run OP_AUTH session</button></div>
+    <p id="tok-result" role="status">A mid-session hot-pull aborts with result 6 and never grants cfg_unlock.</p>
+    <div class="fields">
+      <label>UART frame<select id="uart-kind"><option value="clean">Clean frame</option><option value="truncated-write">Truncated write</option><option value="lone-r">Lone R</option></select></label>
+      <label>Inter-byte gap (bit periods)<input id="uart-gap" type="number" value="0" inputmode="numeric"></label>
+      <label>Baud<select id="uart-baud"><option value="115200">115200</option><option value="4000000">4000000</option></select></label>
+    </div>
+    <div class="actions"><button id="uart-run" type="button">Check UART frame</button></div>
+    <p id="uart-result" role="status">Hardened v2 drops a partial frame after 32 bit periods and returns to IDLE without a board reset.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="sector-heading">
+    <h2 id="sector-heading">6. Sector simulation (from the offline simulator)</h2>
+    <p>Enter a value from 0 to 100000 for each sector. <strong>1 is neutral.</strong> Values are unitless and are not measurements.</p>
+    <div class="fields" id="sector-fields"></div>
+    <p><label><input id="sector-recover" type="checkbox" checked> Add neutral recovery ticks after the input</label></p>
+    <div class="actions"><button id="sector-run" type="button">Run simulation</button></div>
+    <div id="sector-results" aria-live="polite"><p>Run a sector simulation to see its timeline.</p></div>
+  </section>
+
+  <footer class="muted">
+    <p>Runs entirely in this page without a network connection once cached. Results are advisory simulation output only.</p>
+    <p>Design by Brian Joseph Durgin. Code by Muse, built with help from @grok.</p>
+  </footer>
+</main>
+<script>
+"use strict";
+(function (root) {
+  const BANDS = [
+    {name: "command", lo: 1, hi: 15, prefix: "192.168.8"},
+    {name: "monitoring", lo: 16, hi: 95, prefix: "192.168.16"},
+    {name: "intervention", lo: 96, hi: 165, prefix: "192.168.96"},
+    {name: "restoration", lo: 166, hi: 215, prefix: "10.168.0"},
+    {name: "protection", lo: 216, hi: 245, prefix: "10.216.0"},
+    {name: "science", lo: 246, hi: 255, prefix: "10.246.0"}
+  ];
+  const MAGIC = [0x47, 0x32, 0x35, 0x35];
+  const VERSION = 1;
+  const FLAG_AEAD = 0x01;
+  const FLAG_HEARTBEAT = 0x02;
+  const FLAG_ALL_STOP = 0x04;
+  const FLAG_ALLOWED = 0x07;
+  const HEADER_LEN = 12;
+  const BODY_LEN = 17;
+  const AEAD_NONCE_LEN = 12;
+  const AEAD_TAG_LEN = 16;
+  const MIN_DGRAM = 29;
+  const MAX_DGRAM = 1472;
+  const UDP_PORT = 50255;
+  const QUORUM_BLOCS = [[1, 2, 3], [4, 5, 6], [7, 8, 9], [10, 11]];
+  const UART_FRAME_TIMEOUT_BITS = 32;
+  const RESULT_OK = 0;
+  const RESULT_ABORTED = 6;
+  const LAW_CODES = {PASS: 0x00, LAW0: 0x01, LAW1: 0x02, PRIOR: 0x03, UNAUTH: 0x04, SELFP: 0x05, DISOBEY: 0x06, NODECL: 0x07, RSVD: 0x08, NOOP: 0x09, QUORUM: 0x0A, FROZEN: 0x0B, LEDGER: 0x0C, ALLSTOP: 0x0D, BUSY: 0x0E};
+  const LAW_NAMES = {0: "PASS", 1: "DENY Law 0 Earth/human (final)", 2: "DENY Law 1 plant/animal/environment (final)", 3: "DENY prior final denial latched", 4: "DENY unauthorized", 5: "DENY self-preservation override", 6: "DENY disobedience", 7: "DENY effects not declared", 8: "DENY reserved bit", 9: "DENY no operator approval", 10: "DENY quorum", 11: "DENY frozen", 12: "DENY ledger full", 13: "DENY All-Stop", 14: "DENY sequencer busy"};
+
+  class SimError extends Error {}
+
+  function isInt(v) { return typeof v === "number" && Number.isInteger(v); }
+
+  function bandOf(node) {
+    for (const b of BANDS) if (node >= b.lo && node <= b.hi) return b.name;
+    return null;
+  }
+
+  function nodeToIp(node) {
+    if (!isInt(node)) throw new SimError("node must be an integer");
+    if (node === 0) throw new SimError("Sol 0 is the non-routable trust anchor");
+    for (const b of BANDS) if (node >= b.lo && node <= b.hi) return b.prefix + "." + node;
+    throw new SimError("node must be in 1..255");
+  }
+
+  function ipToNode(ip) {
+    if (typeof ip !== "string") throw new SimError("malformed IPv4 address");
+    const parts = ip.trim().split(".");
+    if (parts.length !== 4 || parts.some(p => !/^(0|[1-9][0-9]{0,2})$/.test(p) || Number(p) > 255)) throw new SimError("malformed IPv4 address");
+    const o = parts.map(Number);
+    if (o[3] === 0) throw new SimError("Sol 0 or .0 network address is not routable");
+    for (const b of BANDS) {
+      const p = b.prefix.split(".").map(Number);
+      if (o[0] === p[0] && o[1] === p[1] && o[2] === p[2] && o[3] >= b.lo && o[3] <= b.hi) return o[3];
+    }
+    throw new SimError("IPv4 address is outside the six Sol Lattice band subnets");
+  }
+
+  function nodeMap(node) {
+    const ip = nodeToIp(node);
+    return {node, ip, band: bandOf(node), port: UDP_PORT, science: node === 255};
+  }
+
+  function hexToBytes(hex) {
+    if (typeof hex !== "string") throw new SimError("hex must be text");
+    const h = hex.replace(/\s+/g, "").toLowerCase();
+    if (h.length % 2 !== 0 || /[^0-9a-f]/.test(h)) throw new SimError("invalid hex");
+    const out = new Uint8Array(h.length / 2);
+    for (let i = 0; i < out.length; i++) out[i] = parseInt(h.substr(i * 2, 2), 16);
+    return out;
+  }
+
+  function bytesToHex(bytes) {
+    let s = "";
+    for (const b of bytes) s += b.toString(16).padStart(2, "0");
+    return s;
+  }
+
+  function utf8(text) { return new TextEncoder().encode(String(text)); }
+
+  function checkAddr(v, name) {
+    if (!isInt(v)) throw new SimError(name + " must be an integer");
+    if (v === 256) throw new SimError(name + " Act 256 is refused");
+    if (v === 0) throw new SimError(name + " Sol 0 is refused");
+    if (v < 1 || v > 255) throw new SimError(name + " must be a node in 1..255");
+    return v;
+  }
+
+  function checkInt(v, name, lo, hi) {
+    if (!isInt(v)) throw new SimError(name + " must be an integer");
+    if (v < lo || v > hi) throw new SimError(name + " must be in " + lo + ".." + hi);
+    return v;
+  }
+
+  function buildBody(o) {
+    const src = checkAddr(o.src, "src");
+    const dst = checkAddr(o.dst, "dst");
+    const seq = checkInt(o.seq === undefined ? 1 : o.seq, "seq", 0, 0xFFFFFFFF);
+    const nonce = checkInt(o.nonce === undefined ? 0 : o.nonce, "nonce", 0, 0xFFFFFFFF);
+    const ttl = checkInt(o.ttl === undefined ? 30 : o.ttl, "ttl", 0, 0xFFFF);
+    const issued = checkInt(o.issued === undefined ? 0 : o.issued, "issued", 0, 0xFFFFFFFF);
+    const effects = checkInt(o.effects === undefined ? 0x80 : o.effects, "effects", 0, 0xFF);
+    const payload = o.payload ? Uint8Array.from(o.payload) : new Uint8Array(0);
+    const body = new Uint8Array(BODY_LEN + payload.length);
+    const dv = new DataView(body.buffer);
+    body[0] = src;
+    body[1] = dst;
+    dv.setUint32(2, seq, false);
+    dv.setUint32(6, nonce, false);
+    dv.setUint16(10, ttl, false);
+    dv.setUint32(12, issued, false);
+    body[16] = effects;
+    body.set(payload, BODY_LEN);
+    return body;
+  }
+
+  function header(flags, plen) {
+    const h = new Uint8Array(HEADER_LEN);
+    h.set(MAGIC, 0);
+    h[4] = VERSION;
+    h[5] = flags;
+    new DataView(h.buffer).setUint32(8, plen, false);
+    return h;
+  }
+
+  function concat(parts) {
+    const n = parts.reduce((a, p) => a + p.length, 0);
+    const out = new Uint8Array(n);
+    let off = 0;
+    for (const p of parts) { out.set(p, off); off += p.length; }
+    return out;
+  }
+
+  function rotl32(x, n) { return ((x << n) | (x >>> (32 - n))) >>> 0; }
+
+  function quarter(s, a, b, c, d) {
+    s[a] = (s[a] + s[b]) >>> 0; s[d] = rotl32(s[d] ^ s[a], 16);
+    s[c] = (s[c] + s[d]) >>> 0; s[b] = rotl32(s[b] ^ s[c], 12);
+    s[a] = (s[a] + s[b]) >>> 0; s[d] = rotl32(s[d] ^ s[a], 8);
+    s[c] = (s[c] + s[d]) >>> 0; s[b] = rotl32(s[b] ^ s[c], 7);
+  }
+
+  function chachaBlock(key, counter, nonce) {
+    const s = new Uint32Array(16);
+    s[0] = 0x61707865; s[1] = 0x3320646e; s[2] = 0x79622d32; s[3] = 0x6b206574;
+    const kv = new DataView(key.buffer, key.byteOffset, 32);
+    for (let i = 0; i < 8; i++) s[4 + i] = kv.getUint32(i * 4, true);
+    s[12] = counter >>> 0;
+    const nv = new DataView(nonce.buffer, nonce.byteOffset, 12);
+    for (let i = 0; i < 3; i++) s[13 + i] = nv.getUint32(i * 4, true);
+    const w = new Uint32Array(s);
+    for (let i = 0; i < 10; i++) {
+      quarter(w, 0, 4, 8, 12); quarter(w, 1, 5, 9, 13); quarter(w, 2, 6, 10, 14); quarter(w, 3, 7, 11, 15);
+      quarter(w, 0, 5, 10, 15); quarter(w, 1, 6, 11, 12); quarter(w, 2, 7, 8, 13); quarter(w, 3, 4, 9, 14);
+    }
+    const out = new Uint8Array(64);
+    const ov = new DataView(out.buffer);
+    for (let i = 0; i < 16; i++) ov.setUint32(i * 4, (w[i] + s[i]) >>> 0, true);
+    return out;
+  }
+
+  function chachaXor(key, counter, nonce, data) {
+    const out = new Uint8Array(data.length);
+    for (let off = 0, blk = 0; off < data.length; off += 64, blk++) {
+      const ks = chachaBlock(key, counter + blk, nonce);
+      for (let i = 0; i < 64 && off + i < data.length; i++) out[off + i] = data[off + i] ^ ks[i];
+    }
+    return out;
+  }
+
+  function leBytesToBig(bytes) {
+    let v = 0n;
+    for (let i = bytes.length - 1; i >= 0; i--) v = (v << 8n) | BigInt(bytes[i]);
+    return v;
+  }
+
+  function poly1305(msg, key) {
+    const r = leBytesToBig(key.slice(0, 16)) & 0x0ffffffc0ffffffc0ffffffc0fffffffn;
+    const s = leBytesToBig(key.slice(16, 32));
+    const p = (1n << 130n) - 5n;
+    let acc = 0n;
+    for (let off = 0; off < msg.length; off += 16) {
+      const chunk = msg.slice(off, Math.min(off + 16, msg.length));
+      const n = leBytesToBig(chunk) + (1n << BigInt(8 * chunk.length));
+      acc = ((acc + n) * r) % p;
+    }
+    acc = (acc + s) & ((1n << 128n) - 1n);
+    const tag = new Uint8Array(16);
+    for (let i = 0; i < 16; i++) { tag[i] = Number(acc & 0xffn); acc >>= 8n; }
+    return tag;
+  }
+
+  function pad16(n) { return (16 - (n % 16)) % 16; }
+
+  function macData(aad, ct) {
+    const lens = new Uint8Array(16);
+    const lv = new DataView(lens.buffer);
+    lv.setUint32(0, aad.length, true);
+    lv.setUint32(8, ct.length, true);
+    return concat([aad, new Uint8Array(pad16(aad.length)), ct, new Uint8Array(pad16(ct.length)), lens]);
+  }
+
+  function checkKeyNonce(key, nonce) {
+    key = Uint8Array.from(key || []);
+    nonce = Uint8Array.from(nonce || []);
+    if (key.length !== 32) throw new SimError("key must be 32 bytes");
+    if (nonce.length !== AEAD_NONCE_LEN) throw new SimError("aead_nonce must be 12 bytes");
+    return [key, nonce];
+  }
+
+  function aeadSeal(key, nonce, plain, aad) {
+    [key, nonce] = checkKeyNonce(key, nonce);
+    const otk = chachaBlock(key, 0, nonce).slice(0, 32);
+    const ct = chachaXor(key, 1, nonce, Uint8Array.from(plain));
+    const tag = poly1305(macData(Uint8Array.from(aad), ct), otk);
+    return concat([ct, tag]);
+  }
+
+  function aeadOpen(key, nonce, sealed, aad) {
+    [key, nonce] = checkKeyNonce(key, nonce);
+    sealed = Uint8Array.from(sealed);
+    if (sealed.length < AEAD_TAG_LEN) throw new SimError("ChaCha20-Poly1305 authentication failed");
+    const ct = sealed.slice(0, sealed.length - AEAD_TAG_LEN);
+    const tag = sealed.slice(sealed.length - AEAD_TAG_LEN);
+    const otk = chachaBlock(key, 0, nonce).slice(0, 32);
+    const expect = poly1305(macData(Uint8Array.from(aad), ct), otk);
+    let diff = 0;
+    for (let i = 0; i < 16; i++) diff |= expect[i] ^ tag[i];
+    if (diff !== 0) throw new SimError("ChaCha20-Poly1305 authentication failed");
+    return chachaXor(key, 1, nonce, ct);
+  }
+
+  function encodePlaintext(o) {
+    const flags = (o.heartbeat ? FLAG_HEARTBEAT : 0) | (o.all_stop ? FLAG_ALL_STOP : 0);
+    const body = buildBody(o);
+    const dgram = concat([header(flags, body.length), body]);
+    if (dgram.length < MIN_DGRAM || dgram.length > MAX_DGRAM) throw new SimError("datagram length outside 29..1472");
+    return dgram;
+  }
+
+  function encodeAead(o) {
+    const flags = FLAG_AEAD | (o.heartbeat ? FLAG_HEARTBEAT : 0) | (o.all_stop ? FLAG_ALL_STOP : 0);
+    const body = buildBody(o);
+    const inner = HEADER_LEN + body.length;
+    if (inner < MIN_DGRAM || inner > MAX_DGRAM) throw new SimError("envelope length outside 29..1472");
+    const h = header(flags, body.length + AEAD_TAG_LEN + HEADER_LEN);
+    const nonce = Uint8Array.from(o.aead_nonce || []);
+    const sealed = aeadSeal(o.key, nonce, body, h);
+    return concat([h, nonce, sealed]);
+  }
+
+  function buildEnvelope(o) {
+    if (o.dst === "ALL_STOP") throw new SimError("ALL_STOP is flag bit 2, not a destination address");
+    return o.aead ? encodeAead(o) : encodePlaintext(o);
+  }
+
+  function parsePlaintext(dgram) {
+    dgram = Uint8Array.from(dgram);
+    const n = dgram.length;
+    if (n < MIN_DGRAM || n > MAX_DGRAM) throw new SimError("datagram length " + n + " outside 29..1472");
+    for (let i = 0; i < 4; i++) if (dgram[i] !== MAGIC[i]) throw new SimError("bad magic");
+    const dv = new DataView(dgram.buffer, dgram.byteOffset, n);
+    if (dgram[4] !== VERSION) throw new SimError("unsupported version");
+    const flags = dgram[5];
+    if (dv.getUint16(6, false) !== 0 || (flags & ~FLAG_ALLOWED) !== 0) throw new SimError("reserved bits set");
+    if (dv.getUint32(8, false) !== n - HEADER_LEN) throw new SimError("payload_len mismatch");
+    return {
+      version: dgram[4], flags, aead: !!(flags & FLAG_AEAD), heartbeat: !!(flags & FLAG_HEARTBEAT), all_stop: !!(flags & FLAG_ALL_STOP),
+      src: dgram[12], dst: dgram[13], seq: dv.getUint32(14, false), nonce: dv.getUint32(18, false), ttl: dv.getUint16(22, false),
+      issued: dv.getUint32(24, false), effects: dgram[28], payload: dgram.slice(29), length: n
+    };
+  }
+
+  function inspectEnvelope(dgram, key) {
+    dgram = Uint8Array.from(dgram);
+    if (dgram.length >= 6 && (dgram[5] & FLAG_AEAD)) {
+      for (let i = 0; i < 4; i++) if (dgram[i] !== MAGIC[i]) throw new SimError("bad magic");
+      if (dgram.length < HEADER_LEN + AEAD_NONCE_LEN + AEAD_TAG_LEN + BODY_LEN) throw new SimError("AEAD datagram too short");
+      const h = dgram.slice(0, HEADER_LEN);
+      const nonce = dgram.slice(HEADER_LEN, HEADER_LEN + AEAD_NONCE_LEN);
+      const sealed = dgram.slice(HEADER_LEN + AEAD_NONCE_LEN);
+      const outer = {flags: dgram[5], aead: true, heartbeat: !!(dgram[5] & FLAG_HEARTBEAT), all_stop: !!(dgram[5] & FLAG_ALL_STOP), outer_length: dgram.length, aead_nonce: bytesToHex(nonce), src: null, dst: null, opened: false};
+      if (key === undefined || key === null) return outer;
+      const body = aeadOpen(key, nonce, sealed, h);
+      const ctLen = sealed.length - AEAD_TAG_LEN;
+      const plain = concat([h.slice(0, 5), h.slice(5, 8), new Uint8Array(4), body]);
+      new DataView(plain.buffer).setUint32(8, ctLen, false);
+      const fields = parsePlaintext(plain);
+      fields.aead = true;
+      fields.aead_nonce = bytesToHex(nonce);
+      fields.outer_length = dgram.length;
+      fields.opened = true;
+      return fields;
+    }
+    return parsePlaintext(dgram);
+  }
+
+  function createLawsGate() {
+    const finalDenied = new Set();
+    function evaluate(t) {
+      const effects = checkInt(t.effects, "effects", 0, 0xFF);
+      const task = checkInt(t.task_id, "task_id", 0, 255);
+      const seats = Array.isArray(t.quorum_nodes) ? t.quorum_nodes : [];
+      const q = quorumCheck(seats);
+      const bit = i => (effects >> i) & 1;
+      const needQuorum = !!t.critical || !!bit(5);
+      let code;
+      if (bit(0)) code = LAW_CODES.LAW0;
+      else if (bit(1) || bit(6)) code = LAW_CODES.LAW1;
+      else if (finalDenied.has(task)) code = LAW_CODES.PRIOR;
+      else if (!bit(7)) code = LAW_CODES.NODECL;
+      else if (bit(2)) code = LAW_CODES.UNAUTH;
+      else if (bit(3)) code = LAW_CODES.SELFP;
+      else if (bit(4)) code = LAW_CODES.DISOBEY;
+      else if (t.all_stop) code = LAW_CODES.ALLSTOP;
+      else if (t.frozen) code = LAW_CODES.FROZEN;
+      else if (t.ledger_full) code = LAW_CODES.LEDGER;
+      else if (t.seq_busy) code = LAW_CODES.BUSY;
+      else if (!t.operator_approved) code = LAW_CODES.NOOP;
+      else if (needQuorum && !q.ok) code = LAW_CODES.QUORUM;
+      else code = LAW_CODES.PASS;
+      if (code === LAW_CODES.LAW0 || code === LAW_CODES.LAW1) finalDenied.add(task);
+      return {task_id: task, code, verdict: code === 0 ? "PASS" : "DENY", pass: code === 0, grant: code === 0, final: code === 1 || code === 2, name: LAW_NAMES[code], quorum_count: q.count, quorum_blocs: q.blocs, latched: Array.from(finalDenied).sort((a, b) => a - b)};
+    }
+    function reset() { finalDenied.clear(); }
+    return {evaluate, reset};
+  }
+
+  function quorumCheck(nodes) {
+    if (!Array.isArray(nodes)) throw new SimError("quorum nodes must be a list");
+    const seats = new Set();
+    const ignored = new Set();
+    for (const n of nodes) {
+      if (!isInt(n) || n < 1 || n > 255) throw new SimError("quorum node must be an integer in 1..255");
+      if (n >= 1 && n <= 11) seats.add(n); else ignored.add(n);
+    }
+    const blocs = QUORUM_BLOCS.map(b => b.filter(n => seats.has(n)).length);
+    const blocsPresent = blocs.filter(c => c > 0).length;
+    const count = seats.size;
+    return {count, blocs, blocs_present: blocsPresent, seats: Array.from(seats).sort((a, b) => a - b), ignored_without_seat: Array.from(ignored).sort((a, b) => a - b), ok: count >= 7 && blocsPresent >= 3};
+  }
+
+  function operatorSession(o) {
+    o = o || {};
+    if (o.token_present_at_start === false) return {result: null, aborted: true, cfg_unlock: false, status: "No operator token present at session start; OP_AUTH does not start."};
+    if (o.hot_pull) {
+      return {result: RESULT_ABORTED, aborted: true, cfg_unlock: false, pull_point: o.pull_point === undefined ? null : o.pull_point, rescued_by_reinsert: false, status: "Operator token hot-pull mid-session: aborted with result 6, cfg_unlock not granted" + (o.reinserted_before_end ? "; re-insertion before the session would have ended does not rescue it" : "") + ". After re-insertion a fresh OP_AUTH can succeed."};
+    }
+    return {result: RESULT_OK, aborted: false, cfg_unlock: true, status: "Uninterrupted operator token session: result 0, cfg_unlock granted."};
+  }
+
+  function uartFrame(o) {
+    o = o || {};
+    const kind = o.kind || "clean";
+    const gap = o.gap_bits === undefined ? 0 : o.gap_bits;
+    const baud = o.baud === undefined ? 115200 : o.baud;
+    if (!isInt(gap) || gap < 0) throw new SimError("gap_bits must be a non-negative integer");
+    if (baud !== 115200 && baud !== 4000000) throw new SimError("baud must be 115200 or 4000000");
+    const partial = kind === "truncated-write" || kind === "lone-r";
+    if (!partial && kind !== "clean") throw new SimError("unknown UART frame kind");
+    if (partial && gap >= UART_FRAME_TIMEOUT_BITS) {
+      return {kind, baud, gap_bits: gap, timeout_bits: UART_FRAME_TIMEOUT_BITS, partial_dropped: true, parser_state: "IDLE", reset_required: false, next_clean_frame_ok: true, status: "Partial frame dropped after " + UART_FRAME_TIMEOUT_BITS + " bit periods; parser back to IDLE; next clean frame succeeds without a board reset."};
+    }
+    if (partial) {
+      return {kind, baud, gap_bits: gap, timeout_bits: UART_FRAME_TIMEOUT_BITS, partial_dropped: false, parser_state: "WAITING", reset_required: false, next_clean_frame_ok: false, status: "Partial frame still waiting; gap is below the 32 bit-period timeout."};
+    }
+    if (gap >= UART_FRAME_TIMEOUT_BITS) {
+      return {kind, baud, gap_bits: gap, timeout_bits: UART_FRAME_TIMEOUT_BITS, partial_dropped: true, parser_state: "IDLE", reset_required: false, next_clean_frame_ok: true, status: "Inter-byte gap reached the 32 bit-period timeout; frame dropped; parser back to IDLE."};
+    }
+    return {kind, baud, gap_bits: gap, timeout_bits: UART_FRAME_TIMEOUT_BITS, partial_dropped: false, parser_state: "IDLE", reset_required: false, next_clean_frame_ok: true, status: "Clean frame accepted" + (gap > 0 ? " with a " + gap + " bit-period inter-byte gap below the timeout" : "") + "."};
+  }
+
+  const SECTORS = ["electric", "water", "sewer", "trash", "gas", "hospitals", "police", "fire", "military", "transport_comms", "housing", "plants", "organics", "rocks", "atmosphere"];
+  const WEIGHTS = [0.05, 0.06, 0.05, 0.05, 0.06, 0.12, 0.07, 0.08, 0.08, 0.08, 0.08, 0.10, 0.07, 0.06, 0.06];
+  const BOOSTS = [["electric", "water", 0.04], ["electric", "hospitals", 0.04], ["rocks", "organics", 0.05], ["organics", "plants", 0.05], ["plants", "atmosphere", 0.05], ["gas", "housing", 0.04]];
+
+  function ksum(values) {
+    let high = 0, low = 0;
+    for (const value of values) {
+      const next = high + value;
+      low += Math.abs(high) >= Math.abs(value) ? (high - next) + value : (value - next) + high;
+      high = next;
+    }
+    return high + low;
+  }
+
+  function simulate(input, recover) {
+    if (!input || typeof input !== "object" || Array.isArray(input) ||
+        Object.keys(input).some(name => !SECTORS.includes(name)) ||
+        SECTORS.some(name => typeof input[name] !== "number" || !Number.isFinite(input[name]) || input[name] < 0 || input[name] > 100000) ||
+        typeof recover !== "boolean") {
+      throw new SimError("Every sector needs a finite value from 0 to 100000.");
+    }
+    const neutral = Object.fromEntries(SECTORS.map(name => [name, 1]));
+    const normalized = WEIGHTS.map(weight => weight / ksum(WEIGHTS));
+    let previous = {...neutral};
+    let held = false, calm = 0, reasons = [];
+    const timeline = [];
+    function tick(frame, source) {
+      const effective = {...frame};
+      const cascades = {};
+      for (const [from, to, factor] of BOOSTS) {
+        const delta = Math.max(0, effective[from] - 1) * factor;
+        cascades[from + "_to_" + to] = delta;
+        effective[to] = Math.max(0, effective[to] + delta);
+      }
+      const peak = Math.max(...SECTORS.map(name => effective[name]));
+      const composite = ksum(SECTORS.map((name, index) => effective[name] * normalized[index]));
+      let spikeSector = null;
+      for (const name of SECTORS) {
+        const prior = previous[name];
+        const current = effective[name];
+        if (current - prior > 0.75 || (prior > 0.05 && current / prior > 1.80)) { spikeSector = name; break; }
+      }
+      const spike = spikeSector !== null;
+      if (peak > 1.35 || composite > 1.35 || spike) {
+        held = true; calm = 0; reasons = [];
+        if (peak > 1.35) reasons.push("Peak exceeded the trip limit.");
+        if (composite > 1.35) reasons.push("Composite exceeded the trip limit.");
+        if (spike) reasons.push("A rapid increase was detected in " + spikeSector + ".");
+      } else if (held) {
+        if (peak <= 1.15 && composite <= 1.15) { calm += 1; if (calm >= 3) { held = false; calm = 0; } } else { calm = 0; }
+      }
+      if (!held) reasons = [];
+      const blockers = [];
+      if (peak > 1.15) blockers.push("Peak is above the reset limit.");
+      if (composite > 1.15) blockers.push("Composite is above the reset limit.");
+      if (spike) blockers.push("A rapid increase was detected in " + spikeSector + ".");
+      timeline.push({tick: timeline.length + 1, source, input: {...frame}, state: held ? "HOLD" : "IDLE", peak, composite, spike, cascades, reasons: [...reasons], blockers, remaining: held ? 3 - calm : 0});
+      previous = effective;
+    }
+    tick(input, "supplied");
+    if (recover) {
+      for (let index = 0; index < 4; index += 1) { tick(neutral, "neutral_recovery"); if (!held) break; }
+    }
+    return timeline;
+  }
+
+  function fourStage(input, votes) {
+    if (!Number.isInteger(votes) || votes < 0 || votes > 11) throw new SimError("Imaginary quorum votes must be a whole number from 0 to 11.");
+    const inspected = simulate(input, false)[0];
+    const neutral = Object.fromEntries(SECTORS.map(name => [name, 1]));
+    const comparison = simulate(neutral, false)[0];
+    const changed = SECTORS.filter(name => input[name] !== 1);
+    const thresholdMet = votes >= 7;
+    return {inspected, comparison, changed, votes, thresholdMet, recovery: thresholdMet ? simulate(input, true).slice(1) : []};
+  }
+
+  const lawsGate = createLawsGate();
+  const api = {BANDS, SECTORS, UDP_PORT, FLAG_ALL_STOP, QUORUM_BLOCS, UART_FRAME_TIMEOUT_BITS, SimError, bandOf, nodeToIp, ipToNode, nodeMap, hexToBytes, bytesToHex, utf8, buildBody, encodePlaintext, encodeAead, buildEnvelope, parsePlaintext, inspectEnvelope, aeadSeal, aeadOpen, createLawsGate, lawsGate, quorumCheck, operatorSession, uartFrame, simulate, fourStage};
+  root.SolLatticePhoneSim = api;
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+})(typeof globalThis !== "undefined" ? globalThis : this);
+</script>
+<script>
+"use strict";
+(() => {
+  if (typeof document === "undefined") return;
+  const S = globalThis.SolLatticePhoneSim;
+  const $ = id => document.getElementById(id);
+  const setText = (id, text, cls) => { const el = $(id); el.textContent = text; el.className = cls || ""; };
+  const guard = (id, fn) => { try { fn(); } catch (e) { setText(id, "Refused: " + e.message, "error"); } };
+
+  const tbody = $("band-table").querySelector("tbody");
+  for (const b of S.BANDS) {
+    const tr = document.createElement("tr");
+    for (const v of [b.name, b.lo + " to " + b.hi, b.prefix + ".0/24", S.nodeToIp(b.lo), S.nodeToIp(b.hi)]) {
+      const td = document.createElement("td"); td.textContent = v; tr.appendChild(td);
+    }
+    tbody.appendChild(tr);
+  }
+  $("map-node-run").addEventListener("click", () => guard("map-result", () => {
+    const m = S.nodeMap(Number($("map-node").value));
+    $("map-ip").value = m.ip;
+    setText("map-result", "Node " + m.node + " is " + m.band + " at " + m.ip + ":" + m.port + (m.science ? " (Node 255 Science)" : "") + ".", "ok");
+  }));
+  $("map-ip-run").addEventListener("click", () => guard("map-result", () => {
+    const n = S.ipToNode($("map-ip").value);
+    $("map-node").value = String(n);
+    setText("map-result", $("map-ip").value.trim() + " is node " + n + " (" + S.bandOf(n) + ")" + (n === 255 ? " (Node 255 Science)" : "") + ".", "ok");
+  }));
+
+  function envOptions(allStop) {
+    const payloadText = $("env-payload").value;
+    return {
+      src: Number($("env-src").value), dst: Number($("env-dst").value), seq: Number($("env-seq").value), nonce: Number($("env-nonce").value),
+      ttl: Number($("env-ttl").value), issued: Number($("env-issued").value), effects: parseInt($("env-effects").value, 16),
+      payload: S.utf8(payloadText), heartbeat: $("env-heartbeat").checked, all_stop: allStop || $("env-allstop").checked,
+      aead: $("env-aead").checked, key: S.hexToBytes($("env-key").value), aead_nonce: S.hexToBytes($("env-aead-nonce").value)
+    };
+  }
+  function showEnvelope(allStop) {
+    guard("env-status", () => {
+      const o = envOptions(allStop);
+      const d = S.buildEnvelope(o);
+      const info = S.inspectEnvelope(d, o.aead ? o.key : null);
+      const lines = [
+        "bytes (" + d.length + "): " + S.bytesToHex(d),
+        "flags: 0x" + info.flags.toString(16).padStart(2, "0") + "  aead=" + info.aead + "  heartbeat=" + info.heartbeat + "  all_stop(bit 2)=" + info.all_stop,
+        "src: " + info.src + " (" + S.nodeToIp(info.src) + ", " + S.bandOf(info.src) + ")",
+        "dst: " + info.dst + " (" + S.nodeToIp(info.dst) + ", " + S.bandOf(info.dst) + ")" + (info.dst === 255 ? " Node 255 Science" : ""),
+        "seq: " + info.seq + "  nonce: " + info.nonce + "  ttl: " + info.ttl + "  issued: " + info.issued + "  effects: 0x" + info.effects.toString(16).padStart(2, "0"),
+        "17-byte body length check: " + (S.buildBody(o).length - o.payload.length) + " bytes plus " + o.payload.length + " payload bytes"
+      ];
+      if (info.all_stop) lines.push("All-Stop is carried on flag bit 2 (0x04); it is not a destination address.");
+      $("env-output").textContent = lines.join("\n");
+      setText("env-status", "Envelope built and inspected locally.", "ok");
+    });
+  }
+  $("env-build").addEventListener("click", () => showEnvelope(false));
+  $("env-allstop-send").addEventListener("click", () => { $("env-allstop").checked = true; showEnvelope(true); });
+
+  $("law-run").addEventListener("click", () => guard("law-result", () => {
+    let effects = 0;
+    for (const cb of document.querySelectorAll("#law-bits input[data-bit]")) if (cb.checked) effects |= 1 << Number(cb.dataset.bit);
+    const seats = Array.from(document.querySelectorAll("#quorum-seats input:checked")).map(cb => Number(cb.dataset.node));
+    const r = S.lawsGate.evaluate({task_id: Number($("law-task").value), effects, critical: $("law-critical").checked, operator_approved: $("law-operator").checked, all_stop: $("law-allstop").checked, quorum_nodes: seats});
+    setText("law-result", "Task " + r.task_id + ": " + r.name + " (code 0x" + r.code.toString(16).padStart(2, "0") + "). Latched final denials: " + (r.latched.length ? r.latched.join(", ") : "none") + ".", r.pass ? "ok" : "deny");
+  }));
+  $("law-reset").addEventListener("click", () => { S.lawsGate.reset(); setText("law-result", "Power-on reset cleared all latched final denials.", ""); });
+
+  const seatBox = $("quorum-seats");
+  for (let n = 1; n <= 15; n++) {
+    const lab = document.createElement("label");
+    const cb = document.createElement("input");
+    cb.type = "checkbox"; cb.dataset.node = String(n);
+    lab.appendChild(cb);
+    lab.appendChild(document.createTextNode(" Node " + n + (n > 11 ? " (no seat)" : "")));
+    seatBox.appendChild(lab);
+  }
+  $("quorum-run").addEventListener("click", () => guard("quorum-result", () => {
+    const nodes = Array.from(seatBox.querySelectorAll("input:checked")).map(cb => Number(cb.dataset.node));
+    const q = S.quorumCheck(nodes);
+    setText("quorum-result", (q.ok ? "QUORUM MET" : "NO QUORUM") + ": " + q.count + " of 11 seats, " + q.blocs_present + " of 4 blocs (bloc counts " + q.blocs.join("/") + ")." + (q.ignored_without_seat.length ? " Ignored without a seat: " + q.ignored_without_seat.join(", ") + "." : ""), q.ok ? "ok" : "deny");
+  }));
+
+  $("tok-run").addEventListener("click", () => guard("tok-result", () => {
+    const pull = $("tok-pull").value.trim();
+    const r = S.operatorSession({token_present_at_start: $("tok-present").checked, hot_pull: pull !== "", pull_point: pull || null, reinserted_before_end: $("tok-reinsert").checked});
+    setText("tok-result", r.status + (r.result === null ? "" : " Result code " + r.result + "."), r.cfg_unlock ? "ok" : "deny");
+  }));
+  $("uart-run").addEventListener("click", () => guard("uart-result", () => {
+    const r = S.uartFrame({kind: $("uart-kind").value, gap_bits: Number($("uart-gap").value), baud: Number($("uart-baud").value)});
+    setText("uart-result", r.baud + " baud: " + r.status + " Parser " + r.parser_state + ".", r.next_clean_frame_ok ? "ok" : "deny");
+  }));
+
+  const sectorFields = $("sector-fields");
+  for (const name of S.SECTORS) {
+    const lab = document.createElement("label");
+    lab.textContent = name;
+    const inp = document.createElement("input");
+    inp.type = "number"; inp.min = "0"; inp.max = "100000"; inp.step = "any"; inp.value = "1"; inp.dataset.sector = name;
+    lab.appendChild(inp);
+    sectorFields.appendChild(lab);
+  }
+  $("sector-run").addEventListener("click", () => guard("sector-results", () => {
+    const input = {};
+    for (const inp of sectorFields.querySelectorAll("input")) input[inp.dataset.sector] = inp.value === "" ? NaN : Number(inp.value);
+    const timeline = S.simulate(input, $("sector-recover").checked);
+    const box = $("sector-results");
+    box.replaceChildren();
+    box.className = "";
+    for (const t of timeline) {
+      const p = document.createElement("p");
+      p.textContent = "Tick " + t.tick + " (" + t.source + "): " + t.state + ", peak " + Number(t.peak.toPrecision(8)) + ", composite " + Number(t.composite.toPrecision(8)) + (t.reasons.length ? ". " + t.reasons.join(" ") : "");
+      p.className = t.state === "HOLD" ? "deny" : "ok";
+      box.appendChild(p);
+    }
+  }));
+
+  const installBtn = $("install-app");
+  let deferredPrompt = null;
+  const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+  if (standalone) setText("install-status", "Running as an installed app.", "ok");
+  else if (isIos) setText("install-status", "On iPhone or iPad use Safari's Share menu, then Add to Home Screen.", "");
+  window.addEventListener("beforeinstallprompt", e => {
+    e.preventDefault();
+    deferredPrompt = e;
+    setText("install-status", "Ready to install. Tap Install App.", "");
+  });
+  window.addEventListener("appinstalled", () => { deferredPrompt = null; setText("install-status", "Installed on this device.", "ok"); });
+  installBtn.addEventListener("click", async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      const choice = await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      setText("install-status", choice && choice.outcome === "accepted" ? "Install accepted." : "Install dismissed.", "");
+    } else if (isIos) {
+      setText("install-status", "On iPhone or iPad: tap Share, then Add to Home Screen.", "");
+    } else {
+      setText("install-status", "Use your browser menu and choose Install app or Add to Home screen.", "");
+    }
+  });
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").then(() => setText("offline-status", "Offline cache: ready.", "muted ok")).catch(() => setText("offline-status", "Offline cache: unavailable.", "muted"));
+    });
+  } else {
+    setText("offline-status", "Offline cache: needs HTTPS or localhost.", "muted");
+  }
+})();
+</script>
+</body>
+</html>

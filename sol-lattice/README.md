@@ -14,7 +14,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 1 tracked files and 24 tracked subfolders.
+This folder contains 1 tracked files and 25 tracked subfolders.
 
 ## Index
 
@@ -27,6 +27,7 @@ This folder contains 1 tracked files and 24 tracked subfolders.
 - [galactus255-fuzz-fault-suite-2026-12-30/](galactus255-fuzz-fault-suite-2026-12-30/README.md)
 - [galactus255-hardened-v2-2026-12-30/](galactus255-hardened-v2-2026-12-30/README.md)
 - [galactus255-hardened-v2-p1-bitstream-2026-12-31/](galactus255-hardened-v2-p1-bitstream-2026-12-31/README.md)
+- [galactus255-hardening-followthrough-2026-12-31/](galactus255-hardening-followthrough-2026-12-31/README.md)
 - [galactus255-iso7816-chaining-2026-12-31/](galactus255-iso7816-chaining-2026-12-31/README.md)
 - [galactus255-live-gui-bridge-2026-12-30/](galactus255-live-gui-bridge-2026-12-30/README.md)
 - [galactus255-macos-ci-2026-12-30/](galactus255-macos-ci-2026-12-30/README.md)
