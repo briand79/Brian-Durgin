@@ -1,0 +1,8 @@
+read_verilog -sv -DFORMAL -I. aead_chacha20_poly1305_formal.v stub_chacha20_core.v stub_poly1305_core.v
+hierarchy -check -top aead_chacha20_poly1305
+proc
+flatten
+memory_map
+opt -fast
+chformal -cover -remove
+sat -seq 24 -prove-asserts -verify

@@ -1,0 +1,155 @@
+Galactus-255 formal proofs: lms_verify, ledger_hash_chain, aead_chacha20_poly1305, 2026-12-31
+=== ledger_hash_chain: BMC, depth 12 (ledger_proof_bmc.ys) ===
+SAT proof finished - no model found: SUCCESS!
+=== ledger_hash_chain: temporal induction (ledger_proof_induction.ys) ===
+** Trying induction with length 1 **
+Base case for induction length 1 proven.
+Induction step failed. Incrementing induction length.
+** Trying induction with length 2 **
+Base case for induction length 2 proven.
+Induction step failed. Incrementing induction length.
+** Trying induction with length 3 **
+Base case for induction length 3 proven.
+Induction step failed. Incrementing induction length.
+** Trying induction with length 4 **
+Base case for induction length 4 proven.
+Induction step failed. Incrementing induction length.
+** Trying induction with length 5 **
+Base case for induction length 5 proven.
+Induction step failed. Incrementing induction length.
+** Trying induction with length 6 **
+Base case for induction length 6 proven.
+Induction step failed. Incrementing induction length.
+** Trying induction with length 7 **
+Base case for induction length 7 proven.
+Induction step failed. Incrementing induction length.
+** Trying induction with length 8 **
+Base case for induction length 8 proven.
+Induction step failed. Incrementing induction length.
+** Trying induction with length 9 **
+Base case for induction length 9 proven.
+Induction step failed. Incrementing induction length.
+** Trying induction with length 10 **
+Base case for induction length 10 proven.
+Induction step failed. Incrementing induction length.
+** Trying induction with length 11 **
+Base case for induction length 11 proven.
+Induction step failed. Incrementing induction length.
+** Trying induction with length 12 **
+Base case for induction length 12 proven.
+status: bounded_verified_depth_12
+=== aead_chacha20_poly1305: BMC, depth 24 (aead_proof_bmc.ys) ===
+SAT proof finished - no model found: SUCCESS!
+=== aead_chacha20_poly1305: temporal induction (aead_proof_induction.ys) ===
+** Trying induction with length 1 **
+Base case for induction length 1 proven.
+Induction step failed. Incrementing induction length.
+** Trying induction with length 2 **
+Base case for induction length 2 proven.
+Induction step failed. Incrementing induction length.
+** Trying induction with length 3 **
+Base case for induction length 3 proven.
+Induction step failed. Incrementing induction length.
+** Trying induction with length 4 **
+Base case for induction length 4 proven.
+Induction step failed. Incrementing induction length.
+** Trying induction with length 5 **
+Base case for induction length 5 proven.
+Induction step failed. Incrementing induction length.
+** Trying induction with length 6 **
+Base case for induction length 6 proven.
+Induction step failed. Incrementing induction length.
+** Trying induction with length 7 **
+Base case for induction length 7 proven.
+Induction step failed. Incrementing induction length.
+** Trying induction with length 8 **
+Base case for induction length 8 proven.
+Induction step failed. Incrementing induction length.
+** Trying induction with length 9 **
+Base case for induction length 9 proven.
+Induction step failed. Incrementing induction length.
+** Trying induction with length 10 **
+Base case for induction length 10 proven.
+Induction step failed. Incrementing induction length.
+** Trying induction with length 11 **
+Base case for induction length 11 proven.
+Induction step failed. Incrementing induction length.
+** Trying induction with length 12 **
+Base case for induction length 12 proven.
+Induction step failed. Incrementing induction length.
+** Trying induction with length 13 **
+Base case for induction length 13 proven.
+Induction step failed. Incrementing induction length.
+** Trying induction with length 14 **
+Base case for induction length 14 proven.
+Induction step failed. Incrementing induction length.
+** Trying induction with length 15 **
+Base case for induction length 15 proven.
+Induction step failed. Incrementing induction length.
+** Trying induction with length 16 **
+Base case for induction length 16 proven.
+Induction step failed. Incrementing induction length.
+** Trying induction with length 17 **
+Base case for induction length 17 proven.
+Induction step failed. Incrementing induction length.
+** Trying induction with length 18 **
+Base case for induction length 18 proven.
+Induction step failed. Incrementing induction length.
+** Trying induction with length 19 **
+Base case for induction length 19 proven.
+Induction step failed. Incrementing induction length.
+** Trying induction with length 20 **
+Base case for induction length 20 proven.
+Induction step failed. Incrementing induction length.
+** Trying induction with length 21 **
+Base case for induction length 21 proven.
+Induction step failed. Incrementing induction length.
+** Trying induction with length 22 **
+Base case for induction length 22 proven.
+Induction step failed. Incrementing induction length.
+** Trying induction with length 23 **
+Base case for induction length 23 proven.
+Induction step failed. Incrementing induction length.
+** Trying induction with length 24 **
+Base case for induction length 24 proven.
+Induction step failed. Incrementing induction length.
+** Trying induction with length 25 **
+Base case for induction length 25 proven.
+Induction step failed. Incrementing induction length.
+** Trying induction with length 26 **
+Base case for induction length 26 proven.
+Induction step failed. Incrementing induction length.
+** Trying induction with length 27 **
+Base case for induction length 27 proven.
+Induction step failed. Incrementing induction length.
+** Trying induction with length 28 **
+Base case for induction length 28 proven.
+Induction step failed. Incrementing induction length.
+** Trying induction with length 29 **
+Base case for induction length 29 proven.
+Induction step failed. Incrementing induction length.
+** Trying induction with length 30 **
+Base case for induction length 30 proven.
+Induction step failed. Incrementing induction length.
+** Trying induction with length 31 **
+Base case for induction length 31 proven.
+Induction step failed. Incrementing induction length.
+** Trying induction with length 32 **
+Base case for induction length 32 proven.
+Induction step failed. Incrementing induction length.
+** Trying induction with length 33 **
+Base case for induction length 33 proven.
+Induction step failed. Incrementing induction length.
+** Trying induction with length 34 **
+Base case for induction length 34 proven.
+status: bounded_verified_depth_24
+=== lms_verify: BMC, depth 24 (lms_proof_bmc.ys) ===
+SAT proof finished - no model found: SUCCESS!
+=== lms_verify: temporal induction (lms_proof_induction.ys) ===
+** Trying induction with length 1 **
+Base case for induction length 1 proven.
+Induction step failed. Incrementing induction length.
+** Trying induction with length 2 **
+Base case for induction length 2 proven.
+Induction step proven: SUCCESS!
+status: proven_unbounded
