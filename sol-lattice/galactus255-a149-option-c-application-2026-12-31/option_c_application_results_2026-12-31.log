@@ -1,0 +1,55 @@
+A149 Option C application — verification results, 2026-12-31
+Design by Brian Joseph Durgin. Code by Muse, built with help from @grok.
+All runs on the repository state after PR #132 merged (main f69f6ac).
+Simulation, synthesis and place-and-route only. Nothing has run on silicon.
+
+1. RTL simulation, Icarus Verilog, RTL sources from
+   galactus255-hardened-v2-p1-bitstream-2026-12-31/rtl (the integrated
+   Option C baseline), testbenches from
+   galactus255-a149-reference-rig-2026-12-31:
+
+   RESULT tb_cdc_option_c pass=593 fail=0
+   RESULT tb_redteam_monitor pass=31 fail=0
+
+2. A149 HIL, baseline before extension (original D_OS_AI_HIL rig):
+
+   cdc_regression(): checks = 66, passed = True,
+   synchronizer_outputs = [0, 1, 1, 0, 0, 1]
+   python3 -m unittest tests.test_d_os_ai_hil: Ran 40 tests, OK
+
+3. A149 HIL, extended hil_rig.py (this package):
+
+   checks = 83
+   baseline_checks = 66
+   option_c_checks = 17
+   passed = True
+   baseline_passed = True
+   option_c_passed = True
+   synchronizer_outputs = [0, 1, 1, 0, 0, 1]
+   three_flop_outputs = [0, 0, 1, 1, 0, 0]
+   three_flop_latency_bounds_ns = {min_ns: 20, max_ns: 30, stages: 3}
+   hil_report passed: True
+
+4. A149 unittest suite against the extended rig (suite copied to a
+   scratch tree with the extended hil_rig.py in place of the original):
+
+   Ran 40 tests, OK
+   in-suite-tree regression: 83 checks, passed: True
+
+5. This package's tests:
+
+   python3 -m pytest -q test_option_c_hil_extension.py: 6 passed
+
+6. Reference-rig package suite (unchanged files, regression check):
+
+   python3 -m pytest -q test_cdc_option_c_hil.py: 25 passed, 2 skipped
+
+7. Place-and-route re-run (Yosys 0.33, nextpnr-ecp5 0.6, this machine),
+   sources from galactus255-hardened-v2-p1-bitstream-2026-12-31
+   (rtl/*.v, constraints/ecp5_evn.lpf), flow as recorded in that
+   package: synth_ecp5 top galactus255_board; nextpnr-ecp5
+   --um5g-85k --package CABGA381 --speed 8 --freq 48 --seed 1:
+
+   Info: Max frequency for clock '$glbnet$clk': 70.07 MHz (PASS at 48.00 MHz)
+   TRELLIS_FF: 25733/83640 (30 percent)
+   Full log: pnr_rerun_2026-12-31.log
