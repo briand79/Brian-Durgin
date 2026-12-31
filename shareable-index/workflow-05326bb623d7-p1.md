@@ -7,4 +7,5 @@ Names are relative to `sol-lattice/galactus255-native-mobile-2026-12-30/workflow
 Links open files in the branch you are viewing.
 
 - [build-android-apk.yml](../sol-lattice/galactus255-native-mobile-2026-12-30/workflow/build-android-apk.yml)
+- [build-ios.yml](../sol-lattice/galactus255-native-mobile-2026-12-30/workflow/build-ios.yml)
 - [README.md](../sol-lattice/galactus255-native-mobile-2026-12-30/workflow/README.md)
