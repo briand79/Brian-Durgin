@@ -3,7 +3,7 @@
 **For:** Brian Joseph Durgin
 **Date:** December 20, 2026 (America/Chicago)
 **Scope:** A149 AI OS, Task D (`D_OS_AI_HIL`) hardware path, and the Galactus-255 / Sol Lattice FPGA prototype
-**Status:** DRAFT FOR BRIAN'S RULING. Nothing in the RTL has been changed.
+**Status:** SIGNED OFF — Option C approved as final. Signed off by Brian Durgin, 2026-12-31. Nothing in the RTL has been changed.
 
 Design by Brian Joseph Durgin. Code by Muse, built with help from @grok.
 
@@ -150,8 +150,8 @@ Brian Joseph Durgin rules (check one):
 
 - [ ] **Option A** — Standard 2-FF + Gray async FIFO + async-assert/sync-deassert reset
 - [ ] **Option B** — Hardened 3-FF everywhere + handshake/MUX-hold + Gray FIFO with ECC
-- [ ] **Option C** — Hybrid tiered (recommended): 2-FF telemetry, 3-FF safety/auth, strobe-qualified Sol Lattice and ADC capture
+- [x] **Option C** — Hybrid tiered (recommended): 2-FF telemetry, 3-FF safety/auth, strobe-qualified Sol Lattice and ADC capture
 
-Date: ____________  Signature / confirmation: ____________
+Date: 2026-12-31  Signature / confirmation: Brian Durgin
 
 Design by Brian Joseph Durgin. Code by Muse, built with help from @grok.
