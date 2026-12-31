@@ -44,6 +44,8 @@ IDS = (
     "drivers",
     "live-bridge",
     "ci-sims",
+    "ecp5-bringup",
+    "iso7816-bridge",
 )
 
 STUB = """import json
@@ -107,12 +109,12 @@ def test_list_all_ready(repo, empty):
     result = cli(repo, "--list", cwd=empty)
     assert result.returncode == 0, result.stdout + result.stderr
     lines = menu_lines(result.stdout)
-    assert len(lines) == 10
+    assert len(lines) == 12
     for number, (line, identifier) in enumerate(zip(lines, IDS), 1):
         assert line.strip().startswith(str(number) + ".")
         assert "[READY]" in line
         assert identifier in line
-    assert "12 ready, 0 pending PR merge, 0 invalid" in result.stdout
+    assert "14 ready, 0 pending PR merge, 0 invalid" in result.stdout
     assert launcher.CREDIT in result.stdout
 
 
@@ -121,7 +123,7 @@ def test_list_empty_repository_is_pending(empty):
     assert result.returncode == 0
     assert result.stderr == ""
     lines = menu_lines(result.stdout)
-    assert len(lines) == 10
+    assert len(lines) == 12
     assert all("[PENDING PR MERGE]" in line for line in lines)
 
 
@@ -168,10 +170,10 @@ def test_installed_root_is_independent_of_working_directory(repo, empty):
     )
     assert result.returncode == 0
     assert "Repository: " + str(repo.resolve()) in result.stdout
-    assert "12 ready" in result.stdout
+    assert "14 ready" in result.stdout
 
 
-@pytest.mark.parametrize("number", range(1, 11))
+@pytest.mark.parametrize("number", range(1, 13))
 def test_each_menu_entry_launches(repo, number):
     identifier = IDS[number - 1]
     by_id = cli(repo, "--launch", identifier, "--dry-run")
@@ -183,7 +185,7 @@ def test_each_menu_entry_launches(repo, number):
     assert "Would " in by_id.stdout
 
 
-@pytest.mark.parametrize("number", range(1, 11))
+@pytest.mark.parametrize("number", range(1, 13))
 def test_each_pending_entry_fails_cleanly(empty, number):
     result = cli(empty, "--launch", str(number))
     assert result.returncode == 3
@@ -206,6 +208,8 @@ def test_each_pending_entry_fails_cleanly(empty, number):
         ("galactus-driver", "galactus-driver"),
         ("live-bridge", "live-bridge"),
         ("ci-sims", "ci-sims"),
+        ("ecp5-bringup", "ecp5-bringup"),
+        ("iso7816-bridge", "iso7816-bridge"),
     ],
 )
 def test_each_component_resolves_expected_file(repo, identifier, key):
@@ -213,7 +217,7 @@ def test_each_component_resolves_expected_file(repo, identifier, key):
     assert result.returncode == 0, result.stdout + result.stderr
     expected = repo / launcher.PARTS[key]["known"][0]
     kind = launcher.PARTS[key]["kind"]
-    if kind in ("script", "gateway", "bridge", "bash"):
+    if kind in ("script", "gateway", "bridge", "bash", "ecp5"):
         assert expected.name in result.stdout
     elif kind == "html":
         assert expected.as_uri() in result.stdout
@@ -281,6 +285,28 @@ def test_pwa_requires_installable_assets(repo):
     assert "[PENDING PR MERGE]" in result.stdout
 
 
+def test_ecp5_kit_stays_pending_when_folder_is_absent(repo):
+    path = repo / launcher.PARTS["ecp5-bringup"]["known"][0]
+    path.unlink()
+    listing = cli(repo, "--list")
+    assert listing.returncode == 0
+    assert "[PENDING PR MERGE] ecp5-bringup" in listing.stdout
+    launch = cli(repo, "--launch", "ecp5-bringup")
+    assert launch.returncode == 3
+    assert "[PENDING PR MERGE]" in launch.stdout
+    iso = cli(repo, "--launch", "iso7816-bridge", "--dry-run")
+    assert iso.returncode == 0, iso.stdout + iso.stderr
+
+
+def test_ecp5_defaults_to_dry_run_and_iso7816_resolves(repo):
+    ecp5 = cli(repo, "--launch", "ecp5-bringup", "--dry-run")
+    assert ecp5.returncode == 0, ecp5.stdout + ecp5.stderr
+    assert "--mode dry-run" in ecp5.stdout
+    iso = cli(repo, "--launch", "iso7816-bridge", "--dry-run")
+    assert iso.returncode == 0, iso.stdout + iso.stderr
+    assert "slcr1_iso7816_chained_bridge.py" in iso.stdout
+
+
 def test_relocated_components_are_discovered(empty):
     bridge = empty / "sol-lattice" / "new-bridge-2026-12-31" / "sol_lattice_live_gui_bridge.py"
     bridge.parent.mkdir(parents=True)
@@ -318,7 +344,7 @@ def test_symlink_outside_repository_is_rejected(repo, empty):
 
 def test_interactive_menu_visits_all_entries(repo, capsys, monkeypatch):
     answers = []
-    for number in range(1, 11):
+    for number in range(1, 13):
         answers.append(str(number))
         if number in (3, 8):
             answers.append("3")
@@ -425,7 +451,7 @@ def test_windows_launcher_native_execution(repo):
         timeout=30,
     )
     assert result.returncode == 0, result.stdout + result.stderr
-    assert len(menu_lines(result.stdout)) == 10
+    assert len(menu_lines(result.stdout)) == 12
 
 
 def omega_audit(source):
@@ -536,6 +562,24 @@ def actual_repository():
         if (parent / "sol-lattice").is_dir():
             return parent
     return None
+
+
+def test_actual_repository_pending_ecp5_and_ready_iso7816():
+    actual = actual_repository()
+    if actual is None:
+        pytest.skip("Actual repository snapshot is not available")
+    listing = cli(actual, "--list")
+    assert listing.returncode == 0, listing.stdout + listing.stderr
+    resolver = launcher.Resolver(actual)
+    if resolver.resolve("ecp5-bringup") is None:
+        assert "[PENDING PR MERGE] ecp5-bringup" in listing.stdout
+        pending = cli(actual, "--launch", "ecp5-bringup")
+        assert pending.returncode == 3
+        assert "[PENDING PR MERGE]" in pending.stdout
+    if resolver.resolve("iso7816-bridge") is not None:
+        result = cli(actual, "--launch", "iso7816-bridge")
+        assert result.returncode == 0, result.stdout + result.stderr
+        assert "PASS" in result.stdout
 
 
 @pytest.mark.parametrize("identifier", ["1", "2", "7", "8"])
