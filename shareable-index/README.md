@@ -29,7 +29,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 225 tracked files and 0 tracked subfolders.
+This folder contains 227 tracked files and 0 tracked subfolders.
 
 ## Index
 
