@@ -19,6 +19,7 @@ This folder contains 1 tracked files and 25 tracked subfolders.
 ## Index
 
 - [Parent folder](../README.md)
+- [galactus255-a149-reference-rig-2026-12-31/](galactus255-a149-reference-rig-2026-12-31/README.md)
 - [galactus255-android-release-signing-2026-12-31/](galactus255-android-release-signing-2026-12-31/README.md)
 - [galactus255-bitstream-gatecheck-2026-12-30/](galactus255-bitstream-gatecheck-2026-12-30/README.md)
 - [galactus255-ecp5-bringup-kit-2026-12-31/](galactus255-ecp5-bringup-kit-2026-12-31/README.md)

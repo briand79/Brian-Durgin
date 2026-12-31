@@ -1,0 +1,4 @@
+Galactus-255 A149 reference rig vendoring, HIL suite results, 2026-12-31
+Baseline (galactus255-option-c-cdc-2026-12-30, same flat layout): 24 passed, 3 skipped
+This package (hil_rig.py vendored): 25 passed, 2 skipped
+test_a149_reference_when_available: PASSED (cdc_regression 66 checks, passed, synchronizer_outputs [0, 1, 1, 0, 0, 1])
