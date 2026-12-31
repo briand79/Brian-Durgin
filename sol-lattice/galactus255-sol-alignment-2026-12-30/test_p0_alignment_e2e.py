@@ -1,22 +1,78 @@
 import hashlib
+import os
+import shutil
 import struct
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 import pytest
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE
 sys.path.insert(0, str(HERE))
 
 import sol_lattice_host_driver as slhd
 import galactus255_host_driver as ghd
 import sol_lattice_wire_codec as wc
 
-EDA = Path("/home/box/eda_tools/oss-cad-suite/bin")
-COSIM = ROOT / "cosim"
+
+def find_tool(name):
+    override = os.environ.get("GALACTUS_EDA_BIN")
+    if override:
+        candidate = Path(override) / name
+        if candidate.is_file():
+            return str(candidate)
+    found = shutil.which(name)
+    if found:
+        return found
+    return name
+
+
+IVERILOG = find_tool("iverilog")
+VVP = find_tool("vvp")
+
+
+def find_root():
+    env = os.environ.get("GALACTUS_ROOT")
+    if env:
+        return Path(env).resolve()
+    if (HERE / "rtl").is_dir() and (HERE / "tb" / "vec" / "op").is_dir():
+        return HERE
+    sibling = HERE.parent / "galactus255-selfcontained-ci-2026-12-30"
+    if (sibling / "rtl").is_dir() and (sibling / "tb" / "vec" / "op").is_dir():
+        return sibling
+    return HERE
+
+
+ROOT = find_root()
 VEC = ROOT / "tb" / "vec" / "op"
+
+
+def find_cosim_tb():
+    for candidate in (
+        HERE / "tb_galactus255_cosim_bridge.v",
+        ROOT / "tb" / "tb_galactus255_cosim_bridge.v",
+        ROOT / "tb_galactus255_cosim_bridge.v",
+    ):
+        if candidate.is_file():
+            return candidate
+    return HERE / "tb_galactus255_cosim_bridge.v"
+
+
+COSIM_TB = find_cosim_tb()
+
+
+def find_alignment_log():
+    for candidate in (
+        HERE / "tb_p0_alignment.log",
+        HERE / "results" / "tb_p0_alignment.log",
+        ROOT / "results" / "tb_p0_alignment.log",
+        ROOT / "tb_p0_alignment.log",
+    ):
+        if candidate.is_file():
+            return candidate
+    return HERE / "tb_p0_alignment.log"
 KEY = hashlib.sha256(b"G255-TEST-aead-key").digest()
 SALT = hashlib.sha256(b"G255-TEST-salt").digest()[:16]
 PIN = b"20261213"
@@ -30,8 +86,10 @@ def load_hex(path):
 
 class Bridge:
     def __init__(self):
-        subprocess.run([str(EDA / "iverilog"), "-g2005", "-I", str(ROOT / "rtl"), "-o", "cosim.vvp", "tb_galactus255_cosim_bridge.v"] + sorted(str(p) for p in (ROOT / "rtl").glob("*.v")), cwd=str(COSIM), check=True)
-        self.proc = subprocess.Popen([str(EDA / "vvp"), "-n", "cosim.vvp"], cwd=str(COSIM), stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
+        self.workdir = Path(tempfile.mkdtemp(prefix="galactus_cosim_"))
+        shutil.copy(str(COSIM_TB), str(self.workdir / "tb_galactus255_cosim_bridge.v"))
+        subprocess.run([IVERILOG, "-g2005", "-I", str(ROOT / "rtl"), "-o", "cosim.vvp", "tb_galactus255_cosim_bridge.v"] + sorted(str(p) for p in (ROOT / "rtl").glob("*.v")), cwd=str(self.workdir), check=True)
+        self.proc = subprocess.Popen([VVP, "-n", "cosim.vvp"], cwd=str(self.workdir), stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
         self.read_until("READY")
 
     def read_until(self, tag):
@@ -338,7 +396,7 @@ def test_codec_sol0_refused_on_live_board(board):
 
 
 def test_plaintext_codec_bytes_accepted_by_envelope_rtl():
-    log = (ROOT / "results" / "tb_p0_alignment.log").read_text()
+    log = find_alignment_log().read_text()
     assert "RESULT tb_p0_alignment" in log
     assert "fail=0" in log.split("RESULT tb_p0_alignment")[-1]
     assert "PASS codec plaintext src=255" in log
