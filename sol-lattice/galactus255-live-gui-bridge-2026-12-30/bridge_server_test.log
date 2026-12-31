@@ -1,0 +1,29 @@
+Sol Lattice AI Omega Prime live GUI-to-FPGA bridge starting: compiling and booting the live galactus255_board vvp chip
+READY http://127.0.0.1:52103 udp=127.0.0.1:41727 vvp_pid=1186866
+Design by Brian Joseph Durgin. Code by Muse, built with help from @grok.
+[bridge] "GET / HTTP/1.1" 200 -
+[bridge] "GET /api/status HTTP/1.1" 200 -
+[bridge] "OPTIONS /api/envelope/send HTTP/1.1" 204 -
+[bridge] "GET /api/status HTTP/1.1" 200 -
+[bridge] "GET /api/status HTTP/1.1" 200 -
+[bridge] "GET /api/status HTTP/1.1" 200 -
+[bridge] "POST /api/reg/read HTTP/1.1" 200 -
+[bridge] "POST /api/reg/read HTTP/1.1" 200 -
+[bridge] "POST /api/reg/write HTTP/1.1" 200 -
+[bridge] "POST /api/reg/read HTTP/1.1" 200 -
+[bridge] "POST /api/reg/write HTTP/1.1" 200 -
+[bridge] "POST /api/reg/read HTTP/1.1" 400 -
+[bridge] "POST /api/reg/write HTTP/1.1" 400 -
+[bridge] "POST /api/reg/read HTTP/1.1" 400 -
+[bridge] "POST /api/none HTTP/1.1" 404 -
+[bridge] "POST /api/envelope/send HTTP/1.1" 200 -
+[bridge] "POST /api/envelope/send HTTP/1.1" 200 -
+[bridge] "POST /api/envelope/send HTTP/1.1" 200 -
+[bridge] "POST /api/envelope/send HTTP/1.1" 200 -
+[bridge] "GET /api/status HTTP/1.1" 200 -
+[bridge] "POST /api/envelope/send HTTP/1.1" 200 -
+[bridge] "GET /api/status HTTP/1.1" 200 -
+[bridge] "POST /api/envelope/send HTTP/1.1" 200 -
+[bridge] "GET /api/status HTTP/1.1" 200 -
+[bridge] "GET /api/status HTTP/1.1" 200 -
+STOPPED live vvp chip exited rc=0

@@ -20,7 +20,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 7 tracked files and 0 tracked subfolders.
+This folder contains 9 tracked files and 0 tracked subfolders.
 
 ## Index
 
@@ -35,6 +35,8 @@ There are no tracked subfolders.
 - [README.md](README.md)
 - [RUN_SOL_LATTICE.cmd](RUN_SOL_LATTICE.cmd)
 - [SIMULATION_WORKBENCH.cmd](SIMULATION_WORKBENCH.cmd)
+- [SOL_LATTICE_OMEGA_PRIME.cmd](SOL_LATTICE_OMEGA_PRIME.cmd)
+- [sol_lattice_omega_prime_launcher.py](sol_lattice_omega_prime_launcher.py)
 - [TRY_SOL_LATTICE.cmd](TRY_SOL_LATTICE.cmd)
 - [VISUAL_SOL_LATTICE.cmd](VISUAL_SOL_LATTICE.cmd)
 

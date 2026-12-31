@@ -29,7 +29,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 189 tracked files and 0 tracked subfolders.
+This folder contains 196 tracked files and 0 tracked subfolders.
 
 ## Index
 
@@ -54,6 +54,7 @@ There are no tracked subfolders.
 - [advanced-test-reconstruction-ca61eaa0d9cb-p1.md](advanced-test-reconstruction-ca61eaa0d9cb-p1.md)
 - [advanced_coding_2026_12_18-0d1ac16f9617-p1.md](advanced_coding_2026_12_18-0d1ac16f9617-p1.md)
 - [ALL_PAPERWORK_A152_2026-12-16-d58dd5e4bdef-p1.md](ALL_PAPERWORK_A152_2026-12-16-d58dd5e4bdef-p1.md)
+- [android-578dfa64a375-p1.md](android-578dfa64a375-p1.md)
 - [audits-ce502e734788-p1.md](audits-ce502e734788-p1.md)
 - [B_NETWORK_CRYPTO-ea1860ba32cc-p1.md](B_NETWORK_CRYPTO-ea1860ba32cc-p1.md)
 - [B_NETWORK_CRYPTO_2026-12-15-2864cf81e559-p1.md](B_NETWORK_CRYPTO_2026-12-15-2864cf81e559-p1.md)
@@ -102,7 +103,10 @@ There are no tracked subfolders.
 - [galactus255-formal-verification-2026-12--4d988c0cc4ee-p1.md](galactus255-formal-verification-2026-12--4d988c0cc4ee-p1.md)
 - [galactus255-fuzz-fault-suite-2026-12-30-9629f13fc731-p1.md](galactus255-fuzz-fault-suite-2026-12-30-9629f13fc731-p1.md)
 - [galactus255-hardened-v2-2026-12-30-60a0deb82841-p1.md](galactus255-hardened-v2-2026-12-30-60a0deb82841-p1.md)
+- [galactus255-live-gui-bridge-2026-12-30-b892fbf1f5b5-p1.md](galactus255-live-gui-bridge-2026-12-30-b892fbf1f5b5-p1.md)
 - [galactus255-macos-ci-2026-12-30-709810e36cae-p1.md](galactus255-macos-ci-2026-12-30-709810e36cae-p1.md)
+- [galactus255-native-mobile-2026-12-30-31d26d397199-p1.md](galactus255-native-mobile-2026-12-30-31d26d397199-p1.md)
+- [galactus255-omega-prime-launcher-2026-12-942b7da3cafe-p1.md](galactus255-omega-prime-launcher-2026-12-942b7da3cafe-p1.md)
 - [galactus255-option-c-cdc-2026-12-30-5e4c32967cb3-p1.md](galactus255-option-c-cdc-2026-12-30-5e4c32967cb3-p1.md)
 - [galactus255-p1-cleanup-2026-12-30-2c9a0ed16cf9-p1.md](galactus255-p1-cleanup-2026-12-30-2c9a0ed16cf9-p1.md)
 - [galactus255-python-rtl-cosim-2026-12-30-6fca870c42d7-p1.md](galactus255-python-rtl-cosim-2026-12-30-6fca870c42d7-p1.md)
@@ -124,6 +128,7 @@ There are no tracked subfolders.
 - [images-49b018e5b238-p1.md](images-49b018e5b238-p1.md)
 - [industry_standard_rulings_2026-12-19-62dbcb1683a2-p1.md](industry_standard_rulings_2026-12-19-62dbcb1683a2-p1.md)
 - [integration_rulings_2026-12-19-b9f69ea3a2f9-p1.md](integration_rulings_2026-12-19-b9f69ea3a2f9-p1.md)
+- [ios-804bbd6488e4-p1.md](ios-804bbd6488e4-p1.md)
 - [kerr_excitation_2026-12-19-fb7cfc26c1c7-p1.md](kerr_excitation_2026-12-19-fb7cfc26c1c7-p1.md)
 - [kerr_followups_2026-12-19-e4ac12a078fa-p1.md](kerr_followups_2026-12-19-e4ac12a078fa-p1.md)
 - [kerr_greybody_b2_correction_2026-12-19-2c3bf631303f-p1.md](kerr_greybody_b2_correction_2026-12-19-2c3bf631303f-p1.md)
@@ -210,6 +215,7 @@ There are no tracked subfolders.
 - [sol-lattice-3cc2bc6c5ac9-p1.md](sol-lattice-3cc2bc6c5ac9-p1.md)
 - [sol-lattice-6c52cc79cca0-areas.md](sol-lattice-6c52cc79cca0-areas.md)
 - [sol-lattice-6c52cc79cca0-p1.md](sol-lattice-6c52cc79cca0-p1.md)
+- [sol-lattice-phone-simulator-pwa-2026-12--414581239610-p1.md](sol-lattice-phone-simulator-pwa-2026-12--414581239610-p1.md)
 - [sol_ai_lattice-2026-12-20-a8e73a56a1cb-areas.md](sol_ai_lattice-2026-12-20-a8e73a56a1cb-areas.md)
 - [sol_ai_lattice-2026-12-20-a8e73a56a1cb-p1.md](sol_ai_lattice-2026-12-20-a8e73a56a1cb-p1.md)
 - [tails_superradiance_2026-12-19-767986ed3af5-p1.md](tails_superradiance_2026-12-19-767986ed3af5-p1.md)
@@ -228,6 +234,7 @@ There are no tracked subfolders.
 - [vlan_mapping_2026_12_19-9e640e609d59-p1.md](vlan_mapping_2026_12_19-9e640e609d59-p1.md)
 - [wb5_high_spin_fix_2026-12-19-956baff98d7b-p1.md](wb5_high_spin_fix_2026-12-19-956baff98d7b-p1.md)
 - [wb6_kerr_extension_2026-12-19-237858505866-p1.md](wb6_kerr_extension_2026-12-19-237858505866-p1.md)
+- [workflow-05326bb623d7-p1.md](workflow-05326bb623d7-p1.md)
 
 ## Notes
 

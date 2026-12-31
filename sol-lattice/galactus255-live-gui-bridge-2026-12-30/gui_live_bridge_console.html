@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sol Lattice AI Omega Prime - Live GUI to FPGA Bridge</title>
+<style>
+:root { --bg:#05070f; --panel:#0c1224; --line:#1d2a4a; --cyan:#39e6ff; --gold:#ffc857; --red:#ff5d73; --green:#4dffb0; --text:#e6ecff; --muted:#8d9bc4; }
+* { box-sizing: border-box; }
+body { margin:0; background: radial-gradient(circle at 20% 0%, #101a38 0%, var(--bg) 55%); color: var(--text); font-family: "Segoe UI", system-ui, sans-serif; }
+header { padding: 22px 28px 10px; border-bottom: 1px solid var(--line); }
+h1 { margin:0; font-size: 26px; letter-spacing: 1px; color: var(--cyan); text-shadow: 0 0 14px rgba(57,230,255,.45); }
+.sub { color: var(--muted); margin-top: 6px; font-size: 14px; }
+main { display:grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; padding: 20px 28px; }
+section { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; box-shadow: 0 0 24px rgba(0,0,0,.35); }
+h2 { margin: 0 0 12px; font-size: 16px; color: var(--gold); letter-spacing: .5px; }
+table { width:100%; border-collapse: collapse; font-family: Consolas, monospace; font-size: 14px; }
+td { padding: 5px 4px; border-bottom: 1px solid #14203c; }
+td.k { color: var(--muted); width: 45%; }
+td.v { color: var(--green); }
+button { background: #12204a; color: var(--text); border: 1px solid var(--cyan); border-radius: 9px; padding: 9px 13px; margin: 4px 4px 4px 0; cursor: pointer; font-size: 14px; }
+button:hover { background: #1b2f6b; }
+button.warn { border-color: var(--red); }
+button.stop { border-color: var(--gold); }
+input { background:#070b18; color: var(--text); border:1px solid var(--line); border-radius: 7px; padding: 7px 8px; width: 110px; font-family: Consolas, monospace; }
+label { color: var(--muted); font-size: 13px; margin-right: 8px; }
+pre { background:#04060d; border:1px solid var(--line); border-radius: 9px; padding: 10px; max-height: 360px; overflow:auto; font-size: 12.5px; white-space: pre-wrap; }
+.pill { display:inline-block; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); font-size: 13px; margin-left: 8px; }
+.ok { color: var(--green); border-color: var(--green); }
+.bad { color: var(--red); border-color: var(--red); }
+footer { padding: 14px 28px 26px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); }
+.row { margin: 6px 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Sol Lattice AI Omega Prime <span id="link" class="pill">connecting</span></h1>
+  <div class="sub">Live Local GUI-to-FPGA Bridge: this console drives a live compiled Galactus-255 <code>galactus255_board</code> Icarus Verilog (<code>vvp</code>) chip through the UDP-50255 gateway and the 17-byte G255 wire codec.</div>
+  <div class="row"><label>Bridge URL</label><input id="base" style="width:260px" placeholder="same origin (or http://127.0.0.1:8755)"><button onclick="refresh()">Refresh live status</button><label><input type="checkbox" id="auto" checked style="width:auto"> auto refresh</label></div>
+</header>
+<main>
+  <section>
+    <h2>Live FPGA register snapshot</h2>
+    <table id="regs"><tbody></tbody></table>
+  </section>
+  <section>
+    <h2>Live register read / write (UART bridge)</h2>
+    <div class="row"><label>addr</label><input id="raddr" value="0x08"><label>value</label><input id="rval" value="0x2A"></div>
+    <button onclick="regRead()">Read register</button>
+    <button onclick="regWrite()">Write register</button>
+    <pre id="regout">No register access yet.</pre>
+  </section>
+  <section>
+    <h2>G255 envelope to live chip</h2>
+    <div class="row"><label>src</label><input id="src" value="20"><label>dst</label><input id="dst" value="250"><label>seq</label><input id="seq" value=""></div>
+    <div class="row"><label>effects</label><input id="eff" value="0x80"><label><input type="checkbox" id="aead" checked style="width:auto"> ChaCha20-Poly1305 AEAD</label><label><input type="checkbox" id="allstop" style="width:auto"> All-Stop flag bit 2</label></div>
+    <button onclick="sendCustom()">Send envelope</button>
+    <button onclick="sendEnv({src:20,dst:250,aead:true})">Normal node 20 to 250</button>
+    <button onclick="sendEnv({src:255,dst:250,aead:true})">Node 255 Science 10.246.0.255</button>
+    <button class="warn" onclick="sendEnv({src:0,dst:250,aead:true})">Sol 0 refusal test (AEAD, chip)</button>
+    <button class="warn" onclick="sendEnv({src:0,dst:250,aead:false})">Sol 0 refusal test (plaintext, gateway)</button>
+    <button class="stop" onclick="sendEnv({src:30,dst:250,aead:true,all_stop:true})">All-Stop flag bit 2</button>
+    <pre id="envout">No envelope sent yet.</pre>
+  </section>
+  <section>
+    <h2>Bridge and UDP-50255 gateway counters</h2>
+    <table id="ctr"><tbody></tbody></table>
+  </section>
+</main>
+<footer>Design by Brian Joseph Durgin. Code by Muse, built with help from @grok.</footer>
+<script>
+function base() {
+  var b = document.getElementById("base").value.trim();
+  if (b) return b.replace(/\/+$/, "");
+  if (location.protocol === "http:" || location.protocol === "https:") {
+    if (location.hostname === "127.0.0.1" || location.hostname === "localhost") return "";
+  }
+  return "http://127.0.0.1:8755";
+}
+function setLink(ok, text) {
+  var el = document.getElementById("link");
+  el.textContent = text;
+  el.className = "pill " + (ok ? "ok" : "bad");
+}
+function fill(id, rows) {
+  var tb = document.querySelector("#" + id + " tbody");
+  tb.innerHTML = "";
+  rows.forEach(function (r) {
+    var tr = document.createElement("tr");
+    var a = document.createElement("td"); a.className = "k"; a.textContent = r[0];
+    var b = document.createElement("td"); b.className = "v"; b.textContent = r[1];
+    tr.appendChild(a); tr.appendChild(b); tb.appendChild(tr);
+  });
+}
+async function api(path, body) {
+  var opt = body === undefined ? {} : { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) };
+  var res = await fetch(base() + path, opt);
+  var data = await res.json();
+  if (!res.ok) throw new Error(data.error || ("HTTP " + res.status));
+  return data;
+}
+async function refresh() {
+  try {
+    var s = await api("/api/status");
+    var r = s.registers;
+    fill("regs", [
+      ["ID", r.ID], ["VERSION", r.VERSION], ["NODE", r.NODE], ["STATUS", r.STATUS], ["OPER", r.OPER],
+      ["ENV_ACC", r.ENV_ACC], ["ENV_REF", r.ENV_REF], ["ENV_LAST", r.ENV_LAST], ["GATE", r.GATE],
+      ["RT_STATUS", r.RT_STATUS], ["TIMEBASE", r.TIMEBASE],
+      ["ALL_STOP (STATUS bit 3)", s.status_bits.all_stop], ["FROZEN (STATUS bit 2)", s.status_bits.frozen],
+      ["Key store sealed", s.status_bits.key_store_sealed], ["all_stop_o pin", s.sim_signals.all_stop_o],
+      ["vvp pid", s.live_chip.vvp_pid], ["vvp alive", s.live_chip.vvp_alive]
+    ]);
+    var rows = [];
+    Object.keys(s.bridge_counters).forEach(function (k) { rows.push([k, s.bridge_counters[k]]); });
+    rows.push(["UDP gateway", s.udp_gateway.host + ":" + s.udp_gateway.port]);
+    Object.keys(s.udp_gateway.stats).forEach(function (k) { rows.push(["gw " + k, s.udp_gateway.stats[k]]); });
+    fill("ctr", rows);
+    setLink(true, "live chip connected");
+  } catch (e) {
+    setLink(false, "bridge offline: " + e.message);
+  }
+}
+async function regRead() {
+  try {
+    var d = await api("/api/reg/read", { addr: document.getElementById("raddr").value });
+    document.getElementById("regout").textContent = JSON.stringify(d, null, 2);
+  } catch (e) { document.getElementById("regout").textContent = "Error: " + e.message; }
+  refresh();
+}
+async function regWrite() {
+  try {
+    var d = await api("/api/reg/write", { addr: document.getElementById("raddr").value, value: document.getElementById("rval").value });
+    document.getElementById("regout").textContent = JSON.stringify(d, null, 2);
+  } catch (e) { document.getElementById("regout").textContent = "Error: " + e.message; }
+  refresh();
+}
+async function sendEnv(req) {
+  try {
+    var d = await api("/api/envelope/send", req);
+    document.getElementById("envout").textContent = JSON.stringify(d, null, 2);
+  } catch (e) { document.getElementById("envout").textContent = "Error: " + e.message; }
+  refresh();
+}
+function sendCustom() {
+  var seq = document.getElementById("seq").value.trim();
+  var req = {
+    src: parseInt(document.getElementById("src").value, 0),
+    dst: parseInt(document.getElementById("dst").value, 0),
+    effects: parseInt(document.getElementById("eff").value, 0),
+    aead: document.getElementById("aead").checked,
+    all_stop: document.getElementById("allstop").checked
+  };
+  if (seq) req.seq = parseInt(seq, 0);
+  sendEnv(req);
+}
+refresh();
+setInterval(function () { if (document.getElementById("auto").checked) refresh(); }, 3000);
+</script>
+</body>
+</html>
