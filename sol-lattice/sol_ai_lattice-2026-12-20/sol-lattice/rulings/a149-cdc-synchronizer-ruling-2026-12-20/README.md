@@ -4,7 +4,7 @@ Design by Brian Joseph Durgin. Code by Muse, built with help from @grok.
 
 Decision document for Brian Joseph Durgin's open ruling on clock-domain-crossing (CDC) synchronizers on built hardware, tied to the A149 AI OS Task D package (`D_OS_AI_HIL`) and the Galactus-255 / Sol Lattice FPGA prototype.
 
-Status: draft for Brian's ruling. No RTL or A149 code was changed.
+Status: signed off — Option C approved as final by Brian Durgin, 2026-12-31. No RTL or A149 code was changed.
 
 ## Files
 
