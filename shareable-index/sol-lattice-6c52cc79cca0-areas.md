@@ -12,6 +12,7 @@ Choose a section to see its file links.
 - [galactus255-formal-verification-2026-12-30/](galactus255-formal-verification-2026-12--4d988c0cc4ee-p1.md) - 3 files
 - [galactus255-fuzz-fault-suite-2026-12-30/](galactus255-fuzz-fault-suite-2026-12-30-9629f13fc731-p1.md) - 4 files
 - [galactus255-hardened-v2-2026-12-30/](galactus255-hardened-v2-2026-12-30-60a0deb82841-p1.md) - 22 files
+- [galactus255-iso7816-chaining-2026-12-31/](galactus255-iso7816-chaining-2026-12-31-7102b34679fd-p1.md) - 4 files
 - [galactus255-live-gui-bridge-2026-12-30/](galactus255-live-gui-bridge-2026-12-30-b892fbf1f5b5-p1.md) - 39 files
 - [galactus255-macos-ci-2026-12-30/](galactus255-macos-ci-2026-12-30-709810e36cae-p1.md) - 5 files
 - [galactus255-native-mobile-2026-12-30/](galactus255-native-mobile-2026-12-30-31d26d397199-p1.md) - 6 files
