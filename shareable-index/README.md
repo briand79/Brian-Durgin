@@ -29,7 +29,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 222 tracked files and 0 tracked subfolders.
+This folder contains 224 tracked files and 0 tracked subfolders.
 
 ## Index
 
@@ -70,9 +70,11 @@ There are no tracked subfolders.
 - [cad_solids_2026-12-20-c0a15afbd76c-p1.md](cad_solids_2026-12-20-c0a15afbd76c-p1.md)
 - [cheat-sheets-134393dab1a3-p1.md](cheat-sheets-134393dab1a3-p1.md)
 - [cheat-sheets-6e80b010f9e9-p1.md](cheat-sheets-6e80b010f9e9-p1.md)
+- [chip-twelve-film-2026-12-31-80d80f224dba-p1.md](chip-twelve-film-2026-12-31-80d80f224dba-p1.md)
 - [chip_lattice_plane_q9_audit_2026-12-19-a3485a0f9c70-p1.md](chip_lattice_plane_q9_audit_2026-12-19-a3485a0f9c70-p1.md)
 - [code-48fc22399b87-p1.md](code-48fc22399b87-p1.md)
 - [code-e7867b3e6580-p1.md](code-e7867b3e6580-p1.md)
+- [coding-inventories-2026-12-31-12c241a642a6-p1.md](coding-inventories-2026-12-31-12c241a642a6-p1.md)
 - [combined_run_fuchs_eh_2026-12-26-fa9754821138-p1.md](combined_run_fuchs_eh_2026-12-26-fa9754821138-p1.md)
 - [compatibility-6870a4b506ba-p1.md](compatibility-6870a4b506ba-p1.md)
 - [concept-art-3ad0556168d9-p1.md](concept-art-3ad0556168d9-p1.md)
