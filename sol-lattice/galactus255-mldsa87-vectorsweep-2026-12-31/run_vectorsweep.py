@@ -1,6 +1,6 @@
 """Full published-vector sweep for the C1 ML-DSA-87 verify core.
 
-Design by Brian Joseph Durgin. Code by Muse.
+Design by Brian Joseph Durgin.
 
 Runs every runnable test case from two published vector sets through the
 UNMODIFIED C1 RTL (copied byte-for-byte into this package; see
