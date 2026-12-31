@@ -29,7 +29,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 196 tracked files and 0 tracked subfolders.
+This folder contains 197 tracked files and 0 tracked subfolders.
 
 ## Index
 
@@ -99,6 +99,7 @@ There are no tracked subfolders.
 - [fork_tuning_tiein_2026-12-19-d127c9ccb0cf-p1.md](fork_tuning_tiein_2026-12-19-d127c9ccb0cf-p1.md)
 - [full_cad_2026-12-20-4d1cc52018c7-p1.md](full_cad_2026-12-20-4d1cc52018c7-p1.md)
 - [galactus255-bitstream-gatecheck-2026-12--3b4871595e6e-p1.md](galactus255-bitstream-gatecheck-2026-12--3b4871595e6e-p1.md)
+- [galactus255-ecp5-bringup-kit-2026-12-31-1e95e63d8833-p1.md](galactus255-ecp5-bringup-kit-2026-12-31-1e95e63d8833-p1.md)
 - [galactus255-eth-udp-gateway-2026-12-30-1617bfebac0d-p1.md](galactus255-eth-udp-gateway-2026-12-30-1617bfebac0d-p1.md)
 - [galactus255-formal-verification-2026-12--4d988c0cc4ee-p1.md](galactus255-formal-verification-2026-12--4d988c0cc4ee-p1.md)
 - [galactus255-fuzz-fault-suite-2026-12-30-9629f13fc731-p1.md](galactus255-fuzz-fault-suite-2026-12-30-9629f13fc731-p1.md)
