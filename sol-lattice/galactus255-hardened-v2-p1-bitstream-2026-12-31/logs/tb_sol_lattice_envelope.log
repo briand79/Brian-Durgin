@@ -1,0 +1,42 @@
+PASS good G255 envelope to node 250: ACCEPT + deliver
+PASS exact replay: refused on first re-presentation (nonce)
+PASS same sequence, fresh nonce: refused (sequence replay)
+PASS lower sequence: refused
+PASS strictly increasing sequence 2: ACCEPT
+PASS per-source sequence state (src 21 seq 1 accepted)
+PASS bad magic (G256): refused
+PASS unsupported version 2: refused
+PASS reserved flag bit set: refused
+PASS reserved header field non-zero: refused
+PASS payload_len field mismatch: refused
+PASS runt datagram (20 B): refused
+PASS oversize datagram (1489 B > 1472): refused
+PASS max-size 1472 B datagram: ACCEPT
+PASS plaintext on AEAD link: refused
+PASS src 0 (Sol trust anchor, never routable): refused
+PASS src 0xFF (node 255 Science, A101) to node 250: ACCEPT + deliver, no all-stop
+PASS dst 0 (Sol trust anchor): refused
+PASS dst 17 (another node): not delivered here, not counted as refusal
+PASS signature/AEAD authentication failure: refused
+PASS TTL 0 s: refused
+PASS TTL 301 s (> 300): refused
+PASS expired envelope (issued now-100, TTL 30): refused
+PASS future-dated envelope (> 5 s skew): refused
+PASS TTL 300 s, +5 s skew boundary: ACCEPT
+PASS declared effects Law 0: refused by envelope gate
+PASS missing Eight Laws declaration: refused
+PASS unauthenticated dst 0xFF (node 255 Science, A101) at node 250: not for us, no all-stop
+PASS authenticated dst 0xFF (node 255 Science, A101) at node 250: not for us, no all-stop
+PASS unauthenticated flag bit 2 ALL_STOP: refused (no spurious stop)
+PASS authenticated flag bit 2 ALL_STOP: ALL-STOP request raised
+PASS while all-stop active: deliveries refused
+PASS 19 consecutive missed heartbeats: route still up
+PASS 20th consecutive miss: route WITHDRAWN (T-11)
+PASS route withdrawn: data envelopes refused
+PASS operator re-enrolment restores the route
+PASS 30 periods with signed heartbeats from gateway peer 1: no misses
+PASS heartbeats from a non-peer node do not count: withdrawn at 20
+PASS withdrawal is sticky until operator re-enrolment
+  accepted=57 refused=23
+RESULT tb_sol_lattice_envelope pass=39 fail=0
+tb/tb_sol_lattice_envelope.v:128: $finish called at 60090000 (1ps)
