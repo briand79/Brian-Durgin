@@ -8,7 +8,7 @@ Built in `REMAINING_CODING_2026-12-15/D_OS_AI_HIL/`: hardened Linux systemd unit
 
 Tests: `python3 -m unittest discover -s tests -v` — 40 ran, 40 passed, 0 failed. Shell installers verified dry-run and `sh -n` clean; launchd plist parses; HIL report passes (soak 1000 iterations with power losses, 900 committed, audit chain verified; CDC model regression 66 checks). Clean Omega Python: no comments, no hash character in any `.py` file (grep-verified).
 
-Honest status: simulation and interface structure only. No service installed, no vendor contacted, no authenticator or board attached, no key enrolled, nothing deployed. Enrollment, target-machine installation, hardware-born keys, real nodes, fabrication, CDC synchronisers on built hardware (Brian ruling open), timing closure and outside audit remain ahead.
+Honest status: simulation and interface structure only. No service installed, no vendor contacted, no authenticator or board attached, no key enrolled, nothing deployed. Enrollment, target-machine installation, hardware-born keys, real nodes, fabrication, CDC synchronisers on built hardware (Brian ruling given 2026-12-31: Option C approved as final — sign-off merged as PR #132, application merged as PR #133; the built hardware itself remains ahead, nothing has run on silicon), timing closure and outside audit remain ahead.
 
 SHA-256 of package files (addendum itself excluded):
 
