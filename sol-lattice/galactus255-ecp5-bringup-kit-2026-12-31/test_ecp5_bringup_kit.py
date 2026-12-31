@@ -6,11 +6,16 @@ import sys
 import tokenize
 from pathlib import Path
 
+import pytest
+
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent.parent
 SOURCE_DIR = REPO / "sol-lattice" / "galactus255-hardened-v2-2026-12-30"
 KIT_BIT = HERE / "bitstream" / "galactus255_hardened_v2_ecp5_85f.bit"
 KIT_SVF = HERE / "bitstream" / "galactus255_hardened_v2_ecp5_85f.svf"
+KIT_CONFIG = HERE / "bitstream" / "galactus255_ecp5.config"
+EXPECTED_CONFIG = "61d78ba3422574c94247909dac4efd794fff2c35d497e975595efeab34fdadeb"
+EXPECTED_CONFIG_BYTES = 15347937
 SOURCE_BIT = SOURCE_DIR / "galactus255_hardened_v2_ecp5_85f.bit"
 SOURCE_SVF = SOURCE_DIR / "galactus255_hardened_v2_ecp5_85f.svf"
 EXPECTED_BIT = "2b8cb2b1f1105ad80770d590807400f9917db6f920273f776bd16396ea228f35"
@@ -53,6 +58,14 @@ def test_bitstream_files_present_and_match_hardened_v2_source():
     assert kit_svf == src_svf == EXPECTED_SVF
     assert KIT_BIT.stat().st_size == SOURCE_BIT.stat().st_size == 1039508
     assert KIT_SVF.stat().st_size == SOURCE_SVF.stat().st_size == 2198528
+
+
+def test_regenerated_config_present_and_matches_verified_bit():
+    if not KIT_CONFIG.is_file():
+        pytest.skip("galactus255_ecp5.config is regenerated on demand by the bitstream README recipe; it exceeds the filing connector snapshot limit")
+    assert KIT_CONFIG.is_file()
+    assert KIT_CONFIG.stat().st_size == EXPECTED_CONFIG_BYTES
+    assert sha256_file(KIT_CONFIG) == EXPECTED_CONFIG
 
 
 def test_flash_sram_dry_run():

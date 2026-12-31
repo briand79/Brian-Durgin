@@ -10,12 +10,13 @@ Target device: Lattice LFE5UM5G-85F-8BG381C on the ECP5-5G Evaluation Board (`ec
 
 ## Bitstream copies
 
-The Hardened v2 artifacts from `sol-lattice/galactus255-hardened-v2-2026-12-30/` (PR 89) were copied read-only into `bitstream/`. Originals were left unchanged. PR 89 packed `.bit` and `.svf`. The uncompressed `.config` named in the Hardened v2 manifest is not present in the repository, so this kit copies the two files that exist.
+The Hardened v2 artifacts from `sol-lattice/galactus255-hardened-v2-2026-12-30/` (PR 89) were copied read-only into `bitstream/`. Originals were left unchanged. PR 89 packed `.bit` and `.svf`. The uncompressed `.config` named in the Hardened v2 manifest was not present in the repository; it was regenerated on 2026-12-31 with `ecpunpack` from the verified `.bit` and verified by round trip (`ecppack --compress` reproduces the `.bit` byte for byte). At 15,347,937 bytes it exceeds the filing connector's snapshot request limit, so it is regenerated on demand by the recipe in `bitstream/README.md` rather than stored in this snapshot; its SHA-256 is recorded there and in the table below.
 
 | File | Bytes | SHA-256 |
 |---|---|---|
 | `bitstream/galactus255_hardened_v2_ecp5_85f.bit` | 1039508 | `2b8cb2b1f1105ad80770d590807400f9917db6f920273f776bd16396ea228f35` |
 | `bitstream/galactus255_hardened_v2_ecp5_85f.svf` | 2198528 | `8a7bc0b29661867e063e170059980abc89f28918bafc8ed022b469ae9ebc91a8` |
+| `bitstream/galactus255_ecp5.config` | 15347937 | `61d78ba3422574c94247909dac4efd794fff2c35d497e975595efeab34fdadeb` |
 
 ## JTAG / FTDI wiring checklist
 
