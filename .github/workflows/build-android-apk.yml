@@ -6,10 +6,12 @@ on:
       - main
     paths:
       - "sol-lattice/galactus255-native-mobile-2026-12-30/**"
+      - "sol-lattice/galactus255-android-release-signing-2026-12-31/**"
       - ".github/workflows/build-android-apk.yml"
   pull_request:
     paths:
       - "sol-lattice/galactus255-native-mobile-2026-12-30/**"
+      - "sol-lattice/galactus255-android-release-signing-2026-12-31/**"
       - ".github/workflows/build-android-apk.yml"
   workflow_dispatch:
 
@@ -92,3 +94,208 @@ jobs:
             gh release create "$TAG" --title "$TITLE" --notes "$NOTES" --target "${GITHUB_SHA}" --latest
           fi
           gh release upload "$TAG" "$APK_NAME" "$SHA_NAME" --clobber
+
+  build-android-release-apk:
+    name: Build and verify release-signed Android APK
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: sol-lattice/galactus255-native-mobile-2026-12-30/android
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Gradle 8.9
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Show toolchain versions
+        run: |
+          java -version
+          gradle --version
+
+      - name: Detect production signing secrets
+        id: signing
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          PRODUCTION_KEYSTORE="${RUNNER_TEMP}/sol-lattice-omega-prime-release.keystore"
+          CI_KEYSTORE="/tmp/sol-lattice-omega-prime-ci-release.keystore"
+          echo "production_keystore=${PRODUCTION_KEYSTORE}" >> "$GITHUB_OUTPUT"
+          echo "ci_keystore=${CI_KEYSTORE}" >> "$GITHUB_OUTPUT"
+          if [ -n "${ANDROID_KEYSTORE_BASE64}" ] && [ -n "${ANDROID_KEYSTORE_PASSWORD}" ] && [ -n "${ANDROID_KEY_ALIAS}" ] && [ -n "${ANDROID_KEY_PASSWORD}" ]; then
+            echo "production=true" >> "$GITHUB_OUTPUT"
+            echo "Production signing secrets are present."
+          else
+            echo "production=false" >> "$GITHUB_OUTPUT"
+            echo "Production signing secrets are not set. Using an ephemeral CI-only keystore."
+          fi
+
+      - name: Decode production keystore
+        if: steps.signing.outputs.production == 'true'
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          KEYSTORE="${{ steps.signing.outputs.production_keystore }}"
+          printf '%s' "${ANDROID_KEYSTORE_BASE64}" | tr -d '\n\r\t ' | base64 --decode > "${KEYSTORE}"
+          if [ ! -s "${KEYSTORE}" ]; then
+            echo "Decoded production keystore is missing or empty."
+            exit 1
+          fi
+          chmod 600 "${KEYSTORE}"
+          {
+            echo "ANDROID_KEYSTORE_PATH=${KEYSTORE}"
+            echo "ANDROID_KEYSTORE_PASSWORD<<SOL_LATTICE_SECRET"
+            echo "${ANDROID_KEYSTORE_PASSWORD}"
+            echo "SOL_LATTICE_SECRET"
+            echo "ANDROID_KEY_ALIAS<<SOL_LATTICE_SECRET"
+            echo "${ANDROID_KEY_ALIAS}"
+            echo "SOL_LATTICE_SECRET"
+            echo "ANDROID_KEY_PASSWORD<<SOL_LATTICE_SECRET"
+            echo "${ANDROID_KEY_PASSWORD}"
+            echo "SOL_LATTICE_SECRET"
+          } >> "$GITHUB_ENV"
+
+      - name: Generate ephemeral CI-only keystore
+        if: steps.signing.outputs.production != 'true'
+        run: |
+          set -euo pipefail
+          KEYSTORE="${{ steps.signing.outputs.ci_keystore }}"
+          PASS="$(openssl rand -hex 24)"
+          ALIAS="sol-lattice-ci-ephemeral"
+          rm -f "${KEYSTORE}"
+          keytool -genkeypair -noprompt \
+            -keystore "${KEYSTORE}" \
+            -alias "${ALIAS}" \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 2 \
+            -storepass "${PASS}" \
+            -keypass "${PASS}" \
+            -dname "CN=Sol Lattice AI Omega Prime CI Test, OU=CI, O=Sol Lattice, L=CI, ST=CI, C=US"
+          chmod 600 "${KEYSTORE}"
+          {
+            echo "ANDROID_KEYSTORE_PATH=${KEYSTORE}"
+            echo "ANDROID_KEYSTORE_PASSWORD=${PASS}"
+            echo "ANDROID_KEY_ALIAS=${ALIAS}"
+            echo "ANDROID_KEY_PASSWORD=${PASS}"
+          } >> "$GITHUB_ENV"
+          echo "Generated ephemeral CI-only keystore at ${KEYSTORE}."
+
+      - name: Assemble release APK
+        run: |
+          set -euo pipefail
+          if [ -x ./gradlew ]; then
+            ./gradlew assembleRelease --no-daemon --stacktrace
+          else
+            gradle assembleRelease --no-daemon --stacktrace
+          fi
+
+      - name: Verify release APK signature with apksigner
+        run: |
+          set -euo pipefail
+          APK="app/build/outputs/apk/release/app-release.apk"
+          if [ ! -s "${APK}" ]; then
+            echo "Signed release APK missing or empty: ${APK}"
+            ls -la app/build/outputs/apk/release || true
+            exit 1
+          fi
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          APKSIGNER=""
+          if command -v apksigner >/dev/null 2>&1; then
+            APKSIGNER="$(command -v apksigner)"
+          else
+            APKSIGNER="$(find "${SDK}/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
+          fi
+          if [ -z "${APKSIGNER}" ] || [ ! -x "${APKSIGNER}" ]; then
+            echo "apksigner was not found."
+            exit 1
+          fi
+          echo "Running apksigner verify --verbose ${APK}"
+          "${APKSIGNER}" verify --verbose "${APK}"
+          ls -l "${APK}"
+
+      - name: Compute release APK SHA-256
+        run: |
+          set -euo pipefail
+          APK="app/build/outputs/apk/release/app-release.apk"
+          sha256sum "${APK}"
+          sha256sum "${APK}" | awk '{print $1}' > "${RUNNER_TEMP}/sol-lattice-ai-omega-prime-release.apk.sha256"
+
+      - name: Upload production release APK artifact
+        if: steps.signing.outputs.production == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: sol-lattice-ai-omega-prime-release-apk
+          path: sol-lattice/galactus255-native-mobile-2026-12-30/android/app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
+
+      - name: Upload CI-test release APK artifact
+        if: steps.signing.outputs.production != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: sol-lattice-ai-omega-prime-release-ci-test-apk
+          path: sol-lattice/galactus255-native-mobile-2026-12-30/android/app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
+
+      - name: Publish release APK to GitHub Release
+        if: steps.signing.outputs.production == 'true' && ((github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          APK_SRC="app/build/outputs/apk/release/app-release.apk"
+          APK_NAME="sol-lattice-ai-omega-prime-release.apk"
+          SHA_NAME="sol-lattice-ai-omega-prime-release.apk.sha256"
+          TAG="android-release-latest"
+          TITLE="Sol Lattice AI Omega Prime — Android Release APK (Latest)"
+          cp "${APK_SRC}" "${APK_NAME}"
+          sha256sum "${APK_NAME}" > "${SHA_NAME}"
+          HASH="$(cut -d ' ' -f 1 "${SHA_NAME}")"
+          NOTES="$(printf '%s\n' \
+            "Design by Brian Joseph Durgin. Code by Muse, built with help from @grok." \
+            "" \
+            "Latest release-signed Android APK for Sol Lattice AI Omega Prime." \
+            "Commit: ${GITHUB_SHA}" \
+            "SHA-256: ${HASH}" \
+            "" \
+            "Download sol-lattice-ai-omega-prime-release.apk from this public release. GitHub sign-in is not required.")"
+          if gh release view "${TAG}" >/dev/null 2>&1; then
+            gh release edit "${TAG}" --title "${TITLE}" --notes "${NOTES}" --target "${GITHUB_SHA}"
+          else
+            gh release create "${TAG}" --title "${TITLE}" --notes "${NOTES}" --target "${GITHUB_SHA}"
+          fi
+          gh release upload "${TAG}" "${APK_NAME}" "${SHA_NAME}" --clobber
+
+      - name: Remove temporary keystores
+        if: always()
+        run: |
+          set -euo pipefail
+          shred_or_remove() {
+            target="$1"
+            if [ -n "${target}" ] && [ -f "${target}" ]; then
+              shred -u "${target}" 2>/dev/null || rm -f "${target}"
+            fi
+          }
+          shred_or_remove "${{ steps.signing.outputs.production_keystore }}"
+          shred_or_remove "${{ steps.signing.outputs.ci_keystore }}"
+          shred_or_remove "${RUNNER_TEMP}/sol-lattice-omega-prime-release.keystore"
+          shred_or_remove "/tmp/sol-lattice-omega-prime-ci-release.keystore"
+          shred_or_remove "${ANDROID_KEYSTORE_PATH:-}"
+          echo "Temporary keystores removed."

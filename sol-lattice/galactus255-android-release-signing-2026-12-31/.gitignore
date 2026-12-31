@@ -1,0 +1,7 @@
+*.jks
+*.keystore
+*.jks.b64
+*.keystore.b64
+ANDROID_KEYSTORE_BASE64.txt
+github-actions-secrets.txt
+sol-lattice-omega-prime-release-signing/
