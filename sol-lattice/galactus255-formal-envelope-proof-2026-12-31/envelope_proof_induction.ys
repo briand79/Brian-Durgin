@@ -1,0 +1,7 @@
+read_verilog -sv -DFORMAL sol_lattice_envelope_formal.v
+hierarchy -check -top sol_lattice_envelope
+proc
+memory_map
+opt -fast
+chformal -cover -remove
+sat -seq 8 -tempinduct -prove-asserts -verify
