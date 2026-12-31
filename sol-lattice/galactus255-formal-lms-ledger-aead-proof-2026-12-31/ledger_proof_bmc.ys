@@ -1,0 +1,10 @@
+read_verilog -sv -DFORMAL -I. ledger_hash_chain_formal.v stub_sha256_core.v
+hierarchy -check -top ledger_hash_chain
+chparam -set DEPTH_LOG2 2 ledger_hash_chain
+proc
+flatten
+memory_map
+opt -fast
+select ledger_hash_chain
+chformal -cover -remove
+sat -seq 12 -prove-asserts -verify

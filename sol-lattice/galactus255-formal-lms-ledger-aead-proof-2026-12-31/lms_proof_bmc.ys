@@ -1,0 +1,8 @@
+read_verilog -sv -DFORMAL -I. lms_verify_formal.v stub_sha256_stream.v
+hierarchy -check -top lms_verify
+proc
+flatten
+memory_map
+opt -fast
+chformal -cover -remove
+sat -seq 24 -prove-asserts -verify

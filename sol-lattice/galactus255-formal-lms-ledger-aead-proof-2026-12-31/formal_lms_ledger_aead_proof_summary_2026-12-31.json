@@ -1,0 +1,134 @@
+{
+  "design": "Galactus-255 chip line: lms_verify, ledger_hash_chain, aead_chacha20_poly1305",
+  "date": "2026-12-31",
+  "tool": "Yosys 0.33, built-in sat prover (BMC and temporal induction)",
+  "model": "Each formal file is a source-identical copy of the gateway rtl_support RTL with one FORMAL section added (history registers, assertions, covers, and power-on values equal to the reset values). Submodules are stubs whose outputs are anyseq (free): sha256_core for the ledger, chacha20_core and poly1305_core for the AEAD, sha256_stream for lms_verify. The ledger is instantiated at DEPTH_LOG2=2; its tip, count and append-path logic does not depend on the depth parameter except for the full gate and the count width. Claims are stated over the values the submodules present, so they hold for the real submodules whenever they hold for every possible presented value.",
+  "blocks": [
+    {
+      "block": "ledger_hash_chain",
+      "bmc": {
+        "script": "ledger_proof_bmc.ys",
+        "depth": 12,
+        "timeout": false,
+        "result": "SUCCESS, no counterexample"
+      },
+      "temporal_induction": {
+        "script": "ledger_proof_induction.ys",
+        "seq": 10,
+        "timeout": false,
+        "result": "NOT DISCHARGED, see log"
+      },
+      "status": "bounded_verified_depth_12",
+      "claims": [
+        {
+          "claim": "tip_hash and count change only on a completed append (state L_HASH with the core digest_valid set), and in no other cycle",
+          "status": "bounded_verified_depth_12"
+        },
+        {
+          "claim": "on a completed append, tip_hash becomes exactly the digest the SHA-256 core presented",
+          "status": "bounded_verified_depth_12"
+        },
+        {
+          "claim": "on a completed append, count increments by exactly one, never more",
+          "status": "bounded_verified_depth_12"
+        },
+        {
+          "claim": "on a completed append, the block the core was given is pad384(previous tip_hash, presented record): the chain advances only by hashing the previous tip with the presented entry",
+          "status": "bounded_verified_depth_12"
+        },
+        {
+          "claim": "after a reset cycle, tip_hash is the genesis value (all zero) and count is zero: no tip or count state survives reset, and no reset path exists other than the rst input",
+          "status": "bounded_verified_depth_12"
+        }
+      ]
+    },
+    {
+      "block": "aead_chacha20_poly1305",
+      "bmc": {
+        "script": "aead_proof_bmc.ys",
+        "depth": 24,
+        "timeout": false,
+        "result": "SUCCESS, no counterexample"
+      },
+      "temporal_induction": {
+        "script": "aead_proof_induction.ys",
+        "seq": 10,
+        "timeout": false,
+        "result": "NOT DISCHARGED, see log"
+      },
+      "status": "bounded_verified_depth_24",
+      "claims": [
+        {
+          "claim": "buf_we is never asserted in a cycle whose preceding tag_ok value is 0: no plaintext is written to the buffer before the Poly1305 tag check has passed",
+          "status": "bounded_verified_depth_24"
+        },
+        {
+          "claim": "tag_ok always equals the recorded result of the tag comparison in state S_WTAG",
+          "status": "bounded_verified_depth_24"
+        },
+        {
+          "claim": "when the Poly1305 core presents a tag in S_WTAG, tag_ok becomes exactly (presented tag equals tag_in), the full 128-bit comparison",
+          "status": "bounded_verified_depth_24"
+        },
+        {
+          "claim": "done is asserted only in the cycle after S_DONE",
+          "status": "bounded_verified_depth_24"
+        },
+        {
+          "claim": "a done cycle with tag_ok set implies the S_WTAG tag comparison passed: done with valid output implies the tag was verified",
+          "status": "bounded_verified_depth_24"
+        }
+      ]
+    },
+    {
+      "block": "lms_verify",
+      "bmc": {
+        "script": "lms_proof_bmc.ys",
+        "depth": 24,
+        "timeout": false,
+        "result": "SUCCESS, no counterexample"
+      },
+      "temporal_induction": {
+        "script": "lms_proof_induction.ys",
+        "seq": 10,
+        "timeout": false,
+        "result": "SUCCESS, claims hold unbounded"
+      },
+      "status": "proven_unbounded",
+      "claims": [
+        {
+          "claim": "done is asserted only in the cycle after M_DONE",
+          "status": "proven_unbounded"
+        },
+        {
+          "claim": "ok on a done cycle equals (recorded error code is zero): an accept is issued only when every check in the run passed, ending with the computed root matching the public-key root at M_CMP",
+          "status": "proven_unbounded"
+        },
+        {
+          "claim": "a done cycle whose recorded error code is 2, 3, 5 or 6 never has ok set",
+          "status": "proven_unbounded"
+        },
+        {
+          "claim": "a bad HSS level count or subkey count at M_HCHK (L outside 1..8, or Nspk different from L-1) goes to M_DONE with error 1",
+          "status": "proven_unbounded"
+        },
+        {
+          "claim": "malformed public-key typecodes at M_PKDEC (LMS type outside 5..9 or LM-OTS type outside 1..4) go to M_DONE with error 2",
+          "status": "proven_unbounded"
+        },
+        {
+          "claim": "an LM-OTS type mismatch at M_SHCHK goes to M_DONE with error 3, and an out-of-range leaf index q at M_SHCHK goes to M_DONE with error 5",
+          "status": "proven_unbounded"
+        },
+        {
+          "claim": "an LMS type mismatch at M_STCHK goes to M_DONE with error 3",
+          "status": "proven_unbounded"
+        },
+        {
+          "claim": "a computed root different from the public-key root at M_CMP goes to M_DONE with error 6",
+          "status": "proven_unbounded"
+        }
+      ]
+    }
+  ]
+}
