@@ -1,0 +1,57 @@
+Sol Lattice AI Omega Prime macOS CI - local validation on Linux 2026-12-30 16:01:00 CST
+Repository paths checked live against briand79/Brian-Durgin main.
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+rootdir: /workspace/galactus_macos_ci_pr96_2026-12-30
+collecting ... collected 27 items
+
+deliverables/test_macos_ci_workflow.py::test_yaml_syntax_and_name PASSED [  3%]
+deliverables/test_macos_ci_workflow.py::test_triggers PASSED             [  7%]
+deliverables/test_macos_ci_workflow.py::test_runner_and_shell PASSED     [ 11%]
+deliverables/test_macos_ci_workflow.py::test_installs_dependencies PASSED [ 14%]
+deliverables/test_macos_ci_workflow.py::test_gateway_suite_command PASSED [ 18%]
+deliverables/test_macos_ci_workflow.py::test_hardware_testbench_command PASSED [ 22%]
+deliverables/test_macos_ci_workflow.py::test_alignment_and_index_commands PASSED [ 25%]
+deliverables/test_macos_ci_workflow.py::test_index_step_is_conditional[False-0] PASSED [ 29%]
+deliverables/test_macos_ci_workflow.py::test_index_step_is_conditional[True-0] PASSED [ 33%]
+deliverables/test_macos_ci_workflow.py::test_index_step_is_conditional[True-7] PASSED [ 37%]
+deliverables/test_macos_ci_workflow.py::test_paths_exist_on_github_main PASSED [ 40%]
+deliverables/test_macos_ci_workflow.py::test_added_package_files_present PASSED [ 44%]
+deliverables/test_macos_ci_workflow.py::test_omega_clean_python PASSED   [ 48%]
+deliverables/test_macos_ci_workflow.py::test_omega_audit_detects_violations PASSED [ 51%]
+deliverables/test_macos_ci_workflow.py::test_socket_compatibility_for_python_311 PASSED [ 55%]
+deliverables/test_macos_ci_workflow.py::test_alignment_unit_codec_reference_layout PASSED [ 59%]
+deliverables/test_macos_ci_workflow.py::test_alignment_unit_codec_all_nodes PASSED [ 62%]
+deliverables/test_macos_ci_workflow.py::test_alignment_unit_codec_refuses_invalid_addresses[0] PASSED [ 66%]
+deliverables/test_macos_ci_workflow.py::test_alignment_unit_codec_refuses_invalid_addresses[256] PASSED [ 70%]
+deliverables/test_macos_ci_workflow.py::test_alignment_unit_codec_refuses_invalid_addresses[-1] PASSED [ 74%]
+deliverables/test_macos_ci_workflow.py::test_alignment_unit_codec_bounds PASSED [ 77%]
+deliverables/test_macos_ci_workflow.py::test_alignment_unit_codec_published_vectors PASSED [ 81%]
+deliverables/test_macos_ci_workflow.py::test_alignment_unit_driver_serial_frames[sol_lattice_host_driver] PASSED [ 85%]
+deliverables/test_macos_ci_workflow.py::test_alignment_unit_driver_serial_frames[galactus255_host_driver] PASSED [ 88%]
+deliverables/test_macos_ci_workflow.py::test_alignment_unit_driver_identity_cram_and_auth[sol_lattice_host_driver-SolLatticeHostDriver] PASSED [ 92%]
+deliverables/test_macos_ci_workflow.py::test_alignment_unit_driver_identity_cram_and_auth[galactus255_host_driver-Galactus255HostDriver] PASSED [ 96%]
+deliverables/test_macos_ci_workflow.py::test_alignment_unit_driver_domain_separated_pin PASSED [100%]
+
+============================== 27 passed in 0.88s ==============================
+
+===== Local execution of workflow verification steps =====
+===== Run UDP-50255 gateway tests
+293 passed in 1.17s
+exit 0
+===== Run Ethernet and UDP hardware testbench
+TB_ETH_UDP_BRIDGE RESULT checks=547 passed=547 failed=0
+TB_ETH_UDP_BRIDGE RESULT checks=547 passed=547 failed=0
+exit 0
+===== Run Sol Lattice wire codec and host driver unit checks
+12 passed, 15 deselected in 0.10s
+exit 0
+===== Run macOS workflow validation tests
+15 passed, 12 deselected in 0.19s
+exit 0
+===== Verify shareable file index if present
+Shareable file index checker is not present; skipping.
+exit 0
+
+===== Omega audit =====
+test_macos_ci_workflow.py {'hash': 0, 'dollar': 0, 'comments': 0, 'docstrings': 0}

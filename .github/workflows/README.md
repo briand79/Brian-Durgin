@@ -14,7 +14,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 6 tracked files and 0 tracked subfolders.
+This folder contains 7 tracked files and 0 tracked subfolders.
 
 ## Index
 
@@ -30,6 +30,7 @@ There are no tracked subfolders.
 - [lattice-linux.yml](lattice-linux.yml)
 - [phone-simulator-tests.yml](phone-simulator-tests.yml)
 - [README.md](README.md)
+- [sol-lattice-macos.yml](sol-lattice-macos.yml)
 
 ## Notes
 

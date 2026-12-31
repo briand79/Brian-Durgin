@@ -29,7 +29,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 195 tracked files and 0 tracked subfolders.
+This folder contains 196 tracked files and 0 tracked subfolders.
 
 ## Index
 
@@ -104,6 +104,7 @@ There are no tracked subfolders.
 - [galactus255-fuzz-fault-suite-2026-12-30-9629f13fc731-p1.md](galactus255-fuzz-fault-suite-2026-12-30-9629f13fc731-p1.md)
 - [galactus255-hardened-v2-2026-12-30-60a0deb82841-p1.md](galactus255-hardened-v2-2026-12-30-60a0deb82841-p1.md)
 - [galactus255-live-gui-bridge-2026-12-30-b892fbf1f5b5-p1.md](galactus255-live-gui-bridge-2026-12-30-b892fbf1f5b5-p1.md)
+- [galactus255-macos-ci-2026-12-30-709810e36cae-p1.md](galactus255-macos-ci-2026-12-30-709810e36cae-p1.md)
 - [galactus255-native-mobile-2026-12-30-31d26d397199-p1.md](galactus255-native-mobile-2026-12-30-31d26d397199-p1.md)
 - [galactus255-omega-prime-launcher-2026-12-942b7da3cafe-p1.md](galactus255-omega-prime-launcher-2026-12-942b7da3cafe-p1.md)
 - [galactus255-option-c-cdc-2026-12-30-5e4c32967cb3-p1.md](galactus255-option-c-cdc-2026-12-30-5e4c32967cb3-p1.md)

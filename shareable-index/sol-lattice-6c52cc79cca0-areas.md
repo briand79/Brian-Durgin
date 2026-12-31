@@ -12,6 +12,7 @@ Choose a section to see its file links.
 - [galactus255-fuzz-fault-suite-2026-12-30/](galactus255-fuzz-fault-suite-2026-12-30-9629f13fc731-p1.md) - 4 files
 - [galactus255-hardened-v2-2026-12-30/](galactus255-hardened-v2-2026-12-30-60a0deb82841-p1.md) - 22 files
 - [galactus255-live-gui-bridge-2026-12-30/](galactus255-live-gui-bridge-2026-12-30-b892fbf1f5b5-p1.md) - 39 files
+- [galactus255-macos-ci-2026-12-30/](galactus255-macos-ci-2026-12-30-709810e36cae-p1.md) - 5 files
 - [galactus255-native-mobile-2026-12-30/](galactus255-native-mobile-2026-12-30-31d26d397199-p1.md) - 6 files
 - [galactus255-native-mobile-2026-12-30/android/](android-578dfa64a375-p1.md) - 45 files
 - [galactus255-native-mobile-2026-12-30/ios/](ios-804bbd6488e4-p1.md) - 38 files
