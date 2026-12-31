@@ -1,0 +1,8 @@
+read_verilog -sv -DFORMAL -I. galactus255_top_formal.v stub_galactus_crypto.v stub_eight_laws_gate.v stub_qubit_pulse_sequencer.v stub_redteam_monitor.v stub_sol_lattice_envelope.v stub_ledger_hash_chain.v stub_sync_fifo.v stub_sol_lattice_aead_rx.v
+hierarchy -check -top galactus255_top
+proc
+flatten
+memory_map
+opt -fast
+chformal -cover -remove
+sat -seq 10 -prove-asserts -verify
