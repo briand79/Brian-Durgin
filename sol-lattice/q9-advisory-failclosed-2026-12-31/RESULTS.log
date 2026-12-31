@@ -1,0 +1,5 @@
+Q9 advisory fail-closed RTL wrapper, REQ-Q9-005, 2026-12-31
+new_tb_marker: Q9_ADVISORY_FAILCLOSED_PASS
+new_tb_checks_passed: 24
+existing_fsm_marker: Q9_CONTROL_FSM_PASS
+existing_u9_marker: PASS tb_u9_bridge
