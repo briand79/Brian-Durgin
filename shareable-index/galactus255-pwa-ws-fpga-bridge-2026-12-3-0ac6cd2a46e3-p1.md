@@ -1,0 +1,41 @@
+<!-- generated-shareable-index -->
+# galactus255-pwa-ws-fpga-bridge-2026-12-31/
+
+[All areas](../SHAREABLE_FILES.md) | [sol-lattice/](sol-lattice-6c52cc79cca0-areas.md)
+
+Names are relative to `sol-lattice/galactus255-pwa-ws-fpga-bridge-2026-12-31`.
+Links open files in the branch you are viewing.
+
+- [live_bridge_console.html](../sol-lattice/galactus255-pwa-ws-fpga-bridge-2026-12-31/live_bridge_console.html)
+- [pwa_live_bridge_client.js](../sol-lattice/galactus255-pwa-ws-fpga-bridge-2026-12-31/pwa_live_bridge_client.js)
+- [pwa_ws_fpga_bridge.py](../sol-lattice/galactus255-pwa-ws-fpga-bridge-2026-12-31/pwa_ws_fpga_bridge.py)
+- [README.md](../sol-lattice/galactus255-pwa-ws-fpga-bridge-2026-12-31/README.md)
+- [rtl/aead_chacha20_poly1305.v](../sol-lattice/galactus255-pwa-ws-fpga-bridge-2026-12-31/rtl/aead_chacha20_poly1305.v)
+- [rtl/cdc_sync.v](../sol-lattice/galactus255-pwa-ws-fpga-bridge-2026-12-31/rtl/cdc_sync.v)
+- [rtl/chacha20_core.v](../sol-lattice/galactus255-pwa-ws-fpga-bridge-2026-12-31/rtl/chacha20_core.v)
+- [rtl/eight_laws_gate.v](../sol-lattice/galactus255-pwa-ws-fpga-bridge-2026-12-31/rtl/eight_laws_gate.v)
+- [rtl/g255_anchor_pk.vh](../sol-lattice/galactus255-pwa-ws-fpga-bridge-2026-12-31/rtl/g255_anchor_pk.vh)
+- [rtl/galactus255_board.v](../sol-lattice/galactus255-pwa-ws-fpga-bridge-2026-12-31/rtl/galactus255_board.v)
+- [rtl/galactus255_top.v](../sol-lattice/galactus255-pwa-ws-fpga-bridge-2026-12-31/rtl/galactus255_top.v)
+- [rtl/galactus_crypto.v](../sol-lattice/galactus255-pwa-ws-fpga-bridge-2026-12-31/rtl/galactus_crypto.v)
+- [rtl/ledger_hash_chain.v](../sol-lattice/galactus255-pwa-ws-fpga-bridge-2026-12-31/rtl/ledger_hash_chain.v)
+- [rtl/lms_verify.v](../sol-lattice/galactus255-pwa-ws-fpga-bridge-2026-12-31/rtl/lms_verify.v)
+- [rtl/poly1305_core.v](../sol-lattice/galactus255-pwa-ws-fpga-bridge-2026-12-31/rtl/poly1305_core.v)
+- [rtl/qubit_pulse_sequencer.v](../sol-lattice/galactus255-pwa-ws-fpga-bridge-2026-12-31/rtl/qubit_pulse_sequencer.v)
+- [rtl/README.md](../sol-lattice/galactus255-pwa-ws-fpga-bridge-2026-12-31/rtl/README.md)
+- [rtl/redteam_monitor.v](../sol-lattice/galactus255-pwa-ws-fpga-bridge-2026-12-31/rtl/redteam_monitor.v)
+- [rtl/sha256_core.v](../sol-lattice/galactus255-pwa-ws-fpga-bridge-2026-12-31/rtl/sha256_core.v)
+- [rtl/sha256_stream.v](../sol-lattice/galactus255-pwa-ws-fpga-bridge-2026-12-31/rtl/sha256_stream.v)
+- [rtl/sol_lattice_aead_rx.v](../sol-lattice/galactus255-pwa-ws-fpga-bridge-2026-12-31/rtl/sol_lattice_aead_rx.v)
+- [rtl/sol_lattice_envelope.v](../sol-lattice/galactus255-pwa-ws-fpga-bridge-2026-12-31/rtl/sol_lattice_envelope.v)
+- [rtl/sync_fifo.v](../sol-lattice/galactus255-pwa-ws-fpga-bridge-2026-12-31/rtl/sync_fifo.v)
+- [rtl/uart_bus_bridge.v](../sol-lattice/galactus255-pwa-ws-fpga-bridge-2026-12-31/rtl/uart_bus_bridge.v)
+- [SHA256SUMS.txt](../sol-lattice/galactus255-pwa-ws-fpga-bridge-2026-12-31/SHA256SUMS.txt)
+- [sol_lattice_host_driver.py](../sol-lattice/galactus255-pwa-ws-fpga-bridge-2026-12-31/sol_lattice_host_driver.py)
+- [sol_lattice_udp_gateway.py](../sol-lattice/galactus255-pwa-ws-fpga-bridge-2026-12-31/sol_lattice_udp_gateway.py)
+- [sol_lattice_wire_codec.py](../sol-lattice/galactus255-pwa-ws-fpga-bridge-2026-12-31/sol_lattice_wire_codec.py)
+- [tb_galactus255_cosim_bridge.v](../sol-lattice/galactus255-pwa-ws-fpga-bridge-2026-12-31/tb_galactus255_cosim_bridge.v)
+- [test_pwa_ws_fpga_bridge.py](../sol-lattice/galactus255-pwa-ws-fpga-bridge-2026-12-31/test_pwa_ws_fpga_bridge.py)
+- [vectors/keystore.hex](../sol-lattice/galactus255-pwa-ws-fpga-bridge-2026-12-31/vectors/keystore.hex)
+- [vectors/prov_sig.hex](../sol-lattice/galactus255-pwa-ws-fpga-bridge-2026-12-31/vectors/prov_sig.hex)
+- [vectors/README.md](../sol-lattice/galactus255-pwa-ws-fpga-bridge-2026-12-31/vectors/README.md)

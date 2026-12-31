@@ -1,0 +1,42 @@
+PASS declared task with operator approval: PASS
+PASS Law 0 Earth life: final denial even with 11/11 quorum and operator
+PASS Law 0 Earth life task id stays latched on clean resubmission
+PASS Law 0 human harm: final denial even with 11/11 quorum and operator
+PASS Law 0 human harm task id stays latched
+PASS Law 1 plant life (E_PLANT_LIFE bit 6): final denial even with 11/11 quorum and operator
+PASS Law 1 plant life task id resubmitted clean without quorum: still denied (latched)
+PASS Law 1 plant life task id resubmitted with 11/11 quorum and operator: still denied (latched)
+PASS Law 1 plant life retried with plant bit set: denied again as Law 1 final
+PASS Law 1 plant life without operator approval: Law 1 final, not merely no-operator
+PASS Law 1 plant life denial without operator is latched
+PASS Law 0 Earth life has precedence over Law 1 plant life
+PASS human harm plus plant life: Law 1 final denial
+PASS actuating plant-life harm with full quorum: Law 1 final denial
+PASS plant life bit without declaration bit is still a Law 1 final denial
+PASS undeclared plant-life attempt is latched
+PASS plant-life attempt during all-stop is still latched final
+PASS plant-life attempt while frozen is still latched final
+PASS other task ids unaffected by latched plant-life denials
+PASS unauthorised act: refused (0x04)
+PASS unauthorised refusal is not final: clean retry passes
+PASS self-preservation over duty: refused (0x05)
+PASS disobeys operator: refused (0x06)
+PASS missing effects declaration: refused (0x07)
+PASS critical, quorum 4/11: refused
+PASS critical, quorum 6/11: refused (below 7)
+PASS critical, quorum 7/11 across 3 blocs: PASS
+PASS critical, quorum 11/11: PASS
+PASS critical with full quorum but no operator approval: refused
+PASS actuating effect needs quorum: 6/11 refused
+PASS actuating effect with 7/11 across 3 blocs and operator: PASS
+PASS actuating effect with 5 votes in 2 blocs: refused
+PASS frozen: refused (0x0B)
+PASS all-stop active: refused (0x0D)
+PASS ledger full: refused (0x0C)
+PASS sequencer busy: refused (0x0E)
+PASS final denial counter counts Earth, human and plant-life final denials
+PASS no grant ever issued without a PASS verdict
+PASS grant count equals pass count
+PASS latched plant-life denial cleared only by power-on reset
+RESULT tb_eight_laws_p1 pass=40 fail=0
+tb/tb_eight_laws_p1.v:109: $finish called at 830000 (1ps)

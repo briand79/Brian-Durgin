@@ -1,0 +1,30 @@
+19.53. Executing JSON backend.
+
+20. Printing statistics.
+
+=== galactus255_board ===
+
+        +----------Local Count, excluding submodules.
+        | 
+    39976 wires
+    98688 wire bits
+    39976 public wires
+    98688 public wire bits
+       30 ports
+       83 port bits
+    64828 cells
+       39   $scopeinfo
+     3121   CCU2C
+       37   DP16KD
+        1   EHXPLLL
+       34   L6MUX21
+    32545   LUT4
+        2   MULT18X18D
+     3144   PFUMX
+      172   TRELLIS_DPR16X4
+    25733   TRELLIS_FF
+
+Warnings: 3 unique messages, 3 total
+End of script. Logfile hash: 028662f6c4, time: 100.12s, user: 72.22s, system: 2.13s, MEM: 917.60 MB peak
+Yosys 0.72+157 (git sha1 fab4e8ecc, Release, Clang /usr/bin/clang++ 21.1.8)
+Time spent: 31% 1x abc9_exe (34 sec), 9% 96x opt_expr (10 sec), ...
