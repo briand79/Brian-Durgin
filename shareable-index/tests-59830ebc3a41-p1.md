@@ -11,5 +11,6 @@ Links open files in the branch you are viewing.
 - [test_cheat_sheet_launchers.py](../tests/test_cheat_sheet_launchers.py)
 - [test_generate_directory_navigation.py](../tests/test_generate_directory_navigation.py)
 - [test_generate_shareable_file_index.py](../tests/test_generate_shareable_file_index.py)
+- [test_omega_prime_launcher.py](../tests/test_omega_prime_launcher.py)
 - [test_setup_lattice.py](../tests/test_setup_lattice.py)
 - [test_start_page_links.py](../tests/test_start_page_links.py)

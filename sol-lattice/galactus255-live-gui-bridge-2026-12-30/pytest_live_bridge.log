@@ -1,0 +1,22 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+rootdir: /workspace/galactus_live_gui_bridge_2026-12-30/deliverables
+collecting ... collected 15 items
+
+test_live_gui_bridge.py::test_live_vvp_chip_process_is_running PASSED    [  6%]
+test_live_gui_bridge.py::test_get_root_serves_console PASSED             [ 13%]
+test_live_gui_bridge.py::test_cors_headers_for_github_pages_gui PASSED   [ 20%]
+test_live_gui_bridge.py::test_status_reads_live_registers PASSED         [ 26%]
+test_live_gui_bridge.py::test_timebase_advances_on_live_chip PASSED      [ 33%]
+test_live_gui_bridge.py::test_reg_read_id_and_node PASSED                [ 40%]
+test_live_gui_bridge.py::test_reg_write_then_read_task_id PASSED         [ 46%]
+test_live_gui_bridge.py::test_reg_bad_requests_rejected PASSED           [ 53%]
+test_live_gui_bridge.py::test_envelope_normal_node_accepted_by_live_chip PASSED [ 60%]
+test_live_gui_bridge.py::test_envelope_node255_science_accepted_by_live_chip PASSED [ 66%]
+test_live_gui_bridge.py::test_envelope_replayed_sequence_refused_by_live_chip PASSED [ 73%]
+test_live_gui_bridge.py::test_envelope_sol0_aead_refused_by_live_chip PASSED [ 80%]
+test_live_gui_bridge.py::test_envelope_sol0_plaintext_refused_by_gateway PASSED [ 86%]
+test_live_gui_bridge.py::test_envelope_all_stop_flag_bit2 PASSED         [ 93%]
+test_live_gui_bridge.py::test_final_counters_and_clean_shutdown PASSED   [100%]
+
+======================== 15 passed in 76.78s (0:01:16) =========================
