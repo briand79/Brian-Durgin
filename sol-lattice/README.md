@@ -34,6 +34,7 @@ This folder contains 1 tracked files and 20 tracked subfolders.
 - [galactus255-option-c-cdc-2026-12-30/](galactus255-option-c-cdc-2026-12-30/README.md)
 - [galactus255-p1-cleanup-2026-12-30/](galactus255-p1-cleanup-2026-12-30/README.md)
 - [galactus255-python-rtl-cosim-2026-12-30/](galactus255-python-rtl-cosim-2026-12-30/README.md)
+- [galactus255-security-fuzz-hardening-2026-12-31/](galactus255-security-fuzz-hardening-2026-12-31/README.md)
 - [galactus255-selfcontained-ci-2026-12-30/](galactus255-selfcontained-ci-2026-12-30/README.md)
 - [galactus255-sol-alignment-2026-12-30/](galactus255-sol-alignment-2026-12-30/README.md)
 - [galactus255-virtual-board-2026-12-30/](galactus255-virtual-board-2026-12-30/README.md)
