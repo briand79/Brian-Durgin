@@ -1,0 +1,8 @@
+read_verilog -sv -DFORMAL q9_control_fsm_formal.v
+hierarchy -check -top q9_control_fsm
+proc
+flatten
+async2sync
+opt -fast
+chformal -cover -remove
+sat -seq 20 -prove-asserts -verify

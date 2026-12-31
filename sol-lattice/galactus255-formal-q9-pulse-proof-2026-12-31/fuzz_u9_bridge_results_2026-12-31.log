@@ -1,0 +1,18 @@
+u9_bridge seeded fuzz, tb_u9_bridge_fuzz.v with u9_bridge.v, iverilog/vvp, 2026-12-31
+U9FUZZ seed=20261231 cycles=20000 checks=180000 fails=0 trig=1274 convst_cycles=152 sync_cycles=6507 valid_cycles=178
+U9FUZZ PASS seed=20261231
+U9FUZZ seed=777 cycles=20000 checks=180000 fails=0 trig=1231 convst_cycles=120 sync_cycles=5781 valid_cycles=138
+U9FUZZ PASS seed=777
+U9FUZZ seed=424242 cycles=20000 checks=180000 fails=0 trig=1234 convst_cycles=120 sync_cycles=5694 valid_cycles=138
+U9FUZZ PASS seed=424242
+U9FUZZ seed=13579 cycles=20000 checks=180000 fails=0 trig=1293 convst_cycles=148 sync_cycles=7704 valid_cycles=196
+U9FUZZ PASS seed=13579
+U9FUZZ seed=24680 cycles=20000 checks=180000 fails=0 trig=1226 convst_cycles=72 sync_cycles=3517 valid_cycles=89
+U9FUZZ PASS seed=24680
+U9FUZZ seed=999331 cycles=20000 checks=180000 fails=0 trig=1277 convst_cycles=157 sync_cycles=6557 valid_cycles=179
+U9FUZZ PASS seed=999331
+U9FUZZ seed=5150 cycles=20000 checks=180000 fails=0 trig=1234 convst_cycles=90 sync_cycles=5355 valid_cycles=135
+U9FUZZ PASS seed=5150
+U9FUZZ seed=8675309 cycles=20000 checks=180000 fails=0 trig=1287 convst_cycles=50 sync_cycles=2818 valid_cycles=66
+U9FUZZ PASS seed=8675309
+total: 8 seeds, 160000 cycles, 1440000 checks, 0 fails

@@ -1,0 +1,156 @@
+{
+  "design": "qubit_pulse_sequencer, q9_control_fsm and u9_bridge (Galactus-255 Q9 control side)",
+  "date": "2026-12-31",
+  "tool": "Yosys 0.33, built-in sat prover (BMC and temporal induction)",
+  "full_sequencer_model": "TIMEOUT after 240 s in memory_map/opt preprocessing, full sequencer model not discharged in this environment",
+  "groups": {
+    "sequencer_refusal": {
+      "bmc": {
+        "depth": 40,
+        "result": "SUCCESS, no counterexample",
+        "success": true
+      },
+      "temporal_induction": {
+        "depth": 16,
+        "result": "SUCCESS, claims hold unbounded",
+        "success": true
+      },
+      "claims": [
+        {
+          "claim": "an unknown or undeclared opcode starts no channel player and no capture (play_start and meas_start stay zero in the execute cycle)",
+          "status": "proven_unbounded"
+        },
+        {
+          "claim": "an unknown opcode raises fault with code F_OPCODE, halts the sequencer, and leaves dac_valid and adc_trig at zero on the next cycle (when zeroize and abort do not coincide; those take priority with their own fault codes)",
+          "status": "proven_unbounded"
+        },
+        {
+          "claim": "an undeclared-channel PLAY or MEASURE raises fault with code F_UNDECL and leaves dac_valid and adc_trig at zero on the next cycle (same priority note)",
+          "status": "proven_unbounded"
+        }
+      ]
+    },
+    "sequencer_zeroize": {
+      "bmc": {
+        "depth": 270,
+        "result": "KILLED (out of memory in this environment), not discharged",
+        "success": false
+      },
+      "temporal_induction": {
+        "depth": 30,
+        "result": "KILLED (out of memory in this environment), not discharged",
+        "success": false
+      },
+      "claims": [
+        {
+          "claim": "zeroize clears the instruction memory (read back as zero on the imem read port at an arbitrary probed address, with the probe held, no new writes or starts, and no new zeroize request)",
+          "status": "not_discharged"
+        },
+        {
+          "claim": "zeroize clears every waveform bank (read back as zero on the wave read port at an arbitrary probed channel and address, under the same held-probe conditions)",
+          "status": "not_discharged"
+        }
+      ]
+    },
+    "q9_control_fsm": {
+      "bmc": {
+        "depth": 20,
+        "result": "SUCCESS, no counterexample",
+        "success": true
+      },
+      "temporal_induction": {
+        "depth": 12,
+        "result": "SUCCESS, claims hold unbounded",
+        "success": true
+      },
+      "claims": [
+        {
+          "claim": "drive_enable asserts only in the GATE state",
+          "status": "proven_unbounded"
+        },
+        {
+          "claim": "readout_enable asserts only in the READOUT state",
+          "status": "proven_unbounded"
+        },
+        {
+          "claim": "correct_enable asserts only in the CORRECT state",
+          "status": "proven_unbounded"
+        },
+        {
+          "claim": "the three enables are pairwise mutually exclusive and none asserts in HOLD",
+          "status": "proven_unbounded"
+        },
+        {
+          "claim": "all_stop forces the HOLD state on the next cycle",
+          "status": "proven_unbounded"
+        },
+        {
+          "claim": "a start from IDLE without law_ok, quorum_ok and test_ok all set lands in HOLD (no drive)",
+          "status": "proven_unbounded"
+        },
+        {
+          "claim": "a start from IDLE with law_ok, quorum_ok and test_ok all set lands in CALIBRATE",
+          "status": "proven_unbounded"
+        },
+        {
+          "claim": "GATE is entered only from CALIBRATE, READOUT only from GATE, CORRECT only from READOUT",
+          "status": "proven_unbounded"
+        },
+        {
+          "claim": "the state never takes the illegal value 7 after reset",
+          "status": "proven_unbounded"
+        }
+      ]
+    },
+    "u9_bridge": {
+      "bmc": {
+        "depth": 90,
+        "result": "SUCCESS, no counterexample",
+        "success": true
+      },
+      "temporal_induction": {
+        "depth": 40,
+        "result": "SUCCESS, claims hold unbounded",
+        "success": true
+      },
+      "claims": [
+        {
+          "claim": "adc_convst_a_n and adc_convst_b_n are low only inside the ADC_CONV_LOW window, and the window count never exceeds CONVST_PULSE_CLKS",
+          "status": "proven_unbounded"
+        },
+        {
+          "claim": "adc_rd_n is low only inside the ADC_RD_LOW and ADC_RD_HIGH windows",
+          "status": "proven_unbounded"
+        },
+        {
+          "claim": "adc_valid is high only in the ADC_HOLD state",
+          "status": "proven_unbounded"
+        },
+        {
+          "claim": "adc_valid rises only on completion of a full readout (previous state ADC_RD_HIGH with word index 7)",
+          "status": "proven_unbounded"
+        },
+        {
+          "claim": "a convst strobe falls only on a trigger accepted in ADC_IDLE with dac_valid low, on the bank selected by trig_ch[3]",
+          "status": "proven_unbounded"
+        },
+        {
+          "claim": "dac_sclk is high only inside the DAC_SHIFT window and dac_sync_n is low only inside that window",
+          "status": "proven_unbounded"
+        },
+        {
+          "claim": "dac_sync_n falls only on a launched transfer (previous state DAC_IDLE with a pending word)",
+          "status": "proven_unbounded"
+        },
+        {
+          "claim": "dac_ldac_n is low only inside the DAC_LDAC_LOW window and falls only after the DAC busy wait with dac_busy_n high",
+          "status": "proven_unbounded"
+        },
+        {
+          "claim": "tdm_oe is high only while adc_valid is high (the shared bus is driven only inside the ADC output window)",
+          "status": "proven_unbounded"
+        }
+      ]
+    }
+  }
+}

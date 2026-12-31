@@ -1,0 +1,155 @@
+Galactus-255 Q9 and pulse sequencer formal proof, 2026-12-31
+=== qubit_pulse_sequencer full model (pulse_full_preprocess.ys) ===
+outcome: TIMEOUT after 240 s in memory_map/opt preprocessing, full sequencer model not discharged in this environment
+=== sequencer_refusal bmc (pulse_proof_bmc.ys, depth 40) ===
+outcome: SUCCESS, no counterexample
+Solving problem with 2125045 variables and 5756653 clauses..
+SAT proof finished - no model found: SUCCESS!
+=== sequencer_refusal induction (pulse_proof_induction.ys, depth 16) ===
+outcome: SUCCESS, claims hold unbounded
+[base case 1] Solving problem with 899165 variables and 2434373 clauses..
+Base case for induction length 1 proven.
+[induction step 1] Solving problem with 100078 variables and 269218 clauses..
+Induction step failed. Incrementing induction length.
+[base case 2] Solving problem with 955430 variables and 2588699 clauses..
+Base case for induction length 2 proven.
+[induction step 2] Solving problem with 159320 variables and 433466 clauses..
+Induction step proven: SUCCESS!
+=== sequencer_zeroize bmc (pulse_zeroize_bmc.ys, depth 270) ===
+outcome: KILLED (out of memory in this environment), not discharged
+(no solver result lines captured)
+=== sequencer_zeroize induction (pulse_zeroize_induction.ys, depth 30) ===
+outcome: KILLED (out of memory in this environment), not discharged
+[base case 1] Solving problem with 2095888 variables and 5682519 clauses..
+Base case for induction length 1 proven.
+[induction step 1] Solving problem with 126855 variables and 340269 clauses..
+Induction step failed. Incrementing induction length.
+[base case 2] Solving problem with 2167992 variables and 5880768 clauses..
+Base case for induction length 2 proven.
+[induction step 2] Solving problem with 203145 variables and 552470 clauses..
+Induction step failed. Incrementing induction length.
+[base case 3] Solving problem with 2244282 variables and 6092969 clauses..
+Base case for induction length 3 proven.
+[induction step 3] Solving problem with 283621 variables and 778623 clauses..
+Induction step failed. Incrementing induction length.
+[base case 4] Solving problem with 2324758 variables and 6319122 clauses..
+Base case for induction length 4 proven.
+[induction step 4] Solving problem with 368283 variables and 1018728 clauses..
+Induction step failed. Incrementing induction length.
+[base case 5] Solving problem with 2409420 variables and 6559227 clauses..
+Base case for induction length 5 proven.
+[induction step 5] Solving problem with 457131 variables and 1272785 clauses..
+Induction step failed. Incrementing induction length.
+[base case 6] Solving problem with 2498268 variables and 6813284 clauses..
+Base case for induction length 6 proven.
+[induction step 6] Solving problem with 550165 variables and 1540794 clauses..
+Induction step failed. Incrementing induction length.
+[base case 7] Solving problem with 2591302 variables and 7081293 clauses..
+Base case for induction length 7 proven.
+[induction step 7] Solving problem with 647385 variables and 1822755 clauses..
+Induction step failed. Incrementing induction length.
+[base case 8] Solving problem with 2688522 variables and 7363254 clauses..
+Base case for induction length 8 proven.
+[induction step 8] Solving problem with 748791 variables and 2118668 clauses..
+Induction step failed. Incrementing induction length.
+[base case 9] Solving problem with 2789928 variables and 7659167 clauses..
+Base case for induction length 9 proven.
+[induction step 9] Solving problem with 854383 variables and 2428533 clauses..
+Induction step failed. Incrementing induction length.
+[base case 10] Solving problem with 2895520 variables and 7969032 clauses..
+Base case for induction length 10 proven.
+[induction step 10] Solving problem with 964161 variables and 2752350 clauses..
+Induction step failed. Incrementing induction length.
+[base case 11] Solving problem with 3005298 variables and 8292849 clauses..
+Base case for induction length 11 proven.
+[induction step 11] Solving problem with 1078125 variables and 3090119 clauses..
+Induction step failed. Incrementing induction length.
+[base case 12] Solving problem with 3119262 variables and 8630618 clauses..
+Base case for induction length 12 proven.
+[induction step 12] Solving problem with 1196275 variables and 3441840 clauses..
+Induction step failed. Incrementing induction length.
+[base case 13] Solving problem with 3237412 variables and 8982339 clauses..
+Base case for induction length 13 proven.
+[induction step 13] Solving problem with 1318611 variables and 3807513 clauses..
+Induction step failed. Incrementing induction length.
+[base case 14] Solving problem with 3359748 variables and 9348012 clauses..
+Base case for induction length 14 proven.
+[induction step 14] Solving problem with 1445133 variables and 4187138 clauses..
+Induction step failed. Incrementing induction length.
+[base case 15] Solving problem with 3486270 variables and 9727637 clauses..
+Base case for induction length 15 proven.
+[induction step 15] Solving problem with 1575841 variables and 4580715 clauses..
+Induction step failed. Incrementing induction length.
+[base case 16] Solving problem with 3616978 variables and 10121214 clauses..
+Base case for induction length 16 proven.
+[induction step 16] Solving problem with 1710735 variables and 4988244 clauses..
+Induction step failed. Incrementing induction length.
+[base case 17] Solving problem with 3751872 variables and 10528743 clauses..
+Base case for induction length 17 proven.
+[induction step 17] Solving problem with 1849815 variables and 5409725 clauses..
+Induction step failed. Incrementing induction length.
+[base case 18] Solving problem with 3890952 variables and 10950224 clauses..
+Base case for induction length 18 proven.
+[induction step 18] Solving problem with 1993081 variables and 5845158 clauses..
+Induction step failed. Incrementing induction length.
+[base case 19] Solving problem with 4034218 variables and 11385657 clauses..
+Base case for induction length 19 proven.
+[induction step 19] Solving problem with 2140533 variables and 6294543 clauses..
+Induction step failed. Incrementing induction length.
+[base case 20] Solving problem with 4181670 variables and 11835042 clauses..
+Base case for induction length 20 proven.
+[induction step 20] Solving problem with 2292171 variables and 6757880 clauses..
+Induction step failed. Incrementing induction length.
+[base case 21] Solving problem with 4333308 variables and 12298379 clauses..
+Base case for induction length 21 proven.
+[induction step 21] Solving problem with 2447995 variables and 7235169 clauses..
+Induction step failed. Incrementing induction length.
+[base case 22] Solving problem with 4489132 variables and 12775668 clauses..
+Base case for induction length 22 proven.
+[induction step 22] Solving problem with 2608005 variables and 7726410 clauses..
+Induction step failed. Incrementing induction length.
+[base case 23] Solving problem with 4649142 variables and 13266909 clauses..
+Base case for induction length 23 proven.
+[induction step 23] Solving problem with 2772201 variables and 8231603 clauses..
+Induction step failed. Incrementing induction length.
+[base case 24] Solving problem with 4813338 variables and 13772102 clauses..
+Base case for induction length 24 proven.
+[induction step 24] Solving problem with 2940583 variables and 8750748 clauses..
+Induction step failed. Incrementing induction length.
+[base case 25] Solving problem with 4981720 variables and 14291247 clauses..
+=== q9_control_fsm bmc (fsm_proof_bmc.ys, depth 20) ===
+outcome: SUCCESS, no counterexample
+Solving problem with 15878 variables and 42190 clauses..
+SAT proof finished - no model found: SUCCESS!
+=== q9_control_fsm induction (fsm_proof_induction.ys, depth 12) ===
+outcome: SUCCESS, claims hold unbounded
+[base case 1] Solving problem with 10122 variables and 26677 clauses..
+Base case for induction length 1 proven.
+[induction step 1] Solving problem with 1483 variables and 3866 clauses..
+Induction step failed. Incrementing induction length.
+[base case 2] Solving problem with 11002 variables and 29072 clauses..
+Base case for induction length 2 proven.
+[induction step 2] Solving problem with 2445 variables and 6533 clauses..
+Induction step proven: SUCCESS!
+=== u9_bridge bmc (bridge_proof_bmc.ys, depth 90) ===
+outcome: SUCCESS, no counterexample
+Solving problem with 688725 variables and 1863689 clauses..
+SAT proof finished - no model found: SUCCESS!
+=== u9_bridge induction (bridge_proof_induction.ys, depth 40) ===
+outcome: SUCCESS, claims hold unbounded
+[base case 1] Solving problem with 312720 variables and 845294 clauses..
+Base case for induction length 1 proven.
+[induction step 1] Solving problem with 14526 variables and 38898 clauses..
+Induction step failed. Incrementing induction length.
+[base case 2] Solving problem with 320886 variables and 867711 clauses..
+Base case for induction length 2 proven.
+[induction step 2] Solving problem with 23197 variables and 62997 clauses..
+Induction step failed. Incrementing induction length.
+[base case 3] Solving problem with 329557 variables and 891810 clauses..
+Base case for induction length 3 proven.
+[induction step 3] Solving problem with 32373 variables and 88778 clauses..
+Induction step failed. Incrementing induction length.
+[base case 4] Solving problem with 338733 variables and 917591 clauses..
+Base case for induction length 4 proven.
+[induction step 4] Solving problem with 42054 variables and 116241 clauses..
+Induction step proven: SUCCESS!
