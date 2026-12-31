@@ -1,0 +1,7 @@
+Galactus-255 galactus_crypto formal proof, 2026-12-31
+control_bmc: PASS (pass), k-induction no, 7.0 s
+control_prove: PASS (pass), k-induction yes, 8.0 s
+zeroize_bmc: PASS (pass), k-induction no, 3338.0 s
+zeroize_prove: NOT DISCHARGED (timeout), k-induction no, 3000.0 s
+control claims status: proven_unbounded
+zeroize claims status: bounded_verified_depth_4
