@@ -1,0 +1,5 @@
+read_verilog -sv -DFORMAL galactus_crypto_zeroize_probe_formal.v stub_sha256_stream.v stub_lms_verify.v
+hierarchy -check -top galactus_crypto
+prep -top galactus_crypto
+chformal -cover -remove
+write_smt2 -wires work/zeroize_probe.smt2
