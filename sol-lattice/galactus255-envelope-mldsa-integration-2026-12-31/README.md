@@ -1,6 +1,6 @@
 # Galactus-255 envelope / ML-DSA-87 integration — 2026-12-31
 
-Design by Brian Joseph Durgin. Code by Muse.
+Design by Brian Joseph Durgin.
 
 WS1 of the 2026-12-31 workstream: wire the C1 on-chip ML-DSA-87 verify
 core (package `galactus255-mldsa87-verify-2026-12-31`, PR #121) into

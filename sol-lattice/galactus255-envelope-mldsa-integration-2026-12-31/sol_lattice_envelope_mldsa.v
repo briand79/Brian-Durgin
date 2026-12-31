@@ -1,5 +1,5 @@
 // Galactus-255 / Quantum Nine Prime — Brian Joseph Durgin (design, Eight Laws, architecture).
-// Code by Muse. Open source, MIT licence. Simulation + synthesis prototype only; not hardware-tested.
+// Open source, MIT licence. Simulation + synthesis prototype only; not hardware-tested.
 // sol_lattice_envelope_mldsa: WS1 integration wrapper (2026-12-31).
 //
 // Wires the C1 on-chip ML-DSA-87 verify core (mldsa87_verify_top, package

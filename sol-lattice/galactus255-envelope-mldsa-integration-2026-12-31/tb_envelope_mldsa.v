@@ -1,5 +1,5 @@
 // tb_envelope_mldsa: integrated-path bench for sol_lattice_envelope_mldsa (WS1).
-// Design by Brian Joseph Durgin. Code by Muse.
+// Design by Brian Joseph Durgin.
 // One run = one ML-DSA-87 case (plusargs PK, SIG, MSG, CTX memh names, MLEN,
 // CLEN, EXPECT, CASE — same convention as the C1 tb_verify bench).
 // Per run, five checks:
