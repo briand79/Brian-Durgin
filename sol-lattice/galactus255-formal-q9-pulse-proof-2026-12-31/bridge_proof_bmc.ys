@@ -1,0 +1,8 @@
+read_verilog -sv -DFORMAL u9_bridge_formal.v
+hierarchy -check -top u9_bridge
+proc
+flatten
+async2sync
+opt -fast
+chformal -cover -remove
+sat -seq 90 -prove-asserts -verify

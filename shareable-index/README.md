@@ -29,7 +29,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 209 tracked files and 0 tracked subfolders.
+This folder contains 210 tracked files and 0 tracked subfolders.
 
 ## Index
 
@@ -105,6 +105,7 @@ There are no tracked subfolders.
 - [galactus255-eth-udp-gateway-2026-12-30-1617bfebac0d-p1.md](galactus255-eth-udp-gateway-2026-12-30-1617bfebac0d-p1.md)
 - [galactus255-formal-envelope-proof-2026-1-491b305fc95a-p1.md](galactus255-formal-envelope-proof-2026-1-491b305fc95a-p1.md)
 - [galactus255-formal-node-proof-2026-12-31-8589340925bf-p1.md](galactus255-formal-node-proof-2026-12-31-8589340925bf-p1.md)
+- [galactus255-formal-q9-pulse-proof-2026-1-5a90a087e1de-p1.md](galactus255-formal-q9-pulse-proof-2026-1-5a90a087e1de-p1.md)
 - [galactus255-formal-verification-2026-12--4d988c0cc4ee-p1.md](galactus255-formal-verification-2026-12--4d988c0cc4ee-p1.md)
 - [galactus255-fuzz-fault-suite-2026-12-30-9629f13fc731-p1.md](galactus255-fuzz-fault-suite-2026-12-30-9629f13fc731-p1.md)
 - [galactus255-hardened-v2-2026-12-30-60a0deb82841-p1.md](galactus255-hardened-v2-2026-12-30-60a0deb82841-p1.md)

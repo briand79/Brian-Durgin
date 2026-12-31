@@ -1,0 +1,8 @@
+read_verilog -sv -DFORMAL qubit_pulse_sequencer_refusal_model.v
+hierarchy -check -top qubit_pulse_sequencer
+proc
+flatten
+memory_map
+opt -fast
+chformal -cover -remove
+sat -seq 40 -prove-asserts -verify

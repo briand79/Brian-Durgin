@@ -13,6 +13,7 @@ Choose a section to see its file links.
 - [galactus255-eth-udp-gateway-2026-12-30/](galactus255-eth-udp-gateway-2026-12-30-1617bfebac0d-p1.md) - 36 files
 - [galactus255-formal-envelope-proof-2026-12-31/](galactus255-formal-envelope-proof-2026-1-491b305fc95a-p1.md) - 9 files
 - [galactus255-formal-node-proof-2026-12-31/](galactus255-formal-node-proof-2026-12-31-8589340925bf-p1.md) - 18 files
+- [galactus255-formal-q9-pulse-proof-2026-12-31/](galactus255-formal-q9-pulse-proof-2026-1-5a90a087e1de-p1.md) - 25 files
 - [galactus255-formal-verification-2026-12-30/](galactus255-formal-verification-2026-12--4d988c0cc4ee-p1.md) - 3 files
 - [galactus255-fuzz-fault-suite-2026-12-30/](galactus255-fuzz-fault-suite-2026-12-30-9629f13fc731-p1.md) - 4 files
 - [galactus255-hardened-v2-2026-12-30/](galactus255-hardened-v2-2026-12-30-60a0deb82841-p1.md) - 22 files

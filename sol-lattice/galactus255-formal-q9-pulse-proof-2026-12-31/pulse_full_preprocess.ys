@@ -1,0 +1,6 @@
+read_verilog -sv -DFORMAL qubit_pulse_sequencer_formal.v
+hierarchy -check -top qubit_pulse_sequencer
+proc
+flatten
+memory_map
+opt -fast
