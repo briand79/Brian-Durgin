@@ -29,7 +29,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 196 tracked files and 0 tracked subfolders.
+This folder contains 197 tracked files and 0 tracked subfolders.
 
 ## Index
 
@@ -110,6 +110,7 @@ There are no tracked subfolders.
 - [galactus255-option-c-cdc-2026-12-30-5e4c32967cb3-p1.md](galactus255-option-c-cdc-2026-12-30-5e4c32967cb3-p1.md)
 - [galactus255-p1-cleanup-2026-12-30-2c9a0ed16cf9-p1.md](galactus255-p1-cleanup-2026-12-30-2c9a0ed16cf9-p1.md)
 - [galactus255-python-rtl-cosim-2026-12-30-6fca870c42d7-p1.md](galactus255-python-rtl-cosim-2026-12-30-6fca870c42d7-p1.md)
+- [galactus255-quorum-fault-soak-2026-12-31-9df5ca5b2b00-p1.md](galactus255-quorum-fault-soak-2026-12-31-9df5ca5b2b00-p1.md)
 - [galactus255-selfcontained-ci-2026-12-30-89069b259d5a-p1.md](galactus255-selfcontained-ci-2026-12-30-89069b259d5a-p1.md)
 - [galactus255-sol-alignment-2026-12-30-50d18c967753-p1.md](galactus255-sol-alignment-2026-12-30-50d18c967753-p1.md)
 - [galactus255-virtual-board-2026-12-30-9f6aa1a72221-p1.md](galactus255-virtual-board-2026-12-30-9f6aa1a72221-p1.md)
