@@ -9,10 +9,10 @@ Choose a section to see its file links.
 - [galactus255-a149-reference-rig-2026-12-31/](galactus255-a149-reference-rig-2026-12-3-1b44a7e70b81-p1.md) - 15 files
 - [galactus255-android-release-signing-2026-12-31/](galactus255-android-release-signing-2026-fa48bc135163-p1.md) - 6 files
 - [galactus255-bitstream-gatecheck-2026-12-30/](galactus255-bitstream-gatecheck-2026-12--3b4871595e6e-p1.md) - 20 files
+- [galactus255-cage-verifier-2026-12-31/](galactus255-cage-verifier-2026-12-31-f15e346d9dbf-p1.md) - 8 files
 - [galactus255-ecp5-bringup-kit-2026-12-31/](galactus255-ecp5-bringup-kit-2026-12-31-1e95e63d8833-p1.md) - 10 files
 - [galactus255-eth-udp-gateway-2026-12-30/](galactus255-eth-udp-gateway-2026-12-30-1617bfebac0d-p1.md) - 36 files
 - [galactus255-formal-envelope-proof-2026-12-31/](galactus255-formal-envelope-proof-2026-1-491b305fc95a-p1.md) - 9 files
-- [galactus255-formal-lms-ledger-aead-proof-2026-12-31/](galactus255-formal-lms-ledger-aead-proof-9bba48053b2a-p1.md) - 19 files
 - [galactus255-formal-node-proof-2026-12-31/](galactus255-formal-node-proof-2026-12-31-8589340925bf-p1.md) - 18 files
 - [galactus255-formal-verification-2026-12-30/](galactus255-formal-verification-2026-12--4d988c0cc4ee-p1.md) - 3 files
 - [galactus255-fuzz-fault-suite-2026-12-30/](galactus255-fuzz-fault-suite-2026-12-30-9629f13fc731-p1.md) - 4 files
@@ -56,4 +56,5 @@ Choose a section to see its file links.
 - [galactus255-sol-alignment-2026-12-30/](galactus255-sol-alignment-2026-12-30-50d18c967753-p1.md) - 36 files
 - [galactus255-virtual-board-2026-12-30/](galactus255-virtual-board-2026-12-30-9f6aa1a72221-p1.md) - 4 files
 - [galactus255-waveform-ram-sim-init-2026-12-31/](galactus255-waveform-ram-sim-init-2026-1-2a2bf4b3335f-p1.md) - 7 files
+- [q9-advisory-failclosed-2026-12-31/](q9-advisory-failclosed-2026-12-31-d9037abeabdb-p1.md) - 8 files
 - [sol-lattice-phone-simulator-pwa-2026-12-30/](sol-lattice-phone-simulator-pwa-2026-12--414581239610-p1.md) - 12 files
