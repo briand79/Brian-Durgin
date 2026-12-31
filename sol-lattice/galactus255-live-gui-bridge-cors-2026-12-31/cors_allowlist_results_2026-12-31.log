@@ -1,0 +1,3 @@
+Galactus-255 live GUI bridge CORS allowlist tests, 2026-12-31
+pytest test_cors_allowlist.py: 4 passed in 2.19s
+Cases: github pages origin echoed (GET and OPTIONS, no star); unlisted origin refused; missing origin refused; loopback origins on the bound port echoed, wrong port refused.
