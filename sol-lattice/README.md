@@ -14,7 +14,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 1 tracked files and 24 tracked subfolders.
+This folder contains 1 tracked files and 25 tracked subfolders.
 
 ## Index
 
@@ -41,6 +41,7 @@ This folder contains 1 tracked files and 24 tracked subfolders.
 - [galactus255-selfcontained-ci-2026-12-30/](galactus255-selfcontained-ci-2026-12-30/README.md)
 - [galactus255-sol-alignment-2026-12-30/](galactus255-sol-alignment-2026-12-30/README.md)
 - [galactus255-virtual-board-2026-12-30/](galactus255-virtual-board-2026-12-30/README.md)
+- [galactus255-waveform-ram-sim-init-2026-12-31/](galactus255-waveform-ram-sim-init-2026-12-31/README.md)
 - [sol-lattice-phone-simulator-pwa-2026-12-30/](sol-lattice-phone-simulator-pwa-2026-12-30/README.md)
 - [sol_ai_lattice-2026-12-20/](sol_ai_lattice-2026-12-20/README.md)
 

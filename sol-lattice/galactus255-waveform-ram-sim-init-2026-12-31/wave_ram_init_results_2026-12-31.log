@@ -1,0 +1,3 @@
+Galactus-255 waveform RAM simulation init regression, 2026-12-31
+Control build (no init): read value 0000xxxx, uart_tx X cycles 192, RESULT PASS
+Fixed build (testbench zero-init of all 16 banks): read value 00000000, uart_tx X cycles 0, RESULT PASS
