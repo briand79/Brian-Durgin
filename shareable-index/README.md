@@ -203,6 +203,7 @@ There are no tracked subfolders.
 - [proofs-620ceb592ff6-p1.md](proofs-620ceb592ff6-p1.md)
 - [q9-02eea3c5a62c-areas.md](q9-02eea3c5a62c-areas.md)
 - [q9-02eea3c5a62c-p1.md](q9-02eea3c5a62c-p1.md)
+- [q9-advisory-failclosed-2026-12-31-d9037abeabdb-p1.md](q9-advisory-failclosed-2026-12-31-d9037abeabdb-p1.md)
 - [qnm_pseudospectrum_2026-12-19-079ae55a93ad-p1.md](qnm_pseudospectrum_2026-12-19-079ae55a93ad-p1.md)
 - [rank4_rtl-1f1308e25a79-p1.md](rank4_rtl-1f1308e25a79-p1.md)
 - [rank5_stm32-2e54d739044e-p1.md](rank5_stm32-2e54d739044e-p1.md)
