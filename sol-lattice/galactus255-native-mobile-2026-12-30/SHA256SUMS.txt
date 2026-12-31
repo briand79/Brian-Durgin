@@ -61,4 +61,6 @@ da4f48c0fc32ce90eecc59c2e8be46829b120bdaf4b3a468ee33d6ac99ea35d2  ./ios/SolLatti
 d44469cf9062d5df570c0211e5519da8bc885459d39e21ec689e6f8d1e9d2985  ./omega_audit.txt
 12cdff7fe74d8afbf54e8658449f17fca55fca2fc8d3d47863d5cc29b01109f0  ./pytest_mobile_scaffold.log
 5911efcde72ae1b41b9555906cb61abd8ffed7fc4f601e448bbe00a6b4b56a10  ./test_mobile_scaffold.py
+268452fbc8d6b789060f8fb62e671db802a59824371785ffcea64d545ab3f8ab  ./workflow/README.md
 e328ba1e13640a6e8eda7a1d80cf2d30559e0e09fcc2b567df333ab8a3e03145  ./workflow/build-android-apk.yml
+6c37bbb381a4fdee3951059dbdf9baf2045d6ec3d296f3c9fba379f69a440a99  ./workflow/build-ios.yml
