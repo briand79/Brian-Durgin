@@ -204,19 +204,16 @@ def test_triggers():
     data = workflow()
     triggers = data.get("on", data.get(True))
     assert isinstance(triggers, dict)
-    assert set(triggers) == {"push", "pull_request", "workflow_dispatch"}
-    assert triggers["push"] == {"branches": ["main"]}
-    assert triggers["pull_request"] in (None, {})
+    assert set(triggers) == {"workflow_dispatch"}
     assert triggers["workflow_dispatch"] in (None, {})
 
 
 def test_runner_and_shell():
     data = workflow()
     current = job()
-    assert current["runs-on"] == DOLLAR + "{{ matrix.os }}"
+    assert current["runs-on"] == "macos-15"
     assert current["timeout-minutes"] == 30
-    assert current["strategy"]["fail-fast"] is False
-    assert current["strategy"]["matrix"]["os"] == ["macos-14", "macos-15"]
+    assert "strategy" not in current
     assert data["defaults"]["run"]["shell"] == "bash"
     assert not current.get("continue-on-error", False)
     assert current["steps"][0]["uses"] == "actions/checkout@v4"

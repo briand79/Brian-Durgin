@@ -1,10 +1,6 @@
 name: Sol Lattice AI Omega Prime macOS CI
 
 on:
-  push:
-    branches:
-      - main
-  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -26,12 +22,8 @@ defaults:
 jobs:
   macos-verification:
     name: Sol Lattice AI Omega Prime macOS verification
-    runs-on: ${{ matrix.os }}
+    runs-on: macos-15
     timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [macos-14, macos-15]
     steps:
       - uses: actions/checkout@v4
 

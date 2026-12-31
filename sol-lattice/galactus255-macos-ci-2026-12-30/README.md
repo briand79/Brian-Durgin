@@ -22,7 +22,7 @@ Leave the existing gateway and alignment packages unchanged.
 
 ## Workflow
 
-`Sol Lattice AI Omega Prime macOS CI` runs on pushes to `main`, on pull requests, and on manual dispatch. It uses a matrix of `macos-14` and `macos-15` with `fail-fast: false`, a 30-minute timeout, and installs Python 3.11, pytest, cryptography, PyYAML, and Homebrew's `icarus-verilog`. PyYAML is used to parse the workflow in its validation tests.
+`Sol Lattice AI Omega Prime macOS CI` runs on manual `workflow_dispatch`. It uses `macos-15` with a 30-minute timeout and installs Python 3.11, pytest, cryptography, PyYAML, and Homebrew's `icarus-verilog`. PyYAML is used to parse the workflow in its validation tests. The workflow is kept off `push` and `pull_request` so GitHub macOS arm64 runner capacity limits do not cancel pull-request checks; it remains ready to run on demand in GitHub Actions.
 
 1. UDP-50255 gateway: runs `sol-lattice/galactus255-eth-udp-gateway-2026-12-30/test_udp_gateway.py` and requires 293 passed tests.
 2. Ethernet/UDP hardware: compiles and runs `tb_eth_udp_bridge.v` with Icarus Verilog and requires 547 passed checks.
