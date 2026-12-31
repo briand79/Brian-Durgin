@@ -6,6 +6,8 @@
 id_rsa
 id_ed25519
 *.p12
+*.jks
+*.keystore
 secrets/
 __pycache__/
 *.pyc

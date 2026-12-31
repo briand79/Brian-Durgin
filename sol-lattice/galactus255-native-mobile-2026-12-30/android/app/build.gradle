@@ -61,6 +61,20 @@ Runtime.runtime.addShutdownHook {
     restoreAndroidNavReadmes()
 }
 
+def envValue = { name ->
+    def value = System.getenv(name)
+    if (value == null) {
+        return ""
+    }
+    return value.trim()
+}
+
+def releaseKeystorePath = envValue("ANDROID_KEYSTORE_PATH")
+def releaseKeystorePassword = envValue("ANDROID_KEYSTORE_PASSWORD")
+def releaseKeyAlias = envValue("ANDROID_KEY_ALIAS")
+def releaseKeyPassword = envValue("ANDROID_KEY_PASSWORD")
+def releaseSigningReady = releaseKeystorePath && releaseKeystorePassword && releaseKeyAlias && releaseKeyPassword && file(releaseKeystorePath).isFile()
+
 android {
     namespace "com.sollattice.omegaprime"
     compileSdk 34
@@ -73,12 +87,26 @@ android {
         versionName "1.0.0"
     }
 
+    signingConfigs {
+        release {
+            if (releaseSigningReady) {
+                storeFile file(releaseKeystorePath)
+                storePassword releaseKeystorePassword
+                keyAlias releaseKeyAlias
+                keyPassword releaseKeyPassword
+            }
+        }
+    }
+
     buildTypes {
         debug {
             debuggable true
         }
         release {
             minifyEnabled false
+            if (releaseSigningReady) {
+                signingConfig signingConfigs.release
+            }
         }
     }
 
