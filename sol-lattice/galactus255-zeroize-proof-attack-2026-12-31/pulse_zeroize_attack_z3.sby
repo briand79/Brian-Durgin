@@ -1,0 +1,19 @@
+[tasks]
+bmc
+prove
+
+[options]
+bmc: mode bmc
+bmc: depth 12
+prove: mode prove
+prove: depth 12
+
+[engines]
+smtbmc z3
+
+[script]
+read_verilog -sv -DFORMAL qubit_pulse_sequencer_zeroize_attack_model.v
+prep -top qubit_pulse_sequencer
+
+[files]
+qubit_pulse_sequencer_zeroize_attack_model.v

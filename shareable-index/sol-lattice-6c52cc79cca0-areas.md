@@ -70,6 +70,7 @@ Choose a section to see its file links.
 - [galactus255-sol-alignment-2026-12-30/](galactus255-sol-alignment-2026-12-30-50d18c967753-p1.md) - 37 files
 - [galactus255-virtual-board-2026-12-30/](galactus255-virtual-board-2026-12-30-9f6aa1a72221-p1.md) - 4 files
 - [galactus255-waveform-ram-sim-init-2026-12-31/](galactus255-waveform-ram-sim-init-2026-1-2a2bf4b3335f-p1.md) - 7 files
+- [galactus255-zeroize-proof-attack-2026-12-31/](galactus255-zeroize-proof-attack-2026-12-095904a455d5-p1.md) - 21 files
 - [q9-advisory-failclosed-2026-12-31/](q9-advisory-failclosed-2026-12-31-d9037abeabdb-p1.md) - 8 files
 - [q9-nine-unit-rtl-model-2026-12-31/](q9-nine-unit-rtl-model-2026-12-31-822d2ee0f140-p1.md) - 13 files
 - [q9-qec-rtl-decoder-2026-12-31/](q9-qec-rtl-decoder-2026-12-31-824f2ae2afe6-p1.md) - 10 files

@@ -1,0 +1,9 @@
+read_verilog -sv -DFORMAL qubit_pulse_sequencer_zeroize_strengthened_model.v
+hierarchy -check -top qubit_pulse_sequencer
+proc
+flatten
+memory_map
+opt -fast
+chformal -cover -remove
+chformal -lower
+sat -seq 6 -prove-asserts -verify
