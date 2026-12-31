@@ -617,10 +617,11 @@ def test_eight_laws_law0_law1_final_denials(js):
     ]
     out = value(js, "laws", seq)
     codes = [r if r == "reset" else r["code"] for r in out]
-    assert codes == [0x01, 0x03, 0x02, 0x03, 0x00, 0x07, 0x08, 0x04, 0x05, 0x06, 0x0D, 0x09, 0x0A, 0x00, 0x01, "reset", 0x00]
+    assert codes == [0x01, 0x03, 0x02, 0x03, 0x00, 0x07, 0x02, 0x04, 0x05, 0x06, 0x0D, 0x09, 0x0A, 0x00, 0x01, "reset", 0x00]
     assert out[0]["final"] is True and out[2]["final"] is True
+    assert out[6]["final"] is True and out[6]["code"] == 0x02
     assert out[1]["grant"] is False and out[4]["grant"] is True
-    assert out[14]["latched"] == [10, 11, 22]
+    assert out[14]["latched"] == [10, 11, 14, 22]
 
 
 def test_quorum_7_of_11_blocs(js):

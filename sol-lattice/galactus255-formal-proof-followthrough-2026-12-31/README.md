@@ -152,6 +152,17 @@ adapted scripts used are recorded in the results log.
 - `test_formal_proof_followthrough.py` — package consistency tests.
 - `SHA256SUMS.txt` — hashes of the package files.
 
+## Packaging
+
+Write `SHA256SUMS.txt` only after directory navigation has been generated,
+so the recorded `README.md` hash includes the generated navigation section:
+
+1. From the repository root, run
+   `python3 tools/repository/generate_directory_navigation.py`.
+2. Then run `python3 tools/repository/generate_shareable_file_index.py`.
+3. From this folder, hash every package file except `SHA256SUMS.txt`
+   itself and write those hashes to `SHA256SUMS.txt`.
+
 Paper/simulation only: nothing here flashes hardware, generates keys, or
 deploys anything.
 
