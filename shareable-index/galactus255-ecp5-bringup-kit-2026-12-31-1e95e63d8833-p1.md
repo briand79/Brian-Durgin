@@ -6,6 +6,7 @@
 Names are relative to `sol-lattice/galactus255-ecp5-bringup-kit-2026-12-31`.
 Links open files in the branch you are viewing.
 
+- [bitstream/.gitignore](../sol-lattice/galactus255-ecp5-bringup-kit-2026-12-31/bitstream/.gitignore)
 - [bitstream/galactus255_hardened_v2_ecp5_85f.bit](../sol-lattice/galactus255-ecp5-bringup-kit-2026-12-31/bitstream/galactus255_hardened_v2_ecp5_85f.bit)
 - [bitstream/galactus255_hardened_v2_ecp5_85f.svf](../sol-lattice/galactus255-ecp5-bringup-kit-2026-12-31/bitstream/galactus255_hardened_v2_ecp5_85f.svf)
 - [bitstream/README.md](../sol-lattice/galactus255-ecp5-bringup-kit-2026-12-31/bitstream/README.md)

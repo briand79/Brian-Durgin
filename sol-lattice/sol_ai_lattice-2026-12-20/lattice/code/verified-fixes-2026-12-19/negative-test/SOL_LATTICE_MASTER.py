@@ -1864,7 +1864,7 @@ import ipaddress
 MASTER_NAME="SOL_LATTICE_MASTER"
 MASTER_VERSION="1.0 (2026-12-13)"
 SIM_BANNER=("SIMULATION / DESIGN ONLY — nodes only, no ships, no deployed nodes, no real keys, "
-            "no real utility control or SCADA. Design/laws/rulings: Brian Joseph Durgin. Code: Moradib under his orders.")
+            "no real utility control or SCADA. Design by Brian Joseph Durgin. Code by Muse, built with help from @grok.")
 def hex_of(a:int)->str: return f"0x{a:02X}"
 BAND_USES={
  "command":"Command band. quorum_members=1..11 are the 7-of-11 quorum seats (blocs 3/3/3/2); 12-15 are command nodes without a seat.",
@@ -2501,7 +2501,7 @@ def render_diagrams(out_dir:str)->list[dict]:
             c.text(x+fw/2,ty+75,f,F("m","SemiBold",22),WHITE,anchor="mm")
         c.text(X0+24,ty+112,"checks in order: all-stop > dst not Sol > source state > signature > TTL > nonce > sequence > route",F("c","Regular",21),TXT)
         c.text(X0+24,ty+140,"ring per band  \u00b7  band heads 1,16,96,166,216,246 linked as a 6-cycle  \u00b7  BFS route  \u00b7  heartbeat T-11 = 20 misses",F("c","Regular",21),TXT)
-        c.text(60,H-34,"Design/laws/rulings: Brian Joseph Durgin. Code: Moradib under his orders. Open source. Nodes only, no ships. No real keys, no real utility control or SCADA.",F("c","Regular",18),DIM)
+        c.text(60,H-34,"Design by Brian Joseph Durgin. Code by Muse, built with help from @grok. Open source. Nodes only, no ships. No real keys, no real utility control or SCADA.",F("c","Regular",18),DIM)
         c.save("THE_PLANE_ADDRESSING_DIAGRAM.png"); return c
     def diagram2():
         c=Canvas()
