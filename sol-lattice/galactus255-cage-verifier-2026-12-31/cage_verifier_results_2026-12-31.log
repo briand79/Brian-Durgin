@@ -1,0 +1,33 @@
+PASS held: proposal queued while frozen
+PASS held: no side-effect exec while held
+PASS held: no gate submission while frozen
+PASS held: released count stays zero
+PASS grant: exactly one exec after gate pass
+PASS grant: exec id matches proposal
+PASS grant: exec pc and mask from gate grant
+PASS grant: queue drained after release
+PASS grant: release happens exactly once, never repeats
+PASS refusal: refused proposal raises no exec
+PASS refusal: drop carries Law 0 verdict code
+PASS refusal: refused proposal dropped from queue
+PASS refusal: refused count is one
+PASS timeout: undisposed proposal dropped with timeout code
+PASS timeout: timeout count is one
+PASS timeout: timed out proposal never released
+PASS timeout: queue drained after timeout drop
+PASS timeout: late gate activity releases nothing
+PASS full: queue holds four and reports full
+PASS full: ready low when full
+PASS full: fifth proposal refused as overflow
+PASS full: overflow does not grow or displace queue
+PASS full: queued proposals still raise no exec
+PASS all-stop: queue cleared
+PASS all-stop: four held proposals flushed, none released
+PASS all-stop: flushed proposals never released
+PASS zeroize: queue cleared
+PASS zeroize: held proposal flushed, none released
+PASS zeroize: zeroized proposal never released
+PASS counts: eight proposals held in total
+PASS counts: exactly one release in total
+TB_RESULT checks=31 fails=0
+TB_CAGE_VERIFIER ALL PASS
