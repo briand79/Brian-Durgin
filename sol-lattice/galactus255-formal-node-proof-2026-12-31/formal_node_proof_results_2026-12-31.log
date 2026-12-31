@@ -1,0 +1,27 @@
+Galactus-255 NODE register formal proof, 2026-12-31
+Tool: Yosys 0.33 (git sha1 2584903a060), built-in sat prover (temporal induction).
+
+=== BMC, depth 10 (node_proof_bmc.ys) ===
+SAT proof finished - no model found: SUCCESS!
+
+=== Temporal induction (node_proof_induction.ys) ===
+15. Executing SAT pass (solving SAT problems in the circuit).
+Imported 1611 cells to SAT database.
+Imported 1611 cells to SAT database.
+Imported 1611 cells to SAT database.
+Imported 1611 cells to SAT database.
+Imported 1611 cells to SAT database.
+Imported 1611 cells to SAT database.
+Imported 1611 cells to SAT database.
+Imported 1611 cells to SAT database.
+Imported 1611 cells to SAT database.
+** Trying induction with length 1 **
+Imported 1611 cells to SAT database.
+Base case for induction length 1 proven.
+Imported 1611 cells to SAT database.
+Induction step failed. Incrementing induction length.
+** Trying induction with length 2 **
+Imported 1611 cells to SAT database.
+Base case for induction length 2 proven.
+Imported 1611 cells to SAT database.
+Induction step proven: SUCCESS!
