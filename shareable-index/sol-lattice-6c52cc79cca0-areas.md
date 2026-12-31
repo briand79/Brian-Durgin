@@ -6,6 +6,7 @@
 Choose a section to see its file links.
 
 - [Files in this area](sol-lattice-6c52cc79cca0-p1.md) - 1 files
+- [galactus255-a149-reference-rig-2026-12-31/](galactus255-a149-reference-rig-2026-12-3-1b44a7e70b81-p1.md) - 15 files
 - [galactus255-android-release-signing-2026-12-31/](galactus255-android-release-signing-2026-fa48bc135163-p1.md) - 6 files
 - [galactus255-bitstream-gatecheck-2026-12-30/](galactus255-bitstream-gatecheck-2026-12--3b4871595e6e-p1.md) - 20 files
 - [galactus255-ecp5-bringup-kit-2026-12-31/](galactus255-ecp5-bringup-kit-2026-12-31-1e95e63d8833-p1.md) - 10 files
@@ -14,7 +15,6 @@ Choose a section to see its file links.
 - [galactus255-fuzz-fault-suite-2026-12-30/](galactus255-fuzz-fault-suite-2026-12-30-9629f13fc731-p1.md) - 4 files
 - [galactus255-hardened-v2-2026-12-30/](galactus255-hardened-v2-2026-12-30-60a0deb82841-p1.md) - 22 files
 - [galactus255-hardened-v2-p1-bitstream-2026-12-31/](galactus255-hardened-v2-p1-bitstream-202-5c813ee0bfe2-p1.md) - 45 files
-- [galactus255-hardening-followthrough-2026-12-31/](galactus255-hardening-followthrough-2026-ae72704d0101-p1.md) - 79 files
 - [galactus255-iso7816-chaining-2026-12-31/](galactus255-iso7816-chaining-2026-12-31-7102b34679fd-p1.md) - 4 files
 - [galactus255-live-gui-bridge-2026-12-30/](galactus255-live-gui-bridge-2026-12-30-b892fbf1f5b5-p1.md) - 39 files
 - [galactus255-macos-ci-2026-12-30/](galactus255-macos-ci-2026-12-30-709810e36cae-p1.md) - 5 files

@@ -19,6 +19,7 @@ This folder contains 1 tracked files and 25 tracked subfolders.
 ## Index
 
 - [Parent folder](../README.md)
+- [galactus255-a149-reference-rig-2026-12-31/](galactus255-a149-reference-rig-2026-12-31/README.md)
 - [galactus255-android-release-signing-2026-12-31/](galactus255-android-release-signing-2026-12-31/README.md)
 - [galactus255-bitstream-gatecheck-2026-12-30/](galactus255-bitstream-gatecheck-2026-12-30/README.md)
 - [galactus255-ecp5-bringup-kit-2026-12-31/](galactus255-ecp5-bringup-kit-2026-12-31/README.md)
@@ -27,7 +28,6 @@ This folder contains 1 tracked files and 25 tracked subfolders.
 - [galactus255-fuzz-fault-suite-2026-12-30/](galactus255-fuzz-fault-suite-2026-12-30/README.md)
 - [galactus255-hardened-v2-2026-12-30/](galactus255-hardened-v2-2026-12-30/README.md)
 - [galactus255-hardened-v2-p1-bitstream-2026-12-31/](galactus255-hardened-v2-p1-bitstream-2026-12-31/README.md)
-- [galactus255-hardening-followthrough-2026-12-31/](galactus255-hardening-followthrough-2026-12-31/README.md)
 - [galactus255-iso7816-chaining-2026-12-31/](galactus255-iso7816-chaining-2026-12-31/README.md)
 - [galactus255-live-gui-bridge-2026-12-30/](galactus255-live-gui-bridge-2026-12-30/README.md)
 - [galactus255-macos-ci-2026-12-30/](galactus255-macos-ci-2026-12-30/README.md)
