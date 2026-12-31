@@ -29,7 +29,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 197 tracked files and 0 tracked subfolders.
+This folder contains 202 tracked files and 0 tracked subfolders.
 
 ## Index
 
@@ -98,19 +98,24 @@ There are no tracked subfolders.
 - [fork_tuning_rerun_2026-12-19-d5dd864b969a-p1.md](fork_tuning_rerun_2026-12-19-d5dd864b969a-p1.md)
 - [fork_tuning_tiein_2026-12-19-d127c9ccb0cf-p1.md](fork_tuning_tiein_2026-12-19-d127c9ccb0cf-p1.md)
 - [full_cad_2026-12-20-4d1cc52018c7-p1.md](full_cad_2026-12-20-4d1cc52018c7-p1.md)
+- [galactus255-android-release-signing-2026-fa48bc135163-p1.md](galactus255-android-release-signing-2026-fa48bc135163-p1.md)
 - [galactus255-bitstream-gatecheck-2026-12--3b4871595e6e-p1.md](galactus255-bitstream-gatecheck-2026-12--3b4871595e6e-p1.md)
+- [galactus255-ecp5-bringup-kit-2026-12-31-1e95e63d8833-p1.md](galactus255-ecp5-bringup-kit-2026-12-31-1e95e63d8833-p1.md)
 - [galactus255-eth-udp-gateway-2026-12-30-1617bfebac0d-p1.md](galactus255-eth-udp-gateway-2026-12-30-1617bfebac0d-p1.md)
 - [galactus255-formal-verification-2026-12--4d988c0cc4ee-p1.md](galactus255-formal-verification-2026-12--4d988c0cc4ee-p1.md)
 - [galactus255-fuzz-fault-suite-2026-12-30-9629f13fc731-p1.md](galactus255-fuzz-fault-suite-2026-12-30-9629f13fc731-p1.md)
 - [galactus255-hardened-v2-2026-12-30-60a0deb82841-p1.md](galactus255-hardened-v2-2026-12-30-60a0deb82841-p1.md)
-- [galactus255-hardened-v2-p1-bitstream-202-5c813ee0bfe2-p1.md](galactus255-hardened-v2-p1-bitstream-202-5c813ee0bfe2-p1.md)
+- [galactus255-iso7816-chaining-2026-12-31-7102b34679fd-p1.md](galactus255-iso7816-chaining-2026-12-31-7102b34679fd-p1.md)
 - [galactus255-live-gui-bridge-2026-12-30-b892fbf1f5b5-p1.md](galactus255-live-gui-bridge-2026-12-30-b892fbf1f5b5-p1.md)
 - [galactus255-macos-ci-2026-12-30-709810e36cae-p1.md](galactus255-macos-ci-2026-12-30-709810e36cae-p1.md)
 - [galactus255-native-mobile-2026-12-30-31d26d397199-p1.md](galactus255-native-mobile-2026-12-30-31d26d397199-p1.md)
 - [galactus255-omega-prime-launcher-2026-12-942b7da3cafe-p1.md](galactus255-omega-prime-launcher-2026-12-942b7da3cafe-p1.md)
 - [galactus255-option-c-cdc-2026-12-30-5e4c32967cb3-p1.md](galactus255-option-c-cdc-2026-12-30-5e4c32967cb3-p1.md)
 - [galactus255-p1-cleanup-2026-12-30-2c9a0ed16cf9-p1.md](galactus255-p1-cleanup-2026-12-30-2c9a0ed16cf9-p1.md)
+- [galactus255-pwa-ws-fpga-bridge-2026-12-3-0ac6cd2a46e3-p1.md](galactus255-pwa-ws-fpga-bridge-2026-12-3-0ac6cd2a46e3-p1.md)
 - [galactus255-python-rtl-cosim-2026-12-30-6fca870c42d7-p1.md](galactus255-python-rtl-cosim-2026-12-30-6fca870c42d7-p1.md)
+- [galactus255-quorum-fault-soak-2026-12-31-9df5ca5b2b00-p1.md](galactus255-quorum-fault-soak-2026-12-31-9df5ca5b2b00-p1.md)
+- [galactus255-security-fuzz-hardening-2026-f58aacdc1484-p1.md](galactus255-security-fuzz-hardening-2026-f58aacdc1484-p1.md)
 - [galactus255-selfcontained-ci-2026-12-30-89069b259d5a-p1.md](galactus255-selfcontained-ci-2026-12-30-89069b259d5a-p1.md)
 - [galactus255-sol-alignment-2026-12-30-50d18c967753-p1.md](galactus255-sol-alignment-2026-12-30-50d18c967753-p1.md)
 - [galactus255-virtual-board-2026-12-30-9f6aa1a72221-p1.md](galactus255-virtual-board-2026-12-30-9f6aa1a72221-p1.md)

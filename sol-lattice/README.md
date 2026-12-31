@@ -14,24 +14,29 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 1 tracked files and 18 tracked subfolders.
+This folder contains 1 tracked files and 23 tracked subfolders.
 
 ## Index
 
 - [Parent folder](../README.md)
+- [galactus255-android-release-signing-2026-12-31/](galactus255-android-release-signing-2026-12-31/README.md)
 - [galactus255-bitstream-gatecheck-2026-12-30/](galactus255-bitstream-gatecheck-2026-12-30/README.md)
+- [galactus255-ecp5-bringup-kit-2026-12-31/](galactus255-ecp5-bringup-kit-2026-12-31/README.md)
 - [galactus255-eth-udp-gateway-2026-12-30/](galactus255-eth-udp-gateway-2026-12-30/README.md)
 - [galactus255-formal-verification-2026-12-30/](galactus255-formal-verification-2026-12-30/README.md)
 - [galactus255-fuzz-fault-suite-2026-12-30/](galactus255-fuzz-fault-suite-2026-12-30/README.md)
 - [galactus255-hardened-v2-2026-12-30/](galactus255-hardened-v2-2026-12-30/README.md)
-- [galactus255-hardened-v2-p1-bitstream-2026-12-31/](galactus255-hardened-v2-p1-bitstream-2026-12-31/README.md)
+- [galactus255-iso7816-chaining-2026-12-31/](galactus255-iso7816-chaining-2026-12-31/README.md)
 - [galactus255-live-gui-bridge-2026-12-30/](galactus255-live-gui-bridge-2026-12-30/README.md)
 - [galactus255-macos-ci-2026-12-30/](galactus255-macos-ci-2026-12-30/README.md)
 - [galactus255-native-mobile-2026-12-30/](galactus255-native-mobile-2026-12-30/README.md)
 - [galactus255-omega-prime-launcher-2026-12-30/](galactus255-omega-prime-launcher-2026-12-30/README.md)
 - [galactus255-option-c-cdc-2026-12-30/](galactus255-option-c-cdc-2026-12-30/README.md)
 - [galactus255-p1-cleanup-2026-12-30/](galactus255-p1-cleanup-2026-12-30/README.md)
+- [galactus255-pwa-ws-fpga-bridge-2026-12-31/](galactus255-pwa-ws-fpga-bridge-2026-12-31/README.md)
 - [galactus255-python-rtl-cosim-2026-12-30/](galactus255-python-rtl-cosim-2026-12-30/README.md)
+- [galactus255-quorum-fault-soak-2026-12-31/](galactus255-quorum-fault-soak-2026-12-31/README.md)
+- [galactus255-security-fuzz-hardening-2026-12-31/](galactus255-security-fuzz-hardening-2026-12-31/README.md)
 - [galactus255-selfcontained-ci-2026-12-30/](galactus255-selfcontained-ci-2026-12-30/README.md)
 - [galactus255-sol-alignment-2026-12-30/](galactus255-sol-alignment-2026-12-30/README.md)
 - [galactus255-virtual-board-2026-12-30/](galactus255-virtual-board-2026-12-30/README.md)
