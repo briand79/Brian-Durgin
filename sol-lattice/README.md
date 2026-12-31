@@ -22,6 +22,7 @@ This folder contains 1 tracked files and 31 tracked subfolders.
 - [galactus255-a149-reference-rig-2026-12-31/](galactus255-a149-reference-rig-2026-12-31/README.md)
 - [galactus255-android-release-signing-2026-12-31/](galactus255-android-release-signing-2026-12-31/README.md)
 - [galactus255-bitstream-gatecheck-2026-12-30/](galactus255-bitstream-gatecheck-2026-12-30/README.md)
+- [galactus255-cage-verifier-2026-12-31/](galactus255-cage-verifier-2026-12-31/README.md)
 - [galactus255-ecp5-bringup-kit-2026-12-31/](galactus255-ecp5-bringup-kit-2026-12-31/README.md)
 - [galactus255-eth-udp-gateway-2026-12-30/](galactus255-eth-udp-gateway-2026-12-30/README.md)
 - [galactus255-formal-envelope-proof-2026-12-31/](galactus255-formal-envelope-proof-2026-12-31/README.md)
@@ -39,7 +40,6 @@ This folder contains 1 tracked files and 31 tracked subfolders.
 - [galactus255-omega-prime-launcher-2026-12-30/](galactus255-omega-prime-launcher-2026-12-30/README.md)
 - [galactus255-option-c-cdc-2026-12-30/](galactus255-option-c-cdc-2026-12-30/README.md)
 - [galactus255-p1-cleanup-2026-12-30/](galactus255-p1-cleanup-2026-12-30/README.md)
-- [galactus255-per-block-fuzz-2026-12-31/](galactus255-per-block-fuzz-2026-12-31/README.md)
 - [galactus255-pwa-ws-fpga-bridge-2026-12-31/](galactus255-pwa-ws-fpga-bridge-2026-12-31/README.md)
 - [galactus255-python-rtl-cosim-2026-12-30/](galactus255-python-rtl-cosim-2026-12-30/README.md)
 - [galactus255-quorum-fault-soak-2026-12-31/](galactus255-quorum-fault-soak-2026-12-31/README.md)
@@ -48,6 +48,7 @@ This folder contains 1 tracked files and 31 tracked subfolders.
 - [galactus255-sol-alignment-2026-12-30/](galactus255-sol-alignment-2026-12-30/README.md)
 - [galactus255-virtual-board-2026-12-30/](galactus255-virtual-board-2026-12-30/README.md)
 - [galactus255-waveform-ram-sim-init-2026-12-31/](galactus255-waveform-ram-sim-init-2026-12-31/README.md)
+- [q9-advisory-failclosed-2026-12-31/](q9-advisory-failclosed-2026-12-31/README.md)
 - [sol-lattice-phone-simulator-pwa-2026-12-30/](sol-lattice-phone-simulator-pwa-2026-12-30/README.md)
 - [sol_ai_lattice-2026-12-20/](sol_ai_lattice-2026-12-20/README.md)
 
