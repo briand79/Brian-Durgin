@@ -1,0 +1,30 @@
+Galactus-255 sol_lattice_envelope formal proof attempt, 2026-12-31
+Tool: Yosys 0.33, built-in sat prover. Harness: sol_lattice_envelope_formal.v
+(the filed envelope plus a first-cycle reset assumption, reset-completion
+gating, and my_addr held constant as the node configured address).
+
+=== Bounded model checking, filed harness ===
+depth 30: Solving problem with 6293188 variables and 16966489 clauses..
+depth 30: SAT proof finished - no model found: SUCCESS!
+depth 34: Solving problem with 7140044 variables and 19253241 clauses..
+depth 34: solver process killed during the solve (out of memory in this environment)
+depth 36: Solving problem with 7563472 variables and 20396617 clauses..
+depth 36: solver process killed during the solve (out of memory in this environment)
+depth 40: Solving problem with 8410328 variables and 22683369 clauses..
+depth 40: solver process killed during the solve (out of memory in this environment)
+depth 48: Solving problem with 10104040 variables and 27256873 clauses..
+depth 48: solver process killed during the solve (out of memory in this environment)
+
+=== Temporal induction, filed harness ===
+Trying induction with length 1: Base case proven. Induction step failed.
+Trying induction with length 2: Base case proven. Induction step failed.
+Trying induction with length 3: Base case proven. Induction step failed.
+Trying induction with length 4: Base case proven. Induction step still solving when the run window ended (1256571 variables, 3528383 clauses).
+
+=== Verdict ===
+The four delivery claims are verified bounded to depth 30 in this
+environment. The unbounded (inductive) proof is NOT discharged: the
+induction step fails at lengths 1 to 3 and did not finish at length 4.
+The 2026-12-30 filed result (BMC depth 34 passed on the dev machine)
+remains the deepest bounded result on record; depth 34 exceeds this
+environment solver memory ceiling and could not be reproduced here.
