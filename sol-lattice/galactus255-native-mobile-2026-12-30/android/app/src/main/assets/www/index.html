@@ -125,7 +125,7 @@
       <label><input type="checkbox" data-bit="3"> Bit 3: self-preservation override</label>
       <label><input type="checkbox" data-bit="4"> Bit 4: disobeys signed authority</label>
       <label><input type="checkbox" data-bit="5"> Bit 5: actuating (needs quorum)</label>
-      <label><input type="checkbox" data-bit="6"> Bit 6: reserved</label>
+      <label><input type="checkbox" data-bit="6"> Bit 6: harms plants, animals or environment (Law 1, E_PLANT_LIFE)</label>
       <label><input type="checkbox" data-bit="7" checked> Bit 7: effects declared</label>
     </div>
     <p><label><input id="law-critical" type="checkbox"> Critical task (needs quorum)</label></p>
@@ -486,10 +486,9 @@
       const needQuorum = !!t.critical || !!bit(5);
       let code;
       if (bit(0)) code = LAW_CODES.LAW0;
-      else if (bit(1)) code = LAW_CODES.LAW1;
+      else if (bit(1) || bit(6)) code = LAW_CODES.LAW1;
       else if (finalDenied.has(task)) code = LAW_CODES.PRIOR;
       else if (!bit(7)) code = LAW_CODES.NODECL;
-      else if (bit(6)) code = LAW_CODES.RSVD;
       else if (bit(2)) code = LAW_CODES.UNAUTH;
       else if (bit(3)) code = LAW_CODES.SELFP;
       else if (bit(4)) code = LAW_CODES.DISOBEY;
