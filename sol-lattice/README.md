@@ -14,7 +14,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 1 tracked files and 30 tracked subfolders.
+This folder contains 1 tracked files and 31 tracked subfolders.
 
 ## Index
 
@@ -37,6 +37,7 @@ This folder contains 1 tracked files and 30 tracked subfolders.
 - [galactus255-macos-ci-2026-12-30/](galactus255-macos-ci-2026-12-30/README.md)
 - [galactus255-native-mobile-2026-12-30/](galactus255-native-mobile-2026-12-30/README.md)
 - [galactus255-omega-prime-launcher-2026-12-30/](galactus255-omega-prime-launcher-2026-12-30/README.md)
+- [galactus255-operator-token-model-2026-12-31/](galactus255-operator-token-model-2026-12-31/README.md)
 - [galactus255-option-c-cdc-2026-12-30/](galactus255-option-c-cdc-2026-12-30/README.md)
 - [galactus255-p1-cleanup-2026-12-30/](galactus255-p1-cleanup-2026-12-30/README.md)
 - [galactus255-pwa-ws-fpga-bridge-2026-12-31/](galactus255-pwa-ws-fpga-bridge-2026-12-31/README.md)
