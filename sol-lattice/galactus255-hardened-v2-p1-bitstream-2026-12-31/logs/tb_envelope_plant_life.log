@@ -1,0 +1,4 @@
+PASS Law 1 plant-life effects bit 6 refused by envelope as 0x1D
+PASS declared envelope without plant-life bit accepted
+RESULT tb_env_plant pass=2 fail=0
+/tmp/tb_env_plant.v:36: $finish called at 870000 (1ps)
