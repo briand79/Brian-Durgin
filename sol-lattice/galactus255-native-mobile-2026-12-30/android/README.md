@@ -16,18 +16,21 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 5 tracked files and 1 tracked subfolders.
+This folder contains 7 tracked files and 2 tracked subfolders.
 
 ## Index
 
 - [Parent folder](../README.md)
 - [app/](app/README.md)
+- [gradle/](gradle/README.md)
 
 ## Manifest
 
 - [.gitignore](.gitignore)
 - [build.gradle](build.gradle)
 - [gradle.properties](gradle.properties)
+- [gradlew](gradlew)
+- [gradlew.bat](gradlew.bat)
 - [README.md](README.md)
 - [settings.gradle](settings.gradle)
 
