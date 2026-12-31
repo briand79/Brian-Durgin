@@ -14,7 +14,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 1 tracked files and 45 tracked subfolders.
+This folder contains 1 tracked files and 46 tracked subfolders.
 
 ## Index
 
@@ -29,6 +29,7 @@ This folder contains 1 tracked files and 45 tracked subfolders.
 - [galactus255-cage-verifier-2026-12-31/](galactus255-cage-verifier-2026-12-31/README.md)
 - [galactus255-ecp5-bringup-kit-2026-12-31/](galactus255-ecp5-bringup-kit-2026-12-31/README.md)
 - [galactus255-entropy-conditioner-2026-12-31/](galactus255-entropy-conditioner-2026-12-31/README.md)
+- [galactus255-envelope-mldsa-integration-2026-12-31/](galactus255-envelope-mldsa-integration-2026-12-31/README.md)
 - [galactus255-eth-udp-gateway-2026-12-30/](galactus255-eth-udp-gateway-2026-12-30/README.md)
 - [galactus255-formal-crypto-proof-2026-12-31/](galactus255-formal-crypto-proof-2026-12-31/README.md)
 - [galactus255-formal-envelope-proof-2026-12-31/](galactus255-formal-envelope-proof-2026-12-31/README.md)

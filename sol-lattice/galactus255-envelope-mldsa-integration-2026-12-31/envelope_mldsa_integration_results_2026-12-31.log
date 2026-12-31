@@ -1,0 +1,39 @@
+WS1 envelope / ML-DSA-87 integration — test results, 2026-12-31
+Base: main 3b44d987dc9e328b3ba4eca1c86dee1952e1918b (post PR #137). Runner: test_envelope_mldsa_integration.py (pytest, Icarus Verilog).
+
+=== Full runner output (python3 -m pytest -v) ===
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/hatch/workspace/ws1-clone/sol-lattice/galactus255-envelope-mldsa-integration-2026-12-31
+collecting ... collected 9 items
+
+test_envelope_mldsa_integration.py::test_existing_envelope_suite_selfcontained_ci PASSED [ 11%]
+test_envelope_mldsa_integration.py::test_existing_envelope_suite_p1_bitstream PASSED [ 22%]
+test_envelope_mldsa_integration.py::test_c1_verify_suite_unchanged PASSED [ 33%]
+test_envelope_mldsa_integration.py::test_integrated_wycheproof_tc1_valid_accepted PASSED [ 44%]
+test_envelope_mldsa_integration.py::test_integrated_tampered_signature_rejected PASSED [ 55%]
+test_envelope_mldsa_integration.py::test_integrated_wrong_message_rejected PASSED [ 66%]
+test_envelope_mldsa_integration.py::test_integrated_bad_hint_offset_rejected PASSED [ 77%]
+test_envelope_mldsa_integration.py::test_integrated_z_norm_violation_rejected PASSED [ 88%]
+test_envelope_mldsa_integration.py::test_integrated_wrong_context_rejected PASSED [100%]
+
+======================== 9 passed in 232.93s (0:03:52) =========================
+
+=== Sample integrated-bench transcript: genuine Wycheproof ML-DSA-87 case (EXPECT=1) ===
+PASS no verification at all: envelope refused V_AUTH on the real path
+PASS verify core verdict captured by the integration hold register
+PASS genuine signature verified by core: envelope ACCEPT + deliver
+PASS second envelope without a new verification: refused V_AUTH (one-shot)
+PASS test override = 1: envelope ACCEPT + deliver (regression path)
+PASS test override = 0: envelope refused V_AUTH
+TB_ENV_MLDSA PASS case=integrated_wycheproof_tc1_valid expect=1
+
+=== Sample integrated-bench transcript: wrong (non-empty) context case (EXPECT=0) ===
+PASS no verification at all: envelope refused V_AUTH on the real path
+PASS verify core verdict captured by the integration hold register
+PASS signature rejected by core: envelope refused V_AUTH
+PASS second envelope without a new verification: refused V_AUTH (one-shot)
+PASS test override = 1: envelope ACCEPT + deliver (regression path)
+PASS test override = 0: envelope refused V_AUTH
+TB_ENV_MLDSA PASS case=integrated_nonempty_context expect=0
