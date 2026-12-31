@@ -23,6 +23,7 @@ Choose a section to see its file links.
 - [galactus255-option-c-cdc-2026-12-30/](galactus255-option-c-cdc-2026-12-30-5e4c32967cb3-p1.md) - 14 files
 - [galactus255-p1-cleanup-2026-12-30/](galactus255-p1-cleanup-2026-12-30-2c9a0ed16cf9-p1.md) - 33 files
 - [galactus255-python-rtl-cosim-2026-12-30/](galactus255-python-rtl-cosim-2026-12-30-6fca870c42d7-p1.md) - 7 files
+- [galactus255-security-fuzz-hardening-2026-12-31/](galactus255-security-fuzz-hardening-2026-f58aacdc1484-p1.md) - 6 files
 - [galactus255-selfcontained-ci-2026-12-30/](galactus255-selfcontained-ci-2026-12-30-89069b259d5a-p1.md) - 4 files
 - [galactus255-selfcontained-ci-2026-12-30/logs/](logs-ad81a366dbda-p1.md) - 3 files
 - [galactus255-selfcontained-ci-2026-12-30/rtl/](rtl-1f8faa905ce7-p1.md) - 20 files
