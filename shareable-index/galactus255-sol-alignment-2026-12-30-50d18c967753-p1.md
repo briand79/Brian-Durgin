@@ -31,6 +31,7 @@ Links open files in the branch you are viewing.
 - [pytest_p0_alignment_e2e.log](../sol-lattice/galactus255-sol-alignment-2026-12-30/pytest_p0_alignment_e2e.log)
 - [README.md](../sol-lattice/galactus255-sol-alignment-2026-12-30/README.md)
 - [regression_15_testbenches_summary.txt](../sol-lattice/galactus255-sol-alignment-2026-12-30/regression_15_testbenches_summary.txt)
+- [run_p0_alignment.sh](../sol-lattice/galactus255-sol-alignment-2026-12-30/run_p0_alignment.sh)
 - [SHA256SUMS.txt](../sol-lattice/galactus255-sol-alignment-2026-12-30/SHA256SUMS.txt)
 - [sol_lattice_envelope.v](../sol-lattice/galactus255-sol-alignment-2026-12-30/sol_lattice_envelope.v)
 - [sol_lattice_host_driver.py](../sol-lattice/galactus255-sol-alignment-2026-12-30/sol_lattice_host_driver.py)

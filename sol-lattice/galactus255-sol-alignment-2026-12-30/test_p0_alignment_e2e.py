@@ -63,6 +63,17 @@ def find_cosim_tb():
 COSIM_TB = find_cosim_tb()
 
 
+def rtl_sources():
+    overlay = HERE / "sol_lattice_envelope.v"
+    sources = []
+    for path in sorted((ROOT / "rtl").glob("*.v")):
+        if path.name == "sol_lattice_envelope.v" and overlay.is_file():
+            sources.append(str(overlay))
+        else:
+            sources.append(str(path))
+    return sources
+
+
 def find_alignment_log():
     for candidate in (
         HERE / "tb_p0_alignment.log",
@@ -88,7 +99,7 @@ class Bridge:
     def __init__(self):
         self.workdir = Path(tempfile.mkdtemp(prefix="galactus_cosim_"))
         shutil.copy(str(COSIM_TB), str(self.workdir / "tb_galactus255_cosim_bridge.v"))
-        subprocess.run([IVERILOG, "-g2005", "-I", str(ROOT / "rtl"), "-o", "cosim.vvp", "tb_galactus255_cosim_bridge.v"] + sorted(str(p) for p in (ROOT / "rtl").glob("*.v")), cwd=str(self.workdir), check=True)
+        subprocess.run([IVERILOG, "-g2005", "-I", str(ROOT / "rtl"), "-o", "cosim.vvp", "tb_galactus255_cosim_bridge.v"] + rtl_sources(), cwd=str(self.workdir), check=True)
         self.proc = subprocess.Popen([VVP, "-n", "cosim.vvp"], cwd=str(self.workdir), stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
         self.read_until("READY")
 

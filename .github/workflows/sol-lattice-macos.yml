@@ -77,6 +77,10 @@ jobs:
       - name: Run Sol Lattice wire codec and host driver unit checks
         run: python -m pytest -q -rs -p no:cacheprovider "$MACOS_CI_DIR/test_macos_ci_workflow.py" -k alignment_unit
 
+      - name: Run P0 alignment end-to-end test
+        run: |
+          GALACTUS_ROOT="$GITHUB_WORKSPACE/sol-lattice"/galactus255-selfcontained-ci-2026-12-30 python -m pytest -q -p no:cacheprovider "$ALIGNMENT_DIR/test_p0_alignment_e2e.py"
+
       - name: Run macOS workflow validation tests
         run: python -m pytest -q -rs -p no:cacheprovider "$MACOS_CI_DIR/test_macos_ci_workflow.py" -k "not alignment_unit"
 

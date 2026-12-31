@@ -11,7 +11,7 @@ Choose a section to see its file links.
 - [galactus255-android-release-signing-2026-12-31/](galactus255-android-release-signing-2026-fa48bc135163-p1.md) - 6 files
 - [galactus255-bitstream-gatecheck-2026-12-30/](galactus255-bitstream-gatecheck-2026-12--3b4871595e6e-p1.md) - 20 files
 - [galactus255-cage-verifier-2026-12-31/](galactus255-cage-verifier-2026-12-31-f15e346d9dbf-p1.md) - 8 files
-- [galactus255-ecp5-bringup-kit-2026-12-31/](galactus255-ecp5-bringup-kit-2026-12-31-1e95e63d8833-p1.md) - 10 files
+- [galactus255-ecp5-bringup-kit-2026-12-31/](galactus255-ecp5-bringup-kit-2026-12-31-1e95e63d8833-p1.md) - 11 files
 - [galactus255-entropy-conditioner-2026-12-31/](galactus255-entropy-conditioner-2026-12--c7cee55875f3-p1.md) - 10 files
 - [galactus255-eth-udp-gateway-2026-12-30/](galactus255-eth-udp-gateway-2026-12-30-1617bfebac0d-p1.md) - 36 files
 - [galactus255-formal-crypto-proof-2026-12-31/](galactus255-formal-crypto-proof-2026-12--7f88c088f2c5-p1.md) - 12 files
@@ -61,7 +61,7 @@ Choose a section to see its file links.
 - [galactus255-selfcontained-ci-2026-12-30/tb/vec/op/ (part 12)](op-451bba71e777-p12.md) - 80 files
 - [galactus255-selfcontained-ci-2026-12-30/tb/vec/op/ (part 13)](op-451bba71e777-p13.md) - 80 files
 - [galactus255-selfcontained-ci-2026-12-30/tb/vec/op/ (part 14)](op-451bba71e777-p14.md) - 16 files
-- [galactus255-sol-alignment-2026-12-30/](galactus255-sol-alignment-2026-12-30-50d18c967753-p1.md) - 36 files
+- [galactus255-sol-alignment-2026-12-30/](galactus255-sol-alignment-2026-12-30-50d18c967753-p1.md) - 37 files
 - [galactus255-virtual-board-2026-12-30/](galactus255-virtual-board-2026-12-30-9f6aa1a72221-p1.md) - 4 files
 - [galactus255-waveform-ram-sim-init-2026-12-31/](galactus255-waveform-ram-sim-init-2026-1-2a2bf4b3335f-p1.md) - 7 files
 - [q9-advisory-failclosed-2026-12-31/](q9-advisory-failclosed-2026-12-31-d9037abeabdb-p1.md) - 8 files
