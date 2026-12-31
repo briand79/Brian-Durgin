@@ -14,19 +14,24 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 1 tracked files and 31 tracked subfolders.
+This folder contains 1 tracked files and 42 tracked subfolders.
 
 ## Index
 
 - [Parent folder](../README.md)
 - [galactus255-a149-reference-rig-2026-12-31/](galactus255-a149-reference-rig-2026-12-31/README.md)
+- [galactus255-aes256gcm-2026-12-31/](galactus255-aes256gcm-2026-12-31/README.md)
 - [galactus255-android-release-signing-2026-12-31/](galactus255-android-release-signing-2026-12-31/README.md)
 - [galactus255-bitstream-gatecheck-2026-12-30/](galactus255-bitstream-gatecheck-2026-12-30/README.md)
 - [galactus255-cage-verifier-2026-12-31/](galactus255-cage-verifier-2026-12-31/README.md)
 - [galactus255-ecp5-bringup-kit-2026-12-31/](galactus255-ecp5-bringup-kit-2026-12-31/README.md)
+- [galactus255-entropy-conditioner-2026-12-31/](galactus255-entropy-conditioner-2026-12-31/README.md)
 - [galactus255-eth-udp-gateway-2026-12-30/](galactus255-eth-udp-gateway-2026-12-30/README.md)
+- [galactus255-formal-crypto-proof-2026-12-31/](galactus255-formal-crypto-proof-2026-12-31/README.md)
 - [galactus255-formal-envelope-proof-2026-12-31/](galactus255-formal-envelope-proof-2026-12-31/README.md)
+- [galactus255-formal-lms-ledger-aead-proof-2026-12-31/](galactus255-formal-lms-ledger-aead-proof-2026-12-31/README.md)
 - [galactus255-formal-node-proof-2026-12-31/](galactus255-formal-node-proof-2026-12-31/README.md)
+- [galactus255-formal-q9-pulse-proof-2026-12-31/](galactus255-formal-q9-pulse-proof-2026-12-31/README.md)
 - [galactus255-formal-verification-2026-12-30/](galactus255-formal-verification-2026-12-30/README.md)
 - [galactus255-fuzz-fault-suite-2026-12-30/](galactus255-fuzz-fault-suite-2026-12-30/README.md)
 - [galactus255-hardened-v2-2026-12-30/](galactus255-hardened-v2-2026-12-30/README.md)
@@ -36,10 +41,13 @@ This folder contains 1 tracked files and 31 tracked subfolders.
 - [galactus255-live-gui-bridge-2026-12-30/](galactus255-live-gui-bridge-2026-12-30/README.md)
 - [galactus255-live-gui-bridge-cors-2026-12-31/](galactus255-live-gui-bridge-cors-2026-12-31/README.md)
 - [galactus255-macos-ci-2026-12-30/](galactus255-macos-ci-2026-12-30/README.md)
+- [galactus255-mldsa87-verify-2026-12-31/](galactus255-mldsa87-verify-2026-12-31/README.md)
 - [galactus255-native-mobile-2026-12-30/](galactus255-native-mobile-2026-12-30/README.md)
 - [galactus255-omega-prime-launcher-2026-12-30/](galactus255-omega-prime-launcher-2026-12-30/README.md)
+- [galactus255-operator-token-model-2026-12-31/](galactus255-operator-token-model-2026-12-31/README.md)
 - [galactus255-option-c-cdc-2026-12-30/](galactus255-option-c-cdc-2026-12-30/README.md)
 - [galactus255-p1-cleanup-2026-12-30/](galactus255-p1-cleanup-2026-12-30/README.md)
+- [galactus255-per-block-fuzz-2026-12-31/](galactus255-per-block-fuzz-2026-12-31/README.md)
 - [galactus255-pwa-ws-fpga-bridge-2026-12-31/](galactus255-pwa-ws-fpga-bridge-2026-12-31/README.md)
 - [galactus255-python-rtl-cosim-2026-12-30/](galactus255-python-rtl-cosim-2026-12-30/README.md)
 - [galactus255-quorum-fault-soak-2026-12-31/](galactus255-quorum-fault-soak-2026-12-31/README.md)
@@ -49,6 +57,8 @@ This folder contains 1 tracked files and 31 tracked subfolders.
 - [galactus255-virtual-board-2026-12-30/](galactus255-virtual-board-2026-12-30/README.md)
 - [galactus255-waveform-ram-sim-init-2026-12-31/](galactus255-waveform-ram-sim-init-2026-12-31/README.md)
 - [q9-advisory-failclosed-2026-12-31/](q9-advisory-failclosed-2026-12-31/README.md)
+- [q9-nine-unit-rtl-model-2026-12-31/](q9-nine-unit-rtl-model-2026-12-31/README.md)
+- [q9-qec-rtl-decoder-2026-12-31/](q9-qec-rtl-decoder-2026-12-31/README.md)
 - [sol-lattice-phone-simulator-pwa-2026-12-30/](sol-lattice-phone-simulator-pwa-2026-12-30/README.md)
 - [sol_ai_lattice-2026-12-20/](sol_ai_lattice-2026-12-20/README.md)
 
