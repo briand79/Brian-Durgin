@@ -1,0 +1,89 @@
+{
+  "sources": {
+    "wycheproof": {
+      "total": 241,
+      "runnable": 229,
+      "not_runnable": 12,
+      "valid_run": 71,
+      "valid_accepted": 71,
+      "valid_failed": 0,
+      "invalid_run": 158,
+      "invalid_rejected": 158,
+      "invalid_wrongly_accepted": 0
+    },
+    "acvp": {
+      "total": 60,
+      "runnable": 1,
+      "not_runnable": 59,
+      "valid_run": 0,
+      "valid_accepted": 0,
+      "valid_failed": 0,
+      "invalid_run": 1,
+      "invalid_rejected": 1,
+      "invalid_wrongly_accepted": 0
+    }
+  },
+  "findings": [],
+  "per_flag_runnable": {
+    "ValidSignature": {
+      "run": 57,
+      "ok": 57,
+      "bad": 0
+    },
+    "ModifiedSignature": {
+      "run": 10,
+      "ok": 10,
+      "bad": 0
+    },
+    "InvalidHintsEncoding": {
+      "run": 9,
+      "ok": 9,
+      "bad": 0
+    },
+    "ManySteps": {
+      "run": 39,
+      "ok": 39,
+      "bad": 0
+    },
+    "BoundaryCondition": {
+      "run": 91,
+      "ok": 91,
+      "bad": 0
+    },
+    "InvalidPrivateKey": {
+      "run": 2,
+      "ok": 2,
+      "bad": 0
+    },
+    "ZeroPublicKey": {
+      "run": 67,
+      "ok": 67,
+      "bad": 0
+    },
+    "InfinityNormViolation": {
+      "run": 72,
+      "ok": 72,
+      "bad": 0
+    },
+    "(no flag)": {
+      "run": 1,
+      "ok": 1,
+      "bad": 0
+    },
+    "InvalidSignature": {
+      "run": 65,
+      "ok": 65,
+      "bad": 0
+    },
+    "MissingReduction": {
+      "run": 2,
+      "ok": 2,
+      "bad": 0
+    },
+    "acvp:external": {
+      "run": 1,
+      "ok": 1,
+      "bad": 0
+    }
+  }
+}
