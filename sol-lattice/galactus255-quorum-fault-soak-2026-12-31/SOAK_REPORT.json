@@ -1,0 +1,363 @@
+{
+  "bind_mode": "ephemeral",
+  "boot_mesh_pass": true,
+  "credit": "Design by Brian Joseph Durgin. Code by Muse, built with help from @grok.",
+  "date": "2026-12-31",
+  "expected_outcomes_met": true,
+  "frames_authenticated": 227,
+  "frames_refused": 6,
+  "frames_rx": 229,
+  "frames_tx": 229,
+  "loopback": "127.0.0.1",
+  "nodes": [
+    {
+      "id": 1,
+      "ip": "192.168.8.1",
+      "port": 60004
+    },
+    {
+      "id": 2,
+      "ip": "192.168.8.2",
+      "port": 54848
+    },
+    {
+      "id": 3,
+      "ip": "192.168.8.3",
+      "port": 55113
+    },
+    {
+      "id": 4,
+      "ip": "192.168.8.4",
+      "port": 54411
+    },
+    {
+      "id": 5,
+      "ip": "192.168.8.5",
+      "port": 47835
+    },
+    {
+      "id": 6,
+      "ip": "192.168.8.6",
+      "port": 40359
+    },
+    {
+      "id": 7,
+      "ip": "192.168.8.7",
+      "port": 47819
+    },
+    {
+      "id": 8,
+      "ip": "192.168.8.8",
+      "port": 48030
+    },
+    {
+      "id": 9,
+      "ip": "192.168.8.9",
+      "port": 44842
+    },
+    {
+      "id": 10,
+      "ip": "192.168.8.10",
+      "port": 38413
+    },
+    {
+      "id": 11,
+      "ip": "192.168.8.11",
+      "port": 60368
+    },
+    {
+      "id": 250,
+      "ip": "10.246.0.250",
+      "port": 53368
+    },
+    {
+      "id": 255,
+      "ip": "10.246.0.255",
+      "port": 45682
+    }
+  ],
+  "omega": {
+    "quorum_fault_soak.py": {
+      "comment_tokens": 0,
+      "docstrings": 0,
+      "dollar_chars": 0,
+      "hash_chars": 0
+    }
+  },
+  "pin_domain": "G255/PIN/v1\\0",
+  "quorum": {
+    "bloc_members": [
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        4,
+        5,
+        6
+      ],
+      [
+        7,
+        8,
+        9
+      ],
+      [
+        10,
+        11
+      ]
+    ],
+    "blocs": "3/3/3/2",
+    "seats": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "threshold": 7
+  },
+  "scenarios": [
+    {
+      "expected": "PASS",
+      "frames": 156,
+      "id": 0,
+      "ip_map": true,
+      "mesh_frames": 156,
+      "name": "boot mesh authenticated AEAD",
+      "observed": "PASS",
+      "pass": true,
+      "pin_binding": true,
+      "seconds": 0.009365
+    },
+    {
+      "blocs_7": [
+        0,
+        1,
+        2
+      ],
+      "expected": "PASS",
+      "frames": 18,
+      "gate_11": 0,
+      "gate_7": 0,
+      "id": 1,
+      "name": "Nominal 11/11 and 7/11 consensus across 3/3/3/2 blocs",
+      "observed": "PASS",
+      "pass": true,
+      "seconds": 0.000924,
+      "votes_11": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "votes_7": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "expected": "PASS",
+      "frames": 17,
+      "gate_8": 0,
+      "gate_9": 0,
+      "id": 2,
+      "name": "Single-bloc drop 8/11 and 9/11 still reaches 7-of-11 quorum",
+      "observed": "PASS",
+      "pass": true,
+      "seconds": 0.00083,
+      "votes_8": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "votes_9": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "expected": "REFUSED",
+      "frames": 6,
+      "gate_6": 10,
+      "id": 3,
+      "name": "Dual-bloc drop leaving 6/11 below quorum",
+      "observed": "REFUSED",
+      "pass": true,
+      "quorum_ok": false,
+      "seconds": 0.000266,
+      "votes_6": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "aead_code": 21,
+      "expected": "REFUSED 0x15",
+      "frames": 2,
+      "id": 4,
+      "name": "Spoofed Sol 0 datagrams plaintext and AEAD",
+      "observed": "REFUSED 0x15",
+      "pass": true,
+      "plaintext_code": 21,
+      "seconds": 8e-05
+    },
+    {
+      "expected": "REFUSED",
+      "first_code": 0,
+      "frames": 2,
+      "id": 5,
+      "name": "Replay attack duplicate nonce/counter",
+      "observed": "REFUSED",
+      "pass": true,
+      "replay_code": 27,
+      "seconds": 8.8e-05
+    },
+    {
+      "code": 23,
+      "expected": "REFUSED",
+      "frames": 1,
+      "id": 6,
+      "name": "Tampered ChaCha20-Poly1305 tag",
+      "observed": "REFUSED",
+      "pass": true,
+      "seconds": 0.000138
+    },
+    {
+      "expected": "FINAL LATCHED DENIAL 0x02 / 0x1D",
+      "frames": 13,
+      "id": 7,
+      "law0_envelope": 29,
+      "law0_gate": 1,
+      "law0_retry": 3,
+      "name": "Law 0 and Law 1 plant-life bit 6 final latched denial over 11/11 quorum",
+      "observed": "FINAL LATCHED DENIAL 0x02 / 0x1D",
+      "pass": true,
+      "plant_envelope": 29,
+      "plant_gate": 2,
+      "plant_retry": 3,
+      "seconds": 0.000538,
+      "votes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "expected": "IMMEDIATE ABORT",
+      "frames": 0,
+      "held": {
+        "aborted": false,
+        "bit": 296,
+        "clocks": 296,
+        "pin_binding": "01ad892c2a8021837e0425009854157658a55ab1228ae3cd95b141d716fff4e7",
+        "result": 0,
+        "tok_present": 1
+      },
+      "id": 8,
+      "name": "Mid-SPI smart-card pull tok_present=0",
+      "observed": "IMMEDIATE ABORT",
+      "pass": true,
+      "pulled": {
+        "aborted": true,
+        "bit": 40,
+        "clocks": 40,
+        "pin_binding": null,
+        "result": 6,
+        "tok_present": 0
+      },
+      "seconds": 2.9e-05
+    },
+    {
+      "all_stop_codes": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "all_stop_o": {
+        "1": 1,
+        "10": 1,
+        "11": 1,
+        "2": 1,
+        "250": 1,
+        "255": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1,
+        "6": 1,
+        "7": 1,
+        "8": 1,
+        "9": 1
+      },
+      "board_ip": "10.246.0.250",
+      "expected": "PASS",
+      "frames": 14,
+      "id": 9,
+      "name": "Node 255 Science to Node 250 telemetry and All-Stop flag bit 2",
+      "observed": "PASS",
+      "pass": true,
+      "science_ip": "10.246.0.255",
+      "seconds": 0.000743,
+      "telemetry_code": 0
+    }
+  ],
+  "scenarios_failed": 0,
+  "scenarios_passed": 9,
+  "scenarios_total": 9,
+  "suite": "Galactus-255 11-Node Quorum and Fault-Injection Network Soak",
+  "udp_port": 50255,
+  "wall_seconds": 0.013377,
+  "wire": "17-byte ChaCha20-Poly1305 G255 body"
+}

@@ -70,6 +70,12 @@ PARTS = {
               "sol-lattice/sol-lattice-live-gui-bridge-2026-12-30/sol_lattice_live_gui_bridge.py")),
         part("ci-sims", "Self-Contained Galactus-255 Chip & Board Simulations", "bash", ("run_ci_sims.sh",),
              ("sol-lattice/galactus255-selfcontained-ci-2026-12-30/run_ci_sims.sh",)),
+        part("ecp5-bringup", "ECP5-5G Hardware Bring-Up and Flashing Kit", "ecp5", ("verify_live_ecp5_board.py",),
+             ("sol-lattice/galactus255-ecp5-bringup-kit-2026-12-31/verify_live_ecp5_board.py",),
+             ("flash_ecp5_sram.sh", "flash_ecp5_spi.sh", "flash_ecp5_windows.cmd")),
+        part("iso7816-bridge", "ISO 7816 Chained Smart-Card-to-SPI Bridge", "script",
+             ("slcr1_iso7816_chained_bridge.py",),
+             ("sol-lattice/galactus255-iso7816-chaining-2026-12-31/slcr1_iso7816_chained_bridge.py",)),
     )
 }
 
@@ -84,6 +90,8 @@ ENTRIES = (
     ("drivers", "Host Drivers (Sol Lattice + Galactus-255)", ("sol-driver", "galactus-driver")),
     ("live-bridge", "Live Local GUI-to-FPGA Verilog Bridge", ("live-bridge",)),
     ("ci-sims", "Self-Contained Galactus-255 Chip & Board Simulations", ("ci-sims",)),
+    ("ecp5-bringup", "ECP5-5G Hardware Bring-Up and Flashing Kit", ("ecp5-bringup",)),
+    ("iso7816-bridge", "ISO 7816 Chained Smart-Card-to-SPI Bridge", ("iso7816-bridge",)),
 )
 
 
@@ -568,6 +576,9 @@ class Launcher:
             return python + [str(path), "--bind-host", "127.0.0.1", *args]
         if kind == "bridge":
             return python + [str(path), *args]
+        if kind == "ecp5":
+            forwarded = list(args) if args else ["--mode", "dry-run"]
+            return python + [str(path), *forwarded]
         if kind == "bash":
             bash = find_bash()
             if not bash:
@@ -666,7 +677,7 @@ class Launcher:
             self.listing()
             print()
             try:
-                choice = input("Select 1-10 or an ID, r to refresh, q to quit: ").strip()
+                choice = input("Select 1-12 or an ID, r to refresh, q to quit: ").strip()
                 if choice.lower() in ("q", "quit", "exit", "0"):
                     return 0
                 if choice.lower() in ("", "r", "refresh"):
