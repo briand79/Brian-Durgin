@@ -14,7 +14,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-android-apk:
@@ -62,3 +62,33 @@ jobs:
           name: sol-lattice-ai-omega-prime-debug-apk
           path: sol-lattice/galactus255-native-mobile-2026-12-30/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+
+      - name: Publish debug APK to GitHub Release
+        if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          APK_SRC="app/build/outputs/apk/debug/app-debug.apk"
+          APK_NAME="sol-lattice-ai-omega-prime-debug.apk"
+          SHA_NAME="sol-lattice-ai-omega-prime-debug.apk.sha256"
+          TAG="android-debug-latest"
+          TITLE="Sol Lattice AI Omega Prime — Android Debug APK (Latest)"
+          cp "$APK_SRC" "$APK_NAME"
+          sha256sum "$APK_NAME" > "$SHA_NAME"
+          HASH="$(cut -d ' ' -f 1 "$SHA_NAME")"
+          NOTES="$(printf '%s\n' \
+            "Design by Brian Joseph Durgin. Code by Muse, built with help from @grok." \
+            "" \
+            "Latest Android debug APK for Sol Lattice AI Omega Prime." \
+            "Commit: ${GITHUB_SHA}" \
+            "SHA-256: ${HASH}" \
+            "" \
+            "Download sol-lattice-ai-omega-prime-debug.apk from this public release. GitHub sign-in is not required.")"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release edit "$TAG" --title "$TITLE" --notes "$NOTES" --target "${GITHUB_SHA}" --latest
+          else
+            gh release create "$TAG" --title "$TITLE" --notes "$NOTES" --target "${GITHUB_SHA}" --latest
+          fi
+          gh release upload "$TAG" "$APK_NAME" "$SHA_NAME" --clobber
