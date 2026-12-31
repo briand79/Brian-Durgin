@@ -1,0 +1,28 @@
+Galactus-255 entropy conditioner and health tests results, 2026-12-31
+Tool: Icarus Verilog (iverilog -g2005) and vvp; Python 3.12 hashlib as the conditioning reference
+Boundary: the entropy source exercised here is a simulation model only (seeded LFSR).
+The conditioner and health tests are real coding; nothing in this package creates real entropy.
+
+=== tb_entropy_conditioner (healthy model, stuck-at RCT, biased APT) ===
+ENTROPY_BITS_HEALTHY 2048
+ENTROPY_DIGEST1 b0cf98577cf7d155661464bff905e9ced3406dc875004d8db1c95162c67f9070
+ENTROPY_DIGEST2 3b15bbaa869b6ac9e441263635352eccc6e497b91b409729f830aede9a8c89af
+TB_ENTROPY_CONDITIONER RESULT checks=23 passed=23 failed=0
+TB_ENTROPY_CONDITIONER PASS
+
+Python reference agreement: hashlib.sha256 over the domain string, the
+Python LFSR replica's first 1024 model bits packed MSB first, and the
+big-endian block counter gives b0cf98577cf7d155661464bff905e9ced3406dc875004d8db1c95162c67f9070
+for block 0, matching ENTROPY_DIGEST1 exactly, and the counter-1 digest
+over the second 1024 model bits matches ENTROPY_DIGEST2 exactly.
+
+=== pytest package suite ===
+collecting ... collected 5 items
+
+test_entropy_conditioner.py::test_bench_all_scenarios PASSED
+test_entropy_conditioner.py::test_conditioner_matches_python_reference PASSED
+test_entropy_conditioner.py::test_model_statistics_support_health_cutoffs PASSED
+test_entropy_conditioner.py::test_sha256_files_match_repo_originals PASSED
+test_entropy_conditioner.py::test_entropy_boundary_is_stated_plainly PASSED
+
+============================== 5 passed in 1.46s ==============================
