@@ -1,5 +1,6 @@
 498dcda336dc9bd0d9d8515038bcc3e5b0973271bf84b621752938970ca1d258  ./README.md
 630267a8f0f5d2228ee9e2c116c9405bd3d5a9389ee62db151031050933163fc  ./android/.gitignore
+445b831a19638dc5f3061659a0fddb9cbf8adea80399155e62926245c1b96662  ./android/README.md
 93b5590028586e8c089a0ce877c693ab526ad793e62ad4fabb53db99f9130c09  ./android/app/build.gradle
 da55c072d6ce3aa579964949b1d6e2b67309262417983bfab4a426ae7b5d389e  ./android/app/src/main/AndroidManifest.xml
 60a5616df67c586f3289cc4a5db9d5f141c4e1c359fc25caf979a8be50f30d7e  ./android/app/src/main/assets/www/icons/apple-touch-icon.png
@@ -25,6 +26,11 @@ ca5a9c4e09aa978f9a74e42d385062cf83719387c572d878730d45c07066ed75  ./android/app/
 073dcf5e4f39ec8d4f1537753c6f886e023e8eae1681120d285c5c9d57a63f79  ./android/app/src/main/res/values/styles.xml
 9779e64941ef00fdb75ecd9ccbf290bad2a4924ea0e1688bb1c617884e2753b6  ./android/build.gradle
 cc38bc495ca4e4d7fa2fe7c9c1112f36af7a63fbf4fc3e7a088e215942403385  ./android/gradle.properties
+c675e7eb3f6d9a163a44774961bc44c58f72a2fd3b0cb0eaebc783c5f33aa176  ./android/gradle/README.md
+d809f39ea1920f573709046cd4367507637f9c6748bb169fb1c1f11a66ee69f8  ./android/gradle/wrapper/README.md
+3d91f0932da99885c41e9dc4e85c9f9a2d3bfef4f0ad87473014dc0827a94884  ./android/gradle/wrapper/gradle-wrapper.properties
+3769fbdc17c70f0d87393127153f3dd14d330b61d460be58f0fce03fad215fc4  ./android/gradlew
+4fa044e7aafca7b9a06a22eed2b1c8f4fba216928070d88ee8d925c207447933  ./android/gradlew.bat
 35e5a210076c74ebc4ffe13825e1ee093854568e6997cea0e924141a3ab84ad8  ./android/settings.gradle
 ed07a8f4beda670466cd5661ac6ea434a380d7a5940e617ad61aa2d04069036f  ./ios/SolLatticeOmegaPrime.xcodeproj/project.pbxproj
 b796602fc3d8a0f125577cfe215b24cc039e242e606d4d5088bf56fa21bcc16d  ./ios/SolLatticeOmegaPrime/AppDelegate.swift
