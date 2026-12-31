@@ -29,7 +29,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 221 tracked files and 0 tracked subfolders.
+This folder contains 224 tracked files and 0 tracked subfolders.
 
 ## Index
 
@@ -70,9 +70,11 @@ There are no tracked subfolders.
 - [cad_solids_2026-12-20-c0a15afbd76c-p1.md](cad_solids_2026-12-20-c0a15afbd76c-p1.md)
 - [cheat-sheets-134393dab1a3-p1.md](cheat-sheets-134393dab1a3-p1.md)
 - [cheat-sheets-6e80b010f9e9-p1.md](cheat-sheets-6e80b010f9e9-p1.md)
+- [chip-twelve-film-2026-12-31-80d80f224dba-p1.md](chip-twelve-film-2026-12-31-80d80f224dba-p1.md)
 - [chip_lattice_plane_q9_audit_2026-12-19-a3485a0f9c70-p1.md](chip_lattice_plane_q9_audit_2026-12-19-a3485a0f9c70-p1.md)
 - [code-48fc22399b87-p1.md](code-48fc22399b87-p1.md)
 - [code-e7867b3e6580-p1.md](code-e7867b3e6580-p1.md)
+- [coding-inventories-2026-12-31-12c241a642a6-p1.md](coding-inventories-2026-12-31-12c241a642a6-p1.md)
 - [combined_run_fuchs_eh_2026-12-26-fa9754821138-p1.md](combined_run_fuchs_eh_2026-12-26-fa9754821138-p1.md)
 - [compatibility-6870a4b506ba-p1.md](compatibility-6870a4b506ba-p1.md)
 - [concept-art-3ad0556168d9-p1.md](concept-art-3ad0556168d9-p1.md)
@@ -98,6 +100,7 @@ There are no tracked subfolders.
 - [fork_tuning_rerun_2026-12-19-d5dd864b969a-p1.md](fork_tuning_rerun_2026-12-19-d5dd864b969a-p1.md)
 - [fork_tuning_tiein_2026-12-19-d127c9ccb0cf-p1.md](fork_tuning_tiein_2026-12-19-d127c9ccb0cf-p1.md)
 - [full_cad_2026-12-20-4d1cc52018c7-p1.md](full_cad_2026-12-20-4d1cc52018c7-p1.md)
+- [galactus255-a149-option-c-application-20-ba9347b83ea8-p1.md](galactus255-a149-option-c-application-20-ba9347b83ea8-p1.md)
 - [galactus255-a149-reference-rig-2026-12-3-1b44a7e70b81-p1.md](galactus255-a149-reference-rig-2026-12-3-1b44a7e70b81-p1.md)
 - [galactus255-aes256gcm-2026-12-31-26b1f4b71b0a-p1.md](galactus255-aes256gcm-2026-12-31-26b1f4b71b0a-p1.md)
 - [galactus255-android-release-signing-2026-fa48bc135163-p1.md](galactus255-android-release-signing-2026-fa48bc135163-p1.md)

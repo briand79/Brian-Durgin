@@ -1,0 +1,68 @@
+{
+  "package": "galactus255-a149-option-c-application-2026-12-31",
+  "date": "2026-12-31",
+  "ruling": "A149 CDC synchronizer, Option C hybrid tiered, signed off by Brian Durgin 2026-12-31",
+  "signoff_pr": 132,
+  "signoff_merge_sha": "f69f6ac7d43bd1ff5608ad256886162c8655ebf8",
+  "silicon": "nothing has run on silicon",
+  "rtl_simulation": {
+    "tb_cdc_option_c": {
+      "passed": 593,
+      "failed": 0
+    },
+    "tb_redteam_monitor": {
+      "passed": 31,
+      "failed": 0
+    }
+  },
+  "cdc_regression_extended": {
+    "checks": 83,
+    "baseline_checks": 66,
+    "option_c_checks": 17,
+    "passed": true,
+    "three_flop_outputs": [
+      0,
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    "three_flop_latency_bounds_ns": {
+      "min_ns": 20,
+      "max_ns": 30,
+      "stages": 3
+    }
+  },
+  "a149_unittest_suite_vs_extended_rig": {
+    "ran": 40,
+    "result": "OK"
+  },
+  "package_pytest": {
+    "file": "test_option_c_hil_extension.py",
+    "passed": 6,
+    "failed": 0
+  },
+  "reference_rig_suite": {
+    "passed": 25,
+    "skipped": 2
+  },
+  "pnr_rerun": {
+    "tool_versions": {
+      "yosys": "0.33",
+      "nextpnr-ecp5": "0.6"
+    },
+    "constraint_mhz": 48,
+    "fmax_mhz": 70.07,
+    "result": "PASS at 48.00 MHz",
+    "trellis_ff": 25733,
+    "trellis_ff_total": 83640
+  },
+  "files_of_record_sha256": {
+    "galactus255_board.v": "9ba9ef04c9838c6fea9d645c35e57494e0014bfc42d6628182f4b5cb646182ff",
+    "redteam_monitor.v": "d3c777f565ea04a5f93453ba04561041254a41f9da7030bab7e72149e7f3a86d",
+    "ecp5_evn.lpf": "ae63007f80a842e95d7425b09dedf8250bd1bb722a66e08940f73a4d16ba9706",
+    "hil_rig_original": "e0652c286239991ca1b7da65ffb896cbcfc6f39809653ce9d591dc1ee6a2494c",
+    "core.py": "4cfceb8927a632c589f1ee6fab6b7ca2d1675633786a329a01056ef822bd53f2"
+  }
+}
