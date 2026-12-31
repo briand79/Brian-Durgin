@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sol Lattice AI Omega Prime - Phone Simulator PWA Live FPGA Bridge</title>
+<style>
+:root { --bg:#05070f; --panel:#0c1224; --line:#1d2a4a; --cyan:#39e6ff; --gold:#ffc857; --red:#ff5d73; --green:#4dffb0; --text:#e6ecff; --muted:#8d9bc4; }
+* { box-sizing: border-box; }
+body { margin:0; background: radial-gradient(circle at 20% 0%, #101a38 0%, var(--bg) 55%); color: var(--text); font-family: "Segoe UI", system-ui, sans-serif; }
+header { padding: 22px 28px 10px; border-bottom: 1px solid var(--line); }
+h1 { margin:0; font-size: 26px; letter-spacing: 1px; color: var(--cyan); }
+.sub { color: var(--muted); margin-top: 6px; font-size: 14px; }
+main { display:grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; padding: 20px 28px; }
+section { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+h2 { margin: 0 0 12px; font-size: 16px; color: var(--gold); }
+table { width:100%; border-collapse: collapse; font-family: Consolas, monospace; font-size: 14px; }
+td { padding: 5px 4px; border-bottom: 1px solid #14203c; }
+td.k { color: var(--muted); width: 48%; }
+td.v { color: var(--green); }
+button { background: #12204a; color: var(--text); border: 1px solid var(--cyan); border-radius: 9px; padding: 9px 13px; margin: 4px 4px 4px 0; cursor: pointer; }
+button.warn { border-color: var(--red); }
+button.stop { border-color: var(--gold); }
+input { background:#070b18; color: var(--text); border:1px solid var(--line); border-radius: 7px; padding: 7px 8px; width: 120px; font-family: Consolas, monospace; }
+label { color: var(--muted); font-size: 13px; margin-right: 8px; }
+pre { background:#04060d; border:1px solid var(--line); border-radius: 9px; padding: 10px; max-height: 360px; overflow:auto; font-size: 12.5px; white-space: pre-wrap; }
+.pill { display:inline-block; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); font-size: 13px; margin-left: 8px; }
+.ok { color: var(--green); border-color: var(--green); }
+.bad { color: var(--red); border-color: var(--red); }
+footer { padding: 14px 28px 26px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); }
+.row { margin: 6px 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Sol Lattice AI Omega Prime <span id="link" class="pill">connecting</span></h1>
+  <div class="sub">Phone Simulator PWA live WebSocket-to-FPGA bridge. Connects to <code>ws://127.0.0.1:8755/ws</code>, encodes the 17-byte ChaCha20-Poly1305 G255 envelope, and sends it through UDP-50255 into the live Galactus-255 chip.</div>
+  <div class="row"><label>HTTP</label><input id="http" style="width:240px" value="http://127.0.0.1:8755"><label>WebSocket</label><input id="ws" style="width:260px" value="ws://127.0.0.1:8755/ws"><button id="connect">Connect</button></div>
+</header>
+<main>
+  <section>
+    <h2>Live chip telemetry</h2>
+    <table id="regs"><tbody></tbody></table>
+  </section>
+  <section>
+    <h2>Send envelope</h2>
+    <div class="row"><label>src</label><input id="src" value="20"><label>dst</label><input id="dst" value="250"><label>effects</label><input id="eff" value="0x80"></div>
+    <button id="send20">Node 20 to 250</button>
+    <button id="send255">Node 255 Science to 250</button>
+    <button class="warn" id="send0">Sol 0 refusal</button>
+    <button class="warn" id="sendplant">Law 1 plant-life bit 6</button>
+    <button class="stop" id="allstop">All-Stop</button>
+    <button id="sendcustom">Send custom</button>
+    <pre id="out">No command sent yet.</pre>
+  </section>
+</main>
+<footer>Design by Brian Joseph Durgin. Code by Muse, built with help from @grok.</footer>
+<script src="pwa_live_bridge_client.js"></script>
+<script>
+var client = null;
+function setLink(ok, text) {
+  var el = document.getElementById("link");
+  el.textContent = text;
+  el.className = "pill " + (ok ? "ok" : "bad");
+}
+function show(obj) {
+  document.getElementById("out").textContent = JSON.stringify(obj, null, 2);
+}
+function fill(t) {
+  var rows = [
+    ["chip_id", t.chip_id],
+    ["version", t.version],
+    ["node", t.node],
+    ["key_store_sealed", t.key_store_sealed],
+    ["eight_laws_verdict", t.eight_laws_verdict],
+    ["env_last_code", t.env_last_code],
+    ["quorum", t.quorum ? (t.quorum.count + " of 11, met=" + t.quorum.met) : ""],
+    ["all_stop_o", t.all_stop_o]
+  ];
+  document.getElementById("regs").querySelector("tbody").innerHTML = rows.map(function (r) {
+    return "<tr><td class='k'>" + r[0] + "</td><td class='v'>" + r[1] + "</td></tr>";
+  }).join("");
+}
+function makeClient() {
+  return connectSolLatticeLiveBridge({
+    httpBase: document.getElementById("http").value.trim() || "http://127.0.0.1:8755",
+    wsUrl: document.getElementById("ws").value.trim() || "ws://127.0.0.1:8755/ws"
+  });
+}
+document.getElementById("connect").onclick = function () {
+  if (client) client.close();
+  client = makeClient();
+  client.onTelemetry(function (t) {
+    fill(t);
+    setLink(true, "live chip connected");
+  });
+  client.connect().then(function () {
+    setLink(true, "websocket open");
+    return client.telemetry();
+  }).then(fill).catch(function (err) {
+    setLink(false, String(err));
+  });
+};
+function run(promise) {
+  promise.then(show).catch(function (err) { show({ error: String(err) }); });
+}
+document.getElementById("send20").onclick = function () { run(client.send({ src: 20, dst: 250, effects: 128, aead: true })); };
+document.getElementById("send255").onclick = function () { run(client.send({ src: 255, dst: 250, effects: 128, aead: true })); };
+document.getElementById("send0").onclick = function () { run(client.send({ src: 0, dst: 250, effects: 128, aead: true })); };
+document.getElementById("sendplant").onclick = function () { run(client.send({ src: 20, dst: 250, effects: 0xC0, aead: true })); };
+document.getElementById("allstop").onclick = function () { run(client.allStop({ src: 30, dst: 250 })); };
+document.getElementById("sendcustom").onclick = function () {
+  run(client.send({
+    src: Number(document.getElementById("src").value),
+    dst: Number(document.getElementById("dst").value),
+    effects: document.getElementById("eff").value,
+    aead: true
+  }));
+};
+document.getElementById("connect").click();
+</script>
+</body>
+</html>

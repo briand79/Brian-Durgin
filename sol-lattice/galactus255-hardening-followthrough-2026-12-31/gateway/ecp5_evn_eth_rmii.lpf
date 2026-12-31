@@ -1,0 +1,17 @@
+# Galactus-255 Ethernet RMII receive pin-constraint SNIPPET (ECP5-5G Evaluation Board LFE5UM5G-85F-EVN)
+# Design by Brian Joseph Durgin. Code by Muse, built with help from @grok.
+# Append to constraints/ecp5_evn.lpf. The EVN has no on-board Ethernet PHY; these are PROPOSED
+# assignments on header balls not used by ecp5_evn.lpf, for an external RMII PHY breakout.
+# UNCONFIRMED: verify against the EVN schematic / header pinout before any physical wiring.
+# Simulation + synthesis only; no physical Ethernet PHY board has been flashed.
+LOCATE COMP "rmii_clk" SITE "B2";     # PROPOSED, 50 MHz RMII REF_CLK from PHY, UNCONFIRMED
+IOBUF PORT "rmii_clk" IO_TYPE=LVCMOS33;
+LOCATE COMP "rmii_crs_dv" SITE "B1";  # PROPOSED, RMII CRS_DV, UNCONFIRMED
+IOBUF PORT "rmii_crs_dv" IO_TYPE=LVCMOS33;
+LOCATE COMP "rmii_rxd[0]" SITE "C2";  # PROPOSED, RMII RXD0, UNCONFIRMED
+IOBUF PORT "rmii_rxd[0]" IO_TYPE=LVCMOS33;
+LOCATE COMP "rmii_rxd[1]" SITE "C1";  # PROPOSED, RMII RXD1, UNCONFIRMED
+IOBUF PORT "rmii_rxd[1]" IO_TYPE=LVCMOS33;
+LOCATE COMP "eth_select" SITE "D1";   # PROPOSED, 0 = raw parallel rx pins, 1 = Ethernet, UNCONFIRMED
+IOBUF PORT "eth_select" IO_TYPE=LVCMOS33 PULLMODE=DOWN;
+FREQUENCY PORT "rmii_clk" 50.000000 MHz;
