@@ -1,0 +1,316 @@
+SOURCE wycheproof: total=241 runnable=229 not_runnable=12 valid_run=71 valid_accepted=71 valid_failed=0 invalid_run=158 invalid_rejected=158 invalid_wrongly_accepted=0
+SOURCE acvp: total=60 runnable=1 not_runnable=59 valid_run=0 valid_accepted=0 valid_failed=0 invalid_run=1 invalid_rejected=1 invalid_wrongly_accepted=0
+FLAG (no flag): run=1 correct=1 wrong=0
+FLAG BoundaryCondition: run=91 correct=91 wrong=0
+FLAG InfinityNormViolation: run=72 correct=72 wrong=0
+FLAG InvalidHintsEncoding: run=9 correct=9 wrong=0
+FLAG InvalidPrivateKey: run=2 correct=2 wrong=0
+FLAG InvalidSignature: run=65 correct=65 wrong=0
+FLAG ManySteps: run=39 correct=39 wrong=0
+FLAG MissingReduction: run=2 correct=2 wrong=0
+FLAG ModifiedSignature: run=10 correct=10 wrong=0
+FLAG ValidSignature: run=57 correct=57 wrong=0
+FLAG ZeroPublicKey: run=67 correct=67 wrong=0
+FLAG acvp:external: run=1 correct=1 wrong=0
+
+CASE wycheproof_tc1 source=wycheproof expect=1 got=1 OK flags=ValidSignature
+CASE wycheproof_tc2 source=wycheproof expect=1 got=1 OK flags=ValidSignature
+CASE wycheproof_tc3 source=wycheproof expect=1 got=1 OK flags=ValidSignature
+CASE wycheproof_tc4 source=wycheproof expect=1 got=1 OK flags=ValidSignature
+CASE wycheproof_tc5 source=wycheproof NOT_RUNNABLE reason=context length 256 > host cap 255 expect=0 flags=InvalidContext
+CASE wycheproof_tc6 source=wycheproof NOT_RUNNABLE reason=signature length 4626 != 4627 expect=0 flags=IncorrectSignatureLength
+CASE wycheproof_tc7 source=wycheproof NOT_RUNNABLE reason=signature length 4628 != 4627 expect=0 flags=IncorrectSignatureLength
+CASE wycheproof_tc8 source=wycheproof expect=0 got=0 OK flags=ModifiedSignature
+CASE wycheproof_tc9 source=wycheproof expect=0 got=0 OK flags=ModifiedSignature
+CASE wycheproof_tc10 source=wycheproof expect=0 got=0 OK flags=ModifiedSignature
+CASE wycheproof_tc11 source=wycheproof expect=0 got=0 OK flags=ModifiedSignature
+CASE wycheproof_tc12 source=wycheproof expect=0 got=0 OK flags=ModifiedSignature
+CASE wycheproof_tc13 source=wycheproof expect=0 got=0 OK flags=ModifiedSignature
+CASE wycheproof_tc14 source=wycheproof expect=0 got=0 OK flags=ModifiedSignature
+CASE wycheproof_tc15 source=wycheproof expect=0 got=0 OK flags=ModifiedSignature
+CASE wycheproof_tc16 source=wycheproof expect=0 got=0 OK flags=ModifiedSignature
+CASE wycheproof_tc17 source=wycheproof expect=0 got=0 OK flags=ModifiedSignature
+CASE wycheproof_tc18 source=wycheproof expect=0 got=0 OK flags=InvalidHintsEncoding
+CASE wycheproof_tc19 source=wycheproof expect=0 got=0 OK flags=InvalidHintsEncoding
+CASE wycheproof_tc20 source=wycheproof expect=0 got=0 OK flags=InvalidHintsEncoding
+CASE wycheproof_tc21 source=wycheproof expect=0 got=0 OK flags=InvalidHintsEncoding
+CASE wycheproof_tc22 source=wycheproof expect=0 got=0 OK flags=InvalidHintsEncoding
+CASE wycheproof_tc23 source=wycheproof expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc24 source=wycheproof expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc25 source=wycheproof expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc26 source=wycheproof expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc27 source=wycheproof expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc28 source=wycheproof expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc29 source=wycheproof expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc30 source=wycheproof expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc31 source=wycheproof expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc32 source=wycheproof expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc33 source=wycheproof expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc34 source=wycheproof expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc35 source=wycheproof expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc36 source=wycheproof expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc37 source=wycheproof expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc38 source=wycheproof expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc39 source=wycheproof expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc40 source=wycheproof expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc41 source=wycheproof expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc42 source=wycheproof expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc43 source=wycheproof expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc44 source=wycheproof expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc45 source=wycheproof expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc46 source=wycheproof expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc47 source=wycheproof expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc48 source=wycheproof expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc49 source=wycheproof expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc50 source=wycheproof expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc51 source=wycheproof expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc52 source=wycheproof expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc53 source=wycheproof expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc54 source=wycheproof expect=1 got=1 OK flags=ValidSignature,BoundaryCondition
+CASE wycheproof_tc55 source=wycheproof expect=1 got=1 OK flags=ValidSignature,BoundaryCondition
+CASE wycheproof_tc56 source=wycheproof expect=1 got=1 OK flags=ValidSignature,BoundaryCondition
+CASE wycheproof_tc57 source=wycheproof expect=1 got=1 OK flags=ValidSignature,BoundaryCondition
+CASE wycheproof_tc58 source=wycheproof expect=1 got=1 OK flags=ValidSignature,BoundaryCondition
+CASE wycheproof_tc59 source=wycheproof expect=1 got=1 OK flags=ValidSignature,BoundaryCondition
+CASE wycheproof_tc60 source=wycheproof expect=1 got=1 OK flags=ValidSignature,BoundaryCondition
+CASE wycheproof_tc61 source=wycheproof expect=1 got=1 OK flags=ValidSignature,BoundaryCondition
+CASE wycheproof_tc62 source=wycheproof NOT_RUNNABLE reason=public key length 2591 != 2592 expect=0 flags=IncorrectPublicKeyLength
+CASE wycheproof_tc63 source=wycheproof NOT_RUNNABLE reason=public key length 2593 != 2592 expect=0 flags=IncorrectPublicKeyLength
+CASE wycheproof_tc64 source=wycheproof expect=1 got=1 OK flags=ValidSignature,InvalidPrivateKey
+CASE wycheproof_tc65 source=wycheproof expect=1 got=1 OK flags=ValidSignature,InvalidPrivateKey
+CASE wycheproof_tc66 source=wycheproof expect=1 got=1 OK flags=ValidSignature,ZeroPublicKey
+CASE wycheproof_tc67 source=wycheproof expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc68 source=wycheproof expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc69 source=wycheproof expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc70 source=wycheproof expect=1 got=1 OK flags=ValidSignature,BoundaryCondition
+CASE wycheproof_tc71 source=wycheproof expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc72 source=wycheproof expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc73 source=wycheproof expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc74 source=wycheproof expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc75 source=wycheproof expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc76 source=wycheproof expect=1 got=1 OK flags=ValidSignature,BoundaryCondition
+CASE wycheproof_tc77 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc78 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc79 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc80 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc81 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc82 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc83 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc84 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc85 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc86 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc87 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc88 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc89 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc90 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc91 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc92 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc93 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc94 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc95 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc96 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc97 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc98 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc99 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc100 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc101 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc102 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc103 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc104 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc105 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc106 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc107 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc108 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc109 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc110 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc111 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc112 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc113 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc114 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc115 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc116 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc117 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc118 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc119 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc120 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc121 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc122 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc123 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc124 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc125 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc126 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc127 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc128 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc129 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc130 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc131 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc132 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc133 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc134 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc135 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc136 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc137 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc138 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc139 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc140 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc141 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc142 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc143 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc144 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc145 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc146 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc151 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation,BoundaryCondition
+CASE wycheproof_tc152 source=wycheproof expect=0 got=0 OK flags=InfinityNormViolation,BoundaryCondition
+CASE wycheproof_tc147 source=wycheproof expect=0 got=0 OK flags=
+CASE wycheproof_tc148 source=wycheproof expect=1 got=1 OK flags=BoundaryCondition
+CASE wycheproof_tc149 source=wycheproof expect=1 got=1 OK flags=BoundaryCondition
+CASE wycheproof_tc150 source=wycheproof expect=1 got=1 OK flags=BoundaryCondition
+CASE wycheproof_tc153 source=wycheproof expect=1 got=1 OK flags=BoundaryCondition
+CASE wycheproof_tc154 source=wycheproof expect=1 got=1 OK flags=BoundaryCondition
+CASE wycheproof_tc155 source=wycheproof expect=1 got=1 OK flags=BoundaryCondition
+CASE wycheproof_tc156 source=wycheproof expect=1 got=1 OK flags=BoundaryCondition
+CASE wycheproof_tc157 source=wycheproof expect=1 got=1 OK flags=BoundaryCondition
+CASE wycheproof_tc158 source=wycheproof expect=1 got=1 OK flags=BoundaryCondition
+CASE wycheproof_tc159 source=wycheproof expect=1 got=1 OK flags=BoundaryCondition
+CASE wycheproof_tc160 source=wycheproof expect=1 got=1 OK flags=BoundaryCondition
+CASE wycheproof_tc161 source=wycheproof expect=1 got=1 OK flags=BoundaryCondition
+CASE wycheproof_tc162 source=wycheproof expect=1 got=1 OK flags=BoundaryCondition
+CASE wycheproof_tc163 source=wycheproof expect=0 got=0 OK flags=InvalidHintsEncoding
+CASE wycheproof_tc164 source=wycheproof expect=0 got=0 OK flags=InvalidHintsEncoding
+CASE wycheproof_tc165 source=wycheproof expect=0 got=0 OK flags=InvalidHintsEncoding
+CASE wycheproof_tc173 source=wycheproof expect=0 got=0 OK flags=InvalidHintsEncoding
+CASE wycheproof_tc166 source=wycheproof NOT_RUNNABLE reason=context length 256 > host cap 255 expect=0 flags=InvalidContext
+CASE wycheproof_tc167 source=wycheproof NOT_RUNNABLE reason=context length 256 > host cap 255 expect=0 flags=InvalidContext
+CASE wycheproof_tc168 source=wycheproof NOT_RUNNABLE reason=context length 256 > host cap 255 expect=0 flags=InvalidContext
+CASE wycheproof_tc169 source=wycheproof NOT_RUNNABLE reason=context length 256 > host cap 255 expect=0 flags=InvalidContext
+CASE wycheproof_tc170 source=wycheproof NOT_RUNNABLE reason=signature length 4628 != 4627 expect=0 flags=IncorrectSignatureLength
+CASE wycheproof_tc171 source=wycheproof NOT_RUNNABLE reason=public key length 2593 != 2592 expect=0 flags=IncorrectPublicKeyLength
+CASE wycheproof_tc172 source=wycheproof NOT_RUNNABLE reason=public key length 2591 != 2592 expect=0 flags=IncorrectPublicKeyLength
+CASE wycheproof_tc174 source=wycheproof expect=1 got=1 OK flags=ValidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc175 source=wycheproof expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc176 source=wycheproof expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc177 source=wycheproof expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc178 source=wycheproof expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc179 source=wycheproof expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc180 source=wycheproof expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc181 source=wycheproof expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc182 source=wycheproof expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc183 source=wycheproof expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc184 source=wycheproof expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc185 source=wycheproof expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc186 source=wycheproof expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc187 source=wycheproof expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc188 source=wycheproof expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc189 source=wycheproof expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc190 source=wycheproof expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc191 source=wycheproof expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc192 source=wycheproof expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc193 source=wycheproof expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc194 source=wycheproof expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc195 source=wycheproof expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc196 source=wycheproof expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc197 source=wycheproof expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc198 source=wycheproof expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc199 source=wycheproof expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc200 source=wycheproof expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc201 source=wycheproof expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc202 source=wycheproof expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc203 source=wycheproof expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc204 source=wycheproof expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc205 source=wycheproof expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc206 source=wycheproof expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc207 source=wycheproof expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc208 source=wycheproof expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc209 source=wycheproof expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc210 source=wycheproof expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc211 source=wycheproof expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc212 source=wycheproof expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc213 source=wycheproof expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc214 source=wycheproof expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc215 source=wycheproof expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc216 source=wycheproof expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc217 source=wycheproof expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc218 source=wycheproof expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc219 source=wycheproof expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc220 source=wycheproof expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc221 source=wycheproof expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc222 source=wycheproof expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc223 source=wycheproof expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc224 source=wycheproof expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc225 source=wycheproof expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc226 source=wycheproof expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc227 source=wycheproof expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc228 source=wycheproof expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc229 source=wycheproof expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc230 source=wycheproof expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc231 source=wycheproof expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc232 source=wycheproof expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc233 source=wycheproof expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc234 source=wycheproof expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc235 source=wycheproof expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc236 source=wycheproof expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc237 source=wycheproof expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc238 source=wycheproof expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc239 source=wycheproof expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc240 source=wycheproof expect=1 got=1 OK flags=MissingReduction
+CASE wycheproof_tc241 source=wycheproof expect=0 got=0 OK flags=MissingReduction
+CASE acvp_tg5_tc61 source=acvp NOT_RUNNABLE reason=message length 2035 > host cap 256 expect=0 flags=acvp:external
+CASE acvp_tg5_tc62 source=acvp NOT_RUNNABLE reason=message length 8192 > host cap 256 expect=0 flags=acvp:external
+CASE acvp_tg5_tc63 source=acvp NOT_RUNNABLE reason=message length 7096 > host cap 256 expect=1 flags=acvp:external
+CASE acvp_tg5_tc64 source=acvp NOT_RUNNABLE reason=message length 2738 > host cap 256 expect=0 flags=acvp:external
+CASE acvp_tg5_tc65 source=acvp NOT_RUNNABLE reason=message length 7564 > host cap 256 expect=1 flags=acvp:external
+CASE acvp_tg5_tc66 source=acvp expect=0 got=0 OK flags=acvp:external
+CASE acvp_tg5_tc67 source=acvp NOT_RUNNABLE reason=message length 1326 > host cap 256 expect=0 flags=acvp:external
+CASE acvp_tg5_tc68 source=acvp NOT_RUNNABLE reason=message length 5000 > host cap 256 expect=0 flags=acvp:external
+CASE acvp_tg5_tc69 source=acvp NOT_RUNNABLE reason=message length 8171 > host cap 256 expect=0 flags=acvp:external
+CASE acvp_tg5_tc70 source=acvp NOT_RUNNABLE reason=message length 1980 > host cap 256 expect=0 flags=acvp:external
+CASE acvp_tg5_tc71 source=acvp NOT_RUNNABLE reason=message length 4882 > host cap 256 expect=0 flags=acvp:external
+CASE acvp_tg5_tc72 source=acvp NOT_RUNNABLE reason=message length 3637 > host cap 256 expect=0 flags=acvp:external
+CASE acvp_tg5_tc73 source=acvp NOT_RUNNABLE reason=message length 7706 > host cap 256 expect=1 flags=acvp:external
+CASE acvp_tg5_tc74 source=acvp NOT_RUNNABLE reason=message length 1234 > host cap 256 expect=0 flags=acvp:external
+CASE acvp_tg5_tc75 source=acvp NOT_RUNNABLE reason=message length 5623 > host cap 256 expect=0 flags=acvp:external
+CASE acvp_tg6_tc76 source=acvp NOT_RUNNABLE reason=ACVP preHash mode; core is pure-mode only expect=0 flags=acvp:external,acvp:preHash
+CASE acvp_tg6_tc77 source=acvp NOT_RUNNABLE reason=ACVP preHash mode; core is pure-mode only expect=0 flags=acvp:external,acvp:preHash
+CASE acvp_tg6_tc78 source=acvp NOT_RUNNABLE reason=ACVP preHash mode; core is pure-mode only expect=1 flags=acvp:external,acvp:preHash
+CASE acvp_tg6_tc79 source=acvp NOT_RUNNABLE reason=ACVP preHash mode; core is pure-mode only expect=0 flags=acvp:external,acvp:preHash
+CASE acvp_tg6_tc80 source=acvp NOT_RUNNABLE reason=ACVP preHash mode; core is pure-mode only expect=0 flags=acvp:external,acvp:preHash
+CASE acvp_tg6_tc81 source=acvp NOT_RUNNABLE reason=ACVP preHash mode; core is pure-mode only expect=0 flags=acvp:external,acvp:preHash
+CASE acvp_tg6_tc82 source=acvp NOT_RUNNABLE reason=ACVP preHash mode; core is pure-mode only expect=1 flags=acvp:external,acvp:preHash
+CASE acvp_tg6_tc83 source=acvp NOT_RUNNABLE reason=ACVP preHash mode; core is pure-mode only expect=0 flags=acvp:external,acvp:preHash
+CASE acvp_tg6_tc84 source=acvp NOT_RUNNABLE reason=ACVP preHash mode; core is pure-mode only expect=0 flags=acvp:external,acvp:preHash
+CASE acvp_tg6_tc85 source=acvp NOT_RUNNABLE reason=ACVP preHash mode; core is pure-mode only expect=0 flags=acvp:external,acvp:preHash
+CASE acvp_tg6_tc86 source=acvp NOT_RUNNABLE reason=ACVP preHash mode; core is pure-mode only expect=0 flags=acvp:external,acvp:preHash
+CASE acvp_tg6_tc87 source=acvp NOT_RUNNABLE reason=ACVP preHash mode; core is pure-mode only expect=0 flags=acvp:external,acvp:preHash
+CASE acvp_tg6_tc88 source=acvp NOT_RUNNABLE reason=ACVP preHash mode; core is pure-mode only expect=0 flags=acvp:external,acvp:preHash
+CASE acvp_tg6_tc89 source=acvp NOT_RUNNABLE reason=ACVP preHash mode; core is pure-mode only expect=0 flags=acvp:external,acvp:preHash
+CASE acvp_tg6_tc90 source=acvp NOT_RUNNABLE reason=ACVP preHash mode; core is pure-mode only expect=1 flags=acvp:external,acvp:preHash
+CASE acvp_tg11_tc151 source=acvp NOT_RUNNABLE reason=ACVP internal interface supplies precomputed mu; core has no mu input expect=0 flags=acvp:internal
+CASE acvp_tg11_tc152 source=acvp NOT_RUNNABLE reason=ACVP internal interface supplies precomputed mu; core has no mu input expect=0 flags=acvp:internal
+CASE acvp_tg11_tc153 source=acvp NOT_RUNNABLE reason=ACVP internal interface supplies precomputed mu; core has no mu input expect=0 flags=acvp:internal
+CASE acvp_tg11_tc154 source=acvp NOT_RUNNABLE reason=ACVP internal interface supplies precomputed mu; core has no mu input expect=1 flags=acvp:internal
+CASE acvp_tg11_tc155 source=acvp NOT_RUNNABLE reason=ACVP internal interface supplies precomputed mu; core has no mu input expect=0 flags=acvp:internal
+CASE acvp_tg11_tc156 source=acvp NOT_RUNNABLE reason=ACVP internal interface supplies precomputed mu; core has no mu input expect=0 flags=acvp:internal
+CASE acvp_tg11_tc157 source=acvp NOT_RUNNABLE reason=ACVP internal interface supplies precomputed mu; core has no mu input expect=1 flags=acvp:internal
+CASE acvp_tg11_tc158 source=acvp NOT_RUNNABLE reason=ACVP internal interface supplies precomputed mu; core has no mu input expect=0 flags=acvp:internal
+CASE acvp_tg11_tc159 source=acvp NOT_RUNNABLE reason=ACVP internal interface supplies precomputed mu; core has no mu input expect=0 flags=acvp:internal
+CASE acvp_tg11_tc160 source=acvp NOT_RUNNABLE reason=ACVP internal interface supplies precomputed mu; core has no mu input expect=0 flags=acvp:internal
+CASE acvp_tg11_tc161 source=acvp NOT_RUNNABLE reason=ACVP internal interface supplies precomputed mu; core has no mu input expect=1 flags=acvp:internal
+CASE acvp_tg11_tc162 source=acvp NOT_RUNNABLE reason=ACVP internal interface supplies precomputed mu; core has no mu input expect=0 flags=acvp:internal
+CASE acvp_tg11_tc163 source=acvp NOT_RUNNABLE reason=ACVP internal interface supplies precomputed mu; core has no mu input expect=0 flags=acvp:internal
+CASE acvp_tg11_tc164 source=acvp NOT_RUNNABLE reason=ACVP internal interface supplies precomputed mu; core has no mu input expect=0 flags=acvp:internal
+CASE acvp_tg11_tc165 source=acvp NOT_RUNNABLE reason=ACVP internal interface supplies precomputed mu; core has no mu input expect=0 flags=acvp:internal
+CASE acvp_tg12_tc166 source=acvp NOT_RUNNABLE reason=ACVP internal interface supplies precomputed mu; core has no mu input expect=0 flags=acvp:internal
+CASE acvp_tg12_tc167 source=acvp NOT_RUNNABLE reason=ACVP internal interface supplies precomputed mu; core has no mu input expect=0 flags=acvp:internal
+CASE acvp_tg12_tc168 source=acvp NOT_RUNNABLE reason=ACVP internal interface supplies precomputed mu; core has no mu input expect=0 flags=acvp:internal
+CASE acvp_tg12_tc169 source=acvp NOT_RUNNABLE reason=ACVP internal interface supplies precomputed mu; core has no mu input expect=1 flags=acvp:internal
+CASE acvp_tg12_tc170 source=acvp NOT_RUNNABLE reason=ACVP internal interface supplies precomputed mu; core has no mu input expect=0 flags=acvp:internal
+CASE acvp_tg12_tc171 source=acvp NOT_RUNNABLE reason=ACVP internal interface supplies precomputed mu; core has no mu input expect=0 flags=acvp:internal
+CASE acvp_tg12_tc172 source=acvp NOT_RUNNABLE reason=ACVP internal interface supplies precomputed mu; core has no mu input expect=0 flags=acvp:internal
+CASE acvp_tg12_tc173 source=acvp NOT_RUNNABLE reason=ACVP internal interface supplies precomputed mu; core has no mu input expect=0 flags=acvp:internal
+CASE acvp_tg12_tc174 source=acvp NOT_RUNNABLE reason=ACVP internal interface supplies precomputed mu; core has no mu input expect=1 flags=acvp:internal
+CASE acvp_tg12_tc175 source=acvp NOT_RUNNABLE reason=ACVP internal interface supplies precomputed mu; core has no mu input expect=0 flags=acvp:internal
+CASE acvp_tg12_tc176 source=acvp NOT_RUNNABLE reason=ACVP internal interface supplies precomputed mu; core has no mu input expect=0 flags=acvp:internal
+CASE acvp_tg12_tc177 source=acvp NOT_RUNNABLE reason=ACVP internal interface supplies precomputed mu; core has no mu input expect=0 flags=acvp:internal
+CASE acvp_tg12_tc178 source=acvp NOT_RUNNABLE reason=ACVP internal interface supplies precomputed mu; core has no mu input expect=1 flags=acvp:internal
+CASE acvp_tg12_tc179 source=acvp NOT_RUNNABLE reason=ACVP internal interface supplies precomputed mu; core has no mu input expect=0 flags=acvp:internal
+CASE acvp_tg12_tc180 source=acvp NOT_RUNNABLE reason=ACVP internal interface supplies precomputed mu; core has no mu input expect=0 flags=acvp:internal
