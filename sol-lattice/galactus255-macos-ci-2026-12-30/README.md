@@ -27,12 +27,13 @@ Leave the existing gateway and alignment packages unchanged.
 1. UDP-50255 gateway: runs `sol-lattice/galactus255-eth-udp-gateway-2026-12-30/test_udp_gateway.py` and requires 293 passed tests.
 2. Ethernet/UDP hardware: compiles and runs `tb_eth_udp_bridge.v` with Icarus Verilog and requires 547 passed checks.
 3. Sol Lattice wire codec and host drivers: runs 12 portable unit checks against the modules and published vectors in `sol-lattice/galactus255-sol-alignment-2026-12-30/`.
-4. Workflow validation: checks YAML syntax, triggers, runner, commands, repository paths, and Omega cleanliness.
-5. Shareable index: runs `tools/repository/generate_shareable_file_index.py --check` if that checker exists.
+4. P0 alignment end-to-end: runs `test_p0_alignment_e2e.py` against the self-contained CI board RTL, with the alignment package A101 envelope overlay.
+5. Workflow validation: checks YAML syntax, triggers, runner, commands, repository paths, and Omega cleanliness.
+6. Shareable index: runs `tools/repository/generate_shareable_file_index.py --check` if that checker exists.
 
 Python 3.11 does not expose `socket.IP_PKTINFO`; Python added that constant in 3.12. The gateway step loads a temporary pytest plugin that supplies the macOS value (26) when it is missing. This does not modify the gateway source.
 
-The existing `test_p0_alignment_e2e.py` depends on the original development tree and a machine-specific Icarus path, so the macOS workflow uses new portable unit checks instead.
+`test_p0_alignment_e2e.py` is portable: Icarus tools resolve through `GALACTUS_EDA_BIN` or `PATH`, and the board RTL defaults to `galactus255-selfcontained-ci-2026-12-30` with the alignment package A101 envelope overlay. The live `.github/workflows/sol-lattice-macos.yml` copy is kept byte-identical to the package workflow when workflow-file pushes are allowed.
 
 ## Local verification
 

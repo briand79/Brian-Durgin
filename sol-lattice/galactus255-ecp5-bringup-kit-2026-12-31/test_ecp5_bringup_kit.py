@@ -125,9 +125,13 @@ def test_sha256sums_cover_kit_files():
         digest, name = line.split(None, 1)
         listed[name] = digest
     files = []
+    generated = {"bitstream/galactus255_ecp5.config"}
     for path in sorted(HERE.rglob("*")):
         if path.is_file() and path.name != "SHA256SUMS.txt" and "__pycache__" not in path.parts and path.suffix != ".pyc":
-            files.append(path.relative_to(HERE).as_posix())
+            rel = path.relative_to(HERE).as_posix()
+            if rel in generated:
+                continue
+            files.append(rel)
     assert set(listed) == set(files)
     for name, digest in listed.items():
         assert sha256_file(HERE / name) == digest

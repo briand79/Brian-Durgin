@@ -19,7 +19,7 @@ Status: signed off — Option C approved as final by Brian Durgin, 2026-12-31. N
 
 ## SHA-256
 
-- CDC_SYNCHRONIZER_RULING_OPTIONS_2026-12-20.md `2acfcba4c8ed935f1bf1417a2d14688742fc2e8fb4bc4d51637dbbca462ee632`
+- CDC_SYNCHRONIZER_RULING_OPTIONS_2026-12-20.md `51d572d3e7f33fb8bd38779faa7f5812ec35c7c0ac4918bcc00e1d8417ed97a8`
 - CDC_SYNCHRONIZER_RULING_OPTIONS_2026-12-20.pdf `fd61d0fc3f0cb54db3cf9801b29ca846cc5413aed1a50b7c532a7216acc4389c`
 
 <!-- directory-navigation:start -->

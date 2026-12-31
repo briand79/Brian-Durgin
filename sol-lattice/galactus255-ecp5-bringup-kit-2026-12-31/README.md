@@ -109,7 +109,7 @@ Honest limits for a freshly flashed Hardened v2 board:
 python3 -m pytest -v test_ecp5_bringup_kit.py
 ```
 
-The test checks bitstream hashes against the Hardened v2 sources, runs SRAM and SPI `--dry-run`, runs `verify_live_ecp5_board.py --mode dry-run`, checks Omega cleanliness of every Python file in this kit (0 hash characters, 0 docstrings, 0 dollar characters), and checks the credit line.
+The test checks bitstream hashes against the Hardened v2 sources, runs SRAM and SPI `--dry-run`, runs `verify_live_ecp5_board.py --mode dry-run`, checks Omega cleanliness of every Python file in this kit (0 hash characters, 0 docstrings, 0 dollar characters), and checks the credit line. When `bitstream/galactus255_ecp5.config` is regenerated, the kit test verifies its size and SHA-256. That generated `.config` is omitted from `SHA256SUMS.txt` because it is rebuilt on demand and is listed in `bitstream/.gitignore`.
 
 ## Files
 
