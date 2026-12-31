@@ -35,6 +35,7 @@ This folder contains 1 tracked files and 46 tracked subfolders.
 - [galactus255-formal-envelope-proof-2026-12-31/](galactus255-formal-envelope-proof-2026-12-31/README.md)
 - [galactus255-formal-lms-ledger-aead-proof-2026-12-31/](galactus255-formal-lms-ledger-aead-proof-2026-12-31/README.md)
 - [galactus255-formal-node-proof-2026-12-31/](galactus255-formal-node-proof-2026-12-31/README.md)
+- [galactus255-formal-proof-followthrough-2026-12-31/](galactus255-formal-proof-followthrough-2026-12-31/README.md)
 - [galactus255-formal-q9-pulse-proof-2026-12-31/](galactus255-formal-q9-pulse-proof-2026-12-31/README.md)
 - [galactus255-formal-verification-2026-12-30/](galactus255-formal-verification-2026-12-30/README.md)
 - [galactus255-fuzz-fault-suite-2026-12-30/](galactus255-fuzz-fault-suite-2026-12-30/README.md)

@@ -1,0 +1,5 @@
+read_verilog -sv -DFORMAL -DFORMAL_RAM_ABSTRACT galactus_crypto_formal.v stub_sha256_stream.v stub_lms_verify.v
+hierarchy -check -top galactus_crypto
+prep -top galactus_crypto
+chformal -cover -remove
+write_smt2 -wires work/crypto_control.smt2

@@ -1,0 +1,19 @@
+[tasks]
+bmc
+prove
+
+[options]
+bmc: mode bmc
+bmc: depth 60
+prove: mode prove
+prove: depth 60
+
+[engines]
+smtbmc boolector
+
+[script]
+read_verilog -sv -DFORMAL qubit_pulse_sequencer_zeroize_strengthened_model.v
+prep -top qubit_pulse_sequencer
+
+[files]
+qubit_pulse_sequencer_zeroize_strengthened_model.v

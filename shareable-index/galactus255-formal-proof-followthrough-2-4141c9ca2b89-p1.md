@@ -1,0 +1,41 @@
+<!-- generated-shareable-index -->
+# galactus255-formal-proof-followthrough-2026-12-31/
+
+[All areas](../SHAREABLE_FILES.md) | [sol-lattice/](sol-lattice-6c52cc79cca0-areas.md)
+
+Names are relative to `sol-lattice/galactus255-formal-proof-followthrough-2026-12-31`.
+Links open files in the branch you are viewing.
+
+- [aead_chacha20_poly1305_strengthened_formal.v](../sol-lattice/galactus255-formal-proof-followthrough-2026-12-31/aead_chacha20_poly1305_strengthened_formal.v)
+- [aead_strengthened_bmc.ys](../sol-lattice/galactus255-formal-proof-followthrough-2026-12-31/aead_strengthened_bmc.ys)
+- [aead_strengthened_induction.ys](../sol-lattice/galactus255-formal-proof-followthrough-2026-12-31/aead_strengthened_induction.ys)
+- [crypto_control_regression.sby](../sol-lattice/galactus255-formal-proof-followthrough-2026-12-31/crypto_control_regression.sby)
+- [crypto_control_smt2.ys](../sol-lattice/galactus255-formal-proof-followthrough-2026-12-31/crypto_control_smt2.ys)
+- [envelope_strengthened_bmc.ys](../sol-lattice/galactus255-formal-proof-followthrough-2026-12-31/envelope_strengthened_bmc.ys)
+- [envelope_strengthened_induction.ys](../sol-lattice/galactus255-formal-proof-followthrough-2026-12-31/envelope_strengthened_induction.ys)
+- [formal_proof_followthrough_results_2026-12-31.log](../sol-lattice/galactus255-formal-proof-followthrough-2026-12-31/formal_proof_followthrough_results_2026-12-31.log)
+- [formal_proof_followthrough_summary_2026-12-31.json](../sol-lattice/galactus255-formal-proof-followthrough-2026-12-31/formal_proof_followthrough_summary_2026-12-31.json)
+- [galactus_crypto_formal.v](../sol-lattice/galactus255-formal-proof-followthrough-2026-12-31/galactus_crypto_formal.v)
+- [galactus_crypto_zeroize_probe_formal.v](../sol-lattice/galactus255-formal-proof-followthrough-2026-12-31/galactus_crypto_zeroize_probe_formal.v)
+- [ledger_hash_chain_strengthened_formal.v](../sol-lattice/galactus255-formal-proof-followthrough-2026-12-31/ledger_hash_chain_strengthened_formal.v)
+- [ledger_strengthened_bmc.ys](../sol-lattice/galactus255-formal-proof-followthrough-2026-12-31/ledger_strengthened_bmc.ys)
+- [ledger_strengthened_induction.ys](../sol-lattice/galactus255-formal-proof-followthrough-2026-12-31/ledger_strengthened_induction.ys)
+- [pulse_zeroize_boolector.sby](../sol-lattice/galactus255-formal-proof-followthrough-2026-12-31/pulse_zeroize_boolector.sby)
+- [pulse_zeroize_strengthened.sby](../sol-lattice/galactus255-formal-proof-followthrough-2026-12-31/pulse_zeroize_strengthened.sby)
+- [pulse_zeroize_strengthened_bmc.ys](../sol-lattice/galactus255-formal-proof-followthrough-2026-12-31/pulse_zeroize_strengthened_bmc.ys)
+- [pulse_zeroize_strengthened_induction.ys](../sol-lattice/galactus255-formal-proof-followthrough-2026-12-31/pulse_zeroize_strengthened_induction.ys)
+- [qubit_pulse_sequencer_zeroize_strengthened_model.v](../sol-lattice/galactus255-formal-proof-followthrough-2026-12-31/qubit_pulse_sequencer_zeroize_strengthened_model.v)
+- [README.md](../sol-lattice/galactus255-formal-proof-followthrough-2026-12-31/README.md)
+- [run_followthrough.py](../sol-lattice/galactus255-formal-proof-followthrough-2026-12-31/run_followthrough.py)
+- [SHA256SUMS.txt](../sol-lattice/galactus255-formal-proof-followthrough-2026-12-31/SHA256SUMS.txt)
+- [sol_lattice_envelope_strengthened_formal.v](../sol-lattice/galactus255-formal-proof-followthrough-2026-12-31/sol_lattice_envelope_strengthened_formal.v)
+- [stub_chacha20_core.v](../sol-lattice/galactus255-formal-proof-followthrough-2026-12-31/stub_chacha20_core.v)
+- [stub_lms_verify.v](../sol-lattice/galactus255-formal-proof-followthrough-2026-12-31/stub_lms_verify.v)
+- [stub_poly1305_core.v](../sol-lattice/galactus255-formal-proof-followthrough-2026-12-31/stub_poly1305_core.v)
+- [stub_sha256_core.v](../sol-lattice/galactus255-formal-proof-followthrough-2026-12-31/stub_sha256_core.v)
+- [stub_sha256_stream.v](../sol-lattice/galactus255-formal-proof-followthrough-2026-12-31/stub_sha256_stream.v)
+- [test_formal_proof_followthrough.py](../sol-lattice/galactus255-formal-proof-followthrough-2026-12-31/test_formal_proof_followthrough.py)
+- [zeroize_probe.sby](../sol-lattice/galactus255-formal-proof-followthrough-2026-12-31/zeroize_probe.sby)
+- [zeroize_probe_boolector.sby](../sol-lattice/galactus255-formal-proof-followthrough-2026-12-31/zeroize_probe_boolector.sby)
+- [zeroize_probe_deepbmc.sby](../sol-lattice/galactus255-formal-proof-followthrough-2026-12-31/zeroize_probe_deepbmc.sby)
+- [zeroize_probe_smt2.ys](../sol-lattice/galactus255-formal-proof-followthrough-2026-12-31/zeroize_probe_smt2.ys)
