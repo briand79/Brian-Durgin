@@ -413,7 +413,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 4 tracked files and 7 tracked subfolders.
+This folder contains 8 tracked files and 7 tracked subfolders.
 
 ## Index
 
@@ -428,6 +428,10 @@ This folder contains 4 tracked files and 7 tracked subfolders.
 ## Manifest
 
 - [.gitignore](.gitignore)
+- [event-horizon-part-03.zip](event-horizon-part-03.zip)
+- [event-horizon-part-04.zip](event-horizon-part-04.zip)
+- [event-horizon-part-05.zip](event-horizon-part-05.zip)
+- [event-horizon-part-06.zip](event-horizon-part-06.zip)
 - [README.md](README.md)
 - [requirements-tests.txt](requirements-tests.txt)
 - [SHAREABLE_FILES.md](SHAREABLE_FILES.md)
