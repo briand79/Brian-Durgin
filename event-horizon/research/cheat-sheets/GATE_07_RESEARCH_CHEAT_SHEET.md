@@ -80,3 +80,6 @@ identical curves may overlap. The legend identifies the cases.
 
 The detailed [Gate 07 research](../audits/gate07-research-2026-12-20/EVENT_HORIZON_GATE07_RESEARCH_PACKAGE_2026-12-20.md)
 and [spacetime comparison](../spacetime-warp-research.md) remain available.
+The supplied [interacting-fields corner study](../INTERACTING_FIELDS_CORNER_2026-12-27.md)
+is marked not of record and has not been independently checked here; it does
+not alter the source-open status.
