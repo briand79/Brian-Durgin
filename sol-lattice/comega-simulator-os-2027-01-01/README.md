@@ -15,8 +15,8 @@ downloadable simulator operating system distribution:
 - underneath the console it **runs the actual C lattice core** — the
   Plane Base Omega C implementation of record — in simulation/dry-run
   mode;
-- it **bundles the two simulator pages** (the SOL Lattice Offline
-  Simulator and the phone simulator) under `simulators/`, so one
+- it **bundles all three simulator pages** (the SOL Lattice Offline
+  Simulator, laptop scenario simulator and phone simulator) under `simulators/`, so one
   download carries the whole simulator system.
 
 ## Honest label
@@ -58,9 +58,10 @@ rather than hiding it (see the `keys` command).
    ```
 
    It boots to the banner and the `comega>` prompt. Type `help`.
-5. The bundled simulators need no build at all: open
-   `simulators/sol-lattice-offline-simulator.html` or
-   `simulators/phone-simulator-omega-prime.html` in any browser.
+5. The bundled simulators need no build at all: open any of
+   `simulators/sol-lattice-offline-simulator.html`,
+   `simulators/laptop-scenario.html` or
+   `simulators/phone-simulator-omega-prime.html` in a browser.
 
 The C is portable C99 (standard library only, no platform calls), so
 the same sources build and run on Windows, Mac and Linux.
@@ -173,7 +174,7 @@ Full results: `comega_results_2027-01-01.log`.
 
 - `src/comega_console.c` — the console (the only new source file).
 - `Makefile` — one-command build/run/selftest/test.
-- `simulators/` — the two bundled simulator pages and their README.
+- `simulators/` — the three bundled simulator pages and their README.
 - `tests/` — the pytest suite and the C-package hash manifest.
 - `SHA256SUMS.txt` — checksums for this package's files.
 
@@ -185,7 +186,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 4 tracked files and 3 tracked subfolders.
+This folder contains 5 tracked files and 3 tracked subfolders.
 
 ## Index
 
@@ -200,6 +201,7 @@ This folder contains 4 tracked files and 3 tracked subfolders.
 - [Makefile](Makefile)
 - [README.md](README.md)
 - [SHA256SUMS.txt](SHA256SUMS.txt)
+- [sync_simulators.py](sync_simulators.py)
 
 ## Notes
 

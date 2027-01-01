@@ -33,6 +33,10 @@
   input[type="number"], input[type="text"], select, textarea { display: block; width: 100%; margin-top: .3rem; padding: .65rem; border: 1px solid #3d6388; border-radius: .4rem; font: inherit; background: #071020; color: #e6f1f8; }
   input[type="checkbox"] { width: 1.2rem; height: 1.2rem; vertical-align: middle; }
   .actions { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: 1rem; align-items: center; }
+  .simulator-shortcuts { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1rem 0; }
+  .simulator-shortcuts a { display: inline-flex; align-items: center; min-height: 2.8rem; padding: .65rem 1rem; border: 1px solid #2aa6d6; border-radius: .5rem; background: #14648a; color: white; font-weight: 700; text-decoration: none; }
+  .simulator-shortcuts a:hover { background: #0e4e6c; }
+  .simulator-shortcuts a:focus-visible { outline: 3px solid #ffb020; outline-offset: 2px; }
   button { min-height: 2.8rem; padding: .65rem 1rem; border: 1px solid #2aa6d6; border-radius: .5rem; background: #14648a; color: white; font: inherit; font-weight: 700; cursor: pointer; }
   button.secondary { background: transparent; color: #7fdcff; }
   button.stop { background: #8a1c14; border-color: #e0503f; }
@@ -67,6 +71,10 @@
       <h1>Phone simulator</h1>
     </div>
   </header>
+  <nav class="simulator-shortcuts" aria-label="Simulator shortcuts">
+    <a href="https://briand79.github.io/Brian-Durgin/phone_simulator_omega_prime.html" aria-current="page">Phone simulator</a>
+    <a href="https://briand79.github.io/Brian-Durgin/laptop-scenario.html">Laptop simulator</a>
+  </nav>
   <div class="notice">
     <strong>Hypothetical and advisory only.</strong>
     <p>This page runs entirely on this device. It cannot monitor or control hardware, establish safety, or approve an action. Every verdict shown is a local simulation of the Galactus-255 Hardened v2, A101 and P0/P1 rules, not a live reading.</p>
@@ -387,7 +395,7 @@
 
   <footer class="muted">
     <p>Runs entirely in this page without a network connection once cached. Results are advisory simulation output only.</p>
-    <p>Design by Brian Joseph Durgin.</p>
+    <p>Design by Brian Joseph Durgin. Code by Muse, built with help from @grok.</p>
   </footer>
 <section id="c-engine-panel">
   <h2>C engine verdicts - Plane Base Omega C core, in this page</h2>

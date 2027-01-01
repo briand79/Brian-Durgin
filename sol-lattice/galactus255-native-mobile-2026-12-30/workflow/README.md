@@ -8,6 +8,12 @@ Path: `workflow`.
 
 Read the parent package [README.md](../README.md) for the scaffold overview, build notes, and verification status.
 
+`build-ios.yml` is the package's iOS workflow template; the active copy is
+`.github/workflows/build-ios.yml`. It builds the app for the iOS Simulator SDK
+on `macos-15` without signing or installing it on a physical device.
+Successful runs publish `sol-lattice-ios-simulator-app` for testing with
+the macOS iOS Simulator; it is not an installable iPhone release.
+
 <!-- directory-navigation:start -->
 ## Start here
 

@@ -80,6 +80,21 @@ class DownloadPartsTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "exceeds the part-size limit"):
             build_parts.partition_files({"one/file.bin": 11}, max_part_bytes=10)
 
+    def test_default_limit_preserves_large_research_document_intact(self):
+        entries = {
+            "complete.md": {"data": b"x" * 2615020, "mode": 0o100644},
+            "notes.md": {"data": b"notes\n", "mode": 0o100644},
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            parts = build_parts.create_archives(entries, tmp)
+            self.assertEqual(len(parts), 1)
+            self.assertLessEqual(parts[0]["source_bytes"], build_parts.MAX_PART_BYTES)
+            with zipfile.ZipFile(pathlib.Path(tmp) / parts[0]["name"]) as archive:
+                self.assertEqual(
+                    archive.read(build_parts.ARCHIVE_ROOT + "/complete.md"),
+                    entries["complete.md"]["data"],
+                )
+
     def test_failed_zip_write_preserves_existing_archive(self):
         with tempfile.TemporaryDirectory() as tmp:
             archive = pathlib.Path(tmp) / "part.zip"

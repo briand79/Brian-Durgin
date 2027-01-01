@@ -30,6 +30,10 @@ BANDS = (
 KEY_HEX = "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
 AEAD_NONCE_HEX = "070000004041424344454647"
 NODE = shutil.which("node")
+SIMULATOR_LINKS = (
+    ("a", "href", "https://briand79.github.io/Brian-Durgin/phone_simulator_omega_prime.html"),
+    ("a", "href", "https://briand79.github.io/Brian-Durgin/laptop-scenario.html"),
+)
 
 
 def find_up(rel):
@@ -119,6 +123,24 @@ def parse_page(path):
     p.feed(text)
     p.close()
     return text, p
+
+
+@pytest.mark.parametrize("path", (
+    NEW_HTML,
+    EXISTING_DIR / "phone_simulator.html",
+    EXISTING_DIR / "laptop_scenario.html",
+))
+def test_simulator_shortcuts_are_visible_before_tools(path):
+    text, _ = parse_page(path)
+    nav = re.search(r'<nav\b[^>]*aria-label="Simulator shortcuts"[^>]*>(.*?)</nav>', text, re.S)
+    assert nav is not None
+    assert text.index("<main>") < nav.start() < nav.end() < text.index("<section")
+    assert "hidden" not in nav.group(0)
+    parser = PageParser()
+    parser.feed(nav.group(0))
+    assert parser.refs == list(SIMULATOR_LINKS)
+    assert ">Phone simulator</a>" in nav.group(0)
+    assert ">Laptop simulator</a>" in nav.group(0)
 
 
 def run_node(args, stdin=None):
@@ -267,6 +289,8 @@ def test_existing_pages_have_no_broken_references(name):
     path = EXISTING_DIR / name
     _, p = parse_page(path)
     for tag, key, ref in p.refs:
+        if (tag, key, ref) in SIMULATOR_LINKS:
+            continue
         if ref.startswith(chr(35)):
             assert ref[1:] in p.ids, ref
             continue
@@ -342,6 +366,8 @@ def test_new_page_offline_no_external_or_broken_references():
     csp = [m.get("content", "") for m in p.metas if m.get("http-equiv") == "Content-Security-Policy"]
     assert csp and "default-src 'none'" in csp[0]
     for tag, key, ref in p.refs:
+        if (tag, key, ref) in SIMULATOR_LINKS:
+            continue
         if ref.startswith(chr(35)):
             assert ref[1:] in p.ids
             continue

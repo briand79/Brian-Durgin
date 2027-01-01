@@ -110,6 +110,14 @@ jobs:
       - name: Run aggregate C, Python, and RTL simulations
         run: bash sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/run_all_tests.sh
 
+      - name: Verify C Omega simulator bundles and console
+        run: |
+          make -C sol-lattice/comega-simulator-os-2027-01-01 check-simulators
+          python -m pytest -q \
+            sol-lattice/comega-simulator-os-2027-01-01/tests/test_comega_console.py::test_bundled_simulator_pages_match_published_sources \
+            sol-lattice/comega-simulator-os-2027-01-01/tests/test_comega_console.py::test_simulators_command_lists_all_bundled_and_hosted_pages \
+            sol-lattice/comega-simulator-os-2027-01-01/tests/test_comega_console.py::test_readme_honesty_and_python_statement
+
       - name: Run Rank 5 with ASan and UBSan
         run: make -C sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/advanced_coding_2026_12_18/rank5_stm32 clean test
 

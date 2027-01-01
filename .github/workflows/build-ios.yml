@@ -1,0 +1,67 @@
+name: Build Sol Lattice AI Omega Prime iOS app
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "sol-lattice/galactus255-native-mobile-2026-12-30/ios/**"
+      - "sol-lattice/galactus255-native-mobile-2026-12-30/make_app_icons_and_bundle.py"
+      - "sol-lattice/galactus255-native-mobile-2026-12-30/test_mobile_scaffold.py"
+      - "sol-lattice/galactus255-native-mobile-2026-12-30/workflow/build-ios.yml"
+      - "sol-lattice/sol-lattice-phone-simulator-pwa-2026-12-30/**"
+      - ".github/workflows/build-ios.yml"
+  pull_request:
+    paths:
+      - "sol-lattice/galactus255-native-mobile-2026-12-30/ios/**"
+      - "sol-lattice/galactus255-native-mobile-2026-12-30/make_app_icons_and_bundle.py"
+      - "sol-lattice/galactus255-native-mobile-2026-12-30/test_mobile_scaffold.py"
+      - "sol-lattice/galactus255-native-mobile-2026-12-30/workflow/build-ios.yml"
+      - "sol-lattice/sol-lattice-phone-simulator-pwa-2026-12-30/**"
+      - ".github/workflows/build-ios.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-ios:
+    name: Build iOS app (unsigned, simulator SDK)
+    runs-on: macos-15
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: sol-lattice/galactus255-native-mobile-2026-12-30/ios
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      - name: Build the SolLatticeOmegaPrime target without signing
+        run: |
+          xcodebuild build \
+            -project SolLatticeOmegaPrime.xcodeproj \
+            -target SolLatticeOmegaPrime \
+            -configuration Debug \
+            -sdk iphonesimulator \
+            SYMROOT="$RUNNER_TEMP/ios-build" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO
+
+      - name: Verify the app bundle was produced
+        run: |
+          APP_PATH=$(find "$RUNNER_TEMP/ios-build" -maxdepth 3 -name "SolLatticeOmegaPrime.app" | head -1)
+          if [ -z "$APP_PATH" ]; then
+            echo "SolLatticeOmegaPrime.app was not produced"
+            exit 1
+          fi
+          ls -la "$APP_PATH"
+
+      - name: Upload the unsigned simulator app
+        uses: actions/upload-artifact@v4
+        with:
+          name: sol-lattice-ios-simulator-app
+          path: ${{ runner.temp }}/ios-build/Debug-iphonesimulator/SolLatticeOmegaPrime.app
+          if-no-files-found: error

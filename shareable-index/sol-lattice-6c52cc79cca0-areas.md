@@ -8,7 +8,7 @@ Choose a section to see its file links.
 - [Files in this area](sol-lattice-6c52cc79cca0-p1.md) - 1 files
 - [chip-twelve-film-2026-12-31/](chip-twelve-film-2026-12-31-80d80f224dba-p1.md) - 6 files
 - [coding-inventories-2026-12-31/](coding-inventories-2026-12-31-12c241a642a6-p1.md) - 3 files
-- [comega-simulator-os-2027-01-01/](comega-simulator-os-2027-01-01-489f0592bb29-p1.md) - 12 files
+- [comega-simulator-os-2027-01-01/](comega-simulator-os-2027-01-01-489f0592bb29-p1.md) - 14 files
 - [galactus255-255node-network-soak-2027-01-01/](galactus255-255node-network-soak-2027-01-5cdfaf1fd569-p1.md) - 6 files
 - [galactus255-a149-option-c-application-2026-12-31/](galactus255-a149-option-c-application-20-ba9347b83ea8-p1.md) - 8 files
 - [galactus255-a149-reference-rig-2026-12-31/](galactus255-a149-reference-rig-2026-12-3-1b44a7e70b81-p1.md) - 15 files
@@ -40,7 +40,7 @@ Choose a section to see its file links.
 - [galactus255-macos-ci-2026-12-30/](galactus255-macos-ci-2026-12-30-709810e36cae-p1.md) - 5 files
 - [galactus255-mldsa87-vectorsweep-2026-12-31/](galactus255-mldsa87-vectorsweep-2026-12--4ba6b4aafbc6-p1.md) - 19 files
 - [galactus255-mldsa87-verify-2026-12-31/](galactus255-mldsa87-verify-2026-12-31-3077db63f416-p1.md) - 17 files
-- [galactus255-native-mobile-2026-12-30/](galactus255-native-mobile-2026-12-30-31d26d397199-p1.md) - 7 files
+- [galactus255-native-mobile-2026-12-30/](galactus255-native-mobile-2026-12-30-31d26d397199-p1.md) - 8 files
 - [galactus255-native-mobile-2026-12-30/android/](android-578dfa64a375-p1.md) - 50 files
 - [galactus255-native-mobile-2026-12-30/ios/](ios-804bbd6488e4-p1.md) - 38 files
 - [galactus255-native-mobile-2026-12-30/workflow/](workflow-05326bb623d7-p1.md) - 3 files
@@ -80,5 +80,6 @@ Choose a section to see its file links.
 - [galactus255-zeroize-proof-attack-2026-12-31/](galactus255-zeroize-proof-attack-2026-12-095904a455d5-p1.md) - 21 files
 - [q9-advisory-failclosed-2026-12-31/](q9-advisory-failclosed-2026-12-31-d9037abeabdb-p1.md) - 8 files
 - [q9-nine-unit-rtl-model-2026-12-31/](q9-nine-unit-rtl-model-2026-12-31-822d2ee0f140-p1.md) - 13 files
+- [q9-phase-fault-rtl-2027-01-01/](q9-phase-fault-rtl-2027-01-01-7c7560422eaf-p1.md) - 13 files
 - [q9-qec-rtl-decoder-2026-12-31/](q9-qec-rtl-decoder-2026-12-31-824f2ae2afe6-p1.md) - 10 files
-- [sol-lattice-phone-simulator-pwa-2026-12-30/](sol-lattice-phone-simulator-pwa-2026-12--414581239610-p1.md) - 13 files
+- [sol-lattice-phone-simulator-pwa-2026-12-30/](sol-lattice-phone-simulator-pwa-2026-12--414581239610-p1.md) - 14 files

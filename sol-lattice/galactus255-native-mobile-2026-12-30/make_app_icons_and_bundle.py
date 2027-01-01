@@ -4,9 +4,12 @@ import os
 import shutil
 from PIL import Image, ImageDraw
 
-BASE = "/workspace/galactus_native_mobile_pr95_2026-12-30"
-SRC = os.path.join(BASE, "src")
-PWA = "/workspace/galactus_phone_sim_pr94_2026-12-30/deliverables"
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO_ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+SRC = HERE
+PWA = os.path.join(
+    REPO_ROOT, "sol-lattice", "sol-lattice-phone-simulator-pwa-2026-12-30"
+)
 
 
 def emblem(size, scale_art=1.0):

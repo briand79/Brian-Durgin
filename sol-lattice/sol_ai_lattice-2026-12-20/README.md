@@ -468,7 +468,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 21 tracked files and 7 tracked subfolders.
+This folder contains 22 tracked files and 7 tracked subfolders.
 
 ## Index
 
@@ -498,6 +498,7 @@ This folder contains 21 tracked files and 7 tracked subfolders.
 - [sol_ai_lattice.py](sol_ai_lattice.py)
 - [sol_lattice_demo.py](sol_lattice_demo.py)
 - [sol_lattice_visual.py](sol_lattice_visual.py)
+- [test_c_engine_wiring_pages.py](test_c_engine_wiring_pages.py)
 - [test_event_horizon_available_sources.py](test_event_horizon_available_sources.py)
 - [test_laptop_scenario_profiles.py](test_laptop_scenario_profiles.py)
 - [test_phone_read_only_status.py](test_phone_read_only_status.py)
