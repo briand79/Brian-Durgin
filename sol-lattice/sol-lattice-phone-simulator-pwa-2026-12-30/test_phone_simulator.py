@@ -149,6 +149,63 @@ def run_node(args, stdin=None):
     return subprocess.run([NODE] + args, input=stdin, capture_output=True, text=True, timeout=120)
 
 
+@pytest.mark.parametrize("button_id", ("report-print", "audit-print", "sec-full-report"))
+def test_reports_print_only_after_explicit_click(button_id):
+    _, page = parse_page(NEW_HTML)
+    ui = next(body for _, body in page.scripts if "const guard =" in body)
+    prefix = ui.split("  const tbody =", 1)[0]
+    handler = re.search(
+        r'  (?:guard|bindAction)\("' + re.escape(button_id) + r'", \(\) => \{.*?\n  \}\);',
+        ui, re.S,
+    )
+    assert handler is not None
+    fixture = """
+const elements = {};
+let printCalls = 0;
+globalThis.window = {print() { printCalls++; }};
+globalThis.document = {
+  getElementById(id) {
+    if (!elements[id]) elements[id] = {
+      value: "test", checked: false, textContent: "", listeners: {},
+      addEventListener(event, callback) { this.listeners[event] = callback; }
+    };
+    return elements[id];
+  }
+};
+globalThis.SolLatticePhoneSim = {
+  profileFacility() { return {name: "Test facility"}; },
+  profileDept() { return {name: "Test department"}; },
+  shiftReport() { return "Shift report"; },
+  reportExtras() { return "Sector report"; },
+  auditWalkthrough() { return {}; },
+  auditSheet() { return "Audit report"; }
+};
+"""
+    context = """
+  const facLedger = {entries: []};
+  function curFac() { return GET_ELEMENT("fac-facility").value; }
+  function curDept() { return GET_ELEMENT("fac-department").value; }
+"""
+    checks = """
+  const initial = {printCalls, report: GET_ELEMENT("report-output").textContent};
+  const button = GET_ELEMENT(BUTTON_ID);
+  if (button.listeners.click) button.listeners.click();
+  console.log(JSON.stringify({
+    initial, printCalls, report: GET_ELEMENT("report-output").textContent,
+    error: GET_ELEMENT("fac-status").textContent
+  }));
+})();
+""".replace("BUTTON_ID", json.dumps(button_id))
+    script = (fixture + prefix + context + handler.group(0) + checks).replace("GET_ELEMENT", chr(36))
+    result = run_node(["-"], script)
+    assert result.returncode == 0, result.stderr
+    output = json.loads(result.stdout)
+    assert output["initial"] == {"printCalls": 0, "report": ""}
+    assert output["printCalls"] == 1
+    assert output["report"]
+    assert output["error"] == ""
+
+
 def core_script():
     _, p = parse_page(NEW_HTML)
     for attrs, body in p.scripts:

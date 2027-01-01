@@ -12149,6 +12149,7 @@ if (typeof module !== "undefined" && module.exports) { module.exports = SolCEngi
   const $ = id => document.getElementById(id);
   const setText = (id, text, cls) => { const el = $(id); el.textContent = text; el.className = cls || ""; };
   const guard = (id, fn) => { try { fn(); } catch (e) { setText(id, "Refused: " + e.message, "error"); } };
+  const bindAction = (id, fn) => $(id).addEventListener("click", () => guard("fac-status", fn));
 
   const tbody = $("band-table").querySelector("tbody");
   for (const b of S.BANDS) {
@@ -12300,14 +12301,14 @@ if (typeof module !== "undefined" && module.exports) { module.exports = SolCEngi
     el.textContent = Object.keys(by).map(b => b + ": " + by[b].length + (by[b].length ? " — " + by[b].map(e => e.summary).join(" | ") : "")).join("\n");
   }
 
-  guard("fac-drill-run", () => {
+  bindAction("fac-drill-run", () => {
     const r = S.runDrill(curFac(), curDept(), Number($("fac-scenario").value), facLedger);
     facLastDrill = r;
     $("fac-drill-result").textContent = r.steps.map((s, i) => (i + 1) + ". act " + s.act + " (" + s.name + ") [" + s.band + "] " + s.label + " — " + s.verdict + " (code 0x" + s.code.toString(16).padStart(2, "0") + ")").join("\n") + "\nDrill " + (r.passed ? "passed" : "had refusals — see the ledger and the explainer");
     renderLedger();
   });
 
-  guard("fac-cascade-run", () => {
+  bindAction("fac-cascade-run", () => {
     const r = S.runCascade(curFac(), curDept(), Number($("fac-cascade").value), facLedger);
     let shown = 0;
     $("fac-drill-result").textContent = "";
@@ -12325,7 +12326,7 @@ if (typeof module !== "undefined" && module.exports) { module.exports = SolCEngi
   $("fac-department").addEventListener("change", renderDept);
 
   let envSeq = 5000;
-  guard("env-admit", () => {
+  bindAction("env-admit", () => {
     const sig = $("env-sig").value;
     envSeq += 1;
     const r = facGate.check(sig === "plaintext"
@@ -12349,14 +12350,14 @@ if (typeof module !== "undefined" && module.exports) { module.exports = SolCEngi
     }
   }
 
-  guard("qd-run", () => {
+  bindAction("qd-run", () => {
     const approvals = Array.from(document.querySelectorAll("#qd-seats input:checked")).map(cb => Number(cb.dataset.node));
     const r = S.quorumDrill(approvals, facLedger);
     setText("qd-result", (r.ok ? "PROCEEDS: " : "DENY quorum (0x0A): ") + r.count + " valid approvals across " + r.blocs_present + " blocs. Seat 3: " + r.seat_record[2].state + ". Seat 8: " + r.seat_record[7].state + ".", r.ok ? "ok" : "deny");
     renderLedger();
   });
 
-  guard("wave-run", () => {
+  bindAction("wave-run", () => {
     const r = S.allStopWave(curFac(), curDept(), facLedger);
     $("wave-result").textContent = r.stops.map(s => "act " + s.act + " (" + s.name + ") stopped at about " + s.ms + " ms (illustrative)").join("\n") + "\n" + r.paper_note;
     renderLedger();
@@ -12369,9 +12370,9 @@ if (typeof module !== "undefined" && module.exports) { module.exports = SolCEngi
       renderLedger();
     };
   }
-  guard("rt-replay", rtHandler("replay"));
-  guard("rt-forged", rtHandler("forged"));
-  guard("rt-rogue", rtHandler("rogue"));
+  bindAction("rt-replay", rtHandler("replay"));
+  bindAction("rt-forged", rtHandler("forged"));
+  bindAction("rt-rogue", rtHandler("rogue"));
 
   let replayObj = null;
   function replayShow() {
@@ -12380,18 +12381,18 @@ if (typeof module !== "undefined" && module.exports) { module.exports = SolCEngi
     Array.from($("ledger-list").children).forEach((li, i) => li.className = cur && i === cur.seq - 1 ? "current" : "");
     setText("replay-status", cur ? "Entry " + cur.seq + " of " + facLedger.entries.length + ": [" + cur.kind + " / " + cur.band + "] " + cur.summary : "The ledger is empty.");
   }
-  guard("replay-prev", () => { replayObj = S.createReplay(facLedger.entries); replayShow(); });
-  guard("replay-next", () => { if (replayObj) replayObj.next(); replayShow(); });
-  guard("replay-play", () => { replayObj = S.createReplay(facLedger.entries); replayShow(); });
-  guard("alarms-refresh", renderAlarms);
+  bindAction("replay-prev", () => { replayObj = S.createReplay(facLedger.entries); replayShow(); });
+  bindAction("replay-next", () => { if (replayObj) replayObj.next(); replayShow(); });
+  bindAction("replay-play", () => { replayObj = S.createReplay(facLedger.entries); replayShow(); });
+  bindAction("alarms-refresh", renderAlarms);
 
-  guard("report-print", () => {
+  bindAction("report-print", () => {
     const meta = {facility: S.profileFacility(curFac()).name, department: S.profileDept(curFac(), curDept()).name};
     $("report-output").textContent = S.shiftReport(facLedger.entries, meta);
     window.print();
   });
 
-  guard("trend-run", () => {
+  bindAction("trend-run", () => {
     const t = S.computeTrend(curFac(), curDept(), $("trend-disturb").checked);
     const max = Math.max.apply(null, t.points.concat([t.limit])) * 1.1;
     const pts = t.points.map((v, i) => (i * 26 + 30) + "," + (190 - (v / max) * 170)).join(" ");
@@ -12400,14 +12401,14 @@ if (typeof module !== "undefined" && module.exports) { module.exports = SolCEngi
     setText("trend-status", t.parameter + " (" + t.unit + "), limit " + t.limit + ": " + (t.crossed ? "the line CROSSES the limit at point " + (t.crossIndex + 1) + " of 24" : "the line stays inside the limit for all 24 points") + (t.disturbed ? " (disturbed, drill conditions)" : " (calm)"), t.crossed ? "deny" : "ok");
   });
 
-  guard("ho-sign", () => {
+  bindAction("ho-sign", () => {
     const r = facHandover.sign(facLedger, $("ho-sig").value);
     if ($("ho-tamper").checked) facLedger.append("note", "monitoring", "An operator changed a setting after the handover was signed (tamper test)", "info");
     setText("ho-result", "Signed. Ledger digest " + r.digest + ", signature state: " + r.signature + " (modeled simulation step).");
     renderLedger();
   });
 
-  guard("ho-verify", () => {
+  bindAction("ho-verify", () => {
     const r = facHandover.verify(facLedger);
     setText("ho-result", (r.ok ? "Handover accepted: " : "Handover REFUSED: ") + r.reason, r.ok ? "ok" : "deny");
     renderLedger();
@@ -12423,7 +12424,7 @@ if (typeof module !== "undefined" && module.exports) { module.exports = SolCEngi
   $("link-a").value = "power/control-room";
   $("link-b").value = "water/intake-treatment";
 
-  guard("link-run", () => {
+  bindAction("link-run", () => {
     const a = $("link-a").value.split("/");
     const b = $("link-b").value.split("/");
     const r = S.linkSites(a[0], a[1], b[0], b[1], {dropAt: Number($("link-drop").value), exchanges: 6}, facLedger);
@@ -12431,7 +12432,7 @@ if (typeof module !== "undefined" && module.exports) { module.exports = SolCEngi
     renderLedger();
   });
 
-  guard("score-run", () => {
+  bindAction("score-run", () => {
     if (!facLastDrill) { setText("score-result", "Run a drill first, then score it.", "deny"); return; }
     const refusals = facLastDrill.steps.filter(s => !s.pass).length;
     const r = S.traineeScore({stepsTotal: facLastDrill.steps.length, stepsPassed: facLastDrill.steps.filter(s => s.pass).length, refusalsTotal: refusals, refusalsHandled: refusals, responseMs: Number($("score-response").value), parMs: Number($("score-par").value)});
@@ -12444,22 +12445,22 @@ if (typeof module !== "undefined" && module.exports) { module.exports = SolCEngi
     const p = facCustom.profile();
     $("custom-list").innerHTML = p.nodes.map(n => "<li>act " + n.act + " — " + n.name + " (" + n.band + ")</li>").join("");
   }
-  guard("custom-add", () => {
+  bindAction("custom-add", () => {
     try {
       const n = facCustom.add($("custom-name").value, $("custom-band").value, Number($("custom-act").value));
       setText("custom-result", "Placed " + n.name + " at act " + n.act + " (" + n.band + ").", "ok");
     } catch (e) { setText("custom-result", "Refused: " + String(e && e.message || e), "deny"); }
     renderCustom();
   });
-  guard("custom-clear", () => { facCustom.clear(); renderCustom(); setText("custom-result", "Custom profile cleared."); });
+  bindAction("custom-clear", () => { facCustom.clear(); renderCustom(); setText("custom-result", "Custom profile cleared."); });
 
-  guard("audit-run", () => {
+  bindAction("audit-run", () => {
     const state = {effects: $("audit-change").checked ? 0x81 : 0x80, unreviewed_change: $("audit-unlogged").checked, traversal_short: $("audit-traversal").checked};
     const w = S.auditWalkthrough(state);
     const meta = {facility: S.profileFacility(curFac()).name, department: S.profileDept(curFac(), curDept()).name};
     $("audit-result").textContent = S.auditSheet(w, meta);
   });
-  guard("audit-print", () => {
+  bindAction("audit-print", () => {
     const state = {effects: $("audit-change").checked ? 0x81 : 0x80, unreviewed_change: $("audit-unlogged").checked, traversal_short: $("audit-traversal").checked};
     const w = S.auditWalkthrough(state);
     const meta = {facility: S.profileFacility(curFac()).name, department: S.profileDept(curFac(), curDept()).name};
@@ -12467,12 +12468,12 @@ if (typeof module !== "undefined" && module.exports) { module.exports = SolCEngi
     window.print();
   });
 
-  guard("wo-create", () => {
+  bindAction("wo-create", () => {
     facWO = S.createWorkOrder(curFac(), curDept(), Number($("fac-scenario").value), 0, facLedger);
     $("wo-result").textContent = "Work order " + facWO.id + "\nItem: " + facWO.item + " (act " + facWO.act + ")\nFault: " + facWO.fault + "\nIsolation steps:\n" + facWO.isolation.map((s, i) => (i + 1) + ". " + s).join("\n") + "\nStatus: " + facWO.status;
     renderLedger();
   });
-  guard("wo-sign", () => {
+  bindAction("wo-sign", () => {
     if (!facWO) { setText("wo-result", "Raise a work order first.", "deny"); return; }
     const r = S.signOffWorkOrder(facWO, {signature: $("wo-sig").value}, facLedger);
     $("wo-result").textContent = (r.admitted ? "Signed off: " : "Sign-off REFUSED: ") + r.reason + "\nWork order status: " + r.work_order.status;
@@ -12483,7 +12484,7 @@ if (typeof module !== "undefined" && module.exports) { module.exports = SolCEngi
   for (let c = 0; c <= 14; c++) explainKeys.push("law-" + c);
   for (const k of ["aead-missing", "aead-fail", "sig-missing", "sig-invalid", "replay", "not-enrolled", "quorum", "handover-mismatch", "handover-sig", "link-down", "custom-band", "sol0"]) explainKeys.push(k);
   $("explain-select").innerHTML = explainKeys.map(k => "<option value=\"" + k + "\">" + k + "</option>").join("");
-  guard("explain-run", () => {
+  bindAction("explain-run", () => {
     const x = S.explainRefusal($("explain-select").value);
     $("explain-out").textContent = x.plain + "\nRule: " + x.rule;
   });
@@ -12546,27 +12547,27 @@ if (typeof module !== "undefined" && module.exports) { module.exports = SolCEngi
     renderLedger();
   });
 
-  guard("sec-population-set", () => {
+  bindAction("sec-population-set", () => {
     const r = S.setPopulation(secBoard, facLedger, {sector: $("sec-sector").value}, Number($("sec-population").value));
     setText("sec-status", "Served population set to " + r.value + " " + r.unit + ".");
     renderLedger();
   });
 
-  guard("sec-cross-run", () => {
+  bindAction("sec-cross-run", () => {
     const r = S.runCrossCascade(Number($("sec-cross").value), facLedger);
     $("sec-cross-out").textContent = r.steps.map((st, i) => (i + 1) + ". [" + st.sectorName + " / act " + st.act + " / " + st.band + "] " + st.text).join("\n");
     setText("sec-status", "Cross-sector cascade '" + r.name + "' ran across " + r.steps.length + " steps; every step is in the ledger under its sector.");
     renderLedger();
   });
 
-  guard("sec-weather-run", () => {
+  bindAction("sec-weather-run", () => {
     const r = S.runWeatherEvent(Number($("sec-weather").value), secBoard, facLedger);
     $("sec-weather-out").textContent = r.effects.map(ef => ef.sectorName + ": " + ef.parameter + " set to " + ef.value + " — " + (ef.inRange ? "inside its normal range" : "OUTSIDE its normal range, alarm in the " + ef.band + " band")).join("\n");
     setText("sec-status", "Weather '" + r.name + "' rolled across " + r.effects.length + " sector gauges; effects are in the ledger at every sector touched.");
     renderLedger();
   });
 
-  guard("sec-full-report", () => {
+  bindAction("sec-full-report", () => {
     const meta = {facility: S.profileFacility($("fac-facility").value).name, department: S.profileDept($("fac-facility").value, $("fac-department").value).name};
     $("report-output").textContent = S.shiftReport(facLedger.entries, meta) + "\n" + S.reportExtras(facLedger.entries);
     window.print();
@@ -12588,25 +12589,25 @@ if (typeof module !== "undefined" && module.exports) { module.exports = SolCEngi
     $("sup-movements").textContent = supStore.movements.length ? supStore.movements.map(m => m.id + ": " + m.qty + " of " + m.name + " for " + m.scope + " — " + m.status).join("\n") : "No resupply movements yet.";
   }
 
-  guard("sup-set", () => {
+  bindAction("sup-set", () => {
     const r = S.setSupplyLevel(supStore, facLedger, $("sup-scope").value, $("sup-item").value, Number($("sup-set-value").value));
     setText("sup-status", "Level set to " + r.level + ".");
     renderSupplyLevel(); renderLedger();
   });
 
-  guard("sup-consume", () => {
+  bindAction("sup-consume", () => {
     const r = S.consumeSupply(supStore, facLedger, $("sup-scope").value, $("sup-item").value);
     setText("sup-status", r.out ? "The store is OUT — the consequence is in the ledger under a protection-band alarm." : (r.low ? "The store is low — order resupply." : "Drill draw taken; level now " + r.level + "."), r.out || r.low ? "deny" : "ok");
     renderSupplyLevel(); renderLedger();
   });
 
-  guard("sup-order", () => {
+  bindAction("sup-order", () => {
     const mv = S.orderResupply(supStore, facLedger, $("sup-scope").value, $("sup-item").value, Number($("sup-qty").value));
     setText("sup-status", "Transport movement " + mv.id + " ordered.");
     renderSupplies(); renderLedger();
   });
 
-  guard("sup-advance", () => {
+  bindAction("sup-advance", () => {
     const mv = supStore.movements.find(m => m.status !== "delivered");
     if (!mv) { setText("sup-status", "No movement waiting to advance."); return; }
     const r = S.advanceResupply(supStore, facLedger, mv.id);
