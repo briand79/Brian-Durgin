@@ -1,4 +1,4 @@
-4fe5ea5074cf102ba17a4b7b5c9fcedbe9afcecd18bb6d54da01b372686a6901  ./README.md
+60e62f8fa3ff1a31382a6f3cb75c6446507068c8206a78e6aa46742de5a2aeb8  ./README.md
 591b13a66d41869e526cf4e4edd0967c79fb6eacb1a917584967a89b297ec4d6  ./android/.gitignore
 445b831a19638dc5f3061659a0fddb9cbf8adea80399155e62926245c1b96662  ./android/README.md
 34971816867252f49d3d7f74f275692565f96bfcda9e74f0a93635a7816188b0  ./android/app/README.md
@@ -12,9 +12,9 @@ be0b9d5e7879745056f10c80553818f9501578f43fc79dc4df14e0f1875dd99c  ./android/app/
 60a5616df67c586f3289cc4a5db9d5f141c4e1c359fc25caf979a8be50f30d7e  ./android/app/src/main/assets/www/icons/apple-touch-icon.png
 54350b752a073cd9fe3b01428082e2ccc71e8920ee823d6c0119c17cf326709d  ./android/app/src/main/assets/www/icons/icon-192.png
 6804c19101d529b04bf55bf2a0ee95362b8cc8f259559b639e08d665674b6b3a  ./android/app/src/main/assets/www/icons/icon-512.png
-f508b43b899d82fcfb6bf7bb214005a389fcdb7810db55c7f0f3b61563bc038d  ./android/app/src/main/assets/www/index.html
+3d2c56fa4351fc513a639b409c2a711a6532d360e1a20e20ddc79732fc184c20  ./android/app/src/main/assets/www/index.html
 49438fff0179891328b8188b70242a86e46fc22738e3c61625b0bd1b8a8894b2  ./android/app/src/main/assets/www/manifest.webmanifest
-f508b43b899d82fcfb6bf7bb214005a389fcdb7810db55c7f0f3b61563bc038d  ./android/app/src/main/assets/www/phone_simulator_omega_prime.html
+3d2c56fa4351fc513a639b409c2a711a6532d360e1a20e20ddc79732fc184c20  ./android/app/src/main/assets/www/phone_simulator_omega_prime.html
 9774cd67a60088f88aedfd3e6a0fc98c8e9a165ea0383f94407c2ca74e0e60ca  ./android/app/src/main/assets/www/sw.js
 5ce0a44fa193bffff3793fc73a29610d5739895333ed60c50270b5ef2da08fdb  ./android/app/src/main/java/README.md
 99c15bedaff62339eabb1c2675e898d336fe96e42b8fef764de5534a8c2c5b1a  ./android/app/src/main/java/com/README.md
@@ -83,13 +83,14 @@ be0b9d5e7879745056f10c80553818f9501578f43fc79dc4df14e0f1875dd99c  ./ios/SolLatti
 60a5616df67c586f3289cc4a5db9d5f141c4e1c359fc25caf979a8be50f30d7e  ./ios/SolLatticeOmegaPrime/www/icons/apple-touch-icon.png
 54350b752a073cd9fe3b01428082e2ccc71e8920ee823d6c0119c17cf326709d  ./ios/SolLatticeOmegaPrime/www/icons/icon-192.png
 6804c19101d529b04bf55bf2a0ee95362b8cc8f259559b639e08d665674b6b3a  ./ios/SolLatticeOmegaPrime/www/icons/icon-512.png
-f508b43b899d82fcfb6bf7bb214005a389fcdb7810db55c7f0f3b61563bc038d  ./ios/SolLatticeOmegaPrime/www/index.html
+3d2c56fa4351fc513a639b409c2a711a6532d360e1a20e20ddc79732fc184c20  ./ios/SolLatticeOmegaPrime/www/index.html
 49438fff0179891328b8188b70242a86e46fc22738e3c61625b0bd1b8a8894b2  ./ios/SolLatticeOmegaPrime/www/manifest.webmanifest
-f508b43b899d82fcfb6bf7bb214005a389fcdb7810db55c7f0f3b61563bc038d  ./ios/SolLatticeOmegaPrime/www/phone_simulator_omega_prime.html
+3d2c56fa4351fc513a639b409c2a711a6532d360e1a20e20ddc79732fc184c20  ./ios/SolLatticeOmegaPrime/www/phone_simulator_omega_prime.html
 9774cd67a60088f88aedfd3e6a0fc98c8e9a165ea0383f94407c2ca74e0e60ca  ./ios/SolLatticeOmegaPrime/www/sw.js
 741affa22554b37e60fefe1475ec7a8c9a73d302fd391219542498a03158bc3c  ./make_app_icons_and_bundle.py
 d44469cf9062d5df570c0211e5519da8bc885459d39e21ec689e6f8d1e9d2985  ./omega_audit.txt
 12cdff7fe74d8afbf54e8658449f17fca55fca2fc8d3d47863d5cc29b01109f0  ./pytest_mobile_scaffold.log
+ff802d27002f81dc42185f37af318a3072325fafb4fb84b2f9f8794eaa0340a6  ./test_c_engine_wiring.py
 5beab2bb81fb98f99f9ed2690dfb52cff427823760d586227395ed67b87d1e9e  ./test_mobile_profiles.py
 5911efcde72ae1b41b9555906cb61abd8ffed7fc4f601e448bbe00a6b4b56a10  ./test_mobile_scaffold.py
 268452fbc8d6b789060f8fb62e671db802a59824371785ffcea64d545ab3f8ab  ./workflow/README.md

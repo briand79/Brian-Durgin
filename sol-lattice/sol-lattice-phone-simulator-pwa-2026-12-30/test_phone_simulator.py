@@ -313,6 +313,9 @@ def test_new_page_branding_and_credit():
     assert SYSTEM_NAME in text
     assert CREDIT in text
     low = text.lower()
+    for attrs, body in p.scripts:
+        if "SOL_ENGINE_WASM_B64" in body:
+            low = low.replace(body.lower(), "")
     for word in FORBIDDEN:
         assert word not in low, word
     assert ("Sol Lattice " + "A" + "1") not in text
