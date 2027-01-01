@@ -1,5 +1,5 @@
 // mldsa87_verify_top: on-chip ML-DSA-87 (FIPS 204) signature VERIFY core.
-// Design by Brian Joseph Durgin. Code by Muse.
+// Design by Brian Joseph Durgin.
 // Verify only: no key generation, no signing.
 // Parameter set ML-DSA-87: q = 8380417, n = 256, k = 8, l = 7, d = 13,
 // tau = 60, beta = 120, gamma1 = 2^19, gamma2 = (q-1)/32 = 261888,

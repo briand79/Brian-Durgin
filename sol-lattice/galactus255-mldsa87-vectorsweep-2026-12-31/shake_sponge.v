@@ -1,5 +1,5 @@
 // shake_sponge: byte-serial Keccak sponge for SHAKE128, SHAKE256 and SHA3-256.
-// Design by Brian Joseph Durgin. Code by Muse.
+// Design by Brian Joseph Durgin.
 // mode 0: SHAKE128 (rate 168, suffix 0x1F)
 // mode 1: SHAKE256 (rate 136, suffix 0x1F)
 // mode 2: SHA3-256 (rate 136, suffix 0x06)

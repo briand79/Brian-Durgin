@@ -1,5 +1,5 @@
 // keccak_f1600: Keccak-f[1600] permutation, one round per clock.
-// Design by Brian Joseph Durgin. Code by Muse.
+// Design by Brian Joseph Durgin.
 // State layout: lane (x + 5*y) occupies bits [64*(x+5*y) +: 64], little-endian bytes.
 `timescale 1ns/1ps
 module keccak_f1600 (

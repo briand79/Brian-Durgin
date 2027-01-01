@@ -1,5 +1,5 @@
 // ntt_engine: in-place 256-point NTT / inverse NTT over Z_8380417 in poly_ram.
-// Design by Brian Joseph Durgin. Code by Muse.
+// Design by Brian Joseph Durgin.
 // Mirrors the FIPS 204 NTT butterfly ordering: forward uses
 // zeta = 1753^bitrev8(k) for k = 1..255 with lengths 128, 64, ..., 1;
 // inverse walks k = 255..0 with negated zetas, lengths 1, 2, ..., 128, and
