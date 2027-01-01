@@ -67,6 +67,17 @@ To use the simulator without building the apps, open the live link above, or dow
 it runs fully offline. `test_mobile_profiles.py` covers the bundled copies: byte
 identity, feature presence, and the engine running from a mobile copy.
 
+- C engine (added 2027-01-01): each of the four bundled page copies embeds
+  the Plane Base Omega C core compiled to WebAssembly (`sol_c_engine.js`,
+  package `sol-lattice/galactus255-c-engine-wasm-2027-01-01`, embedded
+  verbatim - a test proves it byte-identical to the package file). The
+  page's C engine panel shows "C engine: live" only when the module loads
+  and routes the law gate, addressability/band, 7-of-11 quorum and
+  both-required envelope admission verdicts (modeled AEAD / ML-DSA-87
+  inputs, labeled simulation) plus ledger verification through the real C
+  code; if the module cannot load, the panel says so plainly and those
+  verdicts stay disabled. Tests: `test_c_engine_wiring.py`.
+
 - Android: a Java WebView shell that loads `file:///android_asset/www/index.html`.
 - iOS: a Swift WKWebView shell that loads the bundled `www/index.html` with `loadFileURL`.
 
@@ -117,7 +128,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 7 tracked files and 3 tracked subfolders.
+This folder contains 8 tracked files and 3 tracked subfolders.
 
 ## Index
 
@@ -133,6 +144,7 @@ This folder contains 7 tracked files and 3 tracked subfolders.
 - [pytest_mobile_scaffold.log](pytest_mobile_scaffold.log)
 - [README.md](README.md)
 - [SHA256SUMS.txt](SHA256SUMS.txt)
+- [test_c_engine_wiring.py](test_c_engine_wiring.py)
 - [test_mobile_profiles.py](test_mobile_profiles.py)
 - [test_mobile_scaffold.py](test_mobile_scaffold.py)
 

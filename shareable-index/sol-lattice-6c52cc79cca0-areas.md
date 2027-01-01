@@ -40,7 +40,7 @@ Choose a section to see its file links.
 - [galactus255-macos-ci-2026-12-30/](galactus255-macos-ci-2026-12-30-709810e36cae-p1.md) - 5 files
 - [galactus255-mldsa87-vectorsweep-2026-12-31/](galactus255-mldsa87-vectorsweep-2026-12--4ba6b4aafbc6-p1.md) - 19 files
 - [galactus255-mldsa87-verify-2026-12-31/](galactus255-mldsa87-verify-2026-12-31-3077db63f416-p1.md) - 17 files
-- [galactus255-native-mobile-2026-12-30/](galactus255-native-mobile-2026-12-30-31d26d397199-p1.md) - 7 files
+- [galactus255-native-mobile-2026-12-30/](galactus255-native-mobile-2026-12-30-31d26d397199-p1.md) - 8 files
 - [galactus255-native-mobile-2026-12-30/android/](android-578dfa64a375-p1.md) - 50 files
 - [galactus255-native-mobile-2026-12-30/ios/](ios-804bbd6488e4-p1.md) - 38 files
 - [galactus255-native-mobile-2026-12-30/workflow/](workflow-05326bb623d7-p1.md) - 3 files
@@ -81,4 +81,4 @@ Choose a section to see its file links.
 - [q9-advisory-failclosed-2026-12-31/](q9-advisory-failclosed-2026-12-31-d9037abeabdb-p1.md) - 8 files
 - [q9-nine-unit-rtl-model-2026-12-31/](q9-nine-unit-rtl-model-2026-12-31-822d2ee0f140-p1.md) - 13 files
 - [q9-qec-rtl-decoder-2026-12-31/](q9-qec-rtl-decoder-2026-12-31-824f2ae2afe6-p1.md) - 10 files
-- [sol-lattice-phone-simulator-pwa-2026-12-30/](sol-lattice-phone-simulator-pwa-2026-12--414581239610-p1.md) - 13 files
+- [sol-lattice-phone-simulator-pwa-2026-12-30/](sol-lattice-phone-simulator-pwa-2026-12--414581239610-p1.md) - 14 files

@@ -23,9 +23,14 @@ jobs:
       - name: Install test dependencies
         run: python -m pip install pytest pillow cryptography pyyaml
       - name: Run phone simulator suite
-        run: python -m pytest -v sol-lattice/sol-lattice-phone-simulator-pwa-2026-12-30/test_phone_simulator.py
+        run: |
+          python -m pytest -v \
+            sol-lattice/sol-lattice-phone-simulator-pwa-2026-12-30/test_phone_simulator.py \
+            sol-lattice/sol-lattice-phone-simulator-pwa-2026-12-30/test_c_engine_wiring.py \
+            sol-lattice/sol_ai_lattice-2026-12-20/test_c_engine_wiring_pages.py
       - name: Verify native mobile bundle parity
         run: |
           python -m pytest -v \
             sol-lattice/galactus255-native-mobile-2026-12-30/test_mobile_scaffold.py \
-            sol-lattice/galactus255-native-mobile-2026-12-30/test_mobile_profiles.py
+            sol-lattice/galactus255-native-mobile-2026-12-30/test_mobile_profiles.py \
+            sol-lattice/galactus255-native-mobile-2026-12-30/test_c_engine_wiring.py

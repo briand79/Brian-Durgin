@@ -371,6 +371,11 @@ def test_ios_build_workflow_is_active_and_unsigned():
     assert "-sdk iphonesimulator" in runs
     assert "CODE_SIGNING_ALLOWED=NO" in runs
     assert "SolLatticeOmegaPrime.app was not produced" in runs
+    assert 'SYMROOT="' + chr(36) + 'RUNNER_TEMP/ios-build"' in runs
+    assert "-derivedDataPath" not in runs
+    upload = next(step for step in job["steps"] if step.get("uses") == "actions/upload-artifact@v4")
+    assert upload["with"]["path"].endswith("/ios-build/Debug-iphonesimulator/SolLatticeOmegaPrime.app")
+    assert upload["with"]["if-no-files-found"] == "error"
 
 
 def python_files():

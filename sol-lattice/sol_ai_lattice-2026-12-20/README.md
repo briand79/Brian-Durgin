@@ -67,6 +67,17 @@ Tests: `test_phone_simulator_profiles.py` covers the root simulator page and
 `test_laptop_scenario_profiles.py` covers the laptop page (original scenario-link
 behavior kept, full extension present and running).
 
+C engine (added 2027-01-01): both pages embed the Plane Base Omega C core
+compiled to WebAssembly (`sol_c_engine.js`, package
+`sol-lattice/galactus255-c-engine-wasm-2027-01-01`, embedded verbatim inside
+the existing script blocks - the root page keeps its single `<script>` tag).
+Each page's C engine panel shows "C engine: live" only when the module loads
+and routes the law gate, addressability/band, 7-of-11 quorum and
+both-required envelope admission verdicts (modeled AEAD / ML-DSA-87 inputs,
+labeled simulation; no keys are in the pages) plus ledger verification
+through the real C code; if the module cannot load, the panel says so plainly
+and those verdicts stay disabled. Tests: `test_c_engine_wiring_pages.py`.
+
 ## Subsystem map
 
 - `sol_ai_lattice.py` and `test_sol_ai_lattice.py`: core advisory model and verification.
@@ -457,7 +468,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 21 tracked files and 7 tracked subfolders.
+This folder contains 22 tracked files and 7 tracked subfolders.
 
 ## Index
 
@@ -487,6 +498,7 @@ This folder contains 21 tracked files and 7 tracked subfolders.
 - [sol_ai_lattice.py](sol_ai_lattice.py)
 - [sol_lattice_demo.py](sol_lattice_demo.py)
 - [sol_lattice_visual.py](sol_lattice_visual.py)
+- [test_c_engine_wiring_pages.py](test_c_engine_wiring_pages.py)
 - [test_event_horizon_available_sources.py](test_event_horizon_available_sources.py)
 - [test_laptop_scenario_profiles.py](test_laptop_scenario_profiles.py)
 - [test_phone_read_only_status.py](test_phone_read_only_status.py)

@@ -18,6 +18,11 @@ bundles from their sources of record. `make check-simulators` and the
 package test suite fail if any bundled page is missing or differs from
 its source.
 
+The current sources embed the Plane Base Omega C engine
+(`sol_c_engine.js`). "C engine: live" means the simulation module loaded,
+not that hardware is connected. If the module cannot load, the pages
+disable C verdicts and display a notice instead of claiming success.
+
 Live copies, for anyone who prefers the hosted pages:
 
 - SOL Lattice Offline Simulator: https://briand79.github.io/Brian-Durgin/

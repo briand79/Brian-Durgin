@@ -3,6 +3,11 @@
 This package builds and verifies smaller downloads of the Event Horizon
 research tree. Run commands from the repository root.
 
+Each part is capped at 4 MiB of uncompressed source content. The former
+1 MiB cap could not include the complete 2.6 MB research document; the
+larger cap preserves that file intact rather than omitting or truncating it.
+Rebuild after staging research changes to keep archives and checksums current.
+
 ```powershell
 python .\event-horizon\download-parts\build_parts.py
 python -m unittest discover -s .\event-horizon\download-parts -v

@@ -92,6 +92,21 @@ What is in it:
   number; the role names above are the human-oversight names for the same seats, and
   the display groups the seats by role without changing any pass/fail behavior.
 
+## C engine in the page (added 2027-01-01)
+
+The page embeds the Plane Base Omega C core compiled to WebAssembly
+(`sol_c_engine.js`, package `sol-lattice/galactus255-c-engine-wasm-2027-01-01`,
+embedded verbatim - a test proves the embedded copy is byte-identical to
+the package file). A C engine panel at the end of the page shows
+"C engine: live" only when the module loads, and routes four verdict
+classes through the real C code: the Eight Laws gate, addressability and
+band lookup, the 7-of-11 quorum count, and envelope admission under the
+both-required rule (AEAD and ML-DSA-87 verdicts are modeled inputs,
+labeled simulation; no keys are in the page) with ledger hash-chain
+verification. If the module cannot load, the panel says so plainly and
+the C verdicts stay disabled - no page-side verdict is ever presented as
+a C verdict. Tests: `test_c_engine_wiring.py`.
+
 ## Contents
 
 - `phone_simulator_omega_prime.html`: self-contained offline phone simulator branded Sol Lattice AI Omega Prime. Keeps the existing offline sector simulation (same model, verified for parity against the existing page) and adds the six-band IPv4 node mapper (nodes 1..255, Sol 0 refused, Node 255 Science at 10.246.0.255), 17-byte binary G255 envelope builder and inspector in plaintext and ChaCha20-Poly1305 modes, All-Stop on flag bit 2 (0x04), the Eight Laws gate with final latched Law 0 and Law 1 denials, the 7-of-11 quorum with 3/3/3/2 blocs (seats are nodes 1..11; command nodes 12..15 hold no seat), and Galactus-255 Hardened v2 operator token result 6 hot-pull abort and UART 32 bit-period timeout recovery status. No external scripts, styles, fonts or CDNs.
@@ -119,7 +134,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 9 tracked files and 1 tracked subfolders.
+This folder contains 10 tracked files and 1 tracked subfolders.
 
 ## Index
 
@@ -135,6 +150,7 @@ This folder contains 9 tracked files and 1 tracked subfolders.
 - [README.md](README.md)
 - [SHA256SUMS.txt](SHA256SUMS.txt)
 - [sw.js](sw.js)
+- [test_c_engine_wiring.py](test_c_engine_wiring.py)
 - [test_facility_profiles.py](test_facility_profiles.py)
 - [test_phone_simulator.py](test_phone_simulator.py)
 

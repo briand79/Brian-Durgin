@@ -11,7 +11,7 @@ SOURCE_PREFIX = pathlib.PurePosixPath(
     "event-horizon/research"
 )
 ARCHIVE_ROOT = "event-horizon/research"
-MAX_PART_BYTES = 1024 * 1024
+MAX_PART_BYTES = 4 * 1024 * 1024
 ZIP_TIMESTAMP = (1980, 1, 1, 0, 0, 0)
 OUTPUT_DIR = pathlib.Path(__file__).resolve().parent / "downloads"
 
