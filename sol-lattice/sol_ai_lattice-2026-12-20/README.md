@@ -7,6 +7,66 @@ directories. The core Sol AI lattice is advisory-only: it models 15 planetary se
 calm-tick hold, a Q9 grid simulation, SHA-256 record seals, and an operator-chip proposal
 gate. It does not control utilities or SCADA and never requests all-stop.
 
+## The two simulator pages in plain words (updated 2027-01-01)
+
+**SOL Lattice simulator, live: https://briand79.github.io/Brian-Durgin/**
+(source `phone_simulator.html` in this folder, published as the site index)
+
+**Laptop scenario page, live: https://briand79.github.io/Brian-Durgin/laptop-scenario.html**
+(source `laptop_scenario.html` in this folder)
+
+Both pages now carry the same full simulator as the phone simulator PWA, and each is a
+single self-contained HTML file: download the file from this folder and open it in a
+browser to run it locally, fully offline. The laptop page keeps its original job as
+well: its scenario-link box at the top still reads a pasted scenario link and shows the
+inputs to copy into the desktop simulator or workbench; the full simulator panels sit
+below it. Everything here is a training and information simulation; it controls nothing
+real.
+
+What is in the simulator on both pages:
+
+- The pages' own sector simulation, unchanged, plus: an act/IP node mapper (acts 1 to
+  255; act 0 is Sol, never assigned), envelope builder and inspector, the Eight Laws
+  gate, and the 7-of-11 quorum.
+- Facility profiles: 3 facilities (Power Plant, Water Treatment Plant, Wastewater
+  Plant), 17 departments, 54 drill scenarios, band-correct equipment node maps,
+  monitored parameters, a plain explanation of each department, and what each
+  department wants from its simulator.
+- Both-required admission: AEAD and an ML-DSA-87 signature verdict must both pass (the
+  signature verdict is a modeled simulation step, labeled in the page; no real ML-DSA
+  cryptography in the page), following Brian's ruling of 2026-12-31 (PR #147).
+- An event ledger with incident replay, alarms by band, and a printable shift/incident
+  report; cascade, quorum, all-stop (paper figures of record 29.5 ms and 524.82 ms,
+  labeled as paper figures; animation timing illustrative) and red-team drills;
+  trend view, shift handover, two linked sites, trainee scoring, build-your-own
+  profiles (band-checked, Sol 0 refused), an Eight Laws auditor's walk-through,
+  work orders with envelope sign-off, and a plain-language refusal explainer.
+- The 15 sectors in Brian's order (Water, Sewer, Trash, Gas, Hospital, Police, Fire,
+  Military, Transport, Comms, Housing, Plants, Organics, Rocks, Atmosphere) with 61
+  subsystems, parameters, real-fault scenarios and node maps; water treatment folds
+  into Water, wastewater into Sewer; cross-sector cascades ledger at every sector
+  touched.
+- Every parameter is a typed-number input with its meaning, unit, normal range and
+  what happens past its limits; crossing a limit raises the band alarm and writes to
+  the ledger. A plain-language guide explains the lattice, the Eight Laws, act
+  addresses and Sol 0, the envelope and the both-required rule, and how to read the
+  gauges. Weather events roll from the Atmosphere sector across the others; a
+  people-count layer shows how many people a failure touches (served population is
+  operator-entered; impacts appear on the panels and in the report); supplies run
+  down as drills consume them and resupply arrives as a Transport movement (ordered,
+  in transit, delivered, all ledgered), with stated consequences when a store runs
+  out.
+- Named Command nodes 1 to 15: quorum seats Ecology 1, Ecology 2, Ecology 3,
+  Engineering 1, Engineering 2, Indigenous Steward 1, Indigenous Steward 2,
+  Agriculture 1, Agriculture 2, Ethics, At-Large; posts without a quorum vote: 12
+  All-Stop Authority, 13 Ledger Anchor, 14 Cage Watch, 15 Succession Watch. The
+  gate's voting blocs stay the filed 3/3/3/2 grouping by seat number; the role names
+  are the human-oversight names for the same seats.
+
+Tests: `test_phone_simulator_profiles.py` covers the root simulator page and
+`test_laptop_scenario_profiles.py` covers the laptop page (original scenario-link
+behavior kept, full extension present and running).
+
 ## Subsystem map
 
 - `sol_ai_lattice.py` and `test_sol_ai_lattice.py`: core advisory model and verification.

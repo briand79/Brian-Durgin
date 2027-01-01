@@ -8,6 +8,62 @@ Staged for PR #95 on briand79/Brian-Durgin. Nothing in this package modifies exi
 
 Native app shells that bundle the Sol Lattice AI Omega Prime phone simulator (the installable PWA page from the 2026-12-30 phone simulator suite) so it runs offline as an installed app:
 
+## The simulator inside, in plain words (updated 2027-01-01)
+
+**Try it live first: https://briand79.github.io/Brian-Durgin/phone_simulator_omega_prime.html**
+(the same page these shells bundle; it also installs as a PWA from that link). The four
+bundled HTML copies in this package are byte-identical to each other and carry the full
+simulator. It is a training and information simulator for the SOL Lattice design and
+controls nothing real. What is in it:
+
+- The base simulator: act/IP node mapper (acts 1 to 255; act 0 is Sol, never assigned),
+  envelope builder and inspector, the Eight Laws gate, the 7-of-11 quorum, operator
+  token and UART checks.
+- Facility profiles: 3 facilities (Power Plant, Water Treatment Plant, Wastewater
+  Plant), 17 departments, 54 drill scenarios, each department with a band-correct
+  equipment node map, monitored parameters, a plain explanation of what it does, and
+  what it wants from its simulator.
+- Both-required admission: AEAD and an ML-DSA-87 signature verdict must both pass
+  (the signature verdict is a modeled simulation step, labeled in the page; no real
+  ML-DSA cryptography in the page), following Brian's ruling of 2026-12-31 (PR #147).
+- An event ledger with incident replay, alarms grouped by the six bands, and a
+  printable shift/incident report.
+- Drills: cascade, quorum (one seat compromised and excluded, one refusing; 7 or more
+  valid approvals across 3 or more blocs or it fails safe), all-stop wave (paper bench
+  figures of record 29.5 ms all-stop and 524.82 ms zeroize, labeled as paper figures;
+  animation timing illustrative), and red-team (replay, forged signature, rogue node;
+  each refused with its reason).
+- Trend view, shift handover with a modeled signature step, two linked sites with a
+  link-drop control, trainee scoring, build-your-own profile mode (band-checked, Sol 0
+  refused), an Eight Laws auditor's walk-through with a printable sheet, a work-order
+  layer with envelope sign-off, and a plain-language refusal explainer.
+- The 15 sectors in Brian's order (Water, Sewer, Trash, Gas, Hospital, Police, Fire,
+  Military, Transport, Comms, Housing, Plants, Organics, Rocks, Atmosphere) with 61
+  subsystems, parameters, real-fault drill scenarios and band-correct node maps; water
+  treatment folds into Water and wastewater into Sewer; cross-sector cascades are
+  ledgered at every sector they touch.
+- Every parameter is a typed-number input: type a value, the gauge takes it, crossing
+  a limit raises the band alarm and writes to the ledger. Every parameter carries its
+  meaning, unit, normal range, and what happens past its limits.
+- A plain-language guide (the lattice, the Eight Laws, act addresses and Sol 0, the
+  envelope and the both-required rule, how to read the gauges), weather events from
+  the Atmosphere sector rolling across sectors, a people-count impact layer (served
+  population is operator-entered; impacts show on the panels and in the report), and
+  depleting supplies whose resupply arrives as a Transport movement (ordered, in
+  transit, delivered, all ledgered; running out has stated consequences, for example
+  chlorine out fails disinfection and raises a protection-band alarm).
+- Named Command nodes 1 to 15: quorum seats 1 to 11 are Ecology 1, Ecology 2, Ecology
+  3, Engineering 1, Engineering 2, Indigenous Steward 1, Indigenous Steward 2,
+  Agriculture 1, Agriculture 2, Ethics, At-Large; posts 12 to 15 hold no quorum vote:
+  12 All-Stop Authority, 13 Ledger Anchor, 14 Cage Watch, 15 Succession Watch. The
+  gate's voting blocs stay the filed 3/3/3/2 grouping by seat number; the role names
+  are the human-oversight names for the same seats.
+
+To use the simulator without building the apps, open the live link above, or download
+`phone_simulator_omega_prime.html` from the PWA package and open the file in a browser;
+it runs fully offline. `test_mobile_profiles.py` covers the bundled copies: byte
+identity, feature presence, and the engine running from a mobile copy.
+
 - Android: a Java WebView shell that loads `file:///android_asset/www/index.html`.
 - iOS: a Swift WKWebView shell that loads the bundled `www/index.html` with `loadFileURL`.
 
