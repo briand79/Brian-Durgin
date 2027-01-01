@@ -2,6 +2,7 @@ import itertools
 import random
 
 import numpy as np
+import pytest
 
 from q9_fault_qec import (
     DIMENSION,
@@ -28,6 +29,64 @@ from q9_fault_qec import (
 )
 
 CHECKS = 0
+
+
+@pytest.mark.parametrize("value", [True, np.bool_(False), 0.5, np.float64(1), "1", None, float("nan"), float("inf"), -1, 9])
+def test_noninteger_or_out_of_range_symbols_are_rejected(value):
+    with pytest.raises(ValueError):
+        encode((value, 1, 2, 3))
+    word = (value,) + (0,) * 8
+    with pytest.raises(ValueError):
+        validate_word(word)
+    with pytest.raises(ValueError):
+        correct(word)
+
+
+@pytest.mark.parametrize("value", [True, 0.5, "1", None, float("nan"), float("inf")])
+def test_fault_parameters_require_integers(value):
+    word = encode((0, 1, 2, 3))
+    for position, magnitude in ((value, 1), (0, value)):
+        with pytest.raises(ValueError):
+            inject_shift(word, position, magnitude)
+        with pytest.raises(ValueError):
+            phase_fault(word, position, magnitude)
+    with pytest.raises(ValueError):
+        recover_erasures(word, (value,))
+
+
+def test_erasure_input_validation_and_placeholders():
+    word = encode((0, 1, 2, 3))
+    with pytest.raises(ValueError):
+        recover_erasures(word[:-1], (0,))
+    with pytest.raises(ValueError):
+        recover_erasures(word + (0,), (0,))
+    with pytest.raises(ValueError):
+        recover_erasures((None,) + word[1:], ())
+    with pytest.raises(ValueError):
+        recover_erasures((0.5,) + word[1:], (1,))
+    missing = (None,) + word[1:]
+    assert recover_erasures(missing, (0,)) == (word, "ERASURE_RECOVERED")
+
+
+@pytest.mark.parametrize("data", [(0, 1, 2, 3), (8, 7, 6, 5), tuple(np.int64(v) for v in (1, 2, 3, 4))])
+def test_valid_shift_and_erasure_recovery(data):
+    word = encode(data)
+    assert decode_data(word) == data
+    assert correct(word) == (word, "CLEAN")
+    for position in range(9):
+        for magnitude in range(1, 9):
+            assert correct(inject_shift(word, position, magnitude)) == (word, "CORRECTED_SINGLE")
+    for count in (1, 2, 3):
+        for positions in itertools.combinations(range(9), count):
+            assert recover_erasures(word, positions) == (word, "ERASURE_RECOVERED")
+    faulty = inject_faults(word, [(0, 1), (4, 1)])
+    assert correct(faulty) == (faulty, "DETECTED_UNCORRECTABLE")
+
+
+def test_integer_faults_keep_modulo_nine_semantics():
+    word = encode((1, 2, 3, 4))
+    assert inject_shift(word, np.int64(0), -1) == inject_shift(word, 0, 8)
+    assert np.allclose(phase_fault(word, 0, 10**400 + 1), phase_fault(word, 0, 2))
 
 
 def check(condition, label):

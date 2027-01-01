@@ -93,7 +93,10 @@ jobs:
             sol-lattice/sol_ai_lattice-2026-12-20/q9/code/test_quantum_nine_prime.py \
             sol-lattice/sol_ai_lattice-2026-12-20/q9/code/test_quantum_nine_nine_units.py \
             sol-lattice/sol_ai_lattice-2026-12-20/q9/code/test_q9_cli.py \
-            sol-lattice/q9-nine-unit-rtl-model-2026-12-31/test_q9_nine_unit_rtl_model.py
+            sol-lattice/q9-nine-unit-rtl-model-2026-12-31/test_q9_nine_unit_rtl_model.py \
+            sol-lattice/sol_ai_lattice-2026-12-20/q9/code/Q9_CHIP_NEXT_LAYER_2026-12-19/test_q9_fault_qec.py \
+            sol-lattice/sol_ai_lattice-2026-12-20/q9/code/q9_phase_fault_correction_2026-12-19/test_q9_phase_fault.py \
+            sol-lattice/q9-phase-fault-rtl-2027-01-01/test_q9_phase_fault_rtl.py
 
       - name: Run simulation boundary checks
         run: |

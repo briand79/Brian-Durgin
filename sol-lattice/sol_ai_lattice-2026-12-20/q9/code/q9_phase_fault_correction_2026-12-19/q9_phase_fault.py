@@ -1,6 +1,7 @@
 import itertools
 import json
 import math
+from numbers import Integral
 import random
 import time
 
@@ -13,6 +14,12 @@ COLS = 3
 TOLERANCE = 1e-9
 REFERENCE_DATA = (0, 1, 2, 3)
 ZERO_SYNDROME = ((0, 0, 0), (0, 0, 0))
+
+
+def _integer(value, name):
+    if isinstance(value, (bool, np.bool_)) or not isinstance(value, Integral):
+        raise ValueError(name + " must be an integer")
+    return int(value)
 
 
 def omega():
@@ -34,9 +41,10 @@ def phase_table():
 
 
 def validate_word(word):
-    values = tuple(int(v) for v in word)
+    values = tuple(word)
     if len(values) != UNITS:
         raise ValueError("exactly nine units required")
+    values = tuple(_integer(v, "unit state") for v in values)
     for value in values:
         if value < 0 or value > 8:
             raise ValueError("unit state outside 0-8")
@@ -44,9 +52,10 @@ def validate_word(word):
 
 
 def encode(data4):
-    data = tuple(int(v) for v in data4)
+    data = tuple(data4)
     if len(data) != 4:
         raise ValueError("exactly four data symbols required")
+    data = tuple(_integer(v, "data symbol") for v in data)
     for value in data:
         if value < 0 or value > 8:
             raise ValueError("data symbol outside 0-8")
@@ -89,6 +98,8 @@ def correct_shift(word):
 
 
 def validate_fault(position, exponent):
+    position = _integer(position, "position")
+    exponent = _integer(exponent, "phase exponent")
     if position < 0 or position > 8:
         raise ValueError("position outside 0-8")
     if exponent % 9 == 0:
@@ -239,6 +250,10 @@ def apply_matrix_axis(tensor, matrix, axis):
 
 
 def apply_phase_axis(tensor, axis, exponent):
+    axis = _integer(axis, "axis")
+    exponent = _integer(exponent, "phase exponent")
+    if not 0 <= axis < 3:
+        raise ValueError("axis outside 0-2")
     table = phase_table()
     multipliers = np.array(table[exponent % 9], dtype=np.complex128)
     shape = [1, 1, 1]
@@ -247,6 +262,7 @@ def apply_phase_axis(tensor, axis, exponent):
 
 
 def three_unit_logical_state(value):
+    value = _integer(value, "logical value")
     if value < 0 or value > 8:
         raise ValueError("logical value outside 0-8")
     f = fourier_matrix()

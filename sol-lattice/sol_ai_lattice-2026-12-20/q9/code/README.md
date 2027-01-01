@@ -31,13 +31,19 @@ From the repository root in PowerShell:
 $env:PYTHONPATH = (Resolve-Path .\sol-lattice\sol_ai_lattice-2026-12-20\q9\code).Path
 python -m pytest -q .\sol-lattice\sol_ai_lattice-2026-12-20\q9\code\test_quantum_nine_prime.py .\sol-lattice\sol_ai_lattice-2026-12-20\q9\code\test_quantum_nine_nine_units.py .\sol-lattice\sol_ai_lattice-2026-12-20\q9\code\test_q9_cli.py
 python -m pytest -q .\sol-lattice\q9-nine-unit-rtl-model-2026-12-31\test_q9_nine_unit_rtl_model.py
+python -m pytest -q .\sol-lattice\sol_ai_lattice-2026-12-20\q9\code\Q9_CHIP_NEXT_LAYER_2026-12-19\test_q9_fault_qec.py .\sol-lattice\sol_ai_lattice-2026-12-20\q9\code\q9_phase_fault_correction_2026-12-19\test_q9_phase_fault.py
+python -m pytest -q .\sol-lattice\q9-phase-fault-rtl-2027-01-01\test_q9_phase_fault_rtl.py
 ```
 
-The second command additionally requires `iverilog` and `vvp` on PATH; it
+Both RTL commands additionally require `iverilog` and `vvp` on PATH. The
+nine-unit command
 compares actual RTL results with Python for the coin, probabilities, SUM gate,
 readout and nine-unit top. The Linux workflow runs both sets. Missing RTL tools
 are an explicit failure, not evidence of equivalence. Historical result files
 are not refreshed or treated as new measurements by these changes.
+The phase-fault RTL suite also checks that the Q9 worktree is clean; run its full
+suite on committed changes. Its numerical/RTL cases can be run during editing
+with `-k "not python_and_existing_rtl_sources_unmodified"`.
 
 ## Contents
 
