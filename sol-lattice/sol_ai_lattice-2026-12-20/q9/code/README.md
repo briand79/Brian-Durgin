@@ -2,6 +2,43 @@
 
 This directory index lists tracked files and subfolders. Consult the linked files and project documentation for their purpose and status.
 
+## Commands and input contract
+
+Use `q9_cli.py prime` for the real-amplitude advisory model, or
+`q9_cli.py nine-units --seed 19` for a reproducible factorized complex-state run.
+See the [Q9 component guide](../README.md) for examples and interpretation.
+For a list starting with a negative amplitude, use the equals form, for example
+`--amplitudes="-1,0,0,0,0,0,0,0,0"`, so argparse does not treat it as an option.
+
+Each local state must contain exactly nine finite numeric amplitudes with a
+nonzero norm. The complex model rejects booleans, strings and wrong shapes;
+normalization scales real and imaginary parts before calculating the norm.
+The nine-unit operations require exactly nine local states. Basis indices and
+quorum counts must be integers, and gate flags must be booleans.
+The fixed law order is preserved for valid inputs.
+
+Dense operations have a 64 MiB estimated working-array budget. Full nine-unit
+tensors are intentionally refused; use `apply_coin_all_units` and
+`sample_all_units` instead. `apply_coin_tensor` also accepts smaller reference
+tensors with one through nine axes of length nine, subject to that budget.
+Explicit coin matrices remain limited to one through three units.
+
+## Focused tests
+
+From the repository root in PowerShell:
+
+```powershell
+$env:PYTHONPATH = (Resolve-Path .\sol-lattice\sol_ai_lattice-2026-12-20\q9\code).Path
+python -m pytest -q .\sol-lattice\sol_ai_lattice-2026-12-20\q9\code\test_quantum_nine_prime.py .\sol-lattice\sol_ai_lattice-2026-12-20\q9\code\test_quantum_nine_nine_units.py .\sol-lattice\sol_ai_lattice-2026-12-20\q9\code\test_q9_cli.py
+python -m pytest -q .\sol-lattice\q9-nine-unit-rtl-model-2026-12-31\test_q9_nine_unit_rtl_model.py
+```
+
+The second command additionally requires `iverilog` and `vvp` on PATH; it
+compares actual RTL results with Python for the coin, probabilities, SUM gate,
+readout and nine-unit top. The Linux workflow runs both sets. Missing RTL tools
+are an explicit failure, not evidence of equivalence. Historical result files
+are not refreshed or treated as new measurements by these changes.
+
 ## Contents
 
 - [chip_complete_2026-12-19/](chip_complete_2026-12-19/)
@@ -22,7 +59,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 5 tracked files and 5 tracked subfolders.
+This folder contains 7 tracked files and 5 tracked subfolders.
 
 ## Index
 
@@ -35,9 +72,11 @@ This folder contains 5 tracked files and 5 tracked subfolders.
 
 ## Manifest
 
+- [q9_cli.py](q9_cli.py)
 - [quantum_nine_nine_units.py](quantum_nine_nine_units.py)
 - [quantum_nine_prime.py](quantum_nine_prime.py)
 - [README.md](README.md)
+- [test_q9_cli.py](test_q9_cli.py)
 - [test_quantum_nine_nine_units.py](test_quantum_nine_nine_units.py)
 - [test_quantum_nine_prime.py](test_quantum_nine_prime.py)
 

@@ -6,7 +6,7 @@ Choose an area below to find links to its files. Links open files in
 the branch you are viewing. Files in the index directory are not counted
 as source files.
 
-Files indexed: 3,848.
+Files indexed: 3,850.
 
 After adding or removing tracked files, see the
 [index maintenance guide](shareable-index/README.md).
@@ -23,7 +23,7 @@ After adding or removing tracked files, see the
 - [Sol Lattice: images](shareable-index/images-49b018e5b238-areas.md) - 2 files
 - [Sol Lattice: lattice](shareable-index/lattice-f82463714524-areas.md) - 877 files
 - [Sol Lattice: plane-omega-prime](shareable-index/plane-omega-prime-b336cbdf34b7-areas.md) - 33 files
-- [Sol Lattice: q9](shareable-index/q9-02eea3c5a62c-areas.md) - 48 files
+- [Sol Lattice: q9](shareable-index/q9-02eea3c5a62c-areas.md) - 50 files
 - [Sol Lattice: reports](shareable-index/reports-a2ba4f58634b-areas.md) - 29 files
 - [Sol Lattice: sol-lattice](shareable-index/sol-lattice-3cc2bc6c5ac9-areas.md) - 9 files
 - [tests/](shareable-index/tests-59830ebc3a41-areas.md) - 8 files

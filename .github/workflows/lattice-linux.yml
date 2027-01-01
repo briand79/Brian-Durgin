@@ -85,8 +85,15 @@ jobs:
       - name: Run Sol AI Lattice advisory checks
         run: python sol-lattice/sol_ai_lattice-2026-12-20/test_sol_ai_lattice.py
 
-      - name: Run Quantum Nine Prime simulation checks
-        run: python sol-lattice/sol_ai_lattice-2026-12-20/q9/code/test_quantum_nine_prime.py
+      - name: Run focused Q9 Python and RTL checks
+        env:
+          PYTHONPATH: sol-lattice/sol_ai_lattice-2026-12-20/q9/code
+        run: |
+          python -m pytest -q \
+            sol-lattice/sol_ai_lattice-2026-12-20/q9/code/test_quantum_nine_prime.py \
+            sol-lattice/sol_ai_lattice-2026-12-20/q9/code/test_quantum_nine_nine_units.py \
+            sol-lattice/sol_ai_lattice-2026-12-20/q9/code/test_q9_cli.py \
+            sol-lattice/q9-nine-unit-rtl-model-2026-12-31/test_q9_nine_unit_rtl_model.py
 
       - name: Run simulation boundary checks
         run: |

@@ -51,9 +51,12 @@ def h9(q):
     return [2.0 * mean - x for x in q]
 
 def q9_coupling(psi, rs, r_omega, g_dot_dphi, dt, dphi, tau=TAU):
-    vals = [psi, rs, r_omega, g_dot_dphi, dt, dphi, tau]
-    if any(not isinstance(v, (int, float)) or isinstance(v, bool) or not math.isfinite(v) for v in vals):
-        raise ValueError("finite coupling inputs required")
+    try:
+        psi, rs, r_omega, g_dot_dphi, dt, dphi, tau = _finite(
+            [psi, rs, r_omega, g_dot_dphi, dt, dphi, tau]
+        )
+    except ValueError as exc:
+        raise ValueError("finite coupling inputs required") from exc
     if r_omega <= 0 or tau <= 0 or rs < 0 or dt < 0:
         raise ValueError("coupling out of range hold")
     value = KAPPA9 * psi * math.exp(-rs / r_omega) * g_dot_dphi * OMEGA + GAMMA * math.exp(-dt / tau) * math.cos(dphi)
@@ -70,5 +73,5 @@ def q9_probability(psi, rs, r_omega, g_dot_dphi, dt, dphi, tau=TAU):
 def advisory(q):
     q = normalize(_nine(q))
     probs = [x * x for x in q]
-    return {"states": STATES, "probabilities": probs, "spread": i16(q), "advisory_only": True, "physical_chip": False, "fabrication_next": True}
+    return {"states": STATES, "probabilities": probs, "spread": i16(q), "advisory_only": True, "physical_chip": False, "fabrication_next": True, "model": "nine real amplitudes; not a physical device"}
 
