@@ -29,7 +29,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 234 tracked files and 0 tracked subfolders.
+This folder contains 235 tracked files and 0 tracked subfolders.
 
 ## Index
 
@@ -109,6 +109,7 @@ There are no tracked subfolders.
 - [galactus255-bitstream-gatecheck-2026-12--3b4871595e6e-p1.md](galactus255-bitstream-gatecheck-2026-12--3b4871595e6e-p1.md)
 - [galactus255-c-engine-wasm-2027-01-01-a72c044472c9-p1.md](galactus255-c-engine-wasm-2027-01-01-a72c044472c9-p1.md)
 - [galactus255-cage-verifier-2026-12-31-f15e346d9dbf-p1.md](galactus255-cage-verifier-2026-12-31-f15e346d9dbf-p1.md)
+- [galactus255-comega-chip-cosim-2027-01-01-63a2203d00d5-p1.md](galactus255-comega-chip-cosim-2027-01-01-63a2203d00d5-p1.md)
 - [galactus255-ecp5-bringup-kit-2026-12-31-1e95e63d8833-p1.md](galactus255-ecp5-bringup-kit-2026-12-31-1e95e63d8833-p1.md)
 - [galactus255-entropy-conditioner-2026-12--c7cee55875f3-p1.md](galactus255-entropy-conditioner-2026-12--c7cee55875f3-p1.md)
 - [galactus255-envelope-mldsa-integration-2-ca6de525928d-p1.md](galactus255-envelope-mldsa-integration-2-ca6de525928d-p1.md)
