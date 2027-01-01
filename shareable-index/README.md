@@ -29,7 +29,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 235 tracked files and 0 tracked subfolders.
+This folder contains 236 tracked files and 0 tracked subfolders.
 
 ## Index
 
@@ -227,6 +227,7 @@ There are no tracked subfolders.
 - [q9-02eea3c5a62c-p1.md](q9-02eea3c5a62c-p1.md)
 - [q9-advisory-failclosed-2026-12-31-d9037abeabdb-p1.md](q9-advisory-failclosed-2026-12-31-d9037abeabdb-p1.md)
 - [q9-nine-unit-rtl-model-2026-12-31-822d2ee0f140-p1.md](q9-nine-unit-rtl-model-2026-12-31-822d2ee0f140-p1.md)
+- [q9-phase-fault-rtl-2027-01-01-7c7560422eaf-p1.md](q9-phase-fault-rtl-2027-01-01-7c7560422eaf-p1.md)
 - [q9-qec-rtl-decoder-2026-12-31-824f2ae2afe6-p1.md](q9-qec-rtl-decoder-2026-12-31-824f2ae2afe6-p1.md)
 - [qnm_pseudospectrum_2026-12-19-079ae55a93ad-p1.md](qnm_pseudospectrum_2026-12-19-079ae55a93ad-p1.md)
 - [rank4_rtl-1f1308e25a79-p1.md](rank4_rtl-1f1308e25a79-p1.md)

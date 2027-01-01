@@ -80,5 +80,6 @@ Choose a section to see its file links.
 - [galactus255-zeroize-proof-attack-2026-12-31/](galactus255-zeroize-proof-attack-2026-12-095904a455d5-p1.md) - 21 files
 - [q9-advisory-failclosed-2026-12-31/](q9-advisory-failclosed-2026-12-31-d9037abeabdb-p1.md) - 8 files
 - [q9-nine-unit-rtl-model-2026-12-31/](q9-nine-unit-rtl-model-2026-12-31-822d2ee0f140-p1.md) - 13 files
+- [q9-phase-fault-rtl-2027-01-01/](q9-phase-fault-rtl-2027-01-01-7c7560422eaf-p1.md) - 13 files
 - [q9-qec-rtl-decoder-2026-12-31/](q9-qec-rtl-decoder-2026-12-31-824f2ae2afe6-p1.md) - 10 files
 - [sol-lattice-phone-simulator-pwa-2026-12-30/](sol-lattice-phone-simulator-pwa-2026-12--414581239610-p1.md) - 14 files
