@@ -49,7 +49,6 @@ Choose a section to see its file links.
 - [galactus255-pwa-ws-fpga-bridge-2026-12-31/](galactus255-pwa-ws-fpga-bridge-2026-12-3-0ac6cd2a46e3-p1.md) - 33 files
 - [galactus255-python-rtl-cosim-2026-12-30/](galactus255-python-rtl-cosim-2026-12-30-6fca870c42d7-p1.md) - 7 files
 - [galactus255-quorum-fault-soak-2026-12-31/](galactus255-quorum-fault-soak-2026-12-31-9df5ca5b2b00-p1.md) - 5 files
-- [galactus255-sat-flow-resolution-2026-12-31/](galactus255-sat-flow-resolution-2026-12--acc3dfa8a371-p1.md) - 24 files
 - [galactus255-security-fuzz-hardening-2026-12-31/](galactus255-security-fuzz-hardening-2026-f58aacdc1484-p1.md) - 6 files
 - [galactus255-selfcontained-ci-2026-12-30/](galactus255-selfcontained-ci-2026-12-30-89069b259d5a-p1.md) - 4 files
 - [galactus255-selfcontained-ci-2026-12-30/logs/](logs-ad81a366dbda-p1.md) - 3 files

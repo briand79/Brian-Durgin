@@ -9,10 +9,26 @@ This package extends that testing to the full available published
 vector sets, run through the **unmodified** C1 RTL. The seven Verilog
 files in this folder (`keccak_f1600.v`, `shake_sponge.v`,
 `ntt_zeta_rom.v`, `poly_ram.v`, `ntt_engine.v`,
-`mldsa87_verify_top.v`, `tb_verify.v`) are byte-for-byte copies of the
-C1 originals — verify against `SHA256SUMS.txt` and the C1 package.
-No RTL was changed for this sweep; no vector was invented, generated,
-padded, truncated, or altered.
+`mldsa87_verify_top.v`, `tb_verify.v`) were byte-for-byte copies of
+the C1 originals when this sweep was run and filed — verify against
+`SHA256SUMS.txt` and the C1 package. No RTL was changed for this
+sweep; no vector was invented, generated, padded, truncated, or
+altered.
+
+Credit cleanup (2026-12-31, on Brian Durgin's ruling): the
+"Code by Muse" credit was removed from the header comment of five
+of the seven files (`keccak_f1600.v`, `shake_sponge.v`, `poly_ram.v`,
+`ntt_engine.v`, `mldsa87_verify_top.v`). Those five files now differ
+from the C1 originals by that one comment line only — no RTL logic
+differs — and `ntt_zeta_rom.v` and `tb_verify.v` remain byte-for-byte
+copies of the C1 originals. After the removal, the full sweep was
+re-run against the edited files (vector files re-downloaded and
+verified against the SHA-256 hashes in `vectors/PROVENANCE.md`) and
+reproduced the filed results exactly: the regenerated
+`vectorsweep_summary.json` and `vectorsweep_results_2026-12-31.log`
+are byte-identical to the versions filed with the original run
+(230 runnable cases, 71/71 valid accepted, 159/159 invalid rejected,
+0 findings). The C1 originals in the C1 package are unchanged.
 
 ## Vector sets (provenance in `vectors/PROVENANCE.md`)
 

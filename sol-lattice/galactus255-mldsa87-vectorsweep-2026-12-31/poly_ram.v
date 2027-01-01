@@ -1,5 +1,5 @@
 // poly_ram: shared coefficient RAM, 8192 x 23 bits, synchronous read.
-// Design by Brian Joseph Durgin. Code by Muse.
+// Design by Brian Joseph Durgin.
 `timescale 1ns/1ps
 module poly_ram (
     input  wire        clk,
