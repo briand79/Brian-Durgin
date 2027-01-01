@@ -147,11 +147,26 @@ def test_bundled_simulator_pages_match_published_sources():
     pairs = [
         (PKG / "simulators" / "sol-lattice-offline-simulator.html",
          REPO / "sol-lattice" / "sol_ai_lattice-2026-12-20" / "phone_simulator.html"),
+        (PKG / "simulators" / "laptop-scenario.html",
+         REPO / "sol-lattice" / "sol_ai_lattice-2026-12-20" / "laptop_scenario.html"),
         (PKG / "simulators" / "phone-simulator-omega-prime.html",
          REPO / "sol-lattice" / "sol-lattice-phone-simulator-pwa-2026-12-30" / "phone_simulator_omega_prime.html"),
     ]
     for bundled, source in pairs:
         assert bundled.read_bytes() == source.read_bytes(), bundled.name
+
+
+def test_simulators_command_lists_all_bundled_and_hosted_pages():
+    out = run_console("simulators\nquit\n")
+    for name in (
+        "simulators/sol-lattice-offline-simulator.html",
+        "simulators/laptop-scenario.html",
+        "simulators/phone-simulator-omega-prime.html",
+        "https://briand79.github.io/Brian-Durgin/",
+        "https://briand79.github.io/Brian-Durgin/laptop-scenario.html",
+        "https://briand79.github.io/Brian-Durgin/phone_simulator_omega_prime.html",
+    ):
+        assert name in out, name
 
 
 def test_readme_honesty_and_python_statement():
@@ -163,6 +178,7 @@ def test_readme_honesty_and_python_statement():
         assert phrase in readme, phrase
     sim_readme = (PKG / "simulators" / "README.md").read_text()
     assert "sol-lattice-offline-simulator.html" in sim_readme
+    assert "laptop-scenario.html" in sim_readme
     assert "phone-simulator-omega-prime.html" in sim_readme
 
 

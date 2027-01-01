@@ -14,7 +14,7 @@ CORE_SRCS := $(SOL_C_DIR)/sol_bottom_layers.c \
 BUILD_DIR ?= build
 TARGET := $(BUILD_DIR)/comega
 
-.PHONY: all run selftest test clean
+.PHONY: all run selftest test sync-simulators check-simulators clean
 
 all: $(TARGET)
 
@@ -32,6 +32,12 @@ selftest: $(TARGET)
 
 test: $(TARGET)
 	$(PYTHON) -m pytest tests/ -q
+
+sync-simulators:
+	$(PYTHON) sync_simulators.py
+
+check-simulators:
+	$(PYTHON) sync_simulators.py --check
 
 clean:
 	rm -rf $(BUILD_DIR)

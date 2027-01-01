@@ -8,7 +8,7 @@ Choose a section to see its file links.
 - [Files in this area](sol-lattice-6c52cc79cca0-p1.md) - 1 files
 - [chip-twelve-film-2026-12-31/](chip-twelve-film-2026-12-31-80d80f224dba-p1.md) - 6 files
 - [coding-inventories-2026-12-31/](coding-inventories-2026-12-31-12c241a642a6-p1.md) - 3 files
-- [comega-simulator-os-2027-01-01/](comega-simulator-os-2027-01-01-489f0592bb29-p1.md) - 12 files
+- [comega-simulator-os-2027-01-01/](comega-simulator-os-2027-01-01-489f0592bb29-p1.md) - 14 files
 - [galactus255-255node-network-soak-2027-01-01/](galactus255-255node-network-soak-2027-01-5cdfaf1fd569-p1.md) - 6 files
 - [galactus255-a149-option-c-application-2026-12-31/](galactus255-a149-option-c-application-20-ba9347b83ea8-p1.md) - 8 files
 - [galactus255-a149-reference-rig-2026-12-31/](galactus255-a149-reference-rig-2026-12-3-1b44a7e70b81-p1.md) - 15 files

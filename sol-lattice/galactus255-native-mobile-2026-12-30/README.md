@@ -2,7 +2,10 @@
 
 Design by Brian Joseph Durgin. Code by Muse, built with help from @grok.
 
-Staged for PR #95 on briand79/Brian-Durgin. Nothing in this package modifies existing repository files.
+Repository package: `sol-lattice/galactus255-native-mobile-2026-12-30/`. Its
+phone-page source is the sibling
+`sol-lattice/sol-lattice-phone-simulator-pwa-2026-12-30/`; the bundle script
+uses repository-relative paths to refresh both native shells.
 
 ## What this is
 
@@ -67,7 +70,8 @@ identity, feature presence, and the engine running from a mobile copy.
 - Android: a Java WebView shell that loads `file:///android_asset/www/index.html`.
 - iOS: a Swift WKWebView shell that loads the bundled `www/index.html` with `loadFileURL`.
 
-Proposed repository location: `sol-lattice/sol-lattice-mobile-app-2026-12-30/` (with `android/`, `ios/`, `test_mobile_scaffold.py`), and the workflow at `.github/workflows/build-android-apk.yml`.
+The package-local workflow files are templates. The active iOS build is
+`.github/workflows/build-ios.yml`.
 
 ## Contents
 
@@ -83,15 +87,15 @@ Proposed repository location: `sol-lattice/sol-lattice-mobile-app-2026-12-30/` (
   - `SolLatticeOmegaPrime/Assets.xcassets/AppIcon.appiconset/`: 18 icon PNGs (iPhone, iPad and 1024 px marketing) plus `Contents.json`.
   - `SolLatticeOmegaPrime/www/`: the same bundled web app as Android.
 - `workflow/build-android-apk.yml`: GitHub Actions workflow. Runs on push to `main` when mobile app files change, on pull requests touching those files, and on manual dispatch. On `ubuntu-latest` it sets up JDK 17 (`actions/setup-java@v4`) and Gradle 8.9 (`gradle/actions/setup-gradle@v4`), runs `gradle assembleDebug` in `sol-lattice/sol-lattice-mobile-app-2026-12-30/android/`, checks that `app/build/outputs/apk/debug/app-debug.apk` exists and is non-empty, and uploads it as the artifact `sol-lattice-ai-omega-prime-debug-apk`.
-- `test_mobile_scaffold.py`: pytest suite for the Gradle files, manifest, resources, `MainActivity.java`, `Info.plist`, Swift sources, `project.pbxproj`, icon PNG dimensions, bundled `www` integrity and the workflow YAML, plus the clean Omega audit of the Python files.
-- `make_app_icons_and_bundle.py`: regenerates the launcher and AppIcon PNGs and re-copies the phone simulator assets into both `www/` folders.
+- `test_mobile_scaffold.py`: pytest suite for the Gradle files, manifest, resources, `MainActivity.java`, `Info.plist`, Swift sources, `project.pbxproj`, icon PNG dimensions, mandatory PWA source parity in both `www/` folders, the Android and iOS workflow YAML, and the clean Omega audit of the Python files.
+- `make_app_icons_and_bundle.py`: regenerates the launcher and AppIcon PNGs and copies the current repository PWA assets into both `www/` folders.
 - `pytest_mobile_scaffold.log`, `omega_audit.txt`, `SHA256SUMS.txt`: live verification output.
 
 ## Build status (honest)
 
 - Java, the Android SDK and Gradle are not installed on the Linux box where this package was prepared. No `.apk` has been compiled here, and no Android build output is included.
-- The Android debug APK is meant to be compiled by the GitHub Actions workflow on `ubuntu-latest`, where JDK 17, the Android SDK and Gradle are available on the runner. That workflow has not run yet because this package is only staged, not yet pushed or opened as a PR.
-- The iOS project has not been compiled. Building it needs Xcode on macOS. Installing on a physical iPhone, TestFlight or the App Store requires signing with an Apple Developer account.
+- The package's Android debug configuration is for testing only; the `build-android-apk.yml` file in `workflow/` is a template for the sibling Android package, not an active workflow for this directory.
+- `.github/workflows/build-ios.yml` compiles the iOS target for the Simulator SDK on `macos-15` without code signing. It does not install on a physical iPhone; device installation, TestFlight and App Store distribution require Apple Developer signing.
 - The debug APK produced by `assembleDebug` is signed with the standard Android debug key, which is fine for sideloading and testing but not for Google Play release.
 - The bundled page registers its service worker only on HTTPS or localhost, so inside the native shells the service worker stays inactive; offline use comes from the files bundled in the app.
 

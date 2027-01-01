@@ -4,6 +4,7 @@ This directory index lists tracked files and subfolders. Consult the linked file
 
 ## Contents
 
+- [build-ios.yml](build-ios.yml)
 - [lattice-linux.yml](lattice-linux.yml)
 
 <!-- directory-navigation:start -->
@@ -14,7 +15,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 7 tracked files and 0 tracked subfolders.
+This folder contains 8 tracked files and 0 tracked subfolders.
 
 ## Index
 
@@ -25,6 +26,7 @@ There are no tracked subfolders.
 ## Manifest
 
 - [build-android-apk.yml](build-android-apk.yml)
+- [build-ios.yml](build-ios.yml)
 - [deploy-phone-simulator.yml](deploy-phone-simulator.yml)
 - [galactus255-sim.yml](galactus255-sim.yml)
 - [lattice-linux.yml](lattice-linux.yml)

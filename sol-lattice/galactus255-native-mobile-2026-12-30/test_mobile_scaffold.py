@@ -11,15 +11,20 @@ import pytest
 import yaml
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+REPO_ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 ANDROID = os.path.join(HERE, "android")
 IOS = os.path.join(HERE, "ios")
 WORKFLOW = os.path.join(HERE, "workflow", "build-android-apk.yml")
+IOS_WORKFLOW = os.path.join(HERE, "workflow", "build-ios.yml")
+ACTIVE_IOS_WORKFLOW = os.path.join(REPO_ROOT, ".github", "workflows", "build-ios.yml")
 APP = os.path.join(ANDROID, "app")
 MAIN = os.path.join(APP, "src", "main")
 IOSAPP = os.path.join(IOS, "SolLatticeOmegaPrime")
 CREDIT = "Design by Brian Joseph Durgin. Code by Muse, built with help from @grok."
 ANDROID_NS = "{http://schemas.android.com/apk/res/android}"
-PWA_SOURCE = "/workspace/galactus_phone_sim_pr94_2026-12-30/deliverables"
+PWA_SOURCE = os.path.join(
+    REPO_ROOT, "sol-lattice", "sol-lattice-phone-simulator-pwa-2026-12-30"
+)
 FORBIDDEN = ["mora" + "dib", "quantum" + " 9", "quantum" + "-9", "quantum" + "_9", "six" + "-ring", "six" + " ring"]
 
 
@@ -199,8 +204,7 @@ def test_bundled_index_is_omega_prime_simulator(platform):
 
 
 def test_bundled_assets_match_phone_simulator_source():
-    if not os.path.isdir(PWA_SOURCE):
-        pytest.skip("phone simulator source folder not present")
+    assert os.path.isdir(PWA_SOURCE), f"phone simulator source folder missing: {PWA_SOURCE}"
     pairs = [
         ("phone_simulator_omega_prime.html", "index.html"),
         ("manifest.webmanifest", "manifest.webmanifest"),
@@ -348,6 +352,25 @@ def test_workflow_yaml_structure():
     assert up["with"]["path"] == "sol-lattice/sol-lattice-mobile-app-2026-12-30/android/app/build/outputs/apk/debug/app-debug.apk"
     assert up["with"]["if-no-files-found"] == "error"
     assert data["permissions"]["contents"] == "read"
+
+
+def test_ios_build_workflow_is_active_and_unsigned():
+    template = read(IOS_WORKFLOW)
+    active = read(ACTIVE_IOS_WORKFLOW)
+    assert active == template
+    data = yaml.safe_load(active)
+    triggers = data.get("on", data.get(True))
+    assert set(triggers) == {"push", "pull_request", "workflow_dispatch"}
+    assert triggers["push"]["branches"] == ["main"]
+    assert "sol-lattice/sol-lattice-phone-simulator-pwa-2026-12-30/**" in triggers["push"]["paths"]
+    job = data["jobs"]["build-ios"]
+    assert job["runs-on"] == "macos-15"
+    assert job["defaults"]["run"]["working-directory"] == "sol-lattice/galactus255-native-mobile-2026-12-30/ios"
+    runs = "\n".join(step.get("run", "") for step in job["steps"])
+    assert "xcodebuild build" in runs
+    assert "-sdk iphonesimulator" in runs
+    assert "CODE_SIGNING_ALLOWED=NO" in runs
+    assert "SolLatticeOmegaPrime.app was not produced" in runs
 
 
 def python_files():

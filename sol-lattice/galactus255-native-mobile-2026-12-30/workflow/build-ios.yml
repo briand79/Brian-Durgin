@@ -6,12 +6,18 @@ on:
       - main
     paths:
       - "sol-lattice/galactus255-native-mobile-2026-12-30/ios/**"
+      - "sol-lattice/galactus255-native-mobile-2026-12-30/make_app_icons_and_bundle.py"
+      - "sol-lattice/galactus255-native-mobile-2026-12-30/test_mobile_scaffold.py"
       - "sol-lattice/galactus255-native-mobile-2026-12-30/workflow/build-ios.yml"
+      - "sol-lattice/sol-lattice-phone-simulator-pwa-2026-12-30/**"
       - ".github/workflows/build-ios.yml"
   pull_request:
     paths:
       - "sol-lattice/galactus255-native-mobile-2026-12-30/ios/**"
+      - "sol-lattice/galactus255-native-mobile-2026-12-30/make_app_icons_and_bundle.py"
+      - "sol-lattice/galactus255-native-mobile-2026-12-30/test_mobile_scaffold.py"
       - "sol-lattice/galactus255-native-mobile-2026-12-30/workflow/build-ios.yml"
+      - "sol-lattice/sol-lattice-phone-simulator-pwa-2026-12-30/**"
       - ".github/workflows/build-ios.yml"
   workflow_dispatch:
 
@@ -46,7 +52,7 @@ jobs:
 
       - name: Verify the app bundle was produced
         run: |
-          APP_PATH=$(find "$RUNNER_TEMP/DerivedData/Build/Products" -name "SolLatticeOmegaPrime.app" -maxdepth 3 | head -1)
+          APP_PATH=$(find "$RUNNER_TEMP/DerivedData/Build/Products" -maxdepth 3 -name "SolLatticeOmegaPrime.app" | head -1)
           if [ -z "$APP_PATH" ]; then
             echo "SolLatticeOmegaPrime.app was not produced"
             exit 1

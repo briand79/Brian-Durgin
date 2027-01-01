@@ -483,10 +483,12 @@ static void cmd_simulators(console_t *c){
  fprintf(c->out,
  "bundled simulator pages (in this package, simulators/ folder):\n"
  "  simulators/sol-lattice-offline-simulator.html   the SOL Lattice Offline Simulator (the operator simulator)\n"
+ "  simulators/laptop-scenario.html                 the laptop scenario simulator\n"
  "  simulators/phone-simulator-omega-prime.html     the phone simulator (Sol Lattice AI Omega Prime Phone Simulator)\n"
- "open either file in any browser; they run offline from the downloaded\n"
+ "open any file in a browser; they run offline from the downloaded\n"
  "files, no server and no install. Live copies:\n"
  "  https://briand79.github.io/Brian-Durgin/                              (SOL Lattice Offline Simulator)\n"
+ "  https://briand79.github.io/Brian-Durgin/laptop-scenario.html           (laptop scenario simulator)\n"
  "  https://briand79.github.io/Brian-Durgin/phone_simulator_omega_prime.html  (phone simulator)\n");
 }
 
