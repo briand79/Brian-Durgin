@@ -17,6 +17,7 @@ Choose a section to see its file links.
 - [galactus255-bitstream-gatecheck-2026-12-30/](galactus255-bitstream-gatecheck-2026-12--3b4871595e6e-p1.md) - 20 files
 - [galactus255-c-engine-wasm-2027-01-01/](galactus255-c-engine-wasm-2027-01-01-a72c044472c9-p1.md) - 13 files
 - [galactus255-cage-verifier-2026-12-31/](galactus255-cage-verifier-2026-12-31-f15e346d9dbf-p1.md) - 8 files
+- [galactus255-comega-chip-cosim-2027-01-01/](galactus255-comega-chip-cosim-2027-01-01-63a2203d00d5-p1.md) - 14 files
 - [galactus255-ecp5-bringup-kit-2026-12-31/](galactus255-ecp5-bringup-kit-2026-12-31-1e95e63d8833-p1.md) - 11 files
 - [galactus255-entropy-conditioner-2026-12-31/](galactus255-entropy-conditioner-2026-12--c7cee55875f3-p1.md) - 10 files
 - [galactus255-envelope-mldsa-integration-2026-12-31/](galactus255-envelope-mldsa-integration-2-ca6de525928d-p1.md) - 6 files

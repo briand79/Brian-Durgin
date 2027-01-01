@@ -112,3 +112,36 @@ designs are unchanged; the discrepancy is reported, not repaired here.
   step 6's broadcast is sealed by the bridge itself, as logged.
 - No fabrication, no flashing, no real keys, no deployment — paper and
   simulation only, as with the rest of the system.
+
+<!-- directory-navigation:start -->
+## Start here
+
+Read the existing guidance in this README, then use the index to browse
+subfolders and the manifest to find files in this folder.
+
+## Overview
+
+This folder contains 8 tracked files and 1 tracked subfolders.
+
+## Index
+
+- [Parent folder](../README.md)
+- [src/](src/README.md)
+
+## Manifest
+
+- [cosim_chip_stack_log_2027-01-01.txt](cosim_chip_stack_log_2027-01-01.txt)
+- [cosim_chip_stack_results_2027-01-01.json](cosim_chip_stack_results_2027-01-01.json)
+- [Makefile](Makefile)
+- [pkt_cosim_bcast.hex](pkt_cosim_bcast.hex)
+- [README.md](README.md)
+- [scenario.txt](scenario.txt)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+- [test_cosim_chip_stack.py](test_cosim_chip_stack.py)
+
+## Notes
+
+This is a snapshot of Git-tracked files; ignored and untracked files
+are not listed. Refer to the existing documentation for usage, status,
+and limitations.
+<!-- directory-navigation:end -->
