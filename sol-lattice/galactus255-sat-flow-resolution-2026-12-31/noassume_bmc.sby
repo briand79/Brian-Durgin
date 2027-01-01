@@ -1,0 +1,13 @@
+[options]
+mode bmc
+depth 6
+
+[engines]
+smtbmc z3
+
+[script]
+read_verilog -sv -DFORMAL model_noassume.v
+prep -top qubit_pulse_sequencer
+
+[files]
+model_noassume.v

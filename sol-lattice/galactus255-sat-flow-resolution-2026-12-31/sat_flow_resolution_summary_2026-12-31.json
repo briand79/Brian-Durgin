@@ -1,0 +1,70 @@
+{
+  "resolution": "resolved",
+  "mechanism": "Yosys `sat` does not enforce $assume cells under -prove-asserts unless -set-assumes is passed. The filed sat scripts omit -set-assumes (and, under Yosys 0.72, also omit chformal -lower, so they error on $check cells before solving). smtbmc enforces $assume cells by construction. Every sat 'counterexample' in the two attack packages is a trace that violates a harness $assume; with -set-assumes added, the sat flow agrees with smtbmc on both models.",
+  "wrong_side": "the filed sat scripts: they omit chformal -lower (Yosys 0.72 sat cannot model $check cells) and omit -set-assumes (sat then silently drops every $assume cell, so it solves a problem without the harness's environment assumptions). smtbmc was right; the design and the harness were right.",
+  "claim_status_changes": "none: all 19 claims remain proven_unbounded on the smtbmc/PDR evidence of PRs #140, #143 and #144",
+  "design_rtl_changes": "none",
+  "jobs": {
+    "min_sat_noassumes": {
+      "success": true,
+      "outcome": "FAIL (counterexample found)",
+      "timeout": false
+    },
+    "min_sat_assumes": {
+      "success": true,
+      "outcome": "SUCCESS",
+      "timeout": false
+    },
+    "min_smtbmc": {
+      "success": true,
+      "outcome": "PASS",
+      "timeout": false
+    },
+    "seq_filed_flow": {
+      "success": true,
+      "outcome": "ERROR ($check cell, before solving)",
+      "timeout": false
+    },
+    "seq_lower_noassumes": {
+      "success": true,
+      "outcome": "FAIL (counterexample found)",
+      "timeout": false
+    },
+    "seq_corrected_bmc": {
+      "success": true,
+      "outcome": "SUCCESS",
+      "timeout": false
+    },
+    "seq_corrected_induction": {
+      "success": true,
+      "outcome": "SUCCESS",
+      "timeout": false
+    },
+    "seq_smtbmc_noassume_referee": {
+      "success": true,
+      "outcome": "FAIL at assertion line 335 (expected)",
+      "timeout": false
+    },
+    "env_filed_flow": {
+      "success": true,
+      "outcome": "ERROR ($check cell, before solving)",
+      "timeout": false
+    },
+    "env_corrected_induction": {
+      "success": true,
+      "outcome": "SUCCESS",
+      "timeout": false
+    },
+    "seq_replay_violation": {
+      "success": true,
+      "outcome": "violation reproduced; the model's own assume statements (lines 316-321) fire on the same trace",
+      "timeout": false
+    },
+    "seq_replay_control": {
+      "success": true,
+      "outcome": "no violation and no assume error when the harness assumptions are honored",
+      "timeout": false
+    }
+  },
+  "all_expectations_met": true
+}

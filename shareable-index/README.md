@@ -29,7 +29,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 229 tracked files and 0 tracked subfolders.
+This folder contains 231 tracked files and 0 tracked subfolders.
 
 ## Index
 
@@ -100,6 +100,7 @@ There are no tracked subfolders.
 - [fork_tuning_rerun_2026-12-19-d5dd864b969a-p1.md](fork_tuning_rerun_2026-12-19-d5dd864b969a-p1.md)
 - [fork_tuning_tiein_2026-12-19-d127c9ccb0cf-p1.md](fork_tuning_tiein_2026-12-19-d127c9ccb0cf-p1.md)
 - [full_cad_2026-12-20-4d1cc52018c7-p1.md](full_cad_2026-12-20-4d1cc52018c7-p1.md)
+- [galactus255-255node-network-soak-2027-01-5cdfaf1fd569-p1.md](galactus255-255node-network-soak-2027-01-5cdfaf1fd569-p1.md)
 - [galactus255-a149-option-c-application-20-ba9347b83ea8-p1.md](galactus255-a149-option-c-application-20-ba9347b83ea8-p1.md)
 - [galactus255-a149-reference-rig-2026-12-3-1b44a7e70b81-p1.md](galactus255-a149-reference-rig-2026-12-3-1b44a7e70b81-p1.md)
 - [galactus255-aes256gcm-2026-12-31-26b1f4b71b0a-p1.md](galactus255-aes256gcm-2026-12-31-26b1f4b71b0a-p1.md)
@@ -137,6 +138,7 @@ There are no tracked subfolders.
 - [galactus255-pwa-ws-fpga-bridge-2026-12-3-0ac6cd2a46e3-p1.md](galactus255-pwa-ws-fpga-bridge-2026-12-3-0ac6cd2a46e3-p1.md)
 - [galactus255-python-rtl-cosim-2026-12-30-6fca870c42d7-p1.md](galactus255-python-rtl-cosim-2026-12-30-6fca870c42d7-p1.md)
 - [galactus255-quorum-fault-soak-2026-12-31-9df5ca5b2b00-p1.md](galactus255-quorum-fault-soak-2026-12-31-9df5ca5b2b00-p1.md)
+- [galactus255-sat-flow-resolution-2026-12--acc3dfa8a371-p1.md](galactus255-sat-flow-resolution-2026-12--acc3dfa8a371-p1.md)
 - [galactus255-security-fuzz-hardening-2026-f58aacdc1484-p1.md](galactus255-security-fuzz-hardening-2026-f58aacdc1484-p1.md)
 - [galactus255-selfcontained-ci-2026-12-30-89069b259d5a-p1.md](galactus255-selfcontained-ci-2026-12-30-89069b259d5a-p1.md)
 - [galactus255-sol-alignment-2026-12-30-50d18c967753-p1.md](galactus255-sol-alignment-2026-12-30-50d18c967753-p1.md)
