@@ -26,3 +26,32 @@ Live copies, for anyone who prefers the hosted pages:
 - Phone simulator: https://briand79.github.io/Brian-Durgin/phone_simulator_omega_prime.html
 
 In the console, the `simulators` command prints these paths and links.
+
+<!-- directory-navigation:start -->
+## Start here
+
+Read the existing guidance in this README, then use the index to browse
+subfolders and the manifest to find files in this folder.
+
+## Overview
+
+This folder contains 3 tracked files and 0 tracked subfolders.
+
+## Index
+
+- [Parent folder](../README.md)
+
+There are no tracked subfolders.
+
+## Manifest
+
+- [phone-simulator-omega-prime.html](phone-simulator-omega-prime.html)
+- [README.md](README.md)
+- [sol-lattice-offline-simulator.html](sol-lattice-offline-simulator.html)
+
+## Notes
+
+This is a snapshot of Git-tracked files; ignored and untracked files
+are not listed. Refer to the existing documentation for usage, status,
+and limitations.
+<!-- directory-navigation:end -->

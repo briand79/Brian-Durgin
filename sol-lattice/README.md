@@ -14,19 +14,21 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 1 tracked files and 53 tracked subfolders.
+This folder contains 1 tracked files and 55 tracked subfolders.
 
 ## Index
 
 - [Parent folder](../README.md)
 - [chip-twelve-film-2026-12-31/](chip-twelve-film-2026-12-31/README.md)
 - [coding-inventories-2026-12-31/](coding-inventories-2026-12-31/README.md)
+- [comega-simulator-os-2027-01-01/](comega-simulator-os-2027-01-01/README.md)
 - [galactus255-255node-network-soak-2027-01-01/](galactus255-255node-network-soak-2027-01-01/README.md)
 - [galactus255-a149-option-c-application-2026-12-31/](galactus255-a149-option-c-application-2026-12-31/README.md)
 - [galactus255-a149-reference-rig-2026-12-31/](galactus255-a149-reference-rig-2026-12-31/README.md)
 - [galactus255-aes256gcm-2026-12-31/](galactus255-aes256gcm-2026-12-31/README.md)
 - [galactus255-android-release-signing-2026-12-31/](galactus255-android-release-signing-2026-12-31/README.md)
 - [galactus255-bitstream-gatecheck-2026-12-30/](galactus255-bitstream-gatecheck-2026-12-30/README.md)
+- [galactus255-c-engine-wasm-2027-01-01/](galactus255-c-engine-wasm-2027-01-01/README.md)
 - [galactus255-cage-verifier-2026-12-31/](galactus255-cage-verifier-2026-12-31/README.md)
 - [galactus255-ecp5-bringup-kit-2026-12-31/](galactus255-ecp5-bringup-kit-2026-12-31/README.md)
 - [galactus255-entropy-conditioner-2026-12-31/](galactus255-entropy-conditioner-2026-12-31/README.md)
