@@ -1,0 +1,329 @@
+SOURCE wycheproof: total=241 presented=241 not_presentable=0 clean_verdicts=241 non_verdicts=0 valid_run=71 valid_accepted=71 valid_failed=0 invalid_run=170 invalid_rejected=167 invalid_wrongly_accepted=3
+SOURCE acvp: total=60 presented=45 not_presentable=15 clean_verdicts=28 non_verdicts=17 valid_run=5 valid_accepted=0 valid_failed=5 invalid_run=23 invalid_rejected=23 invalid_wrongly_accepted=0
+CLASS standard: cases=230 ok=230 findings=0 non_verdicts=0 not_presentable=0
+CLASS ext_length: cases=7 ok=4 findings=3 non_verdicts=0 not_presentable=0
+CLASS ext_ctx: cases=5 ok=5 findings=0 non_verdicts=0 not_presentable=0
+CLASS ext_bigmsg: cases=14 ok=5 findings=1 non_verdicts=8 not_presentable=0
+CLASS ext_prehash: cases=15 ok=8 findings=1 non_verdicts=6 not_presentable=0
+CLASS ext_internal_msg: cases=15 ok=9 findings=3 non_verdicts=3 not_presentable=0
+CLASS not_presentable_mu: cases=15 ok=0 findings=0 non_verdicts=0 not_presentable=15
+FLAG (no flag): run=1 correct=1 wrong=0
+FLAG BoundaryCondition: run=91 correct=91 wrong=0
+FLAG IncorrectPublicKeyLength: run=4 correct=3 wrong=1
+FLAG IncorrectSignatureLength: run=3 correct=1 wrong=2
+FLAG InfinityNormViolation: run=72 correct=72 wrong=0
+FLAG InvalidContext: run=5 correct=5 wrong=0
+FLAG InvalidHintsEncoding: run=9 correct=9 wrong=0
+FLAG InvalidPrivateKey: run=2 correct=2 wrong=0
+FLAG InvalidSignature: run=65 correct=65 wrong=0
+FLAG ManySteps: run=39 correct=39 wrong=0
+FLAG MissingReduction: run=2 correct=2 wrong=0
+FLAG ModifiedSignature: run=10 correct=10 wrong=0
+FLAG ValidSignature: run=57 correct=57 wrong=0
+FLAG ZeroPublicKey: run=67 correct=67 wrong=0
+FLAG acvp:external: run=16 correct=14 wrong=2
+FLAG acvp:internal: run=12 correct=9 wrong=3
+FLAG acvp:preHash: run=9 correct=8 wrong=1
+STANDARD_RECHECK filed_2026-12-31: checked=230 mismatches=0
+
+CASE wycheproof_tc1 source=wycheproof class=standard expect=1 got=1 OK flags=ValidSignature
+CASE wycheproof_tc2 source=wycheproof class=standard expect=1 got=1 OK flags=ValidSignature
+CASE wycheproof_tc3 source=wycheproof class=standard expect=1 got=1 OK flags=ValidSignature
+CASE wycheproof_tc4 source=wycheproof class=standard expect=1 got=1 OK flags=ValidSignature
+CASE wycheproof_tc5 source=wycheproof class=ext_ctx expect=0 got=0 OK plen=2592 slen=4627 mlen=11 clen=256 eff_mlen=11 eff_clen=0 absorbed_msg_sha256=64ec88ca00b268e5ba1a35678a1b5316d212f4f366b2477232534a8aeca37f3c absorbed_ctx_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 flags=InvalidContext
+CASE wycheproof_tc6 source=wycheproof class=ext_length expect=0 got=0 OK plen=2592 slen=4626 mlen=11 clen=0 eff_mlen=11 eff_clen=0 absorbed_msg_sha256=64ec88ca00b268e5ba1a35678a1b5316d212f4f366b2477232534a8aeca37f3c absorbed_ctx_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 flags=IncorrectSignatureLength
+CASE wycheproof_tc7 source=wycheproof class=ext_length expect=0 got=1 FINDING plen=2592 slen=4628 mlen=11 clen=0 eff_mlen=11 eff_clen=0 absorbed_msg_sha256=64ec88ca00b268e5ba1a35678a1b5316d212f4f366b2477232534a8aeca37f3c absorbed_ctx_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 flags=IncorrectSignatureLength
+CASE wycheproof_tc8 source=wycheproof class=standard expect=0 got=0 OK flags=ModifiedSignature
+CASE wycheproof_tc9 source=wycheproof class=standard expect=0 got=0 OK flags=ModifiedSignature
+CASE wycheproof_tc10 source=wycheproof class=standard expect=0 got=0 OK flags=ModifiedSignature
+CASE wycheproof_tc11 source=wycheproof class=standard expect=0 got=0 OK flags=ModifiedSignature
+CASE wycheproof_tc12 source=wycheproof class=standard expect=0 got=0 OK flags=ModifiedSignature
+CASE wycheproof_tc13 source=wycheproof class=standard expect=0 got=0 OK flags=ModifiedSignature
+CASE wycheproof_tc14 source=wycheproof class=standard expect=0 got=0 OK flags=ModifiedSignature
+CASE wycheproof_tc15 source=wycheproof class=standard expect=0 got=0 OK flags=ModifiedSignature
+CASE wycheproof_tc16 source=wycheproof class=standard expect=0 got=0 OK flags=ModifiedSignature
+CASE wycheproof_tc17 source=wycheproof class=standard expect=0 got=0 OK flags=ModifiedSignature
+CASE wycheproof_tc18 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidHintsEncoding
+CASE wycheproof_tc19 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidHintsEncoding
+CASE wycheproof_tc20 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidHintsEncoding
+CASE wycheproof_tc21 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidHintsEncoding
+CASE wycheproof_tc22 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidHintsEncoding
+CASE wycheproof_tc23 source=wycheproof class=standard expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc24 source=wycheproof class=standard expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc25 source=wycheproof class=standard expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc26 source=wycheproof class=standard expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc27 source=wycheproof class=standard expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc28 source=wycheproof class=standard expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc29 source=wycheproof class=standard expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc30 source=wycheproof class=standard expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc31 source=wycheproof class=standard expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc32 source=wycheproof class=standard expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc33 source=wycheproof class=standard expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc34 source=wycheproof class=standard expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc35 source=wycheproof class=standard expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc36 source=wycheproof class=standard expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc37 source=wycheproof class=standard expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc38 source=wycheproof class=standard expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc39 source=wycheproof class=standard expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc40 source=wycheproof class=standard expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc41 source=wycheproof class=standard expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc42 source=wycheproof class=standard expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc43 source=wycheproof class=standard expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc44 source=wycheproof class=standard expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc45 source=wycheproof class=standard expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc46 source=wycheproof class=standard expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc47 source=wycheproof class=standard expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc48 source=wycheproof class=standard expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc49 source=wycheproof class=standard expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc50 source=wycheproof class=standard expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc51 source=wycheproof class=standard expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc52 source=wycheproof class=standard expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc53 source=wycheproof class=standard expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc54 source=wycheproof class=standard expect=1 got=1 OK flags=ValidSignature,BoundaryCondition
+CASE wycheproof_tc55 source=wycheproof class=standard expect=1 got=1 OK flags=ValidSignature,BoundaryCondition
+CASE wycheproof_tc56 source=wycheproof class=standard expect=1 got=1 OK flags=ValidSignature,BoundaryCondition
+CASE wycheproof_tc57 source=wycheproof class=standard expect=1 got=1 OK flags=ValidSignature,BoundaryCondition
+CASE wycheproof_tc58 source=wycheproof class=standard expect=1 got=1 OK flags=ValidSignature,BoundaryCondition
+CASE wycheproof_tc59 source=wycheproof class=standard expect=1 got=1 OK flags=ValidSignature,BoundaryCondition
+CASE wycheproof_tc60 source=wycheproof class=standard expect=1 got=1 OK flags=ValidSignature,BoundaryCondition
+CASE wycheproof_tc61 source=wycheproof class=standard expect=1 got=1 OK flags=ValidSignature,BoundaryCondition
+CASE wycheproof_tc62 source=wycheproof class=ext_length expect=0 got=0 OK plen=2591 slen=4627 mlen=11 clen=0 eff_mlen=11 eff_clen=0 absorbed_msg_sha256=64ec88ca00b268e5ba1a35678a1b5316d212f4f366b2477232534a8aeca37f3c absorbed_ctx_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 flags=IncorrectPublicKeyLength
+CASE wycheproof_tc63 source=wycheproof class=ext_length expect=0 got=1 FINDING plen=2593 slen=4627 mlen=11 clen=0 eff_mlen=11 eff_clen=0 absorbed_msg_sha256=64ec88ca00b268e5ba1a35678a1b5316d212f4f366b2477232534a8aeca37f3c absorbed_ctx_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 flags=IncorrectPublicKeyLength
+CASE wycheproof_tc64 source=wycheproof class=standard expect=1 got=1 OK flags=ValidSignature,InvalidPrivateKey
+CASE wycheproof_tc65 source=wycheproof class=standard expect=1 got=1 OK flags=ValidSignature,InvalidPrivateKey
+CASE wycheproof_tc66 source=wycheproof class=standard expect=1 got=1 OK flags=ValidSignature,ZeroPublicKey
+CASE wycheproof_tc67 source=wycheproof class=standard expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc68 source=wycheproof class=standard expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc69 source=wycheproof class=standard expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc70 source=wycheproof class=standard expect=1 got=1 OK flags=ValidSignature,BoundaryCondition
+CASE wycheproof_tc71 source=wycheproof class=standard expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc72 source=wycheproof class=standard expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc73 source=wycheproof class=standard expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc74 source=wycheproof class=standard expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc75 source=wycheproof class=standard expect=1 got=1 OK flags=ValidSignature,ManySteps
+CASE wycheproof_tc76 source=wycheproof class=standard expect=1 got=1 OK flags=ValidSignature,BoundaryCondition
+CASE wycheproof_tc77 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc78 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc79 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc80 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc81 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc82 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc83 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc84 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc85 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc86 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc87 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc88 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc89 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc90 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc91 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc92 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc93 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc94 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc95 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc96 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc97 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc98 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc99 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc100 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc101 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc102 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc103 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc104 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc105 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc106 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc107 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc108 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc109 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc110 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc111 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc112 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc113 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc114 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc115 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc116 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc117 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc118 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc119 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc120 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc121 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc122 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc123 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc124 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc125 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc126 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc127 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc128 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc129 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc130 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc131 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc132 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc133 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc134 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc135 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc136 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc137 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc138 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc139 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc140 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc141 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc142 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc143 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc144 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc145 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc146 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation
+CASE wycheproof_tc151 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation,BoundaryCondition
+CASE wycheproof_tc152 source=wycheproof class=standard expect=0 got=0 OK flags=InfinityNormViolation,BoundaryCondition
+CASE wycheproof_tc147 source=wycheproof class=standard expect=0 got=0 OK flags=
+CASE wycheproof_tc148 source=wycheproof class=standard expect=1 got=1 OK flags=BoundaryCondition
+CASE wycheproof_tc149 source=wycheproof class=standard expect=1 got=1 OK flags=BoundaryCondition
+CASE wycheproof_tc150 source=wycheproof class=standard expect=1 got=1 OK flags=BoundaryCondition
+CASE wycheproof_tc153 source=wycheproof class=standard expect=1 got=1 OK flags=BoundaryCondition
+CASE wycheproof_tc154 source=wycheproof class=standard expect=1 got=1 OK flags=BoundaryCondition
+CASE wycheproof_tc155 source=wycheproof class=standard expect=1 got=1 OK flags=BoundaryCondition
+CASE wycheproof_tc156 source=wycheproof class=standard expect=1 got=1 OK flags=BoundaryCondition
+CASE wycheproof_tc157 source=wycheproof class=standard expect=1 got=1 OK flags=BoundaryCondition
+CASE wycheproof_tc158 source=wycheproof class=standard expect=1 got=1 OK flags=BoundaryCondition
+CASE wycheproof_tc159 source=wycheproof class=standard expect=1 got=1 OK flags=BoundaryCondition
+CASE wycheproof_tc160 source=wycheproof class=standard expect=1 got=1 OK flags=BoundaryCondition
+CASE wycheproof_tc161 source=wycheproof class=standard expect=1 got=1 OK flags=BoundaryCondition
+CASE wycheproof_tc162 source=wycheproof class=standard expect=1 got=1 OK flags=BoundaryCondition
+CASE wycheproof_tc163 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidHintsEncoding
+CASE wycheproof_tc164 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidHintsEncoding
+CASE wycheproof_tc165 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidHintsEncoding
+CASE wycheproof_tc173 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidHintsEncoding
+CASE wycheproof_tc166 source=wycheproof class=ext_ctx expect=0 got=0 OK plen=2592 slen=4627 mlen=0 clen=256 eff_mlen=0 eff_clen=0 absorbed_msg_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 absorbed_ctx_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 flags=InvalidContext
+CASE wycheproof_tc167 source=wycheproof class=ext_ctx expect=0 got=0 OK plen=2592 slen=4627 mlen=0 clen=256 eff_mlen=0 eff_clen=0 absorbed_msg_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 absorbed_ctx_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 flags=InvalidContext
+CASE wycheproof_tc168 source=wycheproof class=ext_ctx expect=0 got=0 OK plen=2592 slen=4627 mlen=0 clen=256 eff_mlen=0 eff_clen=0 absorbed_msg_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 absorbed_ctx_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 flags=InvalidContext
+CASE wycheproof_tc169 source=wycheproof class=ext_ctx expect=0 got=0 OK plen=2592 slen=4627 mlen=0 clen=256 eff_mlen=0 eff_clen=0 absorbed_msg_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 absorbed_ctx_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 flags=InvalidContext
+CASE wycheproof_tc170 source=wycheproof class=ext_length expect=0 got=1 FINDING plen=2592 slen=4628 mlen=0 clen=0 eff_mlen=0 eff_clen=0 absorbed_msg_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 absorbed_ctx_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 flags=IncorrectSignatureLength
+CASE wycheproof_tc171 source=wycheproof class=ext_length expect=0 got=0 OK plen=2593 slen=4627 mlen=0 clen=0 eff_mlen=0 eff_clen=0 absorbed_msg_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 absorbed_ctx_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 flags=IncorrectPublicKeyLength
+CASE wycheproof_tc172 source=wycheproof class=ext_length expect=0 got=0 OK plen=2591 slen=4627 mlen=0 clen=0 eff_mlen=0 eff_clen=0 absorbed_msg_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 absorbed_ctx_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 flags=IncorrectPublicKeyLength
+CASE wycheproof_tc174 source=wycheproof class=standard expect=1 got=1 OK flags=ValidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc175 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc176 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc177 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc178 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc179 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc180 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc181 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc182 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc183 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc184 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc185 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc186 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc187 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc188 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc189 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc190 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc191 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc192 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc193 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc194 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc195 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc196 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc197 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc198 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc199 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc200 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc201 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc202 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc203 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc204 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc205 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc206 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc207 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc208 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc209 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc210 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc211 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc212 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc213 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc214 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc215 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc216 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc217 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc218 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc219 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc220 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc221 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc222 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc223 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc224 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc225 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc226 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc227 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc228 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc229 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc230 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc231 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc232 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc233 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc234 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc235 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc236 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc237 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc238 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc239 source=wycheproof class=standard expect=0 got=0 OK flags=InvalidSignature,BoundaryCondition,ZeroPublicKey
+CASE wycheproof_tc240 source=wycheproof class=standard expect=1 got=1 OK flags=MissingReduction
+CASE wycheproof_tc241 source=wycheproof class=standard expect=0 got=0 OK flags=MissingReduction
+CASE acvp_tg5_tc61 source=acvp class=ext_bigmsg expect=0 got=None NON_VERDICT_X plen=2592 slen=4627 mlen=2035 clen=207 eff_mlen=499 eff_clen=207 absorbed_msg_sha256=x-zone absorbed_ctx_sha256=610c052d04d4a04e1dda2e1c61b8fe4dcc1f6113e360a729009073233e28ba60 flags=acvp:external
+CASE acvp_tg5_tc62 source=acvp class=ext_bigmsg expect=0 got=0 OK plen=2592 slen=4627 mlen=8192 clen=89 eff_mlen=0 eff_clen=89 absorbed_msg_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 absorbed_ctx_sha256=2d98ecbd8c421c9a146f360959b1ef9575be69f6323916c6738136c3040e6f37 flags=acvp:external
+CASE acvp_tg5_tc63 source=acvp class=ext_bigmsg expect=1 got=None NON_VERDICT_X plen=2592 slen=4627 mlen=7096 clen=116 eff_mlen=440 eff_clen=116 absorbed_msg_sha256=x-zone absorbed_ctx_sha256=3cfcdb8e4682358820e7c10cfdcc1e0334ae4721c2f54dc9dbbd4f91987c67b4 flags=acvp:external
+CASE acvp_tg5_tc64 source=acvp class=ext_bigmsg expect=0 got=0 OK plen=2592 slen=4627 mlen=2738 clen=255 eff_mlen=178 eff_clen=255 absorbed_msg_sha256=f7a6a8029797e1291b7ae9bb301bf9e37ec6c125d6550ad551a91b4821675fda absorbed_ctx_sha256=24709851c3f53d9279f907d5165731d3d154007302ee2ead522b0303f6790530 flags=acvp:external
+CASE acvp_tg5_tc65 source=acvp class=ext_bigmsg expect=1 got=None NON_VERDICT_X plen=2592 slen=4627 mlen=7564 clen=91 eff_mlen=396 eff_clen=91 absorbed_msg_sha256=x-zone absorbed_ctx_sha256=d2505d614d2b34a5775ec0cbf51775f245af2ad8b0d1bf6840eabbd6ecd3e3a0 flags=acvp:external
+CASE acvp_tg5_tc66 source=acvp class=standard expect=0 got=0 OK flags=acvp:external
+CASE acvp_tg5_tc67 source=acvp class=ext_bigmsg expect=0 got=None NON_VERDICT_X plen=2592 slen=4627 mlen=1326 clen=179 eff_mlen=302 eff_clen=179 absorbed_msg_sha256=x-zone absorbed_ctx_sha256=5350452f870e740544ac0fbbcbb4a2a4807c713c9146f746f96e28015a93b71f flags=acvp:external
+CASE acvp_tg5_tc68 source=acvp class=ext_bigmsg expect=0 got=None NON_VERDICT_X plen=2592 slen=4627 mlen=5000 clen=112 eff_mlen=392 eff_clen=112 absorbed_msg_sha256=x-zone absorbed_ctx_sha256=77b304c18bcf02188a5d301d701270a6cf944a423206214a87719b7436601e63 flags=acvp:external
+CASE acvp_tg5_tc69 source=acvp class=ext_bigmsg expect=0 got=None NON_VERDICT_X plen=2592 slen=4627 mlen=8171 clen=21 eff_mlen=491 eff_clen=21 absorbed_msg_sha256=x-zone absorbed_ctx_sha256=4a5307f8b8de520e48f8f00d600cbaacd45df5548fb9133785d26aad0a0cf100 flags=acvp:external
+CASE acvp_tg5_tc70 source=acvp class=ext_bigmsg expect=0 got=None NON_VERDICT_X plen=2592 slen=4627 mlen=1980 clen=225 eff_mlen=444 eff_clen=225 absorbed_msg_sha256=x-zone absorbed_ctx_sha256=cc10eb127189d0b556a2f8a5dd9696e3fd3700b34b56f88256acb71973448286 flags=acvp:external
+CASE acvp_tg5_tc71 source=acvp class=ext_bigmsg expect=0 got=None NON_VERDICT_X plen=2592 slen=4627 mlen=4882 clen=70 eff_mlen=274 eff_clen=70 absorbed_msg_sha256=x-zone absorbed_ctx_sha256=d03b57714d8fae34e5149d8b95aa75b0e3eb4931fd5855f471149a4f743638e4 flags=acvp:external
+CASE acvp_tg5_tc72 source=acvp class=ext_bigmsg expect=0 got=0 OK plen=2592 slen=4627 mlen=3637 clen=0 eff_mlen=53 eff_clen=0 absorbed_msg_sha256=bbbdb4679d702223252ac88581f01620353a7b05fae4fb5cd67cf003579bb84a absorbed_ctx_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 flags=acvp:external
+CASE acvp_tg5_tc73 source=acvp class=ext_bigmsg expect=1 got=0 FINDING plen=2592 slen=4627 mlen=7706 clen=102 eff_mlen=26 eff_clen=102 absorbed_msg_sha256=e5d7e9d39b2976d7885e9139dbb23128d99c4403670993560e4c78e3b3129e89 absorbed_ctx_sha256=c2888118a2956298ad6c1c6ead53a1fa230932cbdbdc1ae367ff5b49976efd57 flags=acvp:external
+CASE acvp_tg5_tc74 source=acvp class=ext_bigmsg expect=0 got=0 OK plen=2592 slen=4627 mlen=1234 clen=45 eff_mlen=210 eff_clen=45 absorbed_msg_sha256=65306175c136e8e5cc9b2738f3498f9eb50552e0ea88f1a4e522c12e1a956e00 absorbed_ctx_sha256=eb53aa581b5b34c0ba40916c3b4b7d9f6c4b267790a843e5cbdd4a790df6e119 flags=acvp:external
+CASE acvp_tg5_tc75 source=acvp class=ext_bigmsg expect=0 got=0 OK plen=2592 slen=4627 mlen=5623 clen=138 eff_mlen=503 eff_clen=138 absorbed_msg_sha256=x-zone absorbed_ctx_sha256=04183287d44893beea09d345399b337ccc90bc8bee856557989e6ab2ec99faa7 flags=acvp:external
+CASE acvp_tg6_tc76 source=acvp class=ext_prehash expect=0 got=0 OK plen=2592 slen=4627 mlen=1257 clen=224 eff_mlen=233 eff_clen=224 absorbed_msg_sha256=687688cb1f0175d4b179c2a6c1751b052b743cb65d7c791c3ab04ed591a44fb2 absorbed_ctx_sha256=6b915c34108eed136711cdf9c8da109d9d6ac54f54339d338301e00c97bb25c4 flags=acvp:external,acvp:preHash
+CASE acvp_tg6_tc77 source=acvp class=ext_prehash expect=0 got=0 OK plen=2592 slen=4627 mlen=1 clen=0 eff_mlen=1 eff_clen=0 absorbed_msg_sha256=ee6bb86b44339392bae631c8f61dd8f009243c635adab33c0b20923a2794bf22 absorbed_ctx_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 flags=acvp:external,acvp:preHash
+CASE acvp_tg6_tc78 source=acvp class=ext_prehash expect=1 got=None NON_VERDICT_X plen=2592 slen=4627 mlen=2508 clen=242 eff_mlen=460 eff_clen=242 absorbed_msg_sha256=x-zone absorbed_ctx_sha256=fcc19937b93a6f044ad8b857bfbf3ed0af20370f5e62ccfd30142b3b1afa15e9 flags=acvp:external,acvp:preHash
+CASE acvp_tg6_tc79 source=acvp class=ext_prehash expect=0 got=0 OK plen=2592 slen=4627 mlen=3324 clen=180 eff_mlen=252 eff_clen=180 absorbed_msg_sha256=bcaec053a6e16794e5afe4f8126eed2cd739048a34bca46cdac9f12ad2f81ada absorbed_ctx_sha256=39633c7cb5278f3718ed8e3a131941630e0ae591f8495d69395cf870f39137fe flags=acvp:external,acvp:preHash
+CASE acvp_tg6_tc80 source=acvp class=ext_prehash expect=0 got=0 OK plen=2592 slen=4627 mlen=7165 clen=188 eff_mlen=509 eff_clen=188 absorbed_msg_sha256=x-zone absorbed_ctx_sha256=03504063a45922cc27c17dce1614e86ace8de40d5e5cb0ffcb0c5552ecff05ed flags=acvp:external,acvp:preHash
+CASE acvp_tg6_tc81 source=acvp class=ext_prehash expect=0 got=None NON_VERDICT_X plen=2592 slen=4627 mlen=5946 clen=95 eff_mlen=314 eff_clen=95 absorbed_msg_sha256=x-zone absorbed_ctx_sha256=bf8ac8349de690fcd974176a1b8e40c7a5c79b9103dce60498bd39a36c389f37 flags=acvp:external,acvp:preHash
+CASE acvp_tg6_tc82 source=acvp class=ext_prehash expect=1 got=None NON_VERDICT_X plen=2592 slen=4627 mlen=6128 clen=43 eff_mlen=496 eff_clen=43 absorbed_msg_sha256=x-zone absorbed_ctx_sha256=3d0d3a81a567940c1d4b96c9f3c02d2a4614d6839f3e7e999a0aa2ae822e719b flags=acvp:external,acvp:preHash
+CASE acvp_tg6_tc83 source=acvp class=ext_prehash expect=0 got=0 OK plen=2592 slen=4627 mlen=5331 clen=240 eff_mlen=211 eff_clen=240 absorbed_msg_sha256=5e43154898140df20a1615bf50abba151a9634d47caa305d297b3e18685b59e7 absorbed_ctx_sha256=c7cb85ec9516fad7acb7208a0d4dd64286e9d0c0bd216f435309e1e38e2a9dfe flags=acvp:external,acvp:preHash
+CASE acvp_tg6_tc84 source=acvp class=ext_prehash expect=0 got=0 OK plen=2592 slen=4627 mlen=8192 clen=255 eff_mlen=0 eff_clen=255 absorbed_msg_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 absorbed_ctx_sha256=fcf26c2ac95b657fa639ca49a065d5776f6d15c368437d7b7d8eaca0f853fa8b flags=acvp:external,acvp:preHash
+CASE acvp_tg6_tc85 source=acvp class=ext_prehash expect=0 got=0 OK plen=2592 slen=4627 mlen=7950 clen=58 eff_mlen=270 eff_clen=58 absorbed_msg_sha256=x-zone absorbed_ctx_sha256=69e0aedd3669d640ae0f9fb7ddf91760bc97e60afa89c43e9489ae52c8f761ec flags=acvp:external,acvp:preHash
+CASE acvp_tg6_tc86 source=acvp class=ext_prehash expect=0 got=0 OK plen=2592 slen=4627 mlen=3257 clen=51 eff_mlen=185 eff_clen=51 absorbed_msg_sha256=bdc70a387925fba33e06d9b298b6c53fb9ff5dbd3a64fda318eebc44462bfa94 absorbed_ctx_sha256=a58288aa6d059332285bcf85170da504c0805d3de6d08ccc623adf9fa11d0392 flags=acvp:external,acvp:preHash
+CASE acvp_tg6_tc87 source=acvp class=ext_prehash expect=0 got=None NON_VERDICT_X plen=2592 slen=4627 mlen=2040 clen=53 eff_mlen=504 eff_clen=53 absorbed_msg_sha256=x-zone absorbed_ctx_sha256=a9f491034d0f8ac83b5159ad1cf60c6af35c07ada952caf51a2d935839999237 flags=acvp:external,acvp:preHash
+CASE acvp_tg6_tc88 source=acvp class=ext_prehash expect=0 got=None NON_VERDICT_X plen=2592 slen=4627 mlen=1926 clen=197 eff_mlen=390 eff_clen=197 absorbed_msg_sha256=x-zone absorbed_ctx_sha256=79476f60fd5cef7c4d1eedef080254505a48514e564749b5dfd4c5f1a29a84ae flags=acvp:external,acvp:preHash
+CASE acvp_tg6_tc89 source=acvp class=ext_prehash expect=0 got=None NON_VERDICT_X plen=2592 slen=4627 mlen=1467 clen=120 eff_mlen=443 eff_clen=120 absorbed_msg_sha256=x-zone absorbed_ctx_sha256=9ec6568e3407ecddf4d8e37e7402c112b86d1430e099cdaeaa7f60a0f8b7cea8 flags=acvp:external,acvp:preHash
+CASE acvp_tg6_tc90 source=acvp class=ext_prehash expect=1 got=0 FINDING plen=2592 slen=4627 mlen=4276 clen=22 eff_mlen=180 eff_clen=22 absorbed_msg_sha256=cf1fb4a1eb6e466ae164fb8ab55582bd4a755385c5d599594194b44177a46a35 absorbed_ctx_sha256=aa476f3b56091621eb1e21b56d6646bcb112e80485356d62e5a9892aac2df043 flags=acvp:external,acvp:preHash
+CASE acvp_tg11_tc151 source=acvp class=not_presentable_mu NOT_PRESENTABLE reason=core has no mu input; vector supplies precomputed mu and no message expect=0 flags=acvp:internal
+CASE acvp_tg11_tc152 source=acvp class=not_presentable_mu NOT_PRESENTABLE reason=core has no mu input; vector supplies precomputed mu and no message expect=0 flags=acvp:internal
+CASE acvp_tg11_tc153 source=acvp class=not_presentable_mu NOT_PRESENTABLE reason=core has no mu input; vector supplies precomputed mu and no message expect=0 flags=acvp:internal
+CASE acvp_tg11_tc154 source=acvp class=not_presentable_mu NOT_PRESENTABLE reason=core has no mu input; vector supplies precomputed mu and no message expect=1 flags=acvp:internal
+CASE acvp_tg11_tc155 source=acvp class=not_presentable_mu NOT_PRESENTABLE reason=core has no mu input; vector supplies precomputed mu and no message expect=0 flags=acvp:internal
+CASE acvp_tg11_tc156 source=acvp class=not_presentable_mu NOT_PRESENTABLE reason=core has no mu input; vector supplies precomputed mu and no message expect=0 flags=acvp:internal
+CASE acvp_tg11_tc157 source=acvp class=not_presentable_mu NOT_PRESENTABLE reason=core has no mu input; vector supplies precomputed mu and no message expect=1 flags=acvp:internal
+CASE acvp_tg11_tc158 source=acvp class=not_presentable_mu NOT_PRESENTABLE reason=core has no mu input; vector supplies precomputed mu and no message expect=0 flags=acvp:internal
+CASE acvp_tg11_tc159 source=acvp class=not_presentable_mu NOT_PRESENTABLE reason=core has no mu input; vector supplies precomputed mu and no message expect=0 flags=acvp:internal
+CASE acvp_tg11_tc160 source=acvp class=not_presentable_mu NOT_PRESENTABLE reason=core has no mu input; vector supplies precomputed mu and no message expect=0 flags=acvp:internal
+CASE acvp_tg11_tc161 source=acvp class=not_presentable_mu NOT_PRESENTABLE reason=core has no mu input; vector supplies precomputed mu and no message expect=1 flags=acvp:internal
+CASE acvp_tg11_tc162 source=acvp class=not_presentable_mu NOT_PRESENTABLE reason=core has no mu input; vector supplies precomputed mu and no message expect=0 flags=acvp:internal
+CASE acvp_tg11_tc163 source=acvp class=not_presentable_mu NOT_PRESENTABLE reason=core has no mu input; vector supplies precomputed mu and no message expect=0 flags=acvp:internal
+CASE acvp_tg11_tc164 source=acvp class=not_presentable_mu NOT_PRESENTABLE reason=core has no mu input; vector supplies precomputed mu and no message expect=0 flags=acvp:internal
+CASE acvp_tg11_tc165 source=acvp class=not_presentable_mu NOT_PRESENTABLE reason=core has no mu input; vector supplies precomputed mu and no message expect=0 flags=acvp:internal
+CASE acvp_tg12_tc166 source=acvp class=ext_internal_msg expect=0 got=0 OK plen=2592 slen=4627 mlen=3209 clen=0 eff_mlen=137 eff_clen=0 absorbed_msg_sha256=e14d60f7b38ca9e6a05e4418ef8577652e2975b3029460564fa9391173cf3c06 absorbed_ctx_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 flags=acvp:internal
+CASE acvp_tg12_tc167 source=acvp class=ext_internal_msg expect=0 got=0 OK plen=2592 slen=4627 mlen=2310 clen=0 eff_mlen=262 eff_clen=0 absorbed_msg_sha256=x-zone absorbed_ctx_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 flags=acvp:internal
+CASE acvp_tg12_tc168 source=acvp class=ext_internal_msg expect=0 got=0 OK plen=2592 slen=4627 mlen=4760 clen=0 eff_mlen=152 eff_clen=0 absorbed_msg_sha256=71ff1d0a899fc4846acb1202fba0c33ff768304fd61fd78de0854443067f37e7 absorbed_ctx_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 flags=acvp:internal
+CASE acvp_tg12_tc169 source=acvp class=ext_internal_msg expect=1 got=0 FINDING plen=2592 slen=4627 mlen=8192 clen=0 eff_mlen=0 eff_clen=0 absorbed_msg_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 absorbed_ctx_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 flags=acvp:internal
+CASE acvp_tg12_tc170 source=acvp class=ext_internal_msg expect=0 got=0 OK plen=2592 slen=4627 mlen=5565 clen=0 eff_mlen=445 eff_clen=0 absorbed_msg_sha256=x-zone absorbed_ctx_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 flags=acvp:internal
+CASE acvp_tg12_tc171 source=acvp class=ext_internal_msg expect=0 got=0 OK plen=2592 slen=4627 mlen=4321 clen=0 eff_mlen=225 eff_clen=0 absorbed_msg_sha256=454cafb81b91e28d629c65f45f8b78dba5ea67c6271a71c55f37b9e8f22b9054 absorbed_ctx_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 flags=acvp:internal
+CASE acvp_tg12_tc172 source=acvp class=ext_internal_msg expect=0 got=0 OK plen=2592 slen=4627 mlen=3602 clen=0 eff_mlen=18 eff_clen=0 absorbed_msg_sha256=87504825582ec2c132b2aff677a9ca2e936c2ddf992f6b52627c5347f7c0601f absorbed_ctx_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 flags=acvp:internal
+CASE acvp_tg12_tc173 source=acvp class=ext_internal_msg expect=0 got=None NON_VERDICT_X plen=2592 slen=4627 mlen=3579 clen=0 eff_mlen=507 eff_clen=0 absorbed_msg_sha256=x-zone absorbed_ctx_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 flags=acvp:internal
+CASE acvp_tg12_tc174 source=acvp class=ext_internal_msg expect=1 got=0 FINDING plen=2592 slen=4627 mlen=2300 clen=0 eff_mlen=252 eff_clen=0 absorbed_msg_sha256=1464299165eb380ea9f186c1e7cbe2823a78ceef3df5135a8ed0af839e71c2c0 absorbed_ctx_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 flags=acvp:internal
+CASE acvp_tg12_tc175 source=acvp class=ext_internal_msg expect=0 got=0 OK plen=2592 slen=4627 mlen=3735 clen=0 eff_mlen=151 eff_clen=0 absorbed_msg_sha256=ebcf33e7c65ea9bcc71e6e632584562beaa1f4a4177f2d15166303b5d45e093a absorbed_ctx_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 flags=acvp:internal
+CASE acvp_tg12_tc176 source=acvp class=ext_internal_msg expect=0 got=0 OK plen=2592 slen=4627 mlen=6694 clen=0 eff_mlen=38 eff_clen=0 absorbed_msg_sha256=33d0b30b586cd9172ae9f162773abf67d7a4a917fb814a0b472c9b0a7121a95b absorbed_ctx_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 flags=acvp:internal
+CASE acvp_tg12_tc177 source=acvp class=ext_internal_msg expect=0 got=None NON_VERDICT_X plen=2592 slen=4627 mlen=3022 clen=0 eff_mlen=462 eff_clen=0 absorbed_msg_sha256=x-zone absorbed_ctx_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 flags=acvp:internal
+CASE acvp_tg12_tc178 source=acvp class=ext_internal_msg expect=1 got=0 FINDING plen=2592 slen=4627 mlen=7872 clen=0 eff_mlen=192 eff_clen=0 absorbed_msg_sha256=005d6cf3db746977c57c778542ce41619d477eb98b4de463b05dd04a4087b607 absorbed_ctx_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 flags=acvp:internal
+CASE acvp_tg12_tc179 source=acvp class=ext_internal_msg expect=0 got=0 OK plen=2592 slen=4627 mlen=1 clen=0 eff_mlen=1 eff_clen=0 absorbed_msg_sha256=36a9e7f1c95b82ffb99743e0c5c4ce95d83c9a430aac59f84ef3cbfab6145068 absorbed_ctx_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 flags=acvp:internal
+CASE acvp_tg12_tc180 source=acvp class=ext_internal_msg expect=0 got=None NON_VERDICT_X plen=2592 slen=4627 mlen=6475 clen=0 eff_mlen=331 eff_clen=0 absorbed_msg_sha256=x-zone absorbed_ctx_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 flags=acvp:internal
