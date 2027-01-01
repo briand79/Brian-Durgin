@@ -8,4 +8,4 @@ a75ccfe19fd4a65c10406028d06ff6a7fa64c70fbefd43cb729adddd91a59136  ./simulators/p
 a8e812cd06385686c93be37f12fc999b4738fc49327b92682d06c0e99f15c7f9  ./tests/c_package_manifest.sha256
 5897f76eca72e577b386b2d08275177d2e3b18d9c3322467dd2da5ca670ae8f4  ./tests/test_comega_console.py
 494b86213e0aa140b8eb60079e0eeae9db89ba156300c7e62d486f391d42b43e  ./sync_simulators.py
-a38dd51bbfdacfbfb986a026b0c7f7575990a2a77162098a35a30428962af92d  ./simulators/laptop-scenario.html
+5e205f78b22d02fb2da18484b24fef0b8f784f0fcc1c43a1fac93eb3a4f1e902  ./simulators/laptop-scenario.html

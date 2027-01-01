@@ -1,4 +1,5 @@
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -6,6 +7,7 @@ import tempfile
 import unittest
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent
 PAGE = ROOT / "laptop_scenario.html"
@@ -114,6 +116,53 @@ class LaptopScenarioProfileTests(unittest.TestCase):
         self.assertEqual(self.r["posts"], ["All-Stop Authority", "Ledger Anchor", "Cage Watch", "Succession Watch"])
         self.assertTrue(self.r["namedOk"])
         self.assertIn("no quorum vote", self.text)
+
+
+def test_scenario_link_changes_in_open_tab():
+    from playwright.sync_api import sync_playwright
+
+    desktop = json.dumps({"type": "sol-lattice-desktop-scenario", "version": 1, "name": "first"})
+    workbench = json.dumps({"type": "sol-lattice-workbench-scenario", "version": 1, "name": "second"})
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch(
+            executable_path=os.environ.get("C_ENGINE_BROWSER_EXECUTABLE"), headless=True
+        )
+        try:
+            page = browser.new_page()
+            page.add_init_script("""
+                Object.defineProperty(navigator, 'clipboard', {
+                    value: {writeText: () => new Promise(resolve => { window.finishCopy = resolve; })}
+                });
+            """)
+            page.goto(PAGE.as_uri() + "#scenario=" + quote(desktop), wait_until="load")
+            assert page.locator("#scenario").input_value() == desktop
+            assert page.locator("#copy").is_enabled()
+            assert page.locator("#share").is_enabled()
+            page.locator("#copy").click()
+            page.wait_for_function("() => typeof window.finishCopy === 'function'")
+            page.evaluate("(fragment) => { location.hash = fragment; }", "scenario=" + quote(workbench))
+            page.wait_for_function("(value) => document.querySelector('#scenario').value === value", arg=workbench)
+            page.evaluate("() => window.finishCopy()")
+            assert "simulation workbench" in page.locator("#status").inner_text()
+            page.evaluate("() => { location.hash = 'scenario=%not-valid'; }")
+            page.wait_for_function("() => document.querySelector('#status').textContent.startsWith('Could not read scenario:')")
+            assert page.locator("#scenario").input_value() == ""
+            assert page.locator("#copy").is_disabled()
+            assert page.locator("#share").is_disabled()
+            page.go_back()
+            page.wait_for_function("(value) => document.querySelector('#scenario').value === value", arg=workbench)
+            assert page.locator("#copy").is_enabled()
+            assert page.locator("#share").is_enabled()
+            page.go_back()
+            page.wait_for_function("(value) => document.querySelector('#scenario').value === value", arg=desktop)
+            assert "visual simulator" in page.locator("#status").inner_text()
+            page.evaluate("() => { location.hash = ''; }")
+            page.wait_for_function("() => document.querySelector('#status').textContent.startsWith('Could not read scenario:')")
+            assert page.locator("#scenario").input_value() == ""
+            assert page.locator("#copy").is_disabled()
+            assert page.locator("#share").is_disabled()
+        finally:
+            browser.close()
 
 
 if __name__ == "__main__":

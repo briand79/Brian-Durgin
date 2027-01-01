@@ -270,47 +270,60 @@ const text = document.getElementById("scenario");
 const status = document.getElementById("status");
 const copy = document.getElementById("copy");
 const share = document.getElementById("share");
-try {
-  const fragment = location.hash.slice(1);
-  if (!fragment.startsWith("scenario=") || fragment.length > 98304) throw new Error("Missing or oversized scenario.");
-  const raw = decodeURIComponent(fragment.slice("scenario=".length));
-  if (raw.length > 8192) throw new Error("Scenario is too long.");
-  const data = JSON.parse(raw);
-  if (!data || typeof data !== "object" || Array.isArray(data) || data.version !== 1 ||
-      !["sol-lattice-desktop-scenario", "sol-lattice-workbench-scenario"].includes(data.type)) {
-    throw new Error("Unsupported laptop scenario.");
+let scenarioRevision = 0;
+function readScenario() {
+  scenarioRevision += 1;
+  text.value = "";
+  copy.disabled = true;
+  share.disabled = true;
+  try {
+    const fragment = location.hash.slice(1);
+    if (!fragment.startsWith("scenario=") || fragment.length > 98304) throw new Error("Missing or oversized scenario.");
+    const raw = decodeURIComponent(fragment.slice("scenario=".length));
+    if (raw.length > 8192) throw new Error("Scenario is too long.");
+    const data = JSON.parse(raw);
+    if (!data || typeof data !== "object" || Array.isArray(data) || data.version !== 1 ||
+        !["sol-lattice-desktop-scenario", "sol-lattice-workbench-scenario"].includes(data.type)) {
+      throw new Error("Unsupported laptop scenario.");
+    }
+    text.value = raw;
+    copy.disabled = false;
+    share.disabled = false;
+    status.textContent = data.type === "sol-lattice-desktop-scenario"
+      ? "Open the Sol Lattice visual simulator on your laptop."
+      : "Open the simulation workbench on your laptop.";
+  } catch (error) {
+    status.textContent = "Could not read scenario: " + error.message;
   }
-  text.value = raw;
-  copy.disabled = false;
-  share.disabled = false;
-  status.textContent = data.type === "sol-lattice-desktop-scenario"
-    ? "Open the Sol Lattice visual simulator on your laptop."
-    : "Open the simulation workbench on your laptop.";
-} catch (error) {
-  status.textContent = "Could not read scenario: " + error.message;
 }
+window.addEventListener("hashchange", readScenario);
+readScenario();
 copy.addEventListener("click", async () => {
+  const revision = scenarioRevision;
+  const fragment = location.hash;
   try {
     if (!navigator.clipboard) throw new Error("Clipboard unavailable; select and copy the text instead.");
     await navigator.clipboard.writeText(text.value);
-    status.textContent = "Scenario text copied.";
+    if (revision === scenarioRevision && fragment === location.hash) status.textContent = "Scenario text copied.";
   } catch (error) {
-    status.textContent = "Could not copy: " + error.message;
+    if (revision === scenarioRevision && fragment === location.hash) status.textContent = "Could not copy: " + error.message;
   }
 });
 share.addEventListener("click", async () => {
+  const revision = scenarioRevision;
+  const fragment = location.hash;
   try {
     if (navigator.share) {
       await navigator.share({title: "Laptop simulation scenario", url: location.href});
-      status.textContent = "Share request completed.";
+      if (revision === scenarioRevision && fragment === location.hash) status.textContent = "Share request completed.";
     } else if (navigator.clipboard) {
       await navigator.clipboard.writeText(location.href);
-      status.textContent = "Link copied. Paste it into the app you want to use.";
+      if (revision === scenarioRevision && fragment === location.hash) status.textContent = "Link copied. Paste it into the app you want to use.";
     } else {
       throw new Error("Sharing is unavailable; copy the link from the browser address bar.");
     }
   } catch (error) {
-    status.textContent = error.name === "AbortError" ? "Sharing cancelled." : "Could not share: " + error.message;
+    if (revision === scenarioRevision && fragment === location.hash) status.textContent = error.name === "AbortError" ? "Sharing cancelled." : "Could not share: " + error.message;
   }
 });
 </script>

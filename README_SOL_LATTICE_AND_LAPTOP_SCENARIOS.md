@@ -31,6 +31,8 @@ The examples, readings, votes, and recovery outcomes are modeled.
 The laptop page also has a scenario-link box for shared desktop/workbench
 inputs. That box displays inputs; it does not automatically run the separate
 desktop simulation or turn those inputs into a phone scenario.
+When the scenario link changes in an open laptop tab, the box updates; an
+invalid link clears the previous scenario and disables copying and sharing.
 
 ## Full documentation
 

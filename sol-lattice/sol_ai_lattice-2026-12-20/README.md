@@ -20,8 +20,9 @@ single self-contained HTML file: download the file from this folder and open it 
 browser to run it locally, fully offline. The laptop page keeps its original job as
 well: its scenario-link box at the top still reads a pasted scenario link and shows the
 inputs to copy into the desktop simulator or workbench; the full simulator panels sit
-below it. Everything here is a training and information simulation; it controls nothing
-real.
+below it. It updates when the link fragment changes, and clears the previous inputs
+if the new link is invalid. Everything here is a training and information simulation;
+it controls nothing real.
 
 What is in the simulator on both pages:
 
