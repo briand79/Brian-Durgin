@@ -65,6 +65,13 @@ The suite boots the real WebSocket/HTTP bridge against the live `vvp` chip and c
 
 Omega rule: every Python file has 0 `#`, 0 `$`, 0 docstrings.
 
+## Record alignment
+
+- Command nodes 1–15: 1 Ecology 1, 2 Ecology 2, 3 Ecology 3, 4 Engineering 1, 5 Engineering 2, 6 Indigenous Steward 1, 7 Indigenous Steward 2, 8 Agriculture 1, 9 Agriculture 2, 10 Ethics, 11 At-Large — these 11 vote; quorum is 7-of-11 and no bloc holds over 3 seats. Posts 12–15 hold no quorum vote: 12 All-Stop Authority, 13 Ledger Anchor, 14 Cage Watch, 15 Succession Watch.
+- Bands: Command 1–15, Monitoring 16–95, Intervention 96–165, Restoration 166–215, Protection 216–245, Science 246–255. Act 0 is Sol and is never routable; Act 256 is loopback.
+- Admission (board-top ruling, 2026-12-31): a datagram is admitted only when BOTH the AEAD verdict AND the ML-DSA-87 verdict pass. The ML-DSA-87 verdict in this package is modeled in simulation — no real ML-DSA cryptography runs here.
+- Naming: SOL Lattice, Plane, Quantum Nine Prime, Plane Base Omega, Plane Omega Prime are the current names for these systems.
+
 Design by Brian Joseph Durgin. Code by Muse, built with help from @grok.
 
 <!-- directory-navigation:start -->

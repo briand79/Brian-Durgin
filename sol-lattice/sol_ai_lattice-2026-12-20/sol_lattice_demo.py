@@ -150,7 +150,7 @@ def main(argv=None):
     if args.timeline_svg is not None and Path(args.timeline_svg).suffix.lower() != ".svg":
         parser.error("visual timeline output must have an .svg extension")
     print("Sol Lattice demo - simulated inputs only; no hardware control.")
-    print("Proposal gate uses simulated quorum and signature; no real key or VPN is checked.")
+    print("Proposal gate uses simulated quorum (7-of-11) and a simulated signature; no real key or VPN is checked, and no real ML-DSA-87 cryptography runs.")
     try:
         sector, value = interactive_scenario() if args.interactive else ("electric", 2.0)
     except EOFError:

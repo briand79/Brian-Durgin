@@ -39,6 +39,27 @@ AEAD outer datagram: header (AAD) || 12-byte nonce || ciphertext || 16-byte tag.
 
 A boot mesh of authenticated frames among the thirteen nodes runs first so the campaign records more than 200 live UDP AEAD frames.
 
+## What's in this package
+
+- `quorum_fault_soak.py` — the soak simulator itself.
+- `test_quorum_fault_soak.py` — its pytest suite.
+- `SOAK_REPORT.json` — the machine-readable result of the recorded run:
+  scenario pass/fail, frame counts, node bind ports, and timings.
+- `SHA256SUMS.txt` — hashes of the files in this folder.
+
+This is a simulation only: the nodes are loopback UDP sockets on one
+machine, and no real node, hardware key, board, or network is involved.
+
+## Download and run
+
+Download the whole repository and go to this folder:
+
+    git clone https://github.com/briand79/Brian-Durgin.git
+    cd Brian-Durgin/sol-lattice/galactus255-quorum-fault-soak-2026-12-31
+
+The soak needs Python 3 and the Python `cryptography` package
+(`quorum_fault_soak.py` imports `ChaCha20Poly1305` from it).
+
 ## Run
 
     python3 quorum_fault_soak.py

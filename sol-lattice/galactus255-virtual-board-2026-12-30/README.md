@@ -54,6 +54,12 @@ The JSON replay preserves selected cycle windows and checkpoints, with original 
 | Flip-flops | 25,701 / 83,640 |
 | LUT4 | 32,643 |
 
+## Record alignment
+
+- Bands: Command 1–15, Monitoring 16–95, Intervention 96–165, Restoration 166–215, Protection 216–245, Science 246–255. Act 0 is Sol and is never routable; Act 256 is local loopback only.
+- Admission (board-top ruling, 2026-12-31): a datagram is admitted only when BOTH the AEAD verdict AND the ML-DSA-87 verdict pass. In this simulator both verdicts are modeled — no real ML-DSA cryptography runs here.
+- Naming: SOL Lattice, Plane, Quantum Nine Prime, Plane Base Omega, Plane Omega Prime are the current names for these systems.
+
 ## SHA-256
 
 | File | SHA-256 |
