@@ -4,4 +4,6 @@
 
 Tap the launch link above to open the phone simulator in your browser.
 
+[Read the scenario guide](README_PHONE_SCENARIOS.md).
+
 Training simulation only; it does not control real equipment.

@@ -10,6 +10,10 @@ Open these links directly in your browser without downloading simulator files.
 In GitHub's **Files** view, open one of the top-level `OPEN_*_SIMULATOR.md`
 shortcut files, then tap the launch link inside.
 
+Scenario guides are also at the top level:
+[Sol Lattice and laptop](README_SOL_LATTICE_AND_LAPTOP_SCENARIOS.md)
+| [Phone](README_PHONE_SCENARIOS.md).
+
 ## Getting started
 
 [Start here](docs/start-here.md) for subsystem setup, shortcuts, and tests.
@@ -423,7 +427,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 7 tracked files and 7 tracked subfolders.
+This folder contains 9 tracked files and 7 tracked subfolders.
 
 ## Index
 
@@ -442,6 +446,8 @@ This folder contains 7 tracked files and 7 tracked subfolders.
 - [OPEN_PHONE_SIMULATOR.md](OPEN_PHONE_SIMULATOR.md)
 - [OPEN_SOL_LATTICE_SIMULATOR.md](OPEN_SOL_LATTICE_SIMULATOR.md)
 - [README.md](README.md)
+- [README_PHONE_SCENARIOS.md](README_PHONE_SCENARIOS.md)
+- [README_SOL_LATTICE_AND_LAPTOP_SCENARIOS.md](README_SOL_LATTICE_AND_LAPTOP_SCENARIOS.md)
 - [requirements-tests.txt](requirements-tests.txt)
 - [SHAREABLE_FILES.md](SHAREABLE_FILES.md)
 
