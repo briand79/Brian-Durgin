@@ -9,6 +9,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import quote
 
+import pytest
+
 ROOT = Path(__file__).resolve().parent
 PAGE = ROOT / "laptop_scenario.html"
 NODE = shutil.which("node")
@@ -161,6 +163,80 @@ def test_scenario_link_changes_in_open_tab():
             assert page.locator("#scenario").input_value() == ""
             assert page.locator("#copy").is_disabled()
             assert page.locator("#share").is_disabled()
+        finally:
+            browser.close()
+
+
+@pytest.mark.parametrize(
+    "page_path",
+    [
+        ROOT / "phone_simulator.html",
+        PAGE,
+        ROOT.parent / "sol-lattice-phone-simulator-pwa-2026-12-30" / "phone_simulator_omega_prime.html",
+    ],
+    ids=["main", "laptop", "phone"],
+)
+@pytest.mark.parametrize("viewport_width", [320, 390])
+def test_mobile_controls_after_long_drill_output(page_path, viewport_width):
+    from playwright.sync_api import sync_playwright
+
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch(
+            executable_path=os.environ.get("C_ENGINE_BROWSER_EXECUTABLE"), headless=True
+        )
+        try:
+            page = browser.new_page(viewport={"width": viewport_width, "height": 844}, is_mobile=True, has_touch=True)
+            page.set_default_timeout(5000)
+            page.add_init_script("window.printCalls = 0; window.print = () => { window.printCalls++; };")
+            page.goto(page_path.as_uri(), wait_until="load")
+            for facility in page.locator("#fac-facility option").evaluate_all("(xs) => xs.map(x => x.value)"):
+                page.locator("#fac-facility").select_option(facility)
+                for department in page.locator("#fac-department option").evaluate_all("(xs) => xs.map(x => x.value)"):
+                    page.locator("#fac-department").select_option(department)
+                    page.locator("#fac-drill-run").tap()
+                    assert "Drill " in page.locator("#fac-drill-result").inner_text()
+            assert page.evaluate("() => document.documentElement.scrollWidth") <= viewport_width
+            page.locator("#sec-sector").select_option("gas")
+            page.locator("#sec-params input").first.fill("100000")
+            page.locator("#sec-params input").first.dispatch_event("change")
+            assert "OUTSIDE" in page.locator("#sec-status").inner_text()
+            assert page.evaluate("() => document.documentElement.scrollWidth") <= viewport_width
+            page.locator("#sec-cross-run").tap()
+            assert "ran across" in page.locator("#sec-status").inner_text()
+            page.locator("#sec-weather-run").tap()
+            assert "Weather" in page.locator("#sec-status").inner_text()
+            for seat in page.locator("#qd-seats input").all():
+                seat.check()
+            page.locator("#qd-run").tap()
+            assert "PROCEEDS" in page.locator("#qd-result").inner_text()
+            for seat in page.locator("#qd-seats input").all():
+                seat.uncheck()
+            page.locator("#qd-run").tap()
+            assert "DENY quorum" in page.locator("#qd-result").inner_text()
+            for button in ("rt-replay", "rt-forged", "rt-rogue"):
+                page.locator("#" + button).tap()
+                assert "REFUSED" in page.locator("#rt-result").inner_text()
+            page.locator("#ho-sign").tap()
+            page.locator("#ho-verify").tap()
+            assert "accepted" in page.locator("#ho-result").inner_text()
+            page.locator("#ho-tamper").check()
+            page.locator("#ho-sign").tap()
+            page.locator("#ho-verify").tap()
+            assert "REFUSED" in page.locator("#ho-result").inner_text()
+            page.locator("#sup-set-value").fill("0")
+            page.locator("#sup-set").tap()
+            page.locator("#sup-consume").tap()
+            assert "OUT" in page.locator("#sup-status").inner_text()
+            page.locator("#sup-order").tap()
+            for _ in range(4):
+                if "delivered" in page.locator("#sup-movements").inner_text():
+                    break
+                page.locator("#sup-advance").tap()
+            assert "delivered" in page.locator("#sup-movements").inner_text()
+            for button in ("report-print", "audit-print", "sec-full-report"):
+                page.locator("#" + button).tap()
+            assert page.evaluate("() => window.printCalls") == 3
+            assert page.evaluate("() => document.documentElement.scrollWidth") <= viewport_width
         finally:
             browser.close()
 

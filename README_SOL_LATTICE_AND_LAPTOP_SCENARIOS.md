@@ -28,6 +28,9 @@ The examples, readings, votes, and recovery outcomes are modeled.
 4. Read the results, alarms, and ledger. Use an explicit print control only
    when you want a printed report.
 
+Long drill and report output wraps on narrow screens; wide tables can be
+scrolled horizontally.
+
 The laptop page also has a scenario-link box for shared desktop/workbench
 inputs. That box displays inputs; it does not automatically run the separate
 desktop simulation or turn those inputs into a phone scenario.

@@ -15,7 +15,7 @@ be0b9d5e7879745056f10c80553818f9501578f43fc79dc4df14e0f1875dd99c  ./android/app/
 a75ccfe19fd4a65c10406028d06ff6a7fa64c70fbefd43cb729adddd91a59136  ./android/app/src/main/assets/www/index.html
 49438fff0179891328b8188b70242a86e46fc22738e3c61625b0bd1b8a8894b2  ./android/app/src/main/assets/www/manifest.webmanifest
 a75ccfe19fd4a65c10406028d06ff6a7fa64c70fbefd43cb729adddd91a59136  ./android/app/src/main/assets/www/phone_simulator_omega_prime.html
-ef62d8fccbf3d55f30bb7ee374a8d50262d35906940af3d959675759d6b6cb80  ./android/app/src/main/assets/www/sw.js
+508d3ccb6a01fce9d55be4e5283ad644ec91b10aa864a83fc1f5f1fb1ff66bb5  ./android/app/src/main/assets/www/sw.js
 5ce0a44fa193bffff3793fc73a29610d5739895333ed60c50270b5ef2da08fdb  ./android/app/src/main/java/README.md
 99c15bedaff62339eabb1c2675e898d336fe96e42b8fef764de5534a8c2c5b1a  ./android/app/src/main/java/com/README.md
 27482db4058511d1d93dbd9dce2cb691ffa8065611d3c0cf50b8d51498dab9d2  ./android/app/src/main/java/com/sollattice/README.md
@@ -86,7 +86,7 @@ be0b9d5e7879745056f10c80553818f9501578f43fc79dc4df14e0f1875dd99c  ./ios/SolLatti
 a75ccfe19fd4a65c10406028d06ff6a7fa64c70fbefd43cb729adddd91a59136  ./ios/SolLatticeOmegaPrime/www/index.html
 49438fff0179891328b8188b70242a86e46fc22738e3c61625b0bd1b8a8894b2  ./ios/SolLatticeOmegaPrime/www/manifest.webmanifest
 a75ccfe19fd4a65c10406028d06ff6a7fa64c70fbefd43cb729adddd91a59136  ./ios/SolLatticeOmegaPrime/www/phone_simulator_omega_prime.html
-ef62d8fccbf3d55f30bb7ee374a8d50262d35906940af3d959675759d6b6cb80  ./ios/SolLatticeOmegaPrime/www/sw.js
+508d3ccb6a01fce9d55be4e5283ad644ec91b10aa864a83fc1f5f1fb1ff66bb5  ./ios/SolLatticeOmegaPrime/www/sw.js
 d9ed2760a88e0f634ad9d0e60a380fae7bf4727e7a7ff2cadfb5baf5ab05a625  ./make_app_icons_and_bundle.py
 d44469cf9062d5df570c0211e5519da8bc885459d39e21ec689e6f8d1e9d2985  ./omega_audit.txt
 12cdff7fe74d8afbf54e8658449f17fca55fca2fc8d3d47863d5cc29b01109f0  ./pytest_mobile_scaffold.log

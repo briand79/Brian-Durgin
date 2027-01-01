@@ -9,7 +9,7 @@ Choose a section to see its file links.
 - [cad-downloads/](cad-downloads-deb42d6671c2-p1.md) - 4 files
 - [cad-tests/](cad-tests-d9a6f9a15703-p1.md) - 2 files
 - [concept-art/](concept-art-3ad0556168d9-p1.md) - 11 files
-- [download-parts/](download-parts-7be3af891c50-p1.md) - 12 files
+- [download-parts/](download-parts-7be3af891c50-p1.md) - 11 files
 - [research/](research-9c02652551bd-p1.md) - 4 files
 - [research/advanced-test-reconstruction/](advanced-test-reconstruction-ca61eaa0d9cb-p1.md) - 29 files
 - [research/audits/](audits-ce502e734788-p1.md) - 54 files

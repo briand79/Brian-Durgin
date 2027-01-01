@@ -1,4 +1,4 @@
-const CACHE_NAME = "sol-lattice-ai-omega-prime-phone-v5";
+const CACHE_NAME = "sol-lattice-ai-omega-prime-phone-v6";
 const PRECACHE = [
   "./",
   "./phone_simulator_omega_prime.html",
