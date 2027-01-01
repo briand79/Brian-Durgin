@@ -1,0 +1,13 @@
+[options]
+mode bmc
+depth 6
+
+[engines]
+smtbmc z3
+
+[script]
+read_verilog -sv -DFORMAL min_assume.v
+prep -top min_assume
+
+[files]
+min_assume.v

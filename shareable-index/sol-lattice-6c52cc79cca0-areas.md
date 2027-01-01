@@ -8,6 +8,7 @@ Choose a section to see its file links.
 - [Files in this area](sol-lattice-6c52cc79cca0-p1.md) - 1 files
 - [chip-twelve-film-2026-12-31/](chip-twelve-film-2026-12-31-80d80f224dba-p1.md) - 6 files
 - [coding-inventories-2026-12-31/](coding-inventories-2026-12-31-12c241a642a6-p1.md) - 3 files
+- [galactus255-255node-network-soak-2027-01-01/](galactus255-255node-network-soak-2027-01-5cdfaf1fd569-p1.md) - 6 files
 - [galactus255-a149-option-c-application-2026-12-31/](galactus255-a149-option-c-application-20-ba9347b83ea8-p1.md) - 8 files
 - [galactus255-a149-reference-rig-2026-12-31/](galactus255-a149-reference-rig-2026-12-3-1b44a7e70b81-p1.md) - 15 files
 - [galactus255-aes256gcm-2026-12-31/](galactus255-aes256gcm-2026-12-31-26b1f4b71b0a-p1.md) - 11 files
@@ -48,6 +49,7 @@ Choose a section to see its file links.
 - [galactus255-pwa-ws-fpga-bridge-2026-12-31/](galactus255-pwa-ws-fpga-bridge-2026-12-3-0ac6cd2a46e3-p1.md) - 33 files
 - [galactus255-python-rtl-cosim-2026-12-30/](galactus255-python-rtl-cosim-2026-12-30-6fca870c42d7-p1.md) - 7 files
 - [galactus255-quorum-fault-soak-2026-12-31/](galactus255-quorum-fault-soak-2026-12-31-9df5ca5b2b00-p1.md) - 5 files
+- [galactus255-sat-flow-resolution-2026-12-31/](galactus255-sat-flow-resolution-2026-12--acc3dfa8a371-p1.md) - 24 files
 - [galactus255-security-fuzz-hardening-2026-12-31/](galactus255-security-fuzz-hardening-2026-f58aacdc1484-p1.md) - 6 files
 - [galactus255-selfcontained-ci-2026-12-30/](galactus255-selfcontained-ci-2026-12-30-89069b259d5a-p1.md) - 4 files
 - [galactus255-selfcontained-ci-2026-12-30/logs/](logs-ad81a366dbda-p1.md) - 3 files

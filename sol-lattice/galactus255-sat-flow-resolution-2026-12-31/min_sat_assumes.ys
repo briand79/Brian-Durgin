@@ -1,0 +1,8 @@
+read_verilog -sv -DFORMAL min_assume.v
+hierarchy -check -top min_assume
+proc
+flatten
+opt -fast
+chformal -cover -remove
+chformal -lower
+sat -seq 4 -prove-asserts -set-assumes -verify
