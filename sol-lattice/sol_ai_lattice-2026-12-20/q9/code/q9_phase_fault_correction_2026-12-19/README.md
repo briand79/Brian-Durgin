@@ -2,6 +2,24 @@
 
 This directory index lists tracked files and subfolders. Consult the linked files and project documentation for their purpose and status.
 
+## Current input contract
+
+Data and word symbols must be integers in `0..8`, including NumPy integers.
+Booleans, strings, floating-point values (even `1.0`), nonfinite values and
+out-of-range symbols are rejected rather than converted to different symbols.
+The three-unit logical-state builder follows the same rule.
+
+Phase-fault positions must be integers in `0..8` and exponents must be integers
+that are nonzero modulo nine. Negative exponents retain their modulo-nine meaning.
+The three-axis phase operator accepts only integer axes in `0..2`; it continues
+to permit exponent zero as the identity, unlike explicit fault injection.
+These guards do not change valid encoded-state or word-level correction arithmetic.
+
+Focused regressions live in `test_q9_phase_fault.py` and run with pytest. The
+historical `main()` script remains available for its full dated audit and result
+file. See the [Q9 code guide](../README.md) for the combined test command.
+Historical reports are not new validation results, and no physical chip is claimed.
+
 ## Contents
 
 - [make_cheat_sheet.py](make_cheat_sheet.py)

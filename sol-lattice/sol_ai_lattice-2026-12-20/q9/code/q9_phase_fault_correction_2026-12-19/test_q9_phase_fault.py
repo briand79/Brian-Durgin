@@ -4,11 +4,13 @@ import pathlib
 import random
 
 import numpy as np
+import pytest
 
 from q9_phase_fault import (
     TOLERANCE,
     ZERO_SYNDROME,
     apply_phase_fault,
+    apply_phase_axis,
     computational_invisibility_audit,
     correct_phase_state,
     correct_shift,
@@ -32,6 +34,56 @@ from q9_phase_fault import (
 )
 
 CHECKS = 0
+
+
+@pytest.mark.parametrize("value", [True, np.bool_(False), 0.5, np.float64(1), "1", None, float("nan"), float("inf"), -1, 9])
+def test_noninteger_or_out_of_range_symbols_are_rejected(value):
+    with pytest.raises(ValueError):
+        encode((value, 1, 2, 3))
+    word = (value,) + (0,) * 8
+    with pytest.raises(ValueError):
+        validate_word(word)
+    with pytest.raises(ValueError):
+        correct_shift(word)
+    with pytest.raises(ValueError):
+        three_unit_logical_state(value)
+
+
+@pytest.mark.parametrize("value", [True, 0.5, "1", None, float("nan"), float("inf")])
+def test_phase_fault_parameters_require_integers(value):
+    units, _ = logical_phase_state((0, 1, 2, 3))
+    for position, exponent in ((value, 1), (0, value)):
+        with pytest.raises(ValueError):
+            validate_fault(position, exponent)
+        with pytest.raises(ValueError):
+            apply_phase_fault(units, position, exponent)
+        with pytest.raises(ValueError):
+            apply_phase_axis(np.ones((9, 9, 9)), position, exponent)
+
+
+@pytest.mark.parametrize("data", [(0, 1, 2, 3), tuple(np.int64(v) for v in (8, 7, 6, 5))])
+def test_valid_phase_recovery_and_double_fault_detection(data):
+    units, word = logical_phase_state(data)
+    assert decode_product_word(units)[0] == word
+    table = dual_syndrome_table()
+    for position in range(9):
+        for exponent in range(1, 9):
+            faulty = apply_phase_fault(units, position, exponent)
+            restored, status = correct_phase_state(faulty, table)
+            assert status == "CORRECTED_SINGLE_PHASE"
+            assert abs(product_fidelity(units, restored) - 1) < TOLERANCE
+    double = apply_phase_fault(apply_phase_fault(units, 0, 1), 4, 1)
+    assert correct_phase_state(double, table)[1] == "DETECTED_UNCORRECTABLE"
+
+
+def test_integer_phase_exponents_keep_modulo_nine_semantics():
+    units, _ = logical_phase_state((0, 1, 2, 3))
+    assert np.allclose(apply_phase_fault(units, np.int64(0), -1), apply_phase_fault(units, 0, 8))
+    tensor = three_unit_logical_state(np.int64(5)).reshape(9, 9, 9)
+    assert np.allclose(apply_phase_axis(tensor, 0, 0), tensor)
+    for axis in (-1, 3):
+        with pytest.raises(ValueError):
+            apply_phase_axis(tensor, axis, 1)
 
 
 def check(condition, label):

@@ -1,6 +1,7 @@
 import itertools
 import json
 import math
+from numbers import Integral
 import random
 import time
 
@@ -14,6 +15,12 @@ DIMENSION = STATES ** UNITS
 QUORUM_REQUIRED = 7
 QUORUM_TOTAL = 11
 LAW_ORDER = (0, 1, 2, 4, 5, 6, 7, 8, 3)
+
+
+def _integer(value, name):
+    if isinstance(value, (bool, np.bool_)) or not isinstance(value, Integral):
+        raise ValueError(name + " must be an integer")
+    return int(value)
 
 
 def coin_c9():
@@ -33,9 +40,10 @@ def state_count_by_combinatorics():
 
 
 def validate_word(word):
-    values = tuple(int(v) for v in word)
+    values = tuple(word)
     if len(values) != UNITS:
         raise ValueError("exactly nine units required")
+    values = tuple(_integer(v, "unit state") for v in values)
     for value in values:
         if value < 0 or value > 8:
             raise ValueError("unit state outside q0-q8")
@@ -43,9 +51,10 @@ def validate_word(word):
 
 
 def encode(data4):
-    data = tuple(int(v) for v in data4)
+    data = tuple(data4)
     if len(data) != 4:
         raise ValueError("exactly four data symbols required")
+    data = tuple(_integer(v, "data symbol") for v in data)
     for value in data:
         if value < 0 or value > 8:
             raise ValueError("data symbol outside 0-8")
@@ -95,6 +104,8 @@ def correct(word):
 
 def inject_shift(word, position, magnitude):
     values = list(validate_word(word))
+    position = _integer(position, "position")
+    magnitude = _integer(magnitude, "shift magnitude")
     if position < 0 or position > 8:
         raise ValueError("position outside 0-8")
     if magnitude % 9 == 0:
@@ -112,11 +123,21 @@ def inject_faults(word, faults):
 
 def recover_erasures(word, erased_positions):
     values = list(word)
-    erased = set(erased_positions)
-    for position in erased:
+    if len(values) != UNITS:
+        raise ValueError("exactly nine units required")
+    erased = set()
+    for position in erased_positions:
+        position = _integer(position, "position")
         if position < 0 or position > 8:
             raise ValueError("position outside 0-8")
-        values[position] = None
+        erased.add(position)
+    for position in range(UNITS):
+        if position in erased:
+            values[position] = None
+        else:
+            values[position] = _integer(values[position], "unit state")
+            if not 0 <= values[position] < STATES:
+                raise ValueError("unit state outside q0-q8")
     progress = True
     while progress and erased:
         progress = False
@@ -175,6 +196,8 @@ def sum_mod9_entanglement():
 
 def phase_fault(word, position, exponent):
     values = validate_word(word)
+    position = _integer(position, "position")
+    exponent = _integer(exponent, "phase exponent") % STATES
     if position < 0 or position > 8:
         raise ValueError("position outside 0-8")
     omega = np.exp(2j * np.pi / 9.0)
