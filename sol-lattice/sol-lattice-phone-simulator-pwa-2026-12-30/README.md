@@ -119,7 +119,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 8 tracked files and 1 tracked subfolders.
+This folder contains 9 tracked files and 1 tracked subfolders.
 
 ## Index
 
@@ -135,6 +135,7 @@ This folder contains 8 tracked files and 1 tracked subfolders.
 - [README.md](README.md)
 - [SHA256SUMS.txt](SHA256SUMS.txt)
 - [sw.js](sw.js)
+- [test_facility_profiles.py](test_facility_profiles.py)
 - [test_phone_simulator.py](test_phone_simulator.py)
 
 ## Notes

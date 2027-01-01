@@ -22,6 +22,8 @@ Links open files in the branch you are viewing.
 - [sol_lattice_demo.py](../sol-lattice/sol_ai_lattice-2026-12-20/sol_lattice_demo.py)
 - [sol_lattice_visual.py](../sol-lattice/sol_ai_lattice-2026-12-20/sol_lattice_visual.py)
 - [test_event_horizon_available_sources.py](../sol-lattice/sol_ai_lattice-2026-12-20/test_event_horizon_available_sources.py)
+- [test_laptop_scenario_profiles.py](../sol-lattice/sol_ai_lattice-2026-12-20/test_laptop_scenario_profiles.py)
 - [test_phone_read_only_status.py](../sol-lattice/sol_ai_lattice-2026-12-20/test_phone_read_only_status.py)
+- [test_phone_simulator_profiles.py](../sol-lattice/sol_ai_lattice-2026-12-20/test_phone_simulator_profiles.py)
 - [test_simulation_boundaries.py](../sol-lattice/sol_ai_lattice-2026-12-20/test_simulation_boundaries.py)
 - [test_sol_ai_lattice.py](../sol-lattice/sol_ai_lattice-2026-12-20/test_sol_ai_lattice.py)

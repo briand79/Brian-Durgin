@@ -113,7 +113,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 6 tracked files and 3 tracked subfolders.
+This folder contains 7 tracked files and 3 tracked subfolders.
 
 ## Index
 
@@ -129,6 +129,7 @@ This folder contains 6 tracked files and 3 tracked subfolders.
 - [pytest_mobile_scaffold.log](pytest_mobile_scaffold.log)
 - [README.md](README.md)
 - [SHA256SUMS.txt](SHA256SUMS.txt)
+- [test_mobile_profiles.py](test_mobile_profiles.py)
 - [test_mobile_scaffold.py](test_mobile_scaffold.py)
 
 ## Notes

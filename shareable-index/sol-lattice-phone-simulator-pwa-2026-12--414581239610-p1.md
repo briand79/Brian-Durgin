@@ -17,4 +17,5 @@ Links open files in the branch you are viewing.
 - [README.md](../sol-lattice/sol-lattice-phone-simulator-pwa-2026-12-30/README.md)
 - [SHA256SUMS.txt](../sol-lattice/sol-lattice-phone-simulator-pwa-2026-12-30/SHA256SUMS.txt)
 - [sw.js](../sol-lattice/sol-lattice-phone-simulator-pwa-2026-12-30/sw.js)
+- [test_facility_profiles.py](../sol-lattice/sol-lattice-phone-simulator-pwa-2026-12-30/test_facility_profiles.py)
 - [test_phone_simulator.py](../sol-lattice/sol-lattice-phone-simulator-pwa-2026-12-30/test_phone_simulator.py)
