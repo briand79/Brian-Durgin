@@ -26,7 +26,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 3 tracked files and 5 tracked subfolders.
+This folder contains 4 tracked files and 5 tracked subfolders.
 
 ## Index
 
@@ -40,6 +40,7 @@ This folder contains 3 tracked files and 5 tracked subfolders.
 ## Manifest
 
 - [EVENT_HORIZON_COMPLETE_2026-12-20.md](EVENT_HORIZON_COMPLETE_2026-12-20.md)
+- [INTERACTING_FIELDS_CORNER_2026-12-27.md](INTERACTING_FIELDS_CORNER_2026-12-27.md)
 - [README.md](README.md)
 - [spacetime-warp-research.md](spacetime-warp-research.md)
 
