@@ -24,6 +24,10 @@
   select { display: block; width: 100%; margin-top: .3rem; padding: .65rem; font: inherit; }
   textarea { display: block; width: 100%; margin-top: .5rem; padding: .65rem; font: inherit; }
   .actions { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: 1rem; }
+  .simulator-shortcuts { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1rem 0; }
+  .simulator-shortcuts a { display: inline-flex; align-items: center; min-height: 2.8rem; padding: .65rem 1rem; border: 1px solid #145d75; border-radius: .5rem; background: #145d75; color: white; font-weight: 700; text-decoration: none; }
+  .simulator-shortcuts a:hover { background: #104b5e; }
+  .simulator-shortcuts a:focus-visible { outline: 3px solid #bf6900; outline-offset: 2px; }
   button { min-height: 2.8rem; padding: .65rem 1rem; border: 1px solid #145d75; border-radius: .5rem; background: #145d75; color: white; font: inherit; font-weight: 700; cursor: pointer; }
   button.secondary { background: white; color: #145d75; }
   button:disabled { opacity: .5; cursor: not-allowed; }
@@ -51,6 +55,10 @@
 <main>
   <div class="eyebrow">Sol AI Lattice</div>
   <h1>Offline simulator</h1>
+  <nav class="simulator-shortcuts" aria-label="Simulator shortcuts">
+    <a href="https://briand79.github.io/Brian-Durgin/phone_simulator_omega_prime.html">Phone simulator</a>
+    <a href="https://briand79.github.io/Brian-Durgin/laptop-scenario.html">Laptop simulator</a>
+  </nav>
   <div class="notice">
     <strong>Hypothetical and advisory only.</strong>
     <p>These invented inputs are not live readings or calibrated predictions. This page

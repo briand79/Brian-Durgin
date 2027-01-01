@@ -12,6 +12,10 @@
   p { line-height: 1.5; }
   textarea { box-sizing: border-box; display: block; width: 100%; padding: .7rem; font: inherit; }
   button { padding: .7rem 1rem; margin: .5rem .3rem .5rem 0; font: inherit; cursor: pointer; }
+  .simulator-shortcuts { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1rem 0; }
+  .simulator-shortcuts a { display: inline-flex; align-items: center; min-height: 2.8rem; padding: .65rem 1rem; border: 1px solid #145d75; border-radius: .5rem; background: #145d75; color: white; font-weight: 700; text-decoration: none; }
+  .simulator-shortcuts a:hover { background: #104b5e; }
+  .simulator-shortcuts a:focus-visible { outline: 3px solid #bf6900; outline-offset: 2px; }
   #status { font-weight: 600; }
   .fac-clock { font-variant-numeric: tabular-nums; font-weight: 700; }
   #ledger-list li.current { outline: 2px solid #bf6900; }
@@ -26,6 +30,10 @@
 <body>
 <main>
   <h1>Laptop simulation scenario</h1>
+  <nav class="simulator-shortcuts" aria-label="Simulator shortcuts">
+    <a href="https://briand79.github.io/Brian-Durgin/phone_simulator_omega_prime.html">Phone simulator</a>
+    <a href="https://briand79.github.io/Brian-Durgin/laptop-scenario.html" aria-current="page">Laptop simulator</a>
+  </nav>
   <section>
     <p>This link contains hypothetical inputs, not results or live data. It does not run a simulation.
     Share it only with people you trust: anyone with the link can read its inputs.</p>

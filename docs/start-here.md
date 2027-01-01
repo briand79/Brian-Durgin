@@ -7,6 +7,13 @@ files by area. For Python 3.12 and optional dependencies, see the
 
 ## Use the simulator in a browser
 
+**[Phone simulator](https://briand79.github.io/Brian-Durgin/phone_simulator_omega_prime.html)**
+| **[Laptop simulator](https://briand79.github.io/Brian-Durgin/laptop-scenario.html)**
+
+Both shortcuts also appear as buttons at the top of all three simulator pages,
+outside the simulation controls. They open the hosted pages and require an
+internet connection; switching pages does not automatically transfer inputs.
+
 Open the [Sol AI Lattice simulator](https://briand79.github.io/Brian-Durgin/)
 on a phone or laptop. No simulator or scenario file needs to be downloaded.
 Opening the hosted page requires an internet connection; the simulation runs
