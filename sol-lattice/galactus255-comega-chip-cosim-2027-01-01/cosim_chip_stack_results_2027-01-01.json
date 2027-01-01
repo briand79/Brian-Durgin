@@ -1,0 +1,27 @@
+{
+  "baselines": {
+    "board_top_bench": "61/61 PASS (test_top_aead_mldsa.py -k top_bench)",
+    "c_runner": "315/315 PASS",
+    "plane_base_c": "38/38 PASS"
+  },
+  "checks_fail": 1,
+  "checks_pass": 65,
+  "findings": [
+    {
+      "actual": "0 (STATUS raw 0x0000100c); CR_STATUS shows zeroize done (bit 18) and verified (bit 17), AEAD key-valid (bit 19) clear, sealed_o = 0",
+      "check": "RD STATUS BIT 4 == 1 (ZEROIZED)",
+      "expected": "1 after the host-commanded zeroize (REGISTER_MAP.md bit 4)",
+      "id": "F1",
+      "note": "STATUS bit 4 is rt_zeroized, the red-team monitor latch (galactus255_top.v status concat; redteam_monitor.v sets it only on its own severe-tamper zeroize). The designs are unchanged; the discrepancy is reported, not repaired here.",
+      "step": 6
+    }
+  ],
+  "steps": {
+    "1": "PASS",
+    "2": "PASS",
+    "3": "PASS",
+    "4": "PASS",
+    "5": "PASS",
+    "6": "FAIL"
+  }
+}
