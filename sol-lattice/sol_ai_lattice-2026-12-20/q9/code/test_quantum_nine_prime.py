@@ -1,4 +1,5 @@
 import math
+import pytest
 from quantum_nine_prime import advisory, h9, normalize, q9_coupling
 
 def test_nine_states():
@@ -35,6 +36,11 @@ def test_invalid_amplitudes_are_rejected():
         except ValueError:
             continue
         raise AssertionError("invalid state was accepted")
+
+
+def test_unrepresentable_coupling_input_is_reported():
+    with pytest.raises(ValueError, match="finite coupling"):
+        q9_coupling(10**1000, 0, 1, 1, 0, 0)
 
 if __name__ == "__main__":
     test_nine_states()

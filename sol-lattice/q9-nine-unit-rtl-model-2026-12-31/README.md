@@ -14,6 +14,13 @@ The existing Q9 RTL in the repository (the `q9_control_fsm` control
 module and the rank-4 `q9_parity_core`) is also unchanged; this package
 is a separate, new model.
 
+The statements above describe the original dated package. The current Python
+models now include input validation, stable normalization and dense-allocation
+guards under the [Q9 guide](../sol_ai_lattice-2026-12-20/q9/README.md).
+Their valid normalized-state mathematics and this package's RTL remain the
+reference for the existing cross-checks; the dated result counts below are
+historical, not a new validation claim.
+
 ## What this is, plainly
 
 This is a classical RTL simulation model of the Quantum Nine Prime

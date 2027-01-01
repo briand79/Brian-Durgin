@@ -5,6 +5,9 @@ demonstrate a physical chip. The [code index](../code/README.md) lists the
 available implementations and tests, and the historical
 [build README](QUANTUM_NINE_BUILD_README.md) gives further context.
 
+For reproducible CLI runs, memory limits and the relationship between Prime,
+nine-unit, fault-correction and RTL models, read the [Q9 guide](../README.md).
+
 With Python 3.12, run from the repository root:
 
 ```powershell
