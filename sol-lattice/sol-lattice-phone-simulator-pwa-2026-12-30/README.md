@@ -20,6 +20,10 @@ run only when their buttons are selected; use the explicit report or audit print
 buttons to print. If an installed copy still opens printing on launch, close and
 reopen it after the online update has downloaded.
 
+The embedded C engine uses WebAssembly. The page policy allows WebAssembly
+compilation without enabling JavaScript eval. Installed copies need an online
+update and reload to receive the new offline cache.
+
 What is in it:
 
 - The base simulator: an act/IP node mapper (acts 1 to 255; act 0 is Sol and is never

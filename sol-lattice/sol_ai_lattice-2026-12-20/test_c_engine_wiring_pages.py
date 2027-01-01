@@ -9,14 +9,21 @@ if the module cannot load, the C verdicts are disabled and the page says
 so plainly; a page-side verdict is never presented as a C verdict.
 """
 import json
+import os
 import re
 import shutil
 import subprocess
+import threading
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+
+import pytest
 
 HERE = Path(__file__).resolve().parent
 ROOT_PAGE = HERE / "phone_simulator.html"
 LAPTOP_PAGE = HERE / "laptop_scenario.html"
+PHONE_PAGE = HERE.parent / "sol-lattice-phone-simulator-pwa-2026-12-30" / "phone_simulator_omega_prime.html"
 ENGINE_FILE = HERE / ".." / "galactus255-c-engine-wasm-2027-01-01" / "sol_c_engine.js"
 NODE = shutil.which("node")
 
@@ -107,3 +114,96 @@ def test_laptop_page_engine_in_extension_block(tmp_path):
     assert len(bodies) == 2
     assert "SOL_ENGINE_WASM_B64" in bodies[-1]
     check_page(tmp_path, LAPTOP_PAGE, [bodies[-1]])
+
+
+@pytest.mark.parametrize("page_path", [ROOT_PAGE, LAPTOP_PAGE, PHONE_PAGE], ids=["main", "laptop", "phone"])
+@pytest.mark.parametrize("mobile", [False, True], ids=["desktop", "phone-sized"])
+def test_c_engine_in_browser(page_path, mobile):
+    from playwright.sync_api import sync_playwright
+
+    handler = partial(SimpleHTTPRequestHandler, directory=str(HERE.parent))
+    server = ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        with sync_playwright() as playwright:
+            executable = os.environ.get("C_ENGINE_BROWSER_EXECUTABLE")
+            browser = playwright.chromium.launch(executable_path=executable, headless=True)
+            try:
+                page = browser.new_page(
+                    viewport={"width": 390 if mobile else 1365, "height": 844 if mobile else 900},
+                    is_mobile=mobile,
+                    has_touch=mobile,
+                )
+
+                def press(selector):
+                    control = page.locator(selector)
+                    if mobile:
+                        control.tap()
+                    else:
+                        control.click()
+
+                path = page_path.relative_to(HERE.parent).as_posix()
+                url = f"http://127.0.0.1:{server.server_port}/{path}"
+
+                def add_policy_probe(route):
+                    response = route.fetch()
+                    html = response.text().replace(
+                        "</body>",
+                        """<script>
+                        try { new Function('return 1')(); document.body.dataset.evalBlocked = 'false'; }
+                        catch (error) { document.body.dataset.evalBlocked = String(error instanceof EvalError); }
+                        </script></body>""",
+                    )
+                    route.fulfill(response=response, body=html)
+
+                page.route(url, add_policy_probe)
+                page.goto(url, wait_until="load")
+                page.wait_for_function(
+                    "() => document.querySelector('#c-engine-status').textContent.includes('C engine: live')",
+                    timeout=10000,
+                )
+                assert page.locator("body").get_attribute("data-eval-blocked") == "true"
+                press("#c-law-run")
+                assert "passes the Eight Laws gate" in page.locator("#c-law-out").inner_text()
+                page.locator("#c-act").fill("0")
+                press("#c-act-run")
+                assert "not addressable" in page.locator("#c-act-out").inner_text()
+                press("#c-q-run")
+                assert "meets the quorum" in page.locator("#c-q-out").inner_text()
+                page.locator("#c-q-approvals").fill("6")
+                press("#c-q-run")
+                assert "does not meet the quorum" in page.locator("#c-q-out").inner_text()
+                page.locator("#c-ad-aead").select_option("fail")
+                press("#c-ad-run")
+                assert "Modeled verdict (simulation)" in page.locator("#c-ad-out").inner_text()
+                page.locator("#c-ad-aead").select_option("pass")
+                press("#c-ad-run")
+                assert "admitted under the both-required rule" in page.locator("#c-ad-out").inner_text()
+                press("#c-ad-run")
+                assert "refused by the C envelope path" in page.locator("#c-ad-out").inner_text()
+                press("#c-led-run")
+                assert "1 entries" in page.locator("#c-led-out").inner_text()
+                assert "hash chain valid" in page.locator("#c-led-out").inner_text()
+                if mobile and page_path == LAPTOP_PAGE:
+                    assert page.evaluate("() => document.documentElement.scrollWidth") <= 390
+                if page_path == PHONE_PAGE:
+                    page.unroute(url, add_policy_probe)
+                    page.wait_for_function(
+                        "() => navigator.serviceWorker.controller !== null",
+                        timeout=10000,
+                    )
+                    page.context.set_offline(True)
+                    page.reload(wait_until="load")
+                    page.wait_for_function(
+                        "() => document.querySelector('#c-engine-status').textContent.includes('C engine: live')",
+                        timeout=10000,
+                    )
+                    press("#c-q-run")
+                    assert "meets the quorum" in page.locator("#c-q-out").inner_text()
+            finally:
+                browser.close()
+    finally:
+        server.shutdown()
+        thread.join()
+        server.server_close()

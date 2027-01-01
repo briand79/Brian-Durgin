@@ -77,6 +77,10 @@ both-required envelope admission verdicts (modeled AEAD / ML-DSA-87 inputs,
 labeled simulation; no keys are in the pages) plus ledger verification
 through the real C code; if the module cannot load, the panel says so plainly
 and those verdicts stay disabled. Tests: `test_c_engine_wiring_pages.py`.
+The page security policy permits WebAssembly compilation without permitting
+JavaScript eval. Browser tests require Playwright and its Chromium browser;
+run `python -m playwright install chromium` after installing the test requirements.
+These remain simulated verdicts, not hardware control or real cryptographic checks.
 
 ## Subsystem map
 
