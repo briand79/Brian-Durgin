@@ -1,0 +1,1420 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Sol Lattice Offline Simulator</title>
+<style>
+  :root { color-scheme: light; font-family: system-ui, sans-serif; color: #17283b; background: #edf3f7; }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  main { max-width: 62rem; margin: auto; padding: 1rem; }
+  h1 { font-size: clamp(1.7rem, 7vw, 2.5rem); margin: .4rem 0; }
+  h2 { font-size: 1.3rem; }
+  p { line-height: 1.5; }
+  .eyebrow { color: #225d72; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+  .notice, .panel, .tick { background: white; border: 1px solid #c5d5df; border-radius: .8rem; padding: 1rem; margin: 1rem 0; }
+  .notice { border-left: .35rem solid #a25409; }
+  .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .8rem; }
+  label { display: block; font-weight: 650; }
+  input[type="number"] { display: block; width: 100%; margin-top: .3rem; padding: .65rem; border: 1px solid #698397; border-radius: .4rem; font: inherit; }
+  input[type="checkbox"] { width: 1.2rem; height: 1.2rem; vertical-align: middle; }
+  input[type="range"] { width: 100%; }
+  select { display: block; width: 100%; margin-top: .3rem; padding: .65rem; font: inherit; }
+  textarea { display: block; width: 100%; margin-top: .5rem; padding: .65rem; font: inherit; }
+  .actions { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: 1rem; }
+  button { min-height: 2.8rem; padding: .65rem 1rem; border: 1px solid #145d75; border-radius: .5rem; background: #145d75; color: white; font: inherit; font-weight: 700; cursor: pointer; }
+  button.secondary { background: white; color: #145d75; }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+  button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 3px solid #bf6900; outline-offset: 2px; }
+  .error { color: #a32015; font-weight: 700; }
+  .state-hold { color: #a32015; }
+  .state-idle { color: #165c30; }
+  .tick h3 { margin-top: 0; }
+  .tick p { margin: .4rem 0; overflow-wrap: anywhere; }
+  .table-wrap { overflow-x: auto; }
+  table { border-collapse: collapse; min-width: 34rem; width: 100%; }
+  th, td { border: 1px solid #c5d5df; padding: .5rem; text-align: left; vertical-align: top; }
+  .muted { color: #40596c; }
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">Sol AI Lattice</div>
+  <h1>Offline simulator</h1>
+  <div class="notice">
+    <strong>Hypothetical and advisory only.</strong>
+    <p>These invented inputs are not live readings or calibrated predictions. This page
+    cannot monitor or control hardware, establish safety, or approve an action.
+    IDLE is not proof of health or operator approval.</p>
+  </div>
+  <noscript><p class="error">JavaScript must be enabled to run this local simulation.</p></noscript>
+  <section class="panel" aria-labelledby="individual-heading">
+    <h2 id="individual-heading">Individual sector simulations</h2>
+    <p>Open any sector, adjust its hypothetical value, and run it independently.
+    All other sectors start at neutral (1); recovery is simulated. These controls do not
+    change the combined scenario below or operate real systems.</p>
+    <p>The slider covers 0 to 10. Type a value up to 100000 for a wider range;
+    if the value exceeds 10, the slider stays at its maximum until moved.</p>
+    <div id="individual-sectors"></div>
+    <p id="individual-input-status" class="muted" role="status">Valid individual settings are remembered on this device when remembering is on below.</p>
+    <h3>Most recent sector simulation</h3>
+    <div id="individual-results" aria-live="polite"><p>Run a sector simulation to see its results.</p></div>
+    <div class="actions">
+      <button id="individual-copy" class="secondary" type="button" disabled>Copy sector results</button>
+      <button id="individual-share" class="secondary" type="button" disabled>Share sector results</button>
+      <button id="individual-save" class="secondary" type="button" disabled>Save sector results (.txt)</button>
+      <button id="individual-link" class="secondary" type="button" disabled>Share sector scenario link</button>
+    </div>
+    <p id="individual-status" class="muted" role="status">Run a sector simulation to enable sharing.</p>
+    <details id="individual-preview" hidden>
+      <summary>View sector report for manual copy</summary>
+      <label for="individual-report">Select and copy the report.</label>
+      <textarea id="individual-report" rows="8" readonly></textarea>
+    </details>
+    <details id="individual-link-preview" hidden>
+      <summary>View sector scenario link for manual copy</summary>
+      <label for="individual-link-text">Select and copy the link.</label>
+      <textarea id="individual-link-text" rows="3" readonly></textarea>
+    </details>
+  </section>
+  <section class="panel" aria-labelledby="pair-heading">
+    <h2 id="pair-heading">Compare two sector scenarios</h2>
+    <p>Adjust A and B independently. Each starts a new model with its selected sector
+    at the supplied value and all others neutral (1). Neither case changes the individual
+    or combined inputs. This compares hypothetical outcomes, not real-world improvements.</p>
+    <div id="pair-fields" class="fields"></div>
+    <label><input id="pair-recover" type="checkbox" checked> Simulate neutral recovery in both cases</label>
+    <p class="muted">Sliders cover 0 to 10; number fields accept 0 to 100000.
+    Returning to neutral can itself trigger HOLD. IDLE is not operator approval.</p>
+    <div class="actions">
+      <button id="pair-run" type="button">Compare scenarios</button>
+      <button id="pair-copy" class="secondary" type="button" disabled>Copy comparison</button>
+      <button id="pair-share" class="secondary" type="button" disabled>Share comparison</button>
+      <button id="pair-save" class="secondary" type="button" disabled>Save comparison (.txt)</button>
+      <button id="pair-link" class="secondary" type="button">Share comparison link</button>
+    </div>
+    <p id="pair-status" role="status">Adjust the cases and compare them.</p>
+    <p id="pair-storage-status" class="muted" role="status">Uses the remember/forget choice below; nothing is automatically shared.</p>
+    <div id="pair-results" aria-live="polite"></div>
+    <details id="pair-preview" hidden>
+      <summary>View comparison for manual copy</summary>
+      <label for="pair-report">Select and copy the report.</label>
+      <textarea id="pair-report" rows="10" readonly></textarea>
+    </details>
+    <details id="pair-link-preview" hidden>
+      <summary>View comparison link for manual copy</summary>
+      <label for="pair-link-text">Anyone with the link can read these inputs.</label>
+      <textarea id="pair-link-text" rows="3" readonly></textarea>
+    </details>
+  </section>
+  <section class="panel" aria-labelledby="input-heading">
+    <h2 id="input-heading">1. Choose simulated inputs</h2>
+    <p>Enter a value from 0 to 100000 for each sector. <strong>1 is neutral.</strong>
+    Values are unitless and are not measurements. Each run starts a new simulation.</p>
+    <label for="example">Optional example scenario</label>
+    <select id="example">
+      <option value="">Choose an example</option>
+      <option value="neutral">Neutral: all sectors 1, 7 imaginary votes</option>
+      <option value="hold">HOLD and recovery: military 2, 7 imaginary votes</option>
+      <option value="below">Below vote threshold: military 2, 5 imaginary votes</option>
+    </select>
+    <p class="muted">Loading an example replaces the current inputs, votes, and recovery setting.
+    All other sectors are 1 and neutral recovery is enabled. Examples are invented, not real readings.</p>
+    <button id="load-example" class="secondary" type="button">Load example</button>
+    <button id="compare-examples" class="secondary" type="button">Compare all examples</button>
+    <button id="save-example-comparison" class="secondary" type="button" disabled>Save comparison (.txt)</button>
+    <p id="comparison-status" class="muted" role="status">Compare examples to enable saving their summary.</p>
+    <div id="example-comparison" aria-live="polite">
+      <p class="muted">Compare the three invented examples without changing current inputs.</p>
+    </div>
+    <div id="fields" class="fields"></div>
+    <p><label><input id="recover" type="checkbox" checked>
+      Add neutral recovery ticks after the input</label></p>
+    <p class="muted">Recovery adds at least one neutral tick, up to four.
+    Returning to neutral can itself trigger HOLD.</p>
+    <label for="votes">Imaginary quorum votes (0 to 11)</label>
+    <input id="votes" type="number" min="0" max="11" step="1" value="0" inputmode="numeric">
+    <p class="muted">Enter a pretend vote count for the separate four-stage demonstration.
+    Seven or more allows its neutral-recovery example to run. These are not real voters,
+    operator approval, or the real proposal gate. The ordinary timeline is independent of the vote.</p>
+    <p><label><input id="remember-scenario" type="checkbox" checked>
+      Remember inputs on this device</label></p>
+    <p class="muted">Valid inputs and settings are stored only in this browser on this device.
+    They are not uploaded or synced.</p>
+    <div class="actions">
+      <button id="run" type="button">Run simulation</button>
+      <button id="neutral" class="secondary" type="button">Reset inputs and votes</button>
+      <button id="forget-scenario" class="secondary" type="button">Forget saved scenario</button>
+      <button id="share-scenario" class="secondary" type="button">Share scenario link</button>
+      <button id="save-scenario" class="secondary" type="button">Save scenario (.json)</button>
+    </div>
+    <p id="error" class="error" role="alert"></p>
+    <p id="scenario-link-status" class="muted" role="status">Share scenario inputs as a link; the values stay in the link fragment and are not sent to the server.</p>
+    <details id="scenario-link-preview" hidden>
+      <summary>Copy scenario link manually</summary>
+      <label for="scenario-link-text">Select and copy this link using your device's usual controls.</label>
+      <textarea id="scenario-link-text" rows="3" readonly></textarea>
+    </details>
+    <p><label for="load-scenario">Load a saved scenario (.json)</label>
+      <input id="load-scenario" type="file" accept=".json,application/json"></p>
+    <p id="scenario-status" class="muted" role="status">Valid inputs are remembered locally; scenario files contain settings, not simulation results.</p>
+  </section>
+  <section class="panel" aria-labelledby="result-heading" aria-live="polite">
+    <h2 id="result-heading">2. Simulated result</h2>
+    <div class="actions">
+      <button id="copy-results" class="secondary" type="button" disabled>Copy results</button>
+      <button id="save" class="secondary" type="button" disabled>Save results (.txt)</button>
+      <button id="share" class="secondary" type="button" disabled>Share results</button>
+    </div>
+    <p id="save-status" class="muted" role="status">Run a simulation to enable copying, saving, or sharing.</p>
+    <details id="report-preview" hidden>
+      <summary>View report for manual copy</summary>
+      <label for="report-text">Select and copy this report if clipboard copying is unavailable.</label>
+      <textarea id="report-text" rows="12" readonly></textarea>
+    </details>
+    <div id="results"><p>Enter inputs and run the simulation to see its timeline.</p></div>
+  </section>
+  <section class="panel" aria-labelledby="stages-heading" aria-live="polite">
+    <h2 id="stages-heading">3. Four-stage demonstration</h2>
+    <p>These are four local simulation steps, not independent agents or a connected device.
+    The neutral-input proposal is an example, not a finding that the original values were wrong.</p>
+    <div id="stages"><p>Run a simulation to see the four stages.</p></div>
+  </section>
+  <p class="muted">Runs entirely in this page without a network connection.
+  Model numbers are rounded to eight significant digits. Results are not saved automatically and do
+  not include Q9 grids, record seals, the separate team monitor, or the operator gate.
+  HOLD / Red Team and IDLE / Green Team are display labels for this simulated lattice only.</p>
+</main>
+<script>
+"use strict";
+(() => {
+  // Keep the offline model aligned with sol_ai_lattice.py and its parity tests.
+  const sectors = [
+    "electric", "water", "sewer", "trash", "gas", "hospitals", "police", "fire",
+    "military", "transport_comms", "housing", "plants", "organics", "rocks", "atmosphere"
+  ];
+  const weights = [0.05, 0.06, 0.05, 0.05, 0.06, 0.12, 0.07, 0.08, 0.08, 0.08, 0.08, 0.10, 0.07, 0.06, 0.06];
+  const boosts = [
+    ["electric", "water", 0.04], ["electric", "hospitals", 0.04],
+    ["rocks", "organics", 0.05], ["organics", "plants", 0.05],
+    ["plants", "atmosphere", 0.05], ["gas", "housing", 0.04]
+  ];
+
+  function sum(values) {
+    let high = 0;
+    let low = 0;
+    for (const value of values) {
+      const next = high + value;
+      low += Math.abs(high) >= Math.abs(value) ? (high - next) + value : (value - next) + high;
+      high = next;
+    }
+    return high + low;
+  }
+
+  function simulate(input, recover) {
+    if (!input || typeof input !== "object" || Array.isArray(input) ||
+        Object.keys(input).some(name => !sectors.includes(name)) ||
+        sectors.some(name => typeof input[name] !== "number" ||
+          !Number.isFinite(input[name]) || input[name] < 0 || input[name] > 100000) ||
+        typeof recover !== "boolean") {
+      throw new Error("Every sector needs a finite value from 0 to 100000.");
+    }
+    const neutral = Object.fromEntries(sectors.map(name => [name, 1]));
+    const normalized = weights.map(weight => weight / sum(weights));
+    let previous = {...neutral};
+    let held = false;
+    let calm = 0;
+    let reasons = [];
+    const timeline = [];
+
+    function tick(frame, source) {
+      const effective = {...frame};
+      const cascades = {};
+      for (const [from, to, factor] of boosts) {
+        const delta = Math.max(0, effective[from] - 1) * factor;
+        cascades[from + "_to_" + to] = delta;
+        effective[to] = Math.max(0, effective[to] + delta);
+      }
+      const peak = Math.max(...sectors.map(name => effective[name]));
+      const composite = sum(sectors.map((name, index) => effective[name] * normalized[index]));
+      let spikeSector = null;
+      for (const name of sectors) {
+        const prior = previous[name];
+        const current = effective[name];
+        if (current - prior > 0.75 || (prior > 0.05 && current / prior > 1.80)) {
+          spikeSector = name;
+          break;
+        }
+      }
+      const spike = spikeSector !== null;
+      if (peak > 1.35 || composite > 1.35 || spike) {
+        held = true;
+        calm = 0;
+        reasons = [];
+        if (peak > 1.35) reasons.push("Peak exceeded the trip limit.");
+        if (composite > 1.35) reasons.push("Composite exceeded the trip limit.");
+        if (spike) reasons.push("A rapid increase was detected in " + spikeSector + ".");
+      } else if (held) {
+        if (peak <= 1.15 && composite <= 1.15) {
+          calm += 1;
+          if (calm >= 3) {
+            held = false;
+            calm = 0;
+          }
+        } else {
+          calm = 0;
+        }
+      }
+      if (!held) reasons = [];
+      const blockers = [];
+      if (peak > 1.15) blockers.push("Peak is above the reset limit.");
+      if (composite > 1.15) blockers.push("Composite is above the reset limit.");
+      if (spike) blockers.push("A rapid increase was detected in " + spikeSector + ".");
+      timeline.push({
+        tick: timeline.length + 1, source, input: {...frame}, state: held ? "HOLD" : "IDLE",
+        peak, composite, spike, cascades, reasons: [...reasons], blockers,
+        remaining: held ? 3 - calm : 0
+      });
+      previous = effective;
+    }
+    tick(input, "supplied");
+    if (recover) {
+      for (let index = 0; index < 4; index += 1) {
+        tick(neutral, "neutral_recovery");
+        if (!held) break;
+      }
+    }
+    return timeline;
+  }
+
+  function fourStage(input, votes) {
+    if (!Number.isInteger(votes) || votes < 0 || votes > 11) {
+      throw new Error("Imaginary quorum votes must be a whole number from 0 to 11.");
+    }
+    const inspected = simulate(input, false)[0];
+    const neutral = Object.fromEntries(sectors.map(name => [name, 1]));
+    const comparison = simulate(neutral, false)[0];
+    const changed = sectors.filter(name => input[name] !== 1);
+    const thresholdMet = votes >= 7;
+    return {
+      inspected, comparison, changed, votes, thresholdMet,
+      recovery: thresholdMet ? simulate(input, true).slice(1) : []
+    };
+  }
+
+  function makeReport(frame, timelineLines, stageLines) {
+    return [
+      "Sol AI Lattice - Offline simulation report",
+      "Hypothetical and advisory only. These are not live readings, safety findings,",
+      "operator approval, actual votes, a connected VPN chip, or real-world repairs.",
+      "HOLD / Red Team and IDLE / Green Team are simulation display labels only.",
+      "Model numbers in the timeline are rounded to eight significant digits.",
+      "",
+      "Supplied simulated sector inputs (unitless; 1 is neutral):",
+      ...sectors.map(name => name + ": " + frame[name]),
+      "",
+      "Simulated timeline:",
+      ...timelineLines,
+      "",
+      "Four-stage demonstration:",
+      ...stageLines,
+      ""
+    ].join("\n");
+  }
+
+  function validateScenario(data) {
+    if (!data || typeof data !== "object" || Array.isArray(data) ||
+        data.format !== "sol-lattice-scenario" || data.version !== 1 ||
+        !data.sectors || typeof data.sectors !== "object" || Array.isArray(data.sectors) ||
+        Object.keys(data.sectors).length !== sectors.length ||
+        sectors.some(name => !Object.prototype.hasOwnProperty.call(data.sectors, name) ||
+          typeof data.sectors[name] !== "number" || !Number.isFinite(data.sectors[name]) ||
+          data.sectors[name] < 0 || data.sectors[name] > 100000) ||
+        !Number.isInteger(data.votes) || data.votes < 0 || data.votes > 11 ||
+        typeof data.recover !== "boolean") {
+      throw new Error("Invalid or unsupported scenario.");
+    }
+    return {
+      format: data.format,
+      version: data.version,
+      sectors: Object.fromEntries(sectors.map(name => [name, data.sectors[name]])),
+      votes: data.votes,
+      recover: data.recover
+    };
+  }
+
+  function parseScenarioFragment(fragment) {
+    const parameters = new URLSearchParams(String(fragment || "").replace(/^#/, ""));
+    if (!parameters.has("scenario")) return null;
+    return validateScenario(JSON.parse(parameters.get("scenario")));
+  }
+
+  function createScenarioLink(pageHref, scenario) {
+    const base = String(pageHref).split("#", 1)[0];
+    if (!/^https?:\/\//i.test(base)) {
+      throw new Error("Open the hosted simulator in a web browser to share a scenario link.");
+    }
+    return base + "#scenario=" + encodeURIComponent(JSON.stringify(validateScenario(scenario)));
+  }
+
+  function validateComparison(data) {
+    if (!data || data.format !== "sol-lattice-comparison" || data.version !== 1 ||
+        typeof data.recover !== "boolean" || !Array.isArray(data.cases) || data.cases.length !== 2 ||
+        data.cases.some(item => !item || !sectors.includes(item.sector) ||
+          typeof item.value !== "number" || !Number.isFinite(item.value) ||
+          item.value < 0 || item.value > 100000)) {
+      throw new Error("Invalid or unsupported comparison.");
+    }
+    return {format: data.format, version: 1, recover: data.recover,
+      cases: data.cases.map(item => ({sector: item.sector, value: item.value}))};
+  }
+
+  function compareSectors(data) {
+    const comparison = validateComparison(data);
+    return comparison.cases.map(item => {
+      const frame = Object.fromEntries(sectors.map(name => [name, name === item.sector ? item.value : 1]));
+      return {sector: item.sector, value: item.value, timeline: simulate(frame, comparison.recover)};
+    });
+  }
+
+  globalThis.solPhoneSimulator = {
+    sectors, simulate, fourStage, makeReport, validateScenario,
+    parseScenarioFragment, createScenarioLink, validateComparison, compareSectors
+  };
+  if (typeof document === "undefined") return;
+
+  const fields = document.getElementById("fields");
+  const inputs = {};
+  const pretty = name => name.replace(/_/g, " ").replace(/\b\w/g, char => char.toUpperCase());
+  for (const name of sectors) {
+    const label = document.createElement("label");
+    label.textContent = pretty(name);
+    const input = document.createElement("input");
+    input.type = "number";
+    input.min = "0";
+    input.max = "100000";
+    input.step = "any";
+    input.value = "1";
+    input.inputMode = "decimal";
+    label.appendChild(input);
+    fields.appendChild(label);
+    inputs[name] = input;
+  }
+  const error = document.getElementById("error");
+  const results = document.getElementById("results");
+  const stages = document.getElementById("stages");
+  const votesInput = document.getElementById("votes");
+  const recoverInput = document.getElementById("recover");
+  const copyButton = document.getElementById("copy-results");
+  const saveButton = document.getElementById("save");
+  const shareButton = document.getElementById("share");
+  const saveStatus = document.getElementById("save-status");
+  const reportPreview = document.getElementById("report-preview");
+  const reportText = document.getElementById("report-text");
+  const scenarioStatus = document.getElementById("scenario-status");
+  const scenarioFile = document.getElementById("load-scenario");
+  const scenarioLinkStatus = document.getElementById("scenario-link-status");
+  const scenarioLinkPreview = document.getElementById("scenario-link-preview");
+  const scenarioLinkText = document.getElementById("scenario-link-text");
+  const rememberScenario = document.getElementById("remember-scenario");
+  const forgetScenario = document.getElementById("forget-scenario");
+  const savedScenarioKey = "sol-lattice-offline-scenario-v1";
+  const savedIndividualKey = "sol-lattice-individual-inputs-v1";
+  const savedComparisonKey = "sol-lattice-comparison-v1";
+  let rememberIndividual = () => {};
+  let rememberComparison = () => {};
+  let report = null;
+  let reportInputs = null;
+  let reportVersion = 0;
+  let copyPending = false;
+  let sharePending = false;
+  let loadVersion = 0;
+  const inputSnapshot = () => JSON.stringify({
+    sectors: sectors.map(name => inputs[name].value),
+    votes: votesInput.value,
+    recover: recoverInput.checked
+  });
+  const clearReport = message => {
+    reportVersion += 1;
+    report = null;
+    reportInputs = null;
+    copyButton.disabled = true;
+    saveButton.disabled = true;
+    shareButton.disabled = true;
+    reportPreview.hidden = true;
+    reportPreview.open = false;
+    reportText.value = "";
+    saveStatus.textContent = message;
+  };
+  const invalidateReport = () => clearReport("Inputs changed. Run the simulation again to copy, save, or share results.");
+  const addText = (parent, tag, text, className) => {
+    const element = document.createElement(tag);
+    element.textContent = text;
+    if (className) element.className = className;
+    parent.appendChild(element);
+    return element;
+  };
+  const format = value => Number(value.toPrecision(8)).toString();
+  const inspectInputs = () => {
+    const frame = {};
+    for (const name of sectors) {
+      const input = inputs[name];
+      const value = input.valueAsNumber;
+      if (input.value === "" || !Number.isFinite(value) || value < 0 || value > 100000) {
+        return {scenario: null, error: pretty(name) + " needs a finite value from 0 to 100000.", input};
+      }
+      frame[name] = value;
+    }
+    const votes = votesInput.valueAsNumber;
+    if (votesInput.value === "" || !Number.isInteger(votes) || votes < 0 || votes > 11) {
+      return {
+        scenario: null,
+        error: "Imaginary quorum votes must be a whole number from 0 to 11.",
+        input: votesInput
+      };
+    }
+    return {
+      scenario: {format: "sol-lattice-scenario", version: 1, sectors: frame,
+        votes, recover: recoverInput.checked}
+    };
+  };
+  const rememberCurrentScenario = () => {
+    if (!rememberScenario.checked) return false;
+    const {scenario} = inspectInputs();
+    if (!scenario) {
+      scenarioStatus.textContent = "Current input is incomplete or invalid; the last valid saved scenario is unchanged.";
+      return false;
+    }
+    try {
+      localStorage.setItem(savedScenarioKey, JSON.stringify(scenario));
+      scenarioStatus.textContent = "Valid inputs are remembered only in this browser on this device.";
+      return true;
+    } catch (error) {
+      scenarioStatus.textContent = "Could not remember this scenario in this browser: " + String(error);
+      return false;
+    }
+  };
+  const onInputChange = () => {
+    invalidateReport();
+    rememberCurrentScenario();
+  };
+  for (const name of sectors) inputs[name].addEventListener("input", onInputChange);
+  votesInput.addEventListener("input", onInputChange);
+  recoverInput.addEventListener("change", onInputChange);
+  rememberScenario.addEventListener("change", () => {
+    if (rememberScenario.checked) {
+      rememberCurrentScenario();
+      rememberIndividual();
+      rememberComparison();
+    } else {
+      scenarioStatus.textContent = "Remembering is off. The saved scenario remains until you choose Forget saved scenario.";
+    }
+  });
+  forgetScenario.addEventListener("click", () => {
+    try {
+      localStorage.removeItem(savedScenarioKey);
+      localStorage.removeItem(savedIndividualKey);
+      localStorage.removeItem(savedComparisonKey);
+      rememberScenario.checked = false;
+      scenarioStatus.textContent = "Saved scenario forgotten on this device. Current inputs are unchanged.";
+      document.getElementById("individual-input-status").textContent =
+        "Saved individual settings forgotten. Current inputs are unchanged.";
+      document.getElementById("pair-storage-status").textContent =
+        "Saved comparison inputs forgotten. Current inputs are unchanged.";
+    } catch (error) {
+      scenarioStatus.textContent = "Could not forget the saved scenario in this browser: " + String(error);
+    }
+  });
+  const restoreRememberedScenario = () => {
+    if (!rememberScenario.checked) return;
+    try {
+      const saved = localStorage.getItem(savedScenarioKey);
+      if (saved === null) {
+        scenarioStatus.textContent = "Valid inputs will be remembered only in this browser on this device.";
+        return;
+      }
+      const scenario = validateScenario(JSON.parse(saved));
+      for (const name of sectors) inputs[name].value = String(scenario.sectors[name]);
+      votesInput.value = String(scenario.votes);
+      recoverInput.checked = scenario.recover;
+      scenarioStatus.textContent = "Restored your saved scenario from this browser. Run the simulation to see results.";
+    } catch (error) {
+      scenarioStatus.textContent = "Could not restore the saved scenario: " + String(error) +
+        ". Current inputs were left unchanged.";
+    }
+  };
+  let comparisonReport = null;
+  const exampleScenario = name => {
+    if (!["neutral", "hold", "below"].includes(name)) return null;
+    const frame = Object.fromEntries(sectors.map(sector => [sector, 1]));
+    if (name !== "neutral") frame.military = 2;
+    return {
+      label: name === "neutral" ? "Neutral" :
+        name === "hold" ? "HOLD and recovery" : "Below vote threshold",
+      sectors: frame,
+      votes: name === "below" ? 5 : 7,
+      recover: true
+    };
+  };
+  const applyScenario = (frame, votes, recover, label) => {
+    for (const name of sectors) inputs[name].value = String(frame[name]);
+    votesInput.value = String(votes);
+    recoverInput.checked = recover;
+    error.textContent = "";
+    invalidateReport();
+    results.replaceChildren();
+    stages.replaceChildren();
+    const remembered = rememberCurrentScenario();
+    const rememberStatus = scenarioStatus.textContent;
+    addText(results, "p", label + " loaded. Run the simulation to see its timeline.");
+    addText(stages, "p", "Run the simulation to see the four stages.");
+    scenarioStatus.textContent = label + " loaded. Select Run simulation to see new results." +
+      (remembered ? " It is remembered in this browser on this device." :
+        rememberScenario.checked ? " " + rememberStatus :
+          " Automatic remembering is off.");
+  };
+  document.getElementById("load-example").addEventListener("click", () => {
+    const example = document.getElementById("example").value;
+    const scenario = exampleScenario(example);
+    if (!scenario) {
+      scenarioStatus.textContent = "Choose an example before loading it.";
+      return;
+    }
+    applyScenario(scenario.sectors, scenario.votes, scenario.recover, "Example scenario");
+  });
+  document.getElementById("compare-examples").addEventListener("click", () => {
+    const comparison = document.getElementById("example-comparison");
+    comparison.replaceChildren();
+    addText(comparison, "p",
+      "Invented model scenarios only; this comparison does not test real systems.");
+    const wrapper = addText(comparison, "div", "", "table-wrap");
+    const table = addText(wrapper, "table", "");
+    addText(table, "caption", "Side-by-side simulated example outcomes");
+    const head = addText(table, "thead", "");
+    const header = addText(head, "tr", "");
+    for (const title of ["Example", "Supplied tick", "Ordinary timeline", "Four-stage recovery"]) {
+      addText(header, "th", title);
+    }
+    const body = addText(table, "tbody", "");
+    const reportRows = [];
+    for (const name of ["neutral", "hold", "below"]) {
+      const scenario = exampleScenario(name);
+      const timeline = simulate(scenario.sectors, scenario.recover);
+      const process = fourStage(scenario.sectors, scenario.votes);
+      const holdTicks = timeline.filter(item => item.state === "HOLD").length;
+      const recoveryText = process.thresholdMet ?
+        process.recovery.length + " recovery tick(s); final " +
+          (process.recovery.length ? process.recovery[process.recovery.length - 1].state : "no recovery needed") :
+        "Not run (5 of 11 imaginary votes)";
+      const values = [
+        scenario.label + " (" + scenario.votes + " of 11 imaginary votes)",
+        timeline[0].state,
+        holdTicks + " HOLD tick(s) of " + timeline.length + "; final " + timeline[timeline.length - 1].state,
+        recoveryText
+      ];
+      const row = addText(body, "tr", "");
+      for (const value of values) addText(row, "td", value);
+      reportRows.push(values.join(" | "));
+    }
+    comparisonReport = [
+      "Sol AI Lattice - Offline example comparison",
+      "Hypothetical model scenarios only. Not live readings, safety findings,",
+      "real votes, operator approval, hardware tests, or real-world repairs.",
+      "The ordinary timeline and four-stage recovery are separate simulations.",
+      "",
+      "Example | Supplied tick | Ordinary timeline | Four-stage recovery",
+      ...reportRows,
+      ""
+    ].join("\n");
+    document.getElementById("save-example-comparison").disabled = false;
+    document.getElementById("comparison-status").textContent =
+      "Comparison is ready to save as a text file.";
+  });
+  document.getElementById("save-example-comparison").addEventListener("click", () => {
+    if (comparisonReport === null) return;
+    try {
+      download(comparisonReport, "text/plain;charset=utf-8", "sol-lattice-example-comparison.txt");
+      document.getElementById("comparison-status").textContent =
+        "Your browser was asked to save the comparison. Check downloads or your phone's file app.";
+    } catch (error) {
+      document.getElementById("comparison-status").textContent =
+        "Could not request a comparison save: " + String(error);
+    }
+  });
+  const readScenario = () => {
+    error.textContent = "";
+    const result = inspectInputs();
+    if (!result.scenario) {
+      error.textContent = result.error;
+      result.input.focus();
+      return null;
+    }
+    return result.scenario;
+  };
+  const download = (content, type, filename) => {
+    let url = null;
+    try {
+      url = URL.createObjectURL(new Blob([content], {type}));
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      try {
+        link.click();
+      } finally {
+        link.remove();
+      }
+      const savedUrl = url;
+      setTimeout(() => URL.revokeObjectURL(savedUrl), 60000);
+    } catch (error) {
+      if (url !== null) URL.revokeObjectURL(url);
+      throw error;
+    }
+  };
+
+  const pairFields = document.getElementById("pair-fields");
+  const pairRecover = document.getElementById("pair-recover");
+  const pairResults = document.getElementById("pair-results");
+  const pairStatus = document.getElementById("pair-status");
+  const pairStorageStatus = document.getElementById("pair-storage-status");
+  const pairPreview = document.getElementById("pair-preview");
+  const pairReportText = document.getElementById("pair-report");
+  const pairLinkPreview = document.getElementById("pair-link-preview");
+  const pairLinkText = document.getElementById("pair-link-text");
+  const pairCopy = document.getElementById("pair-copy");
+  const pairShare = document.getElementById("pair-share");
+  const pairSave = document.getElementById("pair-save");
+  const pairInputs = [];
+  let pairReport = null;
+  let pairSnapshot = null;
+  let pairVersion = 0;
+  const pairInputSnapshot = () => JSON.stringify({
+    cases: pairInputs.map(item => [item.sector.value, item.value.value]), recover: pairRecover.checked
+  });
+  const clearPair = message => {
+    pairVersion += 1;
+    pairReport = null;
+    pairSnapshot = null;
+    for (const button of [pairCopy, pairShare, pairSave]) button.disabled = true;
+    pairReportText.value = "";
+    pairPreview.hidden = true;
+    pairPreview.open = false;
+    pairLinkPreview.hidden = true;
+    pairLinkText.value = "";
+    pairResults.replaceChildren();
+    pairStatus.textContent = message;
+  };
+  const readPair = () => validateComparison({
+    format: "sol-lattice-comparison", version: 1, recover: pairRecover.checked,
+    cases: pairInputs.map(item => ({sector: item.sector.value,
+      value: item.value.value === "" ? NaN : item.value.valueAsNumber}))
+  });
+  rememberComparison = () => {
+    if (!rememberScenario.checked) return;
+    let data;
+    try {
+      data = readPair();
+    } catch (error) {
+      pairStorageStatus.textContent = "Incomplete or invalid comparison; saved inputs unchanged.";
+      return;
+    }
+    try {
+      localStorage.setItem(savedComparisonKey, JSON.stringify(data));
+      pairStorageStatus.textContent = "Comparison inputs remembered only in this browser on this device.";
+    } catch (error) {
+      pairStorageStatus.textContent = "Could not remember comparison: " + String(error);
+    }
+  };
+  const pairChanged = () => {
+    clearPair("Inputs changed. Compare again to copy, share, or save.");
+    rememberComparison();
+  };
+  for (const [index, label] of ["A", "B"].entries()) {
+    const card = addText(pairFields, "div", "", "tick");
+    addText(card, "h3", "Scenario " + label);
+    const sectorLabel = addText(card, "label", "Sector");
+    const sector = document.createElement("select");
+    for (const name of sectors) {
+      const option = addText(sector, "option", pretty(name));
+      option.value = name;
+    }
+    sector.value = "electric";
+    sectorLabel.appendChild(sector);
+    const valueLabel = addText(card, "label", "Simulated value (1 is neutral)");
+    const value = document.createElement("input");
+    value.type = "number";
+    value.min = "0";
+    value.max = "100000";
+    value.step = "any";
+    value.inputMode = "decimal";
+    value.value = index === 0 ? "2" : "1";
+    valueLabel.appendChild(value);
+    const sliderLabel = addText(card, "label", "Adjust from 0 to 10");
+    const slider = document.createElement("input");
+    slider.type = "range";
+    slider.min = "0";
+    slider.max = "10";
+    slider.step = "0.01";
+    slider.value = value.value;
+    sliderLabel.appendChild(slider);
+    pairInputs.push({sector, value, slider});
+    sector.addEventListener("change", pairChanged);
+    value.addEventListener("input", () => {
+      if (value.value !== "" && Number.isFinite(value.valueAsNumber) && value.valueAsNumber >= 0) {
+        slider.value = String(Math.min(value.valueAsNumber, 10));
+      }
+      pairChanged();
+    });
+    slider.addEventListener("input", () => {
+      value.value = slider.value;
+      pairChanged();
+    });
+  }
+  pairRecover.addEventListener("change", pairChanged);
+  const applyPair = data => {
+    const comparison = validateComparison(data);
+    comparison.cases.forEach((item, index) => {
+      pairInputs[index].sector.value = item.sector;
+      pairInputs[index].value.value = String(item.value);
+      pairInputs[index].slider.value = String(Math.min(item.value, 10));
+    });
+    pairRecover.checked = comparison.recover;
+    clearPair("Comparison inputs loaded. Select Compare scenarios to see results.");
+  };
+  try {
+    const fragment = typeof location === "undefined" ? "" : location.hash;
+    const parameters = new URLSearchParams(String(fragment || "").replace(/^#/, ""));
+    const linked = parameters.has("comparison");
+    const saved = linked ? parameters.get("comparison") : localStorage.getItem(savedComparisonKey);
+    if (saved !== null) {
+      if (saved.length > 8192) throw new Error("Comparison is too large.");
+      applyPair(JSON.parse(saved));
+      if (linked) rememberComparison();
+    }
+  } catch (error) {
+    pairStatus.textContent = "Could not load comparison inputs: " + String(error);
+  }
+  document.getElementById("pair-run").addEventListener("click", () => {
+    clearPair("Enter valid inputs for both cases.");
+    let data;
+    try {
+      data = readPair();
+    } catch (error) {
+      pairStatus.textContent = String(error);
+      return;
+    }
+    const cases = compareSectors(data);
+    const rows = [];
+    const wrapper = addText(pairResults, "div", "", "table-wrap");
+    const table = addText(wrapper, "table", "");
+    addText(table, "caption", "Independent hypothetical outcomes (not a safety ranking)");
+    const heading = addText(addText(table, "thead", ""), "tr", "");
+    for (const title of ["Metric", "Scenario A", "Scenario B"]) {
+      addText(heading, "th", title).scope = "col";
+    }
+    const body = addText(table, "tbody", "");
+    const addRow = (label, values) => {
+      const row = addText(body, "tr", "");
+      const header = addText(row, "th", label);
+      header.scope = "row";
+      for (const value of values) addText(row, "td", String(value));
+      rows.push(label + " | " + values.join(" | "));
+    };
+    addRow("Input", cases.map(item => pretty(item.sector) + ": " + item.value));
+    addRow("Initial state", cases.map(item => item.timeline[0].state));
+    addRow("Final state", cases.map(item => item.timeline[item.timeline.length - 1].state));
+    addRow("HOLD ticks / total", cases.map(item => item.timeline.filter(tick => tick.state === "HOLD").length + " / " + item.timeline.length));
+    addRow("Initial modeled peak", cases.map(item => format(item.timeline[0].peak)));
+    addRow("Initial modeled composite", cases.map(item => format(item.timeline[0].composite)));
+    addRow("Initial cascades", cases.map(item => Object.entries(item.timeline[0].cascades)
+      .filter(entry => entry[1] > 0).map(([name, amount]) => name.replace("_to_", " to ").replace(/_/g, " ") +
+        ": +" + format(amount)).join("; ") || "none"));
+    addRow("Initial HOLD triggers", cases.map(item => item.timeline[0].reasons.join("; ") || "none"));
+    const maxTicks = Math.max(...cases.map(item => item.timeline.length));
+    for (let index = 0; index < maxTicks; index += 1) {
+      addRow("Tick " + (index + 1), cases.map(item => {
+        const tick = item.timeline[index];
+        return tick ? tick.state + " (" + (tick.source === "supplied" ? "supplied" : "neutral recovery") +
+          "); calm ticks remaining: " + tick.remaining : "No tick (case already ended)";
+      }));
+    }
+    pairReport = ["Sol AI Lattice - Side-by-side sector comparison",
+      "Hypothetical and advisory only. Not live data, operator approval, a safety ranking, or a real repair.",
+      "Each case starts independently; all other sectors start neutral (1).",
+      "Neutral recovery: " + (data.recover ? "enabled" : "disabled"),
+      "Metric | Scenario A | Scenario B", ...rows, ""].join("\n");
+    pairSnapshot = pairInputSnapshot();
+    pairReportText.value = pairReport;
+    pairPreview.hidden = false;
+    for (const button of [pairCopy, pairShare, pairSave]) button.disabled = false;
+    pairStatus.textContent = "Comparison ready to copy, share, or optionally save.";
+    rememberComparison();
+  });
+  const currentPair = () => {
+    if (pairReport === null || pairSnapshot !== pairInputSnapshot()) {
+      clearPair("Inputs changed. Compare again before exporting.");
+      return false;
+    }
+    return true;
+  };
+  for (const [button, action] of [[pairCopy, "copy"], [pairShare, "share"]]) {
+    button.addEventListener("click", async () => {
+      if (!currentPair()) return;
+      const version = pairVersion;
+      try {
+        if (action === "share") {
+          if (typeof navigator.share !== "function") throw new Error("Sharing unavailable");
+          await navigator.share({title: "Sol AI Lattice comparison", text: pairReport});
+        } else {
+          if (!navigator.clipboard || typeof navigator.clipboard.writeText !== "function") throw new Error("Clipboard unavailable");
+          await navigator.clipboard.writeText(pairReport);
+        }
+        if (version === pairVersion) pairStatus.textContent = action === "copy" ?
+          "Comparison copied. No file saved." : "Comparison handed to your device's sharing menu.";
+      } catch (error) {
+        if (version === pairVersion) {
+          pairPreview.open = true;
+          pairReportText.focus();
+          pairReportText.select();
+          pairStatus.textContent = "Could not " + action + ": " + String(error) + ". Copy the report below instead.";
+        }
+      }
+    });
+  }
+  pairSave.addEventListener("click", () => {
+    if (!currentPair()) return;
+    try {
+      download(pairReport, "text/plain;charset=utf-8", "sol-lattice-sector-comparison.txt");
+      pairStatus.textContent = "Your browser was asked to save the comparison.";
+    } catch (error) {
+      pairStatus.textContent = "Could not request a save: " + String(error);
+    }
+  });
+  document.getElementById("pair-link").addEventListener("click", async () => {
+    const version = pairVersion;
+    try {
+      const data = readPair();
+      const base = (typeof location === "undefined" ? "" : location.href).split("#", 1)[0];
+      if (!/^https?:\/\//i.test(base)) throw new Error("Open the hosted simulator to share a comparison link.");
+      const link = base + "#comparison=" + encodeURIComponent(JSON.stringify(data));
+      pairLinkText.value = link;
+      pairLinkPreview.hidden = false;
+      if (typeof navigator.share === "function") await navigator.share({title: "Sol AI Lattice comparison inputs", url: link});
+      else if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") await navigator.clipboard.writeText(link);
+      else throw new Error("Sharing and clipboard unavailable");
+      if (version === pairVersion) pairStatus.textContent = "Comparison link shared or copied. Anyone with it can read the inputs.";
+    } catch (error) {
+      if (version === pairVersion) {
+        if (!pairLinkPreview.hidden) {
+          pairLinkPreview.open = true;
+          pairLinkText.focus();
+          pairLinkText.select();
+        }
+        pairStatus.textContent = "Could not share comparison link: " + String(error);
+      }
+    }
+  });
+
+  const individualFields = document.getElementById("individual-sectors");
+  const individualResults = document.getElementById("individual-results");
+  const individualStatus = document.getElementById("individual-status");
+  const individualInputStatus = document.getElementById("individual-input-status");
+  const individualPreview = document.getElementById("individual-preview");
+  const individualReportText = document.getElementById("individual-report");
+  const individualLinkPreview = document.getElementById("individual-link-preview");
+  const individualLinkText = document.getElementById("individual-link-text");
+  const individualCopy = document.getElementById("individual-copy");
+  const individualShare = document.getElementById("individual-share");
+  const individualSave = document.getElementById("individual-save");
+  const individualLink = document.getElementById("individual-link");
+  const individualInputs = {};
+  const individualSliders = {};
+  const individualSummaries = {};
+  let individualReport = null;
+  let individualScenario = null;
+  let individualSnapshot = null;
+  let individualVersion = 0;
+  const individualButtons = [individualCopy, individualShare, individualSave, individualLink];
+  const clearIndividual = message => {
+    individualVersion += 1;
+    individualReport = null;
+    individualScenario = null;
+    individualSnapshot = null;
+    for (const button of individualButtons) button.disabled = true;
+    individualPreview.hidden = true;
+    individualPreview.open = false;
+    individualLinkPreview.hidden = true;
+    individualLinkPreview.open = false;
+    individualReportText.value = "";
+    individualLinkText.value = "";
+    individualResults.replaceChildren();
+    addText(individualResults, "p", message);
+    individualStatus.textContent = message;
+  };
+  const currentIndividual = () => {
+    if (individualReport === null || individualSnapshot === null ||
+        individualInputs[individualSnapshot.name].value !== individualSnapshot.value) {
+      clearIndividual("Inputs changed. Run a sector simulation again.");
+      return false;
+    }
+    return true;
+  };
+  rememberIndividual = () => {
+    if (!rememberScenario.checked) return;
+    const saved = {};
+    for (const name of sectors) {
+      const input = individualInputs[name];
+      const value = input.valueAsNumber;
+      if (input.value === "" || !Number.isFinite(value) || value < 0 || value > 100000) {
+        individualInputStatus.textContent =
+          "An individual input is invalid; the last saved individual settings are unchanged.";
+        return;
+      }
+      saved[name] = value;
+    }
+    try {
+      localStorage.setItem(savedIndividualKey, JSON.stringify(saved));
+      individualInputStatus.textContent = "Individual settings remembered only in this browser on this device.";
+    } catch (error) {
+      individualInputStatus.textContent = "Could not remember individual settings: " + String(error);
+    }
+  };
+  const runIndividual = name => {
+    const input = individualInputs[name];
+    const value = input.valueAsNumber;
+    if (input.value === "" || !Number.isFinite(value) || value < 0 || value > 100000) {
+      individualSummaries[name].textContent = "Enter a finite value from 0 to 100000.";
+      clearIndividual(pretty(name) + " needs a finite value from 0 to 100000.");
+      input.focus();
+      return;
+    }
+    const frame = Object.fromEntries(sectors.map(sector => [sector, sector === name ? value : 1]));
+    const timeline = simulate(frame, true);
+    individualSummaries[name].textContent = "Value " + value + ": initial " + timeline[0].state +
+      "; after simulated recovery " + timeline[timeline.length - 1].state + ".";
+    individualResults.replaceChildren();
+    addText(individualResults, "h3", pretty(name) + " simulated at " + value);
+    addText(individualResults, "p",
+      "Other sectors start neutral; changes and recovery are hypothetical, not real controls.");
+    for (const item of timeline) {
+      const cascades = Object.entries(item.cascades).filter(entry => entry[1] > 0)
+        .map(([key, amount]) => key.replace("_to_", " to ").replace(/_/g, " ") + ": +" + format(amount));
+      addText(individualResults, "p",
+        "Tick " + item.tick + " (" + (item.source === "supplied" ? "supplied" : "neutral recovery") +
+        "): " + item.state + "; peak " + format(item.peak) + "; composite " +
+        format(item.composite) + "; modeled cascades: " + (cascades.join("; ") || "none") +
+        (item.reasons.length ? "; HOLD triggers: " + item.reasons.join("; ") : ""));
+    }
+    individualReport = [
+      "Sol AI Lattice - Individual sector simulation",
+      "Hypothetical and advisory only; not live measurements, safety findings,",
+      "operator approval, a real control, or a real-world repair.",
+      ...Array.from(individualResults.querySelectorAll("h3, p"), node => node.textContent),
+      ""
+    ].join("\n");
+    individualScenario = {format: "sol-lattice-scenario", version: 1, sectors: frame,
+      votes: 0, recover: true};
+    individualSnapshot = {name, value: input.value};
+    individualVersion += 1;
+    individualReportText.value = individualReport;
+    individualPreview.hidden = false;
+    individualLinkPreview.hidden = true;
+    for (const button of individualButtons) button.disabled = false;
+    individualStatus.textContent = "Sector simulation ready to copy, share, or save.";
+    rememberIndividual();
+  };
+  for (const name of sectors) {
+    const group = addText(individualFields, "details", "", "tick");
+    addText(group, "summary", pretty(name));
+    const numberLabel = addText(group, "label", "Simulated value (1 is neutral)");
+    const number = document.createElement("input");
+    number.type = "number";
+    number.min = "0";
+    number.max = "100000";
+    number.step = "any";
+    number.value = "1";
+    number.inputMode = "decimal";
+    numberLabel.appendChild(number);
+    const sliderLabel = addText(group, "label", "Adjust value from 0 to 10");
+    const slider = document.createElement("input");
+    slider.type = "range";
+    slider.min = "0";
+    slider.max = "10";
+    slider.step = "0.01";
+    slider.value = "1";
+    sliderLabel.appendChild(slider);
+    const run = addText(group, "button", "Run " + pretty(name) + " simulation", "secondary");
+    run.type = "button";
+    individualInputs[name] = number;
+    individualSliders[name] = slider;
+    individualSummaries[name] = addText(group, "p", "Run this sector to see its simulated summary.");
+    number.addEventListener("input", () => {
+      const value = number.valueAsNumber;
+      if (number.value !== "" && Number.isFinite(value) && value >= 0 && value <= 100000) {
+        slider.value = String(Math.min(value, 10));
+      }
+      individualSummaries[name].textContent = "Input changed. Run this sector again.";
+      clearIndividual("Inputs changed. Run a sector simulation again.");
+      rememberIndividual();
+    });
+    slider.addEventListener("input", () => {
+      number.value = slider.value;
+      individualSummaries[name].textContent = "Input changed. Run this sector again.";
+      clearIndividual("Inputs changed. Run a sector simulation again.");
+      rememberIndividual();
+    });
+    run.addEventListener("click", () => runIndividual(name));
+  }
+  try {
+    const stored = localStorage.getItem(savedIndividualKey);
+    if (stored !== null && rememberScenario.checked) {
+      const saved = JSON.parse(stored);
+      if (!saved || typeof saved !== "object" || Array.isArray(saved) ||
+          Object.keys(saved).length !== sectors.length || sectors.some(name =>
+            typeof saved[name] !== "number" || !Number.isFinite(saved[name]) ||
+            saved[name] < 0 || saved[name] > 100000)) {
+        throw new Error("Invalid saved individual settings.");
+      }
+      for (const name of sectors) {
+        individualInputs[name].value = String(saved[name]);
+        individualSliders[name].value = String(Math.min(saved[name], 10));
+      }
+      individualInputStatus.textContent = "Restored individual settings from this browser.";
+    }
+  } catch (error) {
+    individualInputStatus.textContent = "Could not restore individual settings: " + String(error);
+  }
+  individualCopy.addEventListener("click", async () => {
+    if (!currentIndividual()) return;
+    const version = individualVersion;
+    try {
+      if (!navigator.clipboard || typeof navigator.clipboard.writeText !== "function") {
+        throw new Error("Clipboard unavailable");
+      }
+      await navigator.clipboard.writeText(individualReport);
+      if (version === individualVersion) individualStatus.textContent = "Sector report copied; no file was saved.";
+    } catch (error) {
+      if (version === individualVersion) {
+        individualPreview.open = true;
+        individualReportText.focus();
+        individualReportText.select();
+        individualStatus.textContent = "Could not copy: " + String(error) + ". Copy the selected report instead.";
+      }
+    }
+  });
+  individualShare.addEventListener("click", async () => {
+    if (!currentIndividual()) return;
+    const version = individualVersion;
+    try {
+      if (typeof navigator.share !== "function") throw new Error("Sharing unavailable");
+      await navigator.share({title: "Individual sector simulation", text: individualReport});
+      if (version === individualVersion) individualStatus.textContent = "Report handed to your device's sharing menu.";
+    } catch (error) {
+      if (version === individualVersion) {
+        individualPreview.open = true;
+        individualStatus.textContent = "Could not share: " + String(error) + ". Copy the report instead.";
+      }
+    }
+  });
+  individualSave.addEventListener("click", () => {
+    if (!currentIndividual()) return;
+    try {
+      download(individualReport, "text/plain;charset=utf-8", "sol-lattice-sector-simulation.txt");
+      individualStatus.textContent = "Your browser was asked to save the sector report.";
+    } catch (error) {
+      individualStatus.textContent = "Could not request a save: " + String(error);
+    }
+  });
+  individualLink.addEventListener("click", async () => {
+    if (!currentIndividual()) return;
+    const version = individualVersion;
+    try {
+      const link = createScenarioLink(typeof location === "undefined" ? "" : location.href, individualScenario);
+      individualLinkText.value = link;
+      individualLinkPreview.hidden = false;
+      if (typeof navigator.share === "function") {
+        await navigator.share({title: "Individual sector scenario", url: link});
+      } else if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        await navigator.clipboard.writeText(link);
+      } else {
+        throw new Error("Sharing and clipboard unavailable");
+      }
+      if (version === individualVersion) individualStatus.textContent =
+        "Scenario link shared or copied. Opening it loads the combined simulator inputs; run to see results.";
+    } catch (error) {
+      if (version === individualVersion) {
+        if (!individualLinkPreview.hidden) {
+          individualLinkPreview.open = true;
+          individualLinkText.focus();
+          individualLinkText.select();
+        }
+        individualStatus.textContent = "Could not share scenario link: " + String(error);
+      }
+    }
+  });
+
+  document.getElementById("run").addEventListener("click", () => {
+    clearReport("Run a valid simulation to enable copying, saving, or sharing.");
+    const scenario = readScenario();
+    if (!scenario) {
+      results.replaceChildren();
+      stages.replaceChildren();
+      return;
+    }
+    const {sectors: frame, votes, recover} = scenario;
+    const timeline = simulate(frame, recover);
+    const process = fourStage(frame, votes);
+    results.replaceChildren();
+    stages.replaceChildren();
+    const final = timeline[timeline.length - 1];
+    const holdCount = timeline.filter(item => item.state === "HOLD").length;
+    addText(results, "p", "Final simulated state: " + final.state +
+      " | HOLD ticks: " + holdCount + " of " + timeline.length + ".");
+    for (const item of timeline) {
+      const card = addText(results, "article", "", "tick");
+      const team = item.state === "HOLD" ? "Red Team" : "Green Team";
+      addText(card, "h3", "Tick " + item.tick + ": " + item.state + " / " + team + " label",
+        item.state === "HOLD" ? "state-hold" : "state-idle");
+      addText(card, "p", item.source === "supplied" ? "Source: supplied inputs" : "Source: neutral recovery");
+      const changes = sectors.filter(name => item.input[name] !== 1)
+        .map(name => pretty(name) + ": " + item.input[name]);
+      addText(card, "p", "Simulated inputs: " + (changes.join("; ") || "all sectors neutral (1)"));
+      addText(card, "p", "Modeled peak: " + format(item.peak) + "; composite: " +
+        format(item.composite) + "; rapid increase: " + (item.spike ? "yes" : "no") + ".");
+      const cascades = Object.entries(item.cascades).filter(entry => entry[1] > 0)
+        .map(([name, value]) => name.replace("_to_", " to ").replace(/_/g, " ") + ": +" + format(value));
+      addText(card, "p", "Modeled cascades: " + (cascades.join("; ") || "none"));
+      if (item.state === "HOLD") {
+        addText(card, "p", "Last HOLD triggers: " + (item.reasons.join("; ") || "none"));
+        addText(card, "p", "Current release blockers: " + (item.blockers.join("; ") || "none"));
+        addText(card, "p", "Calm ticks remaining: " + item.remaining);
+      }
+    }
+    const stage = (heading, text) => {
+      const card = addText(stages, "article", "", "tick");
+      addText(card, "h3", heading);
+      addText(card, "p", text);
+      return card;
+    };
+    stage("1. Inspect", "The first simulated tick is " + process.inspected.state + ". " +
+      (process.inspected.reasons.join(" ") || "No HOLD was triggered.") +
+      " A model threshold does not establish that an input is wrong.");
+    stage("2. Compare in the lattice", "The supplied frame has modeled peak " +
+      format(process.inspected.peak) + " and composite " + format(process.inspected.composite) +
+      ". An independent all-neutral frame has peak " + format(process.comparison.peak) +
+      " and composite " + format(process.comparison.composite) +
+      ". Both are calculated locally; nothing is sent elsewhere.");
+    stage("3. Propose a neutral example", "Proposed simulated change: " +
+      (process.changed.length ? process.changed.map(pretty).join(", ") + " to 1." :
+        "all inputs are already neutral.") +
+      " Imaginary votes: " + process.votes + " of 11; " +
+      (process.thresholdMet ? "the example threshold of 7 is met." : "the example threshold of 7 is not met.") +
+      " The VPN-chip stage is a label only: no VPN, chip, real votes, or code changes are involved.");
+    const recoveryCard = stage("4. HOLD and recovery", process.thresholdMet ?
+      "The pretend vote threshold is met. The following neutral ticks are simulated, not a real repair." :
+      "The pretend vote threshold is not met, so this demonstration does not run its proposed recovery.");
+    for (const item of process.recovery) {
+      addText(recoveryCard, "p", "Recovery tick " + item.tick + ": " + item.state +
+        "; calm ticks remaining: " + item.remaining +
+        (item.reasons.length ? "; last HOLD triggers: " + item.reasons.join("; ") : "."));
+    }
+    if (process.recovery.length) {
+      const last = process.recovery[process.recovery.length - 1];
+      addText(recoveryCard, "p", "Final simulated state: " + last.state +
+        ". IDLE does not establish that anything was corrected or is safe.");
+    }
+    const lines = section => Array.from(section.querySelectorAll("h3, p"), node => node.textContent);
+    report = makeReport(frame, lines(results), lines(stages));
+    reportInputs = inputSnapshot();
+    reportText.value = report;
+    reportPreview.hidden = false;
+    copyButton.disabled = copyPending;
+    saveButton.disabled = false;
+    shareButton.disabled = sharePending;
+    saveStatus.textContent = "Results are ready to copy, save, or share.";
+  });
+  copyButton.addEventListener("click", async () => {
+    if (report === null || reportInputs !== inputSnapshot()) {
+      invalidateReport();
+      return;
+    }
+    if (!navigator.clipboard || typeof navigator.clipboard.writeText !== "function") {
+      reportPreview.open = true;
+      reportText.focus();
+      reportText.select();
+      saveStatus.textContent = "Clipboard access is unavailable. Copy the selected report below, or use Share results.";
+      return;
+    }
+    const version = reportVersion;
+    copyPending = true;
+    copyButton.disabled = true;
+    try {
+      await navigator.clipboard.writeText(report);
+      if (version === reportVersion) {
+        saveStatus.textContent = "Simulation report copied to your clipboard. No file was saved.";
+      }
+    } catch (error) {
+      if (version === reportVersion) {
+        reportPreview.open = true;
+        reportText.focus();
+        reportText.select();
+        saveStatus.textContent = "Could not copy the report: " + String(error) + ". Copy the selected report below instead.";
+      }
+    } finally {
+      copyPending = false;
+      copyButton.disabled = report === null;
+    }
+  });
+  saveButton.addEventListener("click", () => {
+    if (report === null || reportInputs !== inputSnapshot()) {
+      invalidateReport();
+      return;
+    }
+    try {
+      download(report, "text/plain;charset=utf-8", "sol-lattice-simulation.txt");
+      saveStatus.textContent = "Your browser was asked to save the file. Check downloads or your phone's file app.";
+    } catch (error) {
+      saveStatus.textContent = "Could not request a save: " + String(error);
+    }
+  });
+  document.getElementById("save-scenario").addEventListener("click", () => {
+    const scenario = readScenario();
+    if (!scenario) {
+      scenarioStatus.textContent = "Fix the invalid input before saving a scenario.";
+      return;
+    }
+    try {
+      download(JSON.stringify(scenario, null, 2) + "\n", "application/json;charset=utf-8",
+        "sol-lattice-scenario.json");
+      scenarioStatus.textContent = "Your browser was asked to save the scenario. Check downloads or your phone's file app.";
+    } catch (error) {
+      scenarioStatus.textContent = "Could not request a scenario save: " + String(error);
+    }
+  });
+  scenarioFile.addEventListener("change", async () => {
+    const file = scenarioFile.files[0];
+    scenarioFile.value = "";
+    if (!file) return;
+    const load = ++loadVersion;
+    const version = reportVersion;
+    const before = inputSnapshot();
+    scenarioStatus.textContent = "Reading scenario...";
+    try {
+      if (file.size > 65536) throw new Error("Scenario file is too large.");
+      const data = JSON.parse(await file.text());
+      if (load !== loadVersion) return;
+      if (version !== reportVersion || before !== inputSnapshot()) {
+        scenarioStatus.textContent = "Inputs changed while loading. Scenario was not applied.";
+        return;
+      }
+      const scenario = validateScenario(data);
+      applyScenario(scenario.sectors, scenario.votes, scenario.recover, "Scenario");
+    } catch (error) {
+      if (load === loadVersion) {
+        scenarioStatus.textContent = "Could not load scenario: " + String(error) + ". Inputs were not changed.";
+      }
+    }
+  });
+  document.getElementById("share-scenario").addEventListener("click", async () => {
+    const scenario = readScenario();
+    if (!scenario) {
+      scenarioLinkStatus.textContent = "Fix invalid inputs before sharing a scenario link.";
+      return;
+    }
+    let link;
+    try {
+      link = createScenarioLink(typeof location === "undefined" ? "" : location.href, scenario);
+    } catch (error) {
+      scenarioLinkStatus.textContent = String(error);
+      return;
+    }
+    scenarioLinkText.value = link;
+    scenarioLinkPreview.hidden = false;
+    try {
+      if (typeof navigator.share === "function") {
+        await navigator.share({
+          title: "Sol AI Lattice simulated scenario",
+          text: "Hypothetical inputs only. Open this link to load them.",
+          url: link
+        });
+        scenarioLinkStatus.textContent = "Scenario link shared. Its input values are in the URL fragment and are not sent to the server.";
+      } else if (navigator.clipboard &&
+          typeof navigator.clipboard.writeText === "function") {
+        await navigator.clipboard.writeText(link);
+        scenarioLinkStatus.textContent = "Scenario link copied. Its input values are in the URL fragment and are not sent to the server.";
+      } else {
+        scenarioLinkPreview.open = true;
+        scenarioLinkText.focus();
+        scenarioLinkText.select();
+        scenarioLinkStatus.textContent = "Copy the link below to share this scenario. The input values are in the URL fragment and are not sent to the server.";
+      }
+    } catch (error) {
+      scenarioLinkPreview.open = true;
+      scenarioLinkText.focus();
+      scenarioLinkText.select();
+      scenarioLinkStatus.textContent = error && error.name === "AbortError" ?
+        "Sharing was cancelled. Copy the scenario link below if you still want to share it." :
+        "Could not share the link: " + String(error) + ". Copy it below instead.";
+    }
+  });
+  shareButton.addEventListener("click", async () => {
+    if (report === null || reportInputs !== inputSnapshot()) {
+      invalidateReport();
+      return;
+    }
+    if (typeof navigator.share !== "function") {
+      reportPreview.open = true;
+      saveStatus.textContent = "Sharing is unavailable in this browser. Use Copy results or select and copy the report below.";
+      return;
+    }
+    const version = reportVersion;
+    sharePending = true;
+    shareButton.disabled = true;
+    try {
+      await navigator.share({title: "Sol AI Lattice simulation report", text: report});
+      if (version === reportVersion) {
+        saveStatus.textContent = "The report was handed to your device's sharing menu.";
+      }
+    } catch (error) {
+      if (version === reportVersion) {
+        reportPreview.open = true;
+        saveStatus.textContent = error && error.name === "AbortError" ?
+          "Sharing was cancelled or unavailable. Use Copy results or copy the report below." :
+          "Could not open sharing: " + String(error) + ". Use Copy results or copy the report below.";
+      }
+    } finally {
+      sharePending = false;
+      shareButton.disabled = report === null;
+    }
+  });
+  document.getElementById("neutral").addEventListener("click", () => {
+    for (const name of sectors) inputs[name].value = "1";
+    votesInput.value = "0";
+    error.textContent = "";
+    results.replaceChildren();
+    stages.replaceChildren();
+    invalidateReport();
+    rememberCurrentScenario();
+    addText(results, "p", "Inputs reset. Run a new simulation to see its timeline.");
+    addText(stages, "p", "Run a simulation to see the four stages.");
+  });
+  const restoreLinkedScenario = () => {
+    if (typeof location === "undefined" || !location.hash) return false;
+    try {
+      const scenario = parseScenarioFragment(location.hash);
+      if (!scenario) return false;
+      applyScenario(scenario.sectors, scenario.votes, scenario.recover, "Shared-link scenario");
+      scenarioLinkStatus.textContent = "Loaded inputs from the link. The fragment values are not sent to the server. Run the simulation to see results.";
+    } catch (error) {
+      scenarioStatus.textContent = "Could not load scenario link: " + String(error) +
+        ". Current inputs were left unchanged.";
+    }
+    return true;
+  };
+  if (!restoreLinkedScenario()) restoreRememberedScenario();
+})();
+</script>
+</body>
+</html>
