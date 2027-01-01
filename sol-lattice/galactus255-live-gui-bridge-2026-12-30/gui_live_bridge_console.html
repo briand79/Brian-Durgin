@@ -54,6 +54,7 @@ footer { padding: 14px 28px 26px; color: var(--muted); font-size: 13px; border-t
     <h2>G255 envelope to live chip</h2>
     <div class="row"><label>src</label><input id="src" value="20"><label>dst</label><input id="dst" value="250"><label>seq</label><input id="seq" value=""></div>
     <div class="row"><label>effects</label><input id="eff" value="0x80"><label><input type="checkbox" id="aead" checked style="width:auto"> ChaCha20-Poly1305 AEAD</label><label><input type="checkbox" id="allstop" style="width:auto"> All-Stop flag bit 2</label></div>
+    <div class="row sub">Admission (board-top ruling, 2026-12-31): a datagram is admitted only when BOTH the AEAD verdict AND the ML-DSA-87 verdict pass. The ML-DSA-87 verdict is modeled in this simulation — no real ML-DSA cryptography runs here. Quorum, where shown, is 7-of-11 over the 11 voting Command nodes (nodes 1–11); Command posts 12–15 (All-Stop Authority, Ledger Anchor, Cage Watch, Succession Watch) hold no quorum vote.</div>
     <button onclick="sendCustom()">Send envelope</button>
     <button onclick="sendEnv({src:20,dst:250,aead:true})">Normal node 20 to 250</button>
     <button onclick="sendEnv({src:255,dst:250,aead:true})">Node 255 Science 10.246.0.255</button>

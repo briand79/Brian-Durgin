@@ -9,6 +9,69 @@ send endpoints on localhost. This package carries the corrected bridge with
 an exact origin allowlist. These are different files from the PR 105 PWA
 bridge, which is untouched.
 
+## What this is
+
+A local bridge program for the SOL Lattice simulator console. When it is
+running (see below), it serves the console page on localhost, answers
+`/api/status`, and accepts register reads and writes (`/api/reg/read`,
+`/api/reg/write`) and envelope sends (`/api/envelope/send`) from allowed
+web pages only. The chip behind it is a simulation: the bridge compiles
+the Galactus-255 board testbench and runs it in Icarus Verilog `vvp`.
+Nothing here is real hardware, no real keys are used (the bridge carries
+a test-only AEAD key), and nothing deploys anywhere.
+
+## What's in this package
+
+- `sol_lattice_live_gui_bridge.py` — the corrected bridge program itself.
+- `sol_lattice_host_driver.py`, `sol_lattice_udp_gateway.py`,
+  `sol_lattice_wire_codec.py` — the three support modules the bridge
+  imports, included unchanged so the package imports standalone.
+- `test_cors_allowlist.py` — the CORS allowlist test; it runs against a
+  stub bridge and needs no chip process.
+- `test_live_gui_bridge.py` — the drop-in replacement test file for the
+  original bridge package, where the full suite runs against the live
+  `vvp` chip simulation.
+- `cors_allowlist_results_2026-12-31.log`,
+  `cors_allowlist_summary_2026-12-31.json` — the recorded test evidence.
+
+## Download and run
+
+Download the whole repository and go to this folder:
+
+```
+git clone https://github.com/briand79/Brian-Durgin.git
+cd Brian-Durgin/sol-lattice/galactus255-live-gui-bridge-cors-2026-12-31
+```
+
+Run the CORS test on its own, with no chip simulation:
+
+```
+python3 -m pytest -v test_cors_allowlist.py
+```
+
+To run the bridge itself, this folder is not enough on its own: the
+bridge looks for the `rtl/` folder, the `vectors/` folder, the
+`tb_galactus255_cosim_bridge.v` testbench and the
+`gui_live_bridge_console.html` console page next to it, and those live
+in the original package, `galactus255-live-gui-bridge-2026-12-30`. Copy
+`sol_lattice_live_gui_bridge.py` from here over the file of the same
+name in that package (that is the drop-in replacement described above;
+`test_live_gui_bridge.py` here replaces that package's test file the
+same way), then, from that package's folder, run:
+
+```
+python3 sol_lattice_live_gui_bridge.py
+```
+
+That compiles and boots the simulated chip and serves on
+`http://127.0.0.1:8755` by default, with the UDP gateway on port 50255;
+open `http://127.0.0.1:8755/` in a browser for the console. The flags
+`--http-host`, `--http-port`, `--udp-port` and `--build-dir` change the
+defaults. Running the bridge needs Icarus Verilog (`iverilog` / `vvp`,
+found through the `GALACTUS_EDA_BIN` environment variable, default
+`/home/box/eda_tools/oss-cad-suite/bin`) and the Python `cryptography`
+package.
+
 ## The fix
 
 `sol_lattice_live_gui_bridge.py` here is a drop-in replacement for the file

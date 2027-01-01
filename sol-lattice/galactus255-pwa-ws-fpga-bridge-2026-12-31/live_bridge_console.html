@@ -45,6 +45,7 @@ footer { padding: 14px 28px 26px; color: var(--muted); font-size: 13px; border-t
   <section>
     <h2>Send envelope</h2>
     <div class="row"><label>src</label><input id="src" value="20"><label>dst</label><input id="dst" value="250"><label>effects</label><input id="eff" value="0x80"></div>
+    <div class="row sub">Admission (board-top ruling, 2026-12-31): a datagram is admitted only when BOTH the AEAD verdict AND the ML-DSA-87 verdict pass. The ML-DSA-87 verdict is modeled in this simulation — no real ML-DSA cryptography runs here.</div>
     <button id="send20">Node 20 to 250</button>
     <button id="send255">Node 255 Science to 250</button>
     <button class="warn" id="send0">Sol 0 refusal</button>
@@ -74,7 +75,7 @@ function fill(t) {
     ["key_store_sealed", t.key_store_sealed],
     ["eight_laws_verdict", t.eight_laws_verdict],
     ["env_last_code", t.env_last_code],
-    ["quorum", t.quorum ? (t.quorum.count + " of 11, met=" + t.quorum.met) : ""],
+    ["quorum (7-of-11, voting nodes 1-11)", t.quorum ? (t.quorum.count + " of 11, met=" + t.quorum.met) : ""],
     ["all_stop_o", t.all_stop_o]
   ];
   document.getElementById("regs").querySelector("tbody").innerHTML = rows.map(function (r) {

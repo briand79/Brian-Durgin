@@ -50,6 +50,28 @@ Receivers check that the claimed lattice source IP maps to envelope `src`, that 
 
 `SOAK_REPORT.json` and `SOAK_REPORT.md` record exact frame counts, latencies, and pass/fail metrics from the soak run.
 
+## What's in this package
+
+- `lattice_255_soak.py` — the soak simulator itself.
+- `test_lattice_255_soak.py` — its pytest suite.
+- `SOAK_REPORT.md` and `SOAK_REPORT.json` — the recorded run: scenario
+  pass/fail, exact frame counts, latencies, and timings.
+- `SHA256SUMS.txt` — hashes of the files in this folder.
+
+This is a simulation only: the 255 "nodes" are loopback UDP sockets on
+one machine, the keys are test-only deterministic soak material, and no
+real node, hardware key, board, or network is involved.
+
+## Download and run
+
+Download the whole repository and go to this folder:
+
+    git clone https://github.com/briand79/Brian-Durgin.git
+    cd Brian-Durgin/sol-lattice/galactus255-255node-network-soak-2027-01-01
+
+The soak needs Python 3 and the Python `cryptography` package
+(`lattice_255_soak.py` imports `ChaCha20Poly1305` from it).
+
 ## Run
 
     python3 lattice_255_soak.py
