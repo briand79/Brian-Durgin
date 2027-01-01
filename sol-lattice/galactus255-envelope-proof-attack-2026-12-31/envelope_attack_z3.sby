@@ -1,0 +1,19 @@
+[tasks]
+bmc
+prove
+
+[options]
+bmc: mode bmc
+bmc: depth 30
+prove: mode prove
+prove: depth 6
+
+[engines]
+smtbmc z3
+
+[script]
+read -sv -DFORMAL sol_lattice_envelope_attack_formal.v
+prep -top sol_lattice_envelope
+
+[files]
+sol_lattice_envelope_attack_formal.v
