@@ -1,0 +1,21 @@
+[tasks]
+bmc
+prove
+
+[options]
+bmc: mode bmc
+bmc: depth 8
+prove: mode prove
+prove: depth 8
+
+[engines]
+smtbmc z3
+
+[script]
+read -sv -DFORMAL -DFORMAL_RAM_ABSTRACT galactus_crypto_formal.v stub_sha256_stream.v stub_lms_verify.v
+prep -top galactus_crypto
+
+[files]
+galactus_crypto_formal.v
+stub_sha256_stream.v
+stub_lms_verify.v

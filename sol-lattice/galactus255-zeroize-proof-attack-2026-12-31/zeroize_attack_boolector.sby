@@ -1,0 +1,21 @@
+[tasks]
+bmc
+prove
+
+[options]
+bmc: mode bmc
+bmc: depth 4
+prove: mode prove
+prove: depth 4
+
+[engines]
+smtbmc boolector
+
+[script]
+read -sv -DFORMAL galactus_crypto_zeroize_attack_formal.v stub_sha256_stream.v stub_lms_verify.v
+prep -top galactus_crypto
+
+[files]
+galactus_crypto_zeroize_attack_formal.v
+stub_sha256_stream.v
+stub_lms_verify.v
