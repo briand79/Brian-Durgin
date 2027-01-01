@@ -14,7 +14,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 1 tracked files and 49 tracked subfolders.
+This folder contains 1 tracked files and 50 tracked subfolders.
 
 ## Index
 
@@ -63,6 +63,7 @@ This folder contains 1 tracked files and 49 tracked subfolders.
 - [galactus255-sol-alignment-2026-12-30/](galactus255-sol-alignment-2026-12-30/README.md)
 - [galactus255-virtual-board-2026-12-30/](galactus255-virtual-board-2026-12-30/README.md)
 - [galactus255-waveform-ram-sim-init-2026-12-31/](galactus255-waveform-ram-sim-init-2026-12-31/README.md)
+- [galactus255-zeroize-proof-attack-2026-12-31/](galactus255-zeroize-proof-attack-2026-12-31/README.md)
 - [q9-advisory-failclosed-2026-12-31/](q9-advisory-failclosed-2026-12-31/README.md)
 - [q9-nine-unit-rtl-model-2026-12-31/](q9-nine-unit-rtl-model-2026-12-31/README.md)
 - [q9-qec-rtl-decoder-2026-12-31/](q9-qec-rtl-decoder-2026-12-31/README.md)
