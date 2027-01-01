@@ -14,13 +14,14 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 1 tracked files and 48 tracked subfolders.
+This folder contains 1 tracked files and 49 tracked subfolders.
 
 ## Index
 
 - [Parent folder](../README.md)
 - [chip-twelve-film-2026-12-31/](chip-twelve-film-2026-12-31/README.md)
 - [coding-inventories-2026-12-31/](coding-inventories-2026-12-31/README.md)
+- [galactus255-255node-network-soak-2027-01-01/](galactus255-255node-network-soak-2027-01-01/README.md)
 - [galactus255-a149-option-c-application-2026-12-31/](galactus255-a149-option-c-application-2026-12-31/README.md)
 - [galactus255-a149-reference-rig-2026-12-31/](galactus255-a149-reference-rig-2026-12-31/README.md)
 - [galactus255-aes256gcm-2026-12-31/](galactus255-aes256gcm-2026-12-31/README.md)
