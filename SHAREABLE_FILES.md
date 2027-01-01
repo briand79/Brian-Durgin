@@ -6,14 +6,14 @@ Choose an area below to find links to its files. Links open files in
 the branch you are viewing. Files in the index directory are not counted
 as source files.
 
-Files indexed: 3,844.
+Files indexed: 3,847.
 
 After adding or removing tracked files, see the
 [index maintenance guide](shareable-index/README.md).
 
 ## Areas
 
-- [Repository root](shareable-index/repository-root-e3b0c44298fc-areas.md) - 4 files
+- [Repository root](shareable-index/repository-root-e3b0c44298fc-areas.md) - 7 files
 - [.github/](shareable-index/github-bdcc6a2a85f6-areas.md) - 9 files
 - [docs/](shareable-index/docs-46b42b4229cd-areas.md) - 7 files
 - [event-horizon/](shareable-index/event-horizon-8428201ac85a-areas.md) - 690 files
