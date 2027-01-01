@@ -1,0 +1,65 @@
+C Omega Simulator OS - build and test results, 2027-01-01
+Package: sol-lattice/comega-simulator-os-2027-01-01
+Design by Brian Joseph Durgin.
+
+BUILD (this machine, gcc 13.3.0, Linux):
+  make -> build/comega (console + the four C implementation sources of
+  the Plane Base Omega C package, compiled and linked by path; the C
+  package directory is never written)
+  BUILD OK
+
+BOOT-TO-CONSOLE SELF-TEST (./build/comega --selftest):
+  Boots the simulated core through sol_boot_image_make,
+  sol_bootloader_verify_real (SOL_ERR_USER_SUPPLY, the honest real-boot
+  boundary), sol_bootloader_boot_simulation, sol_ledger_init,
+  sol_driver_registry_add, sol_os_init, sol_firmware_init/start,
+  sol_plane_base_init; then drives a fixed command script through the
+  real dispatcher and checks every expected output/refusal plus, by
+  name, that the run reached 21 C entry points of the implementation.
+  SELFTEST PASS checks=79
+
+PACKAGE PYTEST SUITE (tests/test_comega_console.py):
+  16 passed
+  Covers: boot banner simulation statement; named nodes 1-15; send
+  happy path through sol_os_dispatch_simulation into the ledger;
+  both-required refusals (AEAD-only x1, signature-only x2, nothing
+  ledgered); laws-gate/addressing refusals (Sol, loopback, out of
+  range); replay refusal from the real envelope; quorum 6 refused /
+  7 carried / node 14 non-voting refusal; all-stop and zeroize state
+  changes incl. restart-after-zeroize refusal; keys command real-path
+  refusals (SOL_ERR_USER_SUPPLY); Law 7 succession refusal; existing
+  C suites at baselines; C package byte-identical manifest; bundled
+  simulator pages byte-equal to sources; README honesty statements;
+  no credit lines.
+
+EXISTING C PACKAGE SUITES (run in a scratch copy at /tmp so the package
+of record is never written; baselines of record from its 2026-12-21
+validation):
+  make test-c     -> PASS test_sol_runner checks=315
+  make test-plane -> PASS test_plane_base_omega checks=38
+  make verilog    -> PASS tb_u9_bridge
+  make lint       -> Verilator on this machine reports an EOF-newline
+                     warning in tb/tb_u9_bridge.v and exits nonzero;
+                     the package Makefile records lint through tee.
+                     Reported as found; baselines 315/38 unaffected.
+
+C PACKAGE OF RECORD - BYTE-IDENTICAL VERDICT:
+  All 24 tracked files of
+  sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/PLANE_BASE_OMEGA_C_REST_2026-12-15/
+  hashed before the build and after it: identical (sha256 manifest in
+  tests/c_package_manifest.sha256; combined manifest digest
+  a8e812cd06385686c93be37f12fc999b4738fc49327b92682d06c0e99f15c7f9).
+  The Python implementation was not touched either.
+
+BUNDLED SIMULATOR PAGES (byte-for-byte copies of the published pages
+on main, 2027-01-01):
+  simulators/sol-lattice-offline-simulator.html    67,920 bytes
+    = sol-lattice/sol_ai_lattice-2026-12-20/phone_simulator.html
+  simulators/phone-simulator-omega-prime.html      44,466 bytes
+    = sol-lattice/sol-lattice-phone-simulator-pwa-2026-12-30/phone_simulator_omega_prime.html
+  A parallel build is extending both pages; refresh the bundled copies
+  from their sources of record when it merges (the package test suite
+  flags the drift).
+
+HONEST LABEL: simulation / dry-run only. The console commands the
+model, not hardware. Nothing flashed, no real keys, no board driven.
