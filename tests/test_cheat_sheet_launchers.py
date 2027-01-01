@@ -371,9 +371,13 @@ function load(url) {
   let copied, shared;
   const navigator = {clipboard: {writeText: async value => { copied = value; }},
                      share: async value => { shared = value; }};
+  const listeners = {};
+  const window = {addEventListener: (name, f) => { listeners[name] = f; }};
+  const location = {hash: new URL(url).hash, href: url};
   vm.runInNewContext(source, {document: {getElementById: id => elements[id]},
-    location: {hash: new URL(url).hash, href: url}, navigator, decodeURIComponent, JSON, Error});
-  return {elements, getCopied: () => copied, getShared: () => shared};
+    window, location, navigator, decodeURIComponent, JSON, Error});
+  return {elements, getCopied: () => copied, getShared: () => shared,
+          changeHash: hash => { location.hash = hash; listeners.hashchange(); }};
 }
 (async () => {
   const page = load(process.argv[1]);
@@ -383,6 +387,14 @@ function load(url) {
   assert.equal(page.getCopied(), page.elements.scenario.value);
   await page.elements.share.click();
   assert.equal(page.getShared().url, process.argv[1]);
+  page.changeHash("#scenario=%7B%7D");
+  assert.equal(page.elements.scenario.value, "");
+  assert.equal(page.elements.copy.disabled, true);
+  assert.equal(page.elements.share.disabled, true);
+  assert.match(page.elements.status.textContent, /Could not read/);
+  page.changeHash(new URL(process.argv[1]).hash);
+  assert.equal(JSON.parse(page.elements.scenario.value).simulator, "Green team");
+  assert.equal(page.elements.copy.disabled, false);
   const bad = load("https://example.com/#scenario=%7B%7D");
   assert.equal(bad.elements.copy.disabled, true);
   assert.match(bad.elements.status.textContent, /Could not read/);
