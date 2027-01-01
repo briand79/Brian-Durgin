@@ -13,12 +13,15 @@ offline from the downloaded file. No server, no install.
 | `phone-simulator-omega-prime.html` | The phone simulator — Sol Lattice AI Omega Prime Phone Simulator (the IP-mapping phone one) | `sol-lattice/sol-lattice-phone-simulator-pwa-2026-12-30/phone_simulator_omega_prime.html` |
 
 These bundled copies are byte-for-byte copies of the published pages on
-main as of 2027-01-01 (67,920 bytes and 44,466 bytes). A parallel build
-is extending both pages (facility profiles for power, water and
-wastewater plants, the 15 named sectors with their subsystems, and
-more); when that build merges, refresh these two files from their
-sources of record above — the console package's test suite checks the
-bundled copies against those sources and will say when they drift.
+main as of 2027-01-01 (477,908 bytes and 431,612 bytes), refreshed in the
+across-the-board pass after the simulator extension build merged (PR
+#151: facility profiles for power, water and wastewater plants, the 15
+named sectors with their subsystems, and more) and after the pages were
+wired to the Plane Base Omega C engine (sol_c_engine.js embedded in each
+page; the pages show "C engine: live" when the module loads, and disable
+the C verdicts with a plain notice when it cannot). The console
+package's test suite checks the bundled copies against those sources
+and will say when they drift.
 
 Live copies, for anyone who prefers the hosted pages:
 

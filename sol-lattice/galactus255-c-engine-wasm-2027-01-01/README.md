@@ -54,20 +54,36 @@ wherever the verdict is deterministic. Full table: `EQUIVALENCE_RESULTS.md`.
 The C package's own suites, run unchanged in the same pipeline, still pass
 at their baselines: **C runner 315 checks, Plane Base C tests 38 checks**.
 
-## Page wiring status — QUEUED
+## Page wiring status — DONE (2027-01-01, across-the-board pass)
 
-This package files the engine on its own. Wiring the two simulator pages
-(the phone simulator PWA and its four native-mobile copies, and the SOL
-Lattice Offline Simulator page) to call this engine is **queued behind the
-simulator extension build** that was editing those same pages when this
-engine was built; the pages are not edited from the old base. When that
-build lands, the wiring is: load `sol_c_engine.js`, show a small
-**"C engine: live"** indicator when `SolCEngine.available` is true, route
-the four verdict classes above through `SolCEngine`, and — if the module
-cannot load — say plainly in the page that the C engine is unavailable and
-disable the affected verdicts. A page must never present a page-side
-verdict as a C verdict. The C Omega Simulator OS package picks the wired
-pages up on its bundle refresh.
+The three live simulator pages are wired to this engine: the phone
+simulator PWA (`sol-lattice/sol-lattice-phone-simulator-pwa-2026-12-30/`),
+its four native-mobile copies
+(`sol-lattice/galactus255-native-mobile-2026-12-30/`), the SOL Lattice
+Offline Simulator page and the laptop scenario page (both in
+`sol-lattice/sol_ai_lattice-2026-12-20/`). Each page embeds
+`sol_c_engine.js` **verbatim** (the pages are single self-contained files
+with no external references, so the engine ships inside the page; the
+embedded copy is byte-identical to this package's file and a test in each
+page's package proves it). The root page keeps its single `<script>` tag
+with the engine inlined inside it.
+
+Each page carries a C engine panel and a `CEngineBridge` in its core
+script. The panel shows **"C engine: live"** only when
+`SolCEngine.available` is true, and routes the four verdict classes —
+Eight Laws gate, addressability and band lookup, 7-of-11 quorum, and
+envelope admission (both-required, modeled AEAD / ML-DSA-87 verdicts
+labeled simulation) with ledger verification — through `SolCEngine`. If
+the module cannot load, the panel says plainly that the C engine is
+unavailable, the verdict controls stay disabled, and the bridge returns
+`{available: false}` instead of any page-side verdict: a page never
+presents a page-side verdict as a C verdict. Wiring tests
+(`test_c_engine_wiring.py` in the PWA and mobile packages,
+`test_c_engine_wiring_pages.py` in the sol_ai_lattice package) drive the
+bridge in node against the C semantics recorded in
+`EQUIVALENCE_RESULTS.md`, for both the live and the unavailable states.
+The C Omega Simulator OS package bundle copies under its `simulators/`
+folder were refreshed to the wired pages in the same pass.
 
 ## Rebuild
 
