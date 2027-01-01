@@ -15,6 +15,11 @@ from this folder and open the file in a browser: the whole simulator is that one
 it needs no server and no network, and it controls nothing real. It is a training and
 information simulator for the SOL Lattice design.
 
+Opening the Phone simulator does not run drills or open a print dialog. Actions
+run only when their buttons are selected; use the explicit report or audit print
+buttons to print. If an installed copy still opens printing on launch, close and
+reopen it after the online update has downloaded.
+
 What is in it:
 
 - The base simulator: an act/IP node mapper (acts 1 to 255; act 0 is Sol and is never
