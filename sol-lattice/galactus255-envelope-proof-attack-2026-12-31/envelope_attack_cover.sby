@@ -1,0 +1,16 @@
+[tasks]
+cover
+
+[options]
+cover: mode cover
+cover: depth 34
+
+[engines]
+smtbmc boolector
+
+[script]
+read -sv -DFORMAL sol_lattice_envelope_attack_cover_formal.v
+prep -top sol_lattice_envelope
+
+[files]
+sol_lattice_envelope_attack_cover_formal.v

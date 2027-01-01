@@ -1,0 +1,154 @@
+{
+ "design": "sol_lattice_envelope delivery claims (envelope proof attack)",
+ "date": "2026-12-31",
+ "base_commit": "de34690c9a8bb930c5b0bbe7ee41d2d9a36f3029",
+ "note": "Statuses are computed from the solver outcomes of the jobs in this runner. A claim is proven_unbounded only when its per-claim SBY prove job (base case plus k-induction step) succeeded under both Z3 and Boolector, and the combined four-claim prove jobs also succeeded under Z3, Boolector and ABC PDR. Any claim not meeting that bar keeps its filed status word-for-word.",
+ "model": "Attack harness is byte-identical to the PR #140 strengthened harness below its header comment: design RTL, the four filed claims and the one auxiliary bridge assertion are unchanged. What changed is the proof flow: SBY smtbmc (array memories) and ABC PDR instead of memory_map + Yosys sat -tempinduct (bit-blasted FF memories). Originals of record are untouched.",
+ "blocks": [
+  {
+   "block": "sol_lattice_envelope",
+   "filed_status": "bounded_verified_depth_30",
+   "source_packages": [
+    "galactus255-formal-envelope-proof-2026-12-31",
+    "galactus255-formal-proof-followthrough-2026-12-31"
+   ],
+   "status": "proven_unbounded",
+   "claims": [
+    {
+     "claim": "a_sol0_source_never_delivered: deliver implies verdict_src is not Sol 0",
+     "filed_status": "bounded_verified_depth_30",
+     "status": "proven_unbounded"
+    },
+    {
+     "claim": "a_sol0_destination_never_delivered: deliver implies verdict_dst is not Sol 0",
+     "filed_status": "bounded_verified_depth_30",
+     "status": "proven_unbounded"
+    },
+    {
+     "claim": "a_deliver_only_for_routable_addresses: deliver implies verdict_dst equals my_addr",
+     "filed_status": "bounded_verified_depth_30",
+     "status": "proven_unbounded"
+    },
+    {
+     "claim": "a_reset_clears_delivery: deliver is 0 in the cycle after reset",
+     "filed_status": "bounded_verified_depth_30",
+     "status": "proven_unbounded"
+    }
+   ],
+   "combined_prove": {
+    "z3": "PASS",
+    "boolector": "PASS",
+    "abc_pdr": "PASS"
+   },
+   "bmc_depth_30_in_attack_flow": "part of envelope_attack_z3 job (bmc task, depth 30)",
+   "nonvacuity_cover": {
+    "job": "envelope_attack_cover",
+    "status": "PASS",
+    "covers": [
+     "deliver == 1",
+     "allstop_req == 1",
+     "verdict_valid && verdict_code == V_MAGIC (a refusal)"
+    ]
+   }
+  }
+ ],
+ "attempt_history": [
+  {
+   "attempt": "PR #119 filing (galactus255-formal-envelope-proof-2026-12-31)",
+   "flow": "Yosys 0.33 sat, memory_map, sat -tempinduct",
+   "result": "BMC depth 30 SUCCESS (depths 34-48 killed by solver memory); temporal induction base cases proven at lengths 1-4, induction step failed at lengths 1-3, still solving at length 4: NOT DISCHARGED"
+  },
+  {
+   "attempt": "PR #140 retry (galactus255-formal-proof-followthrough-2026-12-31)",
+   "flow": "Yosys 0.72 sat -tempinduct, async2sync + chformal -lower, memory_map; one auxiliary bridge assertion added",
+   "result": "Base cases proven at lengths 1-11, induction step failed at lengths 1-11, OOM-killed during length 12: status kept bounded_verified_depth_30"
+  },
+  {
+   "attempt": "This package (envelope proof attack)",
+   "flow": "SBY (SymbiYosys, OSS CAD Suite Yosys 0.72) smtbmc with Z3 4.15.5 / Boolector 3.2.4, memories kept as SMT arrays (no memory_map); ABC PDR as a third, independent engine",
+   "result": "k-induction successful at step 3 under Z3 and under Boolector; PDR proof PASS; BMC depth 30 PASS in the same flow; cover PASS (all three cover points reached), so the harness assumptions are non-vacuous"
+  }
+ ],
+ "sat_flow_discrepancy": {
+  "status": "recorded, not resolved; no claim status rests on the sat flow",
+  "detail": "The filed sat flow does not reproduce the smtbmc/PDR result. (1) The PR #140 package script (proc; memory_map; opt; chformal -cover -remove; sat -tempinduct) under Yosys 0.72 errors before solving: 'No SAT model available for cell $check' \u2014 the same tool defect the zeroize attack found in the filed sat scripts. (2) With async2sync + chformal -lower added (the PR #140 runner's variant), the step solver reports 'Induction step failed' at every length tried and the problem grows past 2.4M variables / 6.9M clauses by step 7 (memory_map turns the 256x32 seq_mem into flip-flops); the run was stopped at the 280 s scratch timeout. Why the bit-blasted sat step disagrees with three independent SMT/PDR proofs of the identical harness is not resolved here.",
+  "job": "envelope_sat_filed_flow (raw, documentation only)",
+  "job_outcome": "error reproduced"
+ },
+ "regressions": [
+  {
+   "bench": "envelope_bench_selfcontained_ci",
+   "package": "galactus255-selfcontained-ci-2026-12-30",
+   "expected": "RESULT tb_sol_lattice_envelope pass=37 fail=0",
+   "status": "pass"
+  },
+  {
+   "bench": "envelope_bench_p1_bitstream",
+   "package": "galactus255-hardened-v2-p1-bitstream-2026-12-31",
+   "expected": "RESULT tb_sol_lattice_envelope pass=39 fail=0",
+   "status": "pass"
+  }
+ ],
+ "jobs": {
+  "envelope_attack_z3": {
+   "success": true,
+   "timeout": false
+  },
+  "envelope_attack_boolector": {
+   "success": true,
+   "timeout": false
+  },
+  "envelope_attack_pdr": {
+   "success": true,
+   "timeout": false
+  },
+  "envelope_attack_cover": {
+   "success": true,
+   "timeout": false
+  },
+  "claim_1_z3": {
+   "success": true,
+   "timeout": false
+  },
+  "claim_1_boolector": {
+   "success": true,
+   "timeout": false
+  },
+  "claim_2_z3": {
+   "success": true,
+   "timeout": false
+  },
+  "claim_2_boolector": {
+   "success": true,
+   "timeout": false
+  },
+  "claim_3_z3": {
+   "success": true,
+   "timeout": false
+  },
+  "claim_3_boolector": {
+   "success": true,
+   "timeout": false
+  },
+  "claim_4_z3": {
+   "success": true,
+   "timeout": false
+  },
+  "claim_4_boolector": {
+   "success": true,
+   "timeout": false
+  },
+  "envelope_sat_filed_flow": {
+   "success": false,
+   "timeout": false
+  },
+  "envelope_bench_selfcontained_ci": {
+   "success": true,
+   "timeout": false
+  },
+  "envelope_bench_p1_bitstream": {
+   "success": true,
+   "timeout": false
+  }
+ }
+}
