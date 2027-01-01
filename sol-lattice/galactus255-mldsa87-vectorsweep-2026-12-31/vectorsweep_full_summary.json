@@ -1,0 +1,556 @@
+{
+  "sources": {
+    "wycheproof": {
+      "total": 241,
+      "presented": 241,
+      "not_presentable": 0,
+      "clean_verdicts": 241,
+      "non_verdicts": 0,
+      "valid_run": 71,
+      "valid_accepted": 71,
+      "valid_failed": 0,
+      "invalid_run": 170,
+      "invalid_rejected": 167,
+      "invalid_wrongly_accepted": 3
+    },
+    "acvp": {
+      "total": 60,
+      "presented": 45,
+      "not_presentable": 15,
+      "clean_verdicts": 28,
+      "non_verdicts": 17,
+      "valid_run": 5,
+      "valid_accepted": 0,
+      "valid_failed": 5,
+      "invalid_run": 23,
+      "invalid_rejected": 23,
+      "invalid_wrongly_accepted": 0
+    }
+  },
+  "classes": {
+    "standard": {
+      "cases": 230,
+      "ok": 230,
+      "findings": 0,
+      "non_verdicts": 0,
+      "not_presentable": 0
+    },
+    "ext_length": {
+      "cases": 7,
+      "ok": 4,
+      "findings": 3,
+      "non_verdicts": 0,
+      "not_presentable": 0
+    },
+    "ext_ctx": {
+      "cases": 5,
+      "ok": 5,
+      "findings": 0,
+      "non_verdicts": 0,
+      "not_presentable": 0
+    },
+    "ext_bigmsg": {
+      "cases": 14,
+      "ok": 5,
+      "findings": 1,
+      "non_verdicts": 8,
+      "not_presentable": 0
+    },
+    "ext_prehash": {
+      "cases": 15,
+      "ok": 8,
+      "findings": 1,
+      "non_verdicts": 6,
+      "not_presentable": 0
+    },
+    "ext_internal_msg": {
+      "cases": 15,
+      "ok": 9,
+      "findings": 3,
+      "non_verdicts": 3,
+      "not_presentable": 0
+    },
+    "not_presentable_mu": {
+      "cases": 15,
+      "ok": 0,
+      "findings": 0,
+      "non_verdicts": 0,
+      "not_presentable": 15
+    }
+  },
+  "findings": [
+    {
+      "case": "wycheproof_tc7",
+      "source": "wycheproof",
+      "class": "ext_length",
+      "expect": 0,
+      "got": 1,
+      "flags": [
+        "IncorrectSignatureLength"
+      ]
+    },
+    {
+      "case": "wycheproof_tc63",
+      "source": "wycheproof",
+      "class": "ext_length",
+      "expect": 0,
+      "got": 1,
+      "flags": [
+        "IncorrectPublicKeyLength"
+      ]
+    },
+    {
+      "case": "wycheproof_tc170",
+      "source": "wycheproof",
+      "class": "ext_length",
+      "expect": 0,
+      "got": 1,
+      "flags": [
+        "IncorrectSignatureLength"
+      ]
+    },
+    {
+      "case": "acvp_tg5_tc73",
+      "source": "acvp",
+      "class": "ext_bigmsg",
+      "expect": 1,
+      "got": 0,
+      "flags": [
+        "acvp:external"
+      ]
+    },
+    {
+      "case": "acvp_tg6_tc90",
+      "source": "acvp",
+      "class": "ext_prehash",
+      "expect": 1,
+      "got": 0,
+      "flags": [
+        "acvp:external",
+        "acvp:preHash"
+      ]
+    },
+    {
+      "case": "acvp_tg12_tc169",
+      "source": "acvp",
+      "class": "ext_internal_msg",
+      "expect": 1,
+      "got": 0,
+      "flags": [
+        "acvp:internal"
+      ]
+    },
+    {
+      "case": "acvp_tg12_tc174",
+      "source": "acvp",
+      "class": "ext_internal_msg",
+      "expect": 1,
+      "got": 0,
+      "flags": [
+        "acvp:internal"
+      ]
+    },
+    {
+      "case": "acvp_tg12_tc178",
+      "source": "acvp",
+      "class": "ext_internal_msg",
+      "expect": 1,
+      "got": 0,
+      "flags": [
+        "acvp:internal"
+      ]
+    }
+  ],
+  "non_verdicts": [
+    {
+      "case": "acvp_tg5_tc61",
+      "source": "acvp",
+      "class": "ext_bigmsg",
+      "kind": "NON_VERDICT_X",
+      "expect": 0,
+      "flags": [
+        "acvp:external"
+      ]
+    },
+    {
+      "case": "acvp_tg5_tc63",
+      "source": "acvp",
+      "class": "ext_bigmsg",
+      "kind": "NON_VERDICT_X",
+      "expect": 1,
+      "flags": [
+        "acvp:external"
+      ]
+    },
+    {
+      "case": "acvp_tg5_tc65",
+      "source": "acvp",
+      "class": "ext_bigmsg",
+      "kind": "NON_VERDICT_X",
+      "expect": 1,
+      "flags": [
+        "acvp:external"
+      ]
+    },
+    {
+      "case": "acvp_tg5_tc67",
+      "source": "acvp",
+      "class": "ext_bigmsg",
+      "kind": "NON_VERDICT_X",
+      "expect": 0,
+      "flags": [
+        "acvp:external"
+      ]
+    },
+    {
+      "case": "acvp_tg5_tc68",
+      "source": "acvp",
+      "class": "ext_bigmsg",
+      "kind": "NON_VERDICT_X",
+      "expect": 0,
+      "flags": [
+        "acvp:external"
+      ]
+    },
+    {
+      "case": "acvp_tg5_tc69",
+      "source": "acvp",
+      "class": "ext_bigmsg",
+      "kind": "NON_VERDICT_X",
+      "expect": 0,
+      "flags": [
+        "acvp:external"
+      ]
+    },
+    {
+      "case": "acvp_tg5_tc70",
+      "source": "acvp",
+      "class": "ext_bigmsg",
+      "kind": "NON_VERDICT_X",
+      "expect": 0,
+      "flags": [
+        "acvp:external"
+      ]
+    },
+    {
+      "case": "acvp_tg5_tc71",
+      "source": "acvp",
+      "class": "ext_bigmsg",
+      "kind": "NON_VERDICT_X",
+      "expect": 0,
+      "flags": [
+        "acvp:external"
+      ]
+    },
+    {
+      "case": "acvp_tg6_tc78",
+      "source": "acvp",
+      "class": "ext_prehash",
+      "kind": "NON_VERDICT_X",
+      "expect": 1,
+      "flags": [
+        "acvp:external",
+        "acvp:preHash"
+      ]
+    },
+    {
+      "case": "acvp_tg6_tc81",
+      "source": "acvp",
+      "class": "ext_prehash",
+      "kind": "NON_VERDICT_X",
+      "expect": 0,
+      "flags": [
+        "acvp:external",
+        "acvp:preHash"
+      ]
+    },
+    {
+      "case": "acvp_tg6_tc82",
+      "source": "acvp",
+      "class": "ext_prehash",
+      "kind": "NON_VERDICT_X",
+      "expect": 1,
+      "flags": [
+        "acvp:external",
+        "acvp:preHash"
+      ]
+    },
+    {
+      "case": "acvp_tg6_tc87",
+      "source": "acvp",
+      "class": "ext_prehash",
+      "kind": "NON_VERDICT_X",
+      "expect": 0,
+      "flags": [
+        "acvp:external",
+        "acvp:preHash"
+      ]
+    },
+    {
+      "case": "acvp_tg6_tc88",
+      "source": "acvp",
+      "class": "ext_prehash",
+      "kind": "NON_VERDICT_X",
+      "expect": 0,
+      "flags": [
+        "acvp:external",
+        "acvp:preHash"
+      ]
+    },
+    {
+      "case": "acvp_tg6_tc89",
+      "source": "acvp",
+      "class": "ext_prehash",
+      "kind": "NON_VERDICT_X",
+      "expect": 0,
+      "flags": [
+        "acvp:external",
+        "acvp:preHash"
+      ]
+    },
+    {
+      "case": "acvp_tg12_tc173",
+      "source": "acvp",
+      "class": "ext_internal_msg",
+      "kind": "NON_VERDICT_X",
+      "expect": 0,
+      "flags": [
+        "acvp:internal"
+      ]
+    },
+    {
+      "case": "acvp_tg12_tc177",
+      "source": "acvp",
+      "class": "ext_internal_msg",
+      "kind": "NON_VERDICT_X",
+      "expect": 0,
+      "flags": [
+        "acvp:internal"
+      ]
+    },
+    {
+      "case": "acvp_tg12_tc180",
+      "source": "acvp",
+      "class": "ext_internal_msg",
+      "kind": "NON_VERDICT_X",
+      "expect": 0,
+      "flags": [
+        "acvp:internal"
+      ]
+    }
+  ],
+  "not_presentable": [
+    {
+      "case": "acvp_tg11_tc151",
+      "source": "acvp",
+      "expect": 0,
+      "flags": [
+        "acvp:internal"
+      ]
+    },
+    {
+      "case": "acvp_tg11_tc152",
+      "source": "acvp",
+      "expect": 0,
+      "flags": [
+        "acvp:internal"
+      ]
+    },
+    {
+      "case": "acvp_tg11_tc153",
+      "source": "acvp",
+      "expect": 0,
+      "flags": [
+        "acvp:internal"
+      ]
+    },
+    {
+      "case": "acvp_tg11_tc154",
+      "source": "acvp",
+      "expect": 1,
+      "flags": [
+        "acvp:internal"
+      ]
+    },
+    {
+      "case": "acvp_tg11_tc155",
+      "source": "acvp",
+      "expect": 0,
+      "flags": [
+        "acvp:internal"
+      ]
+    },
+    {
+      "case": "acvp_tg11_tc156",
+      "source": "acvp",
+      "expect": 0,
+      "flags": [
+        "acvp:internal"
+      ]
+    },
+    {
+      "case": "acvp_tg11_tc157",
+      "source": "acvp",
+      "expect": 1,
+      "flags": [
+        "acvp:internal"
+      ]
+    },
+    {
+      "case": "acvp_tg11_tc158",
+      "source": "acvp",
+      "expect": 0,
+      "flags": [
+        "acvp:internal"
+      ]
+    },
+    {
+      "case": "acvp_tg11_tc159",
+      "source": "acvp",
+      "expect": 0,
+      "flags": [
+        "acvp:internal"
+      ]
+    },
+    {
+      "case": "acvp_tg11_tc160",
+      "source": "acvp",
+      "expect": 0,
+      "flags": [
+        "acvp:internal"
+      ]
+    },
+    {
+      "case": "acvp_tg11_tc161",
+      "source": "acvp",
+      "expect": 1,
+      "flags": [
+        "acvp:internal"
+      ]
+    },
+    {
+      "case": "acvp_tg11_tc162",
+      "source": "acvp",
+      "expect": 0,
+      "flags": [
+        "acvp:internal"
+      ]
+    },
+    {
+      "case": "acvp_tg11_tc163",
+      "source": "acvp",
+      "expect": 0,
+      "flags": [
+        "acvp:internal"
+      ]
+    },
+    {
+      "case": "acvp_tg11_tc164",
+      "source": "acvp",
+      "expect": 0,
+      "flags": [
+        "acvp:internal"
+      ]
+    },
+    {
+      "case": "acvp_tg11_tc165",
+      "source": "acvp",
+      "expect": 0,
+      "flags": [
+        "acvp:internal"
+      ]
+    }
+  ],
+  "standard_recheck": {
+    "checked": 230,
+    "mismatches": []
+  },
+  "absorbed_model_mismatches": [],
+  "per_flag_clean": {
+    "ValidSignature": {
+      "run": 57,
+      "ok": 57,
+      "bad": 0
+    },
+    "InvalidContext": {
+      "run": 5,
+      "ok": 5,
+      "bad": 0
+    },
+    "IncorrectSignatureLength": {
+      "run": 3,
+      "ok": 1,
+      "bad": 2
+    },
+    "ModifiedSignature": {
+      "run": 10,
+      "ok": 10,
+      "bad": 0
+    },
+    "InvalidHintsEncoding": {
+      "run": 9,
+      "ok": 9,
+      "bad": 0
+    },
+    "ManySteps": {
+      "run": 39,
+      "ok": 39,
+      "bad": 0
+    },
+    "BoundaryCondition": {
+      "run": 91,
+      "ok": 91,
+      "bad": 0
+    },
+    "IncorrectPublicKeyLength": {
+      "run": 4,
+      "ok": 3,
+      "bad": 1
+    },
+    "InvalidPrivateKey": {
+      "run": 2,
+      "ok": 2,
+      "bad": 0
+    },
+    "ZeroPublicKey": {
+      "run": 67,
+      "ok": 67,
+      "bad": 0
+    },
+    "InfinityNormViolation": {
+      "run": 72,
+      "ok": 72,
+      "bad": 0
+    },
+    "(no flag)": {
+      "run": 1,
+      "ok": 1,
+      "bad": 0
+    },
+    "InvalidSignature": {
+      "run": 65,
+      "ok": 65,
+      "bad": 0
+    },
+    "MissingReduction": {
+      "run": 2,
+      "ok": 2,
+      "bad": 0
+    },
+    "acvp:external": {
+      "run": 16,
+      "ok": 14,
+      "bad": 2
+    },
+    "acvp:preHash": {
+      "run": 9,
+      "ok": 8,
+      "bad": 1
+    },
+    "acvp:internal": {
+      "run": 12,
+      "ok": 9,
+      "bad": 3
+    }
+  }
+}

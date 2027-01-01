@@ -80,3 +80,15 @@ failures; each is listed with its reason in
   (messages of 1257–8192 bytes, over the core's 256-byte host cap).
   The one runnable ACVP case (tg5 tc66, 1-byte message, 13-byte
   context, expected fail) was run.
+
+Addendum, 2027-01-01: a follow-up run (`run_vectorsweep_full.py`,
+`tb_verify_ext` bench) re-ran the original 230 cases unchanged and
+presented 56 of these 71 cases to the unmodified core; per-group
+results, including every case where the core's answer differs from
+the published expectation, are in the README's "Full-sweep
+completion — 2027-01-01" section and in
+`vectorsweep_full_results_2027-01-01.log`. The remaining 15 — the
+ACVP internal-interface cases that supply a precomputed `mu` — cannot
+be presented to the core at all, because the core has no `mu` input
+and the vectors contain no message; they are recorded there as not
+presentable, not as passes or failures.
