@@ -1,0 +1,48 @@
+Board-top AEAD ^ ML-DSA-87 package — results log, 2026-12-31
+Package: sol-lattice/galactus255-top-aead-mldsa-2026-12-31
+Ruling by Brian Durgin, 2026-12-31: both AEAD and ML-DSA-87 verification required at the board top envelope input.
+
+Environment: Icarus Verilog (iverilog/vvp), Python pytest 9.2.0, Linux VM.
+All other packages referenced in place; no existing file modified.
+
+== Package runner: python3 -m pytest -q test_top_aead_mldsa.py ==
+5 passed in 489.46s
+
+  test_top_bench_both_required .................... PASS
+    RESULT tb_galactus255_top pass=61 fail=0
+    Ruled cases in the updated bench of record:
+      AEAD-authenticated, no verification        -> V_AUTH (0x17)
+      reserved address 0, no verification        -> 0x16 (precedes auth gate)
+      AEAD-authenticated, invalid verification   -> V_AUTH (0x17)
+      valid verification held, AEAD tag bad      -> refused at front end
+                                                    (AEAD fail=1, envelope
+                                                    untouched, verdict kept)
+      fresh valid verification, AEAD-authenticated -> accepted (0x00)
+      replay of the accepted datagram            -> AEAD nonce refusal (1)
+    Counters pinned: envelope accept/refuse 1/3; AEAD 4 authenticated /
+    1 tag failure; ledger census 4 envelope events, 2 AEAD refusal events.
+  test_existing_envelope_suite_selfcontained_ci ... PASS (37/37)
+  test_existing_envelope_suite_p1_bitstream ....... PASS (39/39)
+  test_ws1_integration_suite_unchanged ............ PASS (9 passed)
+  test_c1_verify_suite_unchanged .................. PASS (9 passed)
+
+Baseline, same environment, before the update: the filed CI top bench
+passes its filed count — RESULT tb_galactus255_top pass=53 fail=0
+(ledger census in that run: env 2, aead 1).
+
+== Synthesis / place-and-route ==
+Filed flow attempted: yosys synth_ecp5, top galactus255_board, then
+nextpnr-ecp5 --um5g-85k --package CABGA381 --speed 8 --freq 48 with the
+P1 package LPF (constraints/ecp5_evn.lpf).
+Result: synthesis does not complete on this machine. Yosys (0.71+243,
+oss-cad-suite) is killed at the VM's 6 GiB memory cap during the coarse
+stage on the ML-DSA-87 verify core, in four attempts: wired board
+(default flow), wired board (-noflatten), core standalone
+(-noflatten), core standalone with the core's FSM state signals
+protected (fsm_encoding="none" on all core-module wires; fsm_detect
+then marks nothing, and the run still exceeds memory in the coarse
+opt/FSM stage). No netlist, no P&R, no Fmax for the wired top, no
+bitstream. Nothing flashed.
+Reference figures (other designs, not this one): unwired board P&R
+70.07 MHz vs the 48 MHz constraint (PR #133 record); C1 core filed
+simulation-only.

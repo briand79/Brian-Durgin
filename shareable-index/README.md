@@ -29,7 +29,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 231 tracked files and 0 tracked subfolders.
+This folder contains 232 tracked files and 0 tracked subfolders.
 
 ## Index
 
@@ -142,6 +142,7 @@ There are no tracked subfolders.
 - [galactus255-security-fuzz-hardening-2026-f58aacdc1484-p1.md](galactus255-security-fuzz-hardening-2026-f58aacdc1484-p1.md)
 - [galactus255-selfcontained-ci-2026-12-30-89069b259d5a-p1.md](galactus255-selfcontained-ci-2026-12-30-89069b259d5a-p1.md)
 - [galactus255-sol-alignment-2026-12-30-50d18c967753-p1.md](galactus255-sol-alignment-2026-12-30-50d18c967753-p1.md)
+- [galactus255-top-aead-mldsa-2026-12-31-fa0fc8c46ec2-p1.md](galactus255-top-aead-mldsa-2026-12-31-fa0fc8c46ec2-p1.md)
 - [galactus255-virtual-board-2026-12-30-9f6aa1a72221-p1.md](galactus255-virtual-board-2026-12-30-9f6aa1a72221-p1.md)
 - [galactus255-waveform-ram-sim-init-2026-1-2a2bf4b3335f-p1.md](galactus255-waveform-ram-sim-init-2026-1-2a2bf4b3335f-p1.md)
 - [galactus255-zeroize-proof-attack-2026-12-095904a455d5-p1.md](galactus255-zeroize-proof-attack-2026-12-095904a455d5-p1.md)
