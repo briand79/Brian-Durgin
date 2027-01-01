@@ -92,3 +92,38 @@ ships.
 - `equivalence_test.js` — native-vs-wasm equivalence harness
 - `EQUIVALENCE_RESULTS.md` — the recorded 61/61 run
 - `build_engine.sh` — full rebuild + proof pipeline
+
+<!-- directory-navigation:start -->
+## Start here
+
+Read the existing guidance in this README, then use the index to browse
+subfolders and the manifest to find files in this folder.
+
+## Overview
+
+This folder contains 10 tracked files and 1 tracked subfolders.
+
+## Index
+
+- [Parent folder](../README.md)
+- [shim/](shim/README.md)
+
+## Manifest
+
+- [.gitignore](.gitignore)
+- [build_engine.sh](build_engine.sh)
+- [EQUIVALENCE_RESULTS.md](EQUIVALENCE_RESULTS.md)
+- [equivalence_test.js](equivalence_test.js)
+- [make_facade.js](make_facade.js)
+- [README.md](README.md)
+- [sol_c_engine.js](sol_c_engine.js)
+- [sol_c_engine_facade.js](sol_c_engine_facade.js)
+- [sol_engine_bridge.c](sol_engine_bridge.c)
+- [sol_engine_cli.c](sol_engine_cli.c)
+
+## Notes
+
+This is a snapshot of Git-tracked files; ignored and untracked files
+are not listed. Refer to the existing documentation for usage, status,
+and limitations.
+<!-- directory-navigation:end -->

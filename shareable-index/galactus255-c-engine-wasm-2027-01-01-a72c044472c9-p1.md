@@ -12,6 +12,7 @@ Links open files in the branch you are viewing.
 - [equivalence_test.js](../sol-lattice/galactus255-c-engine-wasm-2027-01-01/equivalence_test.js)
 - [make_facade.js](../sol-lattice/galactus255-c-engine-wasm-2027-01-01/make_facade.js)
 - [README.md](../sol-lattice/galactus255-c-engine-wasm-2027-01-01/README.md)
+- [shim/README.md](../sol-lattice/galactus255-c-engine-wasm-2027-01-01/shim/README.md)
 - [shim/string.c](../sol-lattice/galactus255-c-engine-wasm-2027-01-01/shim/string.c)
 - [shim/string.h](../sol-lattice/galactus255-c-engine-wasm-2027-01-01/shim/string.h)
 - [sol_c_engine.js](../sol-lattice/galactus255-c-engine-wasm-2027-01-01/sol_c_engine.js)

@@ -14,5 +14,7 @@ Links open files in the branch you are viewing.
 - [simulators/README.md](../sol-lattice/comega-simulator-os-2027-01-01/simulators/README.md)
 - [simulators/sol-lattice-offline-simulator.html](../sol-lattice/comega-simulator-os-2027-01-01/simulators/sol-lattice-offline-simulator.html)
 - [src/comega_console.c](../sol-lattice/comega-simulator-os-2027-01-01/src/comega_console.c)
+- [src/README.md](../sol-lattice/comega-simulator-os-2027-01-01/src/README.md)
 - [tests/c_package_manifest.sha256](../sol-lattice/comega-simulator-os-2027-01-01/tests/c_package_manifest.sha256)
+- [tests/README.md](../sol-lattice/comega-simulator-os-2027-01-01/tests/README.md)
 - [tests/test_comega_console.py](../sol-lattice/comega-simulator-os-2027-01-01/tests/test_comega_console.py)
