@@ -21,7 +21,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 1 tracked files and 5 tracked subfolders.
+This folder contains 2 tracked files and 5 tracked subfolders.
 
 ## Index
 
@@ -34,6 +34,7 @@ This folder contains 1 tracked files and 5 tracked subfolders.
 
 ## Manifest
 
+- [event-horizon-part-02.zip](event-horizon-part-02.zip)
 - [README.md](README.md)
 
 ## Notes
