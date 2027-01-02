@@ -1,5 +1,9 @@
 # rulings_wireguard_10_255_2026-12-19
 
+**Historical snapshot:** its 10.255 ruling was reversed. The
+[10.99 record](../../cheat-sheets/CHEAT_SHEET_GATEWAY_WIREGUARD_10_99_2026-12-19.md)
+is current; the code and tests here describe the earlier ruling only.
+
 This directory index lists tracked files and subfolders. Consult the linked files and project documentation for their purpose and status.
 
 ## Contents

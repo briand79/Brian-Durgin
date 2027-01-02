@@ -50,6 +50,7 @@ Links open files in the branch you are viewing.
 - [build.gradle](../sol-lattice/galactus255-native-mobile-2026-12-30/android/build.gradle)
 - [gradle.properties](../sol-lattice/galactus255-native-mobile-2026-12-30/android/gradle.properties)
 - [gradle/README.md](../sol-lattice/galactus255-native-mobile-2026-12-30/android/gradle/README.md)
+- [gradle/wrapper/gradle-wrapper.jar](../sol-lattice/galactus255-native-mobile-2026-12-30/android/gradle/wrapper/gradle-wrapper.jar)
 - [gradle/wrapper/gradle-wrapper.properties](../sol-lattice/galactus255-native-mobile-2026-12-30/android/gradle/wrapper/gradle-wrapper.properties)
 - [gradle/wrapper/README.md](../sol-lattice/galactus255-native-mobile-2026-12-30/android/gradle/wrapper/README.md)
 - [gradlew](../sol-lattice/galactus255-native-mobile-2026-12-30/android/gradlew)

@@ -1,5 +1,10 @@
 # A125 Hold Timer: Planetary Calm-Tick Hold Counter (standalone)
 
+**Historical standalone model:** its sector taxonomy predates the
+[current 15-sector core record](../../sol_ai_lattice.py). Its timer,
+weights, and bundled specification remain the dated version; do not
+interchange its inputs with the current core model.
+
 Design by Brian Joseph Durgin. Code by Muse, built with help from @grok.
 
 Built 2026-12-20 from `A125_spec.md` (copy included, SHA-256 identical to the untouched original).

@@ -1,5 +1,13 @@
 # proofs
 
+This simulation model now uses the cap-3 quorum record and distinct
+`aead_ok` and `signature_ok` input verdicts for AEAD and ML-DSA-87. Both
+must be true for envelope admission; the booleans are assumptions, not
+cryptographic checks. The
+recorded results were generated on the available shared Windows host, not
+an independently cleared host. Older surrounding package and RTL reports
+may describe the historical cap-2 model; they were not revalidated here.
+
 This directory index lists tracked files and subfolders. Consult the linked files and project documentation for their purpose and status.
 
 ## Contents

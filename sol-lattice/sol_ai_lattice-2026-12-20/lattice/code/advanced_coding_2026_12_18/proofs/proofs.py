@@ -7,7 +7,7 @@ LAW_ORDER = (0, 1, 2, 4, 5, 6, 7, 8, 3)
 LAWS = (0, 1, 2, 3, 4, 5, 6, 7, 8)
 BLOCS = ((0, 1, 2), (3, 4, 5), (6, 7, 8), (9, 10))
 QUORUM_THRESHOLD = 7
-PER_BLOC_CAP = 2
+PER_BLOC_CAP = 3
 MIN_SPAN = 3
 VOTER_COUNT = 11
 RATE_LIMIT = 3
@@ -215,8 +215,10 @@ def envelope_decision(envelope):
         return ("reject", "final_denied")
     if envelope.get("final_denied", False) is not False:
         return ("reject", "invalid_final_denied")
-    if envelope.get("signed") is not True:
-        return ("reject", "unsigned")
+    if envelope.get("aead_ok") is not True:
+        return ("reject", "aead_required")
+    if envelope.get("signature_ok") is not True:
+        return ("reject", "signature_required")
     now = envelope.get("now")
     expires_at = envelope.get("expires_at")
     if not is_int(now) or not is_int(expires_at) or now > expires_at:
@@ -257,7 +259,7 @@ def check_quorum():
         if expected:
             passed += 1
             distribution[str(total)] = distribution.get(str(total), 0) + 1
-            assert 7 <= total <= 8
+            assert 7 <= total <= VOTER_COUNT
             assert all(count <= PER_BLOC_CAP for count in per_bloc)
             assert span >= MIN_SPAN
         if total < QUORUM_THRESHOLD:
@@ -266,8 +268,8 @@ def check_quorum():
             assert not quorum_ok(mask)
         if span < MIN_SPAN:
             assert not quorum_ok(mask)
-    assert passed == 162
-    assert distribution == {"7": 135, "8": 27}
+    assert passed == 562
+    assert distribution == {"7": 330, "8": 165, "9": 55, "10": 11, "11": 1}
     invalid = (-1, 2048, None, "7", True, 1.5, [], {})
     for mask in invalid:
         assert not quorum_ok(mask)
@@ -376,7 +378,7 @@ def check_latch():
                 if cleared:
                     clears += 1
     assert clear_checked == 8192
-    assert clears == 162
+    assert clears == 562
     return {"checked": checked + clear_checked, "abstract_transitions": checked, "abstract_qualifying_clears": abstract_clears, "clear_attempts_checked": clear_checked, "qualifying_clears": clears}
 
 
@@ -467,7 +469,7 @@ def check_envelope():
     invalid_mask = sum(1 << i for i in (0, 1, 3))
     assert quorum_ok(valid_mask)
     assert not quorum_ok(invalid_mask)
-    for signed in (False, True):
+    for aead_ok, signature_ok in itertools.product((False, True), repeat=2):
         for expired in (False, True):
             for replay in (False, True):
                 for effects_auth in (False, True):
@@ -477,9 +479,9 @@ def check_envelope():
                                 for critical in (False, True):
                                     for act in (0, 1, 255, 256, 257):
                                         checked += 1
-                                        envelope = {"signed": signed, "now": 100, "expires_at": 99 if expired else 200, "nonce": "n1", "seen_nonces": {"n1"} if replay else set(), "act": act, "violated": {0} if law_violated else set(), "effects_auth": effects_auth, "quorum_mask": valid_mask if quorum_valid else invalid_mask, "critical": critical, "final_denied": final_denied}
+                                        envelope = {"aead_ok": aead_ok, "signature_ok": signature_ok, "now": 100, "expires_at": 99 if expired else 200, "nonce": "n1", "seen_nonces": {"n1"} if replay else set(), "act": act, "violated": {0} if law_violated else set(), "effects_auth": effects_auth, "quorum_mask": valid_mask if quorum_valid else invalid_mask, "critical": critical, "final_denied": final_denied}
                                         decision, reason = envelope_decision(envelope)
-                                        all_good = signed and not expired and not replay and effects_auth and not law_violated and (not critical or quorum_valid) and not final_denied
+                                        all_good = aead_ok and signature_ok and not expired and not replay and effects_auth and not law_violated and (not critical or quorum_valid) and not final_denied
                                         if all_good and act in (1, 255):
                                             assert decision == "accept"
                                             accepted += 1
@@ -489,7 +491,7 @@ def check_envelope():
                                         else:
                                             assert decision == "reject"
                                             rejected += 1
-    assert checked == 1280
+    assert checked == 2560
     return {"checked": checked, "accepted": accepted, "loopbacks": loopbacks, "rejected": rejected}
 
 

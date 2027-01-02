@@ -40,11 +40,11 @@ def fuzz_envelope(rng, count):
     valid_accepts = 0
     valid_loopbacks = 0
     fault_rejects = 0
-    faults = ("unsigned", "expired", "replay", "law0", "law3", "effects_auth", "quorum", "final_denied", "act0", "act_high")
+    faults = ("aead", "signature", "expired", "replay", "law0", "law3", "effects_auth", "quorum", "final_denied", "act0", "act_high")
     fault_counts = {fault: 0 for fault in faults}
     for index in range(count):
         critical = rng.random() < 0.8
-        envelope = {"signed": True, "now": 1000, "expires_at": 2000, "nonce": "nonce-" + str(index), "seen_nonces": set(), "act": rng.randint(1, 255), "violated": set(), "effects_auth": True, "quorum_mask": valid_quorum_mask(rng) if critical else rng.randint(0, 2047), "critical": critical, "final_denied": False}
+        envelope = {"aead_ok": True, "signature_ok": True, "now": 1000, "expires_at": 2000, "nonce": "nonce-" + str(index), "seen_nonces": set(), "act": rng.randint(1, 255), "violated": set(), "effects_auth": True, "quorum_mask": valid_quorum_mask(rng) if critical else rng.randint(0, 2047), "critical": critical, "final_denied": False}
         if index % 2 == 0:
             if rng.random() < 0.1:
                 envelope["act"] = 256
@@ -62,8 +62,10 @@ def fuzz_envelope(rng, count):
             fault_counts[fault] += 1
             envelope["critical"] = True
             envelope["quorum_mask"] = valid_quorum_mask(rng)
-            if fault == "unsigned":
-                envelope["signed"] = False
+            if fault == "aead":
+                envelope["aead_ok"] = False
+            elif fault == "signature":
+                envelope["signature_ok"] = False
             elif fault == "expired":
                 envelope["expires_at"] = 999
             elif fault == "replay":
@@ -139,11 +141,11 @@ def fuzz_quorum(rng, count):
         per_bloc = tuple(sum(1 for voter in bloc if mask >> voter & 1) for bloc in BLOCS)
         total = sum(per_bloc)
         span = sum(1 for value in per_bloc if value > 0)
-        expected = total >= 7 and all(value <= 2 for value in per_bloc) and span >= 3
+        expected = total >= 7 and all(value <= 3 for value in per_bloc) and span >= 3
         assert quorum_ok(mask) == expected
         if total < 7:
             assert not quorum_ok(mask)
-        if any(value > 2 for value in per_bloc):
+        if any(value > 3 for value in per_bloc):
             assert not quorum_ok(mask)
         if span < 3:
             assert not quorum_ok(mask)

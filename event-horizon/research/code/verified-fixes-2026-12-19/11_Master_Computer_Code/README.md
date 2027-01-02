@@ -1,5 +1,10 @@
 # 11_Master_Computer_Code
 
+**Historical originals:** the 16-crystal figures in this folder predate the
+adopted 20-crystal / 54.03375 GW paper ledger. The originals are preserved;
+see the [later q9-cleanup copy](../q9-cleanup-2026-12-20/11_Master_Computer_Code/README.md)
+and the [ledger update](../../../cheat-sheets/EVENT_HORIZON_HOLES_AUDIT_LEDGER_UPDATE_2027-01-02.md).
+
 This directory index lists tracked files and subfolders. Consult the linked files and project documentation for their purpose and status.
 
 ## Contents

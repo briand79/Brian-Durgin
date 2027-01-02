@@ -13,7 +13,7 @@ def main():
     try:
         proofs = run_all_proofs()
         fuzz = run_fuzz()
-        assert proofs["sections"]["quorum"]["passed"] == 162
+        assert proofs["sections"]["quorum"]["passed"] == 562
         assert proofs["sections"]["quorum"]["masks_checked"] == 2048
         assert fuzz["total_cases"] >= 100000
         elapsed = time.perf_counter() - start
@@ -21,7 +21,7 @@ def main():
         output_path.write_text(json.dumps(results, indent=2, sort_keys=True) + "\n", encoding="utf-8")
         print("Rank 3 proofs: PASS (simulation only)")
         print("Exhaustive checks:", proofs["total_checked"])
-        print("Quorum: 162/2048 pass")
+        print("Quorum: 562/2048 pass")
         print("Fuzz cases:", fuzz["total_cases"], "seed", fuzz["seed"])
         print("Elapsed seconds:", round(elapsed, 3))
         print("Results:", str(output_path))

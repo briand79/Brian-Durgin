@@ -20,7 +20,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 9 tracked files and 0 tracked subfolders.
+This folder contains 10 tracked files and 0 tracked subfolders.
 
 ## Index
 
@@ -34,6 +34,7 @@ There are no tracked subfolders.
 - [EVENT_HORIZON_ADVANCED_TEST_AND_FIXES_2026-12-19.md](EVENT_HORIZON_ADVANCED_TEST_AND_FIXES_2026-12-19.md)
 - [EVENT_HORIZON_COMPLETE_2026-12-19.md](EVENT_HORIZON_COMPLETE_2026-12-19.md)
 - [EVENT_HORIZON_HOLES_AUDIT_2026-12-19.md](EVENT_HORIZON_HOLES_AUDIT_2026-12-19.md)
+- [EVENT_HORIZON_HOLES_AUDIT_LEDGER_UPDATE_2027-01-02.md](EVENT_HORIZON_HOLES_AUDIT_LEDGER_UPDATE_2027-01-02.md)
 - [GATE_07_RESEARCH_CHEAT_SHEET.md](GATE_07_RESEARCH_CHEAT_SHEET.md)
 - [README.md](README.md)
 - [RUN_ME.py](RUN_ME.py)

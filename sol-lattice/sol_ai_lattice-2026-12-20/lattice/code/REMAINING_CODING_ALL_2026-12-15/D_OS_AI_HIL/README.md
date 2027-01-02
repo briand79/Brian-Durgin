@@ -1,5 +1,9 @@
 # Plane Omega Prime — Task D: OS Installers, AI Adapters, Operator AI, HIL Rig
 
+The sector categories in this dated package are a separate package-local
+taxonomy. Their relationship to the [15-sector core record](../../../../sol_ai_lattice.py)
+has not been ruled; do not assume the names are interchangeable.
+
 Local package only, 2026-12-15. No Drive upload, no master-file edit, no deployment, posting, or purchase. Auth, keys, and endpoints are USER_SUPPLY throughout. This package makes no network calls by itself and contains no secrets.
 
 ## Honest status

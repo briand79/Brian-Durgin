@@ -1,5 +1,8 @@
 # Event Horizon 002G — holes audit (paper only, NO redesign)
 
+> Historical pre-ruling audit: the 16-crystal baseline and "not adopted"
+> wording below are superseded. See the [ledger update](EVENT_HORIZON_HOLES_AUDIT_LEDGER_UPDATE_2027-01-02.md).
+
 Brian's whole-system holes audit, Event Horizon part · 2026-12-19
 Designs, laws, architecture and rulings are Brian's. Code and checks by
 Muse under his orders. Paper/simulation only: nothing ordered, quoted,

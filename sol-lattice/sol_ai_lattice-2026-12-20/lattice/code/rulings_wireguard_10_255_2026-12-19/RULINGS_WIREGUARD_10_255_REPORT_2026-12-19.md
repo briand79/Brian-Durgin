@@ -1,5 +1,9 @@
 # Rulings filed — WireGuard 10.255 applied — 2026-12-19
 
+> Historical ruling, later reversed: 10.255.0.0/16 is retired. See the
+> [10.99 record](../../cheat-sheets/CHEAT_SHEET_GATEWAY_WIREGUARD_10_99_2026-12-19.md).
+> Claims below that 10.255 is current describe the original snapshot only.
+
 Brian Durgin — design, laws, architecture and rulings.
 Implementation under his orders, open source under his name.
 

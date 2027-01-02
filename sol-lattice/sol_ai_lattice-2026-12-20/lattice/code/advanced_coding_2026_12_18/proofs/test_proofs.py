@@ -16,15 +16,16 @@ from proofs import verify_entries
 
 
 def valid_envelope():
-    return {"signed": True, "now": 100, "expires_at": 200, "nonce": "n1", "seen_nonces": set(), "act": 1, "violated": set(), "effects_auth": True, "quorum_mask": EXAMPLE_VALID_QUORUM_MASK, "critical": True, "final_denied": False}
+    return {"aead_ok": True, "signature_ok": True, "now": 100, "expires_at": 200, "nonce": "n1", "seen_nonces": set(), "act": 1, "violated": set(), "effects_auth": True, "quorum_mask": EXAMPLE_VALID_QUORUM_MASK, "critical": True, "final_denied": False}
 
 
 class TestProofs(unittest.TestCase):
     def test_quorum_exact_count(self):
         passed = sum(1 for mask in range(2048) if quorum_ok(mask))
-        self.assertEqual(passed, 162)
+        self.assertEqual(passed, 562)
         self.assertTrue(quorum_ok(EXAMPLE_VALID_QUORUM_MASK))
-        self.assertFalse(quorum_ok((1 << 7) - 1))
+        self.assertTrue(quorum_ok((1 << 7) - 1))
+        self.assertFalse(quorum_ok((1 << 6) - 1))
 
     def test_law_order_and_law3_last(self):
         self.assertEqual(law_gate({3, 2, 0}, True), (False, 0, "law_violation"))
@@ -77,9 +78,15 @@ class TestProofs(unittest.TestCase):
         loopback = valid_envelope()
         loopback["act"] = 256
         self.assertEqual(envelope_decision(loopback)[0], "loopback")
-        for field, value in (("signed", False), ("expires_at", 99), ("effects_auth", False), ("final_denied", True), ("act", 0), ("act", 257), ("quorum_mask", 0)):
+        for field, value in (("aead_ok", False), ("signature_ok", False), ("expires_at", 99), ("effects_auth", False), ("final_denied", True), ("act", 0), ("act", 257), ("quorum_mask", 0)):
             envelope = valid_envelope()
             envelope[field] = value
+            self.assertEqual(envelope_decision(envelope)[0], "reject")
+        for field in ("aead_ok", "signature_ok"):
+            envelope = valid_envelope()
+            del envelope[field]
+            self.assertEqual(envelope_decision(envelope)[0], "reject")
+            envelope[field] = 1
             self.assertEqual(envelope_decision(envelope)[0], "reject")
         replay = valid_envelope()
         replay["seen_nonces"] = {"n1"}
@@ -99,10 +106,10 @@ class TestProofs(unittest.TestCase):
 
     def test_exhaustive_proofs(self):
         results = run_all_proofs()
-        self.assertEqual(results["sections"]["quorum"]["passed"], 162)
+        self.assertEqual(results["sections"]["quorum"]["passed"], 562)
         self.assertEqual(results["sections"]["laws"]["checked"], 1024)
         self.assertEqual(results["sections"]["acts"]["range_checked"], 1111)
-        self.assertEqual(results["sections"]["latch"]["qualifying_clears"], 162)
+        self.assertEqual(results["sections"]["latch"]["qualifying_clears"], 562)
         self.assertGreater(results["total_checked"], 100000)
 
     def test_fuzz_small_seeded(self):

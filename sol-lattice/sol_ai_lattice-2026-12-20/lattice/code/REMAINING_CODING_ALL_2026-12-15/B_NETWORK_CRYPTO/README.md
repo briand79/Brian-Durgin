@@ -1,5 +1,9 @@
 # B Network and Crypto — Plane Omega Prime SOL Lattice — 2026-12-15
 
+**Historical network snapshot:** this package's 10.255 WireGuard generator
+predates the [10.99 record](../../../cheat-sheets/CHEAT_SHEET_GATEWAY_WIREGUARD_10_99_2026-12-19.md).
+Do not treat its generated addresses as the current network configuration.
+
 Local package only. No Drive upload, no master edit, no fabrication, purchase, deployment or posting. No connection to today's networks. Keys, endpoints and certificates are USER_SUPPLY and must be born on Brian's own hardware.
 
 ## Status, honestly
