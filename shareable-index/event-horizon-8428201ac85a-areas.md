@@ -5,7 +5,7 @@
 
 Choose a section to see its file links.
 
-- [Files in this area](event-horizon-8428201ac85a-p1.md) - 2 files
+- [Files in this area](event-horizon-8428201ac85a-p1.md) - 1 files
 - [cad-downloads/](cad-downloads-deb42d6671c2-p1.md) - 4 files
 - [cad-tests/](cad-tests-d9a6f9a15703-p1.md) - 2 files
 - [concept-art/](concept-art-3ad0556168d9-p1.md) - 11 files
