@@ -111,6 +111,10 @@ class WireGuardTests(unittest.TestCase):
     def test_subnet_must_be_ruled(self):
         with self.assertRaises(wg.WireGuardError):
             wg.hub_config([], "10.0.0.0/16")
+        with self.assertRaises(wg.WireGuardError):
+            wg.hub_config([], "10.255.0.0/16")
+        with self.assertRaises(wg.WireGuardError):
+            wg.peer_config(1, "10.255.0.0/16")
 
     def test_act_bounds(self):
         for act in (0, 256, -1, True):
@@ -132,12 +136,12 @@ class WireGuardTests(unittest.TestCase):
 
     def test_duplicate_act_refused(self):
         with self.assertRaises(wg.WireGuardError):
-            wg.hub_config([{"act": 7}, {"act": 7}], "10.255.0.0/16")
+            wg.hub_config([{"act": 7}, {"act": 7}], "10.99.0.0/16")
 
     def test_peer_config(self):
-        cfg = wg.peer_config(42, "10.255.0.0/16")
-        self.assertIn("Address = 10.255.1.42/16", cfg)
-        self.assertIn("AllowedIPs = 10.255.0.0/16", cfg)
+        cfg = wg.peer_config(42, "10.99.0.0/16")
+        self.assertIn("Address = 10.99.1.42/16", cfg)
+        self.assertIn("AllowedIPs = 10.99.0.0/16", cfg)
 
 
 class PackageTests(unittest.TestCase):
