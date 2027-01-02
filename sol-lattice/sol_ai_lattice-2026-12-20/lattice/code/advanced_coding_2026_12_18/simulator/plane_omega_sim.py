@@ -104,7 +104,7 @@ class Lattice:
         if act == 256:
             return "127.0.0.1"
         if 1 <= act <= 255:
-            return f"10.255.{act}.1"
+            return f"10.99.{act}.1"
         return None
 
     def act_for_address(self, address):
@@ -124,7 +124,7 @@ class Lattice:
             if len(part) > 1 and part[0] == "0":
                 return None
             values.append(int(part))
-        if values[0] != 10 or values[1] != 255 or values[3] != 1:
+        if values[0] != 10 or values[1] != 99 or values[3] != 1:
             return None
         if values[2] < 1 or values[2] > 255:
             return None
@@ -142,10 +142,22 @@ class Lattice:
 class Quorum:
     voters = 11
     required = 7
-    bloc_cap = 2
+    bloc_cap = 3
     bloc_span_minimum = 3
     bloc_sizes = (3, 3, 3, 2)
-    voter_ids = tuple(f"voter-{index}" for index in range(11))
+    voter_ids = (
+        "Ecology 1",
+        "Ecology 2",
+        "Ecology 3",
+        "Engineering 1",
+        "Engineering 2",
+        "Indigenous Steward 1",
+        "Indigenous Steward 2",
+        "Agriculture 1",
+        "Agriculture 2",
+        "Ethics",
+        "At-Large",
+    )
     voter_blocs = (0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3)
 
     @staticmethod

@@ -88,7 +88,7 @@ def make_envelope(sim, suffix, act=50, critical=False, payload=None, issued_at=N
 def expected_quorum(votes):
     blocs = (sum(votes[0:3]), sum(votes[3:6]), sum(votes[6:9]), sum(votes[9:11]))
     span = sum(1 for bloc in blocs if bloc > 0)
-    return sum(votes) >= 7 and span >= 3 and all(bloc <= 2 for bloc in blocs)
+    return sum(votes) >= 7 and span >= 3 and all(bloc <= 3 for bloc in blocs)
 
 
 def clean_code_cases(recorder):
@@ -213,30 +213,31 @@ def lattice_cases(recorder):
             or lattice.band_for_act(value) is not None,
         )
     bad_addresses = []
-    bad_addresses.extend(f"10.255.{value}.1" for value in [0] + list(range(256, 301)))
-    bad_addresses.extend(f"{value}.255.50.1" for value in range(0, 21) if value != 10)
+    bad_addresses.extend(f"10.99.{value}.1" for value in [0] + list(range(256, 301)))
+    bad_addresses.extend(f"{value}.99.50.1" for value in range(0, 21) if value != 10)
     bad_addresses.extend(f"10.{value}.50.1" for value in range(0, 21))
-    bad_addresses.extend(f"10.255.50.{value}" for value in range(0, 21) if value != 1)
+    bad_addresses.extend(f"10.99.50.{value}" for value in range(0, 21) if value != 1)
     bad_addresses.extend(f"127.0.0.{value}" for value in range(0, 21) if value != 1)
     bad_addresses.extend(
         [
             "",
-            "10.255.0.1",
-            "10.255.050.1",
-            "010.255.50.1",
-            "10.255.50.01",
-            "10.255.50",
-            "10.255.50.1.1",
-            "10.255.50.x",
-            "10.255.-1.1",
-            " 10.255.50.1",
-            "10.255.50.1 ",
+            "10.99.0.1",
+            "10.99.050.1",
+            "010.99.50.1",
+            "10.99.50.01",
+            "10.99.50",
+            "10.99.50.1.1",
+            "10.99.50.x",
+            "10.99.-1.1",
+            " 10.99.50.1",
+            "10.99.50.1 ",
+            "10.255.50.1",
             "127.0.1.1",
             "0.0.0.0",
             "255.255.255.255",
             None,
             50,
-            ["10.255.50.1"],
+            ["10.99.50.1"],
         ]
     )
     unique_bad = []
@@ -284,11 +285,11 @@ def quorum_cases(recorder):
             Quorum.ok(votes),
             str(Quorum.bloc_counts(votes)),
         )
-    recorder.check("quorum-passing-count-162", "quorum_exhaustive", passing == 162, str(passing))
+    recorder.check("quorum-passing-count-562", "quorum_exhaustive", passing == 562, str(passing))
     recorder.check(
-        "quorum-library-count-162",
+        "quorum-library-count-562",
         "quorum_exhaustive",
-        Quorum.count_passing_vectors() == 162,
+        Quorum.count_passing_vectors() == 562,
     )
     valid_ids = tuple(
         Quorum.voter_ids[index] for index, vote in enumerate(VALID_VOTES) if vote
@@ -1254,7 +1255,7 @@ def cbase_cases(recorder):
             decision.allowed,
             decision.reason,
         )
-    recorder.check("cbase-quorum-passing-162", "cbase_quorum_exhaustive", passing == 162)
+    recorder.check("cbase-quorum-passing-562", "cbase_quorum_exhaustive", passing == 562)
     gate = PlaneBaseOmega()
     recorder.add(
         "cbase-check-does-not-mutate",
