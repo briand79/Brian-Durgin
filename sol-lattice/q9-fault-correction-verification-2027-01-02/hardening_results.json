@@ -1,0 +1,366 @@
+{
+  "phase_invalid": {
+    "total": 79,
+    "rejected": 79,
+    "accepted": 0,
+    "other": []
+  },
+  "qec_invalid": {
+    "total": 88,
+    "rejected": 88,
+    "accepted": 0,
+    "other": []
+  },
+  "phase_invalid_old": {
+    "total": 79,
+    "rejected": 20,
+    "accepted": 35,
+    "other": [
+      [
+        "validate_word symbol None",
+        "other:TypeError"
+      ],
+      [
+        "encode symbol None",
+        "other:TypeError"
+      ],
+      [
+        "correct_shift symbol None",
+        "other:TypeError"
+      ],
+      [
+        "validate_word symbol inf",
+        "other:OverflowError"
+      ],
+      [
+        "encode symbol inf",
+        "other:OverflowError"
+      ],
+      [
+        "correct_shift symbol inf",
+        "other:OverflowError"
+      ],
+      [
+        "apply_phase_axis axis type 0.5",
+        "other:TypeError"
+      ],
+      [
+        "three_unit_logical_state type 0.5",
+        "other:IndexError"
+      ],
+      [
+        "apply_phase_axis axis type 1.0",
+        "other:TypeError"
+      ],
+      [
+        "three_unit_logical_state type 1.0",
+        "other:IndexError"
+      ],
+      [
+        "apply_phase_axis axis type 1.0",
+        "other:TypeError"
+      ],
+      [
+        "three_unit_logical_state type 1.0",
+        "other:IndexError"
+      ],
+      [
+        "validate_fault position type '1'",
+        "other:TypeError"
+      ],
+      [
+        "validate_fault exponent type '1'",
+        "other:TypeError"
+      ],
+      [
+        "apply_phase_axis axis type '1'",
+        "other:TypeError"
+      ],
+      [
+        "three_unit_logical_state type '1'",
+        "other:TypeError"
+      ],
+      [
+        "validate_fault position type None",
+        "other:TypeError"
+      ],
+      [
+        "validate_fault exponent type None",
+        "other:TypeError"
+      ],
+      [
+        "apply_phase_axis axis type None",
+        "other:TypeError"
+      ],
+      [
+        "three_unit_logical_state type None",
+        "other:TypeError"
+      ],
+      [
+        "apply_phase_axis axis type nan",
+        "other:TypeError"
+      ],
+      [
+        "three_unit_logical_state type nan",
+        "other:IndexError"
+      ],
+      [
+        "apply_phase_axis axis type inf",
+        "other:TypeError"
+      ],
+      [
+        "apply_phase_axis axis range 3",
+        "other:IndexError"
+      ]
+    ],
+    "accepted_labels": [
+      "validate_word symbol True",
+      "encode symbol True",
+      "correct_shift symbol True",
+      "validate_word symbol False",
+      "encode symbol False",
+      "correct_shift symbol False",
+      "validate_word symbol 0.5",
+      "encode symbol 0.5",
+      "correct_shift symbol 0.5",
+      "validate_word symbol 1.0",
+      "encode symbol 1.0",
+      "correct_shift symbol 1.0",
+      "validate_word symbol 2.0",
+      "encode symbol 2.0",
+      "correct_shift symbol 2.0",
+      "validate_word symbol '1'",
+      "encode symbol '1'",
+      "correct_shift symbol '1'",
+      "validate_fault position type True",
+      "validate_fault exponent type True",
+      "apply_phase_axis axis type True",
+      "three_unit_logical_state type True",
+      "validate_fault position type True",
+      "validate_fault exponent type True",
+      "apply_phase_axis axis type True",
+      "three_unit_logical_state type True",
+      "validate_fault position type 0.5",
+      "validate_fault exponent type 0.5",
+      "validate_fault position type 1.0",
+      "validate_fault exponent type 1.0",
+      "validate_fault position type 1.0",
+      "validate_fault exponent type 1.0",
+      "validate_fault position type nan",
+      "validate_fault exponent type nan",
+      "validate_fault exponent type inf"
+    ]
+  },
+  "qec_invalid_old": {
+    "total": 88,
+    "rejected": 19,
+    "accepted": 39,
+    "other": [
+      [
+        "validate_word symbol None",
+        "other:TypeError"
+      ],
+      [
+        "encode symbol None",
+        "other:TypeError"
+      ],
+      [
+        "correct symbol None",
+        "other:TypeError"
+      ],
+      [
+        "validate_word symbol inf",
+        "other:OverflowError"
+      ],
+      [
+        "encode symbol inf",
+        "other:OverflowError"
+      ],
+      [
+        "correct symbol inf",
+        "other:OverflowError"
+      ],
+      [
+        "inject_shift position type 0.5",
+        "other:TypeError"
+      ],
+      [
+        "phase_fault position type 0.5",
+        "other:TypeError"
+      ],
+      [
+        "recover_erasures position type 0.5",
+        "other:TypeError"
+      ],
+      [
+        "inject_shift position type 1.0",
+        "other:TypeError"
+      ],
+      [
+        "phase_fault position type 1.0",
+        "other:TypeError"
+      ],
+      [
+        "recover_erasures position type 1.0",
+        "other:TypeError"
+      ],
+      [
+        "inject_shift position type 1.0",
+        "other:TypeError"
+      ],
+      [
+        "phase_fault position type 1.0",
+        "other:TypeError"
+      ],
+      [
+        "recover_erasures position type 1.0",
+        "other:TypeError"
+      ],
+      [
+        "inject_shift position type '1'",
+        "other:TypeError"
+      ],
+      [
+        "inject_shift magnitude type '1'",
+        "other:TypeError"
+      ],
+      [
+        "phase_fault position type '1'",
+        "other:TypeError"
+      ],
+      [
+        "phase_fault exponent type '1'",
+        "other:TypeError"
+      ],
+      [
+        "recover_erasures position type '1'",
+        "other:TypeError"
+      ],
+      [
+        "inject_shift position type None",
+        "other:TypeError"
+      ],
+      [
+        "inject_shift magnitude type None",
+        "other:TypeError"
+      ],
+      [
+        "phase_fault position type None",
+        "other:TypeError"
+      ],
+      [
+        "phase_fault exponent type None",
+        "other:TypeError"
+      ],
+      [
+        "recover_erasures position type None",
+        "other:TypeError"
+      ],
+      [
+        "inject_shift position type nan",
+        "other:TypeError"
+      ],
+      [
+        "phase_fault position type nan",
+        "other:TypeError"
+      ],
+      [
+        "recover_erasures position type nan",
+        "other:TypeError"
+      ],
+      [
+        "recover_erasures short word",
+        "other:IndexError"
+      ],
+      [
+        "recover_erasures None in kept slot",
+        "other:TypeError"
+      ]
+    ],
+    "accepted_labels": [
+      "validate_word symbol True",
+      "encode symbol True",
+      "correct symbol True",
+      "validate_word symbol False",
+      "encode symbol False",
+      "correct symbol False",
+      "validate_word symbol 0.5",
+      "encode symbol 0.5",
+      "correct symbol 0.5",
+      "validate_word symbol 1.0",
+      "encode symbol 1.0",
+      "correct symbol 1.0",
+      "validate_word symbol 2.0",
+      "encode symbol 2.0",
+      "correct symbol 2.0",
+      "validate_word symbol '1'",
+      "encode symbol '1'",
+      "correct symbol '1'",
+      "inject_shift position type True",
+      "inject_shift magnitude type True",
+      "phase_fault position type True",
+      "phase_fault exponent type True",
+      "recover_erasures position type True",
+      "inject_shift position type True",
+      "inject_shift magnitude type True",
+      "phase_fault position type True",
+      "phase_fault exponent type True",
+      "recover_erasures position type True",
+      "inject_shift magnitude type 0.5",
+      "phase_fault exponent type 0.5",
+      "inject_shift magnitude type 1.0",
+      "phase_fault exponent type 1.0",
+      "inject_shift magnitude type 1.0",
+      "phase_fault exponent type 1.0",
+      "inject_shift magnitude type nan",
+      "phase_fault exponent type nan",
+      "inject_shift magnitude type inf",
+      "phase_fault exponent type inf",
+      "recover_erasures float in kept slot"
+    ]
+  },
+  "clean_words": {
+    "total": 6561,
+    "phase_agree": 6561,
+    "qec_agree": 6561,
+    "false_rejections": 0
+  },
+  "phase_singles_exhaustive_new": {
+    "total": 472392,
+    "corrected": 472392,
+    "errors": 0
+  },
+  "old_new_agreement": {
+    "sampled_singles": [
+      4608,
+      4608
+    ],
+    "doubles_ref": [
+      2304,
+      2304
+    ],
+    "triples_ref": [
+      43008,
+      43008
+    ],
+    "qec_singles": [
+      4608,
+      4608
+    ],
+    "qec_erasures": [
+      849,
+      849
+    ],
+    "false_rejections": 0
+  },
+  "numpy_integer_inputs": {
+    "total": 10,
+    "accepted": 10
+  },
+  "phase_numerics": {
+    "phase_fault_cases": 32,
+    "phase_fault_agree": 32,
+    "three_unit_cases": 9,
+    "three_unit_agree": 9
+  }
+}
