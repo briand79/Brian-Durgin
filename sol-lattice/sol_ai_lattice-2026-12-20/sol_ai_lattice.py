@@ -11,14 +11,14 @@ TAU_SYNC = 20.0
 ELL0 = 1.0
 
 SECTORS = (
-    "electric", "water", "sewer", "trash", "gas",
-    "hospitals", "police", "fire", "military", "transport_comms",
+    "water", "sewer", "trash", "gas", "hospital",
+    "police", "fire", "military", "transport", "comms",
     "housing", "plants", "organics", "rocks", "atmosphere",
 )
 
 WEIGHTS = (
-    0.05, 0.06, 0.05, 0.05, 0.06,
-    0.12, 0.07, 0.08, 0.08, 0.08,
+    0.06, 0.05, 0.05, 0.06, 0.12,
+    0.07, 0.08, 0.08, 0.04, 0.04,
     0.08, 0.10, 0.07, 0.06, 0.06,
 )
 
@@ -87,8 +87,6 @@ NORMALIZED_WEIGHTS = normalize_weights(WEIGHTS)
 def apply_cascades(values):
     result = dict(values)
     boosts = (
-        ("electric", "water", 0.04),
-        ("electric", "hospitals", 0.04),
         ("rocks", "organics", 0.05),
         ("organics", "plants", 0.05),
         ("plants", "atmosphere", 0.05),

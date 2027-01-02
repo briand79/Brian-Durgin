@@ -58,12 +58,13 @@ def main():
     check(peak == 1.0, "clean peak neutral")
     check(not fault, "clean frame")
 
-    stressed = dict(clean, electric=2.0)
+    stressed = dict(clean, water=2.0)
     effective, deltas, composite, peak, fault = lattice_vector(stressed)
-    check(effective["water"] > 1.0, "electric to water cascade")
-    check(effective["hospitals"] > 1.0, "electric to hospitals cascade")
     check(composite > 1.0, "stress raises composite")
-    check("electric_to_water" in deltas, "cascade delta recorded")
+    cascaded = dict(clean, gas=2.0)
+    effective, deltas, composite, peak, fault = lattice_vector(cascaded)
+    check(effective["housing"] > 1.0, "gas to housing cascade")
+    check("gas_to_housing" in deltas, "cascade delta recorded")
 
     for bad in (
         None,
@@ -76,8 +77,8 @@ def main():
         float("inf"),
         10**1000,
     ):
-        values, fault = validate_frame({"electric": bad})
-        check(values["electric"] == 1.0, "bad ratio neutralized")
+        values, fault = validate_frame({"water": bad})
+        check(values["water"] == 1.0, "bad ratio neutralized")
         check(fault, "bad ratio flagged")
     values, fault = validate_frame(dict(clean, unknown=1.0))
     check(fault, "unknown sector flagged")
@@ -102,7 +103,7 @@ def main():
               "full Q9 preserves " + name)
         check(full_changed != full_grid and is_q9_full_codeword(full_changed),
               "full Q9 includes " + name)
-    check(encode_q9_lattice(dict(clean, police=1.5)) == grid,
+    check(encode_q9_lattice(dict(clean, fire=1.5)) == grid,
           "legacy grid compatibility")
     for row in range(4):
         for column in range(4):
@@ -115,7 +116,7 @@ def main():
     timer = SolAILattice(required_calm_ticks=3)
     first = timer.tick(stressed)
     check(first["alert_latch"] == 1, "stress trips latch")
-    check(first["spike"] == 1, "electric stress spike")
+    check(first["spike"] == 1, "water stress spike")
     check(first["all_stop_request"] == 0, "never all-stop")
     check(verify_record(first), "seal verifies")
     check(len(first["q9_grid"]) == 3 and len(first["q9_full_grid"]) == 4,
@@ -160,7 +161,7 @@ def main():
     check(held_status["state"] == "HOLD", "status reports hold")
     check(
         "Peak exceeded the trip limit." in held_status["last_hold_triggers"]
-        and "A rapid increase was detected in electric." in held_status["last_hold_triggers"],
+        and "A rapid increase was detected in water." in held_status["last_hold_triggers"],
         "status explains peak and spike triggers",
     )
     check(held_status["release"]["remaining_calm_ticks"] == 3, "three calm ticks needed")
@@ -184,7 +185,7 @@ def main():
     check(progress["release"]["calm_ticks"] == 2, "status reports calm progress")
     check(progress["release"]["remaining_calm_ticks"] == 1, "status reports remaining ticks")
     check(progress["release"]["last_frame_blockers"] == [], "calm frame has no blockers")
-    status_lattice.tick({"electric": float("nan")})
+    status_lattice.tick({"water": float("nan")})
     fault_status = status_lattice.status_report()
     check(fault_status["release"]["calm_ticks"] == 0, "data fault resets calm progress")
     check(fault_status["release"]["remaining_calm_ticks"] == 3, "data fault restarts countdown")
@@ -209,50 +210,50 @@ def main():
     spike_only.tick(stressed)
     spike_status = spike_only.status_report()
     check(
-        spike_status["last_hold_triggers"] == ["A rapid increase was detected in electric."],
+        spike_status["last_hold_triggers"] == ["A rapid increase was detected in water."],
         "spike-only hold explained",
     )
     check(spike_status["release"]["remaining_calm_ticks"] == 5, "custom calm count shown")
     check(spike_status["release"]["reset_limit"] == 2.5, "custom reset limit shown")
     high_cascade = SolAILattice(trip_limit=1000000, reset_limit=1000000)
-    high_cascade.tick({"electric": 1000, "water": 99999})
-    check(high_cascade.previous["water"] > 100000, "cascade exceeds raw input limit")
-    rising = high_cascade.tick({"electric": 999, "water": 100000})
+    high_cascade.tick({"gas": 1000, "housing": 99999})
+    check(high_cascade.previous["housing"] > 100000, "cascade exceeds raw input limit")
+    rising = high_cascade.tick({"gas": 999, "housing": 100000})
     check(rising["spike"] == 1, "spike uses previous effective value above raw input limit")
     check(
         high_cascade.status_report()["last_hold_triggers"] ==
-        ["A rapid increase was detected in water."],
+        ["A rapid increase was detected in housing."],
         "high cascade spike identifies affected sector",
     )
-    falling = high_cascade.tick({"electric": 998, "water": 99999})
+    falling = high_cascade.tick({"gas": 998, "housing": 99999})
     check(falling["spike"] == 0, "decreasing high cascade is not a spike")
 
     fault_baseline = SolAILattice()
-    fault_baseline.tick({"electric": 0})
-    for bad_frame in ({"electric": float("nan")}, {"unknown": 1}):
+    fault_baseline.tick({"water": 0})
+    for bad_frame in ({"water": float("nan")}, {"unknown": 1}):
         faulty = fault_baseline.tick(bad_frame)
         check(faulty["data_quality_flag"] == 1, "invalid baseline frame remains flagged")
-        check(fault_baseline.previous["electric"] == 0, "fault does not replace valid baseline")
-    rebound = fault_baseline.tick({"electric": 1})
+        check(fault_baseline.previous["water"] == 0, "fault does not replace valid baseline")
+    rebound = fault_baseline.tick({"water": 1})
     check(rebound["spike"] == 1 and rebound["state"] == "HOLD",
           "rebound after faults compares to last valid frame")
-    check("A rapid increase was detected in electric." in
+    check("A rapid increase was detected in water." in
           fault_baseline.status_report()["last_hold_triggers"],
           "rebound after faults identifies the sector")
-    check(fault_baseline.tick({"electric": 1})["spike"] == 0,
+    check(fault_baseline.tick({"water": 1})["spike"] == 0,
           "valid rebound updates the baseline")
 
     steady_baseline = SolAILattice(trip_limit=5, reset_limit=2.5)
-    steady_baseline.tick({"electric": 2})
-    steady_baseline.tick({"electric": float("nan")})
-    check(steady_baseline.tick({"electric": 2})["spike"] == 0,
+    steady_baseline.tick({"water": 2})
+    steady_baseline.tick({"water": float("nan")})
+    check(steady_baseline.tick({"water": 2})["spike"] == 0,
           "fault placeholder does not create a false spike")
     fault_with_stress = SolAILattice()
-    fault_with_stress.tick({"electric": 0})
-    partial_stress = fault_with_stress.tick({"electric": float("nan"), "gas": 2})
+    fault_with_stress.tick({"water": 0})
+    partial_stress = fault_with_stress.tick({"water": float("nan"), "gas": 2})
     check(partial_stress["data_quality_flag"] == 1 and partial_stress["state"] == "HOLD",
           "valid stress in a faulty frame still triggers hold")
-    check(fault_with_stress.previous["electric"] == 0 and
+    check(fault_with_stress.previous["water"] == 0 and
           fault_with_stress.previous["gas"] == 1,
           "faulty frame leaves the entire baseline unchanged")
     composite_lattice = SolAILattice()
@@ -262,7 +263,7 @@ def main():
         "composite trigger explained",
     )
     idle_fault = SolAILattice()
-    idle_fault.tick({"electric": float("nan")})
+    idle_fault.tick({"water": float("nan")})
     check(
         idle_fault.status_report()["state"] == "IDLE"
         and "blocks proposals" in idle_fault.status_report()["summary"],
@@ -323,7 +324,7 @@ def main():
     )
     check(timer.proposal_gate(altered, 7) == "HOLD_TAMPER", "tamper hold")
     bad_quality_timer = SolAILattice()
-    bad_quality = bad_quality_timer.tick({"electric": float("nan")})
+    bad_quality = bad_quality_timer.tick({"water": float("nan")})
     check(
         bad_quality_timer.proposal_gate(bad_quality, 7, operator_approved=True)
         == "HOLD_DATA_QUALITY",
@@ -419,7 +420,7 @@ def main():
         [sys.executable, str(demo)], check=True, capture_output=True, text=True
     ).stdout
     check("Tick 1 - simulated stress: HOLD" in output, "demo shows stress hold")
-    check("A rapid increase was detected in electric." in output, "demo explains hold")
+    check("A rapid increase was detected in water." in output, "demo explains hold")
     check("Calm progress: 1/3; 2 more required." in output, "demo shows first calm tick")
     check("Calm progress: 2/3; 1 more required." in output, "demo shows second calm tick")
     check("Tick 4 - neutral input 3: IDLE" in output, "demo shows release to idle")
@@ -439,13 +440,13 @@ def main():
     check(neutral_demo.returncode == 0, "neutral scenario succeeds")
     check("simulated input: IDLE" in neutral_demo.stdout, "neutral scenario remains idle")
     check("HOLD cleared" not in neutral_demo.stdout, "idle scenario does not claim release")
-    low = interactive_demo("electric\n0\n")
+    low = interactive_demo("water\n0\n")
     check(low.returncode == 0, "low input scenario succeeds")
     check("neutral input 4: IDLE" in low.stdout, "neutral rebound spike gets full recovery")
     invalid_sector = interactive_demo("not_a_sector\n")
     check(invalid_sector.returncode != 0 and "unknown sector" in invalid_sector.stderr,
           "unknown sector rejected")
-    invalid_value = interactive_demo("electric\nnan\n")
+    invalid_value = interactive_demo("water\nnan\n")
     check(invalid_value.returncode != 0 and "finite number" in invalid_value.stderr,
           "non-finite demo value rejected")
     missing_input = interactive_demo("")
@@ -456,24 +457,24 @@ def main():
         output_path = pathlib.Path(temp_dir) / "scenario.json"
         exported = subprocess.run(
             [sys.executable, str(demo), "--interactive", "--output", str(output_path)],
-            input="electric\n0\n", capture_output=True, text=True,
+            input="water\n0\n", capture_output=True, text=True,
         )
         check(exported.returncode == 0 and output_path.exists(), "demo saves requested report")
         report_data = json.loads(output_path.read_text(encoding="utf-8"))
         timeline = report_data["timeline"]
         check(report_data["simulation_only"], "export identifies simulated data")
-        check(report_data["scenario"]["sector"] == "electric"
+        check(report_data["scenario"]["sector"] == "water"
               and report_data["scenario"]["value"] == 0.0, "export records chosen input")
         check([entry["status"]["state"] for entry in timeline]
               == ["IDLE", "HOLD", "HOLD", "HOLD", "IDLE"], "export preserves rebound timeline")
-        check(timeline[0]["input"]["electric"] == 0.0
-              and timeline[1]["input"]["electric"] == 1.0, "export records actual frames")
+        check(timeline[0]["input"]["water"] == 0.0
+              and timeline[1]["input"]["water"] == 1.0, "export records actual frames")
         check(all(verify_record(entry["record"]) for entry in timeline),
               "export preserves complete simulation records")
         svg_path = pathlib.Path(temp_dir) / "timeline.svg"
         visual = subprocess.run(
             [sys.executable, str(demo), "--interactive", "--timeline-svg", str(svg_path)],
-            input="electric\n0\n", capture_output=True, text=True,
+            input="water\n0\n", capture_output=True, text=True,
         )
         check(visual.returncode == 0 and svg_path.exists(), "demo saves visual timeline")
         svg = ET.parse(svg_path).getroot()
@@ -493,7 +494,7 @@ def main():
         rebound = svg.find(".//{http://www.w3.org/2000/svg}g[@id='tick-2']")
         rebound_text = " ".join(rebound.itertext())
         check("Last HOLD triggers" in rebound_text and "Current release blockers" in rebound_text
-              and "rapid increase was detected in electric" in rebound_text,
+              and "rapid increase was detected in water" in rebound_text,
               "visual timeline shows rebound and current blocker")
         calm = svg.find(".//{http://www.w3.org/2000/svg}g[@id='tick-3']")
         check("Current release blockers: None." in " ".join(calm.itertext()),

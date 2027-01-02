@@ -116,7 +116,7 @@ class SimulationWindow:
         self.sector_var = tk.StringVar()
         self.sector = ttk.Combobox(inputs, values=SECTORS, state="readonly", width=20,
                                    textvariable=self.sector_var)
-        self.sector.set("electric")
+        self.sector.set("water")
         self.sector.pack(side="left", padx=(6, 14))
         ttk.Label(inputs, text="Value (1 is neutral)").pack(side="left")
         self.value_var = tk.StringVar()

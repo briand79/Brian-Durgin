@@ -51,7 +51,7 @@ def show_tick(lattice, label, frame, simulated_key=False, simulated_approval=Fal
 
 def interactive_scenario():
     print("Available sectors: " + ", ".join(SECTORS))
-    sector = input("Sector [electric]: ").strip().lower().replace(" ", "_") or "electric"
+    sector = input("Sector [water]: ").strip().lower().replace(" ", "_") or "water"
     if sector not in SECTORS:
         raise ValueError("unknown sector: " + sector)
     text = input("Sector value (1 = neutral, 0 to 100000) [2]: ").strip()
@@ -152,7 +152,7 @@ def main(argv=None):
     print("Sol Lattice demo - simulated inputs only; no hardware control.")
     print("Proposal gate uses simulated quorum (7-of-11) and a simulated signature; no real key or VPN is checked, and no real ML-DSA-87 cryptography runs.")
     try:
-        sector, value = interactive_scenario() if args.interactive else ("electric", 2.0)
+        sector, value = interactive_scenario() if args.interactive else ("water", 2.0)
     except EOFError:
         parser.error("input ended before the scenario was complete")
     except ValueError as error:

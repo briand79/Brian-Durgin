@@ -110,8 +110,8 @@ These remain simulated verdicts, not hardware control or real cryptographic chec
 - Faulty frames do not replace the rapid-increase baseline: the next valid frame is
   compared with the last valid effective values, even if faulty ticks intervened.
   This comparison has no elapsed-time information.
-- Electric stress cascades to water and hospitals; rocks cascade through organics, plants, and
-  atmosphere; gas stress cascades toward housing.
+- Rocks cascade through organics, plants, and atmosphere; gas stress cascades
+  toward housing.
 - Cascades can produce modeled effective values above the raw input limit; rapid-increase
   checks compare these effective values rather than treating them as invalid inputs.
 - Stress enters HOLD; only three consecutive calm ticks clear it, and `reset()` cannot bypass that release rule.
@@ -227,7 +227,7 @@ sector value (0 to 100000, default 2; 1 is neutral). The same value applies to
 each selected scenario. Recovery is simulated until IDLE or at most four neutral
 ticks; returning to neutral can itself trigger a HOLD. These examples use
 invented, uncalibrated model inputs: the IT
-scenario uses the existing transport/comms sector as a proxy, not a network
+scenario uses the existing comms sector as a proxy, not a network
 integration. They do not monitor or control real systems, verify safety, or
 replace human judgment. IDLE is not operator approval.
 
@@ -278,15 +278,15 @@ example from the repository root:
 python .\sol-lattice\sol_ai_lattice-2026-12-20\application_lattice_simulation.py --frames-json .\sol-lattice\sol_ai_lattice-2026-12-20\reports\example-multi-sector-frames.json --html-output .\frames-preview.html
 ```
 
-This example applies electric and gas inputs of 2, then three neutral ticks.
+This example applies water and gas inputs of 2, then three neutral ticks.
 It produces three simulated HOLD ticks followed by IDLE. To try other inputs,
 copy the example to a new UTF-8 JSON file and pass that path to `--frames-json`.
 Each object is one tick; omitted sectors are assumed neutral (1.0), and no
 extra recovery ticks are added. Sector names must match the model; duplicate
 keys, unknown sectors, non-finite numbers, booleans, and values outside 0 to
-100000 are rejected. The allowed sector names are `electric`, `water`,
-`sewer`, `trash`, `gas`, `hospitals`, `police`, `fire`, `military`,
-`transport_comms`, `housing`, `plants`, `organics`, `rocks`, and `atmosphere`.
+100000 are rejected. The allowed sector names are `water`, `sewer`,
+`trash`, `gas`, `hospital`, `police`, `fire`, `military`, `transport`,
+`comms`, `housing`, `plants`, `organics`, `rocks`, and `atmosphere`.
 This input is hypothetical, not telemetry; do not use it to assess or control
 real systems. `--frames-json` cannot be combined with a selected scenario,
 `--value`, `--sequence`, `--compare`, `--compare-frames`, or `--team-timeline`.
@@ -318,7 +318,7 @@ on the phone. Some file viewers display HTML source instead; use a compatible
 browser or transfer the file to another device. This is a fixed example, not
 an interactive simulator or a live status page.
 
-The second included example starts with an electric input of 0; its return to
+The second included example starts with a water input of 0; its return to
 neutral triggers a simulated HOLD. Copy either example to create your own
 files using the format above. Each file is validated before any
 simulation and runs independently for exactly its supplied ticks; sequences may
