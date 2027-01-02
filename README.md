@@ -5,8 +5,11 @@
 - **[Sol Lattice simulator](https://briand79.github.io/Brian-Durgin/)**
 - **[Phone simulator](https://briand79.github.io/Brian-Durgin/phone_simulator_omega_prime.html)**
 - **[Laptop simulator](https://briand79.github.io/Brian-Durgin/laptop-scenario.html)**
+- **[C Omega BIOS](OPEN_C_OMEGA_BIOS.md)** — boot prototype and QEMU instructions.
 
 Open these links directly in your browser without downloading simulator files.
+The C Omega BIOS shortcut opens instructions; its boot image requires QEMU,
+not a browser.
 In GitHub's **Files** view, open one of the top-level `OPEN_*_SIMULATOR.md`
 shortcut files, then tap the launch link inside.
 
@@ -427,7 +430,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 9 tracked files and 7 tracked subfolders.
+This folder contains 10 tracked files and 7 tracked subfolders.
 
 ## Index
 
@@ -442,6 +445,7 @@ This folder contains 9 tracked files and 7 tracked subfolders.
 ## Manifest
 
 - [.gitignore](.gitignore)
+- [OPEN_C_OMEGA_BIOS.md](OPEN_C_OMEGA_BIOS.md)
 - [OPEN_LAPTOP_SIMULATOR.md](OPEN_LAPTOP_SIMULATOR.md)
 - [OPEN_PHONE_SIMULATOR.md](OPEN_PHONE_SIMULATOR.md)
 - [OPEN_SOL_LATTICE_SIMULATOR.md](OPEN_SOL_LATTICE_SIMULATOR.md)

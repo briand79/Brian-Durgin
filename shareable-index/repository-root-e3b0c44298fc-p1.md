@@ -7,6 +7,7 @@ Names are relative to `repository root`.
 Links open files in the branch you are viewing.
 
 - [.gitignore](../.gitignore)
+- [OPEN_C_OMEGA_BIOS.md](../OPEN_C_OMEGA_BIOS.md)
 - [OPEN_LAPTOP_SIMULATOR.md](../OPEN_LAPTOP_SIMULATOR.md)
 - [OPEN_PHONE_SIMULATOR.md](../OPEN_PHONE_SIMULATOR.md)
 - [OPEN_SOL_LATTICE_SIMULATOR.md](../OPEN_SOL_LATTICE_SIMULATOR.md)
