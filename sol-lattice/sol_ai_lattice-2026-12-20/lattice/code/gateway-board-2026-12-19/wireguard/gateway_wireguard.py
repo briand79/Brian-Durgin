@@ -5,7 +5,7 @@ import re
 
 USER_SUPPLY = "USER_SUPPLY"
 ENDPOINT = re.compile(r"^[A-Za-z0-9.-]+:[0-9]{1,5}$")
-SUBNETS_OF_RECORD = ("10.99.0.0/16", "10.255.0.0/16")
+SUBNETS_OF_RECORD = ("10.99.0.0/16",)
 LISTEN_PORT = 51820
 LATTICE_UDP_PORT = 50255
 
@@ -62,7 +62,7 @@ def hub_address(subnet):
 
 def hub_config(peers, subnet, listen_port=LISTEN_PORT, hub_private_key=USER_SUPPLY):
     if subnet not in SUBNETS_OF_RECORD:
-        raise WireGuardError("subnet needs Brian ruling: 10.99.0.0/16 (A95) or 10.255.0.0/16 (2026-12-15 code)")
+        raise WireGuardError("subnet is not the WireGuard subnet of record: 10.99.0.0/16 (10.255.0.0/16 retired)")
     if hub_private_key != USER_SUPPLY:
         raise WireGuardError("hub private key must stay USER_SUPPLY, generated on Brian hardware")
     if isinstance(listen_port, bool) or not isinstance(listen_port, int) or not 1 <= listen_port <= 65535:
@@ -88,7 +88,7 @@ def hub_config(peers, subnet, listen_port=LISTEN_PORT, hub_private_key=USER_SUPP
 def peer_config(act, subnet, hub_public_key=USER_SUPPLY, hub_endpoint=USER_SUPPLY, private_key=USER_SUPPLY):
     require_act(act)
     if subnet not in SUBNETS_OF_RECORD:
-        raise WireGuardError("subnet needs Brian ruling: 10.99.0.0/16 (A95) or 10.255.0.0/16 (2026-12-15 code)")
+        raise WireGuardError("subnet is not the WireGuard subnet of record: 10.99.0.0/16 (10.255.0.0/16 retired)")
     if private_key != USER_SUPPLY:
         raise WireGuardError("peer private key must stay USER_SUPPLY, generated on Brian hardware")
     validate_public_key(hub_public_key)
