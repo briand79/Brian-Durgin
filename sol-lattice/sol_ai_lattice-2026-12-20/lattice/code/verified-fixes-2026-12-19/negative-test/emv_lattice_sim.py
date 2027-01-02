@@ -79,7 +79,7 @@ def gate(votes,harm,all_stop,atc,last_atc):
         return False
     if isinstance(atc,bool) or isinstance(last_atc,bool) or not isinstance(atc,int) or not isinstance(last_atc,int):
         return False
-    if atc<0 or last_atc<0 or atc<=last_atc:
+    if atc<0 or atc>0xFFFF or last_atc<0 or last_atc>0xFFFF or atc<=last_atc:
         return False
     return True
 def arqc_model(test_key,fields):
