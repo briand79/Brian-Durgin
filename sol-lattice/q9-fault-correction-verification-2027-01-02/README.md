@@ -139,3 +139,39 @@ the nine-unit model, added the reproducible JSON-report CLI
 
 Re-running the three bench scripts on head `5682ba59` reproduces
 every filed number and data file exactly.
+
+<!-- directory-navigation:start -->
+## Start here
+
+Read the existing guidance in this README, then use the index to browse
+subfolders and the manifest to find files in this folder.
+
+## Overview
+
+This folder contains 10 tracked files and 0 tracked subfolders.
+
+## Index
+
+- [Parent folder](../README.md)
+
+There are no tracked subfolders.
+
+## Manifest
+
+- [bench_cosim_counts.py](bench_cosim_counts.py)
+- [bench_hardening.py](bench_hardening.py)
+- [bench_triples.py](bench_triples.py)
+- [hardening_results.json](hardening_results.json)
+- [README.md](README.md)
+- [RESULTS_LOG.md](RESULTS_LOG.md)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+- [triples_aliases.csv](triples_aliases.csv)
+- [triples_all.csv](triples_all.csv)
+- [triples_summary.json](triples_summary.json)
+
+## Notes
+
+This is a snapshot of Git-tracked files; ignored and untracked files
+are not listed. Refer to the existing documentation for usage, status,
+and limitations.
+<!-- directory-navigation:end -->
