@@ -23,7 +23,7 @@ static double casimir_pressure(double gap_nm) {
 }
 
 static double ledger_gw(int crystals) {
-    return 34.7 + crystals * (23.2 / 24.0);
+    return 34.7 + crystals * 0.9666875;
 }
 
 static double orders_short(double gap_nm) {
@@ -41,7 +41,7 @@ int main(void) {
     double gap_nm = 100.0;
     double ring_rpm = 0.0;
     double min_orders = orders_short(gap_nm);
-    int crystals = 16;
+    int crystals = 20;
     int tick;
     int scram_ticks = 0;
     int recovery_ticks = 0;
@@ -55,11 +55,11 @@ int main(void) {
         } else if (tick >= 37 && tick <= 38) {
             sensor_fault_ticks++;
         } else if (tick == 51) {
-            crystals = 15;
+            crystals = 19;
         } else if (tick == 53) {
             crystals = 8;
         } else if (tick == 59) {
-            crystals = 16;
+            crystals = 20;
         } else if (tick >= 71 && tick <= 85) {
             scram_ticks++;
             gap_nm = move_toward(gap_nm, 1000.0, 5.0);
