@@ -8,6 +8,10 @@ recorded results were generated on the available shared Windows host, not
 an independently cleared host. Older surrounding package and RTL reports
 may describe the historical cap-2 model; they were not revalidated here.
 
+A subsequent [GitHub-hosted run](https://github.com/briand79/Brian-Durgin/actions/runs/53299644469)
+passed at commit `5c6b4e402ebed74fc2c94e417e383ffb0569429e`. It used a
+fresh hosted runner, not an independently accredited or security-cleared host.
+
 This directory index lists tracked files and subfolders. Consult the linked files and project documentation for their purpose and status.
 
 ## Contents
