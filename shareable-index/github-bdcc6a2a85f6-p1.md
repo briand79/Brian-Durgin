@@ -11,6 +11,7 @@ Links open files in the branch you are viewing.
 - [workflows/build-ios.yml](../.github/workflows/build-ios.yml)
 - [workflows/deploy-phone-simulator.yml](../.github/workflows/deploy-phone-simulator.yml)
 - [workflows/galactus255-sim.yml](../.github/workflows/galactus255-sim.yml)
+- [workflows/generate-gradle-wrapper.yml](../.github/workflows/generate-gradle-wrapper.yml)
 - [workflows/lattice-linux.yml](../.github/workflows/lattice-linux.yml)
 - [workflows/phone-simulator-tests.yml](../.github/workflows/phone-simulator-tests.yml)
 - [workflows/README.md](../.github/workflows/README.md)
