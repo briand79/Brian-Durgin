@@ -198,7 +198,7 @@ class VisualSimulationTests(unittest.TestCase):
         root.withdraw()
         try:
             app = self.visual.SimulationWindow(root)
-            self.assertEqual((app.sector.get(), app.value.get()), ("electric", "2"))
+            self.assertEqual((app.sector.get(), app.value.get()), ("water", "2"))
             self.assertIn("Could not restore", app.settings_status.cget("text"))
             self.assertEqual(json.loads(self.visual.SETTINGS_PATH.read_text(encoding="utf-8"))["value"], "nan")
         finally:
@@ -219,7 +219,7 @@ class VisualSimulationTests(unittest.TestCase):
             scenario = append.call_args_list[0].args[0]
             link = append.call_args_list[1].args[0]
             self.assertEqual(json.loads(scenario)["sector"], "water")
-            app.sector.set("electric")
+            app.sector.set("gas")
             app.value_var.set("1")
             app.simulated_key.set(True)
             app.simulated_approval.set(True)
@@ -551,7 +551,7 @@ class WindowsDemoLauncherTests(unittest.TestCase):
             for input_text, sample, first_state in (
                 ("water\n2\n\n", "water = 2", "HOLD"),
                 ("water\n1\n\n", "water = 1", "IDLE"),
-                ("\n\n\n", "electric = 2", "HOLD"),
+                ("\n\n\n", "water = 2", "HOLD"),
             ):
                 with self.subTest(sample=sample):
                     result = self.run_launcher(launcher, input_text=input_text, cwd=directory)
