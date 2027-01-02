@@ -6,18 +6,18 @@ Choose an area below to find links to its files. Links open files in
 the branch you are viewing. Files in the index directory are not counted
 as source files.
 
-Files indexed: 3,908.
+Files indexed: 3,905.
 
 After adding or removing tracked files, see the
 [index maintenance guide](shareable-index/README.md).
 
 ## Areas
 
-- [Repository root](shareable-index/repository-root-e3b0c44298fc-areas.md) - 9 files
+- [Repository root](shareable-index/repository-root-e3b0c44298fc-areas.md) - 10 files
 - [.github/](shareable-index/github-bdcc6a2a85f6-areas.md) - 12 files
 - [docs/](shareable-index/docs-46b42b4229cd-areas.md) - 7 files
 - [event-horizon/](shareable-index/event-horizon-8428201ac85a-areas.md) - 690 files
-- [sol-lattice/](shareable-index/sol-lattice-6c52cc79cca0-areas.md) - 2128 files
+- [sol-lattice/](shareable-index/sol-lattice-6c52cc79cca0-areas.md) - 2124 files
 - [Sol Lattice: core](shareable-index/sol_ai_lattice-2026-12-20-a8e73a56a1cb-areas.md) - 22 files
 - [Sol Lattice: bitcoin](shareable-index/bitcoin-f950d25cfffa-areas.md) - 16 files
 - [Sol Lattice: images](shareable-index/images-49b018e5b238-areas.md) - 2 files
