@@ -42,7 +42,7 @@ def _simulate_tick(lattice, scenario, red_sample=None):
         raise ValueError("scenario requires an RTL sample")
     frame = {name: 1.0 for name in SECTORS}
     if scenario == "hold":
-        frame["electric"] = 2.0
+        frame["water"] = 2.0
     record = lattice.tick(frame)
     status = lattice.status_report()
     routes = {

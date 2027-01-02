@@ -100,7 +100,7 @@ class SimulationBoundaryTests(unittest.TestCase):
                 self.assertEqual(timeline[0]["input"][scenario["stress_sector"]], 2.0)
                 self.assertEqual(timeline[-1]["input"], {name: 1.0 for name in SECTORS})
         energy, research = report["scenarios"][0], report["scenarios"][3]
-        self.assertGreater(energy["timeline"][0]["modeled_cascades"]["electric_to_water"], 0)
+        self.assertGreater(energy["timeline"][0]["modeled_cascades"]["gas_to_housing"], 0)
         self.assertGreater(research["timeline"][0]["modeled_cascades"]["rocks_to_organics"], 0)
 
     def test_application_scenario_cli_exports_without_overwriting(self):
@@ -158,7 +158,7 @@ class SimulationBoundaryTests(unittest.TestCase):
         ])
         self.assertIsNone(comparison["runs"][0]["scenarios"][0]["overview"]["first_hold_tick"])
         self.assertEqual(comparison["runs"][1]["scenarios"][0]["overview"], sequence["overview"])
-        single = application_lattice_simulation.build_custom_frames_report([{"electric": 2}, {}])
+        single = application_lattice_simulation.build_custom_frames_report([{"gas": 2}, {}])
         self.assertEqual(single["scenarios"][0]["overview"], sequence["overview"])
 
     def test_application_cli_rejects_bad_values_before_creating_output(self):
@@ -236,7 +236,7 @@ class SimulationBoundaryTests(unittest.TestCase):
 
     def test_application_custom_frames_support_multiple_sectors(self):
         report = application_lattice_simulation.build_custom_frames_report(
-            [{"electric": 2, "gas": 2}, {}, {}, {}]
+            [{"water": 2, "gas": 2}, {}, {}, {}]
         )
         self.assertTrue(report["simulation_only"])
         self.assertFalse(report["live_status_available"])
@@ -244,37 +244,37 @@ class SimulationBoundaryTests(unittest.TestCase):
         timeline = report["scenarios"][0]["timeline"]
         self.assertEqual([frame["simulation_state"] for frame in timeline],
                          ["HOLD", "HOLD", "HOLD", "IDLE"])
-        self.assertEqual(timeline[0]["input"]["electric"], 2.0)
+        self.assertEqual(timeline[0]["input"]["water"], 2.0)
         self.assertEqual(timeline[0]["input"]["gas"], 2.0)
-        self.assertEqual(timeline[0]["input"]["water"], 1.0)
-        self.assertGreater(timeline[0]["modeled_cascades"]["electric_to_water"], 0)
+        self.assertEqual(timeline[0]["input"]["sewer"], 1.0)
+        self.assertGreater(timeline[0]["modeled_cascades"]["gas_to_housing"], 0)
         self.assertGreater(timeline[0]["modeled_cascades"]["gas_to_housing"], 0)
         page = application_lattice_simulation.render_comparison(report)
-        self.assertIn("electric: 2.0; gas: 2.0", page)
+        self.assertIn("water: 2.0; gas: 2.0", page)
         self.assertIn("all sectors neutral (1.0)", page)
         self.assertIn("No extra recovery ticks are added", page)
         self.assertIn("Final simulated lattice state: IDLE / Green Team label", page)
 
     def test_application_custom_frames_accept_range_boundaries(self):
         timeline = application_lattice_simulation.build_custom_frames_report(
-            [{"electric": value} for value in (0, 1, 2, 100000)]
+            [{"water": value} for value in (0, 1, 2, 100000)]
         )["scenarios"][0]["timeline"]
-        self.assertEqual([frame["input"]["electric"] for frame in timeline],
+        self.assertEqual([frame["input"]["water"] for frame in timeline],
                          [0.0, 1.0, 2.0, 100000.0])
         self.assertEqual(timeline[1]["simulation_state"], "HOLD")
         self.assertFalse(any(frame["data_quality_fault"] for frame in timeline))
 
     def test_application_custom_frames_report_spike_above_input_limit(self):
         report = application_lattice_simulation.build_custom_frames_report([
-            {"electric": 1000, "water": 99999},
-            {"electric": 999, "water": 100000},
+            {"gas": 1000, "housing": 99999},
+            {"gas": 999, "housing": 100000},
         ])
         second = report["scenarios"][0]["timeline"][1]
-        self.assertIn("A rapid increase was detected in water.", second["last_hold_triggers"])
-        self.assertIn("A rapid increase was detected in water.", second["release_blockers"])
+        self.assertIn("A rapid increase was detected in housing.", second["last_hold_triggers"])
+        self.assertIn("A rapid increase was detected in housing.", second["release_blockers"])
         self.assertFalse(second["data_quality_fault"])
         page = application_lattice_simulation.render_comparison(report)
-        self.assertIn("A rapid increase was detected in water.", page)
+        self.assertIn("A rapid increase was detected in housing.", page)
 
     def test_application_tick_metrics_match_model_and_render_for_sequences(self):
         report = application_lattice_simulation.build_sequence_report(
@@ -283,14 +283,14 @@ class SimulationBoundaryTests(unittest.TestCase):
         timeline = report["scenarios"][0]["timeline"]
         model = SolAILattice()
         for item, value in zip(timeline, (0, 1)):
-            record = model.tick({"electric": value})
+            record = model.tick({"gas": value})
             self.assertEqual(item["modeled_peak"], record["peak"])
             self.assertEqual(item["modeled_composite"], record["composite"])
             self.assertEqual(item["rapid_increase_detected"], bool(record["spike"]))
         self.assertFalse(timeline[0]["rapid_increase_detected"])
         self.assertTrue(timeline[1]["rapid_increase_detected"])
         page = application_lattice_simulation.render_comparison(report)
-        self.assertIn("Simulated inputs: electric: 0.0", page)
+        self.assertIn("Simulated inputs: gas: 0.0", page)
         self.assertIn("Simulated inputs: all sectors neutral (1.0)", page)
         self.assertIn("Modeled peak: 1; composite: 1; rapid increase: yes", page)
         self.assertIn("not a live alert or measurement", page)
@@ -311,7 +311,7 @@ class SimulationBoundaryTests(unittest.TestCase):
                 for adjacent in (math.nextafter(value, 0), math.nextafter(value, math.inf)):
                     cases.append({"input": dict(neutral, **{sector: adjacent}), "recover": True})
         cases.extend([
-            {"input": dict(neutral, electric=1000, water=99999), "recover": False},
+            {"input": dict(neutral, gas=1000, housing=99999), "recover": False},
             {"input": dict(neutral, rocks=2, organics=2, plants=2), "recover": True},
             {"input": {name: 1.35 for name in SECTORS}, "recover": False},
             {"input": {name: 100000 for name in SECTORS}, "recover": True},
@@ -340,7 +340,7 @@ const rejectedVotes = input.invalidVotes.map(votes => {
 process.stdout.write(JSON.stringify({results, stages, rejected, rejectedVotes}));
 """
         invalid = [
-            {"input": dict(neutral, electric=value), "recover": True}
+            {"input": dict(neutral, water=value), "recover": True}
             for value in (-1, 100001, True, None, "1")
         ] + [
             {"input": {}, "recover": True},
@@ -348,7 +348,7 @@ process.stdout.write(JSON.stringify({results, stages, rejected, rejectedVotes}))
             {"input": neutral, "recover": "yes"},
         ]
         stage_cases = [
-            {"input": dict(neutral, electric=value), "votes": votes}
+            {"input": dict(neutral, water=value), "votes": votes}
             for value in (0, 1, 2)
             for votes in (0, 6, 7, 11)
         ]
@@ -412,7 +412,7 @@ vm.runInThisContext(script);
 const api = globalThis.solPhoneSimulator;
 const scenario = {
   format: "sol-lattice-scenario", version: 1,
-  sectors: Object.fromEntries(api.sectors.map(name => [name, name === "electric" ? 0 : 1])),
+  sectors: Object.fromEntries(api.sectors.map(name => [name, name === "water" ? 0 : 1])),
   votes: 7, recover: false
 };
 const link = api.createScenarioLink("https://briand79.github.io/Brian-Durgin/?mode=test#old", scenario);
@@ -421,7 +421,7 @@ assert.deepEqual(api.parseScenarioFragment(new URL(link).hash), scenario);
 assert.equal(api.parseScenarioFragment("#other=value"), null);
 assert.throws(() => api.createScenarioLink("file:///phone_simulator.html", scenario),
   /hosted simulator/);
-const invalid = {...scenario, sectors: {...scenario.sectors, electric: 100001}};
+const invalid = {...scenario, sectors: {...scenario.sectors, water: 100001}};
 assert.throws(() => api.parseScenarioFragment("#scenario=" + encodeURIComponent(JSON.stringify(invalid))),
   /Invalid or unsupported scenario/);
 process.stdout.write("scenario link checks passed");
@@ -450,9 +450,9 @@ const api = globalThis.solPhoneSimulator;
 const valid = data.comparisons[0];
 for (const bad of [null, {}, {...valid, cases: []}, {...valid, recover: "yes"},
   {...valid, cases: [{sector: "unknown", value: 2}, valid.cases[1]]},
-  {...valid, cases: [{sector: "electric", value: -1}, valid.cases[1]]},
-  {...valid, cases: [{sector: "electric", value: true}, valid.cases[1]]},
-  {...valid, cases: [{sector: "electric", value: Infinity}, valid.cases[1]]}])
+  {...valid, cases: [{sector: "water", value: -1}, valid.cases[1]]},
+  {...valid, cases: [{sector: "water", value: true}, valid.cases[1]]},
+  {...valid, cases: [{sector: "water", value: Infinity}, valid.cases[1]]}])
   assert.throws(() => api.compareSectors(bad));
 process.stdout.write(JSON.stringify(data.comparisons.map(api.compareSectors)));
 """
@@ -555,14 +555,14 @@ globalThis.document = {
 const linkedScenario = {
   format: "sol-lattice-scenario", version: 1,
   sectors: Object.fromEntries([
-    "electric", "water", "sewer", "trash", "gas", "hospitals", "police", "fire",
-    "military", "transport_comms", "housing", "plants", "organics", "rocks", "atmosphere"
+    "water", "sewer", "trash", "gas", "hospital", "police", "fire",
+    "military", "transport", "comms", "housing", "plants", "organics", "rocks", "atmosphere"
   ].map(name => [name, 1])),
   votes: 0, recover: true
 };
 const linkedHash = "#scenario=" + encodeURIComponent(JSON.stringify(linkedScenario));
 storedScenarios.set("sol-lattice-offline-scenario-v1", JSON.stringify({
-  ...linkedScenario, sectors: {...linkedScenario.sectors, electric: 99}, votes: 11, recover: false
+  ...linkedScenario, sectors: {...linkedScenario.sectors, water: 99}, votes: 11, recover: false
 }));
 storedScenarios.set("sol-lattice-individual-inputs-v1", JSON.stringify({
   ...linkedScenario.sectors, water: 3
@@ -583,22 +583,22 @@ globalThis.localStorage = {
 globalThis.setTimeout = () => 1;
 vm.runInThisContext(script);
 (async () => {
-  const electric = ids.fields.children[0].children[0];
+  const water = ids.fields.children[0].children[0];
   assert.equal(ids["individual-sectors"].children.length, 15);
-  const electricSector = ids["individual-sectors"].children[0];
-  const sectorNumber = electricSector.children[1].children[0];
-  const sectorSlider = electricSector.children[2].children[0];
-  const sectorRun = electricSector.children[3];
-  assert.equal(ids["individual-sectors"].children[1].children[1].children[0].value, "3");
+  const waterSector = ids["individual-sectors"].children[0];
+  const sectorNumber = waterSector.children[1].children[0];
+  const sectorSlider = waterSector.children[2].children[0];
+  const sectorRun = waterSector.children[3];
+  assert.equal(ids["individual-sectors"].children[0].children[1].children[0].value, "3");
   sectorSlider.value = "2";
   sectorSlider.dispatch("input");
   assert.equal(sectorNumber.value, "2");
   sectorRun.click();
-  assert.match(ids["individual-results"].textContent, /Electric simulated at 2/);
+  assert.match(ids["individual-results"].textContent, /Water simulated at 2/);
   assert.match(ids["individual-results"].textContent, /Tick 1 \\(supplied\\): HOLD/);
   assert.equal(ids["individual-copy"].disabled, false);
-  assert.equal(electric.value, "1");
-  assert.equal(JSON.parse(localStorage.getItem("sol-lattice-individual-inputs-v1")).electric, 2);
+  assert.equal(water.value, "1");
+  assert.equal(JSON.parse(localStorage.getItem("sol-lattice-individual-inputs-v1")).water, 2);
   for (const [index, group] of ids["individual-sectors"].children.entries()) {
     const slider = group.children[2].children[0];
     slider.value = "2";
@@ -611,9 +611,9 @@ vm.runInThisContext(script);
     assert.match(ids["individual-results"].textContent,
       new RegExp("Tick 1 \\\\(supplied\\\\): " + expected));
     assert.match(group.children[4].textContent, new RegExp("initial " + expected));
-    assert.equal(electric.value, "1");
+    assert.equal(water.value, "1");
   }
-  assert.match(electricSector.children[4].textContent, /initial HOLD/);
+  assert.match(waterSector.children[4].textContent, /initial HOLD/);
   sectorRun.click();
   let sectorCopied;
   navigator.clipboard = {writeText: async value => { sectorCopied = value; }};
@@ -623,8 +623,8 @@ vm.runInThisContext(script);
   navigator.share = async data => { sectorLink = data.url; };
   await ids["individual-link"].click();
   const linkedSector = JSON.parse(decodeURIComponent(sectorLink.split("#scenario=")[1]));
-  assert.equal(linkedSector.sectors.electric, 2);
-  assert.equal(linkedSector.sectors.water, 1);
+  assert.equal(linkedSector.sectors.water, 2);
+  assert.equal(linkedSector.sectors.sewer, 1);
   navigator.share = undefined;
   sectorNumber.value = "42";
   sectorNumber.dispatch("input");
@@ -634,18 +634,18 @@ vm.runInThisContext(script);
   sectorNumber.dispatch("input");
   sectorRun.click();
   assert.match(ids["individual-status"].textContent, /finite value/);
-  assert.equal(JSON.parse(localStorage.getItem("sol-lattice-individual-inputs-v1")).electric, 42);
+  assert.equal(JSON.parse(localStorage.getItem("sol-lattice-individual-inputs-v1")).water, 42);
   navigator.clipboard = undefined;
   const pairA = ids["pair-fields"].children[0];
   const pairB = ids["pair-fields"].children[1];
   const pairValueA = pairA.children[2].children[0];
   const pairSliderA = pairA.children[3].children[0];
   const pairValueB = pairB.children[2].children[0];
-  const beforeCombined = electric.value;
+  const beforeCombined = water.value;
   ids["pair-run"].click();
   assert.match(ids["pair-report"].value, /Side-by-side sector comparison/);
   assert.ok(ids["pair-report"].value.includes("Initial state | HOLD | IDLE"));
-  assert.equal(electric.value, beforeCombined);
+  assert.equal(water.value, beforeCombined);
   let pairCopied, pairShared;
   navigator.clipboard = {writeText: async value => { pairCopied = value; }};
   await ids["pair-copy"].click();
@@ -697,7 +697,7 @@ vm.runInThisContext(script);
   await pendingPairShare;
   assert.equal(ids["pair-status"].textContent, pairStatus);
   navigator.share = undefined;
-  assert.equal(electric.value, "1");
+  assert.equal(water.value, "1");
   assert.equal(ids.votes.value, "0");
   assert.match(ids["scenario-status"].textContent, /Shared-link scenario loaded/);
   assert.deepEqual(JSON.parse(localStorage.getItem("sol-lattice-offline-scenario-v1")), linkedScenario);
@@ -707,12 +707,12 @@ vm.runInThisContext(script);
   assert.equal(ids["report-preview"].hidden, true);
   ids.save.click();
   assert.equal(downloaded, undefined);
-  electric.value = "0";
-  electric.dispatch("input");
+  water.value = "0";
+  water.dispatch("input");
   ids.votes.value = "7";
   ids.votes.dispatch("input");
   let remembered = JSON.parse(localStorage.getItem("sol-lattice-offline-scenario-v1"));
-  assert.equal(remembered.sectors.electric, 0);
+  assert.equal(remembered.sectors.water, 0);
   assert.equal(remembered.votes, 7);
   assert.equal(remembered.recover, true);
   ids.run.click();
@@ -756,8 +756,8 @@ vm.runInThisContext(script);
   navigator.share = () => new Promise(resolve => { finishShare = resolve; });
   const pendingShare = ids.share.click();
   assert.equal(ids.share.disabled, true);
-  electric.value = "2";
-  electric.dispatch("input");
+  water.value = "2";
+  water.dispatch("input");
   assert.equal(ids.save.disabled, true);
   assert.equal(ids["copy-results"].disabled, true);
   assert.equal(ids.share.disabled, true);
@@ -786,7 +786,7 @@ vm.runInThisContext(script);
   ids.save.click();
   const secondReport = await captured.text();
   assert.match(secondReport, /Imaginary votes: 6 of 11/);
-  assert.match(secondReport, /electric: 2/);
+  assert.match(secondReport, /water: 2/);
   assert.doesNotMatch(secondReport, /Source: neutral recovery/);
   assert.doesNotMatch(secondReport, /Recovery tick/);
   URL.createObjectURL = () => { throw new Error("downloads blocked"); };
@@ -801,11 +801,11 @@ vm.runInThisContext(script);
   ids.neutral.click();
   assert.equal(ids.save.disabled, true);
   assert.equal(ids.share.disabled, true);
-  assert.equal(electric.value, "1");
+  assert.equal(water.value, "1");
   assert.equal(ids.votes.value, "0");
 
   URL.createObjectURL = blob => { captured = blob; return "blob:test"; };
-  electric.value = "2";
+  water.value = "2";
   ids.votes.value = "7";
   ids.recover.checked = false;
   ids["save-scenario"].click();
@@ -815,7 +815,7 @@ vm.runInThisContext(script);
   const scenario = JSON.parse(saved);
   assert.equal(scenario.format, "sol-lattice-scenario");
   assert.equal(scenario.version, 1);
-  assert.equal(scenario.sectors.electric, 2);
+  assert.equal(scenario.sectors.water, 2);
   assert.equal(scenario.votes, 7);
   assert.equal(scenario.recover, false);
   assert.equal(Object.keys(scenario.sectors).length, 15);
@@ -845,7 +845,7 @@ vm.runInThisContext(script);
     await ids["load-scenario"].dispatch("change");
   }
   await load(saved);
-  assert.equal(electric.value, "2");
+  assert.equal(water.value, "2");
   assert.equal(ids.votes.value, "7");
   assert.equal(ids.recover.checked, false);
   assert.equal(ids.save.disabled, true);
@@ -861,15 +861,15 @@ vm.runInThisContext(script);
     JSON.stringify({...scenario, votes: 12}),
     JSON.stringify({...scenario, votes: true}),
     JSON.stringify({...scenario, recover: "false"}),
-    JSON.stringify({...scenario, sectors: {...scenario.sectors, electric: -1}}),
-    JSON.stringify({...scenario, sectors: {...scenario.sectors, electric: null}}),
+    JSON.stringify({...scenario, sectors: {...scenario.sectors, water: -1}}),
+    JSON.stringify({...scenario, sectors: {...scenario.sectors, water: null}}),
     JSON.stringify({...scenario, sectors: {...scenario.sectors, extra: 1}}),
-    JSON.stringify({...scenario, sectors: {electric: 1}})
+    JSON.stringify({...scenario, sectors: {water: 1}})
   ];
   for (const bad of invalidScenarios) {
     await load(bad);
     assert.match(ids["scenario-status"].textContent, /Could not load scenario/);
-    assert.equal(electric.value, "2");
+    assert.equal(water.value, "2");
     assert.equal(ids.votes.value, "7");
     assert.equal(ids.save.disabled, false);
   }
@@ -878,21 +878,21 @@ vm.runInThisContext(script);
   let finishLoad;
   ids["load-scenario"].files = [{size: 100, text: () => new Promise(resolve => { finishLoad = resolve; })}];
   const pendingLoad = ids["load-scenario"].dispatch("change");
-  electric.value = "3";
-  electric.dispatch("input");
+  water.value = "3";
+  water.dispatch("input");
   finishLoad(saved);
   await pendingLoad;
-  assert.equal(electric.value, "3");
+  assert.equal(water.value, "3");
   assert.match(ids["scenario-status"].textContent, /not applied/);
-  electric.value = "-1";
+  water.value = "-1";
   ids["save-scenario"].click();
   assert.match(ids["scenario-status"].textContent, /invalid input/);
-  assert.match(ids.error.textContent, /Electric needs/);
+  assert.match(ids.error.textContent, /Water needs/);
 
   ids["load-example"].click();
-  assert.equal(electric.value, "-1");
+  assert.equal(water.value, "-1");
   assert.match(ids["scenario-status"].textContent, /Choose an example/);
-  const military = ids.fields.children[8].children[0];
+  const military = ids.fields.children[7].children[0];
   for (const [example, expectedMilitary, expectedVotes, holdCount, threshold] of [
     ["neutral", "1", "7", "0 of 2", "threshold of 7 is met"],
     ["hold", "2", "7", "3 of 4", "threshold of 7 is met"],
@@ -900,7 +900,7 @@ vm.runInThisContext(script);
   ]) {
     ids["example"].value = example;
     ids["load-example"].click();
-    assert.equal(electric.value, "1");
+    assert.equal(water.value, "1");
     assert.equal(military.value, expectedMilitary);
     assert.equal(ids.votes.value, expectedVotes);
     assert.equal(ids.recover.checked, true);
@@ -915,7 +915,7 @@ vm.runInThisContext(script);
     assert.ok(ids.stages.textContent.includes(threshold));
     assert.equal(ids.stages.textContent.includes("Recovery tick"), example !== "below");
   }
-  const currentInputs = [electric.value, military.value, ids.votes.value, ids.recover.checked];
+  const currentInputs = [water.value, military.value, ids.votes.value, ids.recover.checked];
   const priorReport = ids["report-text"].value;
   assert.equal(ids["save-example-comparison"].disabled, true);
   ids["compare-examples"].click();
@@ -924,7 +924,7 @@ vm.runInThisContext(script);
   assert.ok(comparison.includes("Neutral (7 of 11 imaginary votes)IDLE0 HOLD tick(s) of 2; final IDLE"));
   assert.ok(comparison.includes("HOLD and recovery (7 of 11 imaginary votes)HOLD3 HOLD tick(s) of 4; final IDLE"));
   assert.ok(comparison.includes("Below vote threshold (5 of 11 imaginary votes)HOLD3 HOLD tick(s) of 4; final IDLENot run (5 of 11 imaginary votes)"));
-  assert.deepEqual([electric.value, military.value, ids.votes.value, ids.recover.checked], currentInputs);
+  assert.deepEqual([water.value, military.value, ids.votes.value, ids.recover.checked], currentInputs);
   assert.equal(ids["report-text"].value, priorReport);
   assert.equal(ids.save.disabled, false);
   assert.equal(ids["save-example-comparison"].disabled, false);
@@ -944,7 +944,7 @@ vm.runInThisContext(script);
   ids["example"].value = "";
   ids["load-example"].click();
   assert.match(ids["scenario-status"].textContent, /Choose an example/);
-  assert.deepEqual([electric.value, military.value, ids.votes.value, ids.recover.checked], currentInputs);
+  assert.deepEqual([water.value, military.value, ids.votes.value, ids.recover.checked], currentInputs);
   ids["save-scenario"].click();
   const exampleFile = JSON.parse(await captured.text());
   assert.equal(exampleFile.sectors.military, 2);
@@ -966,17 +966,17 @@ vm.runInThisContext(script);
   const savedBeforeDisable = localStorage.getItem("sol-lattice-offline-scenario-v1");
   ids["remember-scenario"].checked = false;
   ids["remember-scenario"].dispatch("change");
-  electric.value = "3";
-  electric.dispatch("input");
+  water.value = "3";
+  water.dispatch("input");
   assert.equal(localStorage.getItem("sol-lattice-offline-scenario-v1"), savedBeforeDisable);
   ids["remember-scenario"].checked = true;
   ids["remember-scenario"].dispatch("change");
   remembered = JSON.parse(localStorage.getItem("sol-lattice-offline-scenario-v1"));
-  assert.equal(remembered.sectors.electric, 3);
+  assert.equal(remembered.sectors.water, 3);
   const savedBeforeFailure = localStorage.getItem("sol-lattice-offline-scenario-v1");
   localStorage.setItem = () => { throw new Error("storage blocked"); };
-  electric.value = "4";
-  electric.dispatch("input");
+  water.value = "4";
+  water.dispatch("input");
   assert.equal(localStorage.getItem("sol-lattice-offline-scenario-v1"), savedBeforeFailure);
   assert.match(ids["scenario-status"].textContent, /Could not remember.*storage blocked/);
   localStorage.setItem = (key, value) => { storedScenarios.set(key, value); };
@@ -985,7 +985,7 @@ vm.runInThisContext(script);
   assert.equal(localStorage.getItem("sol-lattice-individual-inputs-v1"), null);
   assert.equal(localStorage.getItem("sol-lattice-comparison-v1"), null);
   assert.equal(ids["remember-scenario"].checked, false);
-  assert.equal(electric.value, "4");
+  assert.equal(water.value, "4");
   ids["forget-scenario"].click();
   assert.match(ids["scenario-status"].textContent, /forgotten/);
   process.stdout.write(report);
@@ -999,12 +999,12 @@ vm.runInThisContext(script);
         report = result.stdout
         self.assertIn("Hypothetical and advisory only", report)
         self.assertIn("not live readings", report)
-        self.assertIn("electric: 0", report)
+        self.assertIn("water: 0", report)
         for sector in SECTORS[1:]:
             self.assertIn(sector + ": 1", report)
         self.assertIn("Tick 1: IDLE / Green Team label", report)
         self.assertIn("Source: neutral recovery", report)
-        self.assertIn("A rapid increase was detected in electric.", report)
+        self.assertIn("A rapid increase was detected in water.", report)
         self.assertIn("Imaginary votes: 7 of 11", report)
         self.assertIn("4. HOLD and recovery", report)
         self.assertIn("no VPN, chip, real votes, or code changes", report)
@@ -1019,7 +1019,7 @@ vm.runInThisContext(script);
         for value, expected, added in cases:
             with self.subTest(value=value):
                 report = application_lattice_simulation.build_custom_frames_report(
-                    [{"electric": value}], recover=True
+                    [{"water": value}], recover=True
                 )
                 scenario = report["scenarios"][0]
                 timeline = scenario["timeline"]
@@ -1037,7 +1037,7 @@ vm.runInThisContext(script);
                 self.assertEqual(scenario["overview"]["simulated_ticks"], len(expected))
                 self.assertFalse(report["live_status_available"])
                 self.assertFalse(report["control_available"])
-        exact = application_lattice_simulation.build_custom_frames_report([{"electric": 0}])
+        exact = application_lattice_simulation.build_custom_frames_report([{"water": 0}])
         self.assertEqual(len(exact["scenarios"][0]["timeline"]), 1)
         self.assertNotIn("recovery", exact["scenarios"][0])
 
@@ -1059,7 +1059,7 @@ vm.runInThisContext(script);
         with tempfile.TemporaryDirectory() as directory:
             source = Path(directory) / "frames.json"
             destination = Path(directory) / "recovery.html"
-            source.write_text('[{"electric": 0}]', encoding="utf-8")
+            source.write_text('[{"water": 0}]', encoding="utf-8")
             command = [sys.executable, program, "--frames-json", str(source),
                        "--recover", "--html-output", str(destination)]
             result = subprocess.run(command, capture_output=True, text=True, timeout=30)
@@ -1084,7 +1084,7 @@ vm.runInThisContext(script);
                         "--html-output", str(bad)], capture_output=True, text=True, timeout=30)
                     self.assertNotEqual(result.returncode, 0)
                     self.assertFalse(bad.exists())
-            source.write_text('[{"electric": true}]', encoding="utf-8")
+            source.write_text('[{"water": true}]', encoding="utf-8")
             invalid = subprocess.run([sys.executable, program, "--frames-json", str(source),
                                       "--recover", "--html-output", str(bad)],
                                      capture_output=True, text=True, timeout=30)
@@ -1106,7 +1106,7 @@ vm.runInThisContext(script);
             timeline = report["scenarios"][0]["timeline"]
             self.assertEqual([frame["simulation_state"] for frame in timeline],
                              ["HOLD", "HOLD", "HOLD", "IDLE"])
-            self.assertEqual(timeline[0]["input"]["electric"], 2.0)
+            self.assertEqual(timeline[0]["input"]["water"], 2.0)
             self.assertEqual(timeline[0]["input"]["gas"], 2.0)
             self.assertTrue(report["simulation_only"])
             page = destination.read_text(encoding="utf-8")
@@ -1119,17 +1119,17 @@ vm.runInThisContext(script);
             destination = Path(directory) / "report.html"
             command = [sys.executable, program, "--frames-json", str(source),
                        "--html-output", str(destination)]
-            for content in ('[]', '{}', '[1]', '[{"electric": true}]', '[{"unknown": 2}]',
-                            '[{"electric": -1}]', '[{}, {"electric": 100001}]',
-                            '[{"electric": NaN}]', '[{"electric": 1e999}]',
-                            '[{"electric": 1, "electric": 2}]', '[{"electric":'):
+            for content in ('[]', '{}', '[1]', '[{"water": true}]', '[{"unknown": 2}]',
+                            '[{"water": -1}]', '[{}, {"water": 100001}]',
+                            '[{"water": NaN}]', '[{"water": 1e999}]',
+                            '[{"water": 1, "water": 2}]', '[{"water":'):
                 with self.subTest(content=content):
                     source.write_text(content, encoding="utf-8")
                     result = subprocess.run(command, capture_output=True, text=True, timeout=30)
                     self.assertNotEqual(result.returncode, 0)
                     self.assertEqual(result.stdout, "")
                     self.assertFalse(destination.exists())
-            source.write_text('[{"electric": 2, "gas": 2}, {}]', encoding="utf-8-sig")
+            source.write_text('[{"water": 2, "gas": 2}, {}]', encoding="utf-8-sig")
             result = subprocess.run(command, capture_output=True, text=True, timeout=30)
             self.assertEqual(result.returncode, 0, result.stderr)
             report = json.loads(result.stdout)
@@ -1146,7 +1146,7 @@ vm.runInThisContext(script);
             self.assertEqual(conflicting.stdout, "")
 
     def test_custom_frame_comparison_validates_before_running(self):
-        examples = [("held.json", [{"electric": 2}]),
+        examples = [("held.json", [{"water": 2}]),
                     ("recovered.json", [{"gas": 2}, {}, {}, {}])]
         report = application_lattice_simulation.build_custom_frames_comparison(examples)
         self.assertTrue(report["simulation_only"])
@@ -1163,7 +1163,7 @@ vm.runInThisContext(script);
         page = application_lattice_simulation.render_comparison(report)
         self.assertIn("&lt;script&gt;alert(1)&lt;/script&gt;", page)
         self.assertNotIn("<script>", page)
-        self.assertIn("electric: 2.0", page)
+        self.assertIn("water: 2.0", page)
         self.assertIn("gas: 2.0", page)
         self.assertIn("Final simulated lattice state: HOLD / Red Team label", page)
         self.assertIn("Final simulated lattice state: IDLE / Green Team label", page)
@@ -1177,7 +1177,7 @@ vm.runInThisContext(script);
             application_lattice_simulation.build_custom_frames_comparison([examples[0]])
 
     def test_custom_comparison_recovery_is_independent_and_validated_first(self):
-        examples = [("stress", [{"electric": 2}]), ("return", [{"electric": 0}])]
+        examples = [("stress", [{"water": 2}]), ("return", [{"water": 0}])]
         report = application_lattice_simulation.build_custom_frames_comparison(
             examples, recover=True
         )
@@ -1210,8 +1210,8 @@ vm.runInThisContext(script);
             first = Path(directory) / "first.json"
             second = Path(directory) / "second.json"
             destination = Path(directory) / "comparison.html"
-            first.write_text('[{"electric": 2}]', encoding="utf-8")
-            second.write_text('[{"electric": 0}]', encoding="utf-8")
+            first.write_text('[{"water": 2}]', encoding="utf-8")
+            second.write_text('[{"water": 0}]', encoding="utf-8")
             args = ["--compare-frames", str(first), str(second), "--recover"]
             result = subprocess.run([sys.executable, program] + args + [
                 "--html-output", str(destination)], capture_output=True, text=True, timeout=30)
@@ -1231,7 +1231,7 @@ vm.runInThisContext(script);
                 "--output", str(output)], capture_output=True, text=True, timeout=30)
             self.assertEqual(saved.returncode, 0, saved.stderr)
             self.assertEqual(json.loads(saved.stdout), json.loads(output.read_text(encoding="utf-8")))
-            second.write_text('[{"electric": true}]', encoding="utf-8")
+            second.write_text('[{"water": true}]', encoding="utf-8")
             invalid_output = Path(directory) / "invalid.html"
             invalid = subprocess.run([sys.executable, program] + args + [
                 "--html-output", str(invalid_output)], capture_output=True, text=True, timeout=30)
@@ -1246,7 +1246,7 @@ vm.runInThisContext(script);
             first = Path(directory) / "held.json"
             second = Path(directory) / "recovered.json"
             page_path = Path(directory) / "comparison.html"
-            first.write_text('[{"electric": 2}]', encoding="utf-8")
+            first.write_text('[{"water": 2}]', encoding="utf-8")
             second.write_text('[{"gas": 2}, {}, {}, {}]', encoding="utf-8")
             command = [sys.executable, program, "--compare-frames", str(first),
                        str(second), "--html-output", str(page_path)]
@@ -1408,7 +1408,7 @@ vm.runInThisContext(script);
 
     def test_application_comparison_has_labeled_stacked_phone_layout(self):
         report = application_lattice_simulation.build_custom_frames_comparison([
-            ('first "test".json', [{"electric": 2}]),
+            ('first "test".json', [{"water": 2}]),
             ("second.json", [{}]),
         ])
         page = application_lattice_simulation.render_comparison(report)
@@ -1431,11 +1431,10 @@ vm.runInThisContext(script);
         page = application_lattice_simulation.render_comparison(report)
         self.assertIn("Tick details show nonzero, unitless cascade deltas", page)
         self.assertIn("No nonzero modeled cascades.", page)
-        self.assertIn("electric to water: +0.04", page)
-        self.assertIn("electric to hospitals: +0.04", page)
+        self.assertIn("gas to housing: +0.04", page)
         self.assertIn("rocks to organics: +0.05", page)
         self.assertIn("organics to plants: +0.0025", page)
-        self.assertNotIn("electric to water: +0.0;", page)
+        self.assertNotIn("gas to housing: +0.0;", page)
         self.assertIn("not observations or predictions", page)
 
     def test_application_hold_explains_trigger_blockers_and_calm_ticks(self):
@@ -1450,7 +1449,7 @@ vm.runInThisContext(script);
         self.assertEqual(recovery["release_blockers"], [])
         self.assertEqual(recovery["remaining_calm_ticks"], 2)
         later_hold = report["runs"][0]["scenarios"][0]["timeline"][1]
-        self.assertIn("A rapid increase was detected in electric.", later_hold["last_hold_triggers"])
+        self.assertIn("A rapid increase was detected in gas.", later_hold["last_hold_triggers"])
         self.assertEqual(report["runs"][0]["scenarios"][0]["timeline"][0]["team_display_label"],
                          "Green Team")
         page = application_lattice_simulation.render_comparison(report)
@@ -1460,7 +1459,7 @@ vm.runInThisContext(script);
         self.assertIn("Last HOLD triggers: Peak exceeded the trip limit.", page)
         self.assertIn("Current release blockers: None", page)
         self.assertIn("Calm ticks remaining: 2", page)
-        self.assertIn("A rapid increase was detected in electric.", page)
+        self.assertIn("A rapid increase was detected in gas.", page)
 
     def test_application_overview_counts_holds_including_after_initial_idle(self):
         report = application_lattice_simulation.build_comparison(("energy-water",), [0, 1, 2])

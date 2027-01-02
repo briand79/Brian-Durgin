@@ -15,18 +15,18 @@ from sol_ai_lattice import SECTORS, SolAILattice, validate_ratio
 SCENARIOS = {
     "energy-water": {
         "label": "Energy and water",
-        "description": "Explore a hypothetical electric-sector stress and modeled cascades.",
-        "sector": "electric",
+        "description": "Explore a hypothetical gas-sector stress and modeled cascades.",
+        "sector": "gas",
     },
     "emergency-planning": {
         "label": "Emergency planning",
         "description": "Explore a hypothetical hospital-sector stress and recovery.",
-        "sector": "hospitals",
+        "sector": "hospital",
     },
     "it-networks": {
         "label": "IT networks",
-        "description": "Use the transport/comms sector as a hypothetical communications stress proxy.",
-        "sector": "transport_comms",
+        "description": "Use the comms sector as a hypothetical communications stress proxy.",
+        "sector": "comms",
     },
     "research-training": {
         "label": "Research and training",
