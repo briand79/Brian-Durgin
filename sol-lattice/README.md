@@ -14,7 +14,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 1 tracked files and 61 tracked subfolders.
+This folder contains 1 tracked files and 62 tracked subfolders.
 
 ## Index
 
@@ -24,6 +24,7 @@ This folder contains 1 tracked files and 61 tracked subfolders.
 - [comega-boot-experimental/](comega-boot-experimental/README.md)
 - [comega-simulator-os-2027-01-01/](comega-simulator-os-2027-01-01/README.md)
 - [cosim-f1-status-bit-fix-2027-01-02/](cosim-f1-status-bit-fix-2027-01-02/README.md)
+- [full-overview-2027-01-02/](full-overview-2027-01-02/README.md)
 - [galactus255-255node-network-soak-2027-01-01/](galactus255-255node-network-soak-2027-01-01/README.md)
 - [galactus255-a149-option-c-application-2026-12-31/](galactus255-a149-option-c-application-2026-12-31/README.md)
 - [galactus255-a149-reference-rig-2026-12-31/](galactus255-a149-reference-rig-2026-12-31/README.md)

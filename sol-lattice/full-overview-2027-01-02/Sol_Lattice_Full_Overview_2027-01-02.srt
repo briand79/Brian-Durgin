@@ -1,0 +1,299 @@
+1
+00:00:00,450 --> 00:00:04,945
+This is Sol Lattice AI Omega Prime, designed by Brian Joseph Durgin.
+
+2
+00:00:04,971 --> 00:00:10,233
+It brings together a connected lattice of 255 nodes, a software foundation,
+
+3
+00:00:10,233 --> 00:00:14,812
+programmable chip designs, and simulators that let people explore the whole system.
+
+4
+00:00:16,033 --> 00:00:19,569
+The lattice models fifteen sectors, from water, sewer,
+
+5
+00:00:19,569 --> 00:00:23,374
+and public safety to transport, housing, and the natural environment.
+
+6
+00:00:23,555 --> 00:00:26,193
+Each sector has its own parameters and limits.
+
+7
+00:00:26,329 --> 00:00:30,721
+The simulation shows how one fault can spread to other sectors, while weather events,
+
+8
+00:00:30,721 --> 00:00:34,677
+affected populations, and supply movements are recorded along the way.
+
+9
+00:00:35,783 --> 00:00:40,136
+When a sector comes under stress, the core advisory model enters a hold state.
+
+10
+00:00:40,198 --> 00:00:43,840
+Three consecutive calm ticks are required before that hold clears,
+
+11
+00:00:43,840 --> 00:00:46,110
+and a reset cannot bypass the rule.
+
+12
+00:00:46,114 --> 00:00:50,788
+The Zero Barrier models extend this stability work to people, markets, and banking.
+
+13
+00:00:51,992 --> 00:00:56,689
+The Eight Laws gate and the Cage verifier reject actions that break the system's rules.
+
+14
+00:00:56,799 --> 00:01:01,913
+A proposal also needs seven votes from eleven voting seats and explicit operator approval.
+
+15
+00:01:02,025 --> 00:01:04,954
+The voting seats represent ecology, engineering,
+
+16
+00:01:04,954 --> 00:01:09,306
+Indigenous stewardship, agriculture, ethics, and an at-large member.
+
+17
+00:01:09,323 --> 00:01:13,520
+Four additional seats handle stopping, records, monitoring, and succession.
+
+18
+00:01:14,867 --> 00:01:18,545
+At the board input, a message must pass two independent checks:
+
+19
+00:01:18,545 --> 00:01:21,790
+authenticated encryption and a post-quantum digital signature.
+
+20
+00:01:22,007 --> 00:01:26,848
+The encryption design includes AES-256-GCM and ChaCha20-Poly1305.
+
+21
+00:01:28,924 --> 00:01:31,407
+The signature verification uses ML-DSA-87.
+
+22
+00:01:33,079 --> 00:01:35,138
+Failing either check keeps the message out.
+
+23
+00:01:35,138 --> 00:01:38,383
+An entropy conditioner adds health tests to the randomness path.
+
+24
+00:01:39,575 --> 00:01:43,194
+Galactus 255 turns these rules into hardware logic
+
+25
+00:01:43,194 --> 00:01:47,808
+for the Lattice ECP5-5G, a field-programmable chip.
+
+26
+00:01:47,835 --> 00:01:51,723
+Clock-domain synchronizers move signals safely between clock regions.
+
+27
+00:01:51,918 --> 00:01:55,108
+Host drivers, the STM32 support code,
+
+28
+00:01:55,108 --> 00:01:58,996
+and the four-layer adapter card design connect the chip to its surrounding interfaces.
+
+29
+00:01:59,394 --> 00:02:03,615
+Tamper monitoring and verified key erasure are reflected in the status registers.
+
+30
+00:02:05,033 --> 00:02:08,636
+An operator token model represents the smart card used for approval.
+
+31
+00:02:08,781 --> 00:02:15,205
+Its bridge splits and reassembles large signatures, including a 2,512-byte hash-based signature.
+
+32
+00:02:15,412 --> 00:02:20,645
+Record seals use SHA-256, so changes to stored records can be detected.
+
+33
+00:02:20,852 --> 00:02:24,764
+Replay and expiration checks keep old messages from being accepted again.
+
+34
+00:02:25,908 --> 00:02:30,725
+Ethernet and the IP gateway carry messages between host software and the chip design.
+
+35
+00:02:30,811 --> 00:02:34,656
+Nodes are numbered one through two fifty-five across six address bands,
+
+36
+00:02:34,656 --> 00:02:36,294
+and node zero is reserved.
+
+37
+00:02:36,501 --> 00:02:39,418
+The full network simulation covers quorum faults,
+
+38
+00:02:39,418 --> 00:02:42,818
+replay rejection, and a network split followed by recovery.
+
+39
+00:02:44,200 --> 00:02:48,374
+Quantum Nine Prime models nine states and provides advice to the wider system.
+
+40
+00:02:48,471 --> 00:02:52,079
+Its packages include a nine-unit hardware model, parity grids,
+
+41
+00:02:52,079 --> 00:02:55,383
+and decoders for shift, phase, and erasure faults.
+
+42
+00:02:55,507 --> 00:02:59,681
+Invalid inputs are rejected or blocked by a wrapper that closes on failure.
+
+43
+00:02:59,888 --> 00:03:04,371
+This is a software and hardware-logic simulation, not a physical quantum computer.
+
+44
+00:03:05,700 --> 00:03:08,683
+Plane Base Omega is the C foundation of the Plane.
+
+45
+00:03:08,745 --> 00:03:12,186
+C Omega opens an operator console on Windows, Mac,
+
+46
+00:03:12,186 --> 00:03:14,895
+or Linux, and bundles all three browser simulators.
+
+47
+00:03:15,281 --> 00:03:19,240
+The same C foundation also runs inside the browser through Web Assembly.
+
+48
+00:03:19,400 --> 00:03:23,931
+Clean Omega code follows Brian's strict formatting rules for a minimal code style.
+
+49
+00:03:25,158 --> 00:03:27,861
+The training simulator includes three facilities:
+
+50
+00:03:27,861 --> 00:03:31,725
+a power plant, a water treatment plant, and a wastewater plant.
+
+51
+00:03:31,775 --> 00:03:36,608
+Across seventeen departments and fifty-four drills, trainees can respond to alarms,
+
+52
+00:03:36,608 --> 00:03:41,151
+compare scenarios, replay incidents, hand over a shift, and print a report.
+
+53
+00:03:41,263 --> 00:03:43,913
+Clear explanations show why a request was refused.
+
+54
+00:03:45,325 --> 00:03:47,813
+People can open the simulator directly in a browser
+
+55
+00:03:47,813 --> 00:03:50,844
+on a phone or a laptop, or save it to run offline.
+
+56
+00:03:51,037 --> 00:03:55,949
+The installable web app works on iPhone through Safari, and Android has its own app packaging.
+
+57
+00:03:56,144 --> 00:03:58,394
+A separate bridge connects the phone simulator
+
+58
+00:03:58,394 --> 00:04:01,270
+to the simulated chip and streams telemetry back.
+
+59
+00:04:02,450 --> 00:04:06,148
+The repository also contains financial and identity prototypes.
+
+60
+00:04:06,507 --> 00:04:08,971
+A Bitcoin adapter works with test networks,
+
+61
+00:04:08,971 --> 00:04:13,026
+and the XRP Ledger binding applies the Eight Laws to proposed transactions.
+
+62
+00:04:13,555 --> 00:04:17,745
+The payment-card simulation enforces a sixteen-bit transaction counter,
+
+63
+00:04:17,745 --> 00:04:21,622
+while the common access card reader model inspects identity-card data.
+
+64
+00:04:22,742 --> 00:04:26,099
+Verification combines formal proofs, fault injection,
+
+65
+00:04:26,099 --> 00:04:28,677
+and tests that compare software with the hardware design.
+
+66
+00:04:28,775 --> 00:04:32,442
+The latest full-stack co-simulation passed all sixty-six checks,
+
+67
+00:04:32,442 --> 00:04:36,604
+including the fix that reports a completed key erasure in the top-level status.
+
+68
+00:04:36,823 --> 00:04:39,346
+Automated GitHub workflows rerun tests,
+
+69
+00:04:39,346 --> 00:04:42,461
+and file indexes and checksums keep the packages organized.
+
+70
+00:04:43,908 --> 00:04:47,249
+Today, Sol Lattice is a collection of designs and simulations.
+
+71
+00:04:47,775 --> 00:04:51,454
+Building and flashing physical hardware, creating production keys,
+
+72
+00:04:51,454 --> 00:04:53,842
+and deploying the system remain future steps.
+
+73
+00:04:53,954 --> 00:04:57,627
+Explore the simulators and the source code on Brian Durgin's GitHub.
+
+74
+00:04:57,680 --> 00:04:59,687
+Design by Brian Joseph Durgin.
+
+75
+00:04:59,715 --> 00:05:02,151
+Code by Muse, built with help from @grok.
