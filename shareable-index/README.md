@@ -29,7 +29,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 239 tracked files and 0 tracked subfolders.
+This folder contains 240 tracked files and 0 tracked subfolders.
 
 ## Index
 
@@ -80,6 +80,7 @@ There are no tracked subfolders.
 - [comega-simulator-os-2027-01-01-489f0592bb29-p1.md](comega-simulator-os-2027-01-01-489f0592bb29-p1.md)
 - [compatibility-6870a4b506ba-p1.md](compatibility-6870a4b506ba-p1.md)
 - [concept-art-3ad0556168d9-p1.md](concept-art-3ad0556168d9-p1.md)
+- [cosim-f1-status-bit-fix-2027-01-02-d0f9a266e388-p1.md](cosim-f1-status-bit-fix-2027-01-02-d0f9a266e388-p1.md)
 - [crypto_complete_2026-12-19-6d39810ce723-p1.md](crypto_complete_2026-12-19-6d39810ce723-p1.md)
 - [D_OS_AI_HIL-33d26318fae6-p1.md](D_OS_AI_HIL-33d26318fae6-p1.md)
 - [D_OS_AI_HIL_nested-56308380457e-p1.md](D_OS_AI_HIL_nested-56308380457e-p1.md)
