@@ -293,11 +293,11 @@ def test_existing_sector_model_matches_new_page(js):
     end = body.index("function makeReport")
     model = body[start:end]
     inputs = []
-    base = {s: 1 for s in ["electric", "water", "sewer", "trash", "gas", "hospitals", "police", "fire", "military", "transport_comms", "housing", "plants", "organics", "rocks", "atmosphere"]}
+    base = {s: 1 for s in ["water", "sewer", "trash", "gas", "hospital", "police", "fire", "military", "transport", "comms", "housing", "plants", "organics", "rocks", "atmosphere"]}
     inputs.append(dict(base))
     inputs.append(dict(base, military=2))
-    inputs.append(dict(base, electric=3, plants=0.2))
-    inputs.append(dict(base, hospitals=1.4, gas=5))
+    inputs.append(dict(base, water=3, plants=0.2))
+    inputs.append(dict(base, hospital=1.4, gas=5))
     driver = "const sectors_model = (function(){" + model + "; return {simulate, fourStage};})();\n" + \
         "const inputs = " + json.dumps(inputs) + ";\n" + \
         "const out = [];\n" + \
