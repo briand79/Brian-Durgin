@@ -22,7 +22,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 3 tracked files and 0 tracked subfolders.
+This folder contains 4 tracked files and 0 tracked subfolders.
 
 ## Index
 
@@ -34,6 +34,7 @@ There are no tracked subfolders.
 
 - [build-android-apk.yml](build-android-apk.yml)
 - [build-ios.yml](build-ios.yml)
+- [generate-gradle-wrapper.yml](generate-gradle-wrapper.yml)
 - [README.md](README.md)
 
 ## Notes
