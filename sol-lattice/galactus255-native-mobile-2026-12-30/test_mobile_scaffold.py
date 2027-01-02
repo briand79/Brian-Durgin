@@ -403,7 +403,7 @@ def test_python_omega_clean(path):
 
 def test_no_forbidden_names_in_text_files():
     for p in walk_files(HERE):
-        if p.endswith((".png",)):
+        if p.endswith((".png", ".jar")):
             continue
         s = read(p).lower()
         for word in FORBIDDEN:

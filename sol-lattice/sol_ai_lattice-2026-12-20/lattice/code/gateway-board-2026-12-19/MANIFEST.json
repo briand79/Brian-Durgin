@@ -117,13 +117,13 @@
   },
   {
    "path": "tests/test_gateway_board.py",
-   "bytes": 7182,
-   "sha256": "efb91559021152914cdb930e75198ddfb8e4d167745328f543122817f86c8aab"
+   "bytes": 7374,
+   "sha256": "612309ce262d447e4a3627c0b48df4b024ba382d6890a124e3fd2f27592fe4b6"
   },
   {
    "path": "wireguard/gateway_wireguard.py",
-   "bytes": 3998,
-   "sha256": "361586b92b6f3387e49f8b8dcae61f6d8f7fc38fe29c39b419c799130a49111d"
+   "bytes": 3986,
+   "sha256": "8b0fd36c8f9c70986d075e99bc68245cfb50f5dfadc4d99748d4be162b6cf5a0"
   },
   {
    "path": "wireguard/wg-hub.conf.example",

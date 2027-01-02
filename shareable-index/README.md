@@ -29,7 +29,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 238 tracked files and 0 tracked subfolders.
+This folder contains 239 tracked files and 0 tracked subfolders.
 
 ## Index
 
@@ -76,6 +76,7 @@ There are no tracked subfolders.
 - [code-e7867b3e6580-p1.md](code-e7867b3e6580-p1.md)
 - [coding-inventories-2026-12-31-12c241a642a6-p1.md](coding-inventories-2026-12-31-12c241a642a6-p1.md)
 - [combined_run_fuchs_eh_2026-12-26-fa9754821138-p1.md](combined_run_fuchs_eh_2026-12-26-fa9754821138-p1.md)
+- [comega-boot-experimental-7ccbc821ae50-p1.md](comega-boot-experimental-7ccbc821ae50-p1.md)
 - [comega-simulator-os-2027-01-01-489f0592bb29-p1.md](comega-simulator-os-2027-01-01-489f0592bb29-p1.md)
 - [compatibility-6870a4b506ba-p1.md](compatibility-6870a4b506ba-p1.md)
 - [concept-art-3ad0556168d9-p1.md](concept-art-3ad0556168d9-p1.md)
