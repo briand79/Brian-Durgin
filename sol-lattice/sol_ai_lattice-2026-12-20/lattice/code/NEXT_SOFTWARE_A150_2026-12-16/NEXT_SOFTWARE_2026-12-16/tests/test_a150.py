@@ -52,10 +52,20 @@ class TestHilSim(unittest.TestCase):
 
     def test_route_gate(self):
         board = SimulatedBoard(act=1)
-        self.assertFalse(board.route(0 + 8, False, 11)["allow"])
-        self.assertFalse(board.route(8, True, 6)["allow"])
-        self.assertTrue(board.route(8, True, 7)["allow"])
-        self.assertFalse(board.route(256, True, 11)["allow"])
+        self.assertFalse(board.route(0 + 8, True, False, 11)["allow"])
+        self.assertFalse(board.route(8, True, True, 6)["allow"])
+        self.assertTrue(board.route(8, True, True, 7)["allow"])
+        self.assertFalse(board.route(256, True, True, 11)["allow"])
+
+    def test_route_requires_both_aead_and_signature(self):
+        board = SimulatedBoard(act=1)
+        aead_only = board.route(8, True, False, 11)
+        self.assertFalse(aead_only["allow"])
+        self.assertEqual(aead_only["reason"], "signature required")
+        signature_only = board.route(8, False, True, 11)
+        self.assertFalse(signature_only["allow"])
+        self.assertEqual(signature_only["reason"], "AEAD required")
+        self.assertFalse(board.route(8, False, False, 11)["allow"])
 
     def test_power_loss_keeps_committed(self):
         board = SimulatedBoard(act=168)

@@ -78,11 +78,19 @@ class TestA152(unittest.TestCase):
                 canonical_envelope(*args)
 
     def test_zero_barrier_no_control(self):
-        for sector in ("power", "water", "gas", "sewer", "airports"):
+        for sector in ("water", "sewer", "trash", "gas", "housing",
+                       "plants", "organics", "rocks", "atmosphere"):
+            result = zero_barrier_observe(sector, 0)
+            self.assertFalse(result["control"])
+            self.assertEqual(result["mode"], "records_only")
+        for sector in ("hospital", "police", "fire", "military",
+                       "transport", "comms"):
             self.assertFalse(zero_barrier_observe(sector, 0)["control"])
-        result = zero_barrier_observe("postal", 606)
+        result = zero_barrier_observe("transport", 606)
         self.assertTrue(16 <= result["act"] <= 95)
         self.assertFalse(result["control"])
+        with self.assertRaises(ValueError):
+            zero_barrier_observe("power", 0)
 
     def test_config_guard(self):
         good = {"storage": "nvme", "stm32_runtime": "bare_metal", "gateway_254": "fail_closed", "keys": "USER_SUPPLY", "actions": []}
