@@ -69,11 +69,13 @@ class SimulatedBoard:
         self.volatile = []
         return moved
 
-    def route(self, act, sig_ok, votes):
+    def route(self, act, aead_ok, sig_ok, votes):
         self._require_live()
         band = band_for_act(act)
         if band == "Loopback":
             return {"allow": False, "reason": "loopback only"}
+        if not aead_ok:
+            return {"allow": False, "reason": "AEAD required"}
         if not sig_ok:
             return {"allow": False, "reason": "signature required"}
         if votes < 7:

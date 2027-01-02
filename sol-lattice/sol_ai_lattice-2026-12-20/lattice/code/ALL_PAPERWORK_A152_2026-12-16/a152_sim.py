@@ -109,10 +109,24 @@ class Ledger:
         return head == self.head
 
 
+SECTORS = (
+    "water", "sewer", "trash", "gas", "hospital",
+    "police", "fire", "military", "transport", "comms",
+    "housing", "plants", "organics", "rocks", "atmosphere",
+)
+RECORDS_ONLY_SECTORS = frozenset((
+    "water", "sewer", "trash", "gas", "housing",
+    "plants", "organics", "rocks", "atmosphere",
+))
+OBSERVATION_ONLY_SECTORS = frozenset((
+    "hospital", "police", "fire", "military", "transport", "comms",
+))
+
+
 def zero_barrier_observe(sector, prefix):
-    if sector in ("power", "water", "gas", "sewer", "airports", "core", "other"):
+    if sector in RECORDS_ONLY_SECTORS:
         return {"sector": sector, "band": "Restoration", "mode": "records_only", "control": False}
-    if sector in ("finance", "postal", "telephone", "transport", "emergency"):
+    if sector in OBSERVATION_ONLY_SECTORS:
         if type(prefix) is not int or prefix < 0:
             raise ValueError("prefix")
         return {"sector": sector, "act": 16 + (prefix % 80), "band": "Monitoring", "mode": "observation_only", "control": False}
