@@ -74,10 +74,10 @@ class StartupShutdownTests(unittest.TestCase):
     def test_operator_refusal_present(self):
         self.assertIn("HOLD_REFUSED", self.phases())
 
-    def test_crystal_loss_to_15_ledger(self):
-        values = [entry["ledger_gw"] for entry in self.log if entry["crystals_alive"] == 15]
+    def test_crystal_loss_to_19_ledger(self):
+        values = [entry["ledger_gw"] for entry in self.log if entry["crystals_alive"] == 19]
         self.assertTrue(values)
-        self.assertAlmostEqual(values[0], 49.200313, places=6)
+        self.assertAlmostEqual(values[0], 53.067062, places=6)
 
     def test_crystal_loss_to_8_ledger(self):
         values = [entry["ledger_gw"] for entry in self.log if entry["crystals_alive"] == 8]
@@ -88,8 +88,8 @@ class StartupShutdownTests(unittest.TestCase):
         self.assertIn("DEGRADED_CRYSTAL", self.phases())
 
     def test_crystals_restored_in_simulation(self):
-        self.assertEqual(self.summary["final_crystals_alive"], 16)
-        self.assertAlmostEqual(self.summary["ledger_gw"], 50.167, places=6)
+        self.assertEqual(self.summary["final_crystals_alive"], 20)
+        self.assertAlmostEqual(self.summary["ledger_gw"], 54.03375, places=6)
 
     def test_scram_present_and_latched(self):
         self.assertEqual(self.summary["scram_ticks"], 15)
@@ -145,7 +145,7 @@ class StartupShutdownTests(unittest.TestCase):
         self.assertTrue(entry["bubble_claim"])
 
     def test_ledger_formula(self):
-        self.assertAlmostEqual(ledger_gw(16), 50.167, places=9)
+        self.assertAlmostEqual(ledger_gw(20), 54.03375, places=9)
         self.assertAlmostEqual(ledger_gw(0), 34.7, places=9)
 
     def test_zero_point_energy(self):
