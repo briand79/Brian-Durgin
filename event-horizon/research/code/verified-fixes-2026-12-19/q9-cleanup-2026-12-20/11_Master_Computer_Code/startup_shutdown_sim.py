@@ -8,8 +8,8 @@ HBAR = 1.054571817e-34
 C_LIGHT = 299792458.0
 RHO_NEED_REF = 1.73e40
 RING_GW = 34.7
-CRYSTAL_TOTAL_GW = 15.467
-CRYSTAL_COUNT = 16
+CRYSTAL_TOTAL_GW = 19.33375
+CRYSTAL_COUNT = 20
 SAFE_MIN_GAP_NM = 30.0
 START_GAP_NM = 100.0
 MAX_GAP_NM = 1000.0
@@ -61,7 +61,7 @@ def casimir_pressure(gap_nm):
 class Plant:
     gap_nm: float = START_GAP_NM
     ring_rpm: float = 0.0
-    crystals_alive: int = 16
+    crystals_alive: int = 20
     vacuum_ok: bool = True
     fork_drift_hz: float = 0.0
     speed_fraction_c: float = 1.0
@@ -269,13 +269,13 @@ def scenario_inputs(tick, plant):
         plant.vacuum_ok = True
         inputs.event = "VACUUM_RESTORED_RECOVERY"
     elif tick == 51:
-        plant.crystals_alive = 15
-        inputs.event = "CRYSTAL_LOSS_16_TO_15"
+        plant.crystals_alive = 19
+        inputs.event = "CRYSTAL_LOSS_20_TO_19"
     elif tick == 53:
         plant.crystals_alive = 8
-        inputs.event = "CRYSTAL_LOSS_15_TO_8"
+        inputs.event = "CRYSTAL_LOSS_19_TO_8"
     elif tick == 59:
-        plant.crystals_alive = 16
+        plant.crystals_alive = 20
         inputs.event = "SIMULATED_CRYSTAL_STATIONS_RESTORED"
     elif tick == 63:
         inputs.operator_permission = False
