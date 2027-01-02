@@ -1,0 +1,14 @@
+{
+  "public_key_length": 2592,
+  "signature_length": 4627,
+  "findings_refused_at_host": 3,
+  "standard_cases_checked": 230,
+  "standard_verdict_changes": 0,
+  "full_cases_checked": 301,
+  "refused_at_host_wrong_length": 7,
+  "admitted_outcome_unchanged": 279,
+  "not_presentable_mu": 15,
+  "malformed_length_refusals": 9,
+  "filed_record_files_checked": 32,
+  "filed_record_files_matching": 32
+}
