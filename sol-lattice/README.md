@@ -14,7 +14,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 1 tracked files and 58 tracked subfolders.
+This folder contains 1 tracked files and 59 tracked subfolders.
 
 ## Index
 
@@ -72,6 +72,7 @@ This folder contains 1 tracked files and 58 tracked subfolders.
 - [galactus255-zeroize-proof-attack-2026-12-31/](galactus255-zeroize-proof-attack-2026-12-31/README.md)
 - [mldsa87-host-length-validation-2027-01-02/](mldsa87-host-length-validation-2027-01-02/README.md)
 - [q9-advisory-failclosed-2026-12-31/](q9-advisory-failclosed-2026-12-31/README.md)
+- [q9-fault-correction-verification-2027-01-02/](q9-fault-correction-verification-2027-01-02/README.md)
 - [q9-nine-unit-rtl-model-2026-12-31/](q9-nine-unit-rtl-model-2026-12-31/README.md)
 - [q9-phase-fault-rtl-2027-01-01/](q9-phase-fault-rtl-2027-01-01/README.md)
 - [q9-qec-rtl-decoder-2026-12-31/](q9-qec-rtl-decoder-2026-12-31/README.md)

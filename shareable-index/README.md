@@ -29,7 +29,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 236 tracked files and 0 tracked subfolders.
+This folder contains 238 tracked files and 0 tracked subfolders.
 
 ## Index
 
@@ -186,6 +186,7 @@ There are no tracked subfolders.
 - [master_foldin_2026-12-19-0812bba8ef3e-p1.md](master_foldin_2026-12-19-0812bba8ef3e-p1.md)
 - [master_foldins_2026-12-20-3ecb06312e50-p1.md](master_foldins_2026-12-20-3ecb06312e50-p1.md)
 - [master_merge_2026-12-19-3a2a9a210f83-p1.md](master_merge_2026-12-19-3a2a9a210f83-p1.md)
+- [mldsa87-host-length-validation-2027-01-0-682f28209e59-p1.md](mldsa87-host-length-validation-2027-01-0-682f28209e59-p1.md)
 - [negative_source_checks_2026-12-27-85da6dc4c8bc-p1.md](negative_source_checks_2026-12-27-85da6dc4c8bc-p1.md)
 - [networking_complete_2026_12_19-c8779ecd5bf7-p1.md](networking_complete_2026_12_19-c8779ecd5bf7-p1.md)
 - [neutron_transport_tbr_2026-12-20-18063958090d-p1.md](neutron_transport_tbr_2026-12-20-18063958090d-p1.md)
@@ -226,6 +227,7 @@ There are no tracked subfolders.
 - [q9-02eea3c5a62c-areas.md](q9-02eea3c5a62c-areas.md)
 - [q9-02eea3c5a62c-p1.md](q9-02eea3c5a62c-p1.md)
 - [q9-advisory-failclosed-2026-12-31-d9037abeabdb-p1.md](q9-advisory-failclosed-2026-12-31-d9037abeabdb-p1.md)
+- [q9-fault-correction-verification-2027-01-eb098dd76e04-p1.md](q9-fault-correction-verification-2027-01-eb098dd76e04-p1.md)
 - [q9-nine-unit-rtl-model-2026-12-31-822d2ee0f140-p1.md](q9-nine-unit-rtl-model-2026-12-31-822d2ee0f140-p1.md)
 - [q9-phase-fault-rtl-2027-01-01-7c7560422eaf-p1.md](q9-phase-fault-rtl-2027-01-01-7c7560422eaf-p1.md)
 - [q9-qec-rtl-decoder-2026-12-31-824f2ae2afe6-p1.md](q9-qec-rtl-decoder-2026-12-31-824f2ae2afe6-p1.md)
