@@ -88,9 +88,11 @@ event-horizon-part-01.zip,audits/gate08-prefab-2026-12-20/test_output.txt,3453,a
 event-horizon-part-02.zip,cheat-sheets/ECLIPSE_FORMULA_ORIGIN_2026-08-13.md,966,75562cca5ff96fb36b67b7e87ff3d28eb1f1c4525fc540030301873b0a750feb
 event-horizon-part-02.zip,cheat-sheets/EVENT_HORIZON_ADVANCED_TEST_AND_FIXES_2026-12-19.md,13331,39b984556fa34fca38d9ff87f3a34a3459ae1058ce729f7c91c8814f80dce48d
 event-horizon-part-02.zip,cheat-sheets/EVENT_HORIZON_COMPLETE_2026-12-19.md,617873,26e5e79120c82c4a8c2e20c500a874bce03546772d40e9fb37038061b80c3909
-event-horizon-part-02.zip,cheat-sheets/EVENT_HORIZON_HOLES_AUDIT_2026-12-19.md,7692,eb8975fec36f864d6390543cd7075ae29e8ea96fbe6c89f73a06fdda3bbad50c
+event-horizon-part-02.zip,cheat-sheets/EVENT_HORIZON_HOLES_AUDIT_2026-12-19.md,7878,25818f4d3e4a6a078e6980e15bb08a8510c3cdfe1afb57d1a3e5a1d277442c31
+event-horizon-part-02.zip,cheat-sheets/EVENT_HORIZON_HOLES_AUDIT_LEDGER_UPDATE_2027-01-02.md,1178,deb0fae83c6eb4c74571b72c38ce7c8c4c407a99232f95c12782776dfb83edf6
+event-horizon-part-02.zip,cheat-sheets/EVENT_HORIZON_HOLES_AUDIT_RECONCILIATION_2027-01-02.md,3990,8b0759efedea8086bc352643a45d0b82565c454ff0275135432f9ce0e341165c
 event-horizon-part-02.zip,cheat-sheets/GATE_07_RESEARCH_CHEAT_SHEET.md,4304,56b3f5dd3ee37f835e6a131d15fb3ab765c64db6977f43a952671e05a22e20ce
-event-horizon-part-02.zip,cheat-sheets/README.md,1749,df21b922bae0daa3341d4c0145d75fc609ba5b4b9dd3743bb7a4478b38002050
+event-horizon-part-02.zip,cheat-sheets/README.md,1978,b2d99651b78950b30932b737cedd5075ea1b4d967ee9a7e7f668d65d18c5593f
 event-horizon-part-02.zip,cheat-sheets/RUN_ME.py,545,ecb7f94e6b47328a9f69020d4cb3386e912e8f5e9af88fc110f04ed966a644e1
 event-horizon-part-02.zip,cheat-sheets/shortcuts.md,867,b321a919972954691b2f84952bdf11f637826b460413836e12b30c5a00cd8b34
 event-horizon-part-02.zip,cheat-sheets/start-here.md,1203,b4fa2751f36b350c94abed7ec43282f0f408ab77d6f4e6a7c775bc2702fa9bd8
@@ -610,7 +612,7 @@ event-horizon-part-02.zip,code/verified-fixes-2026-12-19/09_Tests_Verification/R
 event-horizon-part-02.zip,code/verified-fixes-2026-12-19/09_Tests_Verification/VERIFICATION_CASIMIR_PLATES_NITROGEN_2026-12-16.txt,887,4d551f96e39288ba219fa7099ae9cffa7ad282247f827bf6ea202a3a0b3ec1f6
 event-horizon-part-02.zip,code/verified-fixes-2026-12-19/09_Tests_Verification/verify_002_casimir_plates_nitrogen.py,3011,ae39aa4050d6f987f804ef330465afa42c604f211f2c4ed7ba37f52de33dcb26
 event-horizon-part-02.zip,code/verified-fixes-2026-12-19/09_Tests_Verification/verify_002_vacuum.py,525,0b32a03453713358a3c937c4eb24d78949d6f8a603cbe658081bacd2e16ed999
-event-horizon-part-02.zip,code/verified-fixes-2026-12-19/11_Master_Computer_Code/README.md,1384,39d93a3a88252afca210e1a8b8ea71ef83f03a593f520d501c792e727883c997
+event-horizon-part-02.zip,code/verified-fixes-2026-12-19/11_Master_Computer_Code/README.md,1731,dd79424274cca19e7a071349fe7e1cc42d5575dedc29c7ea6dcce54217940f13
 event-horizon-part-02.zip,code/verified-fixes-2026-12-19/11_Master_Computer_Code/event_horizon_002.py,7758,4dbd69de455a45d5fe79ce3e5000481409b4653307b686eea47f8ffe2d1445fb
 event-horizon-part-02.zip,code/verified-fixes-2026-12-19/11_Master_Computer_Code/event_horizon_002_all.py,19866,b6038315f6708b602d7e4956a25973ae4dda240ad00ac91c1088b55242a64a80
 event-horizon-part-02.zip,code/verified-fixes-2026-12-19/11_Master_Computer_Code/master_computer_solver.c,3223,6e4549c2dcff865192acab77b616dfbdcfedb9bb34b393c6da996e9d77ded200
@@ -630,9 +632,9 @@ event-horizon-part-02.zip,code/verified-fixes-2026-12-19/local/README.md,970,15c
 event-horizon-part-02.zip,code/verified-fixes-2026-12-19/local/STEERING_COUPLING_SPIN_NUMBERS.json,10114,65a2db6304c0699e8a95533210faa107214f24aba62130e5e694dfc210d90741
 event-horizon-part-02.zip,code/verified-fixes-2026-12-19/local/steering_spin.py,8361,01d4498df983f46be2c0adff6b23964d1c7e91cf24b3fbc16bec4e305286e82d
 event-horizon-part-02.zip,code/verified-fixes-2026-12-19/q9-cleanup-2026-12-20/11_Master_Computer_Code/README.md,1090,6f17cbca6a17356f87e7dac6aba996416ad7e875992bcaf2b1f0faabaa90be9a
-event-horizon-part-02.zip,code/verified-fixes-2026-12-19/q9-cleanup-2026-12-20/11_Master_Computer_Code/startup_shutdown_sim.c,3964,7de9612633a55e96c70c16220cae044a4c4c180991191e2dde93045788ac895e
-event-horizon-part-02.zip,code/verified-fixes-2026-12-19/q9-cleanup-2026-12-20/11_Master_Computer_Code/startup_shutdown_sim.py,11881,66244072fe844fa607a21f65a92dc75eddba4ac8c3d5823ff2678851a593fc95
-event-horizon-part-02.zip,code/verified-fixes-2026-12-19/q9-cleanup-2026-12-20/11_Master_Computer_Code/test_startup_shutdown_sim.py,7444,eb418bd407a156da78210638984b7b9df5bd8631b1c1b1b7ca02496e6d09789f
+event-horizon-part-02.zip,code/verified-fixes-2026-12-19/q9-cleanup-2026-12-20/11_Master_Computer_Code/startup_shutdown_sim.c,3960,012225933f62ef462700d1dafbd038ffda7705527d4f3c53735b047879d05dfc
+event-horizon-part-02.zip,code/verified-fixes-2026-12-19/q9-cleanup-2026-12-20/11_Master_Computer_Code/startup_shutdown_sim.py,11883,35fb03b35a0297d2c12fcbc373d514134f4f65761ccbb4b25b50ea6d8d5b00d3
+event-horizon-part-02.zip,code/verified-fixes-2026-12-19/q9-cleanup-2026-12-20/11_Master_Computer_Code/test_startup_shutdown_sim.py,7448,52fc86e10d7b6ed19c6102206037114863bf32644ac2590e1adcada1952fd297
 event-horizon-part-02.zip,code/verified-fixes-2026-12-19/q9-cleanup-2026-12-20/Q9_CLEANUP_RECORD_2026-12-20.md,1621,1801041bed3037d7211d195dda6630f33680caf37be670d49be446719b65361e
 event-horizon-part-02.zip,code/verified-fixes-2026-12-19/q9-cleanup-2026-12-20/README.md,1181,c400f8410163d7eda29176641b181890d85e14a05fc4b36069e4ac83b9fc81b7
 event-horizon-part-02.zip,code/verified-fixes-2026-12-19/q9-cleanup-2026-12-20/after_q9_cleanup_results.json,12488,32e59f3bd0c2400d792bb8aa24ba229343dd08310fbf3ec547604de326601d33
