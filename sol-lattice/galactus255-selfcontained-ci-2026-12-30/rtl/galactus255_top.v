@@ -158,6 +158,17 @@ module galactus255_top #(
         .votes(cr_votes), .round_open(cr_ro), .round_purpose(cr_rp), .round_task(cr_rt), .round_eff(cr_re), .round_no(cr_rno),
         .challenge(cr_chal), .action_id(cr_act), .digest(cr_dig), .auth_ctr(cr_actr), .auth_ok_cnt(cr_aok),
         .auth_fail_cnt(cr_afail), .vote_ok_cnt(cr_vok), .vote_bad_cnt(cr_vbad), .ev_valid(cr_evv), .ev_code(cr_evc), .ev_data(cr_evd));
+    // F1 fix (2027-01-02, ruling of Brian Durgin): cr_zd / cr_zv are levels that
+    // stay set until the next crypto command starts, so completion of a
+    // host-commanded zeroize is edge-detected into a one-cycle pulse for the
+    // red-team monitor's zeroized latch (STATUS bit 4). A zeroize that does not
+    // complete verified (cr_zv low) never pulses, so it cannot set the latch.
+    reg cr_zok_q;
+    always @(posedge clk) begin
+        if (rst) cr_zok_q <= 1'b0;
+        else     cr_zok_q <= cr_zd & cr_zv;
+    end
+    wire host_zeroize_done = (cr_zd & cr_zv) & ~cr_zok_q;
     // verified operator commands
     wire op_frzclr  = cr_ap && cr_acmd == 32'h0000_0001;
     wire op_stopclr = cr_ap && cr_acmd == 32'h0000_0002;
@@ -222,7 +233,7 @@ module galactus255_top #(
         .clk(clk), .rst(rst), .glitch_volt(glitch_volt), .glitch_clk(glitch_clk), .glitch_temp(glitch_temp),
         .mesh_ok(mesh_ok), .unknown_opcode(seq_unk), .undeclared_access(seq_undecl | bus_undecl),
         .rate_event(task_submit_raw | env_vv), .rate_limit(rt_rate), .drift_value(diag_drift),
-        .drift_limit(rt_drift_lim), .ext_allstop(env_allstop), .op_chip_ok(op_frzclr | op_stopclr),
+        .drift_limit(rt_drift_lim), .ext_allstop(env_allstop), .host_zeroize_done(host_zeroize_done), .op_chip_ok(op_frzclr | op_stopclr),
         .pin_ok(op_frzclr | op_stopclr), .freeze_clear_req(op_frzclr), .allstop_clear_req(op_stopclr),
         .quorum_ok(resume_quorum_ok), .alert_valid(rt_av), .alert_code(rt_code), .alert_sev(rt_sev),
         .frozen(rt_frozen), .all_stop(rt_allstop), .zeroize(rt_zero), .zeroized(rt_zeroized),

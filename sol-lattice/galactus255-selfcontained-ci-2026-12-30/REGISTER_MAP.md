@@ -98,6 +98,16 @@ Default node address **250** (Science band, 10.246.0.250, gateway 10.246.0.1). R
 | 16 | AEAD_RX_BUSY | 17 | KEY_STORE_SEALED |
 | 18 | PIN_LOCKED | | |
 
+Bit 4 ZEROIZED is the red-team monitor's sticky latch, and it is set by
+either zeroize path: the monitor's own severe-tamper zeroize, and a
+host-commanded crypto zeroize (CR_CMD 8) that completes — zeroize done
+(CR_STATUS bit 18) and zeroize verified (CR_STATUS bit 17) both set. A
+zeroize that does not complete verified never sets it. It clears only
+when all-stop clears (operator chip + PIN + 7-of-11 quorum, sensors
+quiet). Before the 2027-01-02 F1 fix (ruling of Brian Durgin) only the
+tamper path set this bit; see package
+`cosim-f1-status-bit-fix-2027-01-02`.
+
 ## CR_STATUS (0x61)
 
 | Bits | Field |

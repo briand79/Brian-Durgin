@@ -3,13 +3,13 @@
 module tb_redteam_monitor;
 `include "check.vh"
     reg clk=0, rst=1; always #5 clk=~clk;
-    reg gv=0, gc=0, gt=0, mesh=1, unk=0, und=0, rev=0, ext=0, opc=0, pin=0, fclr=0, sclr=0, qok=0;
+    reg gv=0, gc=0, gt=0, mesh=1, unk=0, und=0, rev=0, ext=0, opc=0, pin=0, fclr=0, sclr=0, qok=0, hzd=0;
     reg [15:0] rlim=16'd4, drift=0, dlim=16'd10000;
     wire av, frozen, allstop, zero, zeroized, mesh_in; wire [7:0] code; wire [1:0] sev; wire [15:0] status;
     wire [31:0] cnt; wire [3:0] gcnt;
     redteam_monitor #(.RATE_WINDOW_LOG2(8)) dut(.clk(clk),.rst(rst),.glitch_volt(gv),.glitch_clk(gc),.glitch_temp(gt),
         .mesh_ok(mesh),.unknown_opcode(unk),.undeclared_access(und),.rate_event(rev),.rate_limit(rlim),
-        .drift_value(drift),.drift_limit(dlim),.ext_allstop(ext),.op_chip_ok(opc),.pin_ok(pin),
+        .drift_value(drift),.drift_limit(dlim),.ext_allstop(ext),.host_zeroize_done(hzd),.op_chip_ok(opc),.pin_ok(pin),
         .freeze_clear_req(fclr),.allstop_clear_req(sclr),.quorum_ok(qok),.alert_valid(av),.alert_code(code),
         .alert_sev(sev),.frozen(frozen),.all_stop(allstop),.zeroize(zero),.zeroized(zeroized),
         .alert_status(status),.alert_count(cnt),.glitch_count(gcnt),.mesh_intact(mesh_in));

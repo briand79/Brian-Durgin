@@ -1,0 +1,18 @@
+PASS after reset: zeroized latch is 0
+PASS after reset: no all-stop, no freeze
+PASS host_zeroize_done pulse: zeroized latch sets
+PASS host pulse: all_stop stays 0
+PASS host pulse: frozen stays 0
+PASS host pulse: no zeroize output pulse emitted
+PASS latch sticky: still 1 ten cycles later
+PASS all-stop clear (op+PIN+quorum, quiet): host-set latch clears
+PASS after clear: all_stop 0
+PASS mesh break: all_stop + zeroized (severe path unchanged)
+PASS mesh break: exactly one zeroize pulse
+PASS mesh restored + clear: all_stop and latch clear
+PASS unknown opcode: freeze only, latch stays 0
+PASS freeze cleared by operator+PIN
+PASS host pulse after resume: latch sets again
+PASS final clear: latch 0
+RESULT tb_redteam_monitor_f1 pass=16 fail=0
+tb_redteam_monitor_f1.v:98: $finish called at 630000 (1ps)
