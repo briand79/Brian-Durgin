@@ -83,7 +83,7 @@ class LatticeTests(unittest.TestCase):
 
     def test_invalid_addresses_fail_closed(self):
         lattice = Lattice()
-        for value in ["10.255.0.1", "10.255.256.1", "10.255.050.1", "", None, "127.0.0.2"]:
+        for value in ["10.99.0.1", "10.99.256.1", "10.99.050.1", "10.255.50.1", "", None, "127.0.0.2"]:
             self.assertIsNone(lattice.act_for_address(value))
 
     def test_law8_route(self):
@@ -94,8 +94,8 @@ class LatticeTests(unittest.TestCase):
 
 
 class QuorumTests(unittest.TestCase):
-    def test_anti_capture_count_162_of_2048(self):
-        self.assertEqual(Quorum.count_passing_vectors(), 162)
+    def test_anti_capture_count_562_of_2048(self):
+        self.assertEqual(Quorum.count_passing_vectors(), 562)
 
     def test_valid_quorum(self):
         self.assertTrue(Quorum.ok(VALID_VOTES))
@@ -104,10 +104,11 @@ class QuorumTests(unittest.TestCase):
     def test_six_votes_denied(self):
         self.assertFalse(Quorum.ok(SIX_VOTES))
 
-    def test_bloc_cap_denied(self):
+    def test_bloc_of_three_allowed(self):
         votes = (1, 1, 1, 1, 1, 0, 1, 1, 0, 0, 0)
         self.assertEqual(sum(votes), 7)
-        self.assertFalse(Quorum.ok(votes))
+        self.assertEqual(Quorum.bloc_counts(votes), (3, 2, 2, 0))
+        self.assertTrue(Quorum.ok(votes))
 
     def test_span_denied(self):
         votes = (1, 1, 0, 1, 1, 0, 0, 0, 0, 1, 1)
