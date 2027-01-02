@@ -11,7 +11,9 @@ The ledger arithmetic is 34.7 + 20 x (15.467 / 16) = 54.03375 GW.
 See the [fuel addendum](../code/dt_fuel_addendum_2026-12-19/EVENT_HORIZON_DT_FUEL_ADDENDUM_2026-12-19.md)
 for its separate, conditional calculations and unresolved inputs.
 
-This is a baseline correction, not a rerun of all 62 historical checks.
+See the [62-check reconciliation](EVENT_HORIZON_HOLES_AUDIT_RECONCILIATION_2027-01-02.md)
+for the status of each original check. This is a baseline correction,
+not a rerun of all 62 historical checks.
 Figures dependent on the old ledger, geometry, or missing inputs require
 individual re-evaluation; the old check counts are not current results.
 The source remains open and manufacturing remains closed. This update

@@ -1,0 +1,27 @@
+name: Proof model isolated run
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  proof-model:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: sol-lattice/sol_ai_lattice-2026-12-20/lattice/code/advanced_coding_2026_12_18/proofs
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run proof model and tests
+        run: |
+          python -B -m unittest -q test_proofs
+          python -B run_proofs.py
+          cat results.json

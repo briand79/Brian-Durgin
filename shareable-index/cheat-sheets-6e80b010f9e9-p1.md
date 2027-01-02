@@ -11,6 +11,7 @@ Links open files in the branch you are viewing.
 - [EVENT_HORIZON_COMPLETE_2026-12-19.md](../event-horizon/research/cheat-sheets/EVENT_HORIZON_COMPLETE_2026-12-19.md)
 - [EVENT_HORIZON_HOLES_AUDIT_2026-12-19.md](../event-horizon/research/cheat-sheets/EVENT_HORIZON_HOLES_AUDIT_2026-12-19.md)
 - [EVENT_HORIZON_HOLES_AUDIT_LEDGER_UPDATE_2027-01-02.md](../event-horizon/research/cheat-sheets/EVENT_HORIZON_HOLES_AUDIT_LEDGER_UPDATE_2027-01-02.md)
+- [EVENT_HORIZON_HOLES_AUDIT_RECONCILIATION_2027-01-02.md](../event-horizon/research/cheat-sheets/EVENT_HORIZON_HOLES_AUDIT_RECONCILIATION_2027-01-02.md)
 - [GATE_07_RESEARCH_CHEAT_SHEET.md](../event-horizon/research/cheat-sheets/GATE_07_RESEARCH_CHEAT_SHEET.md)
 - [README.md](../event-horizon/research/cheat-sheets/README.md)
 - [RUN_ME.py](../event-horizon/research/cheat-sheets/RUN_ME.py)

@@ -15,7 +15,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 9 tracked files and 0 tracked subfolders.
+This folder contains 10 tracked files and 0 tracked subfolders.
 
 ## Index
 
@@ -32,6 +32,7 @@ There are no tracked subfolders.
 - [generate-gradle-wrapper.yml](generate-gradle-wrapper.yml)
 - [lattice-linux.yml](lattice-linux.yml)
 - [phone-simulator-tests.yml](phone-simulator-tests.yml)
+- [proof-model-check.yml](proof-model-check.yml)
 - [README.md](README.md)
 - [sol-lattice-macos.yml](sol-lattice-macos.yml)
 

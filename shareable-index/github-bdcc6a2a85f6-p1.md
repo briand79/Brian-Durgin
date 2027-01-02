@@ -14,5 +14,6 @@ Links open files in the branch you are viewing.
 - [workflows/generate-gradle-wrapper.yml](../.github/workflows/generate-gradle-wrapper.yml)
 - [workflows/lattice-linux.yml](../.github/workflows/lattice-linux.yml)
 - [workflows/phone-simulator-tests.yml](../.github/workflows/phone-simulator-tests.yml)
+- [workflows/proof-model-check.yml](../.github/workflows/proof-model-check.yml)
 - [workflows/README.md](../.github/workflows/README.md)
 - [workflows/sol-lattice-macos.yml](../.github/workflows/sol-lattice-macos.yml)
