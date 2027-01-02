@@ -12,6 +12,8 @@ start:
     mov sp, 0x7c00
     sti
     cld
+    mov ax, 0x0003
+    int 0x10
     mov si, offset banner
     call puts
 prompt:

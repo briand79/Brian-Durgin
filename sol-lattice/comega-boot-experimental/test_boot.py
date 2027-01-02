@@ -19,6 +19,7 @@ class BootTests(unittest.TestCase):
 
     def test_commands_and_unknown_command(self):
         output = self.simulate(b"help\rabout\rwhat\rhalt\r")
+        self.assertTrue(output.startswith("\x1b[2J\x1b[H"))
         self.assertIn("C Omega boot prototype", output)
         self.assertIn("help about clear halt", output)
         self.assertIn("no lattice core or hardware control", output)

@@ -40,14 +40,23 @@ though firmware had already loaded the first sector; it does not emulate
 firmware, storage, hardware, or the lattice core. Type `help`, `about`,
 `clear`, or `halt` at the prompt. EOF stops the simulator with an error.
 
-As an independent firmware boot check, if QEMU is installed, run:
+As an independent automated firmware boot check, install QEMU with its
+legacy BIOS firmware and run:
+
+```sh
+python qemu_smoke.py
+```
+
+The check boots the image through QEMU's BIOS and exercises the keyboard,
+display, command prompt and halt path. The
+[boot workflow](../../.github/workflows/comega-boot-check.yml) runs it on
+changes to this package. For an interactive QEMU session, run:
 
 ```sh
 qemu-system-i386 -drive file=build/comega.img,format=raw,if=floppy -boot a
 ```
 
-An instruction-level simulation is not evidence that the image boots in QEMU
-or on physical hardware. No such claim is made without a separate boot test.
+Neither simulation nor a QEMU boot establishes physical-hardware readiness.
 
 <!-- directory-navigation:start -->
 ## Start here
@@ -57,7 +66,7 @@ subfolders and the manifest to find files in this folder.
 
 ## Overview
 
-This folder contains 7 tracked files and 0 tracked subfolders.
+This folder contains 8 tracked files and 0 tracked subfolders.
 
 ## Index
 
@@ -70,6 +79,7 @@ There are no tracked subfolders.
 - [.gitignore](.gitignore)
 - [boot.S](boot.S)
 - [build.py](build.py)
+- [qemu_smoke.py](qemu_smoke.py)
 - [README.md](README.md)
 - [requirements.txt](requirements.txt)
 - [simulator.py](simulator.py)
