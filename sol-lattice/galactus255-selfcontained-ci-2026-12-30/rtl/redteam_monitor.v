@@ -9,6 +9,10 @@
 // waveform/program memories. Only operator-chip present + PIN-valid clears a freeze;
 // clearing ALL-STOP additionally needs a 7-of-11 quorum (Sol Lattice quorum-backed resume).
 // Never offensive: it only observes, refuses, freezes, stops and zeroizes.
+// 2027-01-02 (F1 fix, ruling of Brian Durgin): a completed host-commanded crypto
+// zeroize also sets the zeroized latch, via the host_zeroize_done pulse input, so
+// STATUS bit 4 reflects either zeroize path. It clears the same way as before:
+// only when all-stop clears.
 `default_nettype none
 module redteam_monitor #(
     parameter RATE_WINDOW_LOG2 = 12,
@@ -28,6 +32,7 @@ module redteam_monitor #(
     input  wire [15:0] drift_value,       // diagnostic calibration drift (Hz/h)
     input  wire [15:0] drift_limit,       // pass line (10 kHz/h)
     input  wire        ext_allstop,       // authenticated 0xFF broadcast all-stop
+    input  wire        host_zeroize_done, // one-cycle pulse: host-commanded crypto zeroize completed (done + verified)
     input  wire        op_chip_ok,        // operator security chip present (pin)
     input  wire        pin_ok,            // operator PIN valid (pin)
     input  wire        freeze_clear_req,
@@ -39,7 +44,7 @@ module redteam_monitor #(
     output reg         frozen,
     output reg         all_stop,
     output reg         zeroize,           // one-cycle pulse
-    output reg         zeroized,          // sticky until all-stop is cleared
+    output reg         zeroized,          // sticky until all-stop is cleared; set by severe tamper or a completed host-commanded zeroize
     output reg  [15:0] alert_status,      // sticky bit per alert code
     output reg  [31:0] alert_count,
     output reg  [3:0]  glitch_count,
@@ -153,6 +158,7 @@ module redteam_monitor #(
                 frozen <= 1'b1;
             if (ext_allstop) begin all_stop <= 1'b1; frozen <= 1'b1; end
             if (severe) begin all_stop <= 1'b1; frozen <= 1'b1; zeroize <= 1'b1; zeroized <= 1'b1; end
+            if (host_zeroize_done) zeroized <= 1'b1;   // host-commanded zeroize completed: latch only (no all-stop, no zeroize pulse)
             if (clr_frz_ok && !severe && (new_ev & ~(16'd1<<A_FRZCLR)) == 16'd0) frozen <= 1'b0;
             if (clr_stop_ok && !severe && !ext_allstop) begin
                 all_stop <= 1'b0; frozen <= 1'b0; zeroized <= 1'b0; glitch_count <= 4'd0;

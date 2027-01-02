@@ -1,0 +1,86 @@
+# Full-stack co-simulation scenario - C Omega core + Galactus-255 chip model
+# Executed by src/cosim_main.cpp; see README.md for the stack and the labels.
+# Test keys and filed test vectors only. Simulation only.
+#
+# Grammar:
+#   STEP <n> <title>
+#   DO <command> [args] => <expected result token>
+#   CHECK <metric> == <expected value>
+
+STEP 1 Boot and handshake
+DO C_BOOT => SOL_OK
+DO CHIP_BOOT => BOOTED
+CHECK RD ID == 0x47323535
+CHECK RD VERSION == 0x00020000
+CHECK RD NODE == 250
+CHECK PIN sealed_o == 0
+DO AEAD_SELFTEST => REPRODUCED
+
+STEP 2 Sealed chip, valid datagram admitted by BOTH authentications, C ledger records it
+DO SEAL => CR_RESULT_0
+CHECK PIN sealed_o == 1
+CHECK RD CR_STATUS BIT 19 == 1
+DO SET_NOW 100000 => OK
+DO C_ENVELOPE 1 => SOL_OK
+DO ML_VERIFY GENUINE => HELD_VALID
+DO SEND_PKT t_ok => ENV_0x00
+CHECK ENV_ACC == 1
+DO C_DISPATCH => LEDGER_IDX_0
+DO C_LEDGER_VERIFY => INTACT
+
+STEP 3 Both-required refusals at the chip
+DO SEND_PKT c_seq => ENV_0x17
+DO ML_VERIFY GENUINE => HELD_VALID
+DO SEND_PKT c_tagflip => ENV_0x17
+CHECK AEAD_FAIL == 1
+CHECK ML_HELD == 1
+DO SEND_PKT c_final => ENV_0x00
+CHECK ENV_ACC == 2
+
+STEP 4 Quorum at the chip: 6 of 11 refused, 7 of 11 passes
+DO LOAD_BASELINE => OK
+DO OPEN_ROUND 1 => ROUND_1
+DO VOTE 1 => CR_RESULT_0
+DO VOTE 2 => CR_RESULT_0
+DO VOTE 3 => CR_RESULT_0
+DO VOTE 4 => CR_RESULT_0
+DO VOTE 5 => CR_RESULT_0
+DO VOTE 6 => CR_RESULT_0
+CHECK VOTES_COUNT == 6
+CHECK VOTES_MET == 0
+CHECK VOTES_BMAP == 0x03F
+DO C_QUORUM 6 => SOL_ERR_STATE
+DO APPROVE 0x10 => CR_RESULT_0
+DO SUBMIT_CRITICAL => DENY_0x0A
+CHECK DAC 0 == 0
+DO VOTE 7 => CR_RESULT_0
+CHECK VOTES_COUNT == 7
+CHECK VOTES_MET == 1
+DO C_QUORUM 7 => SOL_OK
+DO APPROVE 0x10 => CR_RESULT_0
+DO SUBMIT_CRITICAL => PASS
+DO WAIT_SEQ => IDLE
+CHECK DAC 0 == 4
+
+STEP 5 Q9 advisory across the bridge (advisory only)
+DO C_Q9_WORD => WORD_OK
+DO Q9_QUERY GOOD => OUT_VALID
+CHECK Q9_DATA == WORD
+DO Q9_QUERY BADCKSUM => DROPPED_MALFORMED
+DO C_Q9_CLAIM => SOL_ERR_HARDWARE
+
+STEP 6 All-stop and zeroize across the stack
+DO C_ALL_STOP => ALL_STOP_SET
+DO ML_VERIFY GENUINE => HELD_VALID
+DO SEND_BCAST_OWN => ENV_0x01
+CHECK PIN all_stop_o == 1
+CHECK RD STATUS BIT 3 == 1
+DO SEND_PKT c_plain => ENV_0x1F
+DO C_FW_ZEROIZE => ZEROIZED
+DO CHIP_ZEROIZE => CR_RESULT_0
+CHECK RD CR_STATUS BIT 18 == 1
+CHECK RD CR_STATUS BIT 17 == 1
+CHECK RD CR_STATUS BIT 19 == 0
+CHECK RD STATUS BIT 4 == 1
+CHECK PIN sealed_o == 0
+DO CHIP_LEDGER_VERIFY => INTACT

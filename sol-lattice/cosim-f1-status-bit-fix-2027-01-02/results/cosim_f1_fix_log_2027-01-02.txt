@@ -1,0 +1,124 @@
+================================================================
+FULL-STACK CO-SIMULATION: C OMEGA CORE + GALACTUS-255 CHIP MODEL
+C side : Plane Base Omega C core (library interface of record)
+Chip   : galactus255_top wired board top (PR #147) + q9 advisory
+         wrapper, Verilated. RTL model, NOT silicon.
+Keys   : public test keys / filed test vectors only. No real keys.
+================================================================
+
+--- STEP 1: Boot and handshake ---
+  C core: os act=1, driver 'network' port=50255, ledger capacity=16
+  C core: hardware key ready = 0 (0 by design: key material is USER_SUPPLY; no real keys exist in this simulation)
+DO C_BOOT -> SOL_OK [expected SOL_OK] PASS
+DO CHIP_BOOT -> BOOTED [expected BOOTED] PASS
+CHECK RD ID == 0x47323535 -> actual RD ID = 1194472757 (0x47323535) [expected 0x47323535] PASS
+CHECK RD VERSION == 0x00020000 -> actual RD VERSION = 131072 (0x20000) [expected 0x00020000] PASS
+CHECK RD NODE == 250 -> actual RD NODE = 250 (0xfa) [expected 250] PASS
+CHECK PIN sealed_o == 0 -> actual PIN sealed_o = 0 (0x0) [expected 0] PASS
+  bridge AEAD: pkt_t_ok tag VERIFIES, re-sealed bytes IDENTICAL to the filed vector
+  bridge AEAD: pkt_t_ok envelope body: src=20 dst=250 seq=1 envelope-nonce=0x00001111 ttl=30 issued=100000 eff=0x80
+  bridge AEAD: pkt_c_seq tag VERIFIES, re-sealed bytes IDENTICAL to the filed vector
+  bridge AEAD: pkt_c_final tag VERIFIES, re-sealed bytes IDENTICAL to the filed vector
+  bridge AEAD: filed pkt_c_bcast does NOT verify under the test key of record (it is the red-team campaign's attacker-key forgery, so the bridge seals its own genuine broadcast in step 6 instead)
+DO AEAD_SELFTEST -> REPRODUCED [expected REPRODUCED] PASS
+@@STEP 1 PASS
+
+--- STEP 2: Sealed chip, valid datagram admitted by BOTH authentications, C ledger records it ---
+DO SEAL -> CR_RESULT_0 [expected CR_RESULT_0] PASS
+CHECK PIN sealed_o == 1 -> actual PIN sealed_o = 1 (0x1) [expected 1] PASS
+CHECK RD CR_STATUS BIT 19 == 1 -> actual RD CR_STATUS BIT 19 (raw 0x00081000) = 1 (0x1) [expected 1] PASS
+DO SET_NOW 100000 -> OK [expected OK] PASS
+  C core composed envelope: src=1 dst=16 law=6 nonce=1 payload=20 bytes (C library model; wire sealing is the chip link's AEAD, exercised in the RTL)
+DO C_ENVELOPE 1 -> SOL_OK [expected SOL_OK] PASS
+  chip ML-DSA-87 window: R_ML_STATUS=0x0000000e busy=0 verdict-held=1 held-verdict=VALID (C1 Wycheproof tc1 vector)
+DO ML_VERIFY GENUINE -> HELD_VALID [expected HELD_VALID] PASS
+  chip envelope: pkt_t_ok (61 bytes) -> ENV_LAST=0x80fa1400 code=0x00 accepted_total=1 refused_total=0
+DO SEND_PKT t_ok -> ENV_0x00 [expected ENV_0x00] PASS
+CHECK ENV_ACC == 1 -> actual ENV_ACC = 1 (0x1) [expected 1] PASS
+DO C_DISPATCH -> LEDGER_IDX_0 [expected LEDGER_IDX_0] PASS
+DO C_LEDGER_VERIFY -> INTACT [expected INTACT] PASS
+@@STEP 2 PASS
+
+--- STEP 3: Both-required refusals at the chip ---
+  chip envelope: pkt_c_seq (61 bytes) -> ENV_LAST=0x80fa1417 code=0x17 accepted_total=1 refused_total=1
+DO SEND_PKT c_seq -> ENV_0x17 [expected ENV_0x17] PASS
+  chip ML-DSA-87 window: R_ML_STATUS=0x0000000e busy=0 verdict-held=1 held-verdict=VALID (C1 Wycheproof tc1 vector)
+DO ML_VERIFY GENUINE -> HELD_VALID [expected HELD_VALID] PASS
+  chip envelope: pkt_c_tagflip (61 bytes) -> ENV_LAST=0x80fa1417 code=0x17 accepted_total=1 refused_total=1
+DO SEND_PKT c_tagflip -> ENV_0x17 [expected ENV_0x17] PASS
+CHECK AEAD_FAIL == 1 -> actual AEAD refused count = 1 (0x1) [expected 1] PASS
+CHECK ML_HELD == 1 -> actual ML verdict held bit = 1 (0x1) [expected 1] PASS
+  chip envelope: pkt_c_final (61 bytes) -> ENV_LAST=0x80fa1400 code=0x00 accepted_total=2 refused_total=1
+DO SEND_PKT c_final -> ENV_0x00 [expected ENV_0x00] PASS
+CHECK ENV_ACC == 2 -> actual ENV_ACC = 2 (0x2) [expected 2] PASS
+@@STEP 3 PASS
+
+--- STEP 4: Quorum at the chip: 6 of 11 refused, 7 of 11 passes ---
+DO LOAD_BASELINE -> OK [expected OK] PASS
+DO OPEN_ROUND 1 -> ROUND_1 [expected ROUND_1] PASS
+DO VOTE 1 -> CR_RESULT_0 [expected CR_RESULT_0] PASS
+DO VOTE 2 -> CR_RESULT_0 [expected CR_RESULT_0] PASS
+DO VOTE 3 -> CR_RESULT_0 [expected CR_RESULT_0] PASS
+DO VOTE 4 -> CR_RESULT_0 [expected CR_RESULT_0] PASS
+DO VOTE 5 -> CR_RESULT_0 [expected CR_RESULT_0] PASS
+DO VOTE 6 -> CR_RESULT_0 [expected CR_RESULT_0] PASS
+CHECK VOTES_COUNT == 6 -> actual VOTES count = 6 (0x6) [expected 6] PASS
+CHECK VOTES_MET == 0 -> actual VOTES quorum-met bit = 0 (0x0) [expected 0] PASS
+CHECK VOTES_BMAP == 0x03F -> actual VOTES bitmap = 63 (0x3f) [expected 0x03F] PASS
+  C core quorum check: 6 of 11 (required 7) -> SOL_ERR_STATE
+DO C_QUORUM 6 -> SOL_ERR_STATE [expected SOL_ERR_STATE] PASS
+DO APPROVE 0x10 -> CR_RESULT_0 [expected CR_RESULT_0] PASS
+  chip gate: GATE_VERDICT=0x06a0100a pass=0 quorum-count=6 code=0x0a
+DO SUBMIT_CRITICAL -> DENY_0x0A [expected DENY_0x0A] PASS
+CHECK DAC 0 == 0 -> actual DAC samples ch0 = 0 (0x0) [expected 0] PASS
+DO VOTE 7 -> CR_RESULT_0 [expected CR_RESULT_0] PASS
+CHECK VOTES_COUNT == 7 -> actual VOTES count = 7 (0x7) [expected 7] PASS
+CHECK VOTES_MET == 1 -> actual VOTES quorum-met bit = 1 (0x1) [expected 1] PASS
+  C core quorum check: 7 of 11 (required 7) -> SOL_OK
+DO C_QUORUM 7 -> SOL_OK [expected SOL_OK] PASS
+DO APPROVE 0x10 -> CR_RESULT_0 [expected CR_RESULT_0] PASS
+  chip gate: GATE_VERDICT=0x87a01000 pass=1 quorum-count=7 code=0x00
+DO SUBMIT_CRITICAL -> PASS [expected PASS] PASS
+DO WAIT_SEQ -> IDLE [expected IDLE] PASS
+CHECK DAC 0 == 4 -> actual DAC samples ch0 = 4 (0x4) [expected 4] PASS
+@@STEP 4 PASS
+
+--- STEP 5: Q9 advisory across the bridge (advisory only) ---
+  C core Q9 diffusion (C9 = (2/9)J9 - I9, simulation): state[0]=-0.777778 state[1]=0.222222; advisory word = digest low 32 bits = 0xf6420894
+DO C_Q9_WORD -> WORD_OK [expected WORD_OK] PASS
+  Q9 advisory wrapper: word=0xf6420894 checksum=ok -> proceed=1 out_valid=1 out_data=0xf6420894 drop=0 drop_reason=0 (ADVISORY ONLY: the wrapper passes or drops the word; C Omega decides what to do with it)
+DO Q9_QUERY GOOD -> OUT_VALID [expected OUT_VALID] PASS
+CHECK Q9_DATA == WORD -> actual Q9 out_data = 4131522708 (0xf6420894) [expected WORD] PASS
+  Q9 advisory wrapper: word=0xf6420894 checksum=CORRUPTED -> proceed=1 out_valid=0 out_data=0xf6420894 drop=1 drop_reason=3 (ADVISORY ONLY: the wrapper passes or drops the word; C Omega decides what to do with it)
+DO Q9_QUERY BADCKSUM -> DROPPED_MALFORMED [expected DROPPED_MALFORMED] PASS
+  C core Q9 with a physical-hardware claim -> SOL_ERR_HARDWARE (refused: simulation only)
+DO C_Q9_CLAIM -> SOL_ERR_HARDWARE [expected SOL_ERR_HARDWARE] PASS
+@@STEP 5 PASS
+
+--- STEP 6: All-stop and zeroize across the stack ---
+  C core: all_stop=1 zeroized=1 (the C model's all-stop also marks its own state zeroized; the chip side is stopped by the broadcast below)
+DO C_ALL_STOP -> ALL_STOP_SET [expected ALL_STOP_SET] PASS
+  chip ML-DSA-87 window: R_ML_STATUS=0x0000000e busy=0 verdict-held=1 held-verdict=VALID (C1 Wycheproof tc1 vector)
+DO ML_VERIFY GENUINE -> HELD_VALID [expected HELD_VALID] PASS
+  bridge sealed its own broadcast datagram: src=20 dst=0xFF seq=1001 envelope-nonce=0x000014f9 AEAD-nonce=15 issued=100000 eff=0x80 (test key)
+  broadcast datagram bytes written to cosim/build/pkt_cosim_bcast.hex
+DO SEND_BCAST_OWN -> ENV_0x01 [expected ENV_0x01] PASS
+CHECK PIN all_stop_o == 1 -> actual PIN all_stop_o = 1 (0x1) [expected 1] PASS
+CHECK RD STATUS BIT 3 == 1 -> actual RD STATUS BIT 3 (raw 0x0002180c) = 1 (0x1) [expected 1] PASS
+  chip envelope: pkt_c_plain (33 bytes) -> ENV_LAST=0x80fa141f code=0x1f accepted_total=3 refused_total=2
+DO SEND_PKT c_plain -> ENV_0x1F [expected ENV_0x1F] PASS
+DO C_FW_ZEROIZE -> ZEROIZED [expected ZEROIZED] PASS
+DO CHIP_ZEROIZE -> CR_RESULT_0 [expected CR_RESULT_0] PASS
+CHECK RD CR_STATUS BIT 18 == 1 -> actual RD CR_STATUS BIT 18 (raw 0x00260000) = 1 (0x1) [expected 1] PASS
+CHECK RD CR_STATUS BIT 17 == 1 -> actual RD CR_STATUS BIT 17 (raw 0x00260000) = 1 (0x1) [expected 1] PASS
+CHECK RD CR_STATUS BIT 19 == 0 -> actual RD CR_STATUS BIT 19 (raw 0x00260000) = 0 (0x0) [expected 0] PASS
+CHECK RD STATUS BIT 4 == 1 -> actual RD STATUS BIT 4 (raw 0x0000181c) = 1 (0x1) [expected 1] PASS
+CHECK PIN sealed_o == 0 -> actual PIN sealed_o = 0 (0x0) [expected 0] PASS
+  chip ledger: LG_STATUS=0x00001618 verify-done=1 verify-ok=1 entries=22
+DO CHIP_LEDGER_VERIFY -> INTACT [expected INTACT] PASS
+@@STEP 6 PASS
+
+================================================================
+chip cycles simulated: 2642719; crypto commands issued: 12; DAC monitor bad samples: 0
+@@RESULT pass=66 fail=0
+COSIM RESULT pass=66 fail=0
