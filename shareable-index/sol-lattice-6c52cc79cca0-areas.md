@@ -10,6 +10,7 @@ Choose a section to see its file links.
 - [coding-inventories-2026-12-31/](coding-inventories-2026-12-31-12c241a642a6-p1.md) - 3 files
 - [comega-boot-experimental/](comega-boot-experimental-7ccbc821ae50-p1.md) - 7 files
 - [comega-simulator-os-2027-01-01/](comega-simulator-os-2027-01-01-489f0592bb29-p1.md) - 14 files
+- [cosim-f1-status-bit-fix-2027-01-02/](cosim-f1-status-bit-fix-2027-01-02-d0f9a266e388-p1.md) - 24 files
 - [galactus255-255node-network-soak-2027-01-01/](galactus255-255node-network-soak-2027-01-5cdfaf1fd569-p1.md) - 6 files
 - [galactus255-a149-option-c-application-2026-12-31/](galactus255-a149-option-c-application-20-ba9347b83ea8-p1.md) - 8 files
 - [galactus255-a149-reference-rig-2026-12-31/](galactus255-a149-reference-rig-2026-12-3-1b44a7e70b81-p1.md) - 15 files

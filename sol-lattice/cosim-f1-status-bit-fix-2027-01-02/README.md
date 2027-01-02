@@ -111,3 +111,36 @@ directly (same commands, same order) and the logs filed in
   scenario) copied unchanged; only the design packages it reads have
   changed.
 - `results/` — run logs and the results JSON from the verification run.
+
+<!-- directory-navigation:start -->
+## Start here
+
+Read the existing guidance in this README, then use the index to browse
+subfolders and the manifest to find files in this folder.
+
+## Overview
+
+This folder contains 6 tracked files and 3 tracked subfolders.
+
+## Index
+
+- [Parent folder](../README.md)
+- [cosim/](cosim/README.md)
+- [results/](results/README.md)
+- [rtl/](rtl/README.md)
+
+## Manifest
+
+- [pkt_cosim_bcast.hex](pkt_cosim_bcast.hex)
+- [README.md](README.md)
+- [REGISTER_MAP.md](REGISTER_MAP.md)
+- [SHA256SUMS.txt](SHA256SUMS.txt)
+- [tb_redteam_monitor_f1.v](tb_redteam_monitor_f1.v)
+- [test_cosim_f1_fix.py](test_cosim_f1_fix.py)
+
+## Notes
+
+This is a snapshot of Git-tracked files; ignored and untracked files
+are not listed. Refer to the existing documentation for usage, status,
+and limitations.
+<!-- directory-navigation:end -->
