@@ -1,0 +1,8 @@
+ML-DSA-87 host length validation -- results -- 2027-01-02
+host contract: public key exactly 2592 bytes, signature exactly 4627 bytes
+findings refused at host (tc63, tc7, tc170): 3/3
+standard sweep cases checked: 230, verdict changes: 0
+full sweep cases checked: 301, refused at host (wrong length): 7, admitted with filed outcome unchanged: 279, not presentable (mu): 15
+malformed-length refusals: 9
+filed record files hash-checked: 32/32 match filed SHA256SUMS.txt
+ALL CHECKS PASS
